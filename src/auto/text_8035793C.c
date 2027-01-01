@@ -89,27 +89,25 @@ static inline f32 sqrtFast(f32 x) {
     return x * (lbl_80542824 * guess * (lbl_8054282C - x * (guess * guess)));
 }
 
-static inline f32 lengthSqXY(f32 x, f32 y) {
-    return x * x + y * y;
+static inline f32 square(f32 x) {
+    return x * x;
 }
 
 static inline f32 distanceToCenter(const Vec3f* pos, const UnkActor* actor) {
-    UnkRect rect;
-    Vec3f center;
+    f32 left = actor->mRect.left;
+    f32 top = actor->mRect.top;
+    f32 right = actor->mRect.right;
+    f32 bottom = actor->mRect.bottom;
+    f32 dx;
+    f32 dy;
 
-    rect.left = actor->mRect.left;
-    rect.top = actor->mRect.top;
-    rect.right = actor->mRect.right;
-    rect.bottom = actor->mRect.bottom;
-    rect.left += actor->mPos.x;
-    rect.top += actor->mPos.y;
-    rect.right += actor->mPos.x;
-    rect.bottom += actor->mPos.y;
-    center.x = lbl_80542824 * (rect.left - rect.right) + rect.right;
-    center.y = lbl_80542824 * (rect.top - rect.bottom) + rect.bottom;
-    center.x = pos->x - center.x;
-    center.y = pos->y - center.y;
-    return sqrtFast(center.x * center.x + center.y * center.y);
+    left += actor->mPos.x;
+    top += actor->mPos.y;
+    right += actor->mPos.x;
+    bottom += actor->mPos.y;
+    dx = pos->x - (lbl_80542824 * (left - right) + right);
+    dy = pos->y - (lbl_80542824 * (top - bottom) + bottom);
+    return sqrtFast(square(dx) + square(dy));
 }
 
 void fn_8035793C(UnkActor* self) {

@@ -55,15 +55,6 @@ static inline void chooseMiddlePoint(UnkClass_801DA504* self) {
     }
 }
 
-static inline void chooseNextPointB(UnkClass_801DA504* self) {
-    if (self->unk_0x33F == 3) {
-        chooseMiddlePointB(self);
-    } else {
-        self->unk_0x334 = fn_801CD664(12);
-    }
-    self->unk_0x338 = fn_801CD664(61) + 60;
-}
-
 static inline void chooseNextPoint(UnkClass_801DA504* self) {
     if (self->unk_0x33F == 3) {
         chooseMiddlePoint(self);

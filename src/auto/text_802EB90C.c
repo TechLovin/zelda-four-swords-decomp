@@ -159,63 +159,93 @@ static inline void UnkActor_updateLeader(UnkActor* self) {
     }
 }
 
-static inline void UnkActor_spawnImages(UnkActor* self) {
-    s32 params;
-    s32 layer;
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        Vec3f playerPos;
-        Vec3f pos;
-
-        Vec3f_copy(&playerPos, fn_8023E724(i));
-        Vec3f_copy(&pos, &playerPos);
-        Vec3f_set(&pos, lbl_805413B0 + playerPos.x, playerPos.y - lbl_805413B4, playerPos.z);
-        if (fn_8022F514(i) == TRUE) {
-            if (i == self->mPlayer) {
-                params = self->mType + (i << 24) + ((self->mPlayer << 26) + 0x80000000);
-                layer = fn_8023DE58(i);
-                self->mSpawnedIds[i] = fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
-            }
-        } else if (i == self->mPlayer) {
-            params = self->mType + (i << 24) + ((self->mPlayer << 26) + 0x80000000);
-            layer = fn_8023DE58(i);
-            self->mSpawnedIds[i] = fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
-        }
-    }
-}
 
 void fn_802EB90C(UnkActor* self) {
     s32 params;
-    s32 playerLayer;
-    int i;
+    s32 layer;
+    s32 i;
+    u8 isFacing;
+    Box2f box;
+    Vec2f offset;
+
+    Vec2f_set(&offset, self->mPos.x, self->mPos.y);
+    if (isSideView(self->mLayer)) {
+        Box2f_set(&self->mBox, lbl_805413C0, lbl_805413C4, lbl_805413C8, lbl_805413CC);
+    } else {
+        Box2f_set(&self->mBox, lbl_805413D0, lbl_805413BC, lbl_805413D4, lbl_805413CC);
+    }
+    Box2f_setMoved(&box, &self->mBox, offset.x, offset.y);
+    self->mTouchingPlayer = fn_8023AF14(&box, self->mLayer, lbl_805413BC, 0);
 
     switch (self->mState) {
+        case 0:
+            if ((u16)fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex) == 0x30) {
+                self->mState = 1;
+            }
+            break;
+        case 1:
+            isFacing = FALSE;
+            if (self->mTouchingPlayer >= 0) {
+                if (isSideView(self->mLayer)) {
+                    if (fn_80230CFC(self->mTouchingPlayer) == 3 || fn_80230CFC(self->mTouchingPlayer) == 0 ||
+                        fn_80230CFC(self->mTouchingPlayer) == 1) {
+                        isFacing = TRUE;
+                    }
+                } else if (fn_80230CFC(self->mTouchingPlayer) == 3) {
+                    isFacing = TRUE;
+                }
+
+                if (isFacing == TRUE) {
+                    Box2f_set(&self->mBox, lbl_805413D8, lbl_805413DC, lbl_805413E0, lbl_805413E4);
+                    Box2f_setMoved(&box, &self->mBox, offset.x, offset.y);
+                    fn_8022FEB8(&box, self->mLayer, self->mId, 1, 1);
+                }
+
+                UnkActor_updateLeader(self);
+                if (isFacing == TRUE && !fn_8023EFEC(self->mTouchingPlayer) &&
+                    self->mTouchingPlayer == fn_8022EA0C(self->mTouchingPlayer) &&
+                    fn_80309D6C(lbl_8053AD30, fn_8030AAF4(self->mLeader), 0x100) != 0 &&
+                    UnkActor_unkVirtual_0x54(self)) {
+                    self->mIsActive = FALSE;
+                }
+            }
+            break;
         case 2:
+            self->mTouchingPlayer = self->mPlayer;
+            UnkActor_updateLeader(self);
             for (i = 0; i < 4; i++) {
                 Vec3f playerPos;
                 Vec3f pos;
 
                 Vec3f_copy(&playerPos, fn_8023E724(i));
                 Vec3f_copy(&pos, &playerPos);
-                Vec3f_set(&pos, 1.0f + playerPos.x, playerPos.y - 12.0f, playerPos.z);
+                Vec3f_set(&pos, lbl_805413B0 + playerPos.x, playerPos.y - lbl_805413B4, playerPos.z);
                 if (fn_8022F514(i) == TRUE) {
                     if (i == self->mPlayer) {
-                        params = self->mType;
-                        params += i << 24;
-                        params += (self->mPlayer << 26) + 0x80000000;
-                        playerLayer = fn_8023DE58(i);
-                        self->mSpawnedIds[i] =
-                            fn_801F9484(fn_801F856C(), 'IMUP', playerLayer, &pos, params, -1, -1);
+                        params = self->mType + (i << 24) + ((self->mPlayer << 26) + 0x80000000);
+                        layer = fn_8023DE58(i);
+                        self->mSpawnedIds[i] = fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
                     }
                 } else if (i == self->mPlayer) {
-                    params = self->mType;
-                    params += i << 24;
-                    params += (self->mPlayer << 26) + 0x80000000;
-                    playerLayer = fn_8023DE58(i);
-                    self->mSpawnedIds[i] = fn_801F9484(fn_801F856C(), 'IMUP', playerLayer, &pos, params, -1, -1);
+                    params = self->mType + (i << 24) + ((self->mPlayer << 26) + 0x80000000);
+                    layer = fn_8023DE58(i);
+                    self->mSpawnedIds[i] = fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
                 }
             }
+            if (self->unk_0x238 != 1) {
+                self->mIsActive = FALSE;
+            } else {
+                self->mState = 4;
+            }
+            break;
+        case 3:
+            self->mTouchingPlayer = self->mPlayer;
+            UnkActor_updateLeader(self);
+            if (UnkActor_unkVirtual_0x54(self)) {
+                self->mIsActive = FALSE;
+            }
+            break;
+        case 4:
             break;
     }
 }

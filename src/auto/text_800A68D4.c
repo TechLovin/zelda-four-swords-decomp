@@ -123,11 +123,11 @@ typedef struct J2DTevStage {
     u8 getCOpMode() const { return (mData[1] & 0x04) >> 2; }
     u8 getCBias() const { return mData[1] & 0x03; }
     u8 getCScale() const { return (mData[1] & 0x30) >> 4; }
-    u8 getCClamp() const { return (mData[1] & 0x08) >> 3; }
-    u8 getCReg() const { return (mData[1] & 0xC0) >> 6; }
+    u8 getCClamp() const { return (mData[1] >> 3) & 0x01; }
+    u8 getCReg() const { return (mData[1] >> 6) & 0x03; }
     /* bias 3 selects a compare op, which the scale bits and the op bit pick */
     u8 getCOp() const {
-        return getCBias() != 3 ? getCOpMode() : (u8)(getCOpMode() + 8 + ((mData[1] & 0x30) >> 3));
+        return getCBias() != 3 ? getCOpMode() : (u8)(((mData[1] & 0x04) >> 2) + 8 + ((mData[1] & 0x30) >> 3));
     }
 
     u8 getAOpMode() const { return (mData[5] & 0x04) >> 2; }
@@ -2664,12 +2664,7 @@ extern "C" bool fn_800A9AE0(J2DTevBlock4* self, u32 index, const ResTIMG* img, J
         for (int i = 0; i < 3; i++) {
             other = self->mTexture[i];
             if (other != NULL && other->getTexInfo() != NULL && other->getTexInfo()->indexTexture != 0) {
-                s32 base = 0;
-                s32 otherTlut = other->mTlutName;
-                if (otherTlut >= 0x10) {
-                    base = 0x10;
-                }
-                u8 tlut = otherTlut - base;
+                u8 tlut = other->mTlutName - (other->mTlutName >= 0x10 ? 0x10 : 0);
                 if (tlut < 4) {
                     usedTluts |= 1 << tlut;
                 }
@@ -3225,6 +3220,47 @@ extern "C" void fn_800ABFF8(J2DTevBlock8* self, u8 index, bool insert) {
         self->mUndeleteFlag = low | (high >> 1);
     }
 }
+
+#pragma push
+#pragma use_lmw_stmw reset
+extern "C" void fn_800AC064(J2DTevBlock8* self) {
+    for (int i = 0; i < 8; i++) {
+        self->loadTexture(i, i);
+    }
+    for (int i = 0; i < self->mTevStageNum; i++) {
+        fn_8005EF80(i, self->mTevOrder[i].mTexCoordID, self->mTevOrder[i].mTexMapID, self->mTevOrder[i].mColorChannelID);
+    }
+    for (int i = 0; i < 4; i++) {
+        fn_8005EC40(i != 3 ? (GXTevRegID)(i + 1) : GX_TEVPREV, *(GXColorS10*)&self->mTevColor[i]);
+    }
+    fn_8005F11C(self->mTevStageNum);
+    for (int i = 0; i < self->mTevStageNum; i++) {
+        fn_8005EA6C(i, self->mTevStage[i].getColorA(), self->mTevStage[i].getColorB(), self->mTevStage[i].getColorC(),
+                    self->mTevStage[i].getColorD());
+        fn_8005EAB0(i, self->mTevStage[i].getAlphaA(), self->mTevStage[i].getAlphaB(), self->mTevStage[i].getAlphaC(),
+                    self->mTevStage[i].getAlphaD());
+        fn_8005EAF4(i, self->mTevStage[i].getCOp(), self->mTevStage[i].getCBias(), self->mTevStage[i].getCScale(),
+                    self->mTevStage[i].getCClamp(), self->mTevStage[i].getCReg());
+        fn_8005EB5C(i, self->mTevStage[i].getAOp(), self->mTevStage[i].getABias(), self->mTevStage[i].getAScale(),
+                    self->mTevStage[i].getAClamp(), self->mTevStage[i].getAReg());
+        fn_8005ED30(i, self->mTevKColorSel[i] != 0xFF ? (GXTevKColorSel)self->mTevKColorSel[i] : GX_TEV_KCSEL_1);
+        fn_8005ED8C(i, self->mTevKAlphaSel[i] != 0xFF ? (GXTevKAlphaSel)self->mTevKAlphaSel[i] : GX_TEV_KASEL_1);
+    }
+    for (int i = 0; i < 4; i++) {
+        fn_8005ECBC(i, self->mTevKColor[i]);
+    }
+    for (int i = 0; i < self->mTevStageNum; i++) {
+        fn_8005EDE8(i, self->mTevStage[i].getRasSel(), self->mTevStage[i].getTexSel());
+    }
+    for (int i = 0; i < 4; i++) {
+        fn_8005EE30(i, self->mTevSwapModeTable[i].getR(), self->mTevSwapModeTable[i].getG(),
+                    self->mTevSwapModeTable[i].getB(), self->mTevSwapModeTable[i].getA());
+    }
+    for (u8 i = 0; i < self->mTevStageNum; i++) {
+        fn_800B6074(&self->mIndTevStage[i], i);
+    }
+}
+#pragma pop
 
 /* J2DTevBlock8::loadTexture(GXTexMapID, u32) */
 extern "C" void fn_800AC34C(J2DTevBlock8* self, s32 texMapID, u32 index) {
@@ -5402,7 +5438,50 @@ extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* 
 #pragma always_inline on
 extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent, JSURandomInputStream* stream, u32 flags,
                                      J2DMaterial* materials) {
-    ((J2DPictureExCtor*)self)->__ct(parent, stream, materials);
+    fn_80097064(self);
+    *(void***)self = lbl_8049A0A8;
+    self->unk_0x19C = 0;
+    self->mAnmVtxColor = 0;
+
+    s32 position = stream->getPosition();
+    J2DScrnBlockHeader header;
+    fn_80086AF8(stream, &header, sizeof(header));
+    self->mKind = header.mTag;
+
+    s32 panePosition = stream->getPosition();
+    J2DScrnBlockHeader paneHeader;
+    fn_80086CC0(stream, &paneHeader, sizeof(paneHeader));
+    fn_80096684((struct J2DPane*)self, parent, stream);
+    fn_80086D7C(stream, panePosition + paneHeader.mSize, 0);
+
+    J2DPictureExInfo info;
+    fn_80066FFC(info.mTexCoord, (void*)fn_80097128, 0, sizeof(TVec2S16), 4);
+    fn_80086AF8(stream, &info, sizeof(info));
+    self->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
+    self->mMaterialIndex = info.mMaterialIndex;
+    for (int i = 0; i < 4; i++) {
+        self->vtxColorIndex(i) = info.mVtxColorIndex[i];
+        self->texCoord(i) = info.mTexCoord[i];
+        self->cornerColor(i) = JUTColor(info.mCornerColor[i]);
+    }
+    fn_80086D7C(stream, position + header.mSize, 0);
+
+    self->mMaterial = 0;
+    if (self->mMaterialIndex != 0xFFFF) {
+        self->mMaterial = &materials[self->mMaterialIndex];
+        materials[self->mMaterialIndex].unk_0x04 = (struct J2DPane*)self;
+    }
+    self->unk_0x198 = 0;
+    self->mAlpha = 0xFF;
+    self->unkVirtual_0x58();
+    for (int i = 0; i < 4; i++) {
+        self->mBlendColorRatio[i] = 1.0f;
+        self->mBlendAlphaRatio[i] = 1.0f;
+    }
+    for (int i = 0; i < 4; i++) {
+        self->mBlendColorRatioEx[i] = 1.0f;
+        self->mBlendAlphaRatioEx[i] = 1.0f;
+    }
     return self;
 }
 #pragma always_inline reset
@@ -7046,6 +7125,87 @@ extern "C" void fn_800B88E0(const J2DAnmVtxColorFull* self, u8 tableNo, u16 inde
         color->a = self->mAValues[info->mAOffset + (maxFrame - 1)];
     } else {
         color->a = self->mAValues[info->mAOffset + (s32)self->base.mFrame];
+    }
+}
+
+extern "C" void fn_800B8B20(const J2DAnmVtxColorKey* self, u8 tableNo, u16 index, J2DGXColor* color) {
+    J2DAnmColorKeyTable* info = &self->mAnmTable[tableNo][index];
+    f32 value;
+
+    switch (info->mRInfo.mMaxFrame) {
+    case 0:
+        color->r = 0;
+        break;
+    case 1:
+        color->r = self->mRValues[info->mRInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mRInfo, &self->mRValues[info->mRInfo.mOffset], self->base.mFrame);
+        if (value <= 0.0f) {
+            color->r = 0;
+        } else if (value <= 255.0f) {
+            color->r = (u8)value;
+        } else {
+            color->r = 255;
+        }
+        break;
+    }
+
+    switch (info->mGInfo.mMaxFrame) {
+    case 0:
+        color->g = 0;
+        break;
+    case 1:
+        color->g = self->mGValues[info->mGInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mGInfo, &self->mGValues[info->mGInfo.mOffset], self->base.mFrame);
+        if (value <= 0.0f) {
+            color->g = 0;
+        } else if (value <= 255.0f) {
+            color->g = (u8)value;
+        } else {
+            color->g = 255;
+        }
+        break;
+    }
+
+    switch (info->mBInfo.mMaxFrame) {
+    case 0:
+        color->b = 0;
+        break;
+    case 1:
+        color->b = self->mBValues[info->mBInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mBInfo, &self->mBValues[info->mBInfo.mOffset], self->base.mFrame);
+        if (value <= 0.0f) {
+            color->b = 0;
+        } else if (value <= 255.0f) {
+            color->b = (u8)value;
+        } else {
+            color->b = 255;
+        }
+        break;
+    }
+
+    switch (info->mAInfo.mMaxFrame) {
+    case 0:
+        color->a = 0;
+        break;
+    case 1:
+        color->a = self->mAValues[info->mAInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mAInfo, &self->mAValues[info->mAInfo.mOffset], self->base.mFrame);
+        if (value <= 0.0f) {
+            color->a = 0;
+        } else if (value <= 255.0f) {
+            color->a = (u8)value;
+        } else {
+            color->a = 255;
+        }
+        break;
     }
 }
 

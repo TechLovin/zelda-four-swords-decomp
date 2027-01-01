@@ -62,10 +62,77 @@ static inline f32 Vec3f_lengthSq(const Vec3f* self) {
     return self->x * self->x + self->y * self->y + self->z * self->z;
 }
 
+static inline BOOL Vec3f_isZero(const Vec3f* self) {
+    if (Vec3f_lengthSq(self) <= 32.0f * lbl_80539D44[0]) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
 static inline u8 getLayerFlag(s32 layer) {
     return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+}
+
+void fn_802808E8(UnkPlayer* player, f32 speed) {
+    Vec2f pos;
+    f32 y;
+    f32 x;
+    f32 lengthSq;
+    u16 type;
+    s32 i;
+
+    x = speed;
+    y = speed;
+    if (player->unk_0x1216 != 0) {
+        return;
+    }
+    lengthSq = Vec3f_lengthSq(&player->unk_0x35C);
+    if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
+        y = x = 0.0f;
+    }
+    if (player->unk_0x3C1 != 0) {
+        x = 0.0f;
+    }
+    if (player->unk_0x3C2 != 0) {
+        y = 0.0f;
+    }
+    type = fn_8022461C(&player->mPos, player->mLayer);
+    if (type == 0x2C || type == 0x2D || type == 0x2E || type == 0x2F) {
+        y *= 0.5f;
+    }
+    if (fn_8022B244() && fn_802416C4(player) == 5) {
+        x *= 1.4f;
+        y *= 1.4f;
+    }
+    player->unk_0x38C.x = x;
+    player->unk_0x38C.y = y;
+    if (x * x + y * y <= 32.0f * lbl_80539D44[0]) {
+        return;
+    }
+    if (player->unk_0xBF0->unk_0xB7 != 0) {
+        return;
+    }
+    if (fn_80246B10(player, 0x40)) {
+        player->unk_0x368 = 0.0f;
+        player->unk_0x36C = 0.0f;
+        return;
+    }
+    player->mPos.x += x * fn_8022C82C(player->mIndex);
+    if (getLayerFlag(player->mLayer) && fn_8022C76C(player->mIndex) > 0.0f) {
+        for (i = 0; i < 8; i++) {
+            fn_8024B298(player, i, &pos);
+            pos.y += y * -fn_8022C76C(player->mIndex);
+            if (fn_8022461C(&pos, player->mLayer) != 2) {
+                player->mPos.y += y * -fn_8022C76C(player->mIndex);
+                return;
+            }
+        }
+        player->unk_0x36C = 0.0f;
+    } else {
+        player->mPos.y += y * -fn_8022C76C(player->mIndex);
+    }
 }

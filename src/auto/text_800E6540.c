@@ -148,7 +148,7 @@ typedef struct JPABaseEmitter {
     /* 0x0B4 */ f32 mGlobalPtclSclY;
     /* 0x0B8 */ GXColor mGlobalPrmClr;
     /* 0x0BC */ GXColor mGlobalEnvClr;
-    /* 0x0C0 */ u8 unk_0xC0[0x4];
+    /* 0x0C0 */ u32 mUserWork;
     /* 0x0C4 */ u32 mRandomSeed;
     /* 0x0C8 */ JPAList mAlivePtclBase;
     /* 0x0D4 */ JPAList mAlivePtclChild;

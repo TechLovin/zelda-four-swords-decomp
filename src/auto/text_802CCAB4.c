@@ -61,3 +61,43 @@ static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 
     rect->right = right;
     rect->bottom = bottom;
 }
+
+void fn_802CCAB4(UnkActor_802CCAB4* self) {
+    self->unk_0x230 = NULL;
+    self->unk_0x234 = NULL;
+    self->unk_0x238 = NULL;
+    self->unk_0x23C = NULL;
+    UnkRect_set(&self->unk_0x060, -8.0f, -8.0f, 8.0f, 8.0f);
+
+    if (fn_802D6A9C()->unk_0x171 == 0) {
+        fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0xAF);
+        self->mState = 2;
+        {
+            Vec3f pos;
+
+            setVec3f(&pos, 8.0f + self->mPos.x, 8.0f + self->mPos.y, self->mPos.z);
+            self->unk_0x230 = fn_8013CC50(self->mLayer, &pos, 0x426, 1, 0, NULL, NULL, 1, 1.0f);
+        }
+        {
+            Vec3f pos;
+
+            setVec3f(&pos, 8.0f + self->mPos.x, 8.0f + self->mPos.y, self->mPos.z);
+            self->unk_0x234 = fn_8013CC50(self->mLayer, &pos, 0x427, 1, 0, NULL, NULL, 1, 1.0f);
+        }
+    } else {
+        self->mState = 0;
+        {
+            Vec3f pos;
+
+            setVec3f(&pos, 8.0f + self->mPos.x, 8.0f + self->mPos.y, self->mPos.z);
+            self->unk_0x238 = fn_8013CC50(self->mLayer, &pos, 0x42D, 1, 0, NULL, NULL, 1, 1.0f);
+        }
+        {
+            Vec3f pos;
+
+            setVec3f(&pos, 8.0f + self->mPos.x, 8.0f + self->mPos.y, self->mPos.z);
+            self->unk_0x23C = fn_8013CC50(self->mLayer, &pos, 0x42E, 1, 0, NULL, NULL, 1, 1.0f);
+        }
+    }
+    self->mTimer = 15;
+}

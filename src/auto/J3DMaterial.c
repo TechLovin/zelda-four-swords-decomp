@@ -1084,26 +1084,17 @@ void* fn_800BDD20(void* self, s16 flag) {
 }
 
 /* J3DMaterial::createTexGenBlock */
-J3DTexGenBlockBasic* fn_800BDD68(s32 flags) {
-    J3DTexGenBlockBasic* block;
-
+#pragma cplusplus on
+extern "C" J3DTexGenBlock* fn_800BDD68(s32 flags) {
     switch (flags) {
         case 0x08000000:
-            block = fn_80084370(sizeof(J3DTexGenBlockBasic));
-            if (block != NULL) {
-                J3DTexGenBlock4_ct(block);
-            }
-            return block;
+            return new J3DTexGenBlock4Obj;
         case 0:
         default:
-            block = fn_80084370(sizeof(J3DTexGenBlockBasic));
-            if (block != NULL) {
-                J3DTexGenBlockBasic_ct(block);
-            }
-            return block;
+            return new J3DTexGenBlockBasicObj;
     }
 }
-
+#pragma cplusplus reset
 extern u8 lbl_8049B5F4[];
 HandlerTable* fn_800BDECC(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {

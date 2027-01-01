@@ -69,3 +69,108 @@ static inline u32 packColor(s32 r, s32 g, s32 b, s32 a) {
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802EF80C(UnkActor_802EF80C* self) {
+    switch (self->mState) {
+    case 0: {
+        GXColor color;
+
+        self->mAlpha -= 4;
+        if (self->mColor.r > self->mTargetR) {
+            self->mColor.r += self->mStepR;
+        } else {
+            self->mColor.r = self->mTargetR;
+        }
+        if (self->mColor.g > self->mTargetG) {
+            self->mColor.g += self->mStepG;
+        } else {
+            self->mColor.g = self->mTargetG;
+        }
+        if (self->mColor.b > self->mTargetB) {
+            self->mColor.b += self->mStepB;
+        } else {
+            self->mColor.b = self->mTargetB;
+        }
+        if (self->mAlpha <= self->mTargetAlpha) {
+            self->mAlpha = self->mTargetAlpha;
+            self->mColor.r = self->mTargetR;
+            self->mColor.g = self->mTargetG;
+            self->mColor.b = self->mTargetB;
+            self->mState = 4;
+        }
+        fn_80128C58(self->mAlpha);
+        *(u32*)&color = packColor(self->mColor.r, self->mColor.g, self->mColor.b, self->mColor.a);
+        fn_8013A884(&color);
+        break;
+    }
+    case 1: {
+        GXColor color;
+
+        self->mAlpha += 4;
+        if (self->mColor.r > self->mTargetR) {
+            self->mColor.r += self->mStepR;
+        } else {
+            self->mColor.r = self->mTargetR;
+        }
+        if (self->mColor.g > self->mTargetG) {
+            self->mColor.g += self->mStepG;
+        } else {
+            self->mColor.g = self->mTargetG;
+        }
+        if (self->mColor.b > self->mTargetB) {
+            self->mColor.b += self->mStepB;
+        } else {
+            self->mColor.b = self->mTargetB;
+        }
+        if (self->mAlpha >= self->mTargetAlpha) {
+            self->mAlpha = self->mTargetAlpha;
+            self->mColor.r = self->mTargetR;
+            self->mColor.g = self->mTargetG;
+            self->mColor.b = self->mTargetB;
+            self->mState = 4;
+        }
+        fn_80128C58(self->mAlpha);
+        *(u32*)&color = packColor(self->mColor.r, self->mColor.g, self->mColor.b, self->mColor.a);
+        fn_8013A884(&color);
+        break;
+    }
+    case 2: {
+        GXColor color;
+
+        self->mAlpha += 4;
+        if (self->mAlpha >= self->mTargetAlpha) {
+            self->mAlpha = self->mTargetAlpha;
+            self->mState = 4;
+            if (self->unk_0x244 == 0x10 && !fn_802D800C(fn_802D6A9C(), self->unk_0x240)) {
+                fn_80458FF0(lbl_8053AF80, 0x01000021, 0, 0);
+            }
+        }
+        fn_80128C58(self->mAlpha);
+        *(u32*)&color = packColor(self->mColor.r, self->mColor.g, self->mColor.b, self->mColor.a);
+        fn_8013A884(&color);
+        break;
+    }
+    case 3:
+    default: {
+        GXColor color;
+
+        fn_80128C58(self->mAlpha);
+        *(u32*)&color = packColor(self->mColor.r, self->mColor.g, self->mColor.b, self->mColor.a);
+        fn_8013A884(&color);
+        break;
+    }
+    case 5: {
+        GXColor color;
+
+        if (self->mParams >> 27 == 0 || self->unk_vt34()) {
+            self->mState = 2;
+        }
+        fn_80128C58(self->mAlpha);
+        *(u32*)&color = packColor(self->mColor.r, self->mColor.g, self->mColor.b, self->mColor.a);
+        fn_8013A884(&color);
+        break;
+    }
+    }
+}
+#pragma cplusplus reset

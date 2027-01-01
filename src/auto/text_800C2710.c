@@ -5665,7 +5665,7 @@ HandlerTable* fn_800CCC54(HandlerTable* self, s16 shouldDelete) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CCCB0(J3DModelLoader* self, const J3DVertexBlock* block) {
+extern "C" void fn_800CCCB0(J3DModelLoader* __restrict const self, const J3DVertexBlock* __restrict const block) {
     J3DVertexData& vertexData = *J3DModelData_getVertexData(self->mpModelData);
 
     vertexData.mVtxAttrFmtList = fn_800CE204(block, block->mVtxAttrFmtListOffset);

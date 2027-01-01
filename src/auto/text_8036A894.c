@@ -69,9 +69,6 @@ typedef struct UnkStruct_8053AB10 {
 } UnkStruct_8053AB10;
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_80542C58; /* 1.0f */
-extern const f32 lbl_80542C6C; /* 0.0f */
-extern const f32 lbl_80542CC0; /* 96.0f */
 
 void fn_80046CFC(Mtx m, f32 x, f32 y, f32 z); /* PSMTXTrans */
 void fn_802F745C(void* arg0, const Vec3f* pos, void* texture, UnkDrawParams* params); /* draws a texture at pos */

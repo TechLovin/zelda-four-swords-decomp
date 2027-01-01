@@ -96,6 +96,10 @@ static inline const UnkBox* getLayerBox(s32 layer) {
     }
 }
 
+static inline void UnkActor_setFlags(UnkActor* self, u32 flags) {
+    self->mFlags |= flags;
+}
+
 static inline void setFlag(s32 flag) {
     if (flag != 0) {
         fn_802D8050(fn_802D6A9C(), flag, TRUE, 0xFF);
@@ -113,4 +117,94 @@ static inline u8 isEmitterState(s32 state) {
             break;
     }
     return result;
+}
+
+void fn_80219AFC(UnkActor* self, s32 state) {
+    if (!isEmitterState(self->mState) && isEmitterState(state)) {
+        fn_8021B5C4(self);
+    } else if (isEmitterState(self->mState) && !isEmitterState(state)) {
+        fn_8021B5A0(self);
+    }
+
+    switch (self->mState) {
+        case 5:
+            fn_8021ABC0(&self->unk_0x2C8);
+            break;
+        case 7:
+        case 9:
+            setFlag(self->unk_0x2B0);
+            if (self->mFlags & 0x10000) {
+                fn_8043A0E8(1);
+            }
+            if (self->mFlags & 0x8000) {
+                fn_8043A608(lbl_8053AED0);
+                self->mFlags &= ~0x8000;
+            }
+            break;
+    }
+
+    switch (state) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            break;
+        case 4: {
+            Vec2f pos;
+            const UnkBox* box;
+            s16 angle;
+
+            self->unk_0x258 = lbl_8053FC94;
+            box = getLayerBox(self->mLayer);
+            angle = -0x5556;
+            if (self->mFlags & 0x2000) {
+                angle = 0x5556;
+            }
+            fn_801CBB98(box, &self->unk_0x024, angle, &pos, lbl_8053FC98);
+            Vec3f_set(&self->mPos, pos.x, pos.y, lbl_8053FC90);
+            break;
+        }
+        case 5:
+            self->unk_0x258 = lbl_8053FC5C;
+            fn_801D22DC(&self->mAnim, 2, 0, 0);
+            break;
+        case 6:
+        case 8:
+            self->unk_0x258 = lbl_8053FC5C;
+            break;
+        case 7:
+        case 9:
+            self->unk_0x258 = lbl_8053FC5C;
+            fn_801F0E34(self, 0x4006C, 0);
+            break;
+        case 10:
+            self->unk_0x258 = lbl_8053FC5C;
+            self->unk_0x2C8.unk_0xC = 1;
+            break;
+        case 11:
+            self->unk_0x258 = lbl_8053FC5C;
+            fn_801D22DC(&self->mAnim, 3, 0, 0);
+            break;
+        case 12: {
+            const UnkBox* box;
+            s16 angle;
+
+            self->unk_0x258 = lbl_8053FC94;
+            fn_801D22DC(&self->mAnim, 1, 0, 0);
+            box = getLayerBox(self->mLayer);
+            if (self->mFlags & 0x10000) {
+                self->mFlags |= 0x2000;
+                angle = -0x3556;
+            } else if (self->mFlags & 0x2000) {
+                angle = -0x2AAA;
+            } else {
+                angle = 0x2AAA;
+            }
+            fn_801CBB98(box, &self->unk_0x024, angle, &self->unk_0x2BC, lbl_8053FC98);
+            break;
+        }
+    }
+
+    self->mStateTimer = 0;
+    self->mState = state;
 }

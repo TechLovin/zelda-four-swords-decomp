@@ -1827,28 +1827,29 @@ void fn_800E6314(OSAlarm* alarm, OSContext* context) {
 #pragma use_lmw_stmw on
 #pragma readonly_strings on
 extern "C" void fn_800E633C(void) {
-    u32 xfTop0, xfBot0, r0Rdy0, suRdy0;
-    u32 xfTop1, xfBot1, r0Rdy1, suRdy1;
-    u8 readIdle, cmdIdle, unused;
+    u32 xfTop0, xfBot0, suRdy0, r0Rdy0;
+    u32 xfTop1, xfBot1, suRdy1, r0Rdy1;
+    u32 xfTopD, xfBotD, suRdyD, r0RdyD;
+    u8 readIdle, cmdIdle, junk;
 
-    fn_80060AC4(&xfBot0, &xfTop0, &suRdy0, &r0Rdy0);
-    fn_80060AC4(&xfBot1, &xfTop1, &suRdy1, &r0Rdy1);
+    fn_80060AC4(&xfBot0, &xfTop0, &r0Rdy0, &suRdy0);
+    fn_80060AC4(&xfBot1, &xfTop1, &r0Rdy1, &suRdy1);
 
-    u8 xfTopIdle = (xfTop1 - xfTop0) == 0 ? TRUE : FALSE;
-    u8 xfBotIdle = (xfBot1 - xfBot0) == 0 ? TRUE : FALSE;
-    u8 r0Busy = (r0Rdy1 - r0Rdy0) > 0 ? TRUE : FALSE;
-    u8 suBusy = (suRdy1 - suRdy0) > 0 ? TRUE : FALSE;
+    xfTopD = (xfTop1 - xfTop0) == 0;
+    xfBotD = (xfBot1 - xfBot0) == 0;
+    suRdyD = (suRdy1 - suRdy0) > 0;
+    r0RdyD = (r0Rdy1 - r0Rdy0) > 0;
 
-    fn_8005A144(&unused, &unused, &readIdle, &cmdIdle, &unused);
-    OSReport("GP status %d%d%d%d%d%d --> ", readIdle, cmdIdle, xfTopIdle, xfBotIdle, r0Busy, suBusy);
+    fn_8005A144(&junk, &junk, &readIdle, &cmdIdle, &junk);
+    OSReport("GP status %d%d%d%d%d%d --> ", readIdle, cmdIdle, xfTopD, xfBotD, suRdyD, r0RdyD);
 
-    if (!xfBotIdle && r0Busy) {
+    if (!xfBotD && suRdyD) {
         OSReport("GP hang due to XF stall bug.\n");
-    } else if (!xfTopIdle && xfBotIdle && r0Busy) {
+    } else if (!xfTopD && xfBotD && suRdyD) {
         OSReport("GP hang due to unterminated primitive.\n");
-    } else if (!cmdIdle && xfTopIdle && xfBotIdle && r0Busy) {
+    } else if (!cmdIdle && xfTopD && xfBotD && suRdyD) {
         OSReport("GP hang due to illegal instruction.\n");
-    } else if (readIdle && cmdIdle && xfTopIdle && xfBotIdle && r0Busy && suBusy) {
+    } else if (readIdle && cmdIdle && xfTopD && xfBotD && suRdyD && r0RdyD) {
         OSReport("GP appears to be not hung (waiting for input).\n");
     } else {
         OSReport("GP is in unknown state.\n");

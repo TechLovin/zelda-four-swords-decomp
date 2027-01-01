@@ -378,9 +378,8 @@ typedef struct J3DColorChan {
                                        lbl_8053BBD8.mDiffuseFn, lbl_8053BBD8.mAttnFn);
     }
     J3DColorChan(const J3DColorChanInfo& info) {
-        u32 ambSrc = info.mAmbSrc == 0xFF ? 0 : info.mAmbSrc;
-        mColorChanID =
-            calcColorChanID(info.mEnable, info.mMatSrc, info.mLightMask, ambSrc, info.mDiffuseFn, info.mAttnFn);
+        mColorChanID = calcColorChanID(info.mEnable, info.mMatSrc, info.mLightMask,
+                                       info.mAmbSrc == 0xFF ? 0 : info.mAmbSrc, info.mDiffuseFn, info.mAttnFn);
     }
 
     /* 0x0 */ u16 mColorChanID;

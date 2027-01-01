@@ -38,7 +38,7 @@ static inline f32 cosShort(s16 angle) {
 }
 
 /* Moves along a line, returns true at its end */
-static inline bool moveStraight(UnkStruct_80209640* self, bool toRight) {
+static inline bool moveStraight(UnkStruct_80209640* self, u8 toRight) {
     bool done = false;
 
     if (toRight) {

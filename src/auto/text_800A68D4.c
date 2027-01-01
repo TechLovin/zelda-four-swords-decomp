@@ -2745,12 +2745,13 @@ extern "C" bool fn_800A9AE0(J2DTevBlock4* self, u32 index, const ResTIMG* img, J
 
     u8 tlutName = 0;
     if (img->indexTexture != 0 && palette == NULL) {
+        JUTTexture* other;
         u8 usedTluts = 0;
         for (int i = 0; i < 3; i++) {
-            if (self->mTexture[i] != NULL && self->mTexture[i]->getTexInfo() != NULL &&
-                self->mTexture[i]->getTexInfo()->indexTexture != 0) {
+            other = self->mTexture[i];
+            if (other != NULL && other->getTexInfo() != NULL && other->getTexInfo()->indexTexture != 0) {
                 s32 base = 0;
-                s32 otherTlut = self->mTexture[i]->mTlutName;
+                s32 otherTlut = other->mTlutName;
                 if (otherTlut >= 0x10) {
                     base = 0x10;
                 }
@@ -3680,9 +3681,9 @@ extern "C" void fn_800AD924(J2DTevBlock16* self) {
                     self->mTevStage[i].getColorD());
         fn_8005EAB0(i, self->mTevStage[i].getAlphaA(), self->mTevStage[i].getAlphaB(), self->mTevStage[i].getAlphaC(),
                     self->mTevStage[i].getAlphaD());
-        fn_8005EAF4(i, J2DTevStage_getCOp(self->mTevStage[i]), self->mTevStage[i].getCBias(), self->mTevStage[i].getCScale(),
-                    J2DTevStage_getCClamp(self->mTevStage[i]), J2DTevStage_getCReg(self->mTevStage[i]));
-        fn_8005EB5C(i, J2DTevStage_getAOp(self->mTevStage[i]), self->mTevStage[i].getABias(), self->mTevStage[i].getAScale(),
+        fn_8005EAF4(i, self->mTevStage[i].getCOp(), self->mTevStage[i].getCBias(), self->mTevStage[i].getCScale(),
+                    self->mTevStage[i].getCClamp(), self->mTevStage[i].getCReg());
+        fn_8005EB5C(i, self->mTevStage[i].getAOp(), self->mTevStage[i].getABias(), self->mTevStage[i].getAScale(),
                     self->mTevStage[i].getAClamp(), self->mTevStage[i].getAReg());
         fn_8005ED30(i, self->mTevKColorSel[i] != 0xFF ? (GXTevKColorSel)self->mTevKColorSel[i] : GX_TEV_KCSEL_1);
         fn_8005ED8C(i, self->mTevKAlphaSel[i] != 0xFF ? (GXTevKAlphaSel)self->mTevKAlphaSel[i] : GX_TEV_KASEL_1);

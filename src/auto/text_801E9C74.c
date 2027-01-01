@@ -89,8 +89,12 @@ static inline void drawListShadows(const UnkList_801EA75C* list) {
     }
 }
 
-static inline UnkActor* getEntryActor(const UnkList_801EA75C* list, s32 i) {
-    return list->entries[i].actor;
+static inline void drawEntries(const UnkEntry_801EA75C* entries, s32 count) {
+    for (s32 i = 0; i < count; i++) {
+        if (entries[i].actor != NULL) {
+            fn_801E801C(entries[i].actor);
+        }
+    }
 }
 
 static inline void drawActorById(s32 id) {
@@ -99,6 +103,23 @@ static inline void drawActorById(s32 id) {
         if (actor != NULL) {
             fn_801E6DE8(actor);
         }
+    }
+}
+
+static inline void drawActors(const s32* ids, s32 count) {
+    for (s32 i = 0; i < count; i++) {
+        drawActorById(ids[i]);
+    }
+}
+
+static inline void drawList(const UnkList_801EA75C* list) {
+    for (s32 i = 0; i < list->count; i++) {
+        if (list->entries[i].actor != NULL) {
+            fn_801E801C(list->entries[i].actor);
+        }
+    }
+    for (s32 i = 0; i < list->mActorIdCount; i++) {
+        drawActorById(list->mActorIds[i]);
     }
 }
 #pragma cplusplus reset

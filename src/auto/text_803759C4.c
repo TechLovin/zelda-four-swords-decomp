@@ -176,7 +176,7 @@ extern "C" void fn_803759C4(UnkActor* self) {
                     self->mIsOn ^= 1;
                     self->mArrowId = id;
                     if (self->mKind >= 3) {
-                        fn_802D78B4(fn_802D6A9C(), self->mSwitch, self->mIsOn);
+                        fn_802D78B4(fn_802D6A9C(), self->mSwitch, self->isOn());
                     }
                     if (self->mKind == 0 || self->mKind == 4) {
                         turnOn(self);
@@ -188,7 +188,7 @@ extern "C" void fn_803759C4(UnkActor* self) {
                         } else {
                             self->mTimer = 25;
                         }
-                        if (self->mIsOn == 0) {
+                        if (!self->isOn()) {
                             turnOff(self);
                         } else {
                             turnOn(self);
@@ -213,7 +213,7 @@ extern "C" void fn_803759C4(UnkActor* self) {
         break;
     }
 
-    if (self->mIsOn == 1) {
+    if (self->isOn() == 1) {
         if (self->mEmitter == NULL) {
             self->mEmitter = fn_8013CC50(self->mLayer, &self->mPos, 0x182, 0, 0, NULL, NULL, 1, lbl_80542F20);
         }

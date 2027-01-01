@@ -60,7 +60,7 @@ static inline BOOL isLineFlagSet(UnkStruct_8039A510* self, s32 line) {
     return FALSE;
 }
 
-static inline s8 getIconLine(UnkStruct_8039A510* self, s32 icon) {
+static inline u8 getIconLine(UnkStruct_8039A510* self, s32 icon) {
     return self->unk_0x1EE[icon];
 }
 

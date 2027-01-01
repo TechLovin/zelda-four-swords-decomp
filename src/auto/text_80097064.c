@@ -3744,6 +3744,42 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                        
 void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevColorOp */
 void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevAlphaOp */
 void fn_8005EBC4(s32 reg, GXColor color);                                       /* GXSetTevColor */
+
+static inline void J2DWindow_setTevMode(JUTTexture* texture, const JUTColor& black, const JUTColor& white) {
+    if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
+        fn_8005EF80(0, 0, 0, 4);
+        fn_8005EA6C(0, 0xF, 8, 0xA, 0xF);
+        if (texture->getTransparency()) {
+            fn_8005EAB0(0, 7, 4, 5, 7);
+        } else {
+            fn_8005EBC4(3, JUTColor(0xFFFFFFFF));
+            fn_8005EAB0(0, 7, 3, 5, 7);
+        }
+        fn_8005EAF4(0, 0, 0, 0, 1, 0);
+        fn_8005EB5C(0, 0, 0, 0, 1, 0);
+        fn_8005F11C(1);
+    } else {
+        fn_8005EF80(0, 0, 0, 0xFF);
+        fn_8005EBC4(1, black);
+        fn_8005EBC4(2, white);
+        fn_8005EA6C(0, 2, 4, 8, 0xF);
+        if (texture->getTransparency()) {
+            fn_8005EAB0(0, 1, 2, 4, 7);
+        } else {
+            fn_8005EBC4(3, JUTColor(0xFFFFFFFF));
+            fn_8005EAB0(0, 1, 2, 3, 7);
+        }
+        fn_8005EAF4(0, 0, 0, 0, 1, 0);
+        fn_8005EB5C(0, 0, 0, 0, 1, 0);
+        fn_8005EF80(1, 0xFF, 0xFF, 4);
+        fn_8005EA6C(1, 0xF, 0, 0xA, 0xF);
+        fn_8005EAB0(1, 7, 0, 5, 7);
+        fn_8005EAF4(1, 0, 0, 0, 1, 0);
+        fn_8005EB5C(1, 0, 0, 0, 1, 0);
+        fn_8005F11C(2);
+    }
+}
+
 void fn_800A1938(void *arg1, u32 *arg2, u32 *arg3) {
     M2C_UNK fn_8005EA6C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_8005EAB0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);

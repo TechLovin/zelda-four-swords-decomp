@@ -124,14 +124,13 @@ static inline void shuffle(s32* order, s32 count) {
     if (count >= 2) {
         s32 remaining = count;
 
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i < count; i++, remaining--) {
             s32 index = fn_801CD664(remaining);
 
-            order[i] = values[index];
-            for (int j = index; j < remaining - 1; j++) {
-                values[j] = values[j + 1];
+            *order++ = values[index];
+            for (; index < remaining - 1; index++) {
+                values[index] = values[index + 1];
             }
-            remaining--;
         }
     }
 }
@@ -139,4 +138,90 @@ static inline void shuffle(s32* order, s32 count) {
 static inline void fadeOut() {
     fn_80119998(fn_80119DD0(), 120, 0, 2, 0, 0, 0, 0);
     fn_80458F9C(lbl_8053AF80, 60);
+}
+
+void fn_801ECB08(UnkActor* self, u32 state) {
+    switch (state) {
+        case 0:
+            self->mPlayer = -1;
+            self->unk_0x2B4 = 0;
+            self->unk_0x230 &= ~0x2000;
+            break;
+        case 1:
+        case 2:
+            self->mDirection = fn_801D0020(self, (const Vec2f*)&self->mPos, self->mPlayer, FALSE);
+            break;
+        case 6:
+            fadeOut();
+            break;
+        case 7: {
+            setSwitch(self->mSwitchId, TRUE);
+            for (int i = 0; i < self->mPlayerCount; i++) {
+                if (fn_80236B50(i)) {
+                    fn_8023764C(i, 4);
+                }
+            }
+            fn_8022B064();
+
+            const UnkBox* box = getLayerBox(self->mLayer);
+            s32 order[4];
+            shuffle(order, self->mPlayerCount);
+            for (int i = 0; i < 4; i++) {
+                Vec3f pos;
+
+                pos.y = 16.0f * (3.5f + order[getLeader(i)]) + box->top;
+                pos.x = 72.0f + box->left;
+                pos.z = 0.0f;
+                fn_80230498(i, &pos, 0x356, 0xFF, -0x80, -0x80, 1);
+                fn_80230BF4(i, 0);
+            }
+            self->mDirection = 2;
+            fn_802160F4(&self->mResults);
+            break;
+        }
+        case 9:
+            fn_801ED968(&self->mTimer);
+            break;
+        case 10:
+            fn_80230534(0);
+            fn_801F0D20(self, 0x3A);
+            fn_80458FF0(lbl_8053AF80, 0x1000007, 1, 0);
+            fn_8021600C(&self->mResults);
+            break;
+        case 11: {
+            s32 winner = fn_80215E58(&self->mResults, 0);
+
+            if (winner >= 0) {
+                self->mPlayer = winner;
+            }
+            break;
+        }
+        case 12:
+            fadeOut();
+            break;
+        case 13:
+            setSwitch(self->mSwitchId, FALSE);
+            fn_8022AF78();
+            for (int i = 0; i < 4; i++) {
+                Vec3f pos;
+
+                pos.y = 32.0f + self->mPos.y;
+                pos.x = 16.0f * getLeader(i) + self->mPos.x;
+                pos.z = 0.0f;
+                fn_80230498(i, &pos, 0x3F, 0xFF, -0x80, -0x80, 1);
+                fn_80230BF4(i, 3);
+            }
+            fn_80138B7C(lbl_8053AAF8);
+            break;
+        case 3:
+        case 4:
+        case 5:
+        case 8:
+        case 14:
+        case 15:
+        case 16:
+            break;
+    }
+    self->unk_0x24C = 0;
+    self->mState = state;
 }

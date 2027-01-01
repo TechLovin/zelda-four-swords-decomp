@@ -5473,7 +5473,6 @@ extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent,
     }
     return self;
 }
-#pragma always_inline reset
 extern "C" J2DPictureEx* fn_800B1CFC(J2DPictureEx* self, s16 flag) {
     if (self != 0) {
         *(void***)self = lbl_8049A0A8;

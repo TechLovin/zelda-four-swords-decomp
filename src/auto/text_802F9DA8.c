@@ -76,35 +76,8 @@ static inline void writeColor(u8* dst, u16 color) {
     dst[1] = color;
 }
 
-/* Little-endian BGR555 to opaque RGB5A3 */
-static inline u16 convertColor(const u8* src) {
-    u16 color = src[0] | (src[1] << 8);
-
-    return ((color & 0x1F) << 10) | (color & 0x3E0) | ((color >> 10) & 0x1F) | 0x8000;
-}
-
-/* The first color of each palette of 16 is transparent; returns the very first one */
-static inline u16 convertPalettes(const u8* src, u8* dst, u32 size) {
-    u16 color;
-    u16 firstColor;
-
-    for (s32 i = 0; i < size; i += 2) {
-        if (i != 0 && (i & 0x1F) == 0) {
-            color = 0;
-        } else {
-            color = src[i] | (src[i + 1] << 8);
-            color = ((color & 0x1F) << 10) | (color & 0x3E0) | ((color >> 10) & 0x1F) | 0x8000;
-            if (i == 0) {
-                firstColor = color;
-                color = 0;
-            }
-        }
-        writeColor(&dst[i], color);
-    }
-    return firstColor;
-}
-
-/* The first color of each palette of 16 is transparent; returns the original very first color */
+/* Little-endian BGR555 to opaque RGB5A3; the first color of each palette of 16 is transparent.
+   Returns what the very first color was before that. */
 static inline u16 convertPalettes(const u8* src, s32 offset, u8* dst, u32 size) {
     u16 color;
     u16 firstColor;

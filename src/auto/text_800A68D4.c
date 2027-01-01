@@ -1448,7 +1448,10 @@ typedef struct J2DAnmTexPattern {
 
 /* Key tables of one TEV register's four components, and the register they animate */
 typedef struct J2DAnmTevRegKeyTable {
-    /* 0x00 */ u16 mComponentTable[4][3];
+    /* 0x00 */ J3DAnmKeyTableBase mRInfo;
+    /* 0x06 */ J3DAnmKeyTableBase mGInfo;
+    /* 0x0C */ J3DAnmKeyTableBase mBInfo;
+    /* 0x12 */ J3DAnmKeyTableBase mAInfo;
     /* 0x18 */ u8 mRegID;
     /* 0x1A */ u16 unk_0x1A;
 } J2DAnmTevRegKeyTable; // size 0x1C
@@ -4950,8 +4953,8 @@ extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* 
     }
 }
 
-extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent, JSURandomInputStream* stream, u32 flags,
-                                     J2DMaterial* materials) {
+extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* const self, struct J2DPane* parent, JSURandomInputStream* stream,
+                                     u32 flags, J2DMaterial* materials) {
     fn_80097064(self);
     *(void***)self = lbl_8049A0A8;
     self->unk_0x19C = 0;
@@ -4973,7 +4976,7 @@ extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent,
     fn_80086AF8(stream, &info, sizeof(info));
     self->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
     self->mMaterialIndex = info.mMaterialIndex;
-    for (s32 i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         self->mVtxColorIndex[i] = info.mVtxColorIndex[i];
         self->mTexCoord[i] = info.mTexCoord[i];
         self->mCornerColor[i] = JUTColor(info.mCornerColor[i]);
@@ -4988,11 +4991,11 @@ extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent,
     self->unk_0x198 = 0;
     self->mAlpha = 0xFF;
     self->unkVirtual_0x58();
-    for (s32 i = 0; i < 4; i++) {
-        self->mBlendColorRatio[i] = 1.0f;
-        self->mBlendAlphaRatio[i] = 1.0f;
-    }
-    for (s32 i = 0; i < 4; i++) {
+    self->mBlendColorRatio[0] = self->mBlendAlphaRatio[0] = 1.0f;
+    self->mBlendColorRatio[1] = self->mBlendAlphaRatio[1] = 1.0f;
+    self->mBlendColorRatio[2] = self->mBlendAlphaRatio[2] = 1.0f;
+    self->mBlendColorRatio[3] = self->mBlendAlphaRatio[3] = 1.0f;
+    for (int i = 0; i < 4; i++) {
         self->mBlendColorRatioEx[i] = 1.0f;
         self->mBlendAlphaRatioEx[i] = 1.0f;
     }

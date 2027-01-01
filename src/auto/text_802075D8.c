@@ -67,6 +67,10 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
+static inline f32 lengthSquared(f32 x, f32 y) {
+    return x * x + y * y;
+}
+
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
@@ -174,8 +178,9 @@ extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
         player = self->unk_0x2B0[index].unk_0x8;
         if (player >= 0 && player < 4 && isPlayerOnLayer(player, self->mLayer) &&
             self->unkVirtual_0x4C(self->mLayer, &pos)) {
-            actor = fn_801F666C(fn_801F856C(), rupeeId);
-            if (actor != NULL) {
+            UnkTarget_802075D8* rupee = getActor(rupeeId);
+
+            if (rupee != NULL) {
                 Vec2f delta;
                 f32 lengthSq;
 
@@ -191,8 +196,8 @@ extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
                 delta.y *= lbl_8053F8DC;
                 velocity.x = delta.x;
                 velocity.y = delta.y;
-                velocity.z = actor->mVelocity.z;
-                Vec3f_copy(&actor->mVelocity, &velocity);
+                velocity.z = rupee->mVelocity.z;
+                Vec3f_copy(&rupee->mVelocity, &velocity);
             }
         }
     }

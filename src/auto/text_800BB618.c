@@ -648,11 +648,13 @@ J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 shouldDelete) {
     return self;
 }
 
+#pragma auto_inline off /* J3DVertex: J3DPacket, a separate file, calls this */
 void fn_800BB774(const J3DVertexBuffer* self) {
     J3DSys_setVtxPos(&lbl_80536C50, self->mCurrentVtxPos);
     J3DSys_setVtxNrm(&lbl_80536C50, self->mCurrentVtxNrm);
     J3DSys_setVtxCol(&lbl_80536C50, self->mCurrentVtxCol);
 }
+#pragma auto_inline reset
 
 void fn_800BB798(J3DDrawMtxData* self) {
     self->mEntryNum = 0;
@@ -1150,6 +1152,33 @@ s32 fn_800BC9C4(void) {
 s32 fn_800BC9CC(void) {
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800BC9D4(J3DShapePacket* self) {
+    if (!(self->base.mFlags & 0x10) && self->mpShape != NULL) {
+        J3DShapePacket_prepareDraw(self);
+        if (self->base.mpDisplayListObj != NULL) {
+            fn_800BC2DC(self->base.mpDisplayListObj);
+        }
+        self->mpShape->draw();
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_800BCB84(J3DShapePacket* self) {
+    if (!(self->base.mFlags & J3DPktFlag_Hidden) && self->mpShape != 0) {
+        J3DShapePacket_prepareDraw(self);
+        if (self->base.mpTexMtxObj != 0) {
+            lbl_8053AA20 = self->mpShape->mMaterial->mTexGenBlock;
+            lbl_8053AA24 = self->base.mpTexMtxObj;
+        } else {
+            lbl_8053AA20 = 0;
+        }
+        self->mpShape->drawFast();
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" int fn_800BCD1C(J3DMatPacket* self, J3DDrawBuffer* buffer) {

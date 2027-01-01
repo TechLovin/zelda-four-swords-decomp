@@ -89,6 +89,10 @@ static inline void Vec2f_set(UnkVec2* vec, f32 x, f32 y) {
     vec->y = y;
 }
 
+static inline void Vec2f_setOffset(UnkVec2* vec, const Vec3f* pos, f32 offset) {
+    Vec2f_set(vec, offset + pos->x, offset + pos->y);
+}
+
 #pragma cplusplus on
 extern "C" void fn_802BE9E0(UnkActor* self) {
     UnkRect rect;

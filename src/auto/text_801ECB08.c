@@ -140,60 +140,6 @@ static inline void shuffleOrder(s32 count, s32* order) {
     }
 }
 
-/* lines the players up at the start */
-static inline void placeAtStart(const UnkBox* box, const s32* order) {
-    for (int i = 0; i < 4; i++) {
-        Vec3f pos;
-
-        pos.y = 16.0f * (3.5f + order[getLeader(i)]) + box->top;
-        pos.x = 72.0f + box->left;
-        pos.z = 0.0f;
-        fn_80230498(i, &pos, 0x356, 0xFF, -0x80, -0x80, 1);
-        fn_80230BF4(i, 0);
-    }
-}
-
-/* lines the players up at the start in a random order */
-static inline void UnkActor_startRace(UnkActor* self) {
-    s32 values[4];
-    s32 order[4];
-    Vec3f pos;
-    s32* next;
-    s32 count;
-    const UnkBox* box;
-    int i;
-
-    box = getLayerBox(self->mLayer);
-    count = self->mPlayerCount;
-    for (int j = 0; j < 4; j++) {
-        order[j] = j;
-        values[j] = j;
-    }
-    next = order;
-    if (count >= 2) {
-        if (count > 1) {
-            s32 remaining = count;
-
-            for (int j = 0; j < count; j++) {
-                s32 index = fn_801CD664(remaining);
-
-                *next++ = values[index];
-                for (; index < remaining - 1; index++) {
-                    values[index] = values[index + 1];
-                }
-                remaining--;
-            }
-        }
-    }
-    for (i = 0; i < 4; i++) {
-        pos.y = 16.0f * (3.5f + order[getLeader(i)]) + box->top;
-        pos.x = 72.0f + box->left;
-        pos.z = 0.0f;
-        fn_80230498(i, &pos, 0x356, 0xFF, -0x80, -0x80, 1);
-        fn_80230BF4(i, 0);
-    }
-}
-
 /* puts the players side by side in front of the actor */
 static inline void UnkActor_gatherPlayers(UnkActor* self) {
     for (int i = 0; i < 4; i++) {

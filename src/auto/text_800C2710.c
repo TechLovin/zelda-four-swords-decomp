@@ -365,10 +365,25 @@ typedef struct J3DTevBlock4 {
     /* 0x90 */ u32 mTevRegOffset;
 } J3DTevBlock4;
 
+#pragma cplusplus on
+struct J3DTevBlockNull;
+extern "C" void* fn_80084370(u32 size);             /* operator new */
+extern "C" u8 lbl_8049B930[];                       /* J3DTevBlock vtable */
+extern "C" u8 lbl_8049AAB4[];                       /* J3DTevBlockNull vtable */
+extern "C" void fn_800D36E0(J3DTevBlockNull* self); /* J3DTevBlockNull::initialize */
+
 typedef struct J3DTevBlockNull {
+    J3DTevBlockNull() {
+        vtable = lbl_8049B930; /* the base class' constructor */
+        vtable = lbl_8049AAB4;
+        fn_800D36E0(this);
+    }
+    void* operator new(u32 size) { return fn_80084370(size); }
+
     /* 0x0 */ void* vtable;
     /* 0x4 */ u32 mTexNoOffset;
 } J3DTevBlockNull;
+#pragma cplusplus reset
 
 typedef struct J3DTevBlock1 {
     /* 0x0 */ void* vtable;
@@ -3722,6 +3737,88 @@ extern "C" void fn_800C5B44(const J3DAnmColorFull* __restrict self, u16 idx, GXC
         }
     }
 }
+
+void fn_800C5D58(const J3DAnmColorKey* self, u16 index, GXColor* color) {
+    J3DAnmColorKeyTable* info = &((J3DAnmColorKeyTable*)self->mAnmTable)[index];
+    f32 value;
+
+    switch (info->mRInfo.mMaxFrame) {
+    case 0:
+        color->r = 0;
+        break;
+    case 1:
+        color->r = self->mColorR[info->mRInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mRInfo, &self->mColorR[info->mRInfo.mOffset], self->base.base.mFrame);
+        if (value < 0.0f) {
+            color->r = 0;
+        } else if (value > 255.0f) {
+            color->r = 255;
+        } else {
+            color->r = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mGInfo.mMaxFrame) {
+    case 0:
+        color->g = 0;
+        break;
+    case 1:
+        color->g = self->mColorG[info->mGInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mGInfo, &self->mColorG[info->mGInfo.mOffset], self->base.base.mFrame);
+        if (value < 0.0f) {
+            color->g = 0;
+        } else if (value > 255.0f) {
+            color->g = 255;
+        } else {
+            color->g = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mBInfo.mMaxFrame) {
+    case 0:
+        color->b = 0;
+        break;
+    case 1:
+        color->b = self->mColorB[info->mBInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mBInfo, &self->mColorB[info->mBInfo.mOffset], self->base.base.mFrame);
+        if (value < 0.0f) {
+            color->b = 0;
+        } else if (value > 255.0f) {
+            color->b = 255;
+        } else {
+            color->b = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mAInfo.mMaxFrame) {
+    case 0:
+        color->a = 0;
+        break;
+    case 1:
+        color->a = self->mColorA[info->mAInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mAInfo, &self->mColorA[info->mAInfo.mOffset], self->base.base.mFrame);
+        if (value < 0.0f) {
+            color->a = 0;
+        } else if (value > 255.0f) {
+            color->a = 255;
+        } else {
+            color->a = (u8)value;
+        }
+        break;
+    }
+}
+
 #pragma cplusplus reset
 
 J3DAnmTevRegKey* fn_800C6024(J3DAnmTevRegKey* self) {

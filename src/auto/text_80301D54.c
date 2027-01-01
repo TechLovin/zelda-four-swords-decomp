@@ -12,8 +12,8 @@ s32 fn_8022EA0C(s32 player);
 s32 fn_8022F340(s32 index);
 s32 fn_8023ECF0(s32 index);
 u8 fn_8023ED8C(s32 index);
-#pragma cplusplus on
-extern "C" void fn_80301D54(s32 player) {
+
+void fn_80301D54(s32 player) {
     s32 index = fn_8022F340(player);
 
     if (lbl_8053ACF0[index] == 0) {
@@ -32,4 +32,3 @@ extern "C" void fn_80301D54(s32 player) {
         }
     }
 }
-#pragma cplusplus reset

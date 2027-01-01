@@ -72,8 +72,8 @@ static inline void setState(UnkActor801A3944* actor, s32 state) {
 }
 
 void fn_801A3610(UnkActor801A3944* actor) {
-    s32 count;
     s32 i;
+    s32 count;
     u32 tag;
     u32 id;
     s32 index;
@@ -88,7 +88,7 @@ void fn_801A3610(UnkActor801A3944* actor) {
                 if (actor->unk_0x244[i] == -1) {
                     tag = actor->mResTag;
                     id = actor->mResId;
-                    if (tag == 0) {
+                    if (actor->mResTag == 0) {
                         index = lbl_8053E5B0 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
                         tag = lbl_804A2C80[index];
                         id = lbl_804A2C80[index + 1];
@@ -113,8 +113,7 @@ void fn_801A3610(UnkActor801A3944* actor) {
             if (actor->unk_0x280 != 0) {
                 break;
             }
-            count = 0;
-            for (i = 0; i < actor->unk_0x240; i++) {
+            for (i = 0, count = 0; i < actor->unk_0x240; i++) {
                 if (fn_801F666C(fn_801F856C(), actor->unk_0x244[i]) == NULL) {
                     actor->unk_0x244[i] = -1;
                     if (actor->unk_0x23C == 0) {

@@ -10584,10 +10584,6 @@ static inline void GXXfVtxSpecs(void) {
     __GXData->bpSent = 1;
 }
 
-static inline void SetVcdAttr(s32 attr, s32 type) {
-    SET_VCD_ATTR(attr, type);
-}
-
 OSThread* fn_8005A44C(void) {
     return lbl_8053A6D0;
 }
@@ -14248,10 +14244,10 @@ s32 fn_8006270C(TRKBuffer* buffer) {
 s32 fn_80062948(TRKBuffer* buffer) {
     u8 tempBuffer[0x820] __attribute__((aligned(32)));
     CommandReply reply;
-    u8 options;
     s32 error;
     s32 replyError;
     u32 length;
+    s32 options;
     u16 dataLength;
     u32 start;
 

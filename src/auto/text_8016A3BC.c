@@ -212,16 +212,16 @@ extern "C" void fn_8016A3BC(JKRArchive* archive, const char* modelName, const ch
         }
 
         if (srtName0 != 0) {
-            fn_800BB5EC(&lbl_80536C50, fn_800DFB04(&modelData->mMaterialTable, *srtAnm0));
+            fn_800BB5EC(&lbl_80536C50, modelData->entryTexMtxAnimator(*srtAnm0));
         }
         if (srtName1 != 0) {
-            fn_800BB5EC(&lbl_80536C50, fn_800DFB04(&modelData->mMaterialTable, *srtAnm1));
+            fn_800BB5EC(&lbl_80536C50, modelData->entryTexMtxAnimator(*srtAnm1));
         }
         if (regName0 != 0) {
-            fn_800BB5EC(&lbl_80536C50, fn_800DFD94(&modelData->mMaterialTable, *regAnm0));
+            fn_800BB5EC(&lbl_80536C50, modelData->entryTevRegAnimator(*regAnm0));
         }
         if (regName1 != 0) {
-            fn_800BB5EC(&lbl_80536C50, fn_800DFD94(&modelData->mMaterialTable, *regAnm1));
+            fn_800BB5EC(&lbl_80536C50, modelData->entryTevRegAnimator(*regAnm1));
         }
 
         *model = new (heap, 0) J3DModel(modelData, 0, 1);

@@ -25,6 +25,11 @@ typedef struct UnkEmitter {
     /* 0xF4 */ u32 mStatus;
 } UnkEmitter;
 
+static inline void becomeInvalidEmitter(UnkEmitter* emitter) {
+    emitter->mStatus |= 1;
+    emitter->mMaxFrame = 1;
+}
+
 typedef struct UnkStruct_8018D9D4 {
     /* 0x000 */ void* vtable;
     /* 0x004 */ s32 mLayer;

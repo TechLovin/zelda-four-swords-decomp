@@ -92,13 +92,6 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
-static inline f32 squaredDistanceXY(const Vec3f* a, const Vec3f* b) {
-    f32 dx = a->x - b->x;
-    f32 dy = a->y - b->y;
-
-    return square(dx) + square(dy);
-}
-
 static inline bool UnkActor_isOnPlayerLayer(const UnkActor_8032B0A4* self, s32 player) {
     s32 layer = self->mLayer;
 

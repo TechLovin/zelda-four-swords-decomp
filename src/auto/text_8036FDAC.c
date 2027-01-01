@@ -136,10 +136,10 @@ void fn_8036FDAC(UnkActor_8036FDAC* self) {
 
     self->unk_0x238 = 0x50;
     if (!lbl_8053AD63) {
-        lbl_8050C8D0[0] = Vec3f(0.0f, 0.0f, 0.0f);
-        lbl_8050C8D0[1] = Vec3f(16.0f, 0.0f, 0.0f);
-        lbl_8050C8D0[2] = Vec3f(32.0f, 0.0f, 0.0f);
-        lbl_8050C8D0[3] = Vec3f(48.0f, 0.0f, 0.0f);
+        lbl_8050C8D0[0] = Vec3f(lbl_80542DC4, lbl_80542DC4, lbl_80542DC4);
+        lbl_8050C8D0[1] = Vec3f(lbl_80542DC8, lbl_80542DC4, lbl_80542DC4);
+        lbl_8050C8D0[2] = Vec3f(lbl_80542DCC, lbl_80542DC4, lbl_80542DC4);
+        lbl_8050C8D0[3] = Vec3f(lbl_80542DC0, lbl_80542DC4, lbl_80542DC4);
         lbl_8053AD63 = 1;
     }
     self->mState = 11;

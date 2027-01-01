@@ -90,10 +90,10 @@ void fn_801BFD08(UnkActor_801BFD08* self) {
     Vec2f velocity;
     f32 frames;
 
-    self->mVelocity.x = lbl_8053ED34;
-    self->mVelocity.y = lbl_8053ED34;
-    self->mVelocity.z = lbl_8053ED34;
-    Vec2f_set(&velocity, lbl_8053ED34, lbl_8053ED34);
+    self->mVelocity.x = 0.0f;
+    self->mVelocity.y = 0.0f;
+    self->mVelocity.z = 0.0f;
+    Vec2f_set(&velocity, 0.0f, 0.0f);
     switch (self->mState) {
     case 2:
     case 5:
@@ -102,8 +102,8 @@ void fn_801BFD08(UnkActor_801BFD08* self) {
         self->mVelocity.y = velocity.y;
         if (self->mState == 5) {
             frames = 20 - self->unk_0x24C;
-            approach(&self->unk_0x2C8.x, lbl_8053ED34, frames);
-            approach(&self->unk_0x2C8.y, lbl_8053ED34, frames);
+            approach(&self->unk_0x2C8.x, 0.0f, frames);
+            approach(&self->unk_0x2C8.y, 0.0f, frames);
             self->mVelocity.x += self->unk_0x2C8.x;
             self->mVelocity.y += self->unk_0x2C8.y;
         }
@@ -116,15 +116,15 @@ void fn_801BFD08(UnkActor_801BFD08* self) {
     }
     switch (self->mState) {
     case 1:
-        self->unk_0x14 += lbl_8053ED40;
-        if (self->unk_0x14 > lbl_8053ED44) {
-            self->unk_0x14 = lbl_8053ED44;
+        self->unk_0x14 += 0.4f;
+        if (self->unk_0x14 > 18.0f) {
+            self->unk_0x14 = 18.0f;
         }
         break;
     case 6:
-        self->unk_0x14 -= lbl_8053ED48;
-        if (self->unk_0x14 < lbl_8053ED30) {
-            self->unk_0x14 = lbl_8053ED30;
+        self->unk_0x14 -= 0.2f;
+        if (self->unk_0x14 < 1.0f) {
+            self->unk_0x14 = 1.0f;
         }
         break;
     }

@@ -75,11 +75,12 @@ typedef struct UnkDrawParams {
     /* 0x38 */ s32 unk_0x38;
 } UnkDrawParams;
 
+extern "C" {
 extern const char lbl_804660F8[]; /* "enemy_both2_sob.bin" */
 
 extern const f32 lbl_8053D520; /* 0.0f */
 extern const f32 lbl_8053D524; /* angle units per radian */
-extern const f32 lbl_8053D528; /* 1.0f */
+extern f32 lbl_8053D528;       /* 1.0f */
 extern const f32 lbl_8053D52C;
 
 f64 fn_8006FCD4(f64 x); /* cos */
@@ -88,6 +89,9 @@ void fn_801F02BC(UnkActor_8015C8B0* self, const char* fileName, s32 index, f32 s
                  s32 arg7, s32 arg8);
 void fn_801F06F0(UnkActor_8015C8B0* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
+
+void fn_8015C8B0(UnkActor_8015C8B0* self);
+}
 
 static inline f32 cosf(f32 x) {
     return (f32)fn_8006FCD4(x);

@@ -52,22 +52,62 @@ s32 fn_8030AAF4(s32 player);
 void fn_80432638(void* self);
 void fn_80432750(void* self, bool arg1, f32 x, f32 y, f32 width, f32 height);
 }
+
+/* draws every player's screen; returns whether fn_80432750 was called */
+static inline bool drawPlayerScreens(UnkStruct_802FF0EC* self) {
+    bool drawn = false;
+
+    for (s32 i = 0; i < 4; i++) {
+        if (self->unk_0x0148[i] != 0 && lbl_8053AAF8->unk_0x4C != 0xC) {
+            if (self->unk_0x0214 != 0) {
+                s32 player = self->unk_0x0230;
+
+                if (i == player || player == -1) {
+                    fn_80432750(self->unk_0x00FC, player == -1, self->unk_0x021C.x, self->unk_0x021C.y,
+                                self->unk_0x021C.width, self->unk_0x021C.height);
+                    drawn = true;
+                }
+            }
+
+            s32 size = 0;
+            s32 alpha = 0xFF;
+            if (fn_80301D30(i) == 1) {
+                size = lbl_8053ACF0[i] >> 1;
+            } else if (fn_80301D30(i) == 2 &&
+                       (fn_8030A364(lbl_8053AD30, fn_8030AAF4(i)) || lbl_80506D88[i] == lbl_80506D98[i])) {
+                alpha = (0x10 - lbl_8053ACF0[i]) * 0x10;
+                if (alpha > 0xFF) {
+                    alpha = 0xFF;
+                }
+            }
+
+            fn_802FB69C(self, i, self->unk_0x011C[i], &self->unk_0x0150[i], &self->unk_0x0190[i], self->unk_0x0210[i],
+                        size, alpha);
+        }
+    }
+    return drawn;
+}
 #pragma cplusplus reset
 
 #pragma exceptions on
-void fn_802FF0EC(UnkStruct_802FF0EC* self) {
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void fn_802FF0EC(UnkStruct_802FF0EC* self) {
+    s32 alpha;
+    s32 size;
     s32 i;
-    u8 drawn = FALSE;
+    bool drawn = false;
 
     for (i = 0; i < 4; i++) {
         if (self->unk_0x0148[i] != 0 && lbl_8053AAF8->unk_0x4C != 0xC) {
-            s32 size;
-            s32 alpha;
+            if (self->unk_0x0214 != 0) {
+                s32 player = self->unk_0x0230;
 
-            if (self->unk_0x0214 != 0 && (i == self->unk_0x0230 || self->unk_0x0230 == -1)) {
-                fn_80432750(self->unk_0x00FC, self->unk_0x0230 == -1, self->unk_0x021C.x, self->unk_0x021C.y,
-                            self->unk_0x021C.width, self->unk_0x021C.height);
-                drawn = TRUE;
+                if (i == player || player == -1) {
+                    fn_80432750(self->unk_0x00FC, player == -1, self->unk_0x021C.x, self->unk_0x021C.y,
+                                self->unk_0x021C.width, self->unk_0x021C.height);
+                    drawn = true;
+                }
             }
 
             size = 0;
@@ -92,3 +132,4 @@ void fn_802FF0EC(UnkStruct_802FF0EC* self) {
     }
     self->unk_0xBF98 = 0;
 }
+#pragma cplusplus reset

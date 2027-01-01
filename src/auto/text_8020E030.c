@@ -65,10 +65,6 @@ static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 
-static inline UnkActor* getActor(s32 id) {
-    return (UnkActor*)fn_801F666C(fn_801F856C(), id);
-}
-
 static inline u8 isState3Or5Or6Or8(UnkActor* self) {
     u8 result = FALSE;
 

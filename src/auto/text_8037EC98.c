@@ -67,9 +67,6 @@ static inline s32 remapIndex(s32 index) {
 #pragma cplusplus on
 extern "C" u8 fn_8037EC98(s32 index, u16 flags) {
     s32 players[4];
-    s32 activeCount;
-    s32 readyCount;
-    s32 i;
 
     index = remapIndex(index);
     if ((flags & 4) || (flags & 2)) {
@@ -79,16 +76,16 @@ extern "C" u8 fn_8037EC98(s32 index, u16 flags) {
         return fn_802308E0(index);
     }
 
-    activeCount = 0;
-    readyCount = 0;
-    for (i = 0; i < 4; i++) {
+    s32 activeCount = 0;
+    s32 readyCount = 0;
+    for (s32 i = 0; i < 4; i++) {
         players[i] = -1;
         if (fn_8023F264(i) == 1) {
             players[i] = i;
             activeCount++;
         }
     }
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         if (players[i] >= 0 && fn_802300EC(players[i]) == 1) {
             readyCount++;
         }
@@ -96,7 +93,7 @@ extern "C" u8 fn_8037EC98(s32 index, u16 flags) {
     if (activeCount != readyCount) {
         return 0;
     }
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         if (players[i] >= 0) {
             fn_80230AD4(players[i]);
         }

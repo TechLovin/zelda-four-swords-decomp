@@ -19,6 +19,9 @@ struct UnkBox {
         bottom += amount;
     }
     bool contains(f32 x, f32 y) const { return x >= left && y >= top && x < right && y < bottom; }
+    bool contains(const Vec3f& pos) const {
+        return pos.x >= left && pos.y >= top && pos.x < right && pos.y < bottom;
+    }
 
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
@@ -139,5 +142,68 @@ static inline u8 UnkPlayer_isButtonPressed(UnkPlayer* self, u8 arg1) {
         }
     }
     return FALSE;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802791B0(UnkPlayer* self) {
+    if (self->unk_0x3FC == 0) {
+        Vec3f_addTo(&self->mPos, &self->unk_0x350);
+        if (self->mPos.z < lbl_8054028C) {
+            self->mPos.z = lbl_8054028C;
+        }
+        self->unk_0x350.z -= lbl_805402B8;
+        if (self->unk_0x350.z < lbl_805402DC) {
+            self->unk_0x350.z = lbl_805402DC;
+        }
+        self->unk_0x11E9 = 1;
+
+        int layer = self->mLayer;
+        UnkBox box = fn_802D6A9C()->getLayerBox(layer);
+        box.grow(lbl_805402D4);
+
+        if (UnkPlayer_isButtonPressed(self, 1) || !box.contains(self->mPos.x, self->mPos.y) ||
+            (fn_80240808(self) && fn_802486A0(self) != 4 && !fn_80234B24(fn_80240644(self)))) {
+            if (self->unk_0x3FA >= 20) {
+                if (fn_8024189C(self) <= 0) {
+                    fn_80251AEC(self, 0x33);
+                } else {
+                    self->unk_0x344.x = self->unk_0x350.x;
+                    self->unk_0x344.y = self->unk_0x350.y;
+                    self->unk_0x344.z = self->unk_0x350.z;
+                    self->unk_0x344.z = lbl_8054028C;
+                    Vec3f_normalize(&self->unk_0x344);
+                    Vec3f_scale(&self->unk_0x344, lbl_80540304);
+                    self->unk_0x344.z = lbl_805402A8;
+                    self->unk_0x3FC++;
+                }
+            }
+        }
+    } else {
+        Vec3f_addTo(&self->mPos, &self->unk_0x344);
+        if (self->mPos.z < lbl_8054028C && self->unk_0x344.z < lbl_8054028C) {
+            self->mPos.z = lbl_8054028C;
+            Vec3f_set(&self->unk_0x368, self->unk_0x344.x, self->unk_0x344.y, lbl_8054028C);
+            Vec3f_set(&self->unk_0x344, lbl_8054028C, lbl_8054028C, lbl_8054028C);
+            fn_80251AEC(self, 0);
+        } else if (self->unk_0x344.z >= lbl_805402DC) {
+            self->unk_0x344.z -= lbl_805402B8;
+            if (self->unk_0x344.z < lbl_805402DC) {
+                self->unk_0x344.z = lbl_805402DC;
+            }
+        }
+    }
+
+    if (self->unk_0x3FA < 20) {
+        self->unk_0x3FA++;
+    }
+    if (self->unk_0x3FA < 10) {
+        self->unk_0x3FD = 0;
+    } else if (self->unk_0x3FA < 14) {
+        self->unk_0x3FD = 1;
+    } else {
+        self->unk_0x3FD = 2;
+    }
+    fn_80268B3C(self);
 }
 #pragma cplusplus reset

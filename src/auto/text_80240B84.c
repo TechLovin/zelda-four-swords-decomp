@@ -89,21 +89,25 @@ static inline s32 getTurn(const UnkPlayer* player) {
     return turn;
 }
 
-/* position of this player behind the leader, 0 for the leader */
-static inline s32 getOrder(const UnkPlayer* player) {
-    s32 num;
+/* number of players before index that follow leader */
+static inline s32 countFollowers(s32 leader, s32 index) {
+    s32 num = 0;
     s32 i;
 
-    if (player->mLeader < 0) {
-        return 0;
-    }
-    num = 0;
-    for (i = 0; i < player->mIndex; i++) {
-        if (player->mLeader == fn_8022F3DC(i)) {
+    for (i = 0; i < index; i++) {
+        if (leader == fn_8022F3DC(i)) {
             num++;
         }
     }
-    return num + 1;
+    return num;
+}
+
+/* position of this player behind the leader, 0 for the leader */
+static inline s32 getOrder(const UnkPlayer* player) {
+    if (player->mLeader < 0) {
+        return 0;
+    }
+    return countFollowers(player->mLeader, player->mIndex) + 1;
 }
 
 /* the player can't act: not its turn, or it only follows its leader */

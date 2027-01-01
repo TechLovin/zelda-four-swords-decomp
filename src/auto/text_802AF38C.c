@@ -119,3 +119,31 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_802AF38C(UnkActor_802AF38C* self) {
+    UnkDrawParams params;
+    BOOL flag;
+
+    UnkDrawParams_init(&params);
+    flag = self->unk_0x23C != 0;
+
+    if (self->unk_0x238 == 2) {
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, 0x1C2, flag, 2, -1, 1, 0, 0);
+    } else if (self->unk_0x238 == 3) {
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x234 + 0x2D5, flag, 2, -1, 1, 0, 0);
+    } else if (self->unk_0x238 == 4) {
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x234 + 0x2EE, flag, 2, -1, 1, 0, 0);
+    } else if (self->unk_0x238 == 5) {
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x234 + 0x2F7, flag, 2, -1, 1, 0, 0);
+    } else if (self->unk_0x238 == 6) {
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x234 + 0x129, flag, 2, -1, 1, 0, 0);
+    } else {
+        s32 index = self->unk_0x234 + 0x70;
+
+        if (self->mLayer < 8) {
+            void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_8046CA50);
+            fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_80540960, lbl_80540960, &params);
+        }
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x234 + 0x70, flag, 2, -1, 1, 0, 0);
+    }
+}

@@ -716,8 +716,8 @@ typedef struct J3DZMode {
     }
 
 #define BP_BLEND_MODE(enable, logic, dither, dstFactor, srcFactor, subtract, logicOp)                              \
-    ((u32)(u8)(enable) << 0 | (u32)(u8)(logic) << 1 | (u32)(dither) << 2 | (u32)(dstFactor) << 5 |                 \
-     (u32)(srcFactor) << 8 | (u32)(u8)(subtract) << 11 | (u32)(logicOp) << 12 | (u32)0x41 << 24)
+    ((u32)(enable) << 0 | (u32)(logic) << 1 | (u32)(dither) << 2 | (u32)(dstFactor) << 5 |                         \
+     (u32)(srcFactor) << 8 | (u32)(subtract) << 11 | (u32)(logicOp) << 12 | (u32)0x41 << 24)
 
 #define BP_Z_MODE(compareEnable, func, updateEnable) \
     ((u32)(compareEnable) << 0 | (u32)(func) << 1 | (u32)(updateEnable) << 4 | (u32)0x40 << 24)
@@ -7932,6 +7932,7 @@ extern "C" void fn_800D1F20(void* tlut, u32 tmemAddr, u32 size) {
 
 #pragma auto_inline off /* J3DIndBlockFull, a separate file, calls it */
 extern "C" void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp) {
+    u32 reg0, reg1, reg2;
     s32 m00, m01, m02;
     s32 m10, m11, m12;
     u32 id;
@@ -7968,9 +7969,18 @@ extern "C" void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp) {
 
     GDOverflowCheck(15);
     scaleExp += 17;
-    GDWriteBPCmd(m00 | m10 << 11 | (scaleExp & 3) << 22 | (id * 3 + 6) << 24);
-    GDWriteBPCmd(m01 | m11 << 11 | ((scaleExp >> 2) & 3) << 22 | (id * 3 + 7) << 24);
-    GDWriteBPCmd(m02 | m12 << 11 | ((scaleExp >> 4) & 3) << 22 | (id * 3 + 8) << 24);
+    reg0 = m00 | m10 << 11;
+    reg0 |= (scaleExp & 3) << 22;
+    reg0 |= (id * 3 + 6) << 24;
+    reg1 = m01 | m11 << 11;
+    reg1 |= ((scaleExp >> 2) & 3) << 22;
+    reg1 |= (id * 3 + 7) << 24;
+    reg2 = m02 | m12 << 11;
+    reg2 |= ((scaleExp >> 4) & 3) << 22;
+    reg2 |= (id * 3 + 8) << 24;
+    GDWriteBPCmd(reg0);
+    GDWriteBPCmd(reg1);
+    GDWriteBPCmd(reg2);
 }
 #pragma auto_inline reset
 

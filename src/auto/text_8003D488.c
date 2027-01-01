@@ -201,7 +201,7 @@ static inline JAIStreamDataMgr* JAIStreamDataMgr_ct(JAIStreamDataMgr* self) {
 
 /* JAUStreamFileTable::JAUStreamFileTable */
 static inline JAUStreamFileTable* JAUStreamFileTable_ct(JAUStreamFileTable* self, const void* data) {
-    JAIStreamDataMgr_ct(self);
+    self = (JAUStreamFileTable*)JAIStreamDataMgr_ct(self);
     self->vtbl = lbl_80495594;
     JAUStreamPathTable table;
     fn_8003C7A0(&table, data);
@@ -623,7 +623,10 @@ extern "C" JAIStreamDataMgr* fn_8003D7F4(JAUSection* self, const void* bsft, boo
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
         JAIStreamDataMgr* dataMgr = 0;
         if (convertPaths) {
-            JAUStreamFileTable* fileTable = new JAUStreamFileTable(bsft);
+            JAUStreamFileTable* fileTable = (JAUStreamFileTable*)fn_80084370(sizeof(JAUStreamFileTable));
+            if (fileTable != NULL) {
+                fileTable = JAUStreamFileTable_ct(fileTable, bsft);
+            }
             if (fileTable->isValid()) {
                 dataMgr = fileTable;
             }

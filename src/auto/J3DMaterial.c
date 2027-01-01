@@ -306,6 +306,9 @@ public:
     /* 0x54 */ virtual void unkVirtual_0x54();
     /* 0x58 */ virtual void unkVirtual_0x58();
     /* 0x5C */ virtual struct J3DNBTScale* getNBTScale();
+    /* 0x60 */ virtual void unkVirtual_0x60();
+    /* 0x64 */ virtual void unkVirtual_0x64();
+    /* 0x68 */ virtual ~J3DTexGenBlock();
 };
 
 class J3DTevBlock {

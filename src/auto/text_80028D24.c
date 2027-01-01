@@ -505,7 +505,7 @@ extern "C" s32 fn_80029120(JKRArchive* archive, u16 id, void* buffer, u32 buffer
 
     info.mCallback = callback;
     info.mCallbackArg = callbackArg;
-    return fn_80029300(fn_800282C0(), (void*)fn_80029084, &info, sizeof(info));
+    return fn_80029300((JASThread*)fn_800282C0(), (JASThreadCallback)fn_80029084, &info, sizeof(info));
 }
 #pragma cplusplus reset
 

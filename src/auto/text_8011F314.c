@@ -67,23 +67,7 @@ JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 a
 void fn_8011F314(Actor* self);
 }
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
-}
-
-static inline void JPABaseEmitter_setGlobalTranslation(JPABaseEmitter* self, const Vec3f* pos) {
-    self->mGlobalTranslation.x = pos->x;
-    self->mGlobalTranslation.y = pos->y;
-    self->mGlobalTranslation.z = pos->z;
-}
-
 void fn_8011F314(Actor* self) {
-    Vec3f pos;
-    Vec3f pos2;
     s32 i;
 
     for (i = 0; i < 3; i++) {
@@ -92,35 +76,35 @@ void fn_8011F314(Actor* self) {
     self->unk_0x250 = fn_8013CC50(self->mLayer, &self->mPos, 0xC9, 0, 0, NULL, NULL, 1, lbl_8053C910);
     self->unk_0x254 = fn_8013CC50(self->mLayer, &self->mPos, 0xC9, 0, 0, NULL, NULL, 1, lbl_8053C910);
 
-    Vec3f_copy(&pos, &self->mPos);
-    Vec3f_copy(&pos2, &self->mPos);
+    Vec3f pos(self->mPos);
+    Vec3f pos2(pos);
 
     switch (self->unk_0x234) {
         case 1:
             for (i = 0; i < 3; i++) {
                 pos.x = self->mPos.x + lbl_8053C8FC * (i - 1);
-                JPABaseEmitter_setGlobalTranslation(self->mEmitters[i], &pos);
+                self->mEmitters[i]->setGlobalTranslation(pos);
                 fn_8013CAA4(self->mEmitters[i], lbl_8053C914);
             }
             pos2.y -= lbl_8053C8F8;
-            JPABaseEmitter_setGlobalTranslation(self->unk_0x250, &pos2);
+            self->unk_0x250->setGlobalTranslation(pos2);
             fn_8013CAA4(self->unk_0x250, lbl_8053C914);
             pos2.y += lbl_8053C918;
-            JPABaseEmitter_setGlobalTranslation(self->unk_0x254, &pos2);
+            self->unk_0x254->setGlobalTranslation(pos2);
             fn_8013CAA4(self->unk_0x254, lbl_8053C914);
             break;
         case 0:
         default:
             pos.y = self->mPos.y + lbl_8053C91C;
-            JPABaseEmitter_setGlobalTranslation(self->mEmitters[0], &pos);
+            self->mEmitters[0]->setGlobalTranslation(pos);
             pos.y = self->mPos.y + lbl_8053C900;
-            JPABaseEmitter_setGlobalTranslation(self->mEmitters[1], &pos);
+            self->mEmitters[1]->setGlobalTranslation(pos);
             pos.y = self->mPos.y + lbl_8053C8FC;
-            JPABaseEmitter_setGlobalTranslation(self->mEmitters[2], &pos);
+            self->mEmitters[2]->setGlobalTranslation(pos);
             pos2.x -= lbl_8053C8F8;
-            JPABaseEmitter_setGlobalTranslation(self->unk_0x250, &pos2);
+            self->unk_0x250->setGlobalTranslation(pos2);
             pos2.x += lbl_8053C918;
-            JPABaseEmitter_setGlobalTranslation(self->unk_0x254, &pos2);
+            self->unk_0x254->setGlobalTranslation(pos2);
             break;
     }
 }

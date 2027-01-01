@@ -167,6 +167,16 @@ static inline void drawSob(s32 layer, Vec3f* pos, const char* sobName, s32 index
     }
 }
 
+static inline void drawSprite(UnkActor_8036AC58* self, const char* sobName, s32 index, UnkDrawParams* params) {
+    s32 layer = self->mLayer;
+    Vec3f* pos = &self->mPos;
+
+    if (layer < 8) {
+        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', sobName);
+        fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, lbl_80542C58, lbl_80542C58, params);
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -179,7 +189,8 @@ void fn_8036AC58(UnkActor_8036AC58* self, s32 index) {
 
     UnkDrawParams_init(&params);
     if (self->mState != 5 || self->unk_0x240 < 0x1E || self->unk_0x240 >= 0x21) {
-        if (isAnimated(self)) {
+        if (self->unk_0x240 == 0x1C || self->unk_0x240 == 0x1D || self->unk_0x240 == 0x1E || self->unk_0x240 == 0x21 ||
+            self->unk_0x240 == 0x22 || self->unk_0x240 == 0x23) {
             drawShadow(self, self->mFrame + 0x1B3, &params);
         } else {
             drawShadow(self, index + self->unk_0x328, &params);
@@ -188,23 +199,15 @@ void fn_8036AC58(UnkActor_8036AC58* self, s32 index) {
         if (self->mFade < 0xC0) {
             drawShadow(self, index + self->unk_0x328, &params);
         }
-        params.mPaletteMap.mColor.rgba.r = 255;
-        params.mPaletteMap.mColor.rgba.g = 255;
-        params.mPaletteMap.mColor.rgba.b = 255;
-        params.mPaletteMap.mColor.rgba.a = 255 - self->mFade;
+        UnkColor_set(&params.mPaletteMap.mColor, 255, 255, 255, 255 - self->mFade);
     }
 
-    if (isAnimated(self)) {
-        s32 layer = self->mLayer;
-        Vec3f* pos = &self->mPos;
-        s32 sprite = self->mFrame + 0x1B3;
-        drawSob(layer, pos, lbl_80474E48, sprite, &params);
+    if (self->unk_0x240 == 0x1C || self->unk_0x240 == 0x1D || self->unk_0x240 == 0x1E || self->unk_0x240 == 0x21 ||
+        self->unk_0x240 == 0x22 || self->unk_0x240 == 0x23) {
+        drawSob(self->mLayer, &self->mPos, lbl_80474E48, self->mFrame + 0x1B3, &params);
         fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mFrame + 0x1B3, 0, 1, -1, 0, 0, 0);
     } else {
-        s32 layer = self->mLayer;
-        Vec3f* pos = &self->mPos;
-        s32 sprite = index + self->unk_0x328;
-        drawSob(layer, pos, lbl_80474E48, sprite, &params);
+        drawSob(self->mLayer, &self->mPos, lbl_80474E48, index + self->unk_0x328, &params);
         fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, index + self->unk_0x328, 0, 1, -1, 0, 0, 0);
     }
 }

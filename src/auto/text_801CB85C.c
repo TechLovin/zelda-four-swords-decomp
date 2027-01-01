@@ -52,7 +52,7 @@ static inline f32 fabsf(f32 x) {
     return __fabsf(x);
 }
 
-static inline s32 atan2Angle(f32 y, f32 x) {
+static inline s16 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_8053EF84;
 }
@@ -99,21 +99,21 @@ u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radiu
             y = lbl_8053EF60;
         }
         if ((s32)(lbl_8053EF80 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) == 0) {
-            f32 sin = sinShort(-0x2000);
-            f32 cos = cosShort(-0x2000);
+            f32 oldX = x;
 
-            dx = x * cos - y * sin;
-            dy = x * sin + y * cos;
+            x = oldX * cosShort(-0x2000) - y * sinShort(-0x2000);
+            y = oldX * sinShort(-0x2000) + y * cosShort(-0x2000);
         } else {
-            f32 sin = sinShort(0x2000);
-            f32 cos = cosShort(0x2000);
+            f32 oldX = x;
 
-            dx = x * cos - y * sin;
-            dy = x * sin + y * cos;
+            x = oldX * cosShort(0x2000) - y * sinShort(0x2000);
+            y = oldX * sinShort(0x2000) + y * cosShort(0x2000);
         }
+        dx = x;
+        dy = y;
     } else if (distanceSq <= radius * radius) {
-        s32 angle;
-        s32 awayAngle;
+        s16 angle;
+        s16 awayAngle;
 
         pushed = TRUE;
         angle = atan2Angle(velocity->x, velocity->y);

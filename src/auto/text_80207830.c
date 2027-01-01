@@ -98,6 +98,8 @@ public:
     /* 0xA4 */ virtual void unkVirtual_0xA4();
     /* 0xA8 */ virtual void unkVirtual_0xA8();
 
+    void pickRandomBits();
+
     /* 0x004 */ u8 unk_0x4[0x2A4];
     /* 0x2A8 */ u8 unk_0x2A8;
     /* 0x2A9 */ u8 unk_0x2A9; /* bits picked at random */
@@ -141,7 +143,7 @@ static inline void pickRandomBits(UnkActor_80207830* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80207830(UnkActor_80207830* __restrict self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
+extern "C" void fn_80207830(UnkActor_80207830* self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
     if (self->unk_0x2B0[index].unk_0x4 == 0) {
         f32 z;
         f32 y;

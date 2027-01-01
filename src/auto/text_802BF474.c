@@ -63,7 +63,7 @@ void fn_801F0D20(UnkActor_802BF7CC* actor, u32 soundId);
 void fn_801F0E34(UnkActor_802BF7CC* actor, u32 soundId, s32 arg2);
 void fn_801F3668(UnkActor_802BF7CC* actor);
 void* fn_802D6A9C(void);
-u32 fn_802D7B34(void* self, s32 layer, s32 slot);
+u16 fn_802D7B34(void* self, s32 layer, s32 slot);
 void fn_802D7BE8(void* self, s32 layer, s32 slot, u32 value);
 void fn_802F9974(void* self, s32 layer, s32 index, u16 tile);
 }
@@ -82,4 +82,92 @@ const u16 lbl_8046D4B4[15][2] = {
     { 0x1B, 0x2B }, { 0x1C, 0x2C }, { 0x1D, 0x2D }, { 0x1E, 0x2E }, { 0x1F, 0x2F },
     { 0xA0, 0xB0 }, { 0xA1, 0xB1 }, { 0xA2, 0xB2 }, { 0xA3, 0xB3 }, { 0xFFF, 0x100F },
 };
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802BF474(UnkActor_802BF7CC* self) {
+    if ((self->unk_0x90 >> 27) == 0 || self->unkVirtual_0x34() == TRUE) {
+        if (self->mTimer == 0) {
+            switch (self->unk_0x234) {
+                case 0:
+                    fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, 0x30);
+                    break;
+                case 1:
+                    fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, lbl_8046D470[self->unk_0x23C]);
+                    break;
+                case 2: {
+                    int layer = self->mLayer;
+                    u8 layerOffset = 8;
+                    u16 attribute;
+                    int index;
+
+                    if (layer < 8) {
+                        layerOffset = 1;
+                    }
+                    attribute = fn_802D7B34(fn_802D6A9C(), layer + 1, self->unk_0x250);
+                    index = self->mTileIndex;
+                    if (attribute == 0) {
+                        u16 tile = lbl_8046D498[self->unk_0x240];
+
+                        if (tile < 0xA0) {
+                            fn_802D7BE8(fn_802D6A9C(), self->mLayer, self->unk_0x250, tile - 0x26);
+                        } else {
+                            fn_802D7BE8(fn_802D6A9C(), self->mLayer, self->unk_0x250, tile - 0xA6);
+                        }
+                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
+                                    lbl_8046D498[self->unk_0x240]);
+                        if ((index & 0x100) != ((index - 0x10) & 0x100)) {
+                            index -= 0x110;
+                        } else {
+                            index -= 0x10;
+                        }
+                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
+                                    lbl_8046D47C[self->unk_0x240]);
+                    } else {
+                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
+                                    lbl_8046D4B4[attribute][1]);
+                        if ((index & 0x100) != ((index - 0x10) & 0x100)) {
+                            index -= 0x110;
+                        } else {
+                            index -= 0x10;
+                        }
+                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
+                                    lbl_8046D4B4[attribute][0]);
+                    }
+                    fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, 0x17);
+                    break;
+                }
+                case 3:
+                    switch (self->unk_0x244) {
+                        case 0:
+                        case 3:
+                            fn_801F0D20(self, 3);
+                            break;
+                        case 1:
+                            fn_801F0D20(self, 0x42);
+                            break;
+                        case 2:
+                            fn_801F0D20(self, 6);
+                            break;
+                        case 4:
+                            fn_801F0D20(self, 0x61);
+                            break;
+                        case 5:
+                            fn_801F0D20(self, 0x61);
+                            fn_801F3668(self);
+                            break;
+                    }
+                    break;
+            }
+            if (self->unk_0x260) {
+                fn_8013CC50(self->mLayer, &self->mPos, 0x564, 0, 0, NULL, NULL, 1, lbl_80540C30);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x503, 1, 0, NULL, NULL, 1, lbl_80540C34);
+                fn_801F0E34(self, 0x30003, 0);
+            }
+            self->unk_0x11C = FALSE;
+        } else {
+            self->mTimer--;
+        }
+    }
+}
 #pragma cplusplus reset

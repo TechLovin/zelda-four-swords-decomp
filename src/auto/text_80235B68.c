@@ -80,3 +80,19 @@ inline s32 fn_8022F3DC(s32 index) {
     }
     return fn_80240644(lbl_8053AC90->unk_0x4[index]);
 }
+
+void fn_80235B68(s32 index, s32 arg1) {
+    if (lbl_8053AC90 == NULL) {
+        return;
+    }
+    if (!fn_8023F264(index)) {
+        return;
+    }
+    if (fn_8018A614(index)) {
+        fn_80270360(lbl_8053AC90->unk_0x4[index], arg1);
+        return;
+    }
+    if (fn_8022F514(index)) {
+        fn_80235B68(fn_8022F3DC(index), arg1);
+    }
+}

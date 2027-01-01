@@ -763,6 +763,8 @@ volatile u32 __EXIRegs[16] : 0xCC006800;
 #define OS_INTERRUPTMASK_PI_HSP OS_INTERRUPTMASK(26)
 #define OS_INTERRUPTMASK_PI 0x00007FE0
 
+extern u32 lbl_80495FA8[]; // InterruptPrioTable
+
 // Dolphin SDK ai.c
 #define AI_STREAM_START 1
 

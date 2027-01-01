@@ -1872,6 +1872,11 @@ extern u8 lbl_804997D8[]; /* J2DPrint vtable */
 #pragma cplusplus on
 /* Class and member names follow JSystem (inferred) */
 struct J2DPrint {
+    void setFontSize(f32 sizeX, f32 sizeY) {
+        mFontSizeX = sizeX > 0.0f ? sizeX : 0.0f;
+        mFontSizeY = sizeY > 0.0f ? sizeY : 0.0f;
+    }
+
     /* 0x00 */ void* vtable;
     /* 0x04 */ JUTFont* mFont;
     /* 0x08 */ JUTColor unk_0x08;

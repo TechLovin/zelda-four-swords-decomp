@@ -98,3 +98,90 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541B70;
 }
+
+void fn_80324AC4(UnkActor_80324AC4* self) {
+    s32 layer;
+
+    self->unk_0x98 = (self->mParams >> 4) & 7;
+    self->unk_0x94 = (self->mParams >> 8) & 3;
+    self->mParams &= 3;
+    self->unk_0x268 = 0;
+    self->unk_0x269 = 0;
+    self->mEffect = NULL;
+    self->unk_0x80 = lbl_80541BB0;
+    self->unk_0x84 = lbl_80541BB0;
+    self->unk_0x88 = lbl_80541B90;
+    self->unk_0x8C = lbl_80541B90;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    switch (self->unk_0x98) {
+    case 0:
+        self->mVelocity.x = lbl_80541B74;
+        self->mVelocity.y = lbl_80541B78;
+        self->mVelocity.z = lbl_80541B78;
+        break;
+    case 1:
+        self->mVelocity.x = lbl_80541B7C;
+        self->mVelocity.y = lbl_80541B78;
+        self->mVelocity.z = lbl_80541B78;
+        break;
+    case 2:
+        self->mVelocity.x = lbl_80541B78;
+        self->mVelocity.y = lbl_80541B74;
+        self->mVelocity.z = lbl_80541B78;
+        break;
+    case 3:
+        self->mVelocity.x = lbl_80541B78;
+        self->mVelocity.y = lbl_80541B7C;
+        self->mVelocity.z = lbl_80541B78;
+        break;
+    case 4:
+        self->mVelocity.x = lbl_80541B80;
+        self->mVelocity.y = lbl_80541B80;
+        self->mVelocity.z = lbl_80541B78;
+        break;
+    case 5:
+        self->mVelocity.x = lbl_80541B84;
+        self->mVelocity.y = lbl_80541B80;
+        self->mVelocity.z = lbl_80541B78;
+        break;
+    case 6:
+        self->mVelocity.x = lbl_80541B80;
+        self->mVelocity.y = lbl_80541B84;
+        self->mVelocity.z = lbl_80541B78;
+        break;
+    case 7:
+        self->mVelocity.x = lbl_80541B84;
+        self->mVelocity.y = lbl_80541B84;
+        self->mVelocity.z = lbl_80541B78;
+        break;
+    }
+    self->unk_0x234 = lbl_80541BB4;
+    self->unk_0x240 = 500;
+    self->unk_0x274 = lbl_80541B78;
+    layer = self->mLayer;
+    self->unk_0x278 = UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+    if (self->unk_0x94 == 1) {
+        layer = self->mLayer;
+        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 0) {
+            self->mVelocity.z = lbl_80541BBC * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_80541BB8;
+        } else {
+            self->unk_0x270 = lbl_80541BBC * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_80541BB8;
+            self->mVelocity.y -= lbl_80541BC4 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_80541BC0;
+        }
+    } else if (self->unk_0x94 == 0 && self->mEffect == NULL) {
+        self->mEffect = fn_8013CC50(self->mLayer, &self->mPos, 0x35D, 0, 1, NULL, NULL, 1, lbl_80541B70);
+    }
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x264 = 0;
+    self->unk_0x108 = 10000;
+    self->unk_0x230 = 0;
+    self->unk_0x26A = 0;
+}

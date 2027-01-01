@@ -213,6 +213,18 @@ struct TBox2 {
         f.setMin(other.f);
     }
 
+    bool isValid() const { return f.isAbove(i); }
+
+    void absolute() {
+        if (!isValid()) {
+            TBox2 box(*this);
+            i.setMin(box.i);
+            i.setMin(box.f);
+            f.setMax(box.i);
+            f.setMax(box.f);
+        }
+    }
+
     /* 0x00 */ TVec2 i;
     /* 0x08 */ TVec2 f;
 };

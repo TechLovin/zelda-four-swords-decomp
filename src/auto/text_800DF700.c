@@ -593,7 +593,8 @@ typedef struct J3DMaterial {
         }
     }
 
-    /* 0x00 */ u8 unk_0x00[0x2C];
+    /* 0x00 */ u8 unk_0x00[0x28];
+    /* 0x28 */ J3DTexGenBlock* mTexGenBlock;
     /* 0x2C */ J3DTevBlock* mTevBlock;
     /* 0x30 */ u8 unk_0x30[0xC];
     /* 0x3C */ struct J3DMaterialAnm* mMaterialAnm;
@@ -1466,41 +1467,48 @@ extern "C" void fn_800E216C(J3DShapeMtxMulti* self, const Vec* scale, f32 (*nrmM
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_800E221C(const J3DShapeMtxMultiConcatView* self) {
+    s32 i;
+    s32 useMtxNum;
+    u16 drawMtxIndex;
+    u16* indexTable;
+
     lbl_8053AA18[0] = lbl_80536C50.mModel->mMtxBuffer->mpUserAnmMtx;
     lbl_8053AA18[1] = lbl_80536C50.mModel->mMtxBuffer->mpWeightEvlpMtx;
 
     if (lbl_8053AA11 == 0) {
         J3DShapeMtxConcatViewLoadFunc func = lbl_8049BB50[lbl_8053AA08];
-        s32 useMtxNum = self->mUseMtxNum;
 
-        for (s32 i = 0; i < useMtxNum; i++) {
-            if (self->mUseMtxIndexTable[i] != 0xFFFF) {
-                u16 drawMtxIndex = lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData
-                                       .mDrawMtxIndex[self->mUseMtxIndexTable[i]];
-                J3DSys_setModelDrawMtx(&lbl_80536C50,
-                                       lbl_8053AA18[lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData
-                                                        .mDrawMtxFlag[self->mUseMtxIndexTable[i]]]);
+        indexTable = self->mUseMtxIndexTable;
+        useMtxNum = self->mUseMtxNum;
+        for (i = 0; i < useMtxNum; i++) {
+            if (*indexTable != 0xFFFF) {
+                drawMtxIndex = lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxIndex[*indexTable];
+                J3DSys_setModelDrawMtx(
+                    &lbl_80536C50,
+                    lbl_8053AA18[lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxFlag[*indexTable]]);
                 (self->*func)(i, drawMtxIndex);
             }
+            indexTable++;
         }
     } else {
-        const u16* importantMtxIndex = lbl_80536C50.mModel->mModelData->mJointTree.mWEvlpImportantMtxIdx;
-        J3DSys_setModelDrawMtx(&lbl_80536C50, lbl_8053AA18[0]);
-        s32 useMtxNum = self->mUseMtxNum;
+        u16* importantMtxIndex = lbl_80536C50.mModel->mModelData->mJointTree.mWEvlpImportantMtxIdx;
 
-        for (s32 i = 0; i < useMtxNum; i++) {
+        J3DSys_setModelDrawMtx(&lbl_80536C50, lbl_8053AA18[0]);
+        indexTable = self->mUseMtxIndexTable;
+        useMtxNum = self->mUseMtxNum;
+        for (i = 0; i < useMtxNum; i++) {
             J3DShapeMtxConcatViewLoadFunc func = lbl_8049BBB0[lbl_8053AA08];
-            if (self->mUseMtxIndexTable[i] != 0xFFFF) {
-                u16 drawMtxIndex = importantMtxIndex[self->mUseMtxIndexTable[i]];
+            if (*indexTable != 0xFFFF) {
+                drawMtxIndex = importantMtxIndex[*indexTable];
                 if (drawMtxIndex != lbl_80539B14[i]) {
-                    if (lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData
-                            .mDrawMtxFlag[self->mUseMtxIndexTable[i]] == 0) {
+                    if (lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxFlag[*indexTable] == 0) {
                         func = lbl_8049BB50[lbl_8053AA08];
                     }
                     (self->*func)(i, drawMtxIndex);
                     lbl_80539B14[i] = drawMtxIndex;
                 }
             }
+            indexTable++;
         }
     }
 }

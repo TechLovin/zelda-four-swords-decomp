@@ -76,6 +76,14 @@ static inline void approach(f32* value, f32 target, f32 remaining) {
     }
 }
 
+/* next value on the way to target in `remaining` equal steps */
+static inline f32 step(f32 value, f32 target, f32 remaining) {
+    if (remaining < lbl_80539D44[0]) {
+        return target;
+    }
+    return value + lbl_8053FBE4 / remaining * (target - value);
+}
+
 /* sprite of a player, or of its leader if it follows one */
 static inline u16 getPlayerSprite(s32 player) {
     if (fn_8022F514(player)) {

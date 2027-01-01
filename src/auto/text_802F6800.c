@@ -124,7 +124,12 @@ static const s32 sIntervals[18] = {
     4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 4, 4, 4, 4, 4, 1, 4, 4,
 };
 
+#pragma cplusplus on
+
+extern "C" {
 void fn_80046898(Mtx mtx); /* PSMTXIdentity */
+s32 fn_802F6800(UnkDrawList* self, const Vec3f* pos, void* sob, s32 index, void* texture, void* arg5, const UnkDrawParams* params);
+}
 
 static inline s32 min(s32 a, s32 b) {
     return a < b ? a : b;
@@ -200,20 +205,18 @@ static inline void UnkDrawParams_setPriority(UnkDrawParams* self, u8 layer, u8 p
 
 s32 fn_802F6800(UnkDrawList* self, const Vec3f* pos, void* sob, s32 index, void* texture, void* arg5, const UnkDrawParams* params) {
     u8 added = FALSE;
-    s32 kind = params->mAfterimage;
-    s32 interval = lbl_8046F940.mIntervals[kind];
+    s32 interval = sIntervals[params->mAfterimage];
 
-    if (self->unk_0xBF98 && ((u32)sob + ((u32)texture + (u32)arg5)) % interval == lbl_8053AAF8->unk_0x5C % interval) {
-        s32 i;
+    if (self->unk_0xBF98 && ((u32)sob + (u32)texture + (u32)arg5) % interval == lbl_8053AAF8->unk_0x5C % interval) {
+        int i;
 
         for (i = 0; i < 256; i++) {
-            UnkTimedSprite* sprite = &self->mTimedSprites[i];
-
-            if (sprite->mTimer == 0) {
+            if (self->mTimedSprites[i].mTimer == 0) {
+                UnkTimedSprite* sprite = &self->mTimedSprites[i];
                 const Mtx* mtx;
 
-                sprite->mTimer = lbl_8046F940.mDurations[kind];
-                sprite->mScale = lbl_8046F940.mScales[params->mAfterimage];
+                sprite->mTimer = sDurations[params->mAfterimage];
+                sprite->mScale = sScales[params->mAfterimage];
                 sprite->mDuration = sprite->mTimer;
                 sprite->mPos.x = pos->x;
                 sprite->mPos.y = pos->y;
@@ -222,8 +225,8 @@ s32 fn_802F6800(UnkDrawList* self, const Vec3f* pos, void* sob, s32 index, void*
                 sprite->mIndex = index;
                 sprite->mTexture = texture;
                 sprite->unk_0x24 = arg5;
-                UnkColor_mul(&sprite->unk_0x94, &params->unk_0x10, &lbl_8046F940.mMulColors[kind]);
-                UnkColor_add(&sprite->unk_0x98, &params->unk_0x14, &lbl_8046F940.mAddColors[kind]);
+                UnkColor_mul(&sprite->unk_0x94, &params->unk_0x10, &sMulColors[params->mAfterimage]);
+                UnkColor_add(&sprite->unk_0x98, &params->unk_0x14, &sAddColors[params->mAfterimage]);
 
                 mtx = params->mMtx;
                 UnkDrawParams_copy(&sprite->mParams, params);

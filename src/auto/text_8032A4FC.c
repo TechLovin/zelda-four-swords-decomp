@@ -70,11 +70,7 @@ static inline f32 cosShort(s32 angle) {
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+    *dst = *src;
 }
 
 static inline void UnkActor_setAngleVelocity(UnkActor* self, s32 angle) {
@@ -96,41 +92,33 @@ static inline void UnkActor_setRandomVelocity(UnkActor* self) {
     Vec3f_copy(&self->mVelocity, &velocity);
 }
 
-void fn_8032A4FC(s32 id, s32 angle, u8 useAngle) {
-    UnkActor* actor;
-    UnkActor* rupee;
-    u32 type;
-    Vec3f pos;
+#pragma cplusplus on
+extern "C" void fn_8032A4FC(s32 id, s32 angle, u8 useAngle) {
+    UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);
 
-    actor = fn_801F666C(fn_801F856C(), id);
     if (actor != NULL) {
+        Vec3f pos;
+        f32 random;
+
         Vec3f_copy(&pos, &actor->mPos);
+        random = UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+        pos.z = 0.0f;
         pos.x += 8.0f;
         pos.y += 12.0f;
-        pos.z = 0.0f;
 
-        type = fn_80067334(2.5 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+        u32 type = fn_80067334(2.5 * random);
         id = fn_801F8544(fn_801F856C(), 'RUPY', actor->mLayer, &pos, type);
         if (id >= 0) {
-            rupee = fn_801F666C(fn_801F856C(), id);
+            UnkActor* rupee = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+
             if (rupee != NULL) {
                 if (useAngle) {
-                    Vec3f velocity;
-
-                    angle += (s32)(1280.0f - 4096.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
-                    velocity.z = 3.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + 3.0f;
-                    velocity.x = 2.0f * sinShort(angle);
-                    velocity.y = 2.0f * cosShort(angle);
-                    Vec3f_copy(&rupee->mVelocity, &velocity);
+                    UnkActor_setAngleVelocity(rupee, angle);
                 } else {
-                    Vec3f velocity;
-
-                    velocity.z = 3.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + 3.0f;
-                    velocity.y = 2.0f - 4.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-                    velocity.x = 2.0f - 4.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
-                    Vec3f_copy(&rupee->mVelocity, &velocity);
+                    UnkActor_setRandomVelocity(rupee);
                 }
             }
         }
     }
 }
+#pragma cplusplus reset

@@ -43,30 +43,15 @@ typedef struct UnkStruct_8040B388 {
 extern void* lbl_8053AD30;
 extern void* lbl_8053AEC4;
 extern void* lbl_8053AF80;
-extern const UnkPos_8040B388 lbl_8048C95C[8][4];
+extern const UnkPos_8040B388 lbl_8048C95C[32];
 
 u32 fn_80309C4C(void* self, u32 mask, s32 playerCount);
 BOOL fn_8042EBEC(void* self);
 BOOL fn_8042EC7C(void* self);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 
-static inline BOOL isInRange(s32 value, s32 min, s32 max) {
-    return value >= min && value <= max;
-}
-
-static inline void hidePanes(UnkStruct_8040B388* self) {
-    int i;
-
-    if (!self->unk_0x65D) {
-        for (i = 0; i < 15; i++) {
-            self->unk_0x278[i]->unk_0x26 = 0;
-            self->unk_0x65D = 1;
-        }
-    }
-}
-
 void fn_8040B388(UnkStruct_8040B388* self) {
-    s32 i;
+    int i;
 
     switch (self->unk_0x428) {
         case 0:
@@ -77,7 +62,8 @@ void fn_8040B388(UnkStruct_8040B388* self) {
             break;
         case 1:
             if (fn_80309C4C(lbl_8053AD30, 0x1300, -1)) {
-                if (self->unk_0x340 == 0 || (self->unk_0x340 >= 1 && self->unk_0x340 <= 5) || self->unk_0x340 == 6) {
+                if (self->unk_0x340 == 0 || self->unk_0x340 == 1 || self->unk_0x340 == 2 || self->unk_0x340 == 3 ||
+                    self->unk_0x340 == 4 || self->unk_0x340 == 5 || self->unk_0x340 == 6) {
                     self->unk_0x348 = 2;
                 } else {
                     self->unk_0x348 = 1;
@@ -89,8 +75,8 @@ void fn_8040B388(UnkStruct_8040B388* self) {
                     self->unk_0x124->unk_0x26 = 0;
                     self->unk_0x65E = 0;
                 }
-                self->unk_0x394 = lbl_8048C95C[self->unk_0x340][self->unk_0x348].x;
-                self->unk_0x398 = lbl_8048C95C[self->unk_0x340][self->unk_0x348].y;
+                self->unk_0x394 = lbl_8048C95C[self->unk_0x348 + self->unk_0x340 * 4].x;
+                self->unk_0x398 = lbl_8048C95C[self->unk_0x348 + self->unk_0x340 * 4].y;
                 self->unk_0x428 = 2;
             }
             break;

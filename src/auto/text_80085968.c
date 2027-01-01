@@ -1866,8 +1866,8 @@ typedef struct OSModuleInfo {
 #define OS_MODULE_LIST_HEAD (*(OSModuleInfo**)0x800030C8)
 
 /* search_name_part: the file name of a path, without its extension */
-static inline void search_name_part(const char* src, char* dst, s32 dstLength) {
-    const char* p;
+static inline void search_name_part(const u8* src, u8* dst, s32 dstLength) {
+    const u8* p;
     s32 i;
 
     for (p = src; *p != '\0'; p++) {

@@ -36,7 +36,7 @@ static inline f32 square(f32 x) {
 }
 
 static inline f32 fastSqrt(f32 x) {
-    if (x > lbl_8053F678) {
+    if (x > 0.0f) {
         f32 guess = __frsqrte(x);
         x = guess * x;
     }

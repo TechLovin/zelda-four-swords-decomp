@@ -94,7 +94,7 @@ void fn_801746DC(UnkActor* self) {
     case 0:
         if (self->mFrameTimer == 0) {
             self->mFrameTimer = lbl_804A0930[self->mFrameIndex];
-            self->mFrame = lbl_804A08E0[self->mFrameIndex + self->mDirection * 4];
+            self->mFrame = lbl_804A08E0[(self->mDirection << 2) + self->mFrameIndex];
             self->mFrameIndex++;
             self->mFrameIndex &= 3;
         }

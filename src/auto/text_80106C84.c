@@ -92,3 +92,35 @@ void fn_801F5930(UnkActor_80106ADC* self);
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80106C84(UnkActor_80106ADC* self) {
+    fn_801F5930(self);
+    switch (self->mStrength) {
+        case 0:
+            if (self->isActive()) {
+                if (self->unk_0x240 != NULL) {
+                    self->unk_0x240->mFlags &= ~1;
+                }
+                self->mStrength = 1;
+            }
+            break;
+        case 1:
+            if (!self->isActive()) {
+                if (self->unk_0x240 != NULL) {
+                    self->unk_0x240->mFlags |= 1;
+                }
+                self->mStrength = 0;
+            }
+            if (self->mSound != NULL) {
+                self->mSound->unk_vt14(0x50027);
+            }
+            fn_80106ADC(self, self->mStrength);
+            break;
+        case 2:
+            fn_80106ADC(self, self->mStrength);
+            break;
+    }
+    self->mTimer++;
+}
+#pragma cplusplus reset

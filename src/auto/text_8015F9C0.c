@@ -118,7 +118,7 @@ inline void drawBars(f32 size) {
     TColor color(0, 0, 0, 255.0f * ratio);
 
     fn_8013B460(lbl_8053AB10);
-    fillBars(ratio, color);
+    fillBars(48.0f * ratio, color);
 }
 #pragma cplusplus reset
 

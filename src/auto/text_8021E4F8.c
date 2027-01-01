@@ -116,12 +116,12 @@ static inline void setRotated(Vec2f& out, f32 x, f32 y, s16 angle) {
     out.y = x * sinShort(angle) + y * cosShort(angle);
 }
 
-static inline void rotate(f32* outX, f32* outY, f32 x, f32 y, s16 angle) {
-    f32 cos = cosShort(angle);
-    f32 sin = sinShort(angle);
+static inline Vec2f getRotated(f32 x, f32 y, s16 angle) {
+    Vec2f rotated;
 
-    *outX = x * cos - y * sin;
-    *outY = x * sin + y * cos;
+    rotated.x = x * cosShort(angle) - y * sinShort(angle);
+    rotated.y = x * sinShort(angle) + y * cosShort(angle);
+    return rotated;
 }
 
 /* angle per frame on the circle: slower the further away, never more than turn; state 7 turns the other way */
@@ -198,8 +198,8 @@ extern "C" void fn_8021E4F8(UnkActor* self) {
 
     s16 turn = calcTurnSpeed(self, distance, 0x622);
     Vec2f rotated;
-    rotate(&rotated.x, &rotated.y, offset.x, offsetY, -turn);
-    Vec2f newPos = Vec2f(self->mCenter) += rotated;
+    setRotated(rotated, offset.x, offsetY, -turn);
+    const Vec2f& newPos = Vec2f(self->mCenter) += rotated;
     self->mTargetPos.x = newPos.x;
     self->mTargetPos.y = newPos.y;
 }

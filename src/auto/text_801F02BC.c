@@ -36,7 +36,14 @@ struct UnkActor {
 
 struct UnkColor {
     UnkColor() { set(0xFFFFFFFF); }
-    UnkColor(const UnkColor& other) { set(*(const u32*)&other.r); }
+
+    UnkColor& operator=(const UnkColor& other) {
+        r = other.r;
+        g = other.g;
+        b = other.b;
+        a = other.a;
+        return *this;
+    }
 
     void set(u32 rgba) { *(u32*)&r = rgba; }
 
@@ -120,4 +127,73 @@ void fn_80307AC8(s32 arg0, s32 layer, Vec3f* pos, s32 index, s32 arg4, s32 arg5,
 void fn_801F02BC(UnkActor* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6, s32 arg7, u8 arg8);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801F02BC(UnkActor* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* __restrict params, s32 arg6, s32 arg7, u8 arg8) {
+    if (params != NULL && params->mPaletteMap.unk_0x10.a == 0) {
+        return;
+    }
+
+    if (self->mLayer <= 8) {
+        if (arg7 != 0) {
+            Mtx mtx;
+
+            switch (arg7) {
+                case 2:
+                    fn_80046D7C(mtx, lbl_8053F774, lbl_8053F774, lbl_8053F74C);
+                    break;
+                case 1:
+                default:
+                    fn_80046D7C(mtx, lbl_8053F7A0, lbl_8053F7A0, lbl_8053F7A0);
+                    break;
+            }
+
+            if (params != NULL) {
+                UnkDrawParams scaledParams(*params);
+
+                if (scaledParams.mMtx != NULL) {
+                    fn_800468F8(*scaledParams.mMtx, mtx, mtx);
+                }
+                scaledParams.mMtx = &mtx;
+                fn_801F06F0(self, fileName, index, scaleX, scaleY, &scaledParams, arg6);
+            } else {
+                UnkDrawParams scaledParams;
+
+                scaledParams.mMtx = &mtx;
+                fn_801F06F0(self, fileName, index, scaleX, scaleY, &scaledParams, arg6);
+            }
+        } else {
+            fn_801F06F0(self, fileName, index, scaleX, scaleY, params, arg6);
+        }
+    }
+
+    if (self->mLayer >= 8) {
+        Vec3f pos(self->mPos);
+        bool isVisible = true;
+        s32 flag = 0;
+
+        if (self->unk_0xD8 > 0) {
+            if (self->unk_0xD8 > self->unk_0xDC - 25 || self->unk_0xDC < 25) {
+                if (self->unk_0xD8 & 2) {
+                    isVisible = false;
+                } else if (self->unk_0xD8 & 4) {
+                    pos.x += lbl_8053F774;
+                } else {
+                    pos.x -= lbl_8053F774;
+                }
+            }
+        } else if (self->unk_0xE0 > 0) {
+            flag = 1;
+        }
+
+        if (isVisible) {
+            if (fileName[10] == '2') {
+                fn_803075AC(self->unk_0x198, self->mLayer, &pos, index, arg7 != 0, 2, -1, arg8, flag, 0);
+            } else {
+                fn_80307AC8(self->unk_0x198, self->mLayer, &pos, index, arg7, flag, -1);
+            }
+        }
+    }
+}
 #pragma cplusplus reset

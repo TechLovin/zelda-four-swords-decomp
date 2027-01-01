@@ -57,11 +57,11 @@ static inline u32 swapBytes(u32 value) {
 }
 
 #pragma cplusplus on
-static inline s32 getDataPosition(int index) {
-    return lbl_8053AD0C[index];
+static inline s32 getPacketSize() {
+    return lbl_80541618[lbl_8053AD08];
 }
 
-static inline void advanceDataPosition(s32 index, s32 count) {
+static inline void advanceDataPosition(int index, s32 count) {
     lbl_8053AD0C[index] += count;
 }
 

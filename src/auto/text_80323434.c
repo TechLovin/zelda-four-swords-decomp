@@ -222,7 +222,7 @@ void fn_80323434(UnkActor_80323434* self) {
         self->unk_0x0B0 = 0;
         self->mState = 7;
     }
-    if (self->mState == 0) {
+    if (self->mState == 0 && self->unkVirtual_0x4C(self->mLayer, &self->mPos) == 1) {
         self->unk_0x11C = 0;
     }
 }

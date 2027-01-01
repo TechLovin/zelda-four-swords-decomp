@@ -5656,8 +5656,8 @@ extern "C" void fn_80078398(TProcessor* self, const void* entry, const char* tex
     self->do_begin(entry, text);
 }
 
-extern "C" void fn_80078420(TProcessor* self) {
-    self->unkVirtual_0x58();
+extern "C" u32 fn_80078420(TProcessor* self) {
+    return self->do_branch_queryResult();
 }
 
 #pragma cplusplus on

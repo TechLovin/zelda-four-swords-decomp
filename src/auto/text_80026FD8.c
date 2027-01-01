@@ -178,8 +178,8 @@ static inline void JAIStream_delete(JAIStream* stream) {
 static inline void JAIStreamMgr_freeDeadStream(JAIStreamMgr* self) {
     JSUPtrLink* link = self->mStreamList.mHead;
     while (link != NULL) {
-        JAIStream* stream = (JAIStream*)link->mObject;
         JSUPtrLink* next = link->mNext;
+        JAIStream* stream = (JAIStream*)link->mObject;
         if (stream->mState == 6) {
             fn_80087298(&self->mStreamList, link);
             if (stream->mAram != NULL) {
@@ -254,22 +254,10 @@ extern "C" s32 fn_800270F4(JAIStreamMgr* self, JAISoundID id, JAISoundHandle* ha
 #pragma cplusplus on
 extern "C" void fn_80027220(JAIStreamMgr* self) {
     self->mParams.calc();
-    JSUPtrLink* link;
-    for (link = self->mStreamList.mHead; link != NULL; link = link->mNext) {
+    for (JSUPtrLink* link = self->mStreamList.mHead; link != NULL; link = link->mNext) {
         fn_80026CC8((JAIStream*)link->mObject);
     }
-    JSUPtrLink* next;
-    for (link = self->mStreamList.mHead; link != NULL; link = next) {
-        JAIStream* stream = (JAIStream*)link->mObject;
-        next = link->mNext;
-        if (stream->mState == 6) {
-            fn_80087298(&self->mStreamList, link);
-            if (stream->mAram != NULL) {
-                self->mStreamAramMgr->deleteStreamAram(stream->mAram);
-            }
-            JAIStream_delete(stream);
-        }
-    }
+    JAIStreamMgr_freeDeadStream(self);
 }
 #pragma cplusplus reset
 

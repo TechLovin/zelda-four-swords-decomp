@@ -1427,7 +1427,7 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void fn_800E43B4(J3DMtxBuffer* self) {
-    u16 drawMtxNum = J3DJointTree_getDrawMtxNum(self->mJointTree);
+    u16 drawMtxNum = self->mJointTree->mDrawMtxData.mEntryNum;
 
     for (u16 i = 0; i < drawMtxNum; i++) {
         if (J3DJointTree_getDrawMtxFlag(self->mJointTree, i) == 0) {
@@ -1812,4 +1812,38 @@ void fn_800E6314(OSAlarm* alarm, OSContext* context) {
     fn_8005BBD4();
     fn_8005BD44();
 }
+
+#pragma use_lmw_stmw on
+#pragma readonly_strings on
+void fn_800E633C(void) {
+    u32 xfTop0, xfBot0, r0Rdy0, suRdy0;
+    u32 xfTop1, xfBot1, r0Rdy1, suRdy1;
+    u8 readIdle, cmdIdle, unused;
+    u8 xfTopIdle, xfBotIdle, r0Busy, suBusy;
+
+    fn_80060AC4(&xfBot0, &xfTop0, &suRdy0, &r0Rdy0);
+    fn_80060AC4(&xfBot1, &xfTop1, &suRdy1, &r0Rdy1);
+
+    xfTopIdle = (xfTop1 - xfTop0) == 0;
+    xfBotIdle = (xfBot1 - xfBot0) == 0;
+    r0Busy = (r0Rdy1 - r0Rdy0) > 0;
+    suBusy = (suRdy1 - suRdy0) > 0;
+
+    fn_8005A144(&unused, &unused, &readIdle, &cmdIdle, &unused);
+    OSReport("GP status %d%d%d%d%d%d --> ", readIdle, cmdIdle, xfTopIdle, xfBotIdle, r0Busy, suBusy);
+
+    if (!xfBotIdle && r0Busy) {
+        OSReport("GP hang due to XF stall bug.\n");
+    } else if (!xfTopIdle && xfBotIdle && r0Busy) {
+        OSReport("GP hang due to unterminated primitive.\n");
+    } else if (!cmdIdle && xfTopIdle && xfBotIdle && r0Busy) {
+        OSReport("GP hang due to illegal instruction.\n");
+    } else if (readIdle && cmdIdle && xfTopIdle && xfBotIdle && r0Busy && suBusy) {
+        OSReport("GP appears to be not hung (waiting for input).\n");
+    } else {
+        OSReport("GP is in unknown state.\n");
+    }
+}
+#pragma readonly_strings reset
+#pragma use_lmw_stmw reset
 

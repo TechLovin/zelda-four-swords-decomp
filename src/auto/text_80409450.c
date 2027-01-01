@@ -6,6 +6,14 @@
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
+class JAISoundID {
+public:
+    JAISoundID(u32 id) { mId = id; }
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
+
+    /* 0x0 */ u32 mId;
+};
+
 class UnkObjectBase_80409450 {
 public:
     /* 0x0 */ u8 unk_0x0[0x8];
@@ -13,7 +21,7 @@ public:
     /* 0x08 */ virtual void unkVirtual_0x08();
     /* 0x0C */ virtual void unkVirtual_0x0C();
     /* 0x10 */ virtual void unkVirtual_0x10();
-    /* 0x14 */ virtual void unkVirtual_0x14(const u32& soundId);
+    /* 0x14 */ virtual void unkVirtual_0x14(JAISoundID id); // starts a sound
 };
 
 class UnkObject_80409450 : public UnkObjectBase_80409450 {
@@ -86,3 +94,44 @@ static inline BOOL isIndexBitSet(s32 index, s32 bit) {
     return (mask & lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x14) != 0;
 }
 
+void fn_80409450(UnkStruct_80409330* self) {
+    s32 i;
+
+    self->mTimer++;
+    if (self->unk_0x663 == 0) {
+        if (self->mTimer == 1) {
+            for (i = 0; i < 4; i++) {
+                self->unk_0x2B8[i]->unk_0x44 = 0;
+                self->unk_0x2B8[i]->unk_0x45 = 0;
+                self->unk_0x2B8[i]->unkVirtual_0x14(0x10001);
+            }
+        } else if (self->mTimer == 26) {
+            for (i = 0; i < 4; i++) {
+                self->unk_0x2B8[i]->unk_0x44 = 0;
+                self->unk_0x2B8[i]->unk_0x45 = 0;
+                self->unk_0x2B8[i]->unkVirtual_0x14(0x2000E);
+            }
+        }
+    }
+
+    if (self->mTimer >= 36 || self->unk_0x663 != 0) {
+        lbl_80529DEC.unk_0x120 = self->mIndex;
+        lbl_80529DEC.unk_0x124 = self->mBit;
+        if ((self->mIndex == 0 && self->mBit == 2) || (self->mIndex == 1 && self->mBit == 2) ||
+            (self->mIndex == 2 && self->mBit == 2) || (self->mIndex == 3 && self->mBit == 2) ||
+            (self->mIndex == 4 && self->mBit == 2) || (self->mIndex == 5 && self->mBit == 2) ||
+            (self->mIndex == 6 && self->mBit == 2) || (self->mIndex == 7 && self->mBit == 1)) {
+            self->mIndex = 10;
+            self->mBit = 2;
+            lbl_80529DEC.unk_0x24B = 0;
+        }
+        lbl_80529DEC.unk_0x118 = self->mIndex;
+        lbl_80529DEC.unk_0x11C = self->mBit;
+        if (isIndexBitSet(lbl_80529DEC.unk_0x118, lbl_80529DEC.unk_0x11C)) {
+            lbl_80529DEC.unk_0x254 = 1;
+        } else {
+            lbl_80529DEC.unk_0x254 = 0;
+        }
+        self->unk_0x350 = 22;
+    }
+}

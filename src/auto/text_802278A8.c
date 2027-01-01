@@ -95,18 +95,19 @@ static inline void Rect_copy(Rect* dst, const Rect* src) {
     dst->bottom = src->bottom;
 }
 
+static inline void Rect_set(Rect* rect, f32 left, f32 top, f32 right, f32 bottom) {
+    rect->left = left;
+    rect->top = top;
+    rect->right = right;
+    rect->bottom = bottom;
+}
+
 static inline void Rect_move(Rect* rect, f32 x, f32 y) {
-    rect->left += x;
-    rect->top += y;
-    rect->right += x;
-    rect->bottom += y;
+    Rect_set(rect, rect->left + x, rect->top + y, rect->right + x, rect->bottom + y);
 }
 
 static inline void Rect_expand(Rect* rect, f32 amount) {
-    rect->left -= amount;
-    rect->top -= amount;
-    rect->right += amount;
-    rect->bottom += amount;
+    Rect_set(rect, rect->left - amount, rect->top - amount, rect->right + amount, rect->bottom + amount);
 }
 
 static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {

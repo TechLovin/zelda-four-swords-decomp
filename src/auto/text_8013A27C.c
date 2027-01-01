@@ -83,3 +83,64 @@ UnkStruct_8016EE84* fn_8016EE84(UnkStruct_8016EE84* self, s16 shouldDelete); /* 
 UnkStruct_80191744* fn_80191744(UnkStruct_80191744* self, s16 shouldDelete); /* destructor */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkClass_8013A27C* fn_8013A27C(UnkClass_8013A27C* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->mVtable = lbl_8049F080;
+        JUTColor color(0xFFFFFF00);
+        fn_8013A884(&color);
+        fn_800EC188(fn_8013C824()->unk_0x0C);
+        if (lbl_80529DEC.unk_0x24B != 0) {
+            lbl_80529DEC.unk_0x24B = 0;
+        }
+        if (self->unk_0x2C != NULL) {
+            delete self->unk_0x2C;
+            self->unk_0x2C = 0;
+        }
+        if (self->mHeap != NULL) {
+            fn_800839B8(self->mHeap);
+            fn_8008383C(self->mHeap);
+        }
+        fn_80083A68(lbl_8053AB00);
+        fn_8016EE84(self->unk_0x24, 1);
+        self->unk_0x24 = 0;
+        fn_80083A68(lbl_8053AB00);
+        fn_80191744(self->unk_0x20, 1);
+        self->unk_0x20 = 0;
+        fn_80083A68(lbl_8053AB00);
+        delete self->unk_0x1C;
+        self->unk_0x1C = 0;
+        fn_80083A68(lbl_8053AB00);
+        delete self->unk_0x18;
+        self->unk_0x18 = 0;
+        fn_80083A68(lbl_8053AB00);
+        delete self->unk_0x14;
+        self->unk_0x14 = 0;
+        fn_80083A68(lbl_8053AB00);
+        delete self->unk_0x10;
+        self->unk_0x10 = 0;
+        fn_80083A68(lbl_8053AB00);
+        delete self->unk_0x08;
+        self->unk_0x08 = 0;
+        fn_80083A68(lbl_8053AB00);
+        delete self->unk_0x04;
+        self->unk_0x04 = 0;
+        fn_80083A68(lbl_8053AB00);
+        delete self->unk_0x0C;
+        self->unk_0x0C = 0;
+        if (lbl_80529DEC.unk_0x010 != NULL) {
+            lbl_80529DEC.unk_0x010->func_0xC();
+            lbl_80529DEC.unk_0x010 = 0;
+        }
+        if (lbl_80529DEC.unk_0x04C != NULL) {
+            lbl_80529DEC.unk_0x04C->func_0xC();
+            lbl_80529DEC.unk_0x04C = 0;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

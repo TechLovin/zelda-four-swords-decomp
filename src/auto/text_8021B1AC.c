@@ -75,10 +75,6 @@ typedef struct UnkDrawParams {
 extern "C" {
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern const char lbl_8046A660[];  /* "enemy_gc_sob.bin" */
-extern const f32 lbl_8053FCCC;     /* 0.0f */
-extern const f32 lbl_8053FCD4;     /* 1.0f */
-extern const f32 lbl_8053FCD8;     /* -21.0f */
-extern const f32 lbl_8053FCDC;     /* -10.5f */
 
 u8 fn_80219E04(UnkActor* self);
 void fn_801EF830(s32 layer, Vec3f* pos, UnkDrawParams* params, s32 arg3, const char* sobName, s32 index, s32 arg6);

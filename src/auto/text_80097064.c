@@ -3478,7 +3478,6 @@ static inline void J2DWindow_setContentsColor(J2DWindow* self, const JUTColor& c
 }
 
 /* J2DWindow::J2DWindow() */
-#pragma auto_inline off
 extern "C" J2DWindow* fn_8009F5BC(J2DWindow* self) {
     fn_800948E0(self);
     *(void***)self = lbl_80499948;

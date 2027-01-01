@@ -114,3 +114,35 @@ void* fn_804030C4(u32 type, const char* name); /* gets a resource from the archi
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
 }
 #pragma cplusplus reset
+
+#pragma exceptions on
+#pragma cplusplus on
+extern "C" void fn_8043A268(UnkClass_8043A450* self, s32 world, s32 level, f32 arg3, f32 arg4, s16 arg5) {
+    const ResTIMG* timg;
+
+    if ((world == 0 && level == 2) || (world == 1 && level == 2) || (world == 2 && level == 2) ||
+        (world == 3 && level == 2) || (world == 4 && level == 2) || (world == 5 && level == 2) ||
+        (world == 6 && level == 2) || (world == 7 && level == 1)) {
+        return;
+    }
+
+    if (lbl_8053AAF8->unk_0x7F != 0 && world < 8 && level < 4) {
+        s32 index = level + world * 4;
+
+        if (index != 0) {
+            timg = (const ResTIMG*)fn_804032E8('TIMG', lbl_804B1820[index]);
+        } else {
+            timg = (const ResTIMG*)fn_804030C4('TIMG', lbl_804B1820[index]);
+        }
+
+        ((J2DPicture*)self->mScreen->search('Pw0101'))->changeTexture(timg, 0);
+        self->mScreen->search('Pw0101')->show();
+        self->mScreen->search('Pdf01')->hide();
+        self->unk_0x106 = 1;
+        self->unk_0x10D = 1;
+        self->unk_0x0F4 = arg3;
+        self->unk_0x0F8 = arg4;
+        self->unk_0x108 = arg5;
+    }
+}
+#pragma cplusplus reset

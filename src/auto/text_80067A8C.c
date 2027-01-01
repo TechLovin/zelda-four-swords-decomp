@@ -5754,7 +5754,7 @@ extern "C" bool fn_80078F4C(TControl* self, const TProcessor* processor, u16 gro
     self->unk_0x10 = processor->getResourceCache();
     self->unk_0x18 = (char*)TResource_getMessageText((const TResource*)self->unk_0x10, (const u32*)self->unk_0x14);
     self->unk_0x20 = self->unk_0x18;
-    self->unk_0x24 = 0;
+    self->clearStack();
     return true;
 }
 #pragma cplusplus reset

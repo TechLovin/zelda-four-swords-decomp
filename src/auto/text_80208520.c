@@ -95,9 +95,8 @@ static inline void getCenter(UnkActor_80208520* self, Vec2f* center) {
     for (i = 0; i < 4; i++) {
         child = &self->mChildren[i];
         if (child->unk_0x04 == 0 && child->unk_0x20 == 0) {
-            id = child->mId;
-            if (id >= 0) {
-                UnkActor_80208520* actor = getActor(id);
+            if (child->mId >= 0) {
+                UnkActor_80208520* actor = getActor(child->mId);
 
                 if (actor != NULL) {
                     x += actor->mPos.x;

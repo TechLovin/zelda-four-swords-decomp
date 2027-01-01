@@ -2110,6 +2110,13 @@ extern const char lbl_8045D9D4[]; // "%s\n"
 #define DSSTEP_IntoCount 0x00
 #define DSSTEP_IntoRange 0x01
 #define DSSTEP_OverCount 0x10
+#define DSSTEP_OverRange 0x11
+#define DSREPLY_ParameterError 0x11
+
+extern u32 fn_80063D88(void);                                            // TRKTargetGetPC
+extern s32 fn_80063D98(u32 rangeStart, u32 rangeEnd, BOOL stepOver);     // TRKTargetStepOutOfRange
+extern s32 fn_80063E50(s32 count, BOOL stepOver);                        // TRKTargetSingleStep
+
 #define MSR_SE 0x400 // single-step trace enable
 
 // Debugged program's registers (field names inferred)

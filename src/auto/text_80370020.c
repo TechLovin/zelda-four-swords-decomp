@@ -81,18 +81,6 @@ u8 fn_8038BD08(s32 player, s32 message, s32 layer, TVec3f pos, s32 arg4);
 void fn_80370020(UnkActor* self);
 }
 
-static inline void tryStartTalking(UnkActor* self) {
-    s32 player = fn_8022FD8C(self->mId);
-
-    if (player >= 0 && fn_802300EC(player) &&
-        fn_80047204(&self->mPlayerPos[player], &self->unk_0x324) <= lbl_80542DDC &&
-        fn_8038BD08(player, 0x510, self->mLayer, self->unk_0x324, 0x22)) {
-        self->mTalkingPlayer = player;
-        self->mIsTalking = TRUE;
-        self->unk_0x3A0 = 4;
-        fn_8023077C();
-    }
-}
 
 void fn_80370020(UnkActor* self) {
     Rect rect;

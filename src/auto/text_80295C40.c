@@ -76,31 +76,18 @@ static inline u8 movePlayer(s32 player, s32 layer, const Vec3f* pos, s32 type) {
     return fn_802317F0(player, layer, fn_8023E724(player), pos, type);
 }
 
-static inline void becomeInvalidEmitter(JPABaseEmitter* emitter) {
-    emitter->mStatus |= 1;
-    emitter->mMaxFrame = 1;
-}
-
-static inline void releaseEmitter(JPABaseEmitter** emitter) {
-    if (*emitter != NULL) {
-        becomeInvalidEmitter(*emitter);
-        *emitter = NULL;
+#pragma cplusplus on
+static inline void releaseEmitter(JPABaseEmitter*& emitter) {
+    if (emitter != 0) {
+        emitter->becomeInvalidEmitter();
+        emitter = 0;
     }
 }
+#pragma cplusplus reset
 
-static inline void clearTarget(s32 id) {
-    UnkTarget* target = fn_801F666C(fn_801F856C(), id);
-
-    if (target != NULL) {
-        target->unk_0x11C = FALSE;
-    }
-}
-
-void fn_80295C40(UnkActor* self) {
-    const char* sceneName;
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
+#pragma cplusplus on
+extern "C" void fn_80295C40(UnkActor* self) {
+    for (s32 i = 0; i < 4; i++) {
         if (fn_8023F264(i) && !fn_8022F514(i) && getParamsLayer(self) == fn_8023DE58(i)) {
             if (movePlayer(i, self->mLayer, &self->mPos, 0x1F)) {
                 self->unk_0x2BC[i] = TRUE;
@@ -110,22 +97,30 @@ void fn_80295C40(UnkActor* self) {
         }
     }
 
-    sceneName = fn_802D9C4C(fn_802D6A9C());
-    fn_8013CC50(self->mLayer, &self->mPos, 0x82, 1, 0, NULL, NULL, 1, lbl_80540688);
-    fn_8013CC50(self->mLayer, &self->mPos, 0x83, 1, 0, NULL, NULL, 1, lbl_80540688);
-    fn_8013CC50(self->mLayer, &self->mPos, 0x84, 1, 0, NULL, NULL, 1, lbl_80540688);
+    const char* sceneName = fn_802D9C4C(fn_802D6A9C());
+    fn_8013CC50(self->mLayer, &self->mPos, 0x82, 1, 0, 0, 0, 1, lbl_80540688);
+    fn_8013CC50(self->mLayer, &self->mPos, 0x83, 1, 0, 0, 0, 1, lbl_80540688);
+    fn_8013CC50(self->mLayer, &self->mPos, 0x84, 1, 0, 0, 0, 1, lbl_80540688);
     if (sceneName[0] == 'r' || sceneName[0] == 's') {
-        fn_8013CC50(self->mLayer, &self->mPos, 0x80, 1, 0, NULL, NULL, 1, lbl_80540688);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x80, 1, 0, 0, 0, 1, lbl_80540688);
     } else {
-        fn_8013CC50(self->mLayer, &self->mPos, 0x81, 1, 0, NULL, NULL, 1, lbl_80540688);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x81, 1, 0, 0, 0, 1, lbl_80540688);
     }
     fn_801F0E34(self, 0x30092, 0);
 
-    for (i = 0; i < 4; i++) {
-        releaseEmitter(&self->mEmitters[i]);
+    for (s32 i = 0; i < 4; i++) {
+        if (self->mEmitters[i] != 0) {
+            self->mEmitters[i]->becomeInvalidEmitter();
+            self->mEmitters[i] = 0;
+        }
     }
-    for (i = 0; i < self->unk_0x2A4; i++) {
-        clearTarget(self->unk_0x27C[i]);
+    for (s32 i = 0; i < self->unk_0x2A4; i++) {
+        UnkTarget* target = fn_801F666C(fn_801F856C(), self->unk_0x27C[i]);
+
+        if (target != 0) {
+            target->unk_0x11C = FALSE;
+        }
     }
     self->unk_0x2BB = TRUE;
 }
+#pragma cplusplus reset

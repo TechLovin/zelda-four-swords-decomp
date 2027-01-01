@@ -7907,6 +7907,7 @@ JSUIosBase* fn_800BA08C(JSUIosBase* self, s16 shouldDelete) {
     return self;
 }
 
+#ifndef J2D_DECLS_AT_TOP
 /* Cubic between two keys: (time, value, tangent) */
 static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 tangent0, f32 time1, f32 value1,
                                           f32 tangent1) {
@@ -7936,6 +7937,7 @@ static inline f32 J3DHermiteInterpolationS(f32 frame, const s16* time0, const s1
 
     return excess * t2 + ((length * slope + cubic) * t + from) - cubic;
 }
+#endif
 
 #pragma cplusplus on
 extern "C" void fn_800BA0F8(const J2DAnmTransformKey* self, u16 index, J3DTransformInfo* info) {

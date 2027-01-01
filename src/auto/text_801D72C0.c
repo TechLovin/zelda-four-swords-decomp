@@ -60,11 +60,11 @@ static inline f32 cosS(s16 angle) {
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053F150) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    x = lbl_8053F160 * guess * (lbl_8053F164 - x * (guess * guess));
+    x = 0.5f * guess * (3.0f - x * (guess * guess));
     return x;
 }
 
@@ -99,4 +99,40 @@ static inline void Vec3f_normalize(Vec3f* self) {
     if (!(lengthSq <= lbl_8053F158 * lbl_80539D44[0])) {
         Vec3f_scale(self, invSqrt(lengthSq));
     }
+}
+
+void fn_801D72C0(UnkStruct_801D72C0* self, const Vec3f* pos) {
+    s32 i;
+
+    Vec3f_set(&self->mPos, pos->x, lbl_8053F16C + pos->y, pos->z);
+    if (fn_801CD2F8(self->mLayer)) {
+        self->mPos.y = lbl_8053F170 + pos->y;
+    }
+
+    for (i = 0; i < 16; i++) {
+        s32 id = self->mIds[i];
+
+        if (id >= 0) {
+            UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+            if (actor != NULL) {
+                Vec3f dir;
+                Vec3f velocity;
+                s16 angle = self->mAngle + i * 0xFFF;
+                f32 radius = self->mRadius;
+                f32 sin = sinS(-angle);
+                f32 cos = cosS(-angle);
+
+                dir.z = self->mPos.z;
+                dir.x = self->mPos.x + (lbl_8053F150 * cos - radius * sin);
+                dir.y = self->mPos.y + (lbl_8053F150 * sin + radius * cos);
+                Vec3f_sub(&dir, &self->mPos);
+                Vec3f_normalize(&dir);
+                Vec3f_scale(&dir, lbl_8053F18C);
+                Vec3f_set(&velocity, dir.x, dir.y, lbl_8053F150);
+                Vec3f_copy(&actor->mVelocity, &velocity);
+            }
+        }
+    }
+    self->mState = 4;
 }

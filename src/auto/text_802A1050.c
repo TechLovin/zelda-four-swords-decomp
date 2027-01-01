@@ -72,20 +72,71 @@ static inline void Vec2_set(UnkVec2_80226AE0* self, f32 x, f32 y) {
     self->y = y;
 }
 
-/* the same code as fn_802A3948 */
-static inline void setTile(UnkClass_8029E888* self, const Vec3f* pos, s32 layer, s32 tile) {
-    UnkVec2_80226AE0 tilePos;
-    s32 index;
-    s32 slot;
-
-    Vec2_set(&tilePos, pos->x, pos->y);
-    self->mTileIndex = fn_80226BC4(&tilePos, layer & 0xFE);
-    index = self->mTileIndex;
+static inline void writeTile(s32 layer, s32 index, s32 tile) {
     fn_802D782C(fn_802D6A9C(), 1);
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
-    slot = fn_802D4C10(fn_802D6A9C(), layer, self->mTileIndex);
+}
+
+static inline void updateSlot(s32 layer, s32 slot) {
     if (slot != -1) {
         fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
     }
 }
 
+/* the same code as fn_802A3948 */
+static inline void setTile(UnkClass_8029E888* self, const Vec3f* pos, s32 layer, s32 tile) {
+    UnkVec2_80226AE0 tilePos;
+
+    Vec2_set(&tilePos, pos->x, pos->y);
+    self->mTileIndex = fn_80226BC4(&tilePos, layer & 0xFE);
+    writeTile(layer, self->mTileIndex, tile);
+    updateSlot(layer, fn_802D4C10(fn_802D6A9C(), layer, self->mTileIndex));
+}
+
+void fn_802A1050(UnkClass_8029E888* self, const Vec3f* pos) {
+    UnkVec2_80226AE0 tilePos;
+    UnkActor* actor;
+    s32 id;
+    u32 soundId;
+
+    Vec2_set(&tilePos, pos->x, pos->y);
+    self->mTileIndex = fn_80226BC4(&tilePos, 0);
+    self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, 0, self->mTileIndex);
+    if (self->mTile == 0x69 || self->mTile == 0x68 || self->mTile == 0x75 || self->mTile == 0x6A ||
+        self->mTile == 0x6B || self->mTile == 0x82 || self->mTile == 0x5F || self->mTile == 0x70 ||
+        self->mTile == 0x71 || self->mTile == 0x72 || self->mTile == 0x73 || self->mTile == 0x40 ||
+        self->mTile == 0x41 || self->mTile == 0x42 || self->mTile == 0x43 || self->mTile == 0x44 ||
+        self->mTile == 0xE5) {
+        switch (self->mTile) {
+            case 0x72:
+            case 0x73:
+            case 0x82:
+                if (self->mTile == 0x72 || self->mTile == 0x73) {
+                    setTile(lbl_8053AC98, pos, 0, 0x7C);
+                } else {
+                    setTile(lbl_8053AC98, pos, 0, 0x83);
+                }
+                id = fn_801F9484(fn_801F856C(), 'STON', 0, pos, 0, -1, -1);
+                actor = fn_801F666C(fn_801F856C(), id);
+                if (actor != NULL) {
+                    actor->vtbl->unk_0x24(actor);
+                }
+                break;
+            case 0x5F:
+                setTile(lbl_8053AC98, pos, 0, 0x83);
+                id = fn_801F9484(fn_801F856C(), 'YASI', 0, pos, 0, -1, -1);
+                actor = fn_801F666C(fn_801F856C(), id);
+                if (actor != NULL) {
+                    actor->vtbl->unk_0x24(actor);
+                }
+                break;
+            case 0xE5:
+                setTile(lbl_8053AC98, pos, 0, 0x9D);
+                fn_8013CC50(0, pos, 0xF9, 1, 0, NULL, NULL, 1, lbl_80540790);
+                fn_8013CC50(0, pos, 0xFA, 1, 0, NULL, NULL, 1, lbl_80540790);
+                soundId = 0x50045;
+                self->mSoundObj->vtbl->startSound(self->mSoundObj, &soundId);
+                break;
+        }
+    }
+}

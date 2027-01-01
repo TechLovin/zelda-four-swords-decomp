@@ -153,6 +153,34 @@ inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
     return fn_80083868(size, alignment, heap);
 }
 
+/* Header at the start of an archive file, before its SArcDataInfo */
+typedef struct SArcHeader {
+    /* 0x00 */ u32 signature;
+    /* 0x04 */ u32 fileLength;
+    /* 0x08 */ u32 headerLength;
+    /* 0x0C */ u32 fileDataOffset;
+    /* 0x10 */ u8 unk_0x10[0x10];
+} SArcHeader; // size 0x20
+
+extern "C" {
+extern JKRHeap* lbl_8053A8A8; /* JKRHeap::sSystemHeap */
+
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);  /* operator new */
+JKRDvdFile* fn_8007E854(JKRDvdFile* self, s32 entryNum);    /* JKRDvdFile::JKRDvdFile */
+void* fn_800838C8(JKRHeap* heap, u32 size, int alignment);  /* JKRHeap::alloc */
+void fn_8008393C(JKRHeap* heap, void* ptr);                 /* JKRHeap::free */
+s32 fn_8006A258(s32 n);                                     /* abs */
+void* memset(void* dst, int val, u32 n);
+}
+
+inline void* JKRAllocFromSysHeap(u32 size, int alignment) {
+    return fn_800838C8(lbl_8053A8A8, size, alignment);
+}
+
+inline void JKRFreeToSysHeap(void* ptr) {
+    fn_8008393C(lbl_8053A8A8, ptr);
+}
+
 
 inline s32 JKRConvertAttrToCompressionType(u32 attr) {
     s32 compression;

@@ -97,7 +97,7 @@ typedef struct UnkActor {
 } UnkActor;
 
 extern s32 lbl_804A0AF8[6]; /* health per kind */
-extern u8 lbl_80539F78[5];  /* per pair of kinds */
+extern u8 lbl_80539F78[3];  /* per pair of kinds */
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern void* lbl_8053AF80; /* sound object */
 extern const f32 lbl_8053DAB8; /* 0.0f */

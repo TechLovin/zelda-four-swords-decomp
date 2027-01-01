@@ -2606,6 +2606,26 @@ extern "C" bool fn_800AD400(J2DTevBlock16* self, u32 index, JUTTexture* texture)
     return true;
 }
 
+extern "C" bool fn_800AD4A8(J2DTevBlock16* self, u32 index) {
+    if (index >= 8) {
+        return false;
+    }
+    if (self->mUndeleteFlag & (1 << index)) {
+        dtor_80092364(self->mTexture[index], 1);
+    }
+    dtor_80084580(self->mPalette[index]);
+    for (u32 i = index; i < 7; i++) {
+        self->mTexture[i] = self->mTexture[i + 1];
+        self->mPalette[i] = self->mPalette[i + 1];
+        self->mTexNo[i] = self->mTexNo[i + 1];
+    }
+    self->mTexture[7] = 0;
+    self->mPalette[7] = 0;
+    self->mTexNo[7] = 0xFFFF;
+    self->shiftDeleteFlag(index, false);
+    return true;
+}
+
 extern "C" bool fn_800AD6B8(J2DTevBlock16* self, ResFONT* resFont) {
     if (resFont == NULL) {
         return false;

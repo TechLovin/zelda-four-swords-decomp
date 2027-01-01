@@ -112,11 +112,10 @@ static inline void drawActors(const s32* ids, s32 count) {
     }
 }
 
-static inline void drawEntryShadows(const UnkList_801EA75C* list) {
-    s32 i;
-    s32 count = list->count;
+static inline s32 getCount(const UnkList_801EA75C* list);
 
-    for (i = 0; i < count; i++) {
+static inline void drawEntryShadows(const UnkList_801EA75C* list) {
+    for (s32 i = 0, count = getCount(list); i < count; i++) {
         if (list->entries[i].actor != NULL) {
             fn_801E8080(list->entries[i].actor);
         }
@@ -124,28 +123,9 @@ static inline void drawEntryShadows(const UnkList_801EA75C* list) {
 }
 
 static inline void drawEntries(const UnkList_801EA75C* list) {
-    s32 i;
-    s32 count = list->count;
-
-    for (i = 0; i < count; i++) {
+    for (s32 i = 0, count = getCount(list); i < count; i++) {
         if (list->entries[i].actor != NULL) {
             fn_801E801C(list->entries[i].actor);
-        }
-    }
-}
-
-static inline void drawActors(const UnkList_801EA75C* list) {
-    s32 id;
-    s32 i;
-    s32 count = list->mActorIdCount;
-
-    for (i = 0; i < count; i++) {
-        id = list->mActorIds[i];
-        if (id >= 0) {
-            UnkActor* actor = fn_801F666C(fn_801F856C(), id);
-            if (actor != NULL) {
-                fn_801E6DE8(actor);
-            }
         }
     }
 }
@@ -232,10 +212,10 @@ extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
 
         if (hasEntries) {
             if (drawBoth) {
-                drawEntryShadows(self->mLists[0].entries, self->mLists[0].count);
-                drawEntryShadows(self->mLists[1].entries, self->mLists[1].count);
+                drawEntryShadows(self->mLists[0].entries, getCount(&self->mLists[0]));
+                drawEntryShadows(self->mLists[1].entries, getCount(&self->mLists[1]));
             } else {
-                drawListShadows(&self->mLists[self->mCurrent]);
+                drawListShadows(getCurrentList(self));
             }
         }
 
@@ -247,12 +227,12 @@ extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
             fn_8005DC74(&self->mTexObjs[2], 0);
 
             if (drawBoth) {
-                drawEntries(self->mLists[0].entries, self->mLists[0].count);
-                drawActorIds(self->mLists[0].mActorIds, self->mLists[0].mActorIdCount);
-                drawEntries(self->mLists[1].entries, self->mLists[1].count);
-                drawActorIds(self->mLists[1].mActorIds, self->mLists[1].mActorIdCount);
+                drawEntries(self->mLists[0].entries, getCount(&self->mLists[0]));
+                drawActorIds(self->mLists[0].mActorIds, getActorIdCount(&self->mLists[0]));
+                drawEntries(self->mLists[1].entries, getCount(&self->mLists[1]));
+                drawActorIds(self->mLists[1].mActorIds, getActorIdCount(&self->mLists[1]));
             } else {
-                drawList(&self->mLists[self->mCurrent]);
+                drawList(getCurrentList(self));
             }
         }
     }

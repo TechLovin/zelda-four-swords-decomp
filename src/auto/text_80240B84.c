@@ -89,25 +89,25 @@ static inline s32 getTurn(const UnkPlayer* player) {
     return turn;
 }
 
-/* number of players before index that follow leader */
-static inline s32 countFollowers(s32 leader, s32 index) {
-    s32 num = 0;
+/* position of this player behind the leader, 0 for the leader */
+static inline s32 getOrder(const UnkPlayer* player) {
+    s32 num;
     s32 i;
+    s32 leader;
+    s32 index;
 
+    if (player->mLeader < 0) {
+        return 0;
+    }
+    leader = player->mLeader;
+    num = 0;
+    index = player->mIndex;
     for (i = 0; i < index; i++) {
         if (leader == fn_8022F3DC(i)) {
             num++;
         }
     }
-    return num;
-}
-
-/* position of this player behind the leader, 0 for the leader */
-static inline s32 getOrder(const UnkPlayer* player) {
-    if (player->mLeader < 0) {
-        return 0;
-    }
-    return countFollowers(player->mLeader, player->mIndex) + 1;
+    return num + 1;
 }
 
 /* the player can't act: not its turn, or it only follows its leader */
@@ -124,7 +124,17 @@ static inline bool isInactive(UnkPlayer* player) {
 }
 
 extern "C" bool fn_80240B84(UnkPlayer* self) {
-    if (isInactive(self)) {
+    u8 bit = 1 << self->mIndex;
+    bool inactive;
+
+    if (!(lbl_8053AAF8->unk_0x82 & bit) && self->mLeader < 0) {
+        inactive = true;
+    } else if (getMode(self) == 4) {
+        inactive = getTurn(self) != getOrder(self);
+    } else {
+        inactive = self->mLeader >= 0;
+    }
+    if (inactive) {
         return fn_80233EDC(fn_8022EA0C(self->mIndex));
     }
     return self->unk_0x1240 == 0x1B || self->unk_0x1244 == 0x1B;

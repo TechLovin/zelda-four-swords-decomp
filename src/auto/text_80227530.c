@@ -80,39 +80,6 @@ s32 fn_8023DE58(s32 player); /* the player's layer */
 void fn_802A3948(void* self, const Vec3f& pos, s32 arg2, s32 layer, s32 tile);
 }
 
-static inline void Rect_Copy(Rect* dst, const Rect* src) {
-    dst->left = src->left;
-    dst->top = src->top;
-    dst->right = src->right;
-    dst->bottom = src->bottom;
-}
-
-static inline void Rect_Set(Rect* rect, f32 left, f32 top, f32 right, f32 bottom) {
-    rect->left = left;
-    rect->top = top;
-    rect->right = right;
-    rect->bottom = bottom;
-}
-
-static inline void Rect_Move(Rect* rect, f32 x, f32 y) {
-    Rect_Set(rect, rect->left + x, rect->top + y, rect->right + x, rect->bottom + y);
-}
-
-static inline void Rect_Expand(Rect* rect, f32 size) {
-    Rect_Set(rect, rect->left - size, rect->top - size, rect->right + size, rect->bottom + size);
-}
-
-static inline void Rect_CopyMoved(Rect* dst, const Rect* src, f32 x, f32 y) {
-    dst->left = src->left;
-    dst->top = src->top;
-    dst->right = src->right;
-    dst->bottom = src->bottom;
-    dst->left += x;
-    dst->top += y;
-    dst->right += x;
-    dst->bottom += y;
-}
-
 static inline s32 toLayer(u32 params) {
     s32 layer = (params >> 24) & 7;
 
@@ -137,7 +104,7 @@ static inline s32 getParamsLayer(const UnkActor* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80227530(UnkActor* self, Rect* __restrict rect) {
+extern "C" void fn_80227530(UnkActor* self, Rect rect) {
     for (s32 i = 0; i < 4; i++) {
         f32 bottom;
         f32 right;
@@ -149,23 +116,23 @@ extern "C" void fn_80227530(UnkActor* self, Rect* __restrict rect) {
         fn_80226FC8(self, i);
 
         left = self->mRect.left;
-        rect->left = left;
+        rect.left = left;
         top = self->mRect.top;
-        rect->top = top;
+        rect.top = top;
         right = self->mRect.right;
-        rect->right = right;
+        rect.right = right;
         bottom = self->mRect.bottom;
-        rect->bottom = bottom;
+        rect.bottom = bottom;
         y = self->mPos.y;
         x = self->mPos.x;
         left += x;
         top += y;
         right += x;
         bottom += y;
-        rect->left = left;
-        rect->top = top;
-        rect->right = right;
-        rect->bottom = bottom;
+        rect.left = left;
+        rect.top = top;
+        rect.right = right;
+        rect.bottom = bottom;
         if (lbl_8053AAF8->unk_0x7E != 0 && !fn_8022C8EC(i)) {
             s32 layer = getParamsLayer(self);
             s32 playerLayer = fn_8023DE58(i);
@@ -174,7 +141,7 @@ extern "C" void fn_80227530(UnkActor* self, Rect* __restrict rect) {
                 continue;
             }
         }
-        if (fn_8023B0F4(i, rect, self->mLayer, 8.0f, 0)) {
+        if (fn_8023B0F4(i, &rect, self->mLayer, 8.0f, 0)) {
             if (self->unk_0x234[i] == 1) {
                 continue;
             }
@@ -202,15 +169,15 @@ extern "C" void fn_80227530(UnkActor* self, Rect* __restrict rect) {
                 }
             }
         } else {
-            left = rect->left - 1.0f;
-            top = rect->top - 1.0f;
-            right = rect->right + 1.0f;
-            bottom = rect->bottom + 1.0f;
-            rect->left = left;
-            rect->top = top;
-            rect->right = right;
-            rect->bottom = bottom;
-            if (!fn_8023B0F4(i, rect, self->mLayer, 0.0f, 0)) {
+            left = rect.left - 1.0f;
+            top = rect.top - 1.0f;
+            right = rect.right + 1.0f;
+            bottom = rect.bottom + 1.0f;
+            rect.left = left;
+            rect.top = top;
+            rect.right = right;
+            rect.bottom = bottom;
+            if (!fn_8023B0F4(i, &rect, self->mLayer, 0.0f, 0)) {
                 self->unk_0x234[i] = 0;
             }
         }

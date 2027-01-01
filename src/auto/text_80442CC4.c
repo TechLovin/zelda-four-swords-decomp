@@ -63,11 +63,20 @@ u8 fn_80388CAC(s32 player, s32 id);
 u8 fn_8038C678(s32 player, s32 message, s32 id, s32 layer, TVec3f pos, s32 flags);
 }
 
+static inline u32 isHeld(s32 player, u32 mask) {
+    return fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), mask);
+}
+
+static inline u32 isPressed(s32 player, u32 mask) {
+    return fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), mask);
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80442CC4(UnkActor_80442CC4* self) {
-    u32 player = self->mParams >> 28;
+extern "C" void fn_80442CC4(void* actor) {
+    UnkActor_80442CC4* self = (UnkActor_80442CC4*)actor;
+    s32 player = self->getPlayer();
 
     switch (self->mState) {
         case 0:
@@ -122,7 +131,7 @@ extern "C" void fn_80442CC4(UnkActor_80442CC4* self) {
             break;
         case 1:
             fn_8022FE80(player, self->mLayer, self->mId, 0, 0);
-            if (fn_8022FD8C(self->mId) == (s32)player) {
+            if (fn_8022FD8C(self->mId) == player) {
                 if (fn_8038C678(player, self->mMessage, self->mId, self->mLayer, self->mPos, 0x10)) {
                     self->mState = 2;
                 } else {

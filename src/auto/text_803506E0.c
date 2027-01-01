@@ -26,12 +26,6 @@ typedef struct UnkActor {
     /* 0x270 */ s32 unk_0x270; /* bit per side: a player is in range of it */
 } UnkActor;
 
-extern const f32 lbl_805425D8; /* 0.0f */
-extern const f32 lbl_80542614; /* 32.0f */
-extern const f32 lbl_80542618; /* 64.0f */
-extern const f32 lbl_8054261C; /* 8.0f */
-extern const f32 lbl_80542620; /* -32.0f */
-
 extern Vec2f lbl_8050AED8[4]; /* offsets of the sides: right, left, bottom, top */
 extern s8 lbl_8053AD40;       /* lbl_8050AED8 is initialised */
 

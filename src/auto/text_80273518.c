@@ -76,21 +76,6 @@ static inline void UnkRect_copy(UnkRect* rect, const UnkRect* other) {
     rect->y2 = other->y2;
 }
 
-static inline void UnkRect_move(UnkRect* rect, f32 x, f32 y) {
-    rect->x1 += x;
-    rect->y1 += y;
-    rect->x2 += x;
-    rect->y2 += y;
-}
-
-static inline void UnkRect_toScreen(UnkRect* rect, const UnkRect* sceneRect) {
-    UnkVec2f offset;
-
-    offset.x = -sceneRect->x1;
-    offset.y = -sceneRect->y1;
-    UnkRect_move(rect, offset.x, offset.y);
-}
-
 static inline void UnkRect_moveBy(UnkRect* rect, const UnkVec2f* offset) {
     rect->x1 += offset->x;
     rect->y1 += offset->y;

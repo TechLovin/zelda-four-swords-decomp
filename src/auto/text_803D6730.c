@@ -49,14 +49,13 @@ Vec3f* fn_8023E724(s32 player); /* the player's position */
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
 
-#pragma cplusplus on
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    const __vec2x32float__& srcXY = reinterpret_cast<const __vec2x32float__&>(src->x);
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
 
-    reinterpret_cast<__vec2x32float__&>(dst->x) = srcXY;
-    dst->z = src->z;
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
-#pragma cplusplus reset
 
 static inline void requestCameraPlayer(s32 player) {
     UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
@@ -86,7 +85,7 @@ void fn_803D6730(UnkActor* self) {
     s32 i;
 
     self->mTimer--;
-    requestUnk7F8(lbl_8053AB10->unk_0x24, self->mPlayer);
+    requestCameraPlayer(self->mPlayer);
     if (self->mTimer <= 0) {
         self->mFrame++;
         self->mTimer = 2;
@@ -101,9 +100,9 @@ void fn_803D6730(UnkActor* self) {
                     Vec3f pos2;
 
                     Vec3f_copy(&pos, fn_8023E724(i));
-                    Vec3f_set(&pos1, pos.x + lbl_80543528, pos.y - lbl_8054352C, pos.z);
+                    Vec3f_set(&pos1, lbl_80543528 + pos.x, pos.y - lbl_8054352C, pos.z);
                     fn_8013CC50(self->mLayer, &pos1, 0xCB, 1, 0, NULL, NULL, 1, lbl_80543524);
-                    Vec3f_set(&pos2, pos.x + lbl_80543528, pos.y - lbl_8054352C, pos.z);
+                    Vec3f_set(&pos2, lbl_80543528 + pos.x, pos.y - lbl_8054352C, pos.z);
                     fn_8013CC50(self->mLayer, &pos2, 0xCC, 1, 0, NULL, NULL, 1, lbl_80543524);
                     fn_80230FD0(self->mPlayer, 0x2000E);
                 }

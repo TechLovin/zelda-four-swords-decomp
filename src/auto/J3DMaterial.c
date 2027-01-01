@@ -425,6 +425,8 @@ public:
 };
 
 typedef struct J3DMaterial {
+    J3DTexCoord* getTexCoord(u32 index) { return mTexGenBlock->getTexCoord(index); }
+
     /* 0x00 */ void* vtbl;
     /* 0x04 */ struct J3DMaterial* mNext;
     /* 0x08 */ J3DShape* mShape;

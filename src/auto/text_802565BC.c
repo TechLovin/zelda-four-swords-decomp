@@ -71,7 +71,7 @@ void fn_8022E088(s32 player, s32 index, Vec3f* pos);
 s32 fn_8023DE58(s32 player); /* the player's layer */
 }
 
-static inline s16 atan2Angle(f32 y, f32 x) {
+static inline s32 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
 
     return radians * lbl_805400A8;
@@ -177,13 +177,10 @@ extern "C" BOOL fn_802565BC(UnkActor* self, s32 player) {
         fn_8022E088(player, i, &pos);
         Vec3f_Sub(&pos, &self->mPos);
         pos.z = lbl_805400A0;
-        s32 angle = atan2Angle(pos.y, pos.x);
-        s32 localAngle = angle - self->unk_0x238;
+        s32 angle = atan2Angle(pos.y, pos.x) - self->unk_0x238;
         f32 length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
-        f32 x = length * coss(localAngle);
-        f32 y = length * sins(localAngle);
-        Vec3f_Set(&pos, x, y, lbl_805400A0);
-        if (Rect_isInside(&self->mRect, x, y)) {
+        Vec3f_Set(&pos, length * coss(angle), length * sins(angle), lbl_805400A0);
+        if (Rect_isInside(&self->mRect, pos.x, pos.y)) {
             if (ResTIMG_isOpaque(self->mTexture, (s32)pos.x + self->mTexture->width / 2u,
                                  (s32)pos.y + self->mTexture->height / 2u)) {
                 fn_8022DF48(player);

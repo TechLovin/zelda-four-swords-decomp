@@ -974,7 +974,8 @@ public:
     void setCullMode(u8 cullMode) { mCullMode = cullMode; }
 
     /* 0x00 */ JUTColor mMatColor[2];
-    /* 0x08 */ u8 unk_0x08[0x12 - 0x08];
+    /* 0x08 */ u8 unk_0x08[0x0A - 0x08];
+    /* 0x0A */ u16 mColorChan[4];
     /* 0x12 */ u8 mCullMode;
     /* 0x13 */ u8 unk_0x13;
 }; // size 0x14
@@ -3252,6 +3253,31 @@ extern "C" J2DWindow* fn_8009F6B4(J2DWindow* self, J2DPane* parent, JSURandomInp
     fn_8009FCC0(self, parent, stream, archive);
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A01A4(J2DWindow* self) {
+    if (self->mFrameTexture[0] != NULL && self->mFrameTexture[1] != NULL && self->mFrameTexture[2] != NULL &&
+        self->mFrameTexture[3] != NULL) {
+        self->mMinWidth = self->mFrameTexture[0]->getWidth() + self->mFrameTexture[1]->getWidth();
+        self->mMinHeight = self->mFrameTexture[0]->getHeight() + self->mFrameTexture[2]->getHeight();
+    } else {
+        self->mMinWidth = 1;
+        self->mMinHeight = 1;
+        return;
+    }
+    self->unk_0x145[0] = 0;
+    if (*self->mFrameTexture[1] != *self->mFrameTexture[0]) {
+        self->unk_0x145[0] |= 1;
+    }
+    if (*self->mFrameTexture[3] != *self->mFrameTexture[1]) {
+        self->unk_0x145[0] |= 2;
+    }
+    if (*self->mFrameTexture[2] != *self->mFrameTexture[3]) {
+        self->unk_0x145[0] |= 4;
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

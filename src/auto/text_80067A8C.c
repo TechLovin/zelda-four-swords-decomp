@@ -324,7 +324,7 @@ public:
     /* 0x0C */ const char* mCurrent;
     /* 0x10 */ u32 mStackSize;
     /* 0x14 */ const char* mStack[4];
-    /* 0x24 */ BOOL (*mOnEnd)(TProcessor* self);
+    /* 0x24 */ TProcessResult (*mOnEnd)(TProcessor* self);
     /* 0x28 */ const char* (*mSelectNext)(TProcessor* self); /* text of the next choice */
     /* 0x2C */ const char* mSelectBase;
     /* 0x30 */ const void* mSelectOffset; /* u16 or u32 offsets from mSelectBase */

@@ -107,6 +107,7 @@ struct UnkStruct_803A5380 {
     /* 0x100 */ u8 unk_0x100[0x14C - 0x100];
     /* 0x14C */ u8 unk_0x14C;
     /* 0x14D */ u8 unk_0x14D;
+    /* 0x14E */ u8 unk_0x14E[0x150 - 0x14E];
     /* 0x150 */ u8 unk_0x150;
     /* 0x154 */ s32 unk_0x154;
 };
@@ -123,5 +124,74 @@ void fn_802F93F4(UnkStruct_802F9714* self, void* src, s32 offset, s32 index, s32
 void fn_802F9714(UnkStruct_802F9714* self, void* src, s32 offset, s32 index, s32 dstOffset, u32 size);
 void fn_802FF798(UnkStruct_802F9714* self);
 void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803A5380(UnkStruct_803A5380* self) {
+    if (lbl_80529DEC.unk_0x242 == 0) {
+        void* res;
+
+        lbl_80529DEC.unk_0x242 = 1;
+        fn_802FF798(lbl_8053AB10->unk_0x20);
+
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_80476054);
+        fn_802F9714(lbl_8053AB10->unk_0x20, res, 0, 0, 0, 0);
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8047606C);
+        fn_802F9714(lbl_8053AB10->unk_0x20, res, 0, 0, 0x7000, 0);
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCL ', lbl_80476084);
+        fn_802F93F4(lbl_8053AB10->unk_0x20, res, 0, 0, 0, 0, 0);
+
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8047609C);
+        fn_802F9714(lbl_8053AB10->unk_0x20, res, 0, 2, 0x4000, 0);
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCL ', lbl_80476084);
+        fn_802F93F4(lbl_8053AB10->unk_0x20, res, 0, 2, 0, 0, 0);
+
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_804760AC);
+        fn_802F9714(lbl_8053AB10->unk_0x20, res, 0, 3, 0, 0);
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCL ', lbl_80476084);
+        fn_802F93F4(lbl_8053AB10->unk_0x20, res, 0, 3, 0, 0, 0);
+
+        lbl_8053AB10->unk_0x20->unk_0x2364 = 1;
+    }
+
+    self->unk_0x154 = 1;
+    self->unk_0x14C = 0;
+    self->unk_0x050 = lbl_805432E0;
+    self->unk_0x04C = lbl_805432E0;
+    self->unk_0x06E = 0;
+    self->unk_0x072 = 0;
+    self->unk_0x07A = 0;
+    self->unk_0x07E = 0;
+    self->unk_0x14D = 0;
+    self->unk_0x074 = 0;
+    self->unk_0x076 = 0;
+    self->unk_0x078 = 0;
+    self->unk_0x060 = 0;
+    self->unk_0x064 = 0;
+    self->unk_0x06C = 0;
+    self->unk_0x05C = 0;
+    self->unk_0x07C = 0;
+    self->unk_0x080 = 0;
+    self->unk_0x082 = 60;
+    self->unk_0x054 = 0;
+    if (lbl_80529DEC.unk_0x249 != 0) {
+        self->unk_0x068 = 0;
+    } else {
+        self->unk_0x068 = 255;
+    }
+    self->unk_0x06A = 0;
+    self->unk_0x150 = 0;
+    self->unk_0x084 = 120;
+    self->unk_0x088 = 60;
+    self->unk_0x08C = 1;
+    fn_8016ED88(&self->unk_0x090);
+
+    if (lbl_80529DEC.unk_0x249 != 0) {
+        if (lbl_8053AF80->unk_0x58 != 0x01000006) {
+            fn_80458FF0(lbl_8053AF80, 0x01000006, 0, 0);
+        }
+        self->unk_0x082 = 60;
+    }
 }
 #pragma cplusplus reset

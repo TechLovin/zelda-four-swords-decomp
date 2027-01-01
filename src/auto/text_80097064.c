@@ -3741,7 +3741,7 @@ void fn_800A5468(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const JUTDataFi
                 break;
             case 'TRK1':
                 if (anm->unk_0x0C == 5) {
-                    fn_800A6040(self, (void*)anm, (const void*)block);
+                    fn_800A6040(self, (J3DAnmTevRegKey*)anm, (const J3DAnmTevRegKeyData*)block);
                 }
                 break;
             case 'VCK1':

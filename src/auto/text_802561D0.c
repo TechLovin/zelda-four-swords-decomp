@@ -47,16 +47,23 @@ typedef struct SinCosEntry {
     /* 0x4 */ f32 cos;
 } SinCosEntry;
 
-struct UnkActor;
-
-typedef struct UnkActorVtbl {
-    /* 0x00 */ u8 unk_0x00[0x34];
-    /* 0x34 */ u8 (*isActive)(UnkActor* self);
-} UnkActorVtbl;
+struct UnkActorBase {
+    virtual void unk_vt08();
+    virtual void unk_vt0C();
+    virtual void unk_vt10();
+    virtual void unk_vt14();
+    virtual void unk_vt18();
+    virtual void unk_vt1C();
+    virtual void unk_vt20();
+    virtual void unk_vt24();
+    virtual void unk_vt28();
+    virtual void unk_vt2C();
+    virtual void unk_vt30();
+    virtual u8 isActive();
+};
 
 /* Same object as in text_80256410.c */
-struct UnkActor {
-    /* 0x00 */ UnkActorVtbl* mVtbl;
+struct UnkActor : public UnkActorBase {
     /* 0x04 */ u8 unk_0x04[0xC - 0x4];
     /* 0x0C */ Vec3f mPos;
     /* 0x18 */ Vec3f mPrevPos;
@@ -73,8 +80,8 @@ extern const f32 lbl_805400AC;     /* 0.5f */
 extern const f32 lbl_805400B0;     /* 3.0f */
 
 f32 fn_80093340(const f32* table, f32 y, f32 x); /* atan2, in radians */
-void fn_8023DF68(s32 player, const Vec3f* offset);
-void fn_8023DFF4(s32 player, const Vec3f* velocity);
+void fn_8023DF68(s32 player, const Vec3f& offset);
+void fn_8023DFF4(s32 player, const Vec3f& velocity);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 void fn_80256410(UnkActor* self);
 u8 fn_802565BC(UnkActor* self, s32 player); /* is the player on it? */
@@ -114,20 +121,19 @@ static inline f32 JMASCos(s16 angle) {
 extern "C" void fn_802561D0(UnkActor* self) {
     s32 i;
 
-    if (self->mParams >> 27 == 0 || self->mVtbl->isActive(self) == TRUE) {
+    if (self->mParams >> 27 == 0 || self->isActive() == TRUE) {
         fn_80256410(self);
     }
     for (i = 0; i < 4; i++) {
-        if (fn_802565BC(self, i) && (self->mParams >> 27 == 0 || self->mVtbl->isActive(self) == TRUE)) {
-            Vec3f offset(self->mPos - self->mPrevPos);
-
-            fn_8023DF68(i, &offset);
+        if (fn_802565BC(self, i) && (self->mParams >> 27 == 0 || self->isActive() == TRUE)) {
+            fn_8023DF68(i, self->mPos - self->mPrevPos);
             if (UnkActor_getMoveType(self) < 6) {
-                Vec3f dir(self->mPos - *fn_8023E724(i));
                 Vec3f rotated;
+                Vec3f dir;
                 s32 angle;
                 f32 length;
 
+                dir = self->mPos - *fn_8023E724(i);
                 dir.z = lbl_805400A0;
                 angle = atan2Angle(dir.y, dir.x);
                 length = sqrtFast(square(dir.x) + square(dir.y));
@@ -135,8 +141,7 @@ extern "C" void fn_802561D0(UnkActor* self) {
                 rotated.x = length * JMASCos(angle);
                 rotated.y = length * JMASSin(angle);
                 rotated.z = lbl_805400A0;
-                Vec3f velocity(rotated - dir);
-                fn_8023DFF4(i, &velocity);
+                fn_8023DFF4(i, rotated - dir);
             }
         }
     }

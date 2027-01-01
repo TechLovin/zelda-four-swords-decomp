@@ -4190,8 +4190,6 @@ f64 fn_8006FDA8(f64 x) {
 
 #pragma auto_inline reset
 
-#define isfinite(x) (fpclassify(x) > FP_INFINITE)
-
 extern const f64 lbl_8053B678; /* 2^54 */
 extern const f64 lbl_8053B680; /* 0.0 */
 extern const f64 lbl_8053B688; /* 2^54 */

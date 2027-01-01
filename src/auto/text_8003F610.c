@@ -3036,6 +3036,61 @@ void fn_80041FB4(const char* file, int line, const char* msg, ...) {
 
     PPCHalt();
 }
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler) {
+    OSErrorHandler oldHandler;
+    BOOL enabled;
+    u32 msr;
+    u32 fpscr;
+    OSThread* thread;
+    u32 i;
+
+    enabled = OSDisableInterrupts();
+    oldHandler = __OSErrorTable[error];
+    __OSErrorTable[error] = handler;
+
+    if (error == OS_ERROR_FPE) {
+        msr = PPCMfmsr();
+        PPCMtmsr(msr | MSR_FP);
+        fpscr = PPCMffpscr();
+        if (handler != NULL) {
+            for (thread = __OSActiveThreadQueue.head; thread != NULL; thread = thread->linkActiveNext) {
+                thread->context.srr1 |= MSR_FE0 | MSR_FE1;
+                if ((thread->context.state & OS_CONTEXT_STATE_FPSAVED) == 0) {
+                    thread->context.state |= OS_CONTEXT_STATE_FPSAVED;
+                    for (i = 0; i < 32; i++) {
+                        *(u64*)&thread->context.fpr[i] = 0xFFFFFFFFFFFFFFFFLL;
+                        *(u64*)&thread->context.psf[i] = 0xFFFFFFFFFFFFFFFFLL;
+                    }
+                    thread->context.fpscr = FPSCR_NI;
+                }
+                thread->context.fpscr |= lbl_80539C10 & FPSCR_ENABLE_BITS;
+                thread->context.fpscr &= ~FPSCR_EXCEPTION_BITS;
+            }
+            fpscr |= lbl_80539C10 & FPSCR_ENABLE_BITS;
+            msr |= MSR_FE0 | MSR_FE1;
+        } else {
+            for (thread = __OSActiveThreadQueue.head; thread != NULL; thread = thread->linkActiveNext) {
+                thread->context.srr1 &= ~(MSR_FE0 | MSR_FE1);
+                thread->context.fpscr &= ~FPSCR_ENABLE_BITS;
+                thread->context.fpscr &= ~FPSCR_EXCEPTION_BITS;
+            }
+            fpscr &= ~FPSCR_ENABLE_BITS;
+            msr &= ~(MSR_FE0 | MSR_FE1);
+        }
+        fpscr &= ~FPSCR_EXCEPTION_BITS;
+        PPCMtfpscr(fpscr);
+        PPCMtmsr(msr);
+    }
+
+    OSRestoreInterrupts(enabled);
+    return oldHandler;
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 u16 fn_800425E0(void) {
@@ -6143,12 +6198,16 @@ void fn_8004D148(u32* hct, u32* vct) {
     *vct = vcount;
 }
 
+static inline u32 getHalfLine(u32 hct, u32 vct) {
+    return ((vct - 1) << 1) + (hct - 1) / lbl_8053A5B0->hlw;
+}
+
 static inline u32 getCurrentHalfLine(void) {
     u32 hcount;
     u32 vcount;
 
     fn_8004D148(&hcount, &vcount);
-    return ((vcount - 1) << 1) + (hcount - 1) / lbl_8053A5B0->hlw;
+    return getHalfLine(hcount, vcount);
 }
 
 u32 fn_8004D184(void) {
@@ -6207,6 +6266,65 @@ u32 fn_8004D388(void) {
     dtvStatus = __VIRegs[55] & 3;
     OSRestoreInterrupts(enabled);
     return dtvStatus & 1;
+}
+
+void fn_8004D3C4(u32 hct, u32 vct, s16* x, s16* y) {
+    u32 halfLine = (hct - 1) / lbl_8053A5B0->hlw;
+
+    halfLine += (vct - 1) << 1;
+
+    if (lbl_804B5AF8.nonInter == 0) { // VI_INTERLACE
+        if (halfLine < lbl_8053A5B0->nhlines) {
+            if (halfLine < lbl_8053A5B0->equ * 3 + lbl_8053A5B0->prbOdd) {
+                *y = -1;
+            } else if (halfLine >= lbl_8053A5B0->nhlines - lbl_8053A5B0->psbOdd) {
+                *y = -1;
+            } else {
+                *y = (s16)((halfLine - lbl_8053A5B0->equ * 3 - lbl_8053A5B0->prbOdd) & ~1);
+            }
+        } else {
+            halfLine -= lbl_8053A5B0->nhlines;
+            if (halfLine < lbl_8053A5B0->equ * 3 + lbl_8053A5B0->prbEven) {
+                *y = -1;
+            } else if (halfLine >= lbl_8053A5B0->nhlines - lbl_8053A5B0->psbEven) {
+                *y = -1;
+            } else {
+                *y = (s16)(((halfLine - lbl_8053A5B0->equ * 3 - lbl_8053A5B0->prbEven) & ~1) + 1);
+            }
+        }
+    } else if (lbl_804B5AF8.nonInter == 1) { // VI_NON_INTERLACE
+        if (halfLine >= lbl_8053A5B0->nhlines) {
+            halfLine -= lbl_8053A5B0->nhlines;
+        }
+        if (halfLine < lbl_8053A5B0->equ * 3 + lbl_8053A5B0->prbOdd) {
+            *y = -1;
+        } else if (halfLine >= lbl_8053A5B0->nhlines - lbl_8053A5B0->psbOdd) {
+            *y = -1;
+        } else {
+            *y = (s16)((halfLine - lbl_8053A5B0->equ * 3 - lbl_8053A5B0->prbOdd) & ~1);
+        }
+    } else if (lbl_804B5AF8.nonInter == 2) { // VI_PROGRESSIVE
+        if (halfLine < lbl_8053A5B0->nhlines) {
+            if (halfLine < lbl_8053A5B0->equ * 3 + lbl_8053A5B0->prbOdd) {
+                *y = -1;
+            } else if (halfLine >= lbl_8053A5B0->nhlines - lbl_8053A5B0->psbOdd) {
+                *y = -1;
+            } else {
+                *y = (s16)(halfLine - lbl_8053A5B0->equ * 3 - lbl_8053A5B0->prbOdd);
+            }
+        } else {
+            halfLine -= lbl_8053A5B0->nhlines;
+            if (halfLine < lbl_8053A5B0->equ * 3 + lbl_8053A5B0->prbEven) {
+                *y = -1;
+            } else if (halfLine >= lbl_8053A5B0->nhlines - lbl_8053A5B0->psbEven) {
+                *y = -1;
+            } else {
+                *y = (s16)((halfLine - lbl_8053A5B0->equ * 3 - lbl_8053A5B0->prbEven) & ~1);
+            }
+        }
+    }
+
+    *x = (s16)(hct - 1);
 }
 
 extern void fn_8004D3C4(u32 hct, u32 vct, s16* x, s16* y);
@@ -10468,57 +10586,57 @@ void fn_8005CB74(GXColor color, u32 z) {
 
 #pragma use_lmw_stmw on
 void fn_8005CBEC(u8 aa, const u8 sample_pattern[12][2], u8 vf, const u8 vfilter[7]) {
-    u32 msLoc[4];
+    u32 msLoc0;
+    u32 msLoc1;
+    u32 msLoc2;
+    u32 msLoc3;
     u32 coeff0;
     u32 coeff1;
 
     if (aa) {
-        msLoc[0] = 0;
-        SET_REG_FIELD(msLoc[0], 4, 0, sample_pattern[0][0]);
-        SET_REG_FIELD(msLoc[0], 4, 4, sample_pattern[0][1]);
-        SET_REG_FIELD(msLoc[0], 4, 8, sample_pattern[1][0]);
-        SET_REG_FIELD(msLoc[0], 4, 12, sample_pattern[1][1]);
-        SET_REG_FIELD(msLoc[0], 4, 16, sample_pattern[2][0]);
-        SET_REG_FIELD(msLoc[0], 4, 20, sample_pattern[2][1]);
-        SET_REG_FIELD(msLoc[0], 8, 24, 1);
-
-        msLoc[1] = 0;
-        SET_REG_FIELD(msLoc[1], 4, 0, sample_pattern[3][0]);
-        SET_REG_FIELD(msLoc[1], 4, 4, sample_pattern[3][1]);
-        SET_REG_FIELD(msLoc[1], 4, 8, sample_pattern[4][0]);
-        SET_REG_FIELD(msLoc[1], 4, 12, sample_pattern[4][1]);
-        SET_REG_FIELD(msLoc[1], 4, 16, sample_pattern[5][0]);
-        SET_REG_FIELD(msLoc[1], 4, 20, sample_pattern[5][1]);
-        SET_REG_FIELD(msLoc[1], 8, 24, 2);
-
-        msLoc[2] = 0;
-        SET_REG_FIELD(msLoc[2], 4, 0, sample_pattern[6][0]);
-        SET_REG_FIELD(msLoc[2], 4, 4, sample_pattern[6][1]);
-        SET_REG_FIELD(msLoc[2], 4, 8, sample_pattern[7][0]);
-        SET_REG_FIELD(msLoc[2], 4, 12, sample_pattern[7][1]);
-        SET_REG_FIELD(msLoc[2], 4, 16, sample_pattern[8][0]);
-        SET_REG_FIELD(msLoc[2], 4, 20, sample_pattern[8][1]);
-        SET_REG_FIELD(msLoc[2], 8, 24, 3);
-
-        msLoc[3] = 0;
-        SET_REG_FIELD(msLoc[3], 4, 0, sample_pattern[9][0]);
-        SET_REG_FIELD(msLoc[3], 4, 4, sample_pattern[9][1]);
-        SET_REG_FIELD(msLoc[3], 4, 8, sample_pattern[10][0]);
-        SET_REG_FIELD(msLoc[3], 4, 12, sample_pattern[10][1]);
-        SET_REG_FIELD(msLoc[3], 4, 16, sample_pattern[11][0]);
-        SET_REG_FIELD(msLoc[3], 4, 20, sample_pattern[11][1]);
-        SET_REG_FIELD(msLoc[3], 8, 24, 4);
+        msLoc0 = 0;
+        msLoc1 = 0;
+        msLoc2 = 0;
+        msLoc3 = 0;
+        SET_REG_FIELD(msLoc0, 4, 0, sample_pattern[0][0]);
+        SET_REG_FIELD(msLoc0, 4, 4, sample_pattern[0][1]);
+        SET_REG_FIELD(msLoc0, 4, 8, sample_pattern[1][0]);
+        SET_REG_FIELD(msLoc0, 4, 12, sample_pattern[1][1]);
+        SET_REG_FIELD(msLoc0, 4, 16, sample_pattern[2][0]);
+        SET_REG_FIELD(msLoc0, 4, 20, sample_pattern[2][1]);
+        SET_REG_FIELD(msLoc0, 8, 24, 1);
+        SET_REG_FIELD(msLoc1, 4, 0, sample_pattern[3][0]);
+        SET_REG_FIELD(msLoc1, 4, 4, sample_pattern[3][1]);
+        SET_REG_FIELD(msLoc1, 4, 8, sample_pattern[4][0]);
+        SET_REG_FIELD(msLoc1, 4, 12, sample_pattern[4][1]);
+        SET_REG_FIELD(msLoc1, 4, 16, sample_pattern[5][0]);
+        SET_REG_FIELD(msLoc1, 4, 20, sample_pattern[5][1]);
+        SET_REG_FIELD(msLoc1, 8, 24, 2);
+        SET_REG_FIELD(msLoc2, 4, 0, sample_pattern[6][0]);
+        SET_REG_FIELD(msLoc2, 4, 4, sample_pattern[6][1]);
+        SET_REG_FIELD(msLoc2, 4, 8, sample_pattern[7][0]);
+        SET_REG_FIELD(msLoc2, 4, 12, sample_pattern[7][1]);
+        SET_REG_FIELD(msLoc2, 4, 16, sample_pattern[8][0]);
+        SET_REG_FIELD(msLoc2, 4, 20, sample_pattern[8][1]);
+        SET_REG_FIELD(msLoc2, 8, 24, 3);
+        SET_REG_FIELD(msLoc3, 4, 0, sample_pattern[9][0]);
+        SET_REG_FIELD(msLoc3, 4, 4, sample_pattern[9][1]);
+        SET_REG_FIELD(msLoc3, 4, 8, sample_pattern[10][0]);
+        SET_REG_FIELD(msLoc3, 4, 12, sample_pattern[10][1]);
+        SET_REG_FIELD(msLoc3, 4, 16, sample_pattern[11][0]);
+        SET_REG_FIELD(msLoc3, 4, 20, sample_pattern[11][1]);
+        SET_REG_FIELD(msLoc3, 8, 24, 4);
     } else {
-        msLoc[0] = 0x01666666;
-        msLoc[1] = 0x02666666;
-        msLoc[2] = 0x03666666;
-        msLoc[3] = 0x04666666;
+        msLoc0 = 0x01666666;
+        msLoc1 = 0x02666666;
+        msLoc2 = 0x03666666;
+        msLoc3 = 0x04666666;
     }
 
-    GX_WRITE_BP_REG(msLoc[0]);
-    GX_WRITE_BP_REG(msLoc[1]);
-    GX_WRITE_BP_REG(msLoc[2]);
-    GX_WRITE_BP_REG(msLoc[3]);
+    GX_WRITE_BP_REG(msLoc0);
+    GX_WRITE_BP_REG(msLoc1);
+    GX_WRITE_BP_REG(msLoc2);
+    GX_WRITE_BP_REG(msLoc3);
 
     coeff0 = 0;
     SET_REG_FIELD(coeff0, 8, 24, 0x53);

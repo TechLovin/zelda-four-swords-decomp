@@ -452,23 +452,23 @@ typedef struct J3DMaterialBlock_v21 {
 } J3DMaterialBlock_v21; /* size = 0x78 */
 
 /* JSUConvertOffsetToPtr instances: NULL when the offset is 0 */
-void* fn_800A64CC(const void* base, u32 offset);
+u8* fn_800A64CC(const void* base, u32 offset);
 u16* fn_800A64FC(const void* base, u32 offset);
-void* fn_800B187C(const void* base, u32 offset);
-void* fn_800B18F4(const void* base, u32 offset);
-void* fn_800B190C(const void* base, u32 offset);
-void* fn_800CBF08(const void* base, u32 offset);
-void* fn_800CBF20(const void* base, u32 offset);
-void* fn_800CBF38(const void* base, u32 offset);
-void* fn_800CBF50(const void* base, u32 offset);
-void* fn_800CBF68(const void* base, u32 offset);
-void* fn_800CBF80(const void* base, u32 offset);
+GXColorS10* fn_800B187C(const void* base, u32 offset);
+GXColor* fn_800B18F4(const void* base, u32 offset);
+u32* fn_800B190C(const void* base, u32 offset);
+J3DNBTScaleInfo* fn_800CBF08(const void* base, u32 offset);
+J3DZModeInfo* fn_800CBF20(const void* base, u32 offset);
+J3DBlendInfo* fn_800CBF38(const void* base, u32 offset);
+J3DAlphaCompInfo* fn_800CBF50(const void* base, u32 offset);
+J3DFogInfo* fn_800CBF68(const void* base, u32 offset);
+J3DTevSwapModeTableInfo* fn_800CBF80(const void* base, u32 offset);
 void* fn_800CBF98(const void* base, u32 offset);
-void* fn_800CBFB0(const void* base, u32 offset);
-void* fn_800CBFC8(const void* base, u32 offset);
-void* fn_800CBFE0(const void* base, u32 offset);
+J3DTevStageInfo* fn_800CBFB0(const void* base, u32 offset);
+J3DTevOrderInfo* fn_800CBFC8(const void* base, u32 offset);
+J3DTexMtxInfo* fn_800CBFE0(const void* base, u32 offset);
 void* fn_800CBFF8(const void* base, u32 offset);
-void* fn_800CC010(const void* base, u32 offset);
+J3DTexCoordInfo* fn_800CC010(const void* base, u32 offset);
 void* fn_800CC040(const void* base, u32 offset);
 u8* fn_800E1300(u8* base, u32 offset);
 
@@ -1030,8 +1030,7 @@ extern "C" u8 fn_800E09B8(J3DMaterialFactory_v21* factory, s32 idx) {
 }
 
 extern "C" J3DColorChan fn_800E09F0(J3DMaterialFactory_v21* factory, s32 idx, s32 no) {
-    u16 materialID = factory->mpMaterialID[idx];
-    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[materialID];
+    J3DMaterialInitData_v21* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
 
     if (initData->mColorChanIdx[no] != 0xFFFF) {
         return J3DColorChan(factory->mpColorChanInfo[initData->mColorChanIdx[no]]);

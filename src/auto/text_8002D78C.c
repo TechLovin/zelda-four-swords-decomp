@@ -251,15 +251,15 @@ void fn_8002DC74(JASSoundParams* __restrict self, const JASSoundParams* __restri
     self->mDolby = a->mDolby + b->mDolby;
 }
 
-void* fn_8002DCD0(UnkStruct_8002DCD0* self, s32 arg1) {
-    UnkStruct_8002E200* header = (UnkStruct_8002E200*)fn_8002E200((u8*)self, self->unk_0x14);
+void* fn_8002DD34(const void* stream, s32 heap); /* JASWSParser::createBasicWaveBank */
+void* fn_8002DF5C(const void* stream, s32 heap); /* JASWSParser::createSimpleWaveBank */
 
-    if (header->unk_0x08 == 1) {
-        return fn_8002DF5C(self, arg1);
-    }
-    return fn_8002DD34(self, arg1);
+#pragma cplusplus on
+extern "C" void* fn_8002DCD0(const void* stream, s32 heap) {
+    return ((const THeader*)stream)->mCtrlGroupOffset.ptr(stream)->mGroupCount == 1 ? fn_8002DF5C(stream, heap)
+                                                                                      : fn_8002DD34(stream, heap);
 }
-
+#pragma cplusplus reset
 u8* fn_8002E170(u8* base, u32 offset) {
     if (offset == 0) {
         return NULL;

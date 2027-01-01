@@ -169,13 +169,6 @@ static inline s32 getSobIndex(const UnkActor_8013FA08* self, s32 frame) {
     return index;
 }
 
-static inline s32 getSobIndexFrom(const UnkActor_8013FA08* self, s32 first, s32 frame) {
-    s32 index = self->mDirection;
-
-    index = index * 4 + first + frame;
-    return index;
-}
-
 static inline s32 getIcon(const UnkActor_8013FA08* self) {
     if (self->mState == 2 || self->mState == 1) {
         return lbl_8049F1E0[self->unk_0x258];

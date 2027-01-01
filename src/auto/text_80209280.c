@@ -155,7 +155,11 @@ static inline void UnkPath_init(UnkPath_80209280* self, s32 side) {
 
 static inline void UnkPath_getStart(const UnkPath_80209280* self, Vec2f* pos) {
     if (pos != NULL) {
-        Vec2f_set(pos, self->mStart.x, self->mStart.y);
+        f32 x = self->mStart.x;
+        f32 y = self->mStart.y;
+
+        pos->x = x;
+        pos->y = y;
     }
 }
 

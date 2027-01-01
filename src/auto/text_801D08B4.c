@@ -103,7 +103,7 @@ u8 fn_801D08B4(UnkActor* self, s32 player, const Vec3f* pos, f32 range) {
     u8 result = FALSE;
 
     if (player >= 0 && player < 4) {
-        if (canTargetPlayer(self, player) && isInRange(&self->mPlayerPos[player], pos, range)) {
+        if (canTargetPlayer(self, player) && isPlayerInRange(self, player, pos, range)) {
             result = TRUE;
         }
     }

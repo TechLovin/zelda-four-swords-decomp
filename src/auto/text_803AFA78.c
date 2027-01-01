@@ -54,11 +54,8 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->z = z;
 }
 
-static inline void showEffect(UnkStruct_803AFA78* self, s32 slot, u16 id) {
-    Vec3f pos;
-
-    Vec3f_set(&pos, lbl_80543418 + self->unk_0x2F0[slot].x, self->unk_0x2F0[slot].y - lbl_80543414, self->unk_0x2F0[slot].z);
-    fn_8013CC50(0, &pos, id, 1, 0, NULL, NULL, 1, lbl_805433D4);
+static inline void getEffectPos(Vec3f* dst, const Vec3f* pos) {
+    Vec3f_set(dst, lbl_80543418 + pos->x, pos->y - lbl_80543414, pos->z);
 }
 
 static inline void playSound(UnkObject_803AFA78* object, u32 soundId) {

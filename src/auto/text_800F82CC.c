@@ -34,9 +34,10 @@ static inline BOOL stepTo(f32* value, f32 target, f32 step) {
 }
 
 s8 fn_800F82CC(Vec3f* pos, Vec3f* target, f32 step) {
-    u8 count = stepTo(&pos->x, target->x, step);
+    u8 count = 0;
 
-    count = count + stepTo(&pos->y, target->y, step);
-    count = count + stepTo(&pos->z, target->z, step);
+    count += stepTo(&pos->x, target->x, step);
+    count += stepTo(&pos->y, target->y, step);
+    count += stepTo(&pos->z, target->z, step);
     return count == 3;
 }

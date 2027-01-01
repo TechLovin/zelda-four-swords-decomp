@@ -55,10 +55,6 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
-static inline s32 UnkActor_getLayer(const UnkActor* self) {
-    return self->mLayer;
-}
-
 void fn_802B8078(UnkActor* self) {
     self->mPlayerLayer = fn_8023DE58(self->mPlayer);
     if (self->mPlayerLayer < 8) {
@@ -123,16 +119,16 @@ void fn_802B8078(UnkActor* self) {
         spawnPos.y = self->mPos.y - lbl_80540AD4;
         spawnPos.z = self->mPos.z;
         fn_801F9484(fn_801F856C(), 'KMRI', self->mLayer, &spawnPos, 0x81, -1, -1);
-        spawnPos.x = self->mPos.x + lbl_80540AD4;
+        spawnPos.x = lbl_80540AD4 + self->mPos.x;
         spawnPos.y = self->mPos.y - lbl_80540AD4;
         spawnPos.z = self->mPos.z;
         fn_801F9484(fn_801F856C(), 'KMRI', self->mLayer, &spawnPos, 0x81, -1, -1);
         spawnPos.x = self->mPos.x - lbl_80540AD4;
-        spawnPos.y = self->mPos.y + lbl_80540AD4;
+        spawnPos.y = lbl_80540AD4 + self->mPos.y;
         spawnPos.z = self->mPos.z;
         fn_801F9484(fn_801F856C(), 'KMRI', self->mLayer, &spawnPos, 0x81, -1, -1);
-        spawnPos.x = self->mPos.x + lbl_80540AD4;
-        spawnPos.y = self->mPos.y + lbl_80540AD4;
+        spawnPos.x = lbl_80540AD4 + self->mPos.x;
+        spawnPos.y = lbl_80540AD4 + self->mPos.y;
         spawnPos.z = self->mPos.z;
         fn_801F9484(fn_801F856C(), 'KMRI', self->mLayer, &spawnPos, 0x81, -1, -1);
     }

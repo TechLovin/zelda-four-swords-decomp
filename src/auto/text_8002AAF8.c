@@ -582,7 +582,7 @@ extern "C" void fn_8002C1E8(void) {
     }
 }
 #pragma cplusplus reset
-extern "C" BOOL fn_8002C260(JASChannel* self) {
+extern "C" u8 fn_8002C260(JASChannel* self) {
     if (!self->mBankDisposeID) {
         return FALSE;
     }

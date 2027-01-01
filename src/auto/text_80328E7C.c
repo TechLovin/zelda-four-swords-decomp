@@ -89,19 +89,18 @@ static inline void UnkRect_copyMoved(UnkRect* dst, const UnkRect* src, f32 x, f3
 }
 
 static inline void UnkRect_getCenter(const UnkRect* self, Vec2f* center) {
-    center->x = lbl_80541CE8 * (self->left - self->right) + self->right;
-    center->y = lbl_80541CE8 * (self->top - self->bottom) + self->bottom;
+    center->x = 0.5f * (self->left - self->right) + self->right;
+    center->y = 0.5f * (self->top - self->bottom) + self->bottom;
 }
 
 void fn_80328E7C(UnkActor* self) {
     UnkRect rect;
     Vec2f center;
-    s32 i;
-    u8 collided;
     u8 touched = FALSE;
+    s32 i;
+    BOOL collided;
 
-    UnkRect_copy(&rect, &self->unk_0x060);
-    UnkRect_move(&rect, self->mPos.x, self->mPos.y);
+    UnkRect_copyMoved(&rect, &self->unk_0x060, self->mPos.x, self->mPos.y);
     self->unk_0x238[0] = 0;
     self->unk_0x238[1] = 0;
     self->unk_0x238[2] = 0;

@@ -52,7 +52,7 @@ struct Vec3f {
         z = other.z;
     }
 
-    void zero() { x = y = z = lbl_8053F740; }
+    void zero() { x = y = z = 0.0f; }
 
     void sub(const Vec3f& a, const Vec3f& b) {
         *(__vec2x32float__*)&x = *(const __vec2x32float__*)&a.x - *(const __vec2x32float__*)&b.x;

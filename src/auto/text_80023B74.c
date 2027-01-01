@@ -142,6 +142,12 @@ struct JAIAudience {
     /* 0x1C */ virtual void mixChannelOut(const JASSoundParams& params, JAIAudible* audible, s32 index);
 };
 
+struct JAISoundID {
+    bool isAnonymous() const { return mId == 0xFFFFFFFF; }
+
+    /* 0x0 */ u32 mId;
+}; // size 0x4
+
 struct JAISound {
     /* 0x08 */ virtual s32 getNumChild();
     /* 0x0C */ virtual JAISoundChild* getChild(s32 index);
@@ -155,12 +161,15 @@ struct JAISound {
     /* 0x04 */ void* mHandle;
     /* 0x08 */ JAIAudible* mAudible;
     /* 0x0C */ JAIAudience* mAudience;
-    /* 0x10 */ u8 unk_0x10[0xC];
+    /* 0x10 */ u8 unk_0x10[0x8];
+    /* 0x18 */ JAISoundID mSoundID;
     /* 0x1C */ JAISoundActivity mActivity;
     /* 0x1D */ u8 unk_0x1D;
     /* 0x1E */ u8 mState;
     /* 0x1F */ u8 mDead : 1;
-    /* 0x1F */ u8 unk_0x1F_1 : 7;
+    /* 0x1F */ u8 unk_0x1F_1 : 3;
+    /* 0x1F */ u8 unk_0x1F_4 : 1;
+    /* 0x1F */ u8 unk_0x1F_5 : 3;
     /* 0x20 */ u32 mUserData;
     /* 0x24 */ JAISoundFader mFader;
     /* 0x34 */ u8 unk_0x34[0x8];
@@ -173,10 +182,6 @@ struct JSUPtrLink {
     /* 0x8 */ JSUPtrLink* mPrev;
     /* 0xC */ JSUPtrLink* mNext;
 }; // size 0x10
-
-struct JAISoundID {
-    /* 0x0 */ u32 mId;
-}; // size 0x4
 
 struct JAISeqStrategy {
     /* 0x08 */ virtual void unkVirtual_0x08();

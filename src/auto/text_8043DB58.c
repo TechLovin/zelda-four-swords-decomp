@@ -77,6 +77,8 @@ struct J2DPicture : public J2DPane {
     /* 0xDC */ virtual void unkVirtual_0xDC();
     /* 0xE0 */ virtual void unkVirtual_0xE0();
     /* 0xE4 */ virtual void draw(f32 x, f32 y, bool mirrorX, bool mirrorY, bool rotate90);
+    /* 0xE8 */ virtual void unkVirtual_0xE8();
+    /* 0xEC */ virtual void draw(f32 x, f32 y, f32 width, f32 height, bool mirrorX, bool mirrorY, bool rotate90);
 };
 #pragma cplusplus reset
 

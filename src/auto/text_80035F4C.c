@@ -72,7 +72,7 @@ typedef struct JASOscillatorData JASOscillatorData;
 
 #pragma cplusplus on
 typedef bool JASTrackFlag; /* bool has no name in the C parts of this file */
-typedef u8 JASPauseFlag;
+typedef bool JASPauseFlag;
 #pragma cplusplus reset
 
 /* JSystem's JASTrack */

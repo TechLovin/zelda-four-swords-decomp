@@ -32,8 +32,8 @@ typedef struct CStick {
     /* 0x4 */ f32 mPosY;
     /* 0x8 */ f32 mValue;
     /* 0xC */ s16 mAngle;
-    /* 0xE */ u8 unk_0xE;
-    /* 0xF */ u8 unk_0xF;
+    /* 0xE */ s8 unk_0xE; /* raw x */
+    /* 0xF */ s8 unk_0xF; /* raw y */
 } CStick; // size 0x10
 
 /* JUTGamePad::CRumble */
@@ -644,6 +644,52 @@ void fn_8008DADC(CStick* self) {
     self->mAngle = 0;
 }
 
+u32 fn_8008DDB0(CStick* self, u32 button); /* JUTGamePad::CStick::getButton */
+#pragma cplusplus on
+extern "C" u32 fn_8008DAF8(CStick* self, s8 x, s8 y, EStickMode mode, EWhichStick which, u32 button) {
+    s32 clamp;
+
+    switch (lbl_80539D9C) {
+        case 1:
+            clamp = which == WHICH_MAIN_STICK ? 54 : 42;
+            break;
+        case 2:
+            clamp = which == WHICH_MAIN_STICK ? 38 : 29;
+            break;
+        default:
+            clamp = which == WHICH_MAIN_STICK ? 69 : 57;
+            break;
+    }
+
+    self->unk_0xE = x;
+    self->unk_0xF = y;
+    self->mPosX = (f32)x / (f32)clamp;
+    self->mPosY = (f32)y / (f32)clamp;
+    self->mValue = sqrtf(self->mPosX * self->mPosX + self->mPosY * self->mPosY);
+
+    if (self->mValue > 1.0f) {
+        if (mode == STICK_MODE_1) {
+            self->mPosX /= self->mValue;
+            self->mPosY /= self->mValue;
+        }
+        self->mValue = 1.0f;
+    }
+
+    if (self->mValue > 0.0f) {
+        if (self->mPosY == 0.0f) {
+            if (self->mPosX > 0.0f) {
+                self->mAngle = 0x4000;
+            } else {
+                self->mAngle = -0x4000;
+            }
+        } else {
+            self->mAngle = 10430.379f * atan2f(self->mPosX, -self->mPosY);
+        }
+    }
+
+    return fn_8008DDB0(self, button >> (which == WHICH_MAIN_STICK ? 24 : 16));
+}
+#pragma cplusplus reset
 u32 fn_8008DDB0(CStick* self, u32 button) {
     button &= 0xF;
 

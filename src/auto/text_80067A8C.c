@@ -1207,6 +1207,39 @@ int fn_8006D668(void* ctrl, int ch, int action); /* __StringRead */
 u32 fn_8006DC30(int base, int max_width, int (*readProc)(void*, int, int), void* readProcArg, int* chars_scanned,
                 int* negative, int* overflow);
 
+enum strtoul_scan_states {
+    start = 0x01,
+    check_for_zero = 0x02,
+    leading_zero = 0x04,
+    need_digit = 0x08,
+    digit_loop = 0x10,
+    finished = 0x20,
+    failure = 0x40
+};
+
+#define final_state(scan_state) ((scan_state) & (finished | failure))
+#define success(scan_state) ((scan_state) & (leading_zero | digit_loop | finished))
+
+/* ctype (MSL) */
+extern u8 lbl_80497CF0[0x100]; /* __ctype_map */
+extern u8 lbl_80497EF0[0x100]; /* __upper_map */
+
+static inline int isspace(int c) {
+    return lbl_80497CF0[(u8)c] & 0x06; /* motion or space character */
+}
+
+static inline int isdigit(int c) {
+    return lbl_80497CF0[(u8)c] & 0x10;
+}
+
+static inline int isalpha(int c) {
+    return lbl_80497CF0[(u8)c] & 0xC0; /* lower or upper case letter */
+}
+
+static inline int toupper(int c) {
+    return c == -1 ? -1 : (int)lbl_80497EF0[(u8)c];
+}
+
 extern int lbl_8053A738; /* errno */
 
 extern f32 lbl_80539D38[]; /* __float_nan */

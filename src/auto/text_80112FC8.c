@@ -126,7 +126,8 @@ u8 fn_8038AD24(s32 player, s32 message, s32 id, s32 layer, TVec3f pos, s32 flags
 }
 
 static inline u16 atan2Angle(f32 y, f32 x) {
-    return (s32)(fn_80093340(lbl_80534C00, y, x) * lbl_8053C63C);
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+    return (s32)(radians * (32768.0f / 3.1415927f));
 }
 
 static inline u8 isAtGoal(s32 distX, s32 distY) {
@@ -136,4 +137,82 @@ static inline u8 isAtGoal(s32 distX, s32 distY) {
     return FALSE;
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80112FC8(UnkActor_80112FC8* self) {
+    fn_8010DF78(self);
+
+    Rect rect(self->unk_0x060);
+    rect.move(self->mPos.x, self->mPos.y);
+    if (self->mState == 0 || self->mState == 1) {
+        fn_80239914(&rect, self->mLayer, self->mId);
+    }
+    if (self->mState >= 2 && self->mState <= 5) {
+        fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+    }
+
+    switch (self->mState) {
+        case 0: {
+            fn_8022FEB8(&rect, self->mLayer, self->mId, 1, 0);
+
+            s32 player = fn_8022FD8C(self->mId);
+            if (player >= 0 && player < 4 && (lbl_8053AAF8->unk_0x82 & (u8)(1 << player))) {
+                TVec3f pos(self->mPos);
+                pos.y += lbl_8053C658;
+                if (fn_8038AD24(player, 0x23E, self->mId, self->mLayer, pos, 0x20)) {
+                    self->mPlayerIndex = player;
+                    fn_80112654(self, 1);
+                }
+            }
+            break;
+        }
+        case 1:
+            fn_8022FF8C(self->mPlayerIndex, &rect, self->mLayer, self->mId, 1, 0);
+            if (fn_80388CAC(self->mPlayerIndex, self->mId)) {
+                self->mPlayerIndex = -1;
+                fn_80112654(self, 0);
+            }
+            break;
+        case 3:
+            if (fn_801D208C(&self->mAnim) && self->mAnim.mIndex == 10) {
+                fn_801D22DC(&self->mAnim, 0, 2, 0);
+                fn_801D1F14(&self->mAnim, lbl_8053C628);
+            }
+            break;
+        case 4:
+            if (fn_801D208C(&self->mAnim) && self->mAnim.mIndex == 10) {
+                fn_801D22DC(&self->mAnim, 0, 2, 0);
+                fn_801D1F14(&self->mAnim, lbl_8053C628);
+            }
+            break;
+        case 12: {
+            self->mAngle += lbl_8053C630;
+            fn_801CD950(&self->mSpeed, lbl_8053C634, lbl_8053C638);
+
+            u16 angle = atan2Angle(self->mGoal.x - self->mPos.x, self->mGoal.y - self->mPos.y);
+            self->mVelocity.x = self->mSpeed * lbl_8052EBC0[angle >> 5].sin;
+            self->mVelocity.y = self->mSpeed * lbl_8052EBC0[angle >> 5].cos;
+
+            s32 distX = fn_801CD950(&self->mPos.x, self->mGoal.x, self->mVelocity.x);
+            s32 distY = fn_801CD950(&self->mPos.y, self->mGoal.y, self->mVelocity.y);
+            fn_801CD950(&self->mScale, lbl_8053C638, lbl_8053C640);
+            if (isAtGoal(distX, distY)) {
+                fn_80112654(self, 13);
+            }
+            break;
+        }
+        case 13:
+            fn_801CD950(&self->mScale, lbl_8053C628, lbl_8053C62C);
+            break;
+        case 15:
+            self->unk_0x11D = 0;
+            break;
+    }
+
+    fn_801D1C18(&self->mAnim);
+    if (self->unk_0x230) {
+        fn_80112AE8(self);
+    }
+}
 #pragma cplusplus reset

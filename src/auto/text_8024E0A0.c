@@ -154,10 +154,10 @@ static inline Vec3f* UnkPlayer_getMainPos(UnkPlayer* self) {
     if (self->mLayer == 8) {
         f32 toTop;
         f32 toLeft;
-        f32 fromLeft;
-        f32 fromTop;
-        const UnkBox* box;
         s32 layer;
+        const UnkBox* box;
+        f32 fromTop;
+        f32 fromLeft;
         UnkScene* scene = fn_802D6A9C();
 
         toLeft = scene->unk_0xCC.left;

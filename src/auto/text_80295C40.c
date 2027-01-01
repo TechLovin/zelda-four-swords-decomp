@@ -49,7 +49,7 @@ typedef struct UnkActor {
     /* 0x2BB */ u8 unk_0x2BB;
     /* 0x2BC */ u8 unk_0x2BC[4]; // by player
     /* 0x2C0 */ u8 unk_0x2C0[0x2FC - 0x2C0];
-    /* 0x2FC */ JPABaseEmitter* mEmitters[4];
+    /* 0x2FC */ JPABaseEmitter* mEmitters[2][2];
 } UnkActor;
 
 extern const f32 lbl_80540688; /* 1.0f */

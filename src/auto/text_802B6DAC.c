@@ -120,21 +120,19 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_802B6DAC(UnkActor_802B6DAC* self) {
     if (self->mState == 1 || self->mState >= 3) {
         UnkDrawParams params;
-        char type;
 
         UnkDrawParams_init(&params);
         params.unk_0x1C = 0;
         params.unk_0x1D = 1;
 
-        type = self->unk_0x248[0];
-        if (type == 'r' || type == 's' || type == 'y') {
-            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_ura.bti"), &params, 7, lbl_80540A88, lbl_80540A8C, lbl_80540A88);
-        } else if (type == 'l' || type == 'x' || type == 'p') {
-            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_yasi.bti"), &params, 7, lbl_80540A88, lbl_80540A8C, lbl_80540A88);
-        } else if (type == 'u') {
-            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_yuki.bti"), &params, 7, lbl_80540A88, lbl_80540A8C, lbl_80540A88);
+        if (self->getType() == 'r' || self->getType() == 's' || self->getType() == 'y') {
+            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_ura.bti"), &params, 7, 0.0f, -18.0f, 0.0f);
+        } else if (self->getType() == 'l' || self->getType() == 'x' || self->getType() == 'p') {
+            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_yasi.bti"), &params, 7, 0.0f, -18.0f, 0.0f);
+        } else if (self->getType() == 'u') {
+            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_yuki.bti"), &params, 7, 0.0f, -18.0f, 0.0f);
         } else {
-            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_omote.bti"), &params, 7, lbl_80540A88, lbl_80540A8C, lbl_80540A88);
+            fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', "wood_omote.bti"), &params, 7, 0.0f, -18.0f, 0.0f);
         }
     }
 }

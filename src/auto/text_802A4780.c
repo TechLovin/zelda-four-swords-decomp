@@ -91,16 +91,34 @@ struct UnkDrawParams {
     /* 0x38 */ s32 unk_0x38;
 };
 
-/* Constants of the actor's file, reached through one base address */
-struct UnkStruct_8046C658 {
-    /* 0x000 */ s32 mOffsetX[7][4];
-    /* 0x070 */ s32 mOffsetY[7][4];
-    /* 0x0E0 */ u8 unk_0x0E0[0x1BC - 0xE0];
-    /* 0x1BC */ char mSobName[0x14]; /* "enemy_gc_sob.bin" */
-};
-
 extern "C" {
-extern const UnkStruct_8046C658 lbl_8046C658;
+/*
+ * Constants of the actor's file (.rodata 0x8046C658-0x8046C828), also used by text_802A4654.c.
+ * Only the offsets and the file name are used here; the borders between the others are guesses.
+ */
+extern const s32 lbl_8046C658[7][4] = {
+    /* x offsets */
+    { -24, 40, -24, 40 }, { 0, 64, 0, 64 },    { 0, -48, 48, 0 },    { 0, 32, 64, 96 },
+    { 0, 0, 0, 0 },       { 0, 48, 112, 160 }, { 80, -80, 80, -80 },
+};
+extern const s32 lbl_8046C6C8[7][4] = {
+    /* y offsets */
+    { -24, -24, 40, 40 }, { 0, 0, 64, 64 }, { 0, 48, 48, 96 },     { 0, 0, 0, 0 },
+    { 0, 32, 64, 96 },    { 0, 48, 48, 0 }, { -32, -32, 80, -80 },
+};
+extern const s32 lbl_8046C738[7] = { 8, 0, 32, 32, 0, 48, 48 };
+extern const s32 lbl_8046C754[7] = { 0, 0, 48, 72, 0, 0, 0 };
+extern const f32 lbl_8046C770[6][2] = {
+    { 0.0f, 32.0f }, { 0.0f, 48.0f }, { 0.0f, 72.0f }, { 0.0f, 32.0f }, { 48.0f, 0.0f }, { 48.0f, 8.0f },
+};
+extern const s32 lbl_8046C7A0[15] = { 30, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1 };
+extern const u16 lbl_8046C7DC[7][4] = {
+    { 0x209, 0x20A, 0x20B, 0x20F }, { 0x210, 0x211, 0x206, 0x207 }, { 0x208, 0x20C, 0x20D, 0x20E },
+    { 0x216, 0x217, 0x218, 0x219 }, { 0x21E, 0x21F, 0x220, 0x221 }, { 0x212, 0x213, 0x214, 0x215 },
+    { 0x21A, 0x21B, 0x21C, 0x21D },
+};
+extern const char lbl_8046C814[] = "enemy_gc_sob.bin";
+
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 

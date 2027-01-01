@@ -100,17 +100,9 @@ struct UnkFire {
 
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern f32 lbl_80534C00[];         /* atan table */
-extern const f32 lbl_8053E0C8;
-extern const f32 lbl_8053E0CC;
-extern const f32 lbl_8053E0EC;
-extern const f32 lbl_8053E100;
-extern const f32 lbl_8053E110;
-extern const f32 lbl_8053E11C;
-extern const f32 lbl_8053E18C;
 extern const f32 lbl_8053E1B0; /* 32768.0f / 3.1415927f */
-extern const f32 lbl_8053E1B8;
-extern const f32 lbl_8053E1BC;
-extern const f32 lbl_8053E1C0;
+extern const f32 lbl_8053E1BC; /* 0.03f */
+extern const f32 lbl_8053E1C0; /* 0.005f */
 
 f32 fn_80093340(const f32* table, f32 y, f32 x); /* atan2, in radians */
 s32 fn_801F7818(void* manager, s32 type, s32 layer, UnkFire** actors, s32 excludeId);

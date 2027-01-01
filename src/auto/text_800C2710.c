@@ -2505,7 +2505,7 @@ void* fn_800CE1EC(const void* base, u32 offset); /* JSUConvertOffsetToPtr */
 u8* fn_800CE204(u8* base, u32 offset);           /* JSUConvertOffsetToPtr */
 
 /* The component type of an attribute in a vertex format list */
-static inline s32 getFmtType(const GXVtxAttrFmtList* fmtList, s32 attr) {
+static inline s32 getFmtType(GXVtxAttrFmtList* fmtList, s32 attr) {
     for (; fmtList->mAttr != 0xFF; fmtList++) { /* GX_VA_NULL */
         if (fmtList->mAttr == attr) {
             return fmtList->mType;

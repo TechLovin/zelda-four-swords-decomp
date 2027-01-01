@@ -41,16 +41,6 @@ static inline s32 getPacketSize(s32 sizeType) {
     return lbl_80541618[sizeType];
 }
 
-/* returns the number of sprites in the packet */
-static inline s32 copySprites(UnkSprite* dst, const UnkSprite* src, s32 sizeType) {
-    s32 i;
-
-    for (i = 0; i < getPacketSize(sizeType) - 7; i++) {
-        *dst++ = *src++;
-    }
-    return i;
-}
-
 static inline s32 getTile(UnkSprite* sprite) {
     return (sprite->mTileHigh << 8) | sprite->mTileLow;
 }
@@ -61,17 +51,24 @@ static inline void setX(UnkSprite* sprite, s32 x) {
 }
 
 void fn_803068D0(UnkPacket_802F53F4* packet) {
-    if (packet->mState != 0) {
-        s32 buffer = packet->mBuffer;
-        UnkSprite(*buffers)[SPRITE_COUNT] = lbl_80506F88[fn_8022F340(packet->mPlayer)];
-        UnkSprite* sprites = buffers[buffer];
-        const UnkSprite* src = packet->mSprites;
-        u8 type = packet->mType;
-        UnkSprite* dst;
-        s32 i;
+    s32 i;
+    s32 sizeType;
+    s32 buffer;
+    UnkSprite* dst;
+    const UnkSprite* src;
+    UnkSprite* sprites;
+    UnkSprite(*buffers)[SPRITE_COUNT];
 
-        for (i = 0, dst = sprites; i < getPacketSize(type) - 7; i++, src++, dst++) {
-            *dst = *src;
+    if (packet->mState != 0) {
+        buffer = packet->mBuffer;
+        buffers = lbl_80506F88[fn_8022F340(packet->mPlayer)];
+        sprites = buffers[buffer];
+        dst = sprites;
+        src = packet->mSprites;
+        sizeType = packet->mSizeType;
+
+        for (i = 0; i < getPacketSize(sizeType) - 7; i++) {
+            *dst++ = *src++;
         }
         for (; i < SPRITE_COUNT; i++) {
             setX(&sprites[i], SPRITE_X_HIDDEN);

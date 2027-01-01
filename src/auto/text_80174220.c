@@ -72,14 +72,91 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->y = y;
 }
 
-static inline void UnkBox_getCenter(const UnkBox* self, Vec2f* center) {
-    Vec2f_set(center, lbl_8053DAC8 * (self->left - self->right) + self->right,
-              lbl_8053DAC8 * (self->top - self->bottom) + self->bottom);
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
 }
 
-static inline UnkActor* getTarget(s32 id) {
-    if (id < 0) {
-        return NULL;
+static inline f32 getHitLeft(const UnkActor* self) {
+    return self->mHitBox.left + self->mPos.x;
+}
+
+static inline f32 getHitTop(const UnkActor* self) {
+    return self->mHitBox.top + self->mPos.y;
+}
+
+static inline f32 getHitRight(const UnkActor* self) {
+    return self->mHitBox.right + self->mPos.x;
+}
+
+static inline f32 getHitBottom(const UnkActor* self) {
+    return self->mHitBox.bottom + self->mPos.y;
+}
+
+static inline void getHitCenter(const UnkActor* self, Vec2f* center) {
+    Vec2f_set(center, lbl_8053DAC8 * (getHitLeft(self) - getHitRight(self)) + getHitRight(self),
+              lbl_8053DAC8 * (getHitTop(self) - getHitBottom(self)) + getHitBottom(self));
+}
+
+void fn_80174220(UnkActor* self) {
+    Vec3f savedPos;
+    s32 i;
+    s32 type = self->mParams & 0xFF;
+    s32 direction = self->mDirection;
+    s32 index = direction;
+
+    if (type == 8 && self->unk_0x23C != 0) {
+        index = direction + 4;
     }
-    return fn_801F666C(fn_801F856C(), id);
+    if (index < 4) {
+        Vec3f_copy(&savedPos, &self->mPos);
+        self->mPos.x += lbl_804A0AD8[direction].x;
+        self->mPos.y += lbl_804A0AD8[self->mDirection].y;
+    }
+    UnkBox_set(&self->mHitBox, lbl_804A0B10[index].left, lbl_804A0B10[index].top, lbl_804A0B10[index].right,
+               lbl_804A0B10[index].bottom);
+
+    if (self->unk_0x094 == 0 || self->unk_0x094 == 2) {
+        s32 id = self->mTargetId;
+
+        if (id >= 0) {
+            UnkActor* target = fn_801F666C(fn_801F856C(), id);
+
+            if (target != NULL && target->unk_0x0D8 == 0) {
+                if (self->unk_0x094 == 0) {
+                    fn_801F2B7C(self, self->unk_0x114, -1, 1);
+                } else {
+                    fn_801F2B7C(self, 4, -1, 3);
+                }
+            }
+        }
+        self->unk_0x108 = 10000;
+        fn_801EF510(self);
+        for (i = 0; i < 4; i++) {
+            s32 player = fn_801F285C(self, NULL, NULL, 1, i);
+
+            if (player >= 0 && !fn_80235448(player)) {
+                Vec2f center;
+
+                getHitCenter(self, &center);
+                if (fn_80237948(player, &center)) {
+                    s32 targetId;
+
+                    fn_80230FD0(player, 0x20002);
+                    targetId = self->mTargetId;
+                    if (targetId >= 0) {
+                        UnkActor* target = fn_801F666C(fn_801F856C(), targetId);
+
+                        if (target != NULL) {
+                            target->unk_0x094 = player + 1;
+                            fn_8013CC50(self->mLayer, &self->mPos, 0x473, 0, 1, NULL, NULL, 1, lbl_8053DAC0);
+                            fn_8013CC50(self->mLayer, &self->mPos, 0x474, 0, 1, NULL, NULL, 1, lbl_8053DAC0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Vec3f_copy(&self->mPos, &savedPos);
 }

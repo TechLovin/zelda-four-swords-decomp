@@ -162,7 +162,10 @@ void fn_80219AFC(UnkActor* self, s32 state) {
             self->unk_0x258 = lbl_8053FC94;
             box = getLayerBox(self->mLayer);
             pos = &self->unk_0x024;
-            angle = (self->mFlags & 0x2000) ? 0x5556 : -0x5556;
+            angle = -0x5556;
+            if (UnkActor_checkFlags(self, 0x2000)) {
+                angle = 0x5556;
+            }
             fn_801CBB98(box, pos, angle, &edge, lbl_8053FC98);
             Vec3f_set(&self->mPos, edge.x, edge.y, lbl_8053FC90);
             break;
@@ -190,17 +193,15 @@ void fn_80219AFC(UnkActor* self, s32 state) {
             break;
         case 12: {
             const UnkBox* box;
-            u32 flags;
             s16 angle;
 
             self->unk_0x258 = lbl_8053FC94;
             fn_801D22DC(&self->mAnim, 1, 0, 0);
             box = getLayerBox(self->mLayer);
-            flags = self->mFlags;
-            if (flags & 0x10000) {
-                self->mFlags |= 0x2000;
+            if (UnkActor_checkFlags(self, 0x10000)) {
                 angle = -0x3556;
-            } else if (flags & 0x2000) {
+                UnkActor_setFlags(self, 0x2000);
+            } else if (UnkActor_checkFlags(self, 0x2000)) {
                 angle = -0x2AAA;
             } else {
                 angle = 0x2AAA;

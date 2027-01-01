@@ -1807,47 +1807,6 @@ typedef struct J3DShapeFactory {
     const Vec3f& getMin(int idx) const { return mpShapeInitData[mpIndexTable[idx]].mMin; }
     const Vec3f& getMax(int idx) const { return mpShapeInitData[mpIndexTable[idx]].mMax; }
 
-    J3DShapeMtx* newShapeMtx(u32 flags, int shapeNo, int mtxGroupNo) const {
-        J3DShapeMtx* shapeMtx = 0;
-        const J3DShapeInitData& initData = mpShapeInitData[mpIndexTable[shapeNo]];
-        const J3DShapeMtxInitData& mtxInitData = (&mpMtxInitData[initData.mMtxInitDataIndex])[mtxGroupNo];
-
-        switch (flags & 0x10) {
-            case 0x10:
-                switch (initData.mShapeMtxType) {
-                    case 0:
-                        shapeMtx = new J3DShapeMtxConcatView(mtxInitData.mUseMtxIndex);
-                        break;
-                    case 1:
-                        shapeMtx = new J3DShapeMtxBBoardConcatView(mtxInitData.mUseMtxIndex);
-                        break;
-                    case 2:
-                        shapeMtx = new J3DShapeMtxYBBoardConcatView(mtxInitData.mUseMtxIndex);
-                        break;
-                    case 3:
-                        shapeMtx = new J3DShapeMtxMultiConcatView(mtxInitData.mUseMtxIndex, mtxInitData.mUseMtxNum,
-                                                                  &mpMtxTable[mtxInitData.mFirstUseMtxIndex]);
-                        break;
-                }
-                break;
-            case 0:
-            default:
-                switch (initData.mShapeMtxType) {
-                    case 0:
-                    case 1:
-                    case 2:
-                        shapeMtx = new J3DShapeMtx(mtxInitData.mUseMtxIndex);
-                        break;
-                    case 3:
-                        shapeMtx = new J3DShapeMtxMulti(mtxInitData.mUseMtxIndex, mtxInitData.mUseMtxNum,
-                                                        &mpMtxTable[mtxInitData.mFirstUseMtxIndex]);
-                        break;
-                }
-                break;
-        }
-        return shapeMtx;
-    }
-
     /* 0x00 */ J3DShapeInitData* mpShapeInitData;
     /* 0x04 */ u16* mpIndexTable;
     /* 0x08 */ void* mpVtxDescList;
@@ -4345,10 +4304,9 @@ extern "C" void fn_800C7BB4(J3DDeformer* self, J3DVertexBuffer* buffer, J3DClust
 
         for (u16 j = 0; j < keyNum; j++) {
             u32 posIdx = key[j].mPosIdx[i];
-            f32* src = &srcArray[(posIdx & ~0xE000) * 3];
-            f32 x = src[0];
-            f32 y = src[1];
-            f32 z = src[2];
+            f32 x = srcArray[(posIdx & ~0xE000) * 3 + 0];
+            f32 y = srcArray[(posIdx & ~0xE000) * 3 + 1];
+            f32 z = srcArray[(posIdx & ~0xE000) * 3 + 2];
 
             x *= sign[(posIdx >> 15) & 1];
             y *= sign[(posIdx >> 14) & 1];
@@ -6306,9 +6264,9 @@ extern "C" J3DShape* fn_800CE4EC(J3DShapeFactory* self, s32 shapeNo, u32 flags, 
 
 #pragma cplusplus on
 extern "C" J3DShapeMtx* fn_800CE6A0(const J3DShapeFactory* self, u32 flags, s32 shapeNo, s32 mtxGroupNo) {
+    J3DShapeMtx* shapeMtx = 0;
     const J3DShapeInitData& initData = self->mpShapeInitData[self->mpIndexTable[shapeNo]];
     const J3DShapeMtxInitData& mtxInitData = (&self->mpMtxInitData[initData.mMtxInitDataIndex])[mtxGroupNo];
-    J3DShapeMtx* shapeMtx = 0;
 
     switch (flags & 0x10) {
         case 0x10:
@@ -6322,10 +6280,12 @@ extern "C" J3DShapeMtx* fn_800CE6A0(const J3DShapeFactory* self, u32 flags, s32 
                 case 2:
                     shapeMtx = new J3DShapeMtxYBBoardConcatView(mtxInitData.mUseMtxIndex);
                     break;
-                case 3:
+                case 3: {
+                    u16* useMtxIndexTable = &self->mpMtxTable[mtxInitData.mFirstUseMtxIndex];
                     shapeMtx = new J3DShapeMtxMultiConcatView(mtxInitData.mUseMtxIndex, mtxInitData.mUseMtxNum,
-                                                              self->mpMtxTable + mtxInitData.mFirstUseMtxIndex);
+                                                              useMtxIndexTable);
                     break;
+                }
             }
             break;
         case 0:
@@ -6338,7 +6298,7 @@ extern "C" J3DShapeMtx* fn_800CE6A0(const J3DShapeFactory* self, u32 flags, s32 
                     break;
                 case 3:
                     shapeMtx = new J3DShapeMtxMulti(mtxInitData.mUseMtxIndex, mtxInitData.mUseMtxNum,
-                                                    self->mpMtxTable + mtxInitData.mFirstUseMtxIndex);
+                                                    &self->mpMtxTable[mtxInitData.mFirstUseMtxIndex]);
                     break;
             }
             break;
@@ -7842,23 +7802,25 @@ extern "C" void fn_800D39E0(J3DTevBlock4* self) {
 
 #pragma cplusplus on
 extern "C" void fn_800D3B40(J3DTevBlock16* self) {
-    for (s32 i = 0; i < 8; i++) {
+    int i;
+
+    for (i = 0; i < 8; i++) {
         self->mTexNo[i] = 0xFFFF;
     }
     self->mTevStageNum = 1;
-    for (s32 i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         self->mTevColor[i] = lbl_8053BBBC;
     }
-    for (s32 i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         self->mTevKColor[i] = lbl_8053BBC8;
     }
-    for (s32 i = 0; i < 16; i++) {
+    for (i = 0; i < 16; i++) {
         self->mTevKColorSel[i] = 0xC;
     }
-    for (s32 i = 0; i < 16; i++) {
+    for (i = 0; i < 16; i++) {
         self->mTevKAlphaSel[i] = 0x1C;
     }
-    for (s32 i = 0; i < 16; i++) {
+    for (i = 0; i < 16; i++) {
         J3DTevStage_setStageNo(&self->mTevStage[i], i);
     }
     self->mTexNoOffset = 0;

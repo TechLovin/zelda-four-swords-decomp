@@ -217,6 +217,14 @@ static inline f32 maxf(f32 a, f32 b) {
     return a >= b ? a : b;
 }
 
+static inline f32 UnkMenuPane_getPosY(UnkMenuPane* self) {
+    return fn_80095FB4(self->mPane)->y0;
+}
+
+static inline f32 UnkMenuPane_getInitPosY(UnkMenuPane* self) {
+    return self->mInitPosY;
+}
+
 /* how far the upper boxes have slid, same as fn_8043D514 */
 static inline f32 UnkClass_8053AED0_getTopOffset(UnkClass_8053AED0* self) {
     f32 offset = 0.0f;
@@ -382,8 +390,8 @@ void fn_8043E398(UnkClass_8053AED0* self, const Vec3f* pos1, const Vec3f* pos2) 
     fn_8030C5F0(lbl_8053AB10->unk_0x24, pos1, 0, 0, &screenPos1);
     fn_8030C5F0(lbl_8053AB10->unk_0x24, pos2, 0, 0, &screenPos2);
     margin = maxf(fabsf(screenPos2.x - screenPos1.x), fabsf(screenPos2.y - screenPos1.y));
-    x = (screenPos1.x + screenPos2.x) * 0.5f;
-    y = (screenPos1.y + screenPos2.y) * 0.5f;
+    x = (screenPos1.x + screenPos2.x) / 2.0f;
+    y = (screenPos1.y + screenPos2.y) / 2.0f;
 
     if (!fn_8043DF24(93.0f, 61.5f + UnkClass_8053AED0_getTopOffset(lbl_8053AED0), x, y, margin)) {
         lbl_8053AED0->unk_0xDC |= 1;

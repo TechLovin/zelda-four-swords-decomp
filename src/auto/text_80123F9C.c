@@ -107,6 +107,15 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = xy;
 }
 
+static inline void UnkLimt_setPos(UnkLimt* self, Vec3f pos) {
+    Vec3f_copy(&self->mPos, &pos);
+}
+
+static inline void Vec3f_assign(Vec3f* dst, const Vec3f* src) {
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -151,4 +160,34 @@ static inline f32 sinTable(f32 angle) {
 
 static inline UnkLimt* getLimt(s32 id) {
     return (UnkLimt*)fn_801F666C(fn_801F856C(), id);
+}
+
+void fn_80123F9C(UnkActor_80123F9C* self) {
+    UnkDrawParams params;
+
+    fn_801F5778(self);
+    if (self->unk_0x332) {
+        s32 i;
+        Vec3f pos;
+
+        Vec3f_copy(&pos, &self->mPos);
+        pos.y += lbl_8053C9D8;
+        pos.x -= lbl_8053CA20 * (self->count - 1);
+        for (i = 0; i < self->count; i++) {
+            UnkLimt* limt = getLimt(self->ids[i]);
+            if (limt == NULL) {
+                self->ids[i] = -1;
+            } else {
+                if (i > 0) {
+                    pos.x += lbl_8053CA24;
+                }
+                Vec3f_copy(&limt->mPos, &pos);
+            }
+        }
+    }
+    UnkDrawParams_init(&params);
+    if (self->unk_0x333) {
+        params.mPaletteMap.unk_0x10.rgba.a = lbl_8053CA28 * sinTable(self->unk_0x354 * 60);
+    }
+    fn_801F02BC(self, self->mFileName, self->unk_0x338 + self->unk_0x240, lbl_8053C9F8, lbl_8053C9F8, &params, 0x407, 0, 0);
 }

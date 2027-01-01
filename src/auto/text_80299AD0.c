@@ -16,10 +16,6 @@ struct Vec3f {
         *(__vec2x32float__*)&x = otherXY;
         z = otherZ;
     }
-    void add(f32 offsetX, f32 offsetY) {
-        x += offsetX;
-        y += offsetY;
-    }
     f32 squared() const { return x * x + y * y + z * z; }
 
     /* 0x0 */ f32 x;

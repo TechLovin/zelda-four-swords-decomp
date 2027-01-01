@@ -157,7 +157,7 @@ public:
     /* 0x008 */ JASDSPChannel* mDspChannel;
     /* 0x00C */ Callback mCallback;
     /* 0x010 */ void* mCallbackData;
-    /* 0x014 */ s32 unk_0x14;
+    /* 0x014 */ u32 unk_0x14; // updates left until callback type 3
     /* 0x018 */ void* mBankDisposeID;
     /* 0x01C */ JASOscillator mOscillators[2];
     /* 0x05C */ JASLfo mVibrate;

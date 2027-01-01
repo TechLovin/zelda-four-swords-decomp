@@ -148,3 +148,70 @@ void fn_804023D0(UnkPaneAnm* self, J2DPane* pane, u8 alpha);
 void fn_80402E08(UnkPaneAnm* self, f32 x, f32 y);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803C1340(UnkStruct_803CE370* self) {
+    fn_80402E08(self->unk_0x050, lbl_80543494, lbl_80543458);
+    self->unk_0x050->unk_0x20 = 0;
+    self->unk_0x050->mPane->setAlpha(0);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur01'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur02'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur03'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur04'), self->unk_0x050->mInitAlpha);
+
+    ((J2DPicture*)self->mScreen->search('Pcopb01'))->setBlackWhite(self->mBlack, self->mWhite);
+    ((J2DPicture*)self->mScreen->search('Pcopb02'))->setBlackWhite(self->mBlack, self->mWhite);
+    ((J2DPicture*)self->mScreen->search('Pdelb01'))->setBlackWhite(self->mBlack, self->mWhite);
+    ((J2DPicture*)self->mScreen->search('Pdelb02'))->setBlackWhite(self->mBlack, self->mWhite);
+
+    self->unk_0x038[0]->unk_0x20 = 0;
+    self->unk_0x038[0]->unk_0x22 = 0;
+    self->unk_0x038[0]->unk_0x26 = 0;
+    self->unk_0x044[0]->unk_0x20 = 0;
+    self->unk_0x044[0]->unk_0x22 = 0;
+    self->unk_0x044[0]->unk_0x26 = 0;
+    self->unk_0x038[1]->unk_0x20 = 0;
+    self->unk_0x038[1]->unk_0x22 = 0;
+    self->unk_0x038[1]->unk_0x26 = 0;
+    self->unk_0x044[1]->unk_0x20 = 0;
+    self->unk_0x044[1]->unk_0x22 = 0;
+    self->unk_0x044[1]->unk_0x26 = 0;
+    self->unk_0x038[2]->unk_0x20 = 0;
+    self->unk_0x038[2]->unk_0x22 = 0;
+    self->unk_0x038[2]->unk_0x26 = 0;
+    self->unk_0x044[2]->unk_0x20 = 0;
+    self->unk_0x044[2]->unk_0x22 = 0;
+    self->unk_0x044[2]->unk_0x26 = 0;
+
+    self->unk_0x014[0]->unk_0x20 = 0;
+    self->unk_0x014[0]->unk_0x26 = 0;
+    self->unk_0x014[1]->unk_0x20 = 0;
+    self->unk_0x014[1]->unk_0x26 = 0;
+    self->unk_0x014[2]->unk_0x20 = 0;
+    self->unk_0x014[2]->unk_0x26 = 0;
+
+    self->unk_0x034->mPane->setAlpha(0);
+    fn_804023D0(self->unk_0x034, self->mScreen->search('Paccur01'), self->unk_0x034->mInitAlpha);
+    self->unk_0x034->unk_0x26 = 0;
+
+    self->unk_0x024[0]->unk_0x22 = 0;
+    self->unk_0x024[0]->unk_0x26 = 0;
+    self->unk_0x024[1]->unk_0x22 = 0;
+    self->unk_0x024[1]->unk_0x26 = 0;
+    self->unk_0x024[2]->unk_0x22 = 0;
+    self->unk_0x024[2]->unk_0x26 = 0;
+    self->unk_0x024[3]->unk_0x22 = 0;
+    self->unk_0x024[3]->unk_0x26 = 0;
+
+    self->unk_0x070[0] = lbl_80543458;
+    self->unk_0x064[0] = lbl_80543458;
+    self->unk_0x070[1] = lbl_80543458;
+    self->unk_0x064[1] = lbl_80543458;
+    self->unk_0x070[2] = lbl_80543458;
+    self->unk_0x064[2] = lbl_80543458;
+    self->unk_0x0D8 = 0;
+    self->unk_0x0DA = 0;
+    self->mPrevState = self->mState;
+    self->mState = 20;
+}
+#pragma cplusplus reset

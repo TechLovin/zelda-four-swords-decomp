@@ -5671,6 +5671,50 @@ extern "C" void fn_800B6818(J2DTextBoxEx* self, f32 x, f32 y) {
     }
 }
 
+extern "C" void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 height, int hBinding, int vBinding, f32 x, f32 y, u8 alpha); /* J2DPrint::printReturn */
+extern "C" void fn_800B6A58(J2DTextBoxEx* self, f32 x, f32 y, f32 width, int hBinding) {
+    if (self->mVisible) {
+        J2DPrint print;
+        Mtx mtx;
+
+        fn_8009AB8C(&print, J2DTextBoxEx_getFont(self), self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
+                    *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
+        print.setFontSize(self->mFontSizeX, self->mFontSizeY);
+        self->mColorAlpha = self->mAlpha;
+        if (self->mMaterial != 0) {
+            fn_800AF174(self->mMaterial);
+            self->makeMatrix(x, y, 0.0f, 0.0f);
+            fn_8005FDF4(self->mPositionMtx, 0);
+            fn_8005FE94(0); /* GX_PNMTX0 */
+            if (!self->mMaterial->mVisible) {
+                fn_8009AC20(&print, -1);
+                return;
+            }
+            fn_8005AD7C();
+            fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
+            fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
+            fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
+            if (self->mStringPtr != 0) {
+                u8 alpha = 0xFF;
+                if (self->mMaterial->getMaterialAlphaCalc() == 1) {
+                    alpha = self->mColorAlpha;
+                }
+                fn_8009B090(&print, self->mStringPtr, width, 0.0f, hBinding, 2, 0.0f, -self->mFontSizeY, alpha);
+            }
+            for (int i = 0; i < 4; i++) {
+                fn_8005EE30(i, 0, 1, 2, 3);
+            }
+            fn_8005E8B8(0);
+            for (int i = 0; i < 16; i++) {
+                fn_8005E8DC(i);
+            }
+            fn_80046898(mtx);
+            fn_8005FDF4(mtx, 0);
+        }
+        fn_8009AC20(&print, -1);
+    }
+}
+
 extern "C" void fn_800B6CC4(J2DTextBoxEx* self, JUTFont* font) {
     if (font != 0 && self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
         self->mMaterial->mTevBlock->setFont(font);
@@ -6047,7 +6091,7 @@ extern "C" void fn_800B83DC(const J2DAnmColorFull* self, u16 index, J2DGXColor* 
     }
 }
 
-extern "C" void fn_800B88E0(const J2DAnmVtxColorFull* __restrict self, u8 tableNo, u16 index, J2DGXColor* color) {
+extern "C" void fn_800B88E0(const J2DAnmVtxColorFull* self, u8 tableNo, u16 index, J2DGXColor* color) {
     J2DAnmColorFullTable* info = &self->mAnmTable[tableNo][index];
     u16 maxFrame;
 
@@ -6389,14 +6433,6 @@ JSUIosBase* fn_800BA08C(JSUIosBase* self, s16 shouldDelete) {
     }
     return self;
 }
-
-#ifndef J3DANMKEYTABLEBASE_DEFINED
-typedef struct J3DAnmKeyTableBase {
-    /* 0x0 */ u16 mMaxFrame;
-    /* 0x2 */ u16 mOffset;
-    /* 0x4 */ u16 mType;
-} J3DAnmKeyTableBase; /* size = 0x6 */
-#endif
 
 /* Cubic between two keys: (time, value, tangent) */
 static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 tangent0, f32 time1, f32 value1,

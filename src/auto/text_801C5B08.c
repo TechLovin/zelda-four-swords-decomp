@@ -86,7 +86,7 @@ void fn_801C6260(UnkActor* self);
 u8 fn_801CC9F8(const Vec3f* pos, s32 layer);
 s32 fn_801CD664(s32 max); /* random integer in [0, max) */
 s32 fn_801D0280(UnkActor* self, s32 idx); /* angle to the target */
-s16 fn_801D02E0(UnkActor* self, const Vec2f* target); /* angle to the position */
+s32 fn_801D02E0(UnkActor* self, const Vec2f* target); /* angle to the position */
 s32 fn_801D05F8(UnkActor* self, const Vec3f* pos, f32 range); /* closest player, -1 if none */
 u8 fn_801D0DD4(UnkActor* self);
 RingIndex* fn_80214244(UnkRoute* route);

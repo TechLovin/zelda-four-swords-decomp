@@ -2053,7 +2053,18 @@ struct J3DMaterialAnmVirtual {
     /* 0x0C */ virtual void calc(struct J3DMaterial* material) const;
 };
 
+struct J3DMaterial;
+extern "C" void* lbl_8049A4A0[];                /* J3DMaterial vtable */
+extern "C" void fn_800BEBAC(J3DMaterial* self); /* J3DMaterial::initialize */
+
 typedef struct J3DMaterial {
+    J3DMaterial() {
+        vtable = lbl_8049A4A0;
+        mCurrentMtx[0] = 0x3CF3CF00;
+        mCurrentMtx[1] = 0x00F3CF3C;
+        fn_800BEBAC(this);
+    }
+
     J3DShape* getShape() { return mShape; }
     J3DJoint* getJoint() { return mJoint; }
     J3DTexGenBlock* getTexGenBlock() { return mTexGenBlock; }
@@ -5148,6 +5159,40 @@ extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32
                                    coord[2].getTexGenMtx(), coord[3].getTexGenMtx(), coord[4].getTexGenMtx(),
                                    coord[5].getTexGenMtx(), coord[6].getTexGenMtx(), coord[7].getTexGenMtx());
 }
+
+#pragma cplusplus on
+extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* self, J3DMaterial* material, s32 idx, u32 flags) {
+    if (material == 0) {
+        material = new J3DLockedMaterial();
+        material->mColorBlock = (J3DColorBlock*)new J3DColorBlockNull();
+        material->mTexGenBlock = (J3DTexGenBlock*)new J3DTexGenBlockNull();
+        material->mTevBlock = (J3DTevBlock*)new J3DTevBlockNull();
+        material->mIndBlock = (J3DIndBlock*)new J3DIndBlockNull();
+        material->mPEBlock = (J3DPEBlock*)new J3DPEBlockNull();
+        material->mIndex = idx;
+        material->mMaterialMode = self->mpMaterialMode[idx];
+    }
+
+    const J3DCurrentMtxInfo& currentMtx = self->mpCurrentMtxInfo[idx];
+    material->mCurrentMtx[0] = currentMtx.mCurrentMtx[0];
+    material->mCurrentMtx[1] = currentMtx.mCurrentMtx[1];
+
+    material->mColorBlock->setMatColorOffset(self->mpPatchingInfo[idx].mMatColorOffset);
+    material->mColorBlock->setColorChanOffset(self->mpPatchingInfo[idx].mColorChanOffset);
+    material->mTexGenBlock->setTexMtxOffset(self->mpPatchingInfo[idx].mTexMtxOffset);
+    material->mTevBlock->setTexNoOffset(self->mpPatchingInfo[idx].mTexNoOffset);
+    material->mTevBlock->setTevRegOffset(self->mpPatchingInfo[idx].mTevRegOffset);
+    material->mPEBlock->setFogOffset(self->mpPatchingInfo[idx].mFogOffset);
+
+    if (material->mSharedDLObj == 0) {
+        material->mSharedDLObj = new J3DDisplayListObj();
+        J3DDisplayListInit* init = &self->mpDisplayListInit[idx];
+        fn_800BC2BC((J3DDisplayListObj*)material->mSharedDLObj, (u8*)init + init->mOffset, init->mSize);
+    }
+    return material;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_800CAAA8(void) {
@@ -6031,8 +6076,6 @@ void* fn_800CC2A0(void* self, s16 flag) {
 
 #pragma cplusplus on
 extern "C" J3DModelData* fn_800CC2E8(J3DModelLoader* self, const void* data, u32 flags) {
-    const JUTDataFileHeader* file = (const JUTDataFileHeader*)data;
-
     fn_80083A68(lbl_8053A8AC);
     J3DModelData* modelData = (J3DModelData*)fn_80084370(0xE4); /* sizeof(J3DModelData) */
     if (modelData != 0) {
@@ -6040,12 +6083,14 @@ extern "C" J3DModelData* fn_800CC2E8(J3DModelLoader* self, const void* data, u32
     }
     self->mpModelData = modelData;
     fn_800DF700(self->mpModelData);
+
+    const JUTDataFileHeader* file = (const JUTDataFileHeader*)data;
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
     self->mpModelData->mpRawData = data;
     self->mpModelData->getJointTree().mModelDataType = 0;
     self->mpMaterialTable = &self->mpModelData->mMaterialTable;
 
-    u32 blockNum = file->mBlockNum;
-    const JUTDataBlockHeader* block = &file->mFirstBlock;
     for (u32 i = 0; i < blockNum; i++) {
         switch (block->mType) {
             case 'INF1':

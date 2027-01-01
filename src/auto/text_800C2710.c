@@ -3006,6 +3006,60 @@ extern "C" void fn_800C2E30(J3DModelVirtual* self) {
     self->entry();
 }
 
+#pragma cplusplus on
+extern "C" void fn_800C2E7C(J3DModel* self) {
+    lbl_80536C50.setModel(self);
+
+    if (self->checkFlag(4)) {
+        lbl_80536C50.onFlag(4);
+    } else {
+        lbl_80536C50.offFlag(4);
+    }
+
+    if (self->checkFlag(8)) {
+        lbl_80536C50.onFlag(8);
+    } else {
+        lbl_80536C50.offFlag(8);
+    }
+
+    fn_800DF908(self->getModelData());
+    J3DVertexBuffer_frameInit(&self->mVertexBuffer);
+
+    if (self->unk_0xD8 != NULL) {
+        ((UnkClass_J3DModel_0xD8*)self->unk_0xD8)->calc(self->getModelData());
+    }
+    if (self->mDeformData != NULL) {
+        fn_800C7954((J3DDeformData*)self->mDeformData, self);
+    }
+    if (self->mVtxColorCalc != NULL) {
+        fn_800E3920(self->mVtxColorCalc, self);
+    }
+    if (self->unk_0xD4 != NULL) {
+        ((UnkClass_J3DModel_0xD4*)self->unk_0xD4)->calc(self);
+    }
+
+    lbl_80536C50.setModel(self);
+
+    if (self->checkFlag(2)) {
+        ((J3DJointTreeVirtual*)&self->getModelData()->getJointTree())->calc(self->mMtxBuffer, lbl_80463408, lbl_80463414);
+    } else {
+        ((J3DJointTreeVirtual*)&self->getModelData()->getJointTree())
+            ->calc(self->mMtxBuffer, self->mBaseScale, self->mBaseTransformMtx);
+    }
+
+    if (self->getModelData()->getJointTree().mWEvlpMtxNum != 0 && !self->checkFlag(0x10) &&
+        !(self->getModelData()->mFlags & 0x100)) {
+        fn_800E3F1C(self->mMtxBuffer);
+    }
+    if (self->mSkinDeform != NULL) {
+        fn_800E3898(self->mSkinDeform, self);
+    }
+    if (self->mCalcCallBack != 0) {
+        self->mCalcCallBack(self, 0);
+    }
+}
+#pragma cplusplus reset
+
 /* J3DModel::entry */
 extern "C" void fn_800C305C(J3DModel* self) {
     lbl_80536C50.setModel(self);

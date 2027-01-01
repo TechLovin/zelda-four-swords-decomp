@@ -7,11 +7,8 @@
 #pragma cplusplus on
 struct Vec3f {
     void addXY(f32 offsetX, f32 offsetY) {
-        f32 newX = x + offsetX;
-        f32 newY = y + offsetY;
-
-        x = newX;
-        y = newY;
+        x += offsetX;
+        y += offsetY;
     }
 
     /* 0x0 */ f32 x;
@@ -115,8 +112,7 @@ extern "C" u8 fn_8025EB18(UnkPlayer* self) {
         f32 x = to.left;
         f32 y = to.top;
         const UnkBox& from = getLayerBox(self->mLayer);
-        pos.x += x - from.left;
-        pos.y += y - from.top;
+        pos.addXY(x - from.left, y - from.top);
 
         u16 type = fn_8022461C(&pos, fn_8023DE58(self->unk_0xD70));
         if ((fn_802265DC(&pos, fn_8023DE58(self->unk_0xD70), 1) && type != 0xE && type != 0x39 && type != 0xD) ||

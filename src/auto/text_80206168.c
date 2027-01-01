@@ -77,5 +77,49 @@ static inline void UnkActor_setRandomVelocity(UnkActor* self) {
 }
 
 static inline u32 minU32(u32 a, u32 b) {
-    return a < b ? a : b;
+    return a >= b ? b : a;
+}
+
+void fn_80206168(UnkActor* self) {
+    u8 isSpecialLayer;
+    u32 amount;
+
+    if (self->mRupees == 0) {
+        return;
+    }
+
+    isSpecialLayer = fn_801CD2F8(self->mLayer);
+    amount = minU32(self->mRupees, fn_801CD664(31) + 20);
+    if (isSpecialLayer && amount >= 20) {
+        amount -= amount % 20;
+    }
+    self->mRupees -= amount;
+
+    while (amount != 0) {
+        s32 type;
+        s32 id;
+
+        if (amount >= 50) {
+            type = 3;
+            amount -= 50;
+        } else if (amount >= 20 && (isSpecialLayer || UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053F890)) {
+            type = 2;
+            amount -= 20;
+        } else if (amount >= 5 && (isSpecialLayer || UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053F890)) {
+            type = 1;
+            amount -= 5;
+        } else {
+            type = 0;
+            amount -= 1;
+        }
+
+        id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, type);
+        if (id >= 0) {
+            UnkActor* rupee = fn_801F666C(fn_801F856C(), id);
+
+            if (rupee != NULL) {
+                UnkActor_setRandomVelocity(rupee);
+            }
+        }
+    }
 }

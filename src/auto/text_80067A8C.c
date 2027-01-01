@@ -2582,12 +2582,6 @@ static const f64 aT[] = {
     -3.65315727442169155270e-02, 1.62858201153657823623e-02,
 };
 
-extern const f64 lbl_8053B628; /* 1e300 */
-extern const f64 lbl_8053B630; /* 1.0 */
-extern const f64 lbl_8053B638; /* 2.0 */
-extern const f64 lbl_8053B640; /* 1.5 */
-extern const f64 lbl_8053B648; /* -1.0 */
-
 /* atan */
 f64 fn_8006F950(f64 x) {
     f64 w, s1, s2, z;

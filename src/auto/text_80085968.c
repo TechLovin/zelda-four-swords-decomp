@@ -2642,15 +2642,27 @@ void fn_80089924(JUTDirectPrint* self, s32 x, s32 y, s32 width, s32 height) {
 }
 
 void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code) {
+    JUTDirectPrintData* tables = &lbl_804990C8;
     s32 codepoint = (code >= 100) ? code - 100 : code;
     s32 column = (codepoint % 5) * 6;
     s32 row = (codepoint / 5) * 7;
-    const u32* font = (code < 100) ? &lbl_804990C8.fontData[row] : &lbl_804990C8.fontData2[row];
-    s32 scaleX = (self->mFbWidth < 400) ? 1 : 2;
-    s32 scaleY = (self->mFbHeight < 300) ? 1 : 2;
-    u16* pixel = self->mFrameMemory + self->mStride * y * scaleY + x * scaleX;
+    const u32* font;
+    s32 scaleX;
+    s32 scaleY;
+    u16* pixel;
     s32 i;
     s32 j;
+
+    if (code < 100) {
+        font = tables->fontData;
+        font += row;
+    } else {
+        font = tables->fontData2;
+        font += row;
+    }
+    scaleX = (self->mFbWidth < 400) ? 1 : 2;
+    scaleY = (self->mFbHeight < 300) ? 1 : 2;
+    pixel = self->mFrameMemory + self->mStride * y * scaleY + x * scaleX;
 
     for (i = 0; i < 7; i++) {
         u32 data = *font++ << column;
@@ -2658,19 +2670,20 @@ void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code) {
         if (scaleX == 1) {
             data = (data & 0xFC000000) >> 1;
         } else {
-            data = lbl_804990C8.twiceBit[(data >> 26) & 3] | (lbl_804990C8.twiceBit[(data >> 28) & 3] << 4) |
-                   (lbl_804990C8.twiceBit[(data >> 30) & 3] << 8);
+            const u32* twiceBit = tables->twiceBit;
+
+            data = twiceBit[(data >> 26) & 3] | (twiceBit[(data >> 28) & 3] << 4) | (twiceBit[(data >> 30) & 3] << 8);
             data <<= 19;
         }
 
         for (j = 0; j < scaleX * 6; j += 2) {
-            s32 cb = (data & 0x40000000) ? self->mCharColorCb2 : 0x40;
-            s32 cbPrev = (data & 0x80000000) ? self->mCharColorCb4 : 0x20;
-            s32 cbNext = (data & 0x20000000) ? self->mCharColorCb4 : 0x20;
-            u16 value = ((data & 0x40000000) ? self->mCharColorY : 0) | (cb + cbNext + cbPrev);
-            s32 cr;
-            s32 crPrev;
-            s32 crNext;
+            u16 cb = (data & 0x40000000) ? self->mCharColorCb2 : 0x40;
+            u16 cbPrev = (data & 0x80000000) ? self->mCharColorCb4 : 0x20;
+            u16 cbNext = (data & 0x20000000) ? self->mCharColorCb4 : 0x20;
+            u16 value = ((data & 0x40000000) ? self->mCharColorY : 0) | (cbPrev + (cb + cbNext));
+            u16 cr;
+            u16 crPrev;
+            u16 crNext;
 
             pixel[0] = value;
             if (scaleY > 1) {
@@ -2680,7 +2693,7 @@ void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code) {
             cr = (data & 0x20000000) ? self->mCharColorCr2 : 0x40;
             crPrev = (data & 0x40000000) ? self->mCharColorCr4 : 0x20;
             crNext = (data & 0x10000000) ? self->mCharColorCr4 : 0x20;
-            value = ((data & 0x20000000) ? self->mCharColorY : 0) | (cr + crNext + crPrev);
+            value = ((data & 0x20000000) ? self->mCharColorY : 0) | (crPrev + (cr + crNext));
             pixel[1] = value;
             if (scaleY > 1) {
                 pixel[self->mStride + 1] = value;

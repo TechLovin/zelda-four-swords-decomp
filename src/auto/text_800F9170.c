@@ -134,11 +134,8 @@ static inline void getRingPos(UnkOwner_800F953C* owner, Vec3f* out) {
     s32 ring;
     s32 step;
     s32 offset;
-    u16 angle;
+    s16 angle;
     f32 radius;
-    f32 x;
-    f32 y;
-    f32 z;
     u8 count = owner->mCount;
 
     if (count < 8) {

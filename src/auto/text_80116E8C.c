@@ -76,14 +76,9 @@ static inline BOOL setCameraFocus(const Vec2f* pos, f32 arg1) {
     u8 result = FALSE;
 
     if (camera->unk_0x840 == 0) {
-        f32 y;
-        f32 x;
-
-        x = pos->x;
         camera->unk_0x840 = result = TRUE;
-        y = pos->y;
-        camera->unk_0x844.x = camera->unk_0x84C.x = x;
-        camera->unk_0x844.y = camera->unk_0x84C.y = y;
+        camera->unk_0x844.x = camera->unk_0x84C.x = pos->x;
+        camera->unk_0x844.y = camera->unk_0x84C.y = pos->y;
         camera->unk_0x854 = arg1;
         camera->unk_0x1D8 = camera->unk_0x1D4 = lbl_8053C758;
     }
@@ -99,4 +94,40 @@ static inline BOOL setUnk28C(f32 value) {
         self->unk_0x28C = value;
     }
     return result;
+}
+
+void fn_80116E8C(UnkActor* self) {
+    if (self->mState >= 2 && self->mState <= 11 && fn_8011921C()->unk_0x8 >= 50) {
+        setUnk28C(lbl_8053C748);
+    }
+
+    switch (self->mState) {
+    case 0:
+    case 1:
+    case 2:
+    case 12:
+        break;
+    case 9: {
+        Vec3f pos;
+
+        Vec3f_copy(&pos, &self->mPos);
+        pos.y += self->unk_0x240;
+        fn_801CD950(&self->unk_0x240, lbl_8053C74C + self->mPos.y, lbl_8053C750);
+        setCameraFocus((Vec2f*)&pos, lbl_8053C754);
+        break;
+    }
+    case 10:
+    case 11: {
+        Vec3f pos;
+
+        Vec3f_copy(&pos, &self->mPos);
+        pos.y += self->unk_0x240;
+        setCameraFocus((Vec2f*)&pos, lbl_8053C754);
+        break;
+    }
+    default:
+        setCameraFocus((Vec2f*)&self->mPos, lbl_8053C754);
+        fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+        break;
+    }
 }

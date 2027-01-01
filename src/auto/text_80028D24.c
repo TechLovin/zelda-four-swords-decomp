@@ -540,18 +540,6 @@ extern "C" JASThread* fn_800291DC(JASThread* self, s16 shouldDelete) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" s32 fn_80029300(void* thread, void* callback, const void* msg, u32 size) {
-    JASThreadCallStack* command = JASTaskThread_allocCallStack(callback, msg, size);
-
-    if (command == 0) {
-        return FALSE;
-    }
-    s32 sent = fn_80042F1C(&((JASThread*)thread)->mMessageQueue, command, 0);
-    if (!sent) {
-        fn_80028C14()->free(command);
-    }
-    return sent;
-}
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

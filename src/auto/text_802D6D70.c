@@ -245,6 +245,36 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
+extern f32 lbl_80539D44[];        /* __float_epsilon */
+extern const f32 lbl_80541120;    /* 32.0f */
+
+static inline u8 isNearZero(f32 value, f32 range) {
+    u8 result = FALSE;
+
+    if (-range <= value && value <= range) {
+        result = TRUE;
+    }
+    return result;
+}
+
+static inline u8 Vec2f_isNear(const Vec2f* a, const Vec2f* b, f32 range) {
+    u8 result = FALSE;
+
+    if (isNearZero(a->x - b->x, range) && isNearZero(a->y - b->y, range)) {
+        result = TRUE;
+    }
+    return result;
+}
+
+static inline u8 Vec2f_equals(const Vec2f* a, const Vec2f* b) {
+    return Vec2f_isNear(a, b, lbl_80541120 * lbl_80539D44[0]);
+}
+
+static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
+    v->x = x;
+    v->y = y;
+}
+
 BOOL fn_802D72BC(void* self, s32 index) {
     if ((1 << (index % 32)) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x12FE8[index / 32]) {
         return TRUE;

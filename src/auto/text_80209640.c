@@ -105,7 +105,7 @@ static inline bool moveAround(UnkStruct_80209640* self, bool aroundRight) {
     }
 
     offset.set(sinShort(self->mAngle), cosShort(self->mAngle));
-    offset.scale(lbl_8053F938);
+    offset.scale(125.0f);
     if (aroundRight) {
         self->mPos.set(self->mRight);
     } else {
@@ -132,7 +132,6 @@ static inline u8 isSecondLineToRightSet(UnkStruct_80209640* self) {
 #pragma cplusplus on
 extern "C" void fn_80209640(UnkStruct_80209640* self, Vec2f* delta) {
     Vec2f old;
-    bool toRight;
 
     old.set(self->mPos);
 
@@ -148,8 +147,7 @@ extern "C" void fn_80209640(UnkStruct_80209640* self, Vec2f* delta) {
             }
             break;
         case 2:
-            toRight = self->unk_0x0C != 0;
-            if (moveStraight(self, toRight)) {
+            if (moveStraight(self, isSecondLineToRightSet(self))) {
                 self->mState = 3;
             }
             break;

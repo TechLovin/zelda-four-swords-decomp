@@ -211,8 +211,8 @@ u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
 static inline void JAISeqMgr_freeDeadSeq(JAISeqMgr* self) {
     JSUPtrLink* link = self->mSeqList.mHead;
     while (link != NULL) {
-        JAISeq* seq = (JAISeq*)link->mObject;
         JSUPtrLink* next = link->mNext;
+        JAISeq* seq = (JAISeq*)link->mObject;
         if (seq->mState == 6) {
             fn_80087298(&self->mSeqList, link);
             JAISeq_delete(seq);
@@ -349,6 +349,15 @@ extern "C" bool fn_80024DEC(JAISeqMgr* self, JAISoundID id, JAISoundHandle* hand
     }
     return false;
 }
+
+extern "C" void fn_80024F2C(JAISeqMgr* self) {
+    JAISoundParamsMove_calc(&self->mParams);
+    for (JSUPtrLink* link = self->mSeqList.mHead; link != NULL; link = link->mNext) {
+        fn_80024150((JAISeq*)link->mObject);
+    }
+    JAISeqMgr_freeDeadSeq(self);
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on

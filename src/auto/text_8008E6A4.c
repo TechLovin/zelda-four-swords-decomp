@@ -1195,28 +1195,30 @@ extern "C" f32 fn_80091678(JUTResFont* self, f32 x, f32 y, f32 scaleX, f32 scale
     f32 y1 = y - font->getAscent() * (scaleY / font->getHeight());
     f32 y2 = y + font->getDescent() * (scaleY / font->getHeight());
 
-    const ResFontGly1* glyph = self->mpGlyphBlocks[self->unk_0x66];
-    s32 u1 = (self->mWidth * 0x8000) / glyph->textureWidth;
-    s32 v1 = (self->mHeight * 0x8000) / glyph->textureHeight;
-    s32 u2 = ((self->mWidth + glyph->cellWidth) * 0x8000) / glyph->textureWidth;
-    s32 v2 = ((self->mHeight + glyph->cellHeight) * 0x8000) / glyph->textureHeight;
+    s32 u1 = (self->mWidth * 0x8000) / self->mpGlyphBlocks[self->unk_0x66]->textureWidth;
+    s32 v1 = (self->mHeight * 0x8000) / self->mpGlyphBlocks[self->unk_0x66]->textureHeight;
+    s32 u2 = ((self->mWidth + self->mpGlyphBlocks[self->unk_0x66]->cellWidth) * 0x8000) /
+             self->mpGlyphBlocks[self->unk_0x66]->textureWidth;
+    s32 v2 = ((self->mHeight + self->mpGlyphBlocks[self->unk_0x66]->cellHeight) * 0x8000) /
+             self->mpGlyphBlocks[self->unk_0x66]->textureHeight;
 
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
 
-    GXPosition3f32(x1, y1, 0.0f);
+    f32 z = 0.0f;
+    GXPosition3f32(x1, y1, z);
     GXColor1u32(self->mColor1);
     GXTexCoord2u16(u1, v1);
 
-    GXPosition3f32(x2, y1, 0.0f);
+    GXPosition3f32(x2, y1, z);
     GXColor1u32(self->mColor2);
     GXTexCoord2u16(u2, v1);
 
-    GXPosition3f32(x2, y2, 0.0f);
+    GXPosition3f32(x2, y2, z);
     GXColor1u32(self->mColor4);
     GXTexCoord2u16(u2, v2);
 
-    GXPosition3f32(x1, y2, 0.0f);
+    GXPosition3f32(x1, y2, z);
     GXColor1u32(self->mColor3);
     GXTexCoord2u16(u1, v2);
 

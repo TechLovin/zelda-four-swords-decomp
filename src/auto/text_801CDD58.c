@@ -37,10 +37,10 @@ public:
     /* 0x50 */ virtual void unkVirtual_0x50();
     /* 0x54 */ virtual void unkVirtual_0x54(); /* first update */
     /* 0x58 */ virtual void unkVirtual_0x58(); /* before the update */
-    /* 0x5C */ virtual bool unkVirtual_0x5C();
-    /* 0x60 */ virtual bool unkVirtual_0x60();
-    /* 0x64 */ virtual bool unkVirtual_0x64();
-    /* 0x68 */ virtual bool unkVirtual_0x68();
+    /* 0x5C */ virtual u8 unkVirtual_0x5C();
+    /* 0x60 */ virtual u8 unkVirtual_0x60();
+    /* 0x64 */ virtual u8 unkVirtual_0x64();
+    /* 0x68 */ virtual u8 unkVirtual_0x68();
     /* 0x6C */ virtual void unkVirtual_0x6C(); /* unkVirtual_0x5C returned true */
     /* 0x70 */ virtual void unkVirtual_0x70(); /* unkVirtual_0x60 returned true */
     /* 0x74 */ virtual void unkVirtual_0x74(); /* unk_0xD8 reached 0 */

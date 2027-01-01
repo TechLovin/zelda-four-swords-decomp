@@ -151,6 +151,12 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scale)
     mtx[2][2] = scale * (cosX * cosY);
 }
 
+static inline void Mtx_setColumn(Mtx mtx, int column, f32 x, f32 y, f32 z) {
+    mtx[0][column] = x;
+    mtx[1][column] = y;
+    mtx[2][column] = z;
+}
+
 /* same, with a scale per axis */
 static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scaleX, f32 scaleY, f32 scaleZ) {
     f32 sinX = lbl_8052EBC0[(u16)x >> 5].sin;

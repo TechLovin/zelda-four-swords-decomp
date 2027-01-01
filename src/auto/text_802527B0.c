@@ -87,9 +87,74 @@ UnkScene* fn_802D6A9C(void);
 u8 fn_802527B0(UnkPlayer* player, Vec2i* direction);
 }
 
-/* the tile at the position keeps the player on the screen */
-static inline bool isBlocked(const Vec2f& pos, s32 layer) {
-    u16 tile = fn_802265FC(&pos, layer);
 
-    return tile == 1 || (tile == 0x22 && fn_802D6A9C()->unk_0x170 == 1);
+
+u8 fn_802527B0(UnkPlayer* player, Vec2i* direction) {
+    direction->x = 0;
+    direction->y = 0;
+
+    if (!fn_80251BFC(player, 0x1B)) {
+        return FALSE;
+    }
+    if (player->unk_0x1240 == 0x1B) {
+        return FALSE;
+    }
+    if (player->unk_0x454) {
+        return FALSE;
+    }
+    if (player->mLayer >= 8) {
+        return FALSE;
+    }
+    if (player->unk_0x1216 == 1) {
+        return FALSE;
+    }
+
+    Vec3f pos(player->mPos);
+    if (!fn_8025F448(player) && pos.z > lbl_80540070) {
+        return FALSE;
+    }
+
+    UnkBox box = fn_802D6A9C()->unk_0xCC;
+
+    if (pos.x <= lbl_80540078 + box.left &&
+        (lbl_8053AAF8->unk_0x7E || fn_8022C82C(player->mIndex) < lbl_80540034 || fn_80225EF4(&pos, 0))) {
+        Vec2f checkPos(lbl_80540050 + box.left, pos.y);
+        u16 tile = fn_802265FC(&checkPos, player->mLayer);
+        if (tile == 1 || (tile == 0x22 && fn_802D6A9C()->unk_0x170 == 1)) {
+            return FALSE;
+        }
+        direction->set(-1, 0);
+        return TRUE;
+    }
+    if (pos.x >= box.right - lbl_80540078 &&
+        (lbl_8053AAF8->unk_0x7E || fn_8022C82C(player->mIndex) > lbl_80540034 || fn_80225EF4(&pos, 0))) {
+        Vec2f checkPos(box.right - lbl_80540050, pos.y);
+        u16 tile = fn_802265FC(&checkPos, player->mLayer);
+        if (tile == 1 || (tile == 0x22 && fn_802D6A9C()->unk_0x170 == 1)) {
+            return FALSE;
+        }
+        direction->set(1, 0);
+        return TRUE;
+    }
+    if (pos.y <= lbl_80540078 + box.top &&
+        (lbl_8053AAF8->unk_0x7E || fn_8022C76C(player->mIndex) > lbl_80540034 || fn_80225EF4(&pos, 0))) {
+        Vec2f checkPos(pos.x, lbl_80540050 + box.top);
+        u16 tile = fn_802265FC(&checkPos, player->mLayer);
+        if (tile == 1 || (tile == 0x22 && fn_802D6A9C()->unk_0x170 == 1)) {
+            return FALSE;
+        }
+        direction->set(0, -1);
+        return TRUE;
+    }
+    if (pos.y >= box.bottom - lbl_80540078 &&
+        (lbl_8053AAF8->unk_0x7E || fn_8022C76C(player->mIndex) < lbl_80540034 || fn_80225EF4(&pos, 0))) {
+        Vec2f checkPos(pos.x, box.bottom - lbl_80540050);
+        u16 tile = fn_802265FC(&checkPos, player->mLayer);
+        if (tile == 1 || (tile == 0x22 && fn_802D6A9C()->unk_0x170 == 1)) {
+            return FALSE;
+        }
+        direction->set(0, 1);
+        return TRUE;
+    }
+    return FALSE;
 }

@@ -65,10 +65,9 @@ static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
-/* 1.0f is half a turn */
-static inline f32 angleDistance(s16 a, s16 b) {
-    return lbl_8053EF88 * fabsf((s16)(a - b));
-}
+typedef struct SAngle {
+    /* 0x0 */ s16 value; /* 0x8000 is half a turn */
+} SAngle;
 
 static inline f32 invSqrt(f32 x) {
     f32 guess;
@@ -107,21 +106,25 @@ u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radiu
             dy = dir.x * sinShort(0x2000) + dir.y * cosShort(0x2000);
         }
     } else if (distanceSq <= radius * radius) {
-        s16 left;
-        s16 awayAngle;
+        s32 velocityAngle;
+        s32 awayAngle;
         s16 angle;
+        s16 away;
+        s16 left;
 
         pushed = TRUE;
-        angle = atan2Angle(velocity->x, velocity->y);
+        velocityAngle = atan2Angle(velocity->x, velocity->y);
         awayAngle = atan2Angle(dx, dy);
-        if (lbl_8053EF88 * fabsf((s16)(angle - awayAngle)) > lbl_8053EF8C) {
+        angle = velocityAngle;
+        away = awayAngle;
+        if (lbl_8053EF88 * fabsf((s16)(angle - away)) > lbl_8053EF8C) {
             f32 leftDistance;
             f32 rightDistance;
 
             left = angle + 0x4000;
             angle -= 0x4000;
-            rightDistance = fabsf((s16)(awayAngle - angle));
-            leftDistance = fabsf((s16)(awayAngle - left));
+            rightDistance = fabsf((s16)(away - angle));
+            leftDistance = fabsf((s16)(away - left));
             if (lbl_8053EF88 * leftDistance < lbl_8053EF88 * rightDistance) {
                 dx = sinShort(left);
                 dy = cosShort(left);

@@ -78,7 +78,7 @@ typedef struct TCResource {
 /* JMessage::TResourceContainer */
 typedef struct TResourceContainer {
     /* 0x00 */ u8 mEncodingType;
-    /* 0x04 */ BOOL (*mIsLeadByte)(int c);
+    /* 0x04 */ u8 (*mIsLeadByte)(int c); /* a C++ bool */
     /* 0x08 */ TCResource mResources;
     /* 0x18 */ const void* unk_0x18; /* color resource: header */
     /* 0x1C */ const void* unk_0x1C; /* color resource: 'CLT1' block */

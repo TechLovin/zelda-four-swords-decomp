@@ -79,5 +79,64 @@ static inline u16 atan2Angle(f32 y, f32 x) {
 }
 
 static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
-    return fn_8023DE58(player) == layer;
+    return layer == fn_8023DE58(player);
+}
+
+void fn_80315C84(UnkActor* self) {
+    Rect rect;
+    Vec3f direction;
+    Vec3f pos;
+    f32 distance;
+    s32 player;
+
+    if (self->mTimer <= 0) {
+        self->mTimer = 20;
+        if (self->mPlayerIndex < 0 || !isPlayerOnLayer(self->mPlayerIndex, self->mLayer)) {
+            fn_801EE558(self, &direction, &distance, 0);
+        } else {
+            fn_801EE558(self, &direction, &distance, self->mPlayerIndex + 1);
+        }
+
+        if (distance < lbl_80541880) {
+            u16 angle = atan2Angle(-direction.x, -direction.y);
+
+            if (angle < 0x2000 || angle >= 0xE000) {
+                self->mDirection = 3;
+            } else if (angle >= 0x2000 && angle < 0x6000) {
+                self->mDirection = 1;
+            } else if (angle >= 0x6000 && angle <= 0xA000) {
+                self->mDirection = 2;
+            } else {
+                self->mDirection = 0;
+            }
+        } else {
+            self->mDirection = 2;
+        }
+    } else {
+        self->mTimer--;
+    }
+
+    rect.min.x = self->mTalkRect.min.x;
+    rect.min.y = self->mTalkRect.min.y;
+    rect.max.x = self->mTalkRect.max.x;
+    rect.max.y = self->mTalkRect.max.y;
+    Rect_move(&rect, &self->mPos);
+
+    if (self->mState == 0) {
+        fn_8022FEB8(&rect, self->mLayer, self->mId, 0, 0);
+
+        player = fn_8022FD8C(self->mId);
+        if (player >= 0 && fn_802300EC(player) &&
+            fn_8038AD24(player, 0x480, self->mId, self->mLayer, Vec3f_copy(&pos, &self->mPos), 0x110)) {
+            self->mPlayerIndex = player;
+            self->mMessage = 0x480;
+            self->mState = 1;
+        }
+    } else {
+        fn_8022FF8C(self->mPlayerIndex, &rect, self->mLayer, self->mId, 1, 0);
+        if (fn_80388CAC(self->mPlayerIndex, self->mId)) {
+            fn_8013665C(lbl_8053AAF8, 10, 2);
+            self->mState = 2;
+        }
+    }
 }

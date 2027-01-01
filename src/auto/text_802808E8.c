@@ -87,7 +87,8 @@ void fn_802808E8(UnkPlayer* player, f32 speed) {
         return;
     }
     if (!Vec3f_isZero(&player->unk_0x35C)) {
-        y = x = 0.0f;
+        x = 0.0f;
+        y = 0.0f;
     }
     if (player->unk_0x3C1 != 0) {
         x = 0.0f;

@@ -119,6 +119,7 @@ static inline int getTileAttribute(const UnkVec2_80226AE0* pos, int layer) {
     return attribute;
 }
 
-u16 fn_8022461C(const UnkVec2_80226AE0* pos, s32 layer) {
+extern "C" s32 fn_8022461C(const UnkVec2_80226AE0* pos, s32 layer);
+s32 fn_8022461C(const UnkVec2_80226AE0* pos, s32 layer) {
     return getTileAttribute(pos, layer);
 }

@@ -46,8 +46,7 @@ typedef struct UnkStruct_80158B5C {
 
 extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_8053D440;     /* 0.0f */
-extern const GXColor lbl_80543F28; /* { 0, 0, 0, 0 } */
+extern const f32 lbl_8053D440; /* 0.0f */
 
 void fn_8013B460(UnkStruct_8053AB10* self);
 void fn_8005A464(s32 attr, s32 type);                                                       /* GXSetVtxDesc */

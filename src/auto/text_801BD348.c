@@ -136,10 +136,6 @@ void fn_801BD348(UnkActor_801BD348* self) {
     s32 speed;
     s32 direction;
 
-#if 1
-    UnkActor_spawnParts(self);
-    return;
-#endif
     fn_801D0ED0(self);
     if (!((self->mParams >> 17) & 1)) {
         fn_801D0E58(self);

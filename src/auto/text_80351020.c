@@ -49,7 +49,7 @@ static inline s32 UnkActor_getLayer(UnkActor* self) {
 }
 
 static inline s16 atan2s(f32 y, f32 x) {
-    return fn_80093340(lbl_80534C00, y, x) * lbl_80542628;
+    return fn_80093340(lbl_80534C00, y, x) * (32768.0f / 3.1415927f);
 }
 
 static inline f32 sins(s16 angle) {
@@ -88,4 +88,29 @@ static inline u8 Rect_contains(const Rect* rect, f32 x, f32 y, f32 margin) {
     f32 bottom = rect->bottom + margin;
 
     return x >= left && y >= top && x < right && y < bottom;
+}
+
+BOOL fn_80351020(UnkActor* self, s32 player) {
+    s32 i;
+
+    if (UnkActor_getLayer(self) != fn_8023DE58(player)) {
+        return FALSE;
+    }
+    for (i = 0; i < 8; i++) {
+        Vec3f pos;
+        s16 angle;
+        f32 length;
+
+        fn_8022E088(player, i, &pos);
+        Vec3f_Sub(&pos, &self->mPos);
+        pos.z = lbl_805425D8;
+        angle = atan2s(pos.y, pos.x);
+        length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
+        Vec3f_Set(&pos, length * coss(angle), length * sins(angle), lbl_805425D8);
+        if (Rect_contains(&self->mRect, pos.x, pos.y, lbl_8054262C)) {
+            fn_8022DF48(player);
+            return TRUE;
+        }
+    }
+    return FALSE;
 }

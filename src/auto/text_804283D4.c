@@ -2048,8 +2048,6 @@ void fn_8042C79C(void) {
     lbl_8053AE74->dLC[2] += 0xA00;
 }
 
-#pragma scheduling reset
-
 void fn_8042C9F8(void) {
     u8 clNum;
     u32 xPos;

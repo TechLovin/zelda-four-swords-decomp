@@ -67,7 +67,7 @@ u8 fn_8038C678(s32 player, s32 message, s32 id, s32 layer, TVec3f pos, s32 flags
 
 #pragma cplusplus on
 extern "C" void fn_80442CC4(UnkActor_80442CC4* self) {
-    s32 player = self->getPlayer();
+    u32 player = self->mParams >> 28;
 
     switch (self->mState) {
         case 0:

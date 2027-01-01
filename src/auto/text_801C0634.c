@@ -69,9 +69,11 @@ extern const f32 lbl_8053ED74;     /* 3.0f */
 extern const f32 lbl_8053ED78;     /* 0.05f */
 extern const f32 lbl_8053ED7C;     /* 0.001f */
 
+extern "C" {
 BOOL fn_801CD8E4(f32* value, f32 target, f32 ratio, f32 threshold);
 f32 fn_801D0DA0(UnkActor* self, s32 player, const Vec3f* pos); /* squared distance to the player */
 Vec2f* fn_8023E724(s32 player);                                /* the player's position */
+}
 
 static inline f32 square(f32 x) {
     return x * x;

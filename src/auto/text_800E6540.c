@@ -970,7 +970,15 @@ static inline BOOL JPABaseShape_isDrawParentAhead(const JPABaseShape* self) {
 }
 
 /* The settings, as indices into the GX value tables */
-/* draws the newest particles first */
+static inline f32 JPABaseShape_getBaseSizeX(const JPABaseShape* self) {
+    return self->mData->mBaseSizeX;
+}
+
+static inline f32 JPABaseShape_getBaseSizeY(const JPABaseShape* self) {
+    return self->mData->mBaseSizeY;
+}
+
+/* draws the particles from the end of the list */
 static inline BOOL JPABaseShape_isDrawFwdAhead(const JPABaseShape* self) {
     return self->mData->mFlags & 0x200000;
 }

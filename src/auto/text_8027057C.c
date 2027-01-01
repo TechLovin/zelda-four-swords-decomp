@@ -87,6 +87,118 @@ static inline u8 isState33Or34(UnkPlayer* self) {
     return FALSE;
 }
 
+static inline void addHealth(UnkPlayer* self, s32 amount) {
+    s32 old;
+
+    if (!lbl_8053AAF8->unk_0x7F && (lbl_8053AAF8->unk_0x82 & (u8)(1 << self->mIndex)) &&
+        (self->unk_0xBFC <= 0 || isState33Or34(self))) {
+        return;
+    }
+    old = self->unk_0xBFC;
+    self->unk_0xBFC++;
+    if (self->unk_0xBFC == old) {
+        while (TRUE) {
+        }
+    }
+    self->unk_0xBFC = old;
+    if (fn_80240808(self)) {
+        self->unk_0xBFC = fn_802376D8(fn_80240644(self));
+    } else {
+        self->unk_0xBFC += amount;
+    }
+    if (self->unk_0xBFC > self->unk_0xBF8) {
+        self->unk_0xBFC = self->unk_0xBF8;
+    }
+    self->unk_0xD35 = 0;
+}
+
 static inline u8 isMode7(UnkStruct_8053AAF8* self) {
     return self->unk_0x4C == 7;
+}
+
+void fn_8027057C(UnkPlayer* self) {
+    s32 i;
+    s32 amount;
+    s32 old;
+
+    if (!lbl_8053AAF8->unk_0x7F && (lbl_8053AAF8->unk_0x82 & (u8)(1 << self->mIndex))) {
+        return;
+    }
+    if (lbl_8053AAF8->unk_0x7E && fn_80236890()) {
+        return;
+    }
+    if (self->unk_0xD2D == 1) {
+        return;
+    }
+
+    if (self->unk_0xD2C == 1) {
+        self->unk_0x124D = 0;
+        if (!fn_80251AEC(self, 0)) {
+            return;
+        }
+        amount = fn_802417CC(self) - 4;
+        if (self->unk_0xD35 == 0) {
+            if (lbl_8053AAF8->unk_0x7F || !(lbl_8053AAF8->unk_0x82 & (u8)(1 << self->mIndex)) ||
+                (self->unk_0xBFC > 0 && !isState33Or34(self))) {
+                old = self->unk_0xBFC;
+                self->unk_0xBFC++;
+                if (self->unk_0xBFC == old) {
+                    while (TRUE) {
+                    }
+                }
+                self->unk_0xBFC = old;
+                if (fn_80240808(self)) {
+                    self->unk_0xBFC = fn_802376D8(fn_80240644(self));
+                } else {
+                    self->unk_0xBFC += amount;
+                }
+                if (self->unk_0xBFC > self->unk_0xBF8) {
+                    self->unk_0xBFC = self->unk_0xBF8;
+                }
+            }
+        }
+        self->unk_0xD35 = 0;
+        self->unk_0x464 = 180;
+        self->unk_0xD2C = 0;
+        Vec3f_copy(&self->mPos, &self->unk_0xD10);
+        self->mLayer = 0;
+        self->unk_0xCFC = 0;
+        return;
+    }
+
+    if (self->unk_0xCFD == 1 && self->mPos.z <= lbl_8054028C && self->unk_0x14.z > lbl_8054028C &&
+        lbl_8053AAF8->unk_0x7E) {
+        for (i = 0; i < 4; i++) {
+            if (fn_80243194(self, i)) {
+                fn_802363DC(i);
+            }
+        }
+        return;
+    }
+
+    if (self->unk_0xD35 == 1) {
+        self->unk_0x124D = 0;
+        if (fn_80251AEC(self, 0x34)) {
+            self->unk_0xCFC = 0;
+            self->unk_0xD34 = 1;
+        }
+        return;
+    }
+
+    if (isMode7(lbl_8053AAF8) && lbl_8053AAF8->unk_0x7F && lbl_8053AAF8->unk_0x7E && !fn_8025F448(self) &&
+        !fn_80239D38() && self->unk_0x494 > 0) {
+        self->unk_0x494--;
+        if (self->unk_0x494 == 0) {
+            if (fn_801F7A08(fn_801F856C(), 'TNGL') >= 0) {
+                self->unk_0x494 = 1;
+                return;
+            }
+            self->unk_0xCFC = 0;
+            for (i = 0; i < 4; i++) {
+                if (fn_8022E438(self->mIndex, i) && fn_80236B50(i) && !fn_80236AB4(i)) {
+                    fn_80236350(i);
+                }
+            }
+        }
+    }
 }

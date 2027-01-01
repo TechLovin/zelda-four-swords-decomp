@@ -97,6 +97,12 @@ void fn_8022FE80(s32 player, s32 layer, s32 id, u8 arg3, u8 arg4);
 void fn_80230FD0(s32 index, s32 arg1);
 void fn_802B3A3C(void* arg0);
 
+static inline void* findActor(u32 type) {
+    s32 id = fn_801F7A08(fn_801F856C(), type);
+
+    return fn_801F666C(fn_801F856C(), id);
+}
+
 static inline int getFbWidth(JUTVideo* video) {
     return video->mRenderObj->fbWidth;
 }
@@ -124,4 +130,80 @@ struct TVec3f {
 };
 
 extern "C" u8 fn_8038BD08(s32 player, s32 message, s32 layer, TVec3f pos, s32 arg4);
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80115F9C(Actor* self, s32 state) {
+    s32 i;
+    s32 id;
+    void* actor;
+
+    switch (state) {
+        case 0:
+        case 5:
+            break;
+        case 1:
+            fn_801EB710(&self->unk_0x2A8, self->mLayer, &self->unk_0x308);
+            break;
+        case 2:
+            self->unk_0x300 = lbl_8053C6E0;
+            fn_80134DE4(lbl_8053AAF8, 5, 0);
+            break;
+        case 3:
+            fn_80118454(fn_8011921C());
+            break;
+        case 4:
+            self->unk_0x03C.y = lbl_8053C6D0;
+            for (i = 0; i < 4; i++) {
+                fn_80230FD0(i, 0x10003);
+            }
+            break;
+        case 6:
+            self->unk_0x11D = 1;
+            self->unk_0x314 = fn_8013CC50(self->mLayer, &self->mPos, 0x228, 1, 1, NULL, NULL, 1, lbl_8053C6D8);
+            self->unk_0x318 = fn_8013CC50(self->mLayer, &self->mPos, 0x229, 1, 1, NULL, NULL, 1, lbl_8053C6D8);
+            fn_801F0E34(self, 0x40089, 0);
+            break;
+        case 7:
+            fn_801F0E34(self, 0x40041, 0);
+            break;
+        case 8:
+            self->unk_0x11D = 0;
+            fn_801EE434(self->unk_0x314);
+            self->unk_0x314 = NULL;
+            fn_801EE434(self->unk_0x318);
+            self->unk_0x318 = NULL;
+            self->unk_0x304 = 1;
+            self->unk_0x300 = lbl_8053C6D0;
+            fn_801F0E34(self, 0x400BA, 0);
+            break;
+        case 9:
+            fn_80119998(fn_80119DD0(), 120, 0, 1, 0, 0, 70, 0);
+            id = fn_801F7A08(fn_801F856C(), 'SWEV');
+            actor = fn_801F666C(fn_801F856C(), id);
+            if (actor != NULL) {
+                fn_802B3A3C(actor);
+            }
+            break;
+        case 10: {
+            self->unk_0x11D = 1;
+            TVec3f pos(getFbWidth(lbl_8053A980) / 2.0f, getEfbHeight(lbl_8053A980) / 2.0f - lbl_8053C6E4,
+                       lbl_8053C6D0);
+            fn_8022FE80(0, self->mLayer, self->mId, 1, 0);
+            if (fn_8038BD08(0, 0x4B4, self->mLayer, pos, 0x62)) {
+                fn_80118454(fn_8011921C());
+                fn_801F0E34(self, 0x4006C, 0);
+            }
+            break;
+        }
+        case 11:
+            lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x71 |= 1;
+            lbl_80529DEC.unk_0x118 = 0;
+            lbl_80529DEC.unk_0x11C = 0;
+            lbl_80529DEC.unk_0x237 = 6;
+            fn_80136798(lbl_8053AAF8, 6, 0);
+            break;
+    }
+    self->mState = state;
+}
 #pragma cplusplus reset

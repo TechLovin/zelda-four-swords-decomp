@@ -30,11 +30,6 @@ struct UnkScene {
 };
 
 struct UnkActor_8013FA08 {
-    // four frames per direction, starting at index
-    s32 getFrameIndex(s32 index, s32 frame) const {
-        index += mDirection * 4 + frame;
-        return index;
-    }
     s32 getTimerBit(s32 shift) const { return (mTimer >> shift) & 1; }
     s32 getFrame() const {
         if (mState == 2 || mState == 1) {

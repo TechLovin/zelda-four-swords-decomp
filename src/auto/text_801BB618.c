@@ -116,6 +116,8 @@ static inline f32 clamp01(f32 value) {
 
 /* opacity of the sprite: fades out with the height above the ground */
 static inline u8 UnkActor_getAlpha(UnkActor_801BB618* self) {
+    f32 height;
+
     switch (self->mState) {
         case 0:
         case 9:
@@ -125,5 +127,20 @@ static inline u8 UnkActor_getAlpha(UnkActor_801BB618* self) {
             return 255;
         default:
             return lbl_8053EC10 * clamp01((self->mPos.z - lbl_8053EC00) * lbl_8053EC04);
+    }
+}
+
+void fn_801BB618(UnkActor_801BB618* self) {
+    UnkDrawParams params;
+
+    switch (self->mState) {
+        case 0:
+        case 9:
+            break;
+        default:
+            UnkDrawParams_init(&params);
+            params.mPaletteMap.mColor.rgba.a = UnkActor_getAlpha(self);
+            fn_801F02BC(self, lbl_804693C4, self->unk_0x280 + 0x8A, lbl_8053EC08, lbl_8053EC08, &params, 0x407, 0, 0);
+            break;
     }
 }

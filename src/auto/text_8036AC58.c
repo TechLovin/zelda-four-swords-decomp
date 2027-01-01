@@ -167,16 +167,6 @@ static inline void drawSob(s32 layer, Vec3f* pos, const char* sobName, s32 index
     }
 }
 
-static inline void drawSprite(UnkActor_8036AC58* self, const char* sobName, s32 index, UnkDrawParams* params) {
-    s32 layer = self->mLayer;
-    Vec3f* pos = &self->mPos;
-
-    if (layer < 8) {
-        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', sobName);
-        fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, lbl_80542C58, lbl_80542C58, params);
-    }
-}
-
 #pragma cplusplus reset
 
 #pragma cplusplus on

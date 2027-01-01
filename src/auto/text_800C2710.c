@@ -2305,7 +2305,7 @@ typedef struct J3DMaterialAnm {
 struct J3DAnmColorVirtual {
     /* 0x08 */ virtual ~J3DAnmColorVirtual();
     /* 0x0C */ virtual s32 getKind() const;
-    /* 0x10 */ virtual void getColor(u16 idx, J3DGXColor* color) const;
+    /* 0x10 */ virtual void getColor(u16 idx, GXColor* color) const;
 };
 
 /* J3DTexNoAnm, for its virtual functions */

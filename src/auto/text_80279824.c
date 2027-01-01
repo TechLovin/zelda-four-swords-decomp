@@ -20,12 +20,6 @@ struct UnkBox {
         right += amount;
         bottom += amount;
     }
-    bool contains(const Vec3f& pos) const {
-        if (pos.x < left || pos.y < top || pos.x >= right || pos.y >= bottom) {
-            return false;
-        }
-        return true;
-    }
 
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;

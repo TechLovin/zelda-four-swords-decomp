@@ -66,7 +66,7 @@ static inline void advanceDataPosition(int index, s32 count) {
 }
 
 /* Receives the next halfwords of a player's data and puts them in the player's packet */
-static inline void fillPacket(void* self, int index, u8 arg2) {
+static inline void fillPacket(void* self, s32 index, u8 arg2) {
     s32 count;
     s32 start;
     s32 i;

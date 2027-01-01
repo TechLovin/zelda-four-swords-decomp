@@ -20,8 +20,62 @@ typedef struct PlayerFlags {
 } PlayerFlags;
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
-extern const PlayerFlags lbl_80543F18; /* all zero */
+extern PlayerFlags lbl_80543F18; /* all zero */
 
 s32 fn_80138A30(UnkStruct_8053AAF8* self); /* number of players */
 void* fn_802D6A9C(void);
 void fn_802D7844(void* self, u8 value, s32 index);
+
+void fn_801003F4(UnkActor_801003F4* self) {
+    s32 rank = 0;
+    PlayerFlags used = lbl_80543F18;
+    s32 count = fn_80138A30(lbl_8053AAF8);
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        if (self->mScores[i] == 0) {
+            fn_802D7844(fn_802D6A9C(), 1, i);
+        } else {
+            fn_802D7844(fn_802D6A9C(), 0, i);
+        }
+    }
+
+    while (rank != count) {
+        s32 lowest = 1000000;
+        s32 index = -1;
+        s32 j;
+
+        for (j = 0; j < count; j++) {
+            if (lowest > self->mScores[j] && !used.mFlags[j]) {
+                lowest = self->mScores[j];
+                index = j;
+            }
+        }
+        self->mOrder[rank] = index;
+        used.mFlags[index] = TRUE;
+        rank++;
+    }
+
+    self->mRanks[0] = 0;
+    if (self->mScores[self->mOrder[0]] == self->mScores[self->mOrder[1]]) {
+        self->mRanks[1] = 0;
+    } else {
+        self->mRanks[1] = 1;
+    }
+    if (count == 2) {
+        return;
+    }
+    if (self->mScores[self->mOrder[1]] == self->mScores[self->mOrder[2]]) {
+        self->mRanks[2] = self->mRanks[1];
+    } else {
+        self->mRanks[2] = 2;
+    }
+    if (count == 3) {
+        return;
+    }
+    if (self->mScores[self->mOrder[2]] == self->mScores[self->mOrder[3]]) {
+        self->mRanks[3] = self->mRanks[2];
+    } else {
+        self->mRanks[3] = 3;
+    }
+}

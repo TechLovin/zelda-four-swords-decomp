@@ -113,7 +113,7 @@ static inline void J3DTevStage_setTevColorOp(J3DTevStage* self, u8 op, u8 bias, 
     self->mTevColorOp = (self->mTevColorOp & ~0xC0) | (reg << 6);
 }
 
-static inline void J3DTevStage_setTevColorAB(J3DTevStage* self, s32 a, s32 b) {
+static inline void J3DTevStage_setTevColorAB(J3DTevStage* self, u32 a, u32 b) {
     self->mTevColorAB = (a << 4) | b;
 }
 

@@ -119,3 +119,81 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80540BB8;
 }
+
+void fn_802BD25C(UnkActor* self) {
+    self->mType = (self->mParams >> 6) & 0xF;
+    self->mDirection = (self->mParams >> 4) & 3;
+    self->unk_0x258 = self->mParams & 0xF;
+    if (self->unk_0x258 == 0xF) {
+        self->unk_0x258 = -1;
+    }
+    self->unk_0x290 = 0;
+    self->unk_0x294 = 0;
+    self->unk_0x27C = 0;
+    self->mEmitters[0] = NULL;
+    self->mEmitters[1] = NULL;
+    self->mEmitters[2] = NULL;
+    self->mEmitters[3] = NULL;
+
+    self->mLayerBox = *getLayerBox(self->mLayer);
+    self->mTileX = self->mPos.x - self->mLayerBox.min.x;
+    self->mTileY = self->mPos.y - self->mLayerBox.min.y;
+    if (self->mTileX < 0) {
+        self->mTileX = 0;
+    } else if (self->mTileX >= 0x200) {
+        self->mTileX = 0x1FF;
+    }
+    if (self->mTileY < 0) {
+        self->mTileY = 0;
+    } else if (self->mTileY >= 0x200) {
+        self->mTileY = 0x1FF;
+    }
+    self->mTileIndex = ((self->mTileY & 0x100) << 1) | (self->mTileX & 0x100) | (self->mTileY & 0xF0) |
+                       ((self->mTileX >> 4) & 0xF);
+
+    if (self->mType != 0 || (self->mType == 0 && !(u8)fn_802D7384(fn_802D6A9C(), self->mTileIndex))) {
+        UnkBox_set(&self->unk_0x060, lbl_80540BD0, lbl_80540BD0, lbl_80540BD4, lbl_80540BD4);
+        UnkBox_set(&self->unk_0x080, lbl_80540BD8, lbl_80540BD8, lbl_80540BC8, lbl_80540BC8);
+        self->mTile = fn_80226850(&self->mPos, self->mLayer);
+        if (self->mLayer < 8) {
+            u32 time;
+            s32 layer;
+
+            self->mState = 0;
+            if (self->mType == 3) {
+                self->mEmitters[0] = fn_8013CC50(self->mLayer, &self->mPos, 0x19F, 0, 0, NULL, NULL, 1, lbl_80540BB8);
+                self->mEmitters[1] = fn_8013CC50(self->mLayer, &self->mPos, 0x1A0, 0, 0, NULL, NULL, 1, lbl_80540BB8);
+                self->mEmitters[2] = fn_8013CC50(self->mLayer, &self->mPos, 0x1A1, 0, 0, NULL, NULL, 1, lbl_80540BB8);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x54D, 1, 0, NULL, NULL, 1, lbl_80540BDC);
+            } else if (self->mType != 6) {
+                fn_8013CC50(self->mLayer, &self->mPos, 0x349, 0, 0, NULL, NULL, 1, lbl_80540BB8);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x34A, 0, 0, NULL, NULL, 1, lbl_80540BB8);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x34B, 0, 0, NULL, NULL, 1, lbl_80540BB8);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x54D, 1, 0, NULL, NULL, 1, lbl_80540BB8);
+                self->unk_0x290 = 1;
+                self->unk_0x294 = 10;
+            }
+
+            time = (self->mParams >> 12) & 0xF;
+            if (time == 0) {
+                self->unk_0x254 = 30;
+            } else {
+                self->unk_0x254 = time * 2;
+                if (self->unk_0x254 < 21) {
+                    self->unk_0x27C = (s32)(lbl_80540BC4 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) & 7;
+                }
+            }
+            self->unk_0x278 = 0;
+
+            layer = self->mLayer;
+            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 0 && (u8)fn_801EE3C0(self->mTile) == TRUE) {
+                fn_802D73CC(fn_802D6A9C(), self->mTileIndex, 1);
+            }
+        } else {
+            self->mState = 3;
+            self->unk_0x280 = 0;
+        }
+    } else {
+        self->unk_0x11C = 0;
+    }
+}

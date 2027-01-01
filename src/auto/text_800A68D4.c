@@ -89,11 +89,11 @@ typedef struct J2DTevStage {
     u8 getCOpMode() const { return (mData[1] & 0x04) >> 2; }
     u8 getCBias() const { return mData[1] & 0x03; }
     u8 getCScale() const { return (mData[1] & 0x30) >> 4; }
-    u8 getCClamp() const { return (mData[1] & 0x08) >> 3; }
-    u8 getCReg() const { return (mData[1] >> 6) & 0x03; }
+    u8 getCClamp() const { return (mData[1] >> 3) & 0x01; }
+    u8 getCReg() const { return (mData[1] & 0xC0) >> 6; }
     /* bias 3 selects a compare op, which the scale bits and the op bit pick */
     u8 getCOp() const {
-        return getCBias() != 3 ? getCOpMode() : (u8)(getCOpMode() + 8 + (u8)((mData[1] & 0x30) >> 3));
+        return getCBias() != 3 ? getCOpMode() : (u8)(getCOpMode() + 8 + ((mData[1] & 0x30) >> 3));
     }
 
     u8 getAOpMode() const { return (mData[5] & 0x04) >> 2; }

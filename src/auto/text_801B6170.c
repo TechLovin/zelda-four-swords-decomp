@@ -70,6 +70,18 @@ extern const f32 lbl_8053EA90;
 UnkScene* fn_802D6A9C(void);
 void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 
+static inline s32 UnkActor_getLayer(const UnkActor* self) {
+    return self->mLayer;
+}
+
+static inline f32 UnkBox_getCenterX(const UnkBox* self) {
+    return lbl_8053EA88 * (self->right - self->left) + self->left;
+}
+
+static inline f32 UnkBox_getCenterY(const UnkBox* self) {
+    return lbl_8053EA88 * (self->bottom - self->top) + self->top;
+}
+
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->x = src->x;
     dst->y = src->y;
@@ -105,13 +117,13 @@ void fn_801B6170(UnkActor* self) {
     self->unk_0x254 = self->unk_0x090 & 0xF;
 
     if (self->unk_0x250 == 0 && self->unk_0x254 == 0) {
-        Vec3f pos;
         UnkBox box = fn_802D6A9C()->unk_0xCC;
+        Vec3f pos;
 
-        Vec3f_set(&pos, self->mPos.x, self->mPos.y, self->mPos.z);
+        Vec3f_copy(&pos, &self->mPos);
         pos.x = lbl_8053EA88 * (box.right - box.left) + box.left;
         pos.y = lbl_8053EA88 * (box.bottom - box.top) + box.top;
-        Vec3f_set(&pos, self->mPos.x, self->mPos.y, self->mPos.z);
+        Vec3f_copy(&pos, &self->mPos);
         pos.x += lbl_8053EA8C;
         pos.y += lbl_8053EA90;
         for (i = 0; i < 20; i++) {
@@ -121,7 +133,7 @@ void fn_801B6170(UnkActor* self) {
 
     self->unk_0x24C = 0;
     for (i = 0; i < 4; i++) {
-        Vec3f_set(&self->unk_0x264[i], self->mPos.x, self->mPos.y, self->mPos.z);
+        Vec3f_copy(&self->unk_0x264[i], &self->mPos);
     }
     self->unk_0x258 = lbl_8053EA18;
     self->unk_0x260 = 0;

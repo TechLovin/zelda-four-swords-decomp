@@ -149,7 +149,7 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
 
 /* random number in (-1, 1] */
 static inline f32 getRandomSigned(void) {
-    return lbl_8053E5D0 - lbl_8053E5E8 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    return 1.0f - 2.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
 }
 
 static inline bool isPlayerInLayer(s32 player, s32 layer) {
@@ -174,7 +174,7 @@ s32 fn_801A4FB4(UnkActor* self) {
         f32 range = lbl_8053E5D4;
 
         for (s32 i = 0; i < 4; i++) {
-            if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i) && fn_8023A51C(i) && self->mPos.z == lbl_8053E5D4) {
+            if (fn_8023F264(i) && isPlayerInLayer(i, self->mLayer) && fn_8023A51C(i) && self->mPos.z == lbl_8053E5D4) {
                 if (fn_8023725C(i) == 1) {
                     range = lbl_8053E5F8;
                 } else if (fn_8023725C(i) == 2) {

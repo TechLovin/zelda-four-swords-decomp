@@ -223,6 +223,8 @@ static inline void Actor_spawn(Actor* self, s32 type, s32 params) {
 
 void fn_8011E030(Actor* self) {
     UnkRect rect;
+    UnkStruct_804CB8B0* manager;
+    s32 id;
 
     fn_801F5930(self);
     Actor_getRect(self, &rect);
@@ -234,29 +236,34 @@ void fn_8011E030(Actor* self) {
             fn_80239914(&rect, self->mLayer, self->mId);
             if (!Actor_checkPlayer(self) && !Actor_checkItems(self)) {
                 if (Actor_isTouchingFire(self)) {
+                    s32 layer;
+
                     if (self->unk_0x100 != NULL) {
-                        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-                        fn_800EC240(manager, self->unk_0x100);
+                        JPAEmitterManager* emitterManager = fn_8013C824()->unk_0x0C;
+                        fn_800EC240(emitterManager, self->unk_0x100);
                         self->unk_0x100 = NULL;
                     }
                     if (self->unk_0x104 != NULL) {
-                        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-                        fn_800EC240(manager, self->unk_0x104);
+                        JPAEmitterManager* emitterManager = fn_8013C824()->unk_0x0C;
+                        fn_800EC240(emitterManager, self->unk_0x104);
                         self->unk_0x104 = NULL;
                     }
-                    if (self->mLayer == 0) {
+                    layer = self->mLayer;
+                    if (layer == 0) {
                         f32 scale = lbl_8053C8BC;
 
                         if (self->unk_0x230 == 1) {
                             scale = lbl_8053C8C0;
                         }
-                        self->unk_0x27C = fn_8013CC50(self->mLayer, &self->mPos, 0x28D, 1, 0, NULL, NULL, 1, scale);
+                        self->unk_0x27C = fn_8013CC50(layer, &self->mPos, 0x28D, 1, 0, NULL, NULL, 1, scale);
                         fn_8013CC50(self->mLayer, &self->mPos, 0x28E, 1, 0, NULL, NULL, 1, scale);
                     }
                     fn_801F0E34(self, 0x30061, 0);
                     self->mState = 1;
                 } else {
-                    removeFromList(self->mId);
+                    id = self->mId;
+                    manager = fn_8020D58C();
+                    fn_8020D7D0(&manager->mLists[manager->unk_0x0], id);
                 }
             }
             break;

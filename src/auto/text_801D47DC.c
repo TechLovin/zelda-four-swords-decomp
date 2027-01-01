@@ -168,29 +168,29 @@ static inline void setUnk28C(UnkStruct_8053AB10_30* self, f32 value) {
     }
 }
 
-void fn_801D47DC(UnkActor* self) {
-    Vec3f pos;
+extern "C" void fn_801D47DC(UnkActor* self) {
     const UnkBox* box = getLayerBox(self->mLayer);
+    Vec3f pos(self->mPos.x, self->mPos.y - self->mPos.z, 0.0f);
 
-    getScreenPos(self, box, &pos);
+    pos.y = maxf(0.001f + box->top, pos.y);
 
     switch (self->mState) {
     case 0:
     case 23:
         break;
     case 1:
-        addCameraPoint(lbl_8053F0D0 + box->left, lbl_8053F0D0 + box->top);
-        addCameraPoint(box->right - lbl_8053F0D0, lbl_8053F0D0 + box->top);
-        addCameraPoint(lbl_8053F0D0 + box->left, box->bottom - lbl_8053F0D0);
-        addCameraPoint(box->right - lbl_8053F0D0, box->bottom - lbl_8053F0D0);
+        fn_8030C210(lbl_8053AB10->unk_0x24, Vec3f(32.0f + box->left, 32.0f + box->top, 0.0f));
+        fn_8030C210(lbl_8053AB10->unk_0x24, Vec3f(box->right - 32.0f, 32.0f + box->top, 0.0f));
+        fn_8030C210(lbl_8053AB10->unk_0x24, Vec3f(32.0f + box->left, box->bottom - 32.0f, 0.0f));
+        fn_8030C210(lbl_8053AB10->unk_0x24, Vec3f(box->right - 32.0f, box->bottom - 32.0f, 0.0f));
         break;
     case 2:
     case 3:
-        setUnk28C(lbl_8053AB10->unk_0x30, lbl_8053F0D4);
+        setUnk28C(lbl_8053AB10->unk_0x30, 0.05f);
         requestUnk7F8Pos(lbl_8053AB10->unk_0x24, 4, &pos);
         break;
     case 25:
-        setCameraFocus(lbl_8053AB10->unk_0x24, (Vec2f*)&pos, lbl_8053F0D8);
+        setCameraFocus(lbl_8053AB10->unk_0x24, (Vec2f*)&pos, 1.0f);
         lbl_8053AB10->unk_0x20->unk_0x216 = 1;
         break;
     case 26:
@@ -198,7 +198,7 @@ void fn_801D47DC(UnkActor* self) {
         lbl_8053AB10->unk_0x20->unk_0x216 = 1;
         break;
     default:
-        fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
+        fn_8030C210(lbl_8053AB10->unk_0x24, pos);
         if (lbl_8053AB10->unk_0x24->unk_0x179 == 0) {
             lbl_8053AB10->unk_0x24->unk_0x178 = 1;
         }

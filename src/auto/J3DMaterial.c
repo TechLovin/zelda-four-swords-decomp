@@ -304,6 +304,24 @@ public:
     /* 0x48 */ virtual void unkVirtual_0x48();
     /* 0x4C */ virtual void unkVirtual_0x4C();
     /* 0x50 */ virtual u16 getTexNo(u32 index);
+    /* 0x54 */ virtual void unkVirtual_0x54();
+    /* 0x58 */ virtual void unkVirtual_0x58();
+    /* 0x5C */ virtual void unkVirtual_0x5C();
+    /* 0x60 */ virtual void unkVirtual_0x60();
+    /* 0x64 */ virtual void unkVirtual_0x64();
+    /* 0x68 */ virtual void unkVirtual_0x68();
+    /* 0x6C */ virtual void unkVirtual_0x6C();
+    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x74 */ virtual void unkVirtual_0x74();
+    /* 0x78 */ virtual void unkVirtual_0x78();
+    /* 0x7C */ virtual void unkVirtual_0x7C();
+    /* 0x80 */ virtual void unkVirtual_0x80();
+    /* 0x84 */ virtual void unkVirtual_0x84();
+    /* 0x88 */ virtual void unkVirtual_0x88();
+    /* 0x8C */ virtual void unkVirtual_0x8C();
+    /* 0x90 */ virtual void unkVirtual_0x90();
+    /* 0x94 */ virtual void unkVirtual_0x94();
+    /* 0x98 */ virtual u8 getTevStageNum();
 };
 
 /* J3DIndBlock itself is a C struct, for the constructors below */

@@ -128,3 +128,49 @@ const u32 lbl_80490F48[8] = { 0x85B, 0x85C, 0x85D, 0x85E, 0x85F, 0x860, 0x862, 0
 const char lbl_80490F68[] = "/GC4Sword_usa/staff/staff%d.arc";
 const char lbl_80490F88[] = "staffroll_p%d.blo";
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8044B960(UnkClass_8053AF30* self) {
+    if (self->mState == 1 || self->mState == 2) {
+        JKRHeap* prevHeap = lbl_8053A8AC;
+        fn_8008382C(lbl_8053AAF8->unk_0x04->unk_0x30);
+
+        if (self->mState == 1) {
+            char path[31];
+            fn_8006B414(path, sizeof(path), lbl_80490F68, self->mPage + 1);
+            self->mCommand = fn_80401E10(path, 0, lbl_8053AAF8->unk_0x04->unk_0x30);
+            self->mState = 2;
+        }
+
+        if (self->mCommand != NULL && self->mCommand->mIsDone == 1) {
+            self->mScreen = new J2DScreen();
+
+            char name[17];
+            fn_8006B414(name, sizeof(name), lbl_80490F88, self->mPage + 1);
+            fn_8009C69C(self->mScreen, name, 0x1100000, self->mCommand->mArchive);
+
+            JUTFont* font1 = lbl_8053AD78->mFont;
+            ((J2DTextBox*)self->mScreen->search('Tstf01'))->setFont(font1);
+            JUTFont* font2 = lbl_8053AD78->mFont;
+            ((J2DTextBox*)self->mScreen->search('Tstf02'))->setFont(font2);
+
+            fn_803832BC(fn_8009F0D0((J2DTextBox*)self->mScreen->search('Tstf01')), lbl_80490F48[self->mPage], 0, 0, 0);
+            fn_803832BC(fn_8009F0D0((J2DTextBox*)self->mScreen->search('Tstf02')), lbl_80490F48[self->mPage], 0, 0, 0);
+
+            if (self->mPage == 5) {
+                JUTFont* font3 = lbl_8053AD78->mFont;
+                ((J2DTextBox*)self->mScreen->search('Tstf03'))->setFont(font3);
+                JUTFont* font4 = lbl_8053AD78->mFont;
+                ((J2DTextBox*)self->mScreen->search('Tstf04'))->setFont(font4);
+
+                fn_803832BC(fn_8009F0D0((J2DTextBox*)self->mScreen->search('Tstf03')), 0x861, 0, 0, 0);
+                fn_803832BC(fn_8009F0D0((J2DTextBox*)self->mScreen->search('Tstf04')), 0x861, 0, 0, 0);
+            }
+
+            delete self->mCommand;
+            self->mState = 3;
+        }
+        fn_8008382C(prevHeap);
+    }
+}
+#pragma cplusplus reset

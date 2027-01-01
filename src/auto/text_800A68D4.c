@@ -140,7 +140,11 @@ typedef struct J2DTevStage {
     u8 getAClamp() const { return (mData[5] & 0x08) >> 3; }
     u8 getAReg() const { return (mData[5] & 0xC0) >> 6; }
     u8 getAOp() const {
-        return getABias() != 3 ? getAOpMode() : (u8)(getAOpMode() + 8 + getAScale() * 2);
+        u8 op = getAOpMode();
+        if (getABias() != 3) {
+            return op;
+        }
+        return op + 8 + ((mData[5] & 0x30) >> 3);
     }
 
     u8 getRasSel() const { return mData[7] & 3; }
@@ -2591,10 +2595,12 @@ extern "C" void fn_800A912C(J2DTevBlock2* self) {
                     self->mTevStage[i].getColorD());
         fn_8005EAB0(i, self->mTevStage[i].getAlphaA(), self->mTevStage[i].getAlphaB(), self->mTevStage[i].getAlphaC(),
                     self->mTevStage[i].getAlphaD());
-        fn_8005EAF4(i, self->mTevStage[i].getCOp(), self->mTevStage[i].getCBias(), self->mTevStage[i].getCScale(),
-                    self->mTevStage[i].getCClamp(), self->mTevStage[i].getCReg());
-        fn_8005EB5C(i, self->mTevStage[i].getAOp(), self->mTevStage[i].getABias(), self->mTevStage[i].getAScale(),
-                    self->mTevStage[i].getAClamp(), self->mTevStage[i].getAReg());
+        fn_8005EAF4(i, (GXTevOp)self->mTevStage[i].getCOp(), (GXTevBias)self->mTevStage[i].getCBias(),
+                    (GXTevScale)self->mTevStage[i].getCScale(), self->mTevStage[i].getCClamp(),
+                    (GXTevRegID)self->mTevStage[i].getCReg());
+        fn_8005EB5C(i, (GXTevOp)self->mTevStage[i].getAOp(), (GXTevBias)self->mTevStage[i].getABias(),
+                    (GXTevScale)self->mTevStage[i].getAScale(), self->mTevStage[i].getAClamp(),
+                    (GXTevRegID)self->mTevStage[i].getAReg());
         fn_8005ED30(i, self->mTevKColorSel[i] != 0xFF ? (GXTevKColorSel)self->mTevKColorSel[i] : GX_TEV_KCSEL_1);
         fn_8005ED8C(i, self->mTevKAlphaSel[i] != 0xFF ? (GXTevKAlphaSel)self->mTevKAlphaSel[i] : GX_TEV_KASEL_1);
     }
@@ -3670,9 +3676,9 @@ extern "C" void fn_800AD924(J2DTevBlock16* self) {
                     self->mTevStage[i].getColorD());
         fn_8005EAB0(i, self->mTevStage[i].getAlphaA(), self->mTevStage[i].getAlphaB(), self->mTevStage[i].getAlphaC(),
                     self->mTevStage[i].getAlphaD());
-        fn_8005EAF4(i, self->mTevStage[i].getCOp(), self->mTevStage[i].getCBias(), self->mTevStage[i].getCScale(),
-                    self->mTevStage[i].getCClamp(), self->mTevStage[i].getCReg());
-        fn_8005EB5C(i, self->mTevStage[i].getAOp(), self->mTevStage[i].getABias(), self->mTevStage[i].getAScale(),
+        fn_8005EAF4(i, J2DTevStage_getCOp(self->mTevStage[i]), self->mTevStage[i].getCBias(), self->mTevStage[i].getCScale(),
+                    J2DTevStage_getCClamp(self->mTevStage[i]), J2DTevStage_getCReg(self->mTevStage[i]));
+        fn_8005EB5C(i, J2DTevStage_getAOp(self->mTevStage[i]), self->mTevStage[i].getABias(), self->mTevStage[i].getAScale(),
                     self->mTevStage[i].getAClamp(), self->mTevStage[i].getAReg());
         fn_8005ED30(i, self->mTevKColorSel[i] != 0xFF ? (GXTevKColorSel)self->mTevKColorSel[i] : GX_TEV_KCSEL_1);
         fn_8005ED8C(i, self->mTevKAlphaSel[i] != 0xFF ? (GXTevKAlphaSel)self->mTevKAlphaSel[i] : GX_TEV_KASEL_1);

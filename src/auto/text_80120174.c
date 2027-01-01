@@ -130,7 +130,9 @@ static inline f32 getDistanceXY(const Vec3f* a, const Vec3f* b) {
     f32 dx = a->x - b->x;
     f32 dy = a->y - b->y;
 
-    return fastSqrt(square(dx) + square(dy));
+    f32 lengthSq = square(dx) + square(dy);
+
+    return fastSqrt(lengthSq);
 }
 #pragma cplusplus reset
 

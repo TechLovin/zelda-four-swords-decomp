@@ -3,30 +3,31 @@
 #include "common.h"
 
 #pragma exceptions on
-#pragma cplusplus on
 
-struct Vec2f {
+typedef struct Vec2f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
-}; // size 0x8
+} Vec2f; // size 0x8
 
-struct Vec3f {
+typedef struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-}; // size 0xC
+} Vec3f; // size 0xC
 
-struct UnkBox {
+typedef struct UnkBox {
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
     /* 0x8 */ f32 right;
     /* 0xC */ f32 bottom;
-}; // size 0x10
+} UnkBox; // size 0x10
 
-struct UnkScene {
+typedef struct UnkScene {
     /* 0x00 */ u8 unk_0x00[0xCC];
     /* 0xCC */ UnkBox unk_0xCC; // layers 0-7
-};
+} UnkScene;
+
+#pragma cplusplus on
 
 struct TColor {
     TColor() {}
@@ -131,4 +132,49 @@ struct UnkActor {
     /* 0x2F4 */ f32 unk_0x2F4;
     /* 0x2F8 */ u8 unk_0x2F8;
 };
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803545A4(UnkActor* self) {
+    UnkStruct_801EBA14 params;
+
+    self->mBox = fn_802D6A9C()->unk_0xCC;
+    self->mPos.x = lbl_80542768 + self->mBox.right;
+    self->mPos.y = (self->mBox.top + self->mBox.bottom) * lbl_80542738 + lbl_80542734;
+    self->mPos.z = lbl_8054276C;
+
+    params.unk_0x00 = 1;
+    params.unk_0x04 = 1;
+    params.unk_0x08 = lbl_8054276C;
+    params.unk_0x0C = lbl_80542770;
+    params.unk_0x10 = lbl_80542774;
+    self->mEffectRing.mParams.set(params);
+    fn_801EB710(&self->mEffectRing, 0, &self->mPos);
+
+    self->unk_0x2C8 = 0;
+    self->unk_0x2BC = 0;
+    self->unk_0x2C0 = 0;
+    self->unk_0x2F4 = lbl_8054273C;
+    self->mCenter.x = lbl_80542738 * (self->mBox.left - self->mBox.right) + self->mBox.right;
+    self->mCenter.y = lbl_80542738 * (self->mBox.top - self->mBox.bottom) + self->mBox.bottom;
+    self->mCenter.y += lbl_80542734;
+    self->unk_0x2A0.x = self->unk_0x2A0.y = lbl_8054273C;
+    self->mSize.x = self->mBox.right - self->mBox.left - lbl_80542734;
+    self->mSize.y = self->mBox.bottom - self->mBox.top - lbl_80542734;
+    self->unk_0x2C4 = 0;
+    self->unk_0x2CC = self->unk_0x2CE = 0;
+    self->unk_0x2D0 = 0;
+    self->unk_0x2F8 = 1;
+
+    self->mColor = fn_8018330C().toUInt32();
+    self->mRed = (self->mColor >> 24) & 0xFF;
+    self->mGreen = (self->mColor >> 16) & 0xFF;
+    self->mBlue = (self->mColor >> 8) & 0xFF;
+    self->mAlpha = self->mColor & 0xFF;
+    self->mRedStep = -(lbl_80542778 * self->mRed) / lbl_8054277C;
+    self->mGreenStep = -(lbl_80542778 * self->mGreen) / lbl_8054277C;
+    self->mBlueStep = -(lbl_80542778 * self->mBlue) / lbl_8054277C;
+    self->unk_0x03C = lbl_80542780;
+    self->unk_0x2B8 = 0;
+}
 #pragma cplusplus reset

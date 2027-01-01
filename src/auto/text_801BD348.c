@@ -131,14 +131,10 @@ static inline void UnkActor_spawnParts(UnkActor_801BD348* self) {
     }
 }
 
-#pragma cplusplus on
-extern "C" void fn_801BD348(UnkActor_801BD348* self) {
-    Vec3f pos;
+void fn_801BD348(UnkActor_801BD348* self) {
     u32 isClockwise;
     s32 speed;
     s32 direction;
-    s32 params;
-    s32 i;
 
     fn_801D0ED0(self);
     if (!((self->mParams >> 17) & 1)) {
@@ -180,20 +176,6 @@ extern "C" void fn_801BD348(UnkActor_801BD348* self) {
     } else {
         self->mPartAngle = self->mAngle + 0x4000;
     }
-
-    const SinCosEntry& entry = lbl_8052EBC0[(u16)self->mAngle >> 5];
-    Vec3f_copy(&pos, &self->mPos);
-    const f32 stepX = entry.sin * lbl_8053EC70;
-    const f32 stepY = entry.cos * lbl_8053EC70;
-    pos.x += self->mFirstPart * stepX;
-    pos.y += self->mFirstPart * stepY;
-
-    for (i = 0; i < self->mPartCount; i++) {
-        params = self->unk_0x2EC == 0;
-        self->mPartIds[i] = fn_801F9484(fn_801F856C(), 'FBOB', self->mLayer, &pos, params, -1, -1);
-        fn_801BD8C0(fn_801F666C(fn_801F856C(), self->mPartIds[i]), &pos, self->mPartAngle);
-        pos.x += stepX;
-        pos.y += stepY;
-    }
+    UnkActor_spawnParts(self);
 }
 #pragma cplusplus reset

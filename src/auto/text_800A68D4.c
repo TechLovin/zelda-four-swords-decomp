@@ -1112,7 +1112,7 @@ extern "C" {
 extern const GXColorS10 lbl_8053BB00;             /* j2dDefaultTevColor */
 extern const J2DGXColor lbl_8053BB0C;             /* j2dDefaultTevKColor */
 extern J2DTevSwapModeInfo lbl_8053BB10;            /* j2dDefaultTevSwapMode */
-extern J2DTevSwapModeTableInfo lbl_8053BB14;       /* default swap table: r, g, b, a */
+extern const J2DTevSwapModeTableInfo lbl_8053BB14; /* default swap table: r, g, b, a */
 
 J2DTevStage* fn_800A6650(J2DTevStage* self);                              /* J2DTevStage::J2DTevStage() */
 void fn_800A66B8(J2DTevStage* self, const J2DTevStageInfo* info);         /* J2DTevStage::setTevStageInfo */

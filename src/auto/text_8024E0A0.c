@@ -88,24 +88,14 @@ static inline void Vec3f_set(Vec3f* dst, const Vec3f* src) {
 }
 
 static inline u8 isSoundState(void) {
-    u8 result = FALSE;
-
-    if (lbl_8053AAF8->unk_0x4C == 7 || lbl_8053AAF8->unk_0x4C == 8 || lbl_8053AAF8->unk_0x4C == 9 ||
-        lbl_8053AAF8->unk_0x4C == 0x16 || lbl_8053AAF8->unk_0x4C == 10 || lbl_8053AAF8->unk_0x4C == 11) {
-        result = TRUE;
-    }
-    return result;
+    return lbl_8053AAF8->unk_0x4C == 7 || lbl_8053AAF8->unk_0x4C == 8 || lbl_8053AAF8->unk_0x4C == 9 ||
+           lbl_8053AAF8->unk_0x4C == 0x16 || lbl_8053AAF8->unk_0x4C == 10 || lbl_8053AAF8->unk_0x4C == 11;
 }
 
 static inline u8 isSoundStateOrC(void) {
-    u8 result = FALSE;
-
-    if (lbl_8053AAF8->unk_0x4C == 7 || lbl_8053AAF8->unk_0x4C == 8 || lbl_8053AAF8->unk_0x4C == 9 ||
-        lbl_8053AAF8->unk_0x4C == 0x16 || lbl_8053AAF8->unk_0x4C == 10 || lbl_8053AAF8->unk_0x4C == 11 ||
-        lbl_8053AAF8->unk_0x4C == 12) {
-        result = TRUE;
-    }
-    return result;
+    return lbl_8053AAF8->unk_0x4C == 7 || lbl_8053AAF8->unk_0x4C == 8 || lbl_8053AAF8->unk_0x4C == 9 ||
+           lbl_8053AAF8->unk_0x4C == 0x16 || lbl_8053AAF8->unk_0x4C == 10 || lbl_8053AAF8->unk_0x4C == 11 ||
+           lbl_8053AAF8->unk_0x4C == 12;
 }
 
 static inline bool isSoundEnabled(const UnkStruct_8053AAF8* self) {

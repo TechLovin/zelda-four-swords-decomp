@@ -104,17 +104,25 @@ typedef struct AudibleChannel {
 } AudibleChannel; // size 0x24
 
 /* JAIAudible */
-typedef struct UnkStruct_8003CE04 {
-    /* 0x00 */ void* vtable;
+#pragma cplusplus on
+struct UnkStruct_8003CE04 {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual JASSoundParams* getOuterParams(int channelIndex);
+
     /* 0x04 */ Vec3f mPos;
     /* 0x10 */ u8 unk_0x10_0 : 4;
     /* 0x10 */ u8 mCalcPriority : 1;
     /* 0x10 */ u8 mCalcVolume : 1;
     /* 0x10 */ u8 mCalcFxMix : 1;
     /* 0x10 */ u8 unk_0x10_7 : 1; /* too far away: lowest priority */
-    /* 0x11 */ u8 unk_0x11[7];
+    /* 0x11 */ u8 mCalcPan : 1;
+    /* 0x11 */ u8 mCalcDolby : 1;
+    /* 0x11 */ u8 unk_0x11_2 : 6;
+    /* 0x12 */ u8 unk_0x12[6];
     /* 0x18 */ AudibleChannel* unk_0x18[1]; /* length unknown */
-} UnkStruct_8003CE04;
+};
+#pragma cplusplus reset
+typedef struct UnkStruct_8003CE04 UnkStruct_8003CE04;
 
 typedef struct JAIAudible JAIAudible; /* its base class */
 

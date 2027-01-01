@@ -203,8 +203,8 @@ extern "C" void fn_8036C3AC(Actor* self) {
     }
     self->mPartPos[5] = self->mPos;
 
-    s32 count = fn_801F856C()->getCount();
-    for (s32 i = 0; i < count; i++) {
+    ActorManager* manager = fn_801F856C();
+    for (s32 i = 0, count = manager->getCount(); i < count; i++) {
         Actor* actor = fn_801F856C()->getActor(i);
         if (actor != NULL && actor->mName == 'GOL2') {
             self->unk_0x2F4 = actor;

@@ -2148,6 +2148,11 @@ static inline u32 getLineOffset(const JUTConsole* self, s32 line) {
     return (self->mColumns + 2) * line + 1;
 }
 
+/* the address of a character in the buffer */
+static inline u8* getCharPtr(const JUTConsole* self, s32 line, s32 column) {
+    return &self->mBuffer[getLineOffset(self, line)] + column;
+}
+
 /* JUTConsole::nextIndex */
 static inline s32 nextIndex(const JUTConsole* self, s32 index) {
     return ++index >= (s32)self->mMaxLines ? 0 : index;
@@ -2173,8 +2178,7 @@ void fn_80088684(JUTConsole* self, const char* format, ...) {
 extern "C" void fn_80088710(JUTConsole* self, const char* string) {
     if (self->mOutput & 1) {
         const u8* src = (const u8*)string;
-        s32 lineStart = getLineOffset(self, self->mCurrentLine);
-        u8* dst = &self->mBuffer[lineStart] + self->mCurrentColumn;
+        u8* dst = &self->mBuffer[(self->mColumns + 2) * self->mCurrentLine] + self->mCurrentColumn + 1;
 
         while (*src != 0) {
             if (self->unk_0x6A && self->mFirstLine == nextIndex(self, self->mCurrentLine)) {

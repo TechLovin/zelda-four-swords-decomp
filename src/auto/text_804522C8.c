@@ -6,13 +6,28 @@
 
 typedef struct UnkStruct_804316EC UnkStruct_804316EC;
 
-/* JUtility::TColor */
-typedef struct JUTColor {
+#pragma cplusplus on
+struct GXColor {
     /* 0x0 */ u8 r;
     /* 0x1 */ u8 g;
     /* 0x2 */ u8 b;
     /* 0x3 */ u8 a;
-} JUTColor;
+};
+
+/* JUtility::TColor */
+struct JUTColor : public GXColor {
+    JUTColor() { set(0xFFFFFFFF); }
+    JUTColor(u32 color) { set(color); }
+    void set(u32 color) { *(u32*)&r = color; }
+    void set(u8 red, u8 green, u8 blue, u8 alpha) {
+        r = red;
+        g = green;
+        b = blue;
+        a = alpha;
+    }
+};
+#pragma cplusplus reset
+typedef struct JUTColor JUTColor;
 
 typedef struct J2DWindow J2DWindow;
 

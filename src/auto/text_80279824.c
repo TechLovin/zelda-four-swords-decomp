@@ -119,6 +119,10 @@ static inline void Vec3f_addTo(Vec3f* self, const Vec3f* other) {
     self->z += other->z;
 }
 
+static inline void JPABaseEmitter_setGlobalRotation(JPABaseEmitter* emitter, s16 x, s16 y, s16 z) {
+    fn_800EF008(x, y, z, emitter->mGlobalRot);
+}
+
 static inline void UnkPlayer_land(UnkPlayer* self) {
     if (self->unk_0x3FA >= 20 && self->mPos.z <= lbl_8054028C) {
         if (fn_8024189C(self) <= 0) {

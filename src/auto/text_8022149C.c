@@ -85,8 +85,8 @@ void fn_801F3604(UnkActor* self);
 
 /* Same code as fn_80221670 */
 static inline void UnkActor_findTarget(UnkActor* self) {
-    const Vec3f* pos = &self->mPos;
     s32 layer = self->mLayer;
+    const Vec3f* pos = &self->mPos;
     UnkScene* scene = fn_802D6A9C();
     const UnkBox* box;
 
@@ -96,4 +96,59 @@ static inline void UnkActor_findTarget(UnkActor* self) {
         box = &scene->unk_0xDC;
     }
     fn_801CBB98(box, pos, fn_801F6874(self->mDirection), &self->unk_0x2B0, lbl_8053FE88);
+}
+
+void fn_8022149C(UnkActor* self, s32 state) {
+    switch (state) {
+        case 0:
+        case 1:
+            fn_801F3604(self);
+            self->unk_0x60 = lbl_8053FE74;
+            self->unk_0x64 = lbl_8053FE74;
+            self->unk_0x68 = lbl_8053FE84;
+            self->unk_0x6C = lbl_8053FE84;
+            self->unk_0x70 = self->unk_0x60;
+            self->unk_0x74 = self->unk_0x64;
+            self->unk_0x78 = self->unk_0x68;
+            self->unk_0x7C = self->unk_0x6C;
+            self->unk_0x80 = lbl_8053FE74;
+            self->unk_0x84 = lbl_8053FE74;
+            self->unk_0x88 = lbl_8053FE84;
+            self->unk_0x8C = lbl_8053FE84;
+            self->unk_0x254 = lbl_8053FE78;
+            self->unk_0x258 = lbl_8053FE78;
+            self->unk_0x3C = lbl_8053FE78;
+            self->unk_0x40 = lbl_8053FE78;
+            fn_801D22DC(&self->mAnim, self->unk_0x98, 0, 0);
+            if (state == 0) {
+                fn_801F0E34(self, 0x40037, 0);
+            } else if (state == 1) {
+                fn_801F0E34(self, 0x4004A, 0);
+            }
+            break;
+        case 2:
+            fn_801F3604(self);
+            self->unk_0x60 = lbl_8053FE74;
+            self->unk_0x64 = lbl_8053FE74;
+            self->unk_0x68 = lbl_8053FE84;
+            self->unk_0x6C = lbl_8053FE84;
+            self->unk_0x70 = self->unk_0x60;
+            self->unk_0x74 = self->unk_0x64;
+            self->unk_0x78 = self->unk_0x68;
+            self->unk_0x7C = self->unk_0x6C;
+            self->unk_0x80 = lbl_8053FE74;
+            self->unk_0x84 = lbl_8053FE74;
+            self->unk_0x88 = lbl_8053FE84;
+            self->unk_0x8C = lbl_8053FE84;
+            self->unk_0x254 = lbl_8053FE78;
+            self->unk_0x258 = lbl_8053FE78;
+            self->unk_0x3C = lbl_8053FE78;
+            self->unk_0x40 = lbl_8053FE78;
+            UnkActor_findTarget(self);
+            self->unk_0x98 = self->mDirection;
+            fn_801D22A0(&self->mAnim, self->unk_0x98, 0);
+            break;
+    }
+    self->unk_0x24C = 0;
+    self->mState = state;
 }

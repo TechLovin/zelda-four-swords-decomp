@@ -156,18 +156,12 @@ void fn_80333B64(UnkActor_80333B64* self) {
     UnkDrawParams_init(&params);
     params.unk_0x1D = -1;
     if (self->unk_0x23C == 0) {
-        Vec3f pos;
-        pos.x = self->mPos.x;
-        pos.y = lbl_80541F3C + self->mPos.y;
-        pos.z = lbl_80541F40;
+        Vec3f pos(self->mPos.x, lbl_80541F3C + self->mPos.y, lbl_80541F40);
         drawSob(self, lbl_80471A90, 0, &pos, lbl_80541F44, lbl_80541F44, &params);
         drawSob(self, lbl_80471AA0, self->unk_0x238 + 0x25, &self->mPos, lbl_80541F44, lbl_80541F44, 0);
         fn_80307AC8(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x238 + 0x25, 0, 0, -1);
     } else {
-        Vec3f pos;
-        pos.x = self->mPos.x;
-        pos.y = lbl_80541F48 + self->mPos.y;
-        pos.z = lbl_80541F40;
+        Vec3f pos(self->mPos.x, lbl_80541F48 + self->mPos.y, lbl_80541F40);
         drawSob(self, lbl_80471A90, 3, &pos, lbl_80541F4C, lbl_80541F44, &params);
         drawSob(self, lbl_80471AA0, self->unk_0x238 + 0x27, &self->mPos, lbl_80541F44, lbl_80541F44, 0);
         fn_80307AC8(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x238 + 0x27, 0, 0, -1);

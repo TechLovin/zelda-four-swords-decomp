@@ -81,19 +81,6 @@ void fn_802382D0(s32 playerIdx, s32 arg1);
 Vec3f* fn_8023E724(s32 index); /* player position */
 void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
-}
-
-static inline void Vec3f_addXY(Vec3f* self, f32 x, f32 y) {
-    self->x += x;
-    self->y += y;
-}
-
 static inline void JPABaseEmitter_stop(JPABaseEmitter* self) {
     self->mStatus |= 1;
     self->mMaxFrame = 1;
@@ -106,7 +93,8 @@ static inline void stopEmitter(JPABaseEmitter** emitter) {
     }
 }
 
-void fn_80117074(UnkActor* self, u32 state) {
+#pragma cplusplus on
+extern "C" void fn_80117074(UnkActor* self, u32 state) {
     s32 i;
 
     switch (state) {
@@ -122,9 +110,7 @@ void fn_80117074(UnkActor* self, u32 state) {
             break;
         case 5:
             for (i = 0; i < 4; i++) {
-                Vec3f pos;
-
-                Vec3f_copy(&pos, fn_8023E724(i));
+                TVec3f pos(*fn_8023E724(i));
                 self->mPlayerEmitters[i] =
                     fn_8013CC50(self->mLayer, &pos, lbl_8053C740[i], 0, -1, NULL, NULL, 1, lbl_8053C754);
                 self->mCommonEmitters[i] = fn_8013CC50(self->mLayer, &pos, 0x475, 0, -1, NULL, NULL, 1, lbl_8053C754);
@@ -140,10 +126,8 @@ void fn_80117074(UnkActor* self, u32 state) {
             break;
         case 7:
             for (i = 0; i < 4; i++) {
-                Vec3f pos;
-
-                Vec3f_copy(&pos, fn_8023E724(i));
-                Vec3f_addXY(&pos, lbl_8053C78C, lbl_8053C790);
+                TVec3f pos(*fn_8023E724(i));
+                pos.addXY(lbl_8053C78C, lbl_8053C790);
                 fn_8013CC50(self->mLayer, &pos, 0xCB, 0, 0, NULL, NULL, 1, lbl_8053C754);
                 fn_8013CC50(self->mLayer, &pos, 0xCC, 0, 0, NULL, NULL, 1, lbl_8053C754);
             }
@@ -161,12 +145,9 @@ void fn_80117074(UnkActor* self, u32 state) {
             }
             break;
         case 11: {
-            Vec3f pos;
-
-            Vec3f_copy(&pos, &self->mPos);
+            TVec3f pos(self->mPos);
             for (i = 0; i < 4; i++) {
                 const Vec3f* playerPos = fn_8023E724(i);
-
                 pos.x = playerPos->x;
                 pos.y = playerPos->y;
                 pos.z = playerPos->z;
@@ -190,3 +171,4 @@ void fn_80117074(UnkActor* self, u32 state) {
     }
     self->mState = state;
 }
+#pragma cplusplus reset

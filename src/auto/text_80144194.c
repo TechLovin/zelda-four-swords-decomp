@@ -110,6 +110,12 @@ static inline void Mtx_setTranslation(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[2][3] = z;
 }
 
+static inline void Mtx_clearTranslation(Mtx mtx) {
+    mtx[0][3] = lbl_8053CFD8;
+    mtx[1][3] = lbl_8053CFD8;
+    mtx[2][3] = lbl_8053CFD8;
+}
+
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
@@ -183,4 +189,40 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80144194(UnkActor_80144194* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    Mtx_setTranslation(mtx, lbl_8053CFD8, lbl_8053CFD8, lbl_8053CFD8);
+    if (self->mState == 4) {
+        UnkDrawParams rotatedParams;
+        Mtx rotatedMtx;
+        s32 index;
+        f32 rotationY;
+        f32 scale;
+
+        UnkDrawParams_init(&rotatedParams);
+        Mtx_setTranslation(rotatedMtx, lbl_8053CFD8, lbl_8053CFD8, lbl_8053CFD8);
+        rotationY = self->mRotationY;
+        scale = self->mScale;
+        Mtx_setRotationScale(rotatedMtx, lbl_8053CFD8, rotationY, lbl_8053CFD8, scale);
+        rotatedParams.mMtx = &rotatedMtx;
+        index = lbl_8049F408[self->mFrame] + 0x10;
+        if (self->mLayer < 8) {
+            void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80465B80);
+            fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_8053CFDC, lbl_8053CFDC, &rotatedParams);
+        }
+    } else if (self->mState != 3) {
+        Mtx_setScale(mtx, self->mScaleX, self->mScaleY, self->mScaleY);
+        params.mMtx = &mtx;
+        if (self->mPos.z != lbl_8053CFD8) {
+            params.unk_0x30 = 0x11;
+        }
+        fn_801F06F0(self, lbl_80465B80, lbl_8049F408[self->mFrame] + 0x10, lbl_8053CFDC, lbl_8053CFDC, &params, 0);
+    } else {
+        fn_801F06F0(self, lbl_80465B80, lbl_8049F418[self->mFrame] + 0x10, lbl_8053CFDC, lbl_8053CFDC, 0, 0);
+    }
 }

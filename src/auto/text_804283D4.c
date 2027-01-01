@@ -210,6 +210,14 @@ void fn_80429BE4(void* yImage, void* uImage, void* vImage, s16 x, s16 y, s16 tex
 extern void* lbl_804B15DC[3]; // vtable
 extern THPAudioDecode* lbl_8053AE84;
 extern u8 lbl_8053AE88;             // Initialized
+extern const f32 lbl_80543AAC;      // 127.0f
+extern const char lbl_80543ABC[4];  // "THP"
+
+#define THP_HEADER_SIZE 0x30
+#define THP_VERSION 0x11000
+
+BOOL fn_80048474(const char* fileName, DVDFileInfo* fileInfo); // DVDOpen
+s32 fn_8006D828(const char* a, const char* b);                 // strcmp
 
 void fn_8005BDDC(void);                 // GXDrawDone
 OSMessage fn_80429850(void);            // PopUsedTextureSet

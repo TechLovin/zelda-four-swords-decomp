@@ -61,3 +61,83 @@ extern UnkStruct_8053AD68* lbl_8053AD68;
 void fn_80128C58(u8 arg0);
 void fn_8013A884(const GXColor* color);
 
+void fn_803B7F6C(UnkStruct_803B7F6C* self) {
+    GXColor color;
+
+    switch (self->unk_0x294) {
+        case 0:
+            self->unk_0x280--;
+            if (self->unk_0x280 == 0) {
+                self->unk_0x294 = 1;
+            }
+            break;
+        case 1:
+            self->unk_0x296 += 2;
+            if (self->unk_0x296 >= 0xFE) {
+                self->unk_0x296 = 0xFF;
+                self->unk_0x294 = 2;
+                self->unk_0x295 = 1;
+                if (lbl_80529DEC.unk_0x118 < 8) {
+                    self->unk_0x284 = lbl_80529DEC.unk_0x118;
+                } else {
+                    self->unk_0x284 = 0;
+                }
+                if (lbl_80529DEC.unk_0x11C < 4) {
+                    self->unk_0x288 = lbl_80529DEC.unk_0x11C;
+                } else {
+                    self->unk_0x288 = 0;
+                }
+                lbl_8053AB10->unk_0x20->unk_0x235C = 0;
+                lbl_8053AB10->unk_0x20->unk_0x235D = 0;
+                lbl_8053AB10->unk_0x20->unk_0x235E = 0;
+                lbl_8053AB10->unk_0x20->unk_0x235F = 0;
+                fn_80128C58(0xFF);
+                *(u32*)&color = 0xFFFFFF00;
+                fn_8013A884(&color);
+            }
+            break;
+        case 2:
+            switch (self->unk_0x295) {
+                case 1:
+                    self->unk_0x280--;
+                    if (self->unk_0x280 > 0) {
+                        self->unk_0x280 = lbl_8050DB0C.unk_0x80;
+                        self->unk_0x295 = 2;
+                        self->unk_0x29B = 1;
+                    }
+                    break;
+                case 2:
+                case 3:
+                    break;
+            }
+            break;
+        case 3:
+            self->unk_0x280--;
+            if (self->unk_0x280 <= 0) {
+                self->unk_0x280 = 60;
+            }
+            break;
+        case 4:
+            self->unk_0x280--;
+            if (self->unk_0x280 <= 0) {
+                self->unk_0x280 = 60;
+            }
+            break;
+        case 6:
+            if (self->unk_0x296 >= 0xF5) {
+                self->unk_0x296 = 0xFF;
+                self->unk_0x294 = 5;
+            } else {
+                self->unk_0x296 += 10;
+            }
+            break;
+        case 5:
+            if (self->unk_0x296 <= 10) {
+                self->unk_0x296 = 0;
+                lbl_8053AD68->unk_0x1D = 1;
+            } else {
+                self->unk_0x296 -= 10;
+            }
+            break;
+    }
+}

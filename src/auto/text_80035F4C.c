@@ -174,6 +174,8 @@ typedef struct JASChannel {
     /* 0xCA */ s16 mVelocity;
     /* 0xCC */ u8 unk_0xCC[0xC];
     /* 0xD8 */ u32 mSkipSamples;
+    /* 0xDC */ u8 unk_0xDC[5];
+    /* 0xE1 */ u8 mBaseKey; /* of the wave info */
 } JASChannel;
 
 static inline void JASChannel_setVibrate(JASChannel* channel, f32 depth, f32 pitch) {

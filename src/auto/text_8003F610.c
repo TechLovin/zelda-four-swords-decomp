@@ -7326,27 +7326,6 @@ void fn_8004C228(void) {
     OSRestoreInterrupts(enabled);
 }
 
-static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, u32 xfbMode, u16 dispPosY, u32* tfbb, u32* bfbb) {
-    u32 bytesPerLine;
-    u32 xoffInWords;
-    u32 tmp;
-
-    xoffInWords = (u32)panPosX / 16;
-    bytesPerLine = (u32)wordPerLine * 32;
-
-    *tfbb = bufAddr + xoffInWords * 32 + bytesPerLine * panPosY;
-    *bfbb = (xfbMode == 0) ? *tfbb : (*tfbb + bytesPerLine);
-
-    if (dispPosY % 2 == 1) {
-        tmp = *tfbb;
-        *tfbb = *bfbb;
-        *bfbb = tmp;
-    }
-
-    *tfbb &= 0x3FFFFFFF;
-    *bfbb &= 0x3FFFFFFF;
-}
-
 void fn_8004C550(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, BOOL black) {
     VIBss* vi = &lbl_804B5A08;
     u16 actualPrbOdd;

@@ -649,13 +649,19 @@ static inline void J3DGDSetNumTexGens(u8 numTexGens) {
     GDWriteXFCmd(0x103F, numTexGens);
 }
 
+typedef struct J3DTextureSRTInfo {
+    /* 0x00 */ f32 mScaleX;
+    /* 0x04 */ f32 mScaleY;
+    /* 0x08 */ s16 mRotation;
+    /* 0x0C */ f32 mTranslationX;
+    /* 0x10 */ f32 mTranslationY;
+} J3DTextureSRTInfo; // size 0x14
+
 typedef struct J3DTexMtxInfo {
     /* 0x00 */ u8 mProjection;
     /* 0x01 */ u8 mInfo;
-    /* 0x04 */ f32 mCenter[3];
-    /* 0x10 */ f32 mScale[2];
-    /* 0x18 */ s16 mRotation;
-    /* 0x1C */ f32 mTranslation[2];
+    /* 0x04 */ Vec mCenter;
+    /* 0x10 */ J3DTextureSRTInfo mSRT;
     /* 0x24 */ f32 mEffectMtx[4][4];
 } J3DTexMtxInfo; // size 0x64
 
@@ -663,6 +669,19 @@ typedef struct J3DTexMtx {
     /* 0x00 */ J3DTexMtxInfo mTexMtxInfo;
     /* 0x64 */ f32 mMtx[3][4];
 } J3DTexMtx; // size 0x94
+
+void fn_800468F8(const f32 (*a)[4], const f32 (*b)[4], f32 (*ab)[4]);                     /* PSMTXConcat */
+void fn_800BBC3C(const J3DTextureSRTInfo* srt, const Vec* center, f32 (*dst)[4]);         /* J3DGetTextureMtx */
+void fn_800BBCE8(const J3DTextureSRTInfo* srt, const Vec* center, f32 (*dst)[4]);         /* J3DGetTextureMtxOld */
+void fn_800BBD94(const J3DTextureSRTInfo* srt, f32 (*dst)[4]);                            /* J3DGetTextureMtxMaya */
+void fn_800BBE3C(const J3DTextureSRTInfo* srt, f32 (*dst)[4]);                            /* J3DGetTextureMtxMayaOld */
+void fn_800BBF9C(const f32 (*mtx)[4], const f32 (*proj)[4], f32 (*dst)[4]);               /* J3DMtxProjConcat */
+
+/* J3DTexMtx::calcTexMtx's and calcPostTexMtx's own copies of the texture matrices */
+extern f32 lbl_8049A6D8[3][4]; /* qMtx */
+extern f32 lbl_8049A708[3][4]; /* qMtx2 */
+extern f32 lbl_8049A768[3][4]; /* qMtx */
+extern f32 lbl_8049A798[3][4]; /* qMtx2 */
 
 void fn_800C0558(const J3DTexMtx* self, u32 idx);        /* J3DTexMtx::loadTexMtx */
 void fn_800C05BC(const f32 (*mtx)[4], u32 id, s32 type); /* J3DGDLoadTexMtxImm */

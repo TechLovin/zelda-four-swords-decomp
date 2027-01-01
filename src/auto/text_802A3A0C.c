@@ -91,3 +91,61 @@ void fn_802FA160(void* self, void* src, s32 offset, s32 index, s32 dstOffset, u3
 void fn_802A3A0C(UnkStruct_802A3A0C* self);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802A3A0C(UnkStruct_802A3A0C* self) {
+    self->mTimer--;
+    if (self->mTimer == 0) {
+        self->mTimer = 10;
+        self->mFrame += 2;
+        if (self->mFrame >= 16) {
+            self->mFrame = 0;
+        }
+
+        if (fn_802D6A9C()->unk_0x40 == 16) {
+            s32 offset = lbl_8046C4A8[self->mFrame] + 0x4000;
+            void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C618);
+            fn_802FA160(lbl_8053AB10->unk_0x20, sch, offset, 0, 0x3800, 0x800);
+        } else {
+            s32 offset = lbl_8046C4A8[self->mFrame];
+            void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C618);
+            fn_802FA160(lbl_8053AB10->unk_0x20, sch, offset, 0, 0x3800, 0x800);
+        }
+    }
+
+    self->mSceneTimer--;
+    if (self->mSceneTimer == 0) {
+        self->mSceneTimer = 10;
+        self->mSceneFrame++;
+        if (self->mSceneFrame >= 8) {
+            self->mSceneFrame = 0;
+        }
+
+        const char* sceneName = fn_802D9C4C(fn_802D6A9C());
+        if (sceneName[0] == 'l') {
+            s32 offset = lbl_8046C4A8[self->mSceneFrame] + 0x2000;
+            void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C62C);
+            fn_802FA160(lbl_8053AB10->unk_0x20, sch, offset, 0, 0x5800, 0x400);
+            self->mSceneTimer = 20;
+        } else if (sceneName[0] == 's' || sceneName[0] == 'w') {
+            s32 offset = lbl_8046C4A8[self->mSceneFrame] + 0x6000;
+            void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C62C);
+            fn_802FA160(lbl_8053AB10->unk_0x20, sch, offset, 0, 0x1C00, 0x400);
+        } else if (sceneName[0] == 'k' || sceneName[0] == 'v') {
+            if (self->mSceneFrame >= 4) {
+                self->mSceneFrame = 0;
+            }
+            s32 offset = lbl_8046C4A8[self->mSceneFrame] + 0x1000;
+            void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C62C);
+            fn_802FA160(lbl_8053AB10->unk_0x20, sch, offset, 0, 0x5C00, 0x400);
+        } else if (fn_802D6A9C()->unk_0x40 == 27 || sceneName[0] == 'y') {
+            if (self->mSceneFrame >= 4) {
+                self->mSceneFrame = 0;
+            }
+            s32 offset = lbl_8046C4A8[self->mSceneFrame * 2] + 0x4000;
+            void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C62C);
+            fn_802FA160(lbl_8053AB10->unk_0x20, sch, offset, 0, 0x5800, 0x800);
+        }
+    }
+}
+#pragma cplusplus reset

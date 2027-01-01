@@ -963,7 +963,14 @@ public:
 
 class J3DDrawPacket : public J3DPacket {
 public:
-    /* 0x10 */ u8 unk_0x10[0x10];
+    enum Flag {
+        LOCKED = 0x1
+    };
+
+    u32 checkFlag(u32 flag) const { return mFlags & flag; }
+
+    /* 0x10 */ u32 mFlags;
+    /* 0x14 */ u8 unk_0x14[0xC];
     /* 0x20 */ J3DDisplayListObj* mpDisplayListObj;
     /* 0x24 */ u8 unk_0x24[4];
 }; // size 0x28

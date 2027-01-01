@@ -83,19 +83,22 @@ static inline void UnkBox_getCenter(const UnkBox* self, Vec2f* center) {
               0.5f * (self->top - self->bottom) + self->bottom);
 }
 
+static inline void UnkBox_setOffset(UnkBox* self, const UnkBox* box, f32 x, f32 y) {
+    self->left = box->left + x;
+    self->top = box->top + y;
+    self->right = box->right + x;
+    self->bottom = box->bottom + y;
+}
+
 static inline void getHitCenter(const UnkActor* self, Vec2f* center) {
     UnkBox box;
 
-    box.left = self->mHitBox.left + self->mPos.x;
-    box.top = self->mHitBox.top + self->mPos.y;
-    box.right = self->mHitBox.right + self->mPos.x;
-    box.bottom = self->mHitBox.bottom + self->mPos.y;
+    UnkBox_setOffset(&box, &self->mHitBox, self->mPos.x, self->mPos.y);
     UnkBox_getCenter(&box, center);
 }
 
 void fn_80174220(UnkActor* self) {
     Vec3f savedPos;
-    s32 i;
     s32 type = self->mParams & 0xFF;
     s32 direction = self->mDirection;
     s32 index = direction;
@@ -112,11 +115,13 @@ void fn_80174220(UnkActor* self) {
                lbl_804A0B10[index].bottom);
 
     if (self->unk_0x094 == 0 || self->unk_0x094 == 2) {
-        s32 id = self->mTargetId;
+        UnkActor* target;
+        s32 id;
+        s32 i;
 
+        id = self->mTargetId;
         if (id >= 0) {
-            UnkActor* target = fn_801F666C(fn_801F856C(), id);
-
+            target = fn_801F666C(fn_801F856C(), id);
             if (target != NULL && target->unk_0x0D8 == 0) {
                 if (self->unk_0x094 == 0) {
                     fn_801F2B7C(self, self->unk_0x114, -1, 1);
@@ -135,13 +140,10 @@ void fn_80174220(UnkActor* self) {
 
                 getHitCenter(self, &center);
                 if (fn_80237948(player, &center)) {
-                    s32 targetId;
-
                     fn_80230FD0(player, 0x20002);
-                    targetId = self->mTargetId;
-                    if (targetId >= 0) {
-                        UnkActor* target = fn_801F666C(fn_801F856C(), targetId);
-
+                    id = self->mTargetId;
+                    if (id >= 0) {
+                        target = fn_801F666C(fn_801F856C(), id);
                         if (target != NULL) {
                             target->unk_0x094 = player + 1;
                             fn_8013CC50(self->mLayer, &self->mPos, 0x473, 0, 1, NULL, NULL, 1, lbl_8053DAC0);

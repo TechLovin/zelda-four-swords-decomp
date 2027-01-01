@@ -120,7 +120,7 @@ public:
         return num + 1;
     }
 
-    bool isActive() const { return (lbl_8053AAF8->unk_0x82 & (u8)(1 << mIndex)) != 0; }
+    bool isActive() const { return lbl_8053AAF8->unk_0x82 & (u8)(1 << mIndex); }
 
     /* the player can't act: not its turn, or it only follows its leader */
     bool isInactive() const {

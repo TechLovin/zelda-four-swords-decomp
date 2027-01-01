@@ -42,6 +42,8 @@ struct UnkPaneAnm {
 
 /* same object as in text_803CE370.c */
 struct UnkStruct_803CE370 {
+    UnkPaneAnm* getFilePane() { return unk_0x038[unk_0x0A4]; }
+
     /* 0x000 */ u8 unk_0x000[0x8];
     /* 0x008 */ J2DPane* mScreen;
     /* 0x00C */ u8 unk_0x00C[0x20 - 0xC];
@@ -160,12 +162,14 @@ static inline void UnkStruct_803CE370_resetFileAlphas(UnkStruct_803CE370* self, 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_803BF004(UnkStruct_803CE370* self) {
+extern "C" void fn_803BF004(void* arg0) {
+    UnkStruct_803CE370* self = (UnkStruct_803CE370*)arg0;
+
     self->unk_0x020->unk_0x20 = 0;
     self->unk_0x020->unk_0x26 = 0;
 
     fn_80402E08(self->unk_0x038[self->unk_0x0A4], 0.0f,
-                self->unk_0x038[0]->mInitPosY - self->unk_0x038[self->unk_0x0A4]->mInitPosY);
+                self->unk_0x038[0]->getInitPosY() - self->unk_0x038[self->unk_0x0A4]->getInitPosY());
     self->unk_0x038[self->unk_0x0A4]->unk_0x22 = 0;
     self->unk_0x038[self->unk_0x0A4]->unk_0x26 = 0;
     self->unk_0x038[self->unk_0x0A4]->mPane->setAlpha(self->unk_0x038[self->unk_0x0A4]->mInitAlpha);

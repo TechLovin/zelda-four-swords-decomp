@@ -5506,13 +5506,7 @@ extern "C" void fn_800BCD7C(J3DShape* self); /* J3DShape::initialize */
 extern "C" J3DShapeMtx* fn_800CE6A0(const J3DShapeFactory* self, u32 flags, s32 shapeNo, s32 mtxGroupNo); /* J3DShapeFactory::newShapeMtx */
 extern "C" J3DShapeDraw* fn_800CE990(const J3DShapeFactory* self, s32 shapeNo, s32 mtxGroupNo); /* J3DShapeFactory::newShapeDraw */
 extern "C" J3DShape* fn_800CE4EC(J3DShapeFactory* self, s32 shapeNo, u32 flags, void* vtxDescList) {
-    J3DShape* shape = (J3DShape*)fn_80084370(sizeof(J3DShape));
-    if (shape != 0) {
-        shape->vtable = lbl_8049A428;
-        shape->mCurrentMtx[0] = 0x3CF3CF00;
-        shape->mCurrentMtx[1] = 0x00F3CF3C;
-        fn_800BCD7C(shape);
-    }
+    J3DShape* shape = new J3DShape;
 
     shape->mMtxGroupNum = self->getMtxGroupNum(shapeNo);
     shape->mRadius = self->getRadius(shapeNo);

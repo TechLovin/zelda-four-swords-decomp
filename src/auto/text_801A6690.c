@@ -66,9 +66,9 @@ static inline void UnkFishingScreen_setCount(UnkFishingScreen* self, s32 count) 
     lbl_8053AF20->unk_0x13 |= 1;
 }
 
-static inline void UnkFishingScreen_setTime(s32 seconds, s32 frames) {
+static inline void UnkFishingScreen_setTime(u8 seconds, u8 hundredths) {
     lbl_8053AF20->unk_0x11 = seconds;
-    lbl_8053AF20->unk_0x12 = 100.0f * frames / 60.0f;
+    lbl_8053AF20->unk_0x12 = hundredths;
     lbl_8053AF20->unk_0x13 |= 2;
 }
 
@@ -115,18 +115,15 @@ void fn_801A6690(UnkActor_801A6690* self) {
 
             UnkDrawParams_init(&params);
             if (self->unk_0x250 != 1) {
-                fn_801F06F0(self, lbl_80468500, self->unk_0x254 + 0x303, lbl_8053E628, lbl_8053E628, &params, -1);
+                fn_801F06F0(self, lbl_80468500, self->unk_0x254 + 0x303, 1.0f, 1.0f, &params, -1);
             }
             if (self->unk_0x258 >= 0) {
                 s32 time;
-                s32 frames;
 
-                lbl_8053AF20->unk_0x10 = self->unk_0x25C;
-                lbl_8053AF20->unk_0x13 |= 1;
+                UnkFishingScreen_setCount(lbl_8053AF20, self->unk_0x25C);
                 time = self->unk_0x258;
-                frames = time % 60;
                 lbl_8053AF20->unk_0x11 = time / 60;
-                lbl_8053AF20->unk_0x12 = lbl_8053E62C * frames / lbl_8053E630;
+                lbl_8053AF20->unk_0x12 = 100.0f * (time % 60) / 60.0f;
                 lbl_8053AF20->unk_0x13 |= 2;
             }
             break;

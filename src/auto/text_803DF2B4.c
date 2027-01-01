@@ -52,15 +52,12 @@ struct UnkStruct_803DF2B4 {
     /* 0xEC */ u8 unk_0xEC[20];
 };
 
-struct UnkRodata_804774C8 {
-    /* 0x000 */ u8 unk_0x000[0x190];
-    /* 0x190 */ u64 unk_0x190[6]; // pane tags
-    /* 0x1C0 */ u64 unk_0x1C0[17];
-    /* 0x248 */ u64 unk_0x248[20];
-};
-
 extern "C" {
-extern const UnkRodata_804774C8 lbl_804774C8;
+// Pane tags (the borders between the tables this file doesn't use are guesses)
+extern const u64 lbl_804774C8[16] = {
+    'Pmov01', 'Pexbk02', 'Pexbk01', 'Pexb07', 'Pexb06', 'Pexb05', 'Pexb04', 'Pexb03',
+    'Pexb02', 'Pexb01',  'Pmf06',   'Pmf05',  'Pmf04',  'Pmf03',  'Pmf02',  'Pmf01',
+};
 extern const u64 lbl_80477548[8] = {
     'Wgbco01', 'Pogb02', 'Pogb01', 'Tagb02', 'Tagb01', 'Wnop01', 'Tnop02', 'Tnop01',
 };
@@ -100,7 +97,6 @@ void fn_80440E0C(UnkClass_80440C6C* self, f32 rate);
 
 #pragma cplusplus on
 extern "C" void fn_803DF2B4(UnkStruct_803DF2B4* self) {
-    const UnkRodata_804774C8* tags = &lbl_804774C8;
     u8 arrived0 = FALSE;
     u8 arrived1 = FALSE;
     u8 arrived2 = FALSE;
@@ -121,12 +117,12 @@ extern "C" void fn_803DF2B4(UnkStruct_803DF2B4* self) {
             switch (i) {
             case 0:
                 for (s32 j = 0; j < 17; j++) {
-                    self->mScreen->search(tags->unk_0x1C0[j])->setAlpha(ratio * self->unk_0xDB[j]);
+                    self->mScreen->search(lbl_80477688[j])->setAlpha(ratio * self->unk_0xDB[j]);
                 }
                 break;
             case 1:
                 for (s32 j = 0; j < 20; j++) {
-                    self->mScreen->search(tags->unk_0x248[j])->setAlpha(ratio * self->unk_0xEC[j]);
+                    self->mScreen->search(lbl_80477710[j])->setAlpha(ratio * self->unk_0xEC[j]);
                 }
                 break;
             }
@@ -143,7 +139,7 @@ extern "C" void fn_803DF2B4(UnkStruct_803DF2B4* self) {
         f32 ratio = (f32)(frame * frame) / lbl_80543624;
 
         for (s32 i = 0; i < 6; i++) {
-            self->mScreen->search(tags->unk_0x190[i])->setAlpha(ratio * self->unk_0xD5[i]);
+            self->mScreen->search(lbl_80477658[i])->setAlpha(ratio * self->unk_0xD5[i]);
         }
     }
 

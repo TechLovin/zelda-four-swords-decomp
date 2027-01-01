@@ -82,6 +82,17 @@ u8 fn_803B8C90(void) {
     return lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x72;
 }
 
+BOOL fn_803B8EBC(s32 index) {
+    if (index == 7) {
+        if (isIndexBitSet(index, 0) && isIndexBitSet(index, 2) && isIndexBitSet(index, 3)) {
+            return TRUE;
+        }
+    } else if (isIndexBitSet(index, 0) && isIndexBitSet(index, 1) && isIndexBitSet(index, 3)) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 BOOL fn_803B90E4(s32 entry, s32 arg1) {
     if (arg1 < 3) {
         return TRUE;

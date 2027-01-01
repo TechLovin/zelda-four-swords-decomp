@@ -57,14 +57,10 @@ void fn_802048F4(SlotTable* self);
 
 struct UnkActorManager {
     void updatePlayerActorIds() {
-        s32 id;
-        s32 i;
-
-        for (i = 0; i < 4; i++) {
+        for (s32 i = 0; i < 4; i++) {
             fn_802D39B8(fn_802D6A9C(), i, -1);
             if (fn_8023EBB8(i)) {
-                id = fn_8023EF50(i);
-                fn_802D39B8(fn_802D6A9C(), i, id);
+                fn_802D39B8(fn_802D6A9C(), i, fn_8023EF50(i));
             }
         }
     }
@@ -75,31 +71,34 @@ struct UnkActorManager {
 };
 
 /* deactivates the actors of layer 0 that are off screen, but the players' ones and a few types */
-void fn_801F7CAC(UnkActorManager* self) {
+extern "C" void fn_801F7CAC(void* manager) {
+    UnkActorManager* self = (UnkActorManager*)manager;
     UnkScene* scene = fn_802D6A9C();
     s32 i;
-    s32 count;
 
-    self->updatePlayerActorIds();
+    for (i = 0; i < 4; i++) {
+        fn_802D39B8(fn_802D6A9C(), i, -1);
+        if (fn_8023EBB8(i)) {
+            fn_802D39B8(fn_802D6A9C(), i, fn_8023EF50(i));
+        }
+    }
 
-    count = self->mCount;
+    s32 count = self->mCount;
     for (i = 0; i < count; i++) {
-        UnkActor* actor = self->mActors[i];
-
-        if (actor != NULL && actor->unk_0x11C && actor->mLayer == 0 && actor->mType != 'TZOK' &&
-            actor->mType != 'FAZR' && actor->mType != 'DMGA' && !scene->unk_0xCC.contains(actor->mPos)) {
-            s32 id = actor->mId;
+        if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mLayer == 0 &&
+            self->mActors[i]->mType != 'TZOK' && self->mActors[i]->mType != 'FAZR' &&
+            self->mActors[i]->mType != 'DMGA' && !scene->unk_0xCC.contains(self->mActors[i]->mPos)) {
+            s32 id = self->mActors[i]->mId;
 
             if (id != fn_802D6A9C()->unk_0x131A8[0] && id != fn_802D6A9C()->unk_0x131A8[1] &&
                 id != fn_802D6A9C()->unk_0x131A8[2] && id != fn_802D6A9C()->unk_0x131A8[3]) {
-                actor = self->mActors[i];
-                if (actor->mType != 'RANK' && actor->mType != 'GBAO') {
-                    if (actor->mType == 'RASN') {
-                        if (actor->unk_0x230 == 0) {
-                            actor->unk_0x11C = FALSE;
+                if (self->mActors[i]->mType != 'RANK' && self->mActors[i]->mType != 'GBAO') {
+                    if (self->mActors[i]->mType == 'RASN') {
+                        if (self->mActors[i]->unk_0x230 == 0) {
+                            self->mActors[i]->unk_0x11C = FALSE;
                         }
                     } else {
-                        actor->unk_0x11C = FALSE;
+                        self->mActors[i]->unk_0x11C = FALSE;
                     }
                 }
             }

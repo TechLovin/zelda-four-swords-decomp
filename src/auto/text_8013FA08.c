@@ -88,7 +88,7 @@ struct UnkDrawParams {
 
 extern "C" {
 extern const char lbl_80465A80[]; // sob file name
-extern s32 lbl_8049F1C0[4][2];    // by direction and animation frame
+extern s32 lbl_8049F1C0[];        // two animation frames per direction
 extern s32 lbl_8049F1E0[];
 extern const f32 lbl_8053CE28; /* 0.0f */
 extern const f32 lbl_8053CE2C; /* 1.0f */

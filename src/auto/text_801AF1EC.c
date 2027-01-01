@@ -61,6 +61,27 @@ u8 fn_801F2B7C(UnkActor* self, s32 arg1, s32 arg2, s32 arg3);
 u8 fn_801F305C(UnkActor* self);
 u8 fn_80237948(s32 index, f32* pos);
 
+static inline void Rect_set(Rect* self, f32 x1, f32 y1, f32 x2, f32 y2) {
+    self->x1 = x1;
+    self->y1 = y1;
+    self->x2 = x2;
+    self->y2 = y2;
+}
+
+static inline void Rect_move(Rect* self, f32 x, f32 y) {
+    self->x1 += x;
+    self->y1 += y;
+    self->x2 += x;
+    self->y2 += y;
+}
+
+static inline void Rect_setAround(Rect* self, f32 x, f32 y, f32 x1, f32 y1, f32 x2, f32 y2) {
+    self->x1 = x1 + x;
+    self->y1 = y1 + y;
+    self->x2 = x2 + x;
+    self->y2 = y2 + y;
+}
+
 /* rect around unk_0x26C */
 static inline void setRect(UnkActor* self, f32 x1, f32 y1, f32 x2, f32 y2) {
     f32 x = self->unk_0x26C.x;
@@ -95,24 +116,15 @@ void fn_801AF1EC(UnkActor* self) {
     case 0:
     case 4:
         if (state == 0) {
-            self->unk_0x060.x1 = lbl_8053E868 + self->unk_0x26C.x;
-            self->unk_0x060.y1 = lbl_8053E86C + self->unk_0x26C.y;
-            self->unk_0x060.x2 = lbl_8053E84C + self->unk_0x26C.x;
-            self->unk_0x060.y2 = lbl_8053E864 + self->unk_0x26C.y;
+            setRect(self, lbl_8053E868, lbl_8053E86C, lbl_8053E84C, lbl_8053E864);
         } else {
-            self->unk_0x060.x1 = lbl_8053E86C + self->unk_0x26C.x;
-            self->unk_0x060.y1 = lbl_8053E874 + self->unk_0x26C.y;
-            self->unk_0x060.x2 = lbl_8053E864 + self->unk_0x26C.x;
-            self->unk_0x060.y2 = lbl_8053E870 + self->unk_0x26C.y;
+            setRect(self, lbl_8053E86C, lbl_8053E874, lbl_8053E864, lbl_8053E870);
         }
         self->unk_0x080 = self->unk_0x060;
         fn_801F2B7C(self, -100, -1, 1);
         break;
     case 2:
-        self->unk_0x060.x1 = lbl_8053E87C + self->unk_0x26C.x;
-        self->unk_0x060.y1 = lbl_8053E87C + self->unk_0x26C.y;
-        self->unk_0x060.x2 = lbl_8053E878 + self->unk_0x26C.x;
-        self->unk_0x060.y2 = lbl_8053E878 + self->unk_0x26C.y;
+        setRect(self, lbl_8053E87C, lbl_8053E87C, lbl_8053E878, lbl_8053E878);
         if (player >= 0) {
             fn_801EEC98(self, self->mId, NULL, &direction, NULL, NULL, player, 2);
             if (direction >= 0 && (direction & 2) && fn_801F305C(self)) {
@@ -122,18 +134,12 @@ void fn_801AF1EC(UnkActor* self) {
         }
         /* fallthrough */
     case 1:
-        self->unk_0x060.x1 = lbl_8053E884 + self->unk_0x26C.x;
-        self->unk_0x060.y1 = lbl_8053E86C + self->unk_0x26C.y;
-        self->unk_0x060.x2 = lbl_8053E880 + self->unk_0x26C.x;
-        self->unk_0x060.y2 = lbl_8053E864 + self->unk_0x26C.y;
+        setRect(self, lbl_8053E884, lbl_8053E86C, lbl_8053E880, lbl_8053E864);
         self->unk_0x080 = self->unk_0x060;
         fn_801F2B7C(self, -100, -1, 1);
         break;
     case 6:
-        self->unk_0x060.x1 = lbl_8053E87C + self->unk_0x26C.x;
-        self->unk_0x060.y1 = lbl_8053E87C + self->unk_0x26C.y;
-        self->unk_0x060.x2 = lbl_8053E878 + self->unk_0x26C.x;
-        self->unk_0x060.y2 = lbl_8053E878 + self->unk_0x26C.y;
+        setRect(self, lbl_8053E87C, lbl_8053E87C, lbl_8053E878, lbl_8053E878);
         if (player >= 0) {
             fn_801EEC98(self, self->mId, NULL, &direction, NULL, NULL, player, 2);
             if (direction >= 0 && !(direction & 2) && fn_801F305C(self)) {
@@ -143,10 +149,7 @@ void fn_801AF1EC(UnkActor* self) {
         }
         /* fallthrough */
     case 5:
-        self->unk_0x060.x1 = lbl_8053E86C + self->unk_0x26C.x;
-        self->unk_0x060.y1 = lbl_8053E884 + self->unk_0x26C.y;
-        self->unk_0x060.x2 = lbl_8053E864 + self->unk_0x26C.x;
-        self->unk_0x060.y2 = lbl_8053E880 + self->unk_0x26C.y;
+        setRect(self, lbl_8053E86C, lbl_8053E884, lbl_8053E864, lbl_8053E880);
         self->unk_0x080 = self->unk_0x060;
         fn_801F2B7C(self, -100, -1, 1);
         break;

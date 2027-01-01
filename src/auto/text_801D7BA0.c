@@ -76,14 +76,11 @@ static inline UnkBox* UnkScene_getBox(UnkScene* self, s32 layer) {
     return layer < 8 ? &self->unk_0xCC : &self->unk_0xDC;
 }
 
-static inline u8 UnkBox_contains(const UnkBox* box, f32 x, f32 y) {
-    return x >= box->left && y >= box->top && x < box->right && y < box->bottom;
-}
-
 static inline u8 UnkBox_containsPos(const UnkBox* box, const Vec3f* pos) {
     u8 result = FALSE;
+    f32 x = pos->x;
 
-    if (pos->x >= box->left && pos->y >= box->top && pos->x < box->right && pos->y < box->bottom) {
+    if (x >= box->left && pos->y >= box->top && x < box->right && pos->y < box->bottom) {
         result = TRUE;
     }
     return result;
@@ -105,37 +102,34 @@ static inline void hitPlayer(UnkActor_801D7BA0* self, s32 player, s32 type) {
 }
 
 void fn_801D7BA0(UnkActor_801D7BA0* self) {
+    u8 players;
+    s32 i;
+    s32 type;
+
     if (Vec3f_lengthSq(&self->mVelocity) <= lbl_8053F1A0 * lbl_80539D44[0]) {
         fn_801F2B7C(self, self->unk_0x114, -1, 1);
+    } else if (!isInScene(self)) {
+        self->unk_0x11C = 0;
     } else {
-        s32 layer = self->mLayer;
-
-        if (!UnkBox_contains(UnkScene_getBox(fn_802D6A9C(), layer), self->mPos.x, self->mPos.y)) {
+        type = 1;
+        if (!fn_801CD2F8(self->mLayer)) {
+            type = 3;
+        }
+        players = fn_801F2740(self, -1);
+        if (players) {
+            for (i = 0; i < 4; i++) {
+                if (players & (1 << i)) {
+                    hitPlayer(self, i, type);
+                }
+            }
+        }
+        if (players) {
             self->unk_0x11C = 0;
         } else {
-            s32 type = 1;
-            u8 players;
-            s32 i;
-
-            if (!fn_801CD2F8(self->mLayer)) {
-                type = 3;
+            if (fn_801CD2F8(self->mLayer)) {
+                fn_801D1C18(&self->mAnim);
             }
-            players = fn_801F2740(self, -1);
-            if (players) {
-                for (i = 0; i < 4; i++) {
-                    if (players & (1 << i)) {
-                        hitPlayer(self, i, type);
-                    }
-                }
-            }
-            if (players) {
-                self->unk_0x11C = 0;
-            } else {
-                if (fn_801CD2F8(self->mLayer)) {
-                    fn_801D1C18(&self->mAnim);
-                }
-                Vec3f_add(&self->mPos, &self->mVelocity);
-            }
+            Vec3f_add(&self->mPos, &self->mVelocity);
         }
     }
     fn_8013CB44(self->mEmitters[0], &self->mPos, 1, 2, 1);

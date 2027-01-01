@@ -2991,6 +2991,25 @@ typedef struct SIControl {
     /* 0x10 */ void (*callback)(s32 chan, u32 sr, OSContext* context);
 } SIControl;
 
+/* SI communication control / status register */
+typedef union SIComm {
+    u32 val;
+    struct {
+        u32 tcint : 1;
+        u32 tcintmsk : 1;
+        u32 comerr : 1;
+        u32 rdstint : 1;
+        u32 rdstintmsk : 1;
+        u32 pad0 : 4;
+        u32 outlngth : 7;
+        u32 pad1 : 1;
+        u32 inlngth : 7;
+        u32 pad2 : 5;
+        u32 channel : 2;
+        u32 tstart : 1;
+    } f;
+} SIComm;
+
 typedef struct SIPacket {
     /* 0x00 */ s32 chan;
     /* 0x04 */ void* output;
@@ -3298,6 +3317,26 @@ void fn_800710DC(void) {
             __GDWrite(0);
         }
     }
+}
+
+void fn_80071800(s32 attr, void* base_ptr, u8 stride) {
+    s32 cpAttr;
+
+    if (attr == 25) { /* GX_VA_NBT */
+        cpAttr = 1;   /* GX_VA_NRM - GX_VA_POS */
+    } else {
+        cpAttr = attr - 9; /* GX_VA_POS */
+    }
+    GDWriteCPCmd(cpAttr + 0xA0, (u32)base_ptr + 0x80000000); /* CP_REG_ARRAYBASE_ID, OSCachedToPhysical */
+    GDWriteCPCmd(cpAttr + 0xB0, stride);                     /* CP_REG_ARRAYSTRIDE_ID */
+}
+
+void fn_80071A0C(s32 attr, u32 base, u8 stride) {
+    s32 cpAttr;
+
+    cpAttr = (attr == 25) ? 1 : (attr - 9);
+    GDWriteCPCmd(cpAttr + 0xA0, base);   /* CP_REG_ARRAYBASE_ID */
+    GDWriteCPCmd(cpAttr + 0xB0, stride); /* CP_REG_ARRAYSTRIDE_ID */
 }
 
 #pragma dont_inline on

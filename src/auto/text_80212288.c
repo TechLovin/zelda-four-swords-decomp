@@ -162,7 +162,7 @@ static inline void closeChild(s32 id) {
 static inline u8 isVisible(const UnkActor_80212288* self) {
     u8 result = FALSE;
 
-    if (self->mState != 0 && lbl_8053FAF8 != self->mScale.x && lbl_8053FAF8 != self->unk_0x398) {
+    if (self->mState != 0 && 0.0f != self->mScale.x && 0.0f != self->unk_0x398) {
         result = TRUE;
     }
     return result;

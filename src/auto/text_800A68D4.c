@@ -1078,6 +1078,11 @@ static inline void J2DTevSwapModeTable_setTevSwapModeTableInfo(J2DTevSwapModeTab
     self->mIndex = (info->mR << 6) + (info->mG << 4) + (info->mB << 2) + info->mA;
 }
 
+/* J2DCalcTevSwapTable */
+static inline u8 J2DCalcTevSwapTable(u8 r, u8 g, u8 b, u8 a) {
+    return (r << 6) + (g << 4) + (b << 2) + a;
+}
+
 extern "C" const J2DIndTexMtxInfo lbl_80463234;    /* j2dDefaultIndTexMtxInfo */
 extern "C" const J2DIndTexCoordScaleInfo lbl_8053BB08; /* j2dDefaultIndTexCoordScaleInfo */
 #pragma cplusplus reset
@@ -2114,6 +2119,45 @@ extern "C" J2DTevBlock2* fn_800A81C4(J2DTevBlock2* self, s16 flag) {
         }
     }
     return self;
+}
+
+extern "C" void fn_800A829C(J2DTevBlock2* self) {
+    for (int i = 0; i < 2; i++) {
+        self->mTexNo[i] = 0xFFFF;
+    }
+    self->mFontNo = 0xFFFF;
+    for (int i = 0; i < 2; i++) {
+        J2DTevOrder_setTevOrderInfo(&self->mTevOrder[i], &lbl_8053BAF8);
+    }
+    for (int i = 0; i < 4; i++) {
+        self->mTevColor[i].r = lbl_8053BB00.r;
+        self->mTevColor[i].g = lbl_8053BB00.g;
+        self->mTevColor[i].b = lbl_8053BB00.b;
+        self->mTevColor[i].a = lbl_8053BB00.a;
+    }
+    self->mTevStageNum = 1;
+    for (int i = 0; i < 2; i++) {
+        self->mTevStage[i].setStageNo(i);
+    }
+    for (int i = 0; i < 4; i++) {
+        *(JUTColor*)&self->mTevKColor[i] = JUTColor(lbl_8053BB0C);
+    }
+    for (int i = 0; i < 2; i++) {
+        self->mTevKColorSel[i] = 0xFF;
+    }
+    for (int i = 0; i < 2; i++) {
+        self->mTevKAlphaSel[i] = 0xFF;
+    }
+    J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[0], &lbl_8053BB14);
+    J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[1], &lbl_8053BB14);
+    J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[2], &lbl_8053BB14);
+    J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[3], &lbl_8053BB14);
+    self->mIndTevStage[0].setIndTevStageInfo(lbl_80463264);
+    self->mIndTevStage[1].setIndTevStageInfo(lbl_80463264);
+    for (int i = 0; i < 2; i++) {
+        self->mPalette[i] = 0;
+    }
+    self->mFont = 0;
 }
 
 extern "C" bool fn_800A85EC(J2DTevBlock2* self, u8 num) {
@@ -5882,6 +5926,23 @@ extern "C" void fn_800B6D5C(J2DTextBoxEx* self, bool twoStages) {
         fn_800B6E00(self, self->mMaterial->mTevBlock->getTevStage(1), J2DTEXTBOXEX_STAGE_2);
     }
 }
+
+extern "C" void fn_800B6E00(J2DTextBoxEx* self, J2DTevStage* stage, J2DTextBoxExStage type) {
+    J2DTevStageArgs colorArgs = {{{15, 8, 10, 15}, {2, 4, 8, 15}, {15, 10, 0, 15}}};
+    J2DTevStageArgs alphaArgs = {{{7, 4, 5, 7}, {1, 2, 4, 7}, {7, 5, 0, 7}}};
+    J2DTevStageOps colorOps = {{{0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}}};
+    J2DTevStageOps alphaOps = {{{0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}}};
+
+    stage->setTevColorAB(colorArgs.mStage[type].a, colorArgs.mStage[type].b);
+    stage->setTevColorCD(colorArgs.mStage[type].c, colorArgs.mStage[type].d);
+    stage->setTevColorOp(colorOps.mStage[type].op, colorOps.mStage[type].bias, colorOps.mStage[type].scale,
+                         colorOps.mStage[type].clamp, colorOps.mStage[type].reg);
+    stage->setAlphaABCD(alphaArgs.mStage[type].a, alphaArgs.mStage[type].b, alphaArgs.mStage[type].c,
+                        alphaArgs.mStage[type].d);
+    stage->setTevAlphaOp(alphaOps.mStage[type].op, alphaOps.mStage[type].bias, alphaOps.mStage[type].scale,
+                         alphaOps.mStage[type].clamp, alphaOps.mStage[type].reg);
+}
+
 #pragma auto_inline reset
 
 #pragma cplusplus on

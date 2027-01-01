@@ -1153,14 +1153,17 @@ typedef struct J2DAnmTexPatternTIMGPointer {
 typedef struct J2DAnmTexPatternFullTable {
     /* 0x0 */ u16 mMaxFrame;
     /* 0x2 */ u16 mOffset;
-    /* 0x4 */ u8 unk_0x04[4];
+    /* 0x4 */ u8 mTexNo;
+    /* 0x6 */ u16 unk_0x06;
 } J2DAnmTexPatternFullTable; // size 0x8
 
 typedef struct J2DAnmTexPattern {
     /* 0x00 */ J2DAnmBase base;
     /* 0x10 */ u16* mValues;
     /* 0x14 */ J2DAnmTexPatternFullTable* mAnmTable;
-    /* 0x18 */ u8 unk_0x18[0x8];
+    /* 0x18 */ u8 unk_0x18[0x2];
+    /* 0x1A */ u16 mUpdateMaterialNum;
+    /* 0x1C */ u16* mUpdateMaterialID;
     /* 0x20 */ JUTNameTab mUpdateMaterialName;
     /* 0x30 */ J2DAnmTexPatternTIMGPointer* mTIMGPtrArray;
 } J2DAnmTexPattern;

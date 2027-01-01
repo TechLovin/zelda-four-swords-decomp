@@ -1,7 +1,7 @@
 /* Functions from 0x801123C8 to 0x80112654, found by decomp-toolkit. */
 #include "common.h"
 
-s32 fn_801123C8(s32 arg0, s32 arg1) {
+u16 fn_801123C8(s32 arg0, s32 arg1) {
     switch (arg0) {
     case 0:
         switch (arg1) {

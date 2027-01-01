@@ -834,6 +834,15 @@ public:
     /* 0x54 */ virtual void setColorChan(u32 idx, const J3DColorChan& chan);
     /* 0x58 */ virtual void setColorChan(u32 idx, const J3DColorChan* chan);
     /* 0x5C */ virtual J3DColorChan* getColorChan(u32 idx);
+    /* 0x60 */ virtual void unkVirtual_0x60();
+    /* 0x64 */ virtual void unkVirtual_0x64();
+    /* 0x68 */ virtual void unkVirtual_0x68();
+    /* 0x6C */ virtual void unkVirtual_0x6C();
+    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x74 */ virtual void unkVirtual_0x74();
+    /* 0x78 */ virtual void unkVirtual_0x78();
+    /* 0x7C */ virtual void setMatColorOffset(u32 offset);
+    /* 0x80 */ virtual void setColorChanOffset(u32 offset);
 };
 #pragma cplusplus reset
 

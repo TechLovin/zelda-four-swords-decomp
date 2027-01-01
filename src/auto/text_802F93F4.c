@@ -93,7 +93,7 @@ static inline void convertPalettes(const u8* src, u8* dst, u32 size) {
     }
 }
 
-static inline u8 tintComponent(s32 value, f32 scale, f32 offset) {
+static inline s32 tintComponent(s32 value, f32 scale, f32 offset) {
     s32 result = value * scale + offset;
 
     if (result < 0) {

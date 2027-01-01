@@ -379,9 +379,7 @@ struct JAUSectionHeapData {
 struct JAUSectionHeap : public JAUSectionHeapBase,
                         public JAUSectionHeapInstance,
                         public JAUSectionHeapMembers,
-                        public JAUSectionHeapData {
-    inline JAUSectionHeap(JKRHeap* heap, bool setInstance, s32 freeSize);
-}; // size 0x52C
+                        public JAUSectionHeapData {}; // size 0x52C
 
 struct JAUSectionBase {
     JAUSectionBase() {}

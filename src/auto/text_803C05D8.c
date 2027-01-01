@@ -23,6 +23,9 @@ public:
     /* 0x38 */ virtual void unk_0x38();
     /* 0x3C */ virtual J2DPane* search(u64 tag);
 
+    void show() { mVisible = TRUE; }
+    void hide() { mVisible = FALSE; }
+
     /* 0x04 */ u8 unk_0x04[0xB0 - 0x4];
     /* 0xB0 */ u8 mVisible;
 };
@@ -89,5 +92,79 @@ static inline void UnkStruct_803CE370_resetPaneAlphas(UnkStruct_803CE370* self) 
     for (s32 i = 0; i < 9; i++) {
         fn_804023D0(self->unk_0x020, self->unk_0x004->search(lbl_80476938[i]), self->mPaneAlpha[i]);
     }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803C05D8(UnkStruct_803CE370* self) {
+    for (s32 i = 0; i < 8; i++) {
+        if (fn_803B90E4(self->unk_0x0A0, i)) {
+            self->unk_0x004->search(lbl_80476980[i + 2])->mVisible = FALSE;
+        } else {
+            self->unk_0x004->search(lbl_80476980[i + 2])->mVisible = TRUE;
+        }
+    }
+
+    self->unk_0x0A8 = self->unk_0x0A0;
+    for (s32 i = 0; i < 8; i++) {
+        self->unk_0x0B8[i] = fn_803B8CAC(self->unk_0x0A0, i);
+    }
+
+    self->unk_0x050->mPane->setAlpha(0);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur01'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur02'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur03'), self->unk_0x050->mInitAlpha);
+    fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur04'), self->unk_0x050->mInitAlpha);
+
+    self->unk_0x038[0]->unk_0x20 = 0;
+    self->unk_0x038[0]->unk_0x22 = 0;
+    self->unk_0x038[0]->unk_0x26 = 0;
+    self->unk_0x044[0]->unk_0x20 = 0;
+    self->unk_0x044[0]->unk_0x22 = 0;
+    self->unk_0x044[0]->unk_0x26 = 0;
+    self->unk_0x038[1]->unk_0x20 = 0;
+    self->unk_0x038[1]->unk_0x22 = 0;
+    self->unk_0x038[1]->unk_0x26 = 0;
+    self->unk_0x044[1]->unk_0x20 = 0;
+    self->unk_0x044[1]->unk_0x22 = 0;
+    self->unk_0x044[1]->unk_0x26 = 0;
+    self->unk_0x038[2]->unk_0x20 = 0;
+    self->unk_0x038[2]->unk_0x22 = 0;
+    self->unk_0x038[2]->unk_0x26 = 0;
+    self->unk_0x044[2]->unk_0x20 = 0;
+    self->unk_0x044[2]->unk_0x22 = 0;
+    self->unk_0x044[2]->unk_0x26 = 0;
+
+    self->unk_0x034->mPane->setAlpha(0);
+    fn_804023D0(self->unk_0x034, self->mScreen->search('Paccur01'), self->unk_0x034->mInitAlpha);
+    self->unk_0x034->unk_0x26 = 0;
+
+    if (self->unk_0x115 & (u8)(1 << self->unk_0x0A0)) {
+        self->unk_0x020->mPane->mVisible = TRUE;
+        fn_80402E08(self->unk_0x020, lbl_80543498, lbl_80543458);
+        self->unk_0x020->unk_0x20 = 0;
+        self->unk_0x020->mPane->setAlpha(0);
+        UnkStruct_803CE370_resetPaneAlphas(self);
+        self->unk_0x020->unk_0x26 = 0;
+    } else {
+        self->unk_0x014[0]->unk_0x20 = 0;
+        self->unk_0x014[0]->unk_0x26 = 0;
+        self->unk_0x014[1]->unk_0x20 = 0;
+        self->unk_0x014[1]->unk_0x26 = 0;
+        self->unk_0x014[2]->unk_0x20 = 0;
+        self->unk_0x014[2]->unk_0x26 = 0;
+    }
+
+    fn_803832BC(fn_8009F0D0(self->mScreen->search('Tstr01')), 0x11E, 0, 0, 0);
+    fn_803832BC(fn_8009F0D0(self->mScreen->search('Tcop01')), 0x11F, 0, 0, 0);
+
+    self->unk_0x024[0]->unk_0x22 = 0;
+    self->unk_0x024[0]->unk_0x26 = 0;
+    self->unk_0x024[1]->unk_0x22 = 0;
+    self->unk_0x024[1]->unk_0x26 = 0;
+    self->unk_0x0D8 = 0;
+    self->unk_0x0DA = 0;
+    self->mPrevState = self->mState;
+    self->mState = 26;
 }
 #pragma cplusplus reset

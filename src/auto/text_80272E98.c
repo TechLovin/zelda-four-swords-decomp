@@ -95,3 +95,37 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     }
     return result;
 }
+
+u8 fn_80272E98(UnkPlayer* player, const UnkRect* area, s32 layer) {
+    UnkRect areaRect;
+    UnkRect playerRect;
+    s32 playerLayer;
+
+    if (layer != player->mLayer) {
+        return FALSE;
+    }
+    if (player->unk_0x010 > lbl_8054028C) {
+        return FALSE;
+    }
+    if (!fn_80245938(player)) {
+        return FALSE;
+    }
+    if (!fn_8025F2CC(player)) {
+        return FALSE;
+    }
+    if (!fn_802413F0(player)) {
+        return FALSE;
+    }
+    if (!fn_80251BFC(player, 0x11)) {
+        return FALSE;
+    }
+
+    UnkRect_copy(&areaRect, area);
+    UnkRect_toScreen(&areaRect, UnkScene_getRect(fn_802D6A9C(), layer));
+
+    UnkRect_copy(&playerRect, &player->unk_0x4D0);
+    playerLayer = player->mLayer;
+    UnkRect_toScreen(&playerRect, UnkScene_getRect(fn_802D6A9C(), playerLayer));
+
+    return UnkRect_intersects(&playerRect, &areaRect);
+}

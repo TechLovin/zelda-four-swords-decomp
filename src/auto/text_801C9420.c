@@ -95,7 +95,7 @@ void fn_801C9420(UnkActor* self, Vec2f* offset) {
             }
             Vec2f_set(&delta, self->unk_0x32C.x - pos.x, self->unk_0x32C.y - pos.y);
             Vec2f_normalize(&delta);
-            Vec2f_scale(&delta, lbl_8053EF14);
+            Vec2f_scale(&delta, 14.0f);
             next.x = pos.x + delta.x;
             next.y = pos.y + delta.y;
             if (!fn_801CF888(self, &pos, &next, self->mLayer)) {

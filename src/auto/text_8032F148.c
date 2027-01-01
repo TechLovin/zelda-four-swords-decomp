@@ -47,10 +47,6 @@ extern "C" {
 extern f32 lbl_80534C00[];       // atan table
 extern f32 lbl_80539D38[];       // __float_nan
 extern const f32 lbl_80541E98;   // -1.0f
-extern const f32 lbl_80541E9C;   // 0.0f
-extern const f64 lbl_80541EA0;   // 0.5
-extern const f64 lbl_80541EA8;   // 3.0
-extern const f64 lbl_80541EB0;   // 0.0
 extern const f32 lbl_80541EB8;   // 32768.0f / 3.1415927f
 
 f32 fn_80093340(const f32* table, f32 y, f32 x); // atan2, in radians

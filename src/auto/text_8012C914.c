@@ -157,9 +157,13 @@ static inline void focusCamera(const UnkClass_8012B0D8* self) {
     f32 x = self->unk_0x238.x;
     f32 y = self->unk_0x238.y;
     f32 halfHeight = self->unk_0x248;
+    f32 bottom;
+    f32 top;
 
+    top = y - halfHeight;
+    bottom = y + halfHeight;
     lbl_8053AB10->unk_0x24->unk_0x179 = 1;
-    setCameraRange(lbl_8053AB10->unk_0x24, x, y - halfHeight, x, y + halfHeight);
+    setCameraRange(lbl_8053AB10->unk_0x24, x, top, x, bottom);
 }
 #pragma cplusplus reset
 

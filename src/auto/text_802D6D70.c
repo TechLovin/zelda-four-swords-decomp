@@ -261,6 +261,12 @@ static inline void Vec3f_set(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
+static inline void Vec3f_init(Vec3f* v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
@@ -926,6 +932,73 @@ static inline u8 isLateStage(void) {
 void fn_802DD548(void) {
 
 }
+
+extern f32 lbl_8053A1A8; /* 0.2f, how much the shake drops per frame */
+extern void* lbl_8053AF80; /* sound manager */
+void fn_8023CC5C(s32 index, s32 arg1);
+void fn_8023CCE8(s32 index, s32 arg1);
+s32 fn_8023DE58(s32 player); /* the player's layer */
+u8 fn_8023F264(s32 player);
+void fn_802D3A18(UnkStruct_8053AAF8_04_0C* self);
+void fn_80458880(void* self, u32 arg1, s8 arg2);
+#pragma use_lmw_stmw on
+void fn_802DD54C(UnkStruct_8053AAF8_04_0C* self) {
+    f32 shakeX = self->unk_0xF0[0][0];
+    f32 shakeY = self->unk_0xF0[0][1];
+    s32 i;
+
+    if (lbl_8053AAF8->unk_0x5C & 2) {
+        shakeY = -shakeY;
+        shakeX = -shakeX;
+    }
+    setOffset(lbl_8053AB10->unk_0x24, shakeX, shakeY, 0.0f);
+    for (i = 0; i < 4; i++) {
+        if (fn_8023F264(i)) {
+            s32 x = self->unk_0xF0[fn_8023DE58(i)][0];
+            s32 y = self->unk_0xF0[fn_8023DE58(i)][1];
+
+            if (lbl_8053AAF8->unk_0x5C & 2) {
+                y = -y;
+                x = -x;
+            }
+            fn_8023CCE8(i, x);
+            fn_8023CC5C(i, y + (s32)self->unk_0x1323C[i]);
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        if (self->unk_0xF0[i][0] > lbl_8053A1A8) {
+            self->unk_0xF0[i][0] -= lbl_8053A1A8;
+            fn_80458880(lbl_8053AF80, 0x4F, -1);
+        } else {
+            self->unk_0xF0[i][0] = 0.0f;
+        }
+        if (self->unk_0xF0[i][1] > lbl_8053A1A8) {
+            self->unk_0xF0[i][1] -= lbl_8053A1A8;
+            fn_80458880(lbl_8053AF80, 0x4F, -1);
+        } else {
+            self->unk_0xF0[i][1] = 0.0f;
+        }
+    }
+    if (lbl_8053AAF8->unk_0x4C == 7 && !isLateStage() && lbl_8053AB10->unk_0x24->unk_0x1E8 == 0) {
+        fn_802D3A18(self);
+    }
+    for (i = 0; i < 4; i++) {
+        if (self->unk_0x1327C[i] == 1) {
+            self->unk_0x1323C[i] += self->unk_0x1324C[i];
+            if (self->unk_0x1323C[i] <= 0.0f) {
+                self->unk_0x1323C[i] = 0.0f;
+                self->unk_0x1327C[i] = 0;
+            }
+            self->unk_0x1324C[i] -= self->unk_0x1325C[i];
+        } else if (0.0f != self->unk_0x1324C[i]) {
+            self->unk_0x1324C[i] += self->unk_0x1326C[i];
+            if (self->unk_0x1324C[i] > 0.0f) {
+                self->unk_0x1324C[i] = 0.0f;
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 extern u8 lbl_804A9950[];
 void dtor_80084580(void* ptr);

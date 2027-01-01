@@ -1213,6 +1213,7 @@ void* fn_80094AA4(J2DPane* self, J2DPane* parent, bool visible, u64 tag, const T
 extern void* lbl_804997E8[]; /* J2DScreen vtable */
 J2DWindow* fn_800A0420(J2DWindow* self, s16 flag);                     /* J2DWindow::~J2DWindow */
 void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white); /* J2DWindow::setTevMode */
+void fn_800A15D8(J2DWindow* self, f32 x, f32 y, f32 width, f32 height); /* J2DWindow::drawContentsTexture */
 void fn_800A21B4(J2DWindowEx* self);                                   /* J2DWindowEx::setMinSize */
 void fn_800A2510(J2DWindowEx* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindowEx::draw_private */
 void fn_800A05FC(J2DWindow* self, const TBox2& box, const TBox2& contentsBox); /* J2DWindow::draw_private */

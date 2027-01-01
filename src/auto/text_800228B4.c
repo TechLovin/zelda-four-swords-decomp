@@ -432,7 +432,7 @@ static inline s32 JAISeCategoryMgr_getMaxSe(const JAISeCategoryMgr* self) {
 
 /* JAISeCategoryMgr::isAcceptable: is there room for a sound of this priority? */
 static inline bool JAISeCategoryMgr_isAcceptable(const JAISeCategoryMgr* self, u32 priority) {
-    s32 maxSe = JAISeCategoryMgr_getMaxSe(self);
+    s32 maxSe = self->unk_0x68 == 0 ? 0 : self->unk_0x68 + self->unk_0x64;
     if (maxSe <= 0) {
         return true;
     }

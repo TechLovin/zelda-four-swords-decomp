@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 #define SPRITE_X_HIDDEN 0x180
 #define SPRITE_Y_HIDDEN 0xE0
@@ -73,4 +74,60 @@ static inline void setX(UnkSprite* sprite, s32 x) {
 static inline void setTile(UnkSprite* sprite, s32 tile) {
     sprite->mTileHigh = tile >> 8;
     sprite->mTileLow = tile;
+}
+
+s32 fn_803066F0(void* arg0, s32 index, s32 maxCount) {
+    s32 count = 0;
+    s32 largeCount = 0;
+    UnkSprite* sprite = lbl_80506DE8[index].mSprites;
+    s32 player = fn_8022EA0C(index);
+    s32 priority;
+    s32 i;
+
+    for (priority = 5; priority >= 0; priority--) {
+        UnkEntry_80504A38* entry = lbl_80504A38[index];
+
+        for (i = 0; i < 16; i++) {
+            if (entry->mActive == 1 && entry->mPriority == priority) {
+                u16 x;
+                u8 y;
+
+                if (entry->mLayer != fn_8023DE58(player) ||
+                    ((isMode0B(lbl_8053AAF8) || lbl_8053AAF8->unk_0x88) && !entry->unk_0x23)) {
+                    entry->mDone = 1;
+                    entry++;
+                    continue;
+                }
+                x = fn_8023D9B0(&entry->mPos, player) & 0x1FF;
+                y = fn_8023D4F8(&entry->mPos, player);
+                if (x == SPRITE_X_HIDDEN || y == SPRITE_Y_HIDDEN) {
+                    entry->mDone = 1;
+                    entry++;
+                    continue;
+                }
+                if (entry->mKind >= 4) {
+                    if (largeCount >= 4) {
+                        entry->mDone = 1;
+                        entry++;
+                        continue;
+                    }
+                    largeCount++;
+                }
+                setX(sprite, x);
+                sprite->mY = y;
+                setTile(sprite, entry->mTile);
+                sprite->mKind = entry->mKind;
+                sprite->unk_0x3_4 = entry->unk_0x21;
+                sprite->unk_0x3_3 = entry->unk_0x22;
+                entry->mDone = 1;
+                count++;
+                if (count >= maxCount) {
+                    return count;
+                }
+                sprite++;
+            }
+            entry++;
+        }
+    }
+    return count;
 }

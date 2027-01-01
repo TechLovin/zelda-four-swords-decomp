@@ -154,10 +154,10 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scale)
 /* same, with a scale per axis */
 static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scaleX, f32 scaleY, f32 scaleZ) {
     f32 sinX = lbl_8052EBC0[(u16)x >> 5].sin;
-    f32 cosX = lbl_8052EBC0[(u16)x >> 5].cos;
     f32 sinY = lbl_8052EBC0[(u16)y >> 5].sin;
-    f32 cosY = lbl_8052EBC0[(u16)y >> 5].cos;
     f32 sinZ = lbl_8052EBC0[(u16)z >> 5].sin;
+    f32 cosX = lbl_8052EBC0[(u16)x >> 5].cos;
+    f32 cosY = lbl_8052EBC0[(u16)y >> 5].cos;
     f32 cosZ = lbl_8052EBC0[(u16)z >> 5].cos;
     f32 cosXcosZ;
     f32 sinXsinY;
@@ -222,9 +222,9 @@ extern "C" void fn_80359E18(UnkActor_80359E18* self) {
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
     if (self->getSubtype() == 4 && self->unk_0x230 == 0) {
-        Mtx_setRotationScale(mtx, self->unk_0x23C, 0, 0, 1.0f);
+        Mtx_setRotationScale(mtx, self->unk_0x23C, 0, 0, 1.0f, 1.0f, 1.0f);
     } else {
-        Mtx_setRotationScale(mtx, self->unk_0x230, 0, 0, 1.0f);
+        Mtx_setRotationScale(mtx, self->unk_0x230, 0, 0, 1.0f, 1.0f, 1.0f);
     }
     params.mMtx = &mtx;
     params.unk_0x21 = 1;

@@ -132,7 +132,7 @@ extern "C" void fn_801791B0(UnkActor_801791B0* self) {
         fn_801F06F0(self, lbl_80466868, 0x431, lbl_8053DC20, lbl_8053DC20, &params, -1);
         fn_801F02BC(self, lbl_80466868, 0x431, lbl_8053DC20, lbl_8053DC20, &params, -1, 0, 0);
     } else {
-        UnkActor_drawCone(self, lbl_8053DC24 * self->unk_0x344, 0x3F3F1F7F);
-        UnkActor_drawCone(self, self->unk_0x344, 0x3F3F1F3F);
+        UnkActor_drawCone(self, lbl_8053DC24 * self->unk_0x344, JUTColor(0x3F3F1F7F));
+        UnkActor_drawCone(self, self->unk_0x344, JUTColor(0x3F3F1F3F));
     }
 }

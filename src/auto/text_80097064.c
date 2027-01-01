@@ -2827,9 +2827,8 @@ extern "C" void fn_8009ECEC(J2DTextBox* self, JUTFont* font) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8005B93C(u8 numTexGens); /* GXSetNumTexGens */
-extern "C" void fn_8005B6BC(s32 dst, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); /* GXSetTexCoordGen2 */
 #pragma auto_inline off
+/* J2DTextBox::draw(f32, f32) */
 extern "C" void fn_8009ED5C(J2DTextBox* self, f32 x, f32 y) {
     if (((J2DPane*)self)->unk_0xB0) {
         J2DPrint print;
@@ -3512,7 +3511,7 @@ void fn_800A3D28(void) {
 
 #pragma cplusplus on
 #pragma auto_inline off
-extern "C" bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* white) {
+extern "C" bool fn_800A3D2C(const J2DWindowEx* __restrict self, JUTColor* black, JUTColor* white) {
     if (self->mFrameMaterial[0] == NULL) {
         return false;
     }
@@ -3525,11 +3524,20 @@ extern "C" bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* 
     *black = JUTColor(0);
     *white = JUTColor(0xFFFFFFFF);
     if (isBlackWhite) {
-        J2DGXColorS10 color0 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(0);
-        J2DGXColorS10 color1 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(1);
+        const J2DGXColorS10* color = self->mFrameMaterial[0]->getTevBlock()->getTevColor(0);
+        s16 blackR = color->r;
+        s16 blackG = color->g;
+        s16 blackB = color->b;
+        s16 blackA = color->a;
 
-        *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
-        *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
+        color = self->mFrameMaterial[0]->getTevBlock()->getTevColor(1);
+        s16 whiteR = color->r;
+        s16 whiteG = color->g;
+        s16 whiteB = color->b;
+        s16 whiteA = color->a;
+
+        *black = JUTColor(blackR, blackG, blackB, blackA);
+        *white = JUTColor(whiteR, whiteG, whiteB, whiteA);
     }
     return true;
 }
@@ -4462,7 +4470,7 @@ J3DTevStage* fn_800A6650(J3DTevStage* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A66B8(J3DTevStage* __restrict self, const J3DTevStageInfo* __restrict info) {
+extern "C" void fn_800A66B8(J3DTevStage* self, const J3DTevStageInfo* __restrict info) {
     J2DTevStage_setTevColorAB(self, info->mTevColorA, info->mTevColorB);
     J2DTevStage_setTevColorCD(self, info->mTevColorC, info->mTevColorD);
     J2DTevStage_setTevColorOp(self, info->mTevColorOp, info->mTevColorBias, info->mTevColorScale, info->mTevColorClamp,

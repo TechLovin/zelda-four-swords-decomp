@@ -104,13 +104,15 @@ static inline void UnkActor_throw(UnkActor* self, s32 angle, u8 useAngle) {
     }
 }
 
-#pragma cplusplus on
-extern "C" void fn_8032A4FC(s32 id, s32 angle, u8 useAngle) {
-    UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+/* drops a rupee next to actor `id`: thrown in direction `angle` (with some spread) or in a random one */
+void fn_8032A4FC(s32 id, s32 angle, u8 useAngle) {
+    UnkActor* actor = fn_801F666C(fn_801F856C(), id);
 
     if (actor != NULL) {
         Vec3f pos;
         f32 random;
+        u32 type;
+        s32 rupeeId;
 
         Vec3f_copy(&pos, &actor->mPos);
         random = UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
@@ -118,19 +120,14 @@ extern "C" void fn_8032A4FC(s32 id, s32 angle, u8 useAngle) {
         pos.x += 8.0f;
         pos.y += 12.0f;
 
-        u32 type = fn_80067334(2.5 * random);
-        id = fn_801F8544(fn_801F856C(), 'RUPY', actor->mLayer, &pos, type);
-        if (id >= 0) {
-            UnkActor* rupee = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+        type = fn_80067334(2.5 * random);
+        rupeeId = fn_801F8544(fn_801F856C(), 'RUPY', actor->mLayer, &pos, type);
+        if (rupeeId >= 0) {
+            UnkActor* rupee = fn_801F666C(fn_801F856C(), rupeeId);
 
             if (rupee != NULL) {
-                if (useAngle) {
-                    UnkActor_setAngleVelocity(rupee, angle);
-                } else {
-                    UnkActor_setRandomVelocity(rupee);
-                }
+                UnkActor_throw(rupee, angle, useAngle);
             }
         }
     }
 }
-#pragma cplusplus reset

@@ -109,7 +109,7 @@ BOOL fn_8032B3F8(UnkActor_8032B0A4* self) {
                 }
                 self->mBounceCount = 1;
                 if (self->unk_0x27F == 0) {
-                    self->mVelocity.z = lbl_80541DA0 + UnkStruct_8053AAF8_getRandomSigned(lbl_8053AAF8);
+                    self->mVelocity.z = UnkStruct_8053AAF8_getRandomAround(lbl_8053AAF8, lbl_80541DA0);
                     self->mVelocity.x = UnkStruct_8053AAF8_getRandomHalf(lbl_8053AAF8);
                     self->mVelocity.y = UnkStruct_8053AAF8_getRandomHalf(lbl_8053AAF8);
                 } else {
@@ -151,7 +151,7 @@ BOOL fn_8032B3F8(UnkActor_8032B0A4* self) {
                     self->mBounceCount = 1;
                     self->mVelocity.z = lbl_80541D88;
                     self->mVelocity.x = UnkStruct_8053AAF8_getRandomHalf(lbl_8053AAF8);
-                    self->mVelocity.y = lbl_80541DB0 + UnkStruct_8053AAF8_getRandomSigned(lbl_8053AAF8);
+                    self->mVelocity.y = UnkStruct_8053AAF8_getRandomAround(lbl_8053AAF8, lbl_80541DB0);
                 } else {
                     self->mVelocity.x = lbl_80541D88;
                     self->mVelocity.z = lbl_80541D88;

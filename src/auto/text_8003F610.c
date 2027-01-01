@@ -1581,6 +1581,24 @@ static inline void SETVAT(u32* va, u32* vb, u32* vc, s32 attr, s32 cnt, s32 type
     }
 }
 
+// Dolphin SDK GXAttr.c, implied fraction bits of a normal (GXGetVtxAttrFmt)
+static inline u8 GetFracForNrm(s32 type) {
+    u8 frac;
+
+    switch (type) {
+    case 1: // GX_S8
+        frac = 6;
+        break;
+    case 3: // GX_S16
+        frac = 14;
+        break;
+    default:
+        frac = 0;
+        break;
+    }
+    return frac;
+}
+
 // Dolphin SDK GXTransform.c, projection copy and write to the FIFO
 static inline void Copy6Floats(const __vec2x32float__* src, __vec2x32float__* dst) {
     __vec2x32float__ a = src[0];
@@ -10745,6 +10763,26 @@ void fn_8005A464(s32 attr, s32 type) {
     __GXData->dirtyState |= 8;
 }
 
+void fn_8005A6D0(GXVtxDescList* attrPtr) {
+    s32 attr;
+    s32 type;
+
+    while (attrPtr->attr != GX_VA_NULL) {
+        attr = attrPtr->attr;
+        type = attrPtr->type;
+        SET_VCD_ATTR(attr, type);
+        attrPtr++;
+    }
+
+    if (__GXData->hasNrms || __GXData->hasBiNrms) {
+        SET_REG_FIELD(__GXData->vcdLo, 2, 11, __GXData->nrmType);
+    } else {
+        SET_REG_FIELD(__GXData->vcdLo, 2, 11, 0);
+    }
+
+    __GXData->dirtyState |= 8;
+}
+
 void fn_8005A958(void) {
     GX_WRITE_CP_REG(0x50, __GXData->vcdLo);
     GX_WRITE_CP_REG(0x60, __GXData->vcdHi);
@@ -14473,7 +14511,7 @@ s32 fn_80062948(TRKBuffer* buffer) {
     s32 error;
     s32 replyError;
     u32 length;
-    s32 options;
+    u8 options;
     u16 dataLength;
     u32 start;
 
@@ -14509,7 +14547,7 @@ s32 fn_80062948(TRKBuffer* buffer) {
         reply.length = length + sizeof(CommandReply);
         reply.replyError = error;
         reply.commandID = DSMSG_ReplyACK;
-        fn_800615E0(buffer, &reply, sizeof(CommandReply));
+        error = fn_800615E0(buffer, &reply, sizeof(CommandReply));
 
         if (options & DSMEM_ARAM) {
             error = fn_800615E0(buffer, tempBuffer + (start & 0x1F), length);

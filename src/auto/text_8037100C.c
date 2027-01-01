@@ -22,6 +22,7 @@ struct Vec3f {
 
 struct UnkBox {
     UnkBox(const Vec2f& min_, const Vec2f& max_) : min(min_), max(max_) {}
+    UnkBox(f32 left, f32 top, f32 right, f32 bottom) : min(left, top), max(right, bottom) {}
 
     bool contains(const Vec3f& pos) const {
         return pos.x >= min.x && pos.y >= min.y && pos.x < max.x && pos.y < max.y;

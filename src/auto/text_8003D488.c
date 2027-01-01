@@ -278,10 +278,9 @@ struct JASBankPtrTable {
     /* 0x4 */ u32 mSize;
 }; // size 0x8
 
+/* vtable lbl_80493660 */
 struct JASBankList {
-    JASBankList() { vtbl = lbl_80493660; }
-
-    /* 0x0 */ void* vtbl;
+    /* 0x08 */ virtual JASBank* getBank(u32 index) const = 0;
 }; // size 0x4
 
 extern "C" {
@@ -318,29 +317,25 @@ extern JASDefaultBankTable* lbl_8053A2A4; /* JASGlobalInstance<JASDefaultBankTab
 JASBank* fn_8002F274(const JASBNKHeader* header, JKRHeap* heap); /* JASBNKParser::createBank */
 }
 
-/* Sets JAUBankTable's vtable before its members are constructed */
-struct JAUBankTableBase : public JASBankList {
-    JAUBankTableBase() { vtbl = lbl_80495588; }
-}; // size 0x4
-
-struct JAUBankTable : public JAUBankTableBase {
+/* vtable lbl_80495588 */
+struct JAUBankTable : public JASBankList {
     JAUBankTable(u32 id, JASBank** banks, u32 count) : mBanks(banks, count) { mId = id; }
+
+    /* 0x08 */ virtual JASBank* getBank(u32 index) const; /* fn_8003B2A8 */
 
     /* 0x4 */ JASBankPtrTable mBanks;
     /* 0xC */ u32 mId;
 }; // size 0x10
 
+/* JSULink<JAUBankTable> */
 struct JAUBankTableListLink : public JSUPtrLink {
     JAUBankTableListLink(JAUBankTable* table) { fn_80086E2C(this, table); }
 }; // size 0x10
 
+/* vtable lbl_80495574, its pointer is at 0x20 */
 struct JAUBankTableLink : public JAUBankTableListLink, public JAUBankTable {
-    JAUBankTableLink(u32 id, JASBank** banks, u32 count) : JAUBankTableListLink(this), JAUBankTable(id, banks, count) {
-        linkVtbl = lbl_80495574;
-        vtbl = lbl_80495574 + 8;
-    }
-
-    /* 0x20 */ void* linkVtbl;
+    JAUBankTableLink(u32 id, JASBank** banks, u32 count)
+        : JAUBankTableListLink(this), JAUBankTable(id, banks, count) {}
 }; // size 0x24
 
 struct JAUSectionHeap;

@@ -2644,6 +2644,48 @@ void* fn_800EB208(void* self, s16 flag) {
     return self;
 }
 
+void fn_800EB250(JPABaseEmitter* self, JPAEmitterManager* manager, JPAResource* resource) {
+    self->mManager = manager;
+    self->mResource = resource;
+    JPADynamicsBlock_getEmitterScl(JPAResource_getDyn(self->mResource), &self->mLocalScl);
+    JPADynamicsBlock_getEmitterTrs(JPAResource_getDyn(self->mResource), &self->mLocalTrans);
+    JPADynamicsBlock_getEmitterDir(JPAResource_getDyn(self->mResource), &self->mLocalDir);
+    TVec3f_normalize(&self->mLocalDir);
+    JPADynamicsBlock_getEmitterRot(JPAResource_getDyn(self->mResource), &self->mLocalRot);
+    self->mMaxFrame = JPAResource_getDyn(self->mResource)->mData->mMaxFrame;
+    self->mLifeTime = JPAResource_getDyn(self->mResource)->mData->mLifeTime;
+    self->mVolumeSize = JPAResource_getDyn(self->mResource)->mData->mVolumeSize;
+    self->mRate = JPAResource_getDyn(self->mResource)->mData->mRate;
+    self->mRateStep = JPAResource_getDyn(self->mResource)->mData->mRateStep;
+    self->mVolumeSweep = JPAResource_getDyn(self->mResource)->mData->mVolumeSweep;
+    self->mVolumeMinRad = JPAResource_getDyn(self->mResource)->mData->mVolumeMinRad;
+    self->mAwayFromCenterSpeed = JPAResource_getDyn(self->mResource)->mData->mInitialVelOmni;
+    self->mAwayFromAxisSpeed = JPAResource_getDyn(self->mResource)->mData->mInitialVelAxis;
+    self->mDirSpeed = JPAResource_getDyn(self->mResource)->mData->mInitialVelDir;
+    self->mSpread = JPAResource_getDyn(self->mResource)->mData->mSpread;
+    self->mRndmDirSpeed = JPAResource_getDyn(self->mResource)->mData->mInitialVelRndm;
+    self->mAirResist = JPAResource_getDyn(self->mResource)->mData->mAirResist;
+    self->mRandomSeed = JPAEmitterWorkData_getRandom(self->mManager->mWorkData);
+    fn_80046898(self->mGlobalRot);
+    TVec3f_set(&self->mGlobalScl, 1.0f, 1.0f, 1.0f);
+    TVec3f_zero(&self->mGlobalTrans);
+    self->mGlobalPtclSclX = 1.0f;
+    self->mGlobalPtclSclY = 1.0f;
+    self->mGlobalPrmClr.r = self->mGlobalPrmClr.g = self->mGlobalPrmClr.b = self->mGlobalPrmClr.a =
+        self->mGlobalEnvClr.r = self->mGlobalEnvClr.g = self->mGlobalEnvClr.b = self->mGlobalEnvClr.a = 0xFF;
+    GXColor_copy(&self->mPrmClr, &resource->mBaseShape->mData->mPrmClr);
+    GXColor_copy(&self->mEnvClr, &resource->mBaseShape->mData->mEnvClr);
+    self->mUserWork = 0;
+    self->mScaleOut = 1.0f;
+    self->mEmitCount = 0.0f;
+    self->mStatus = 0x30;
+    self->mDrawTimes = 1;
+    self->mTick = 0;
+    self->mWaitTime = 0;
+    self->mRateStepTimer = 0;
+    self->mTexAnmIdx = 0;
+}
+
 void fn_800EF368(JPABaseParticle* self, JPAEmitterWorkData* work);
 JPABaseParticle* fn_800EB5A0(JPABaseEmitter* self) {
     if (self->mPtclFreeList->mNum != 0) {
@@ -3987,7 +4029,7 @@ extern "C" void fn_800F2478(JPAResource* self, JPAEmitterWorkData* work) {
     u8 isCross = JPABaseShape_getType(self->mBaseShape) == 4 || JPABaseShape_getType(self->mBaseShape) == 8;
     work->mDLType = isCross;
     work->mPlaneType = work->mDLType ? 2 : JPABaseShape_getBasePlaneType(self->mBaseShape);
-    work->mPrjType = JPABaseShape_isEnableProjection(self->mBaseShape) ? JPABaseShape_isEnableTexCrdAnm(self->mBaseShape) + 1 : 0;
+    work->mPrjType = JPABaseShape_isEnableProjection(self->mBaseShape) ? (JPABaseShape_isEnableTexCrdAnm(self->mBaseShape) ? 2 : 1) : 0;
     work->mAlivePtcls = &work->mEmitter->mAlivePtclBase;
     fn_800F2A9C(self);
 

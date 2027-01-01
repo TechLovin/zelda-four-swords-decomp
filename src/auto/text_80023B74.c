@@ -143,6 +143,9 @@ struct JAIAudience {
 };
 
 struct JAISoundID {
+    JAISoundID() {}
+    JAISoundID(const JAISoundID& other) { mId = other.mId; }
+
     bool isAnonymous() const { return mId == 0xFFFFFFFF; }
 
     /* 0x0 */ u32 mId;

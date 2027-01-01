@@ -101,3 +101,30 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderMode->efbHeight;
 }
 
+extern "C" void fn_80401318(void* self, s32 status) {
+    lbl_8053AA48->beginRender();
+    if (lbl_80529DEC.unk_0x251 == 0 || lbl_80529DEC.unk_0x251 > 90) {
+        fn_800BA6A4(&lbl_80536C50);
+        J2DStackOrthoGraph graph(0.0f, 0.0f, getFbWidth(lbl_8053A980), getEfbHeight(lbl_8053A980), -1.0f, 1.0f);
+        lbl_8053AA48->setClearColor(JUTColor(0, 0, 0, 0));
+        graph.setPort();
+        if (status == 4) {
+            fn_80400DC4(self, 2);
+        } else if (status == 5) {
+            fn_80400DC4(self, 1);
+        } else if (status == 6) {
+            fn_80400DC4(self, 3);
+        } else if (status == 11) {
+            fn_80400DC4(self, 4);
+        } else if (status == 1) {
+            fn_80400DC4(self, 0);
+        } else if (status == -1) {
+            fn_80400DC4(self, 5);
+        }
+    }
+    lbl_8053AA48->endRender();
+    lbl_8053AA48->endFrame();
+    if (status == -1 && lbl_8053ADD8->unk_0x04 != 0) {
+        fn_804595E4(lbl_8053AF80, 1);
+    }
+}

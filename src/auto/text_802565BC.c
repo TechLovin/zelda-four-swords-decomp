@@ -106,18 +106,6 @@ static inline void Vec3f_Sub(Vec3f* self, const Vec3f* other) {
     self->z -= other->z;
 }
 
-static inline bool Rect_Contains(const Rect* rect, const Vec3f* pos) {
-    f32 bottom, top, right, left;
-
-    left = rect->left;
-    top = rect->top;
-    right = rect->right;
-    bottom = rect->bottom;
-    f32 x = pos->x;
-    f32 y = pos->y;
-    return x >= left && y >= top && x < right && y < bottom;
-}
-
 static inline bool Rect_isInside(const Rect* rect, f32 x, f32 y) {
     f32 bottom, top, right, left;
 
@@ -173,14 +161,25 @@ extern "C" BOOL fn_802565BC(UnkActor* self, s32 player) {
     }
     for (s32 i = 0; i < 8; i++) {
         Vec3f pos;
+        f32 bottom, top, right, left;
+        f32 x, y;
 
         fn_8022E088(player, i, &pos);
         Vec3f_Sub(&pos, &self->mPos);
         pos.z = lbl_805400A0;
-        s32 angle = atan2Angle(pos.y, pos.x) - self->unk_0x238;
+        s32 angle = atan2Angle(pos.y, pos.x);
+        s16 rotation = self->unk_0x238;
+        s32 localAngle = angle - rotation;
         f32 length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
-        Vec3f_Set(&pos, length * coss(angle), length * sins(angle), lbl_805400A0);
-        if (Rect_isInside(&self->mRect, pos.x, pos.y)) {
+        x = length * coss(localAngle);
+        y = length * sins(localAngle);
+        Vec3f_Set(&pos, x, y, lbl_805400A0);
+        left = self->mRect.left;
+        top = self->mRect.top;
+        right = self->mRect.right;
+        bottom = self->mRect.bottom;
+        bool isInside = x >= left && y >= top && x < right && y < bottom;
+        if (isInside) {
             if (ResTIMG_isOpaque(self->mTexture, (s32)pos.x + self->mTexture->width / 2u,
                                  (s32)pos.y + self->mTexture->height / 2u)) {
                 fn_8022DF48(player);

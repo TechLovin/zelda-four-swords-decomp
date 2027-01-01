@@ -91,6 +91,11 @@ static inline f32 getRandomRangeF(f32 range) {
     return value;
 }
 
+/* random number in [center - range, center + range) */
+static inline f32 getRandomAroundF(f32 center, f32 range) {
+    return center + range * getRandomSignedF();
+}
+
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
     dst->z = src->z;

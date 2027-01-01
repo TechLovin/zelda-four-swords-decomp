@@ -64,6 +64,11 @@ extern "C" void fn_801F3668(UnkActor_802A7D40* self);
 extern "C" UnkScene* fn_802D6A9C(void);
 extern "C" void fn_802D79E8(void* self, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
 
+static inline void UnkEffect_stop(UnkEffect* effect) {
+    effect->mFlags |= 1;
+    effect->unk_0x24 = 1;
+}
+
 static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->x = x;
     v->y = y;

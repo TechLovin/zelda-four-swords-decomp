@@ -107,46 +107,6 @@ static inline s32 getPlayerPriority(u8 playerMask, s32 screen, s32 player) {
     return lbl_80506DA8[screen][player];
 }
 
-/* flags: the players' mask is in the upper 4 bits */
-static inline s32 getPriorityByFlags(u8 flags, s32 screen, s32 player) {
-    s32 mask = flags >> 4;
-
-    if (((mask >> player) & 1) != ((mask >> lbl_80506DD8[screen]) & 1)) {
-        return -1;
-    }
-    return lbl_80506DA8[screen][player];
-}
-
-static inline s32 getPriority(s32 mask, s32 screen, s32 player) {
-    if (((mask >> player) & 1) != ((mask >> lbl_80506DD8[screen]) & 1)) {
-        return -1;
-    }
-    return lbl_80506DA8[screen][player];
-}
-
-/* sorts the players from front to back */
-static inline void sortPlayers(const UnkPacket_803022C4* packet, s32 screen, s32* order) {
-    s32 mask = packet->mPlayerMask;
-    s32 n;
-    s32 i;
-
-    for (n = PLAYER_COUNT - 1; n > 0; n--) {
-        for (i = 0; i < n; i++) {
-            if (getPriority(mask, screen, order[i]) < getPriority(mask, screen, order[i + 1]) ||
-                (getPriority(mask, screen, order[i]) == getPriority(mask, screen, order[i + 1]) &&
-                 packet->mSprites[order[i]].mY < packet->mSprites[order[i + 1]].mY)) {
-                s32 player = order[i];
-                order[i] = order[i + 1];
-                order[i + 1] = player;
-            }
-        }
-    }
-}
-
-static inline BOOL isHidden(const UnkSprite* sprite) {
-    return sprite->mXHigh == 1 && sprite->mXLow == 0x80;
-}
-
 static inline s32 getTile(const UnkSprite* sprite) {
     return (sprite->mTileHigh << 8) | sprite->mTileLow;
 }

@@ -18,18 +18,26 @@ struct Vec3f {
     }
 }; // size 0xC
 
-class UnkTarget {
+/* Class names follow JSystem (inferred) */
+class JAISoundID {
+public:
+    JAISoundID(u32 id) { mId = id; }
+
+    /* 0x0 */ u32 mId;
+};
+
+class JAUSoundObject {
 public:
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ virtual void func_0x08();
     /* 0x0C */ virtual void func_0x0C();
     /* 0x10 */ virtual void func_0x10();
-    /* 0x14 */ virtual void func_0x14(const s32& id);
+    /* 0x14 */ virtual void func_0x14(JAISoundID id); // starts a sound
 };
 
 struct UnkActor_803AE598 {
     /* 0x000 */ u8 unk_0x000[0x174];
-    /* 0x174 */ UnkTarget* unk_0x174[17];
+    /* 0x174 */ JAUSoundObject* unk_0x174[17];
     /* 0x1B8 */ u8 unk_0x1B8[0x244 - 0x1B8];
     /* 0x244 */ Vec3f unk_0x244;
     /* 0x250 */ u8 unk_0x250[0x2F0 - 0x250];
@@ -101,5 +109,21 @@ static inline BOOL updateVanish(UnkActor_803AE598* self) {
         return TRUE;
     }
     return FALSE;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_803AE598(UnkActor_803AE598* self) {
+    BOOL isDone = FALSE;
+
+    if (self->mLastSelected != 0xFF) {
+        if (updateVanish(self)) {
+            isDone = TRUE;
+        }
+    }
+    if (self->mLastSelected == 0xFF || isDone) {
+        self->mLastSelected = 0xFF;
+        self->mState = 0x12;
+    }
 }
 #pragma cplusplus reset

@@ -42,16 +42,43 @@ static inline void chooseMiddlePoint(UnkClass_801DA504* self) {
     s32 row;
 
     for (row = 0; row < 3; row++) {
-        points[count] = row * 4 + 1;
-        count++;
-        points[count] = row * 4 + 2;
-        count++;
+        points[row * 2] = row * 4 + 1;
+        points[row * 2 + 1] = row * 4 + 2;
+        count += 2;
     }
     if (count > 0) {
         self->unk_0x334 = points[fn_801CD664(count)];
     } else {
         self->unk_0x334 = 0;
     }
+}
+
+static inline void chooseMiddlePointB(UnkClass_801DA504* self) {
+    s32 points[12];
+    s32 count = 0;
+    s32 row;
+    s32 column;
+
+    for (row = 0; row < 3; row++) {
+        for (column = 1; column <= 2; column++) {
+            points[count] = row * 4 + column;
+            count++;
+        }
+    }
+    if (count > 0) {
+        self->unk_0x334 = points[fn_801CD664(count)];
+    } else {
+        self->unk_0x334 = 0;
+    }
+}
+
+static inline void chooseNextPointB(UnkClass_801DA504* self) {
+    if (self->unk_0x33F == 3) {
+        chooseMiddlePointB(self);
+    } else {
+        self->unk_0x334 = fn_801CD664(12);
+    }
+    self->unk_0x338 = fn_801CD664(61) + 60;
 }
 
 static inline void chooseNextPoint(UnkClass_801DA504* self) {

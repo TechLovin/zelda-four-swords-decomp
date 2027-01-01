@@ -58,11 +58,11 @@ static inline s32 getUnk0xE8(s32 player) {
 }
 
 void fn_804253E0(UnkStruct_80425128* self, s32 player) {
-    s32 i;
-
-    if (lbl_80529DEC.unk_0xD8[player] < fn_80237774(player)) {
+    if (getDisplayedHealth(player) < fn_80237774(player)) {
         self->unk_0x168[player]++;
         if (self->unk_0x168[player] >= 10) {
+            s32 i;
+
             lbl_80529DEC.unk_0xD8[player]++;
             for (i = 0; i < 4; i++) {
                 if (i != player && fn_8022F514(i) && player == fn_8022F3DC(i)) {
@@ -77,10 +77,12 @@ void fn_804253E0(UnkStruct_80425128* self, s32 player) {
             self->unk_0x1A8[player] = lbl_80529DEC.unk_0xD8[player];
             self->unk_0x1C8[player] = fn_80237810(player);
         }
-    } else if (lbl_80529DEC.unk_0xD8[player] > fn_80237774(player)) {
+    } else if (getDisplayedHealth(player) > fn_80237774(player)) {
         lbl_80529DEC.unk_0x24A |= (u8)(1 << player);
         self->unk_0x168[player]++;
         if (self->unk_0x168[player] >= 10) {
+            s32 i;
+
             lbl_80529DEC.unk_0xD8[player]--;
             for (i = 0; i < 4; i++) {
                 if (i != player && fn_8022F514(i) && player == fn_8022F3DC(i)) {
@@ -98,11 +100,11 @@ void fn_804253E0(UnkStruct_80425128* self, s32 player) {
         self->unk_0x168[player] = 0;
     }
 
-    if (lbl_80529DEC.unk_0xE8[player] < fn_80236100(player)) {
+    if (getUnk0xE8(player) < fn_80236100(player)) {
         self->unk_0x178[player]++;
         if (self->unk_0x178[player] >= 2) {
             lbl_80529DEC.unk_0xE8[player] += 2;
-            if (lbl_80529DEC.unk_0xE8[player] >= fn_80236100(player)) {
+            if (getUnk0xE8(player) >= fn_80236100(player)) {
                 lbl_80529DEC.unk_0xE8[player] = fn_80236100(player);
                 fn_80230EB8(player, 0x51);
             } else {
@@ -111,11 +113,11 @@ void fn_804253E0(UnkStruct_80425128* self, s32 player) {
             self->unk_0x257 |= (u8)(1 << player);
             self->unk_0x178[player] = 0;
         }
-    } else if (lbl_80529DEC.unk_0xE8[player] > fn_80236100(player)) {
+    } else if (getUnk0xE8(player) > fn_80236100(player)) {
         self->unk_0x178[player]++;
         if (self->unk_0x178[player] >= 2) {
             lbl_80529DEC.unk_0xE8[player] -= 2;
-            if (lbl_80529DEC.unk_0xE8[player] < fn_80236100(player)) {
+            if (getUnk0xE8(player) < fn_80236100(player)) {
                 lbl_80529DEC.unk_0xE8[player] = fn_80236100(player);
                 fn_80230EB8(player, 0x51);
             } else {

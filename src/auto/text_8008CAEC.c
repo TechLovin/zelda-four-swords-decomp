@@ -269,7 +269,6 @@ extern s64 lbl_8053A948;          /* C3ButtonReset::sThreshold */
 
 void fn_8008E488(CButton* self, u32 mask, u32 delay, u32 rate); /* JUTGamePad::CButton::setRepeat */
 
-#define JUT_STICK_ENUMS
 /* JUTGamePad::EStickMode */
 typedef enum EStickMode {
     STICK_MODE_0,

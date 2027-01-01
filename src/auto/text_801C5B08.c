@@ -150,12 +150,6 @@ static inline void RingIndex_setIndex(RingIndex* self, u8 index) {
     }
 }
 
-static inline s32 UnkRoute_findNearest(UnkRoute* self, const Vec3f* pos, const s32* layer) {
-    RingIndex* index = fn_80214244(self);
-
-    return fn_800FE2E4(index, pos, *layer);
-}
-
 /* Whether the actor is at an entry of its route from which it should follow it. */
 static inline u8 UnkActor_checkRoute(UnkActor* self) {
     u8 result = FALSE;

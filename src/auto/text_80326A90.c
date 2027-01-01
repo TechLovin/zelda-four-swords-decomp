@@ -83,6 +83,10 @@ static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[2][2] = z;
 }
 
+static inline void Mtx_setUniformScale(Mtx mtx, f32 scale) {
+    Mtx_setScale(mtx, scale, scale, scale);
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -116,4 +120,19 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80326A90(UnkActor_80326A90* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    Mtx_clearTranslation(mtx);
+    Mtx_setScale(mtx, lbl_80541C2C, lbl_80541C2C, lbl_80541C2C);
+    params.mMtx = &mtx;
+    if (self->unk_0x234 >= 0x100 || !(self->unk_0x234 & 2)) {
+        params.unk_0x2D = 1;
+        fn_801F06F0(self, lbl_80471888, self->unk_0x250 + 0x5E, lbl_80541C30, lbl_80541C30, &params, 0);
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x250 + 0x5E, 0, 2, -1, 0, 0, 0);
+    }
 }

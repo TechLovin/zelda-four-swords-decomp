@@ -122,6 +122,14 @@ static inline u8 getRandomSteps(void) {
     return fn_801CD664(3) + 1;
 }
 
+/* adds one to three steps to the total, returns their number */
+static inline u8 addRandomSteps(UnkActor_80208244* self) {
+    u8 steps = fn_801CD664(3) + 1;
+
+    self->unk_0x34A += steps;
+    return steps;
+}
+
 /* average position of the remaining children */
 static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
     s32 id;
@@ -193,15 +201,7 @@ void fn_80208244(UnkActor_80208244* self, s32 state) {
         direction = chooseDirection(self);
         steps = getRandomSteps();
         self->unk_0x34A += steps;
-        for (i = 0; i < 4; i++) {
-            if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-                UnkActor_80208244* child = getActor(self->mChildren[i].mId);
-
-                if (child != NULL) {
-                    fn_80209D20(child, direction, steps);
-                }
-            }
-        }
+        moveChildren(self, direction, steps);
         break;
     case 4:
         fn_80208520(self, &pos, &step);

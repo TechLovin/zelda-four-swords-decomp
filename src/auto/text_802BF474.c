@@ -151,37 +151,9 @@ extern "C" void fn_802BF474(UnkActor_802BF7CC* self) {
                 case 1:
                     fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, lbl_8046D470[self->unk_0x23C]);
                     break;
-                case 2: {
-                    s32 layer = self->mLayer;
-                    u8 layerOffset = getLayerOffset(layer);
-                    u16 attribute = getTileAttribute(layer, self);
-                    int index = self->mTileIndex;
-
-                    if (attribute == 0) {
-                        updateTileAttribute(self, lbl_8046D498[self->unk_0x240]);
-                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
-                                    lbl_8046D498[self->unk_0x240]);
-                        if ((index & 0x100) != ((index - 0x10) & 0x100)) {
-                            index -= 0x110;
-                        } else {
-                            index -= 0x10;
-                        }
-                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
-                                    lbl_8046D47C[self->unk_0x240]);
-                    } else {
-                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
-                                    lbl_8046D4B4[attribute][1]);
-                        if ((index & 0x100) != ((index - 0x10) & 0x100)) {
-                            index -= 0x110;
-                        } else {
-                            index -= 0x10;
-                        }
-                        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
-                                    lbl_8046D4B4[attribute][0]);
-                    }
-                    fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, 0x17);
+                case 2:
+                    raiseTile(self);
                     break;
-                }
                 case 3:
                     switch (self->unk_0x244) {
                         case 0:

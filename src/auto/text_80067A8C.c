@@ -5943,7 +5943,7 @@ extern "C" bool fn_80078C0C(TControl* self) {
     if (!TControl_isReady_update(self)) {
         return false;
     }
-    self->unk_0x1C = (void*)fn_800780AC(self->mSequenceProcessor, 0);
+    self->unk_0x1C = (void*)fn_800780AC((TSequenceProcessor*)self->mSequenceProcessor, 0);
     if (self->unk_0x1C == 0) {
         self->unk_0x18 = 0;
         return false;

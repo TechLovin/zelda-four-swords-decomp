@@ -53,6 +53,7 @@ typedef struct UnkActor {
     /* 0x32C */ Vec3f unk_0x32C; /* spawn position */
     /* 0x338 */ u8 unk_0x338[0x33C - 0x338];
     /* 0x33C */ u16 unk_0x33C;
+    /* 0x33E */ u8 unk_0x33E[0x340 - 0x33E];
     /* 0x340 */ u8 mAnim[0x524 - 0x340]; /* UnkAnim */
     /* 0x524 */ u32 unk_0x524;
     /* 0x528 */ u8 unk_0x528[0x55E - 0x528];
@@ -98,4 +99,59 @@ static inline s32 clamp(s32 value, s32 min, s32 max) {
         value = min;
     }
     return value;
+}
+
+void fn_801C544C(UnkActor* self) {
+    UnkStruct_804C7E70* manager;
+    u32 type;
+
+    fn_801D0ED0(self);
+    self->unk_0x94 = fn_801C14A8(fn_801C0D70(), self->unk_0x198);
+    type = (self->unk_0x90 >> 5) & 7;
+    if (type == 1 || type == 2) {
+        self->unk_0x230 |= 0x6000;
+        manager = fn_801C0D70();
+        manager->unk_0x54.x = self->mPos.x;
+        manager->unk_0x54.y = self->mPos.y;
+        manager->unk_0x54.z = self->mPos.z;
+        switch (type) {
+            case 1:
+                fn_801C0D70()->unk_0x0 |= 2;
+                break;
+            case 2:
+                fn_801C0D70()->unk_0x0 |= 4;
+                break;
+        }
+    } else if (type == 3) {
+        self->unk_0x230 |= 0x4000;
+    }
+    if (self->unk_0x230 & 0x4000) {
+        fn_801C0D70()->unk_0x2++;
+    }
+    self->unk_0x55E = self->unk_0x90 >> 20;
+    if (self->unk_0x55E == 0) {
+        self->unk_0x55E = 10;
+    }
+    fn_802157B8(&self->unk_0x524, clamp(self->unk_0x90 & 0x1F, 0, 8));
+    Rect_set(&self->unk_0x60, lbl_8053EE28, lbl_8053EE28, lbl_8053EE50, lbl_8053EE50);
+    Rect_copy(&self->unk_0x70, &self->unk_0x60);
+    Rect_set(&self->unk_0x80, lbl_8053EE28, lbl_8053EE28, lbl_8053EE50, lbl_8053EE50);
+    self->unk_0xB0 = 0x50303;
+    self->unk_0x230 |= 0x100;
+    self->unk_0x11D = 0;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    self->unk_0x114 = 2;
+    self->unk_0x196 = 1;
+    self->unk_0x33C = 0;
+    self->unk_0x98 = 2;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053EE08;
+    self->unk_0x258 = lbl_8053EE08;
+    fn_800FEB78((UnkAnim*)self->mAnim, 0);
+    self->unk_0x32C.x = self->mPos.x;
+    self->unk_0x32C.y = self->mPos.y;
+    self->unk_0x32C.z = self->mPos.z;
 }

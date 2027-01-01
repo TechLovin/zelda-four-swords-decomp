@@ -83,6 +83,17 @@ static inline void UnkRect_setMoved(UnkRect* rect, const UnkRect* src, f32 x, f3
     rect->y2 += y;
 }
 
+static inline void UnkRect_setAt(UnkRect* rect, const UnkRect* src, const Vec3f* pos) {
+    rect->x1 = src->x1;
+    rect->y1 = src->y1;
+    rect->x2 = src->x2;
+    rect->y2 = src->y2;
+    rect->x1 += pos->x;
+    rect->y1 += pos->y;
+    rect->x2 += pos->x;
+    rect->y2 += pos->y;
+}
+
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     u8 result;
     f32 y2;
@@ -155,4 +166,38 @@ static inline void startUnlock(UnkActor_802E7DB8* self, const Vec3f* keyPos) {
     fn_8013CC50(self->mLayer, &pos, 0x86, 0, 0, NULL, NULL, 1, lbl_8054126C);
     fn_8013CC50(self->mLayer, &pos, 0x87, 0, 0, NULL, NULL, 1, lbl_8054126C);
     fn_801F0E34(self, 0x30069, 0);
+}
+
+BOOL fn_802E7DB8(UnkActor_802E7DB8* self) {
+    UnkRect rect;
+    s32 id = -1;
+
+    UnkRect_set(&self->unk_0x060, lbl_80541260, lbl_80541260, lbl_80541264, lbl_80541264);
+    UnkRect_setMoved(&rect, &self->unk_0x060, self->mPos.x, self->mPos.y);
+
+    while (TRUE) {
+        UnkKeyActor* key;
+
+        if (!nextActorId('KEY0', &id)) {
+            return FALSE;
+        }
+        key = fn_801F666C(fn_801F856C(), id);
+        if (key != NULL && key->unk_0x280 == 6) {
+            Vec3f keyPos;
+
+            Vec3f_copy(&keyPos, &key->mPos);
+            if (keyPos.z == lbl_80541268) {
+                UnkRect keyRect;
+
+                UnkRect_setMoved(&keyRect, &key->unk_0x060, keyPos.x, keyPos.y);
+                if (UnkRect_intersects(&keyRect, &rect)) {
+                    startUnlock(self, &keyPos);
+                    fn_802C5284(key);
+                    key->unk_0x11C = 0;
+                    fn_801F34DC(self);
+                    return TRUE;
+                }
+            }
+        }
+    }
 }

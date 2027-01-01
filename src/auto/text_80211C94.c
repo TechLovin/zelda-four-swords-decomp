@@ -84,10 +84,6 @@ static inline void UnkActor_enterState6(UnkActor_80211C94* self) {
     self->mState = 6;
 }
 
-static inline BOOL isFlagCleared(s32 flag) {
-    return flag != 0 && !fn_802D800C(fn_802D6A9C(), flag);
-}
-
 void fn_80211C94(UnkActor_80211C94* self) {
     switch (self->mState) {
         case 2:

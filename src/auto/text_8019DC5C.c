@@ -72,12 +72,12 @@ s32 fn_801F8544(UnkActorManager* manager, s32 type, s32 layer, const Vec3f* pos,
 s32 fn_801F9484(UnkActorManager* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
 
 void fn_8019DC5C(UnkActor_8019DF7C* self) {
-    s32 count = fn_801F856C()->mCount;
+    s32 count = UnkActorManager_getCount(fn_801F856C());
     s32 i;
     s32 j;
 
     for (i = 0; i < count; i++) {
-        UnkActor* actor = fn_801F856C()->mActors[i];
+        UnkActor* actor = UnkActorManager_get(fn_801F856C(), i);
 
         if (actor != NULL && actor->mLayer == self->mLayer && actor->unk_0x1A8 == 1 && actor->unk_0x196 == 0) {
             lbl_804C4E30[i] = actor->unk_0x16C;

@@ -80,22 +80,23 @@ static inline f32 getLineSpacing(UnkStruct_8039A510* self, s32 line) {
     return self->unk_0x0F4[line] - lbl_805431E8;
 }
 
-static inline s32 getCenterOffset(f32 boxWidth, f32 lineWidth) {
-    return (boxWidth - lineWidth) * lbl_805431E4 + lbl_805431E4;
-}
-
 static inline s32 getLineOffset(UnkStruct_8039D0DC* self, s32 line) {
     f32 boxWidth;
     f32 lineWidth;
 
     if (!(self->unk_0x2D8->unk_0x3B8->unk_0x28 & 0x40)) {
         boxWidth = self->unk_0x2D8->unk_0x0E8;
-        lineWidth = self->unk_0x038.unk_0x04C[line];
+        lineWidth = getLineWidth(&self->unk_0x038, line);
     } else {
+        f32 spacing;
+        f32 width;
+
         boxWidth = self->unk_0x2D8->unk_0x0F0;
-        lineWidth = self->unk_0x038.unk_0x04C[line] + getLineSpacing(&self->unk_0x038, line);
+        spacing = getLineSpacing(&self->unk_0x038, line);
+        width = getLineWidth(&self->unk_0x038, line);
+        lineWidth = width + spacing;
     }
-    return getCenterOffset(boxWidth, lineWidth);
+    return (boxWidth - lineWidth) * lbl_805431E4 + lbl_805431E4;
 }
 
 /* appends a one-character string to both texts */

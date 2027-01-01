@@ -203,7 +203,11 @@ extern "C" void fn_8021E4F8(UnkActor* self) {
     distance = sqrtf(distance);
 
     s16 turn = calcTurnSpeed(self, distance, 0x622);
-    Vec2f newPos = Vec2f(self->mCenter) += getRotated(offset.x, offsetY, -turn);
+    Vec2f rotated;
+    rotated.x = offset.x;
+    rotated.y = offsetY;
+    rotate(rotated, -turn);
+    Vec2f newPos = Vec2f(self->mCenter) += rotated;
     self->mTargetPos.x = newPos.x;
     self->mTargetPos.y = newPos.y;
 }

@@ -3768,6 +3768,130 @@ void fn_800C40E4(const J3DAnmTransformFull* self, u16 idx, J3DTransformInfo* __r
     }
 }
 
+void fn_800C4C5C(const J3DAnmTransformKey* self, f32 frame, u16 idx, J3DTransformInfo* info) {
+    u16 track = idx * 3;
+    J3DAnmTransformKeyTable* xTable = &((J3DAnmTransformKeyTable*)self->mAnmTable)[track];
+    J3DAnmTransformKeyTable* yTable = &((J3DAnmTransformKeyTable*)self->mAnmTable)[track + 1];
+    J3DAnmTransformKeyTable* zTable = &((J3DAnmTransformKeyTable*)self->mAnmTable)[track + 2];
+
+    switch (xTable->mScaleInfo.mMaxFrame) {
+    case 0:
+        info->mScale.x = 1.0f;
+        break;
+    case 1:
+        info->mScale.x = self->base.mScaleData[xTable->mScaleInfo.mOffset];
+        break;
+    default:
+        info->mScale.x = fn_800C7270(&xTable->mScaleInfo, &self->base.mScaleData[xTable->mScaleInfo.mOffset], frame);
+        break;
+    }
+
+    switch (yTable->mScaleInfo.mMaxFrame) {
+    case 0:
+        info->mScale.y = 1.0f;
+        break;
+    case 1:
+        info->mScale.y = self->base.mScaleData[yTable->mScaleInfo.mOffset];
+        break;
+    default:
+        info->mScale.y = fn_800C7270(&yTable->mScaleInfo, &self->base.mScaleData[yTable->mScaleInfo.mOffset], frame);
+        break;
+    }
+
+    switch (zTable->mScaleInfo.mMaxFrame) {
+    case 0:
+        info->mScale.z = 1.0f;
+        break;
+    case 1:
+        info->mScale.z = self->base.mScaleData[zTable->mScaleInfo.mOffset];
+        break;
+    default:
+        info->mScale.z = fn_800C7270(&zTable->mScaleInfo, &self->base.mScaleData[zTable->mScaleInfo.mOffset], frame);
+        break;
+    }
+
+    switch (xTable->mRotationInfo.mMaxFrame) {
+    case 0:
+        info->mRotation[0] = 0;
+        break;
+    case 1:
+        info->mRotation[0] = self->base.mRotData[xTable->mRotationInfo.mOffset] << self->mDecShift;
+        break;
+    default:
+        info->mRotation[0] =
+            (s32)fn_800C703C(&xTable->mRotationInfo, &self->base.mRotData[xTable->mRotationInfo.mOffset], frame)
+            << self->mDecShift;
+        break;
+    }
+
+    switch (yTable->mRotationInfo.mMaxFrame) {
+    case 0:
+        info->mRotation[1] = 0;
+        break;
+    case 1:
+        info->mRotation[1] = self->base.mRotData[yTable->mRotationInfo.mOffset] << self->mDecShift;
+        break;
+    default:
+        info->mRotation[1] =
+            (s32)fn_800C703C(&yTable->mRotationInfo, &self->base.mRotData[yTable->mRotationInfo.mOffset], frame)
+            << self->mDecShift;
+        break;
+    }
+
+    switch (zTable->mRotationInfo.mMaxFrame) {
+    case 0:
+        info->mRotation[2] = 0;
+        break;
+    case 1:
+        info->mRotation[2] = self->base.mRotData[zTable->mRotationInfo.mOffset] << self->mDecShift;
+        break;
+    default:
+        info->mRotation[2] =
+            (s32)fn_800C703C(&zTable->mRotationInfo, &self->base.mRotData[zTable->mRotationInfo.mOffset], frame)
+            << self->mDecShift;
+        break;
+    }
+
+    switch (xTable->mTranslateInfo.mMaxFrame) {
+    case 0:
+        info->mTranslate.x = 0.0f;
+        break;
+    case 1:
+        info->mTranslate.x = self->base.mTransData[xTable->mTranslateInfo.mOffset];
+        break;
+    default:
+        info->mTranslate.x =
+            fn_800C7270(&xTable->mTranslateInfo, &self->base.mTransData[xTable->mTranslateInfo.mOffset], frame);
+        break;
+    }
+
+    switch (yTable->mTranslateInfo.mMaxFrame) {
+    case 0:
+        info->mTranslate.y = 0.0f;
+        break;
+    case 1:
+        info->mTranslate.y = self->base.mTransData[yTable->mTranslateInfo.mOffset];
+        break;
+    default:
+        info->mTranslate.y =
+            fn_800C7270(&yTable->mTranslateInfo, &self->base.mTransData[yTable->mTranslateInfo.mOffset], frame);
+        break;
+    }
+
+    switch (zTable->mTranslateInfo.mMaxFrame) {
+    case 0:
+        info->mTranslate.z = 0.0f;
+        break;
+    case 1:
+        info->mTranslate.z = self->base.mTransData[zTable->mTranslateInfo.mOffset];
+        break;
+    default:
+        info->mTranslate.z =
+            fn_800C7270(&zTable->mTranslateInfo, &self->base.mTransData[zTable->mTranslateInfo.mOffset], frame);
+        break;
+    }
+}
+
 J3DAnmTextureSRTKey* fn_800C507C(J3DAnmTextureSRTKey* self) {
     self->vtable = lbl_8049AA08;
     self->mAttribute = 0;
@@ -8946,6 +9070,11 @@ extern "C" void fn_800D5E14(J3DColorBlockLightOff* self) {
     GDWriteXFCmdHdr(0x100C, 2);
     GDWrite_u32(*(u32*)&self->mMatColor[0]);
     GDWrite_u32(*(u32*)&self->mMatColor[1]);
+}
+
+extern "C" void fn_800D5F90(J3DColorBlockLightOff* self) {
+    GDOverflowCheck(lbl_80539E18);
+    loadColorChans(self->mColorChan);
 }
 
 /* J3DColorBlock::diff, also when any of the light flags is set */

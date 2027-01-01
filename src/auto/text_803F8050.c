@@ -67,7 +67,90 @@ static inline void setPlayerMode(UnkStruct_8053AAF8* self, s32 player, s32 mode)
     self->unk_0x83 |= (u8)(mode << (player * 2));
 }
 
+/* Same as fn_803F2580 (text_803F2580.c), which is inlined here */
+static inline void selectCursor(UnkClass_803FC304* self) {
+    s32 i;
+
+    self->unk_0x240 = 0;
+    self->unk_0x1D0 = 5;
+    if (self->mCursor == 0) {
+        for (i = 0; i < 4; i++) {
+            if (i < self->unk_0x1AC + 2) {
+                setPlayerBit(lbl_8053AAF8, i);
+                setPlayerMode(lbl_8053AAF8, i, 1);
+            } else {
+                clearPlayerBit(lbl_8053AAF8, i);
+                clearPlayerMode(lbl_8053AAF8, i);
+            }
+        }
+    }
+    self->unk_0x1C8 = self->mState;
+    self->mState = 9;
+}
+
 extern "C" void fn_803F8050(UnkClass_803FC304* self) {
+    if (self->unk_0x240 != 0) {
+        self->unk_0x240++;
+        if (self->unk_0x240 > 10) {
+            self->unk_0x240 = 0;
+        }
+    }
+    self->unk_0x210++;
+    if (self->unk_0x210 >= 30) {
+        self->unk_0x210 = 0;
+    }
+
+    if (self->mControllerCount != self->unk_0x1AC + 2) {
+        self->unk_0x25C = 0xFF;
+        (self->*lbl_804B0BDC[3])();
+    } else if (fn_80309C4C(lbl_8053AD30, 0x1100, lbl_80529DEC.unk_0x23D + 2)) {
+        if (self->mCursor < 3) {
+            s32 i = 0;
+
+            self->unk_0x1CC = 13;
+            self->unk_0x240 = 0;
+            self->unk_0x1D0 = 5;
+            if (self->mCursor == 0) {
+                for (; i < 4; i++) {
+                    if (i < self->unk_0x1AC + 2) {
+                        setPlayerBit(lbl_8053AAF8, i);
+                        setPlayerMode(lbl_8053AAF8, i, 1);
+                    } else {
+                        clearPlayerBit(lbl_8053AAF8, i);
+                        clearPlayerMode(lbl_8053AAF8, i);
+                    }
+                }
+            }
+            self->unk_0x1C8 = self->mState;
+            self->mState = 9;
+        }
+        fn_80458880(lbl_8053AF80, 0xB, -1);
+    } else if (fn_80309C4C(lbl_8053AD30, 0x200, lbl_80529DEC.unk_0x23D + 2)) {
+        self->unk_0x1CC = 0;
+        (self->*lbl_804B0BDC[9])();
+        fn_80458880(lbl_8053AF80, 0xC, -1);
+    } else if (fn_80309A9C(lbl_8053AD30, 4, lbl_80529DEC.unk_0x23D + 2)) {
+        self->mCursor++;
+        if (self->mCursor >= 3) {
+            self->mCursor = 0;
+        }
+        self->unk_0x240 = 1;
+        self->unk_0x1D0 = 30;
+        fn_80458880(lbl_8053AF80, 0x26, -1);
+    } else if (fn_80309A9C(lbl_8053AD30, 8, lbl_80529DEC.unk_0x23D + 2)) {
+        self->mCursor--;
+        if (self->mCursor < 0) {
+            self->mCursor = 2;
+        }
+        self->unk_0x240 = 1;
+        self->unk_0x1D0 = 30;
+        fn_80458880(lbl_8053AF80, 0x26, -1);
+    }
+
+    self->unk_0x1D0++;
+    if (self->unk_0x1D0 >= 60) {
+        self->unk_0x1D0 = 0;
+    }
 }
 
 #pragma exceptions reset

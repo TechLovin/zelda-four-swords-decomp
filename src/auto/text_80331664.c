@@ -51,3 +51,57 @@ static inline u8 checkList(s32 layer, const Vec3f* pos, s32 id) {
 
     return fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL);
 }
+
+u8 fn_80331664(UnkActor* self, s32 layer, const Vec3f* pos) {
+    s32 tile;
+    int type;
+    BOOL blocked;
+
+    if (checkList(layer, pos, self->unk_0x198) == TRUE) {
+        return TRUE;
+    }
+    if (fn_801F6758(lbl_80541F0C, pos, layer)) {
+        return TRUE;
+    }
+    tile = fn_80226850(pos, layer);
+    if (tile == 0x19C || tile == 0x19D) {
+        return TRUE;
+    }
+    type = fn_8022461C(pos, layer);
+    if (type == 0x20 && self->mPos.z > lbl_80541EFC) {
+        return FALSE;
+    }
+    if ((type == 0x10 || type == 0x11 || type == 0x12 || type == 0x13 || type == 0x14 || type == 0x15 ||
+         type == 0x16 || type == 0x17) &&
+        self->mPos.z > lbl_80541EFC) {
+        self->unk_0x270 = 300;
+        return FALSE;
+    }
+    if (type == 0) {
+        self->unk_0x2B4 = lbl_80541E9C;
+        return FALSE;
+    }
+
+    blocked = FALSE;
+    if (type == 3 && tile != 0xC) {
+        blocked = FALSE;
+    } else if (type != 0x27 && type != 2 && type != 0x39 &&
+               (type != 0x28 || (s32)pos->y % 16 <= 4) &&
+               (type != 0x29 || (s32)pos->y % 16 >= 12) &&
+               (type != 0x2C || (s32)pos->y % 16 <= 4) &&
+               (type != 0x2D || (s32)pos->y % 16 >= 12) &&
+               (type != 0x2A || (s32)pos->x % 16 <= 4) &&
+               (type != 0x2B || (s32)pos->x % 16 >= 12) &&
+               (type != 0x2E || (s32)pos->x % 16 <= 4) &&
+               (type != 0x2F || (s32)pos->x % 16 >= 12)) {
+        blocked = TRUE;
+    }
+
+    if (self->unk_0x270 > 0) {
+        if ((u8)blocked == TRUE) {
+            self->unk_0x270--;
+        }
+        return FALSE;
+    }
+    return blocked;
+}

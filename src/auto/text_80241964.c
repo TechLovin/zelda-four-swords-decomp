@@ -56,3 +56,18 @@ public:
     /* 0x0D64 */ u8 unk_0xD64[0x120C - 0xD64];
     /* 0x120C */ s32 mMode;
 };
+
+extern "C" BOOL fn_80241964(UnkPlayer* self) {
+    if (self->getGroupNum() <= 1) {
+        return TRUE;
+    }
+    if (self->getMode() == 4) {
+        return TRUE;
+    }
+    for (s32 i = 0; i < 4; i++) {
+        if (i != self->mIndex && fn_8022E438(self->mIndex, i) && !fn_802349EC(i)) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}

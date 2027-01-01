@@ -13527,17 +13527,10 @@ static inline void TRKResetBufferInline(TRKBuffer* buffer, BOOL keepData) {
     }
 }
 
-// auto_inline is still off here (OSSetGbsMode's region); fn_80061784 inlines this and TRKGetBuffer
-#pragma auto_inline on
+// auto_inline is still off here (OSSetGbsMode's region), as msghndlr.c, a separate file, calls this
 void fn_800616B4(TRKBuffer* buffer, BOOL keepData) {
-    buffer->length = 0;
-    buffer->position = 0;
-
-    if (!keepData) {
-        fn_80003458(buffer->data, 0, sizeof(buffer->data));
-    }
+    TRKResetBufferInline(buffer, keepData);
 }
-#pragma auto_inline reset
 
 void fn_800616F4(s32 bufferId) {
     TRKBuffer* buffer;

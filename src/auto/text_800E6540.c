@@ -602,7 +602,7 @@ typedef struct JPAFieldBlockData {
     /* 0x0C */ TVec3f mPos;
     /* 0x18 */ TVec3f mDir;
     /* 0x24 */ f32 mMag;
-    /* 0x28 */ u8 unk_0x28[0x4];
+    /* 0x28 */ f32 mMagRndm; // air field: largest speed
     /* 0x2C */ f32 mVal1; // meaning depends on the field type
     /* 0x30 */ f32 mFadeInTime;
     /* 0x34 */ f32 mFadeOutTime;
@@ -2154,7 +2154,8 @@ void fn_800EA784(JPAEmitterWorkData* work) {
     f32 rad;
 
     if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 2) {
-        theta = (s16)((work->mVolumeEmitIdx << 16) / work->mCreateNumber) * work->mVolumeSweep;
+        s16 angle = (work->mVolumeEmitIdx << 16) / work->mCreateNumber;
+        theta = angle * work->mVolumeSweep;
         work->mVolumeEmitIdx++;
     } else {
         theta = work->mVolumeSweep * JPABaseEmitter_getRandomSS(work->mEmitter);

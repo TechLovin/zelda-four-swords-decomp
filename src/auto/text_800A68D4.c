@@ -468,14 +468,20 @@ typedef struct J2DTextBoxEx {
     /* 0xA8 */ virtual void unk_0xA8();
     /* 0xAC */ virtual bool setBlackWhite(struct JUTColor black, struct JUTColor white);
 
-    /* 0x004 */ u8 unk_0x004[0x50 - 0x4];
+    /* 0x004 */ u8 unk_0x004[0x20 - 0x4];
+    struct { // laid out like TBox2
+        /* 0x020 */ struct { f32 x, y; } i;
+        /* 0x028 */ struct { f32 x, y; } f;
+    } mBounds;
+    /* 0x030 */ u8 unk_0x030[0x50 - 0x30];
     /* 0x050 */ f32 mPositionMtx[3][4];
-    /* 0x080 */ u8 unk_0x080[0xB0 - 0x80];
+    /* 0x080 */ f32 mGlobalMtx[3][4];
     /* 0x0B0 */ bool mVisible;
     /* 0x0B1 */ u8 mCullMode;
     /* 0x0B2 */ u8 mAlpha;
     /* 0x0B3 */ u8 mColorAlpha;
-    /* 0x0B4 */ u8 unk_0x0B4[0x104 - 0xB4];
+    /* 0x0B4 */ bool mInfluencedAlpha;
+    /* 0x0B5 */ u8 unk_0x0B5[0x104 - 0xB5];
     /* 0x104 */ u32 mCharColor;     // JUtility::TColor
     /* 0x108 */ u32 mGradientColor; // JUtility::TColor
     /* 0x10C */ f32 unk_0x10C[2];
@@ -2705,15 +2711,12 @@ extern "C" bool fn_800A9AE0(J2DTevBlock4* self, u32 index, const ResTIMG* img, J
 
     u8 tlutName = 0;
     if (img->indexTexture != 0 && palette == NULL) {
-        int i;
-        s32 otherTlut;
-        JUTTexture* other;
         u8 usedTluts = 0;
-        for (i = 0; i < 3; i++) {
-            other = self->mTexture[i];
-            if (other != NULL && other->mTexInfo != NULL && other->mTexInfo->indexTexture != 0) {
-                otherTlut = other->mTlutName;
+        for (int i = 0; i < 3; i++) {
+            if (self->mTexture[i] != NULL && self->mTexture[i]->getTexInfo() != NULL &&
+                self->mTexture[i]->getTexInfo()->indexTexture != 0) {
                 s32 base = 0;
+                s32 otherTlut = self->mTexture[i]->mTlutName;
                 if (otherTlut >= 0x10) {
                     base = 0x10;
                 }
@@ -2723,9 +2726,9 @@ extern "C" bool fn_800A9AE0(J2DTevBlock4* self, u32 index, const ResTIMG* img, J
                 }
             }
         }
-        for (u8 j = 0; j < 4; j++) {
-            if ((usedTluts & (1 << j)) == 0) {
-                tlutName = j;
+        for (u8 i = 0; i < 4; i++) {
+            if ((usedTluts & (1 << i)) == 0) {
+                tlutName = i;
                 break;
             }
         }

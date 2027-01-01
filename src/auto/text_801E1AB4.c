@@ -79,12 +79,16 @@ void fn_8021FDB8(UnkActor* self);
 s32 fn_8032D564(void* self, s32 index);
 }
 
-static inline BOOL isState1Or2(s32 state) {
-    return state == 1 || state == 2;
-}
-
-static inline BOOL isState15Or16(s32 state) {
-    return state == 15 || state == 16;
+static inline void initChild(UnkActor* self, UnkActor* child, u8 arg1) {
+    if (child != 0) {
+        child->unk_0x194 = 1;
+        self->unk_0x2C0 = fn_8032D564(child, (u8)child->mParams);
+        if (arg1) {
+            fn_8021FDB8(self);
+            child->unk_0x060 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
+            child->unk_0x070 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
+        }
+    }
 }
 
 // The first of the three actors that still exists.
@@ -112,24 +116,24 @@ static inline void* findTarget(UnkActor* self) {
 
 void fn_801E1AB4(UnkActor* self, u8 arg1) {
     Vec3f pos;
+    UnkActor* actor;
     s32 params;
-    bool spawn = false;
+    u8 spawn = FALSE;
 
     if (arg1) {
         pos.set(self->mPos);
         params = 2;
-        spawn = true;
+        spawn = TRUE;
     } else {
-        UnkActor* target = (UnkActor*)findTarget(self);
-
-        pos.set(target->mPos);
-        params = target->mParams;
-        if (target->unk_0x230 == 0 || target->unk_0x230 == 15 || target->unk_0x230 == 16 || target->unk_0x230 == 1 ||
-            target->unk_0x230 == 2 || target->unk_0x230 == 9 || target->unk_0x230 == 13) {
-            fn_801F3668(target);
+        actor = (UnkActor*)findTarget(self);
+        pos.set(actor->mPos);
+        params = actor->mParams;
+        if (actor->unk_0x230 == 0 || actor->unk_0x230 == 15 || actor->unk_0x230 == 16 || actor->unk_0x230 == 1 ||
+            actor->unk_0x230 == 2 || actor->unk_0x230 == 9 || actor->unk_0x230 == 13) {
+            fn_801F3668(actor);
         }
-        if (!target->unk_0x11C) {
-            spawn = true;
+        if (!actor->unk_0x11C) {
+            spawn = TRUE;
         }
     }
 
@@ -140,14 +144,14 @@ void fn_801E1AB4(UnkActor* self, u8 arg1) {
             if (!arg1 && self->unk_0x2B0 >= 0) {
                 self->unk_0x230 |= 0x8000;
             }
-            UnkActor* child = (UnkActor*)fn_801F666C(fn_801F856C(), self->mChildId);
-            if (child != 0) {
-                child->unk_0x194 = 1;
-                self->unk_0x2C0 = fn_8032D564(child, (u8)child->mParams);
+            actor = (UnkActor*)fn_801F666C(fn_801F856C(), self->mChildId);
+            if (actor != 0) {
+                actor->unk_0x194 = 1;
+                self->unk_0x2C0 = fn_8032D564(actor, (u8)actor->mParams);
                 if (arg1) {
                     fn_8021FDB8(self);
-                    child->unk_0x060 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
-                    child->unk_0x070 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
+                    actor->unk_0x060 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
+                    actor->unk_0x070 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
                 }
             }
         }

@@ -108,10 +108,8 @@ public:
 };
 
 extern "C" {
-extern f32 lbl_80539D44[];     /* __float_epsilon */
 extern const f32 lbl_80540678; /* 8.0f */
 extern const f32 lbl_8054067C; /* 16.0f */
-extern const f32 lbl_805406A8; /* 32.0f */
 extern const f32 lbl_805406B4; /* 4.0f */
 extern const f32 lbl_805406C0; /* -10.0f */
 extern const f32 lbl_805406C4; /* 10.0f */

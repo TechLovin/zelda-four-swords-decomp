@@ -88,7 +88,8 @@ struct UnkStruct_8049C3B8 {
     /* 0x0 */ s16 unk_0x0;
     /* 0x2 */ s16 unk_0x2;
     /* 0x4 */ s16 unk_0x4;
-};
+    /* 0x6 */ u8 unk_0x6[0x28 - 0x6];
+}; // size 0x28
 
 /* the .rodata of the original file, addressed from its start */
 struct UnkStruct_80463C30 {

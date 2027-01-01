@@ -72,3 +72,86 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053BE8C;
 }
+
+void fn_800F6328(UnkActor_800F6328* self) {
+    self->unk_0x23C = 0;
+    self->unk_0x231 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x232 = -1;
+    self->unk_0x254.x = lbl_8053BE94;
+    self->unk_0x254.y = lbl_8053BE94;
+    self->unk_0x254.z = lbl_8053BE94;
+    self->mType = self->mParams;
+    self->unk_0x250 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x244 = 0;
+
+    switch (self->mType) {
+    case 0:
+    case 4:
+        self->unk_0x060 = lbl_8053BF18;
+        self->unk_0x064 = lbl_8053BF18;
+        self->unk_0x068 = lbl_8053BED4;
+        self->unk_0x06C = lbl_8053BED4;
+        self->unk_0x080 = lbl_8053BF18;
+        self->unk_0x084 = lbl_8053BF18;
+        self->unk_0x088 = lbl_8053BED4;
+        self->unk_0x08C = lbl_8053BED4;
+        self->mVelocity.x = lbl_8053BE94;
+        self->mVelocity.y = lbl_8053BED0 + UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+        self->mVelocity.z = lbl_8053BE8C;
+        break;
+    case 1:
+        self->unk_0x060 = lbl_8053BF1C;
+        self->unk_0x064 = lbl_8053BF1C;
+        self->unk_0x068 = lbl_8053BEA0;
+        self->unk_0x06C = lbl_8053BEA0;
+        self->unk_0x080 = lbl_8053BF1C;
+        self->unk_0x084 = lbl_8053BF1C;
+        self->unk_0x088 = lbl_8053BEA0;
+        self->unk_0x08C = lbl_8053BEA0;
+        break;
+    case 2:
+        self->unk_0x060 = lbl_8053BF20;
+        self->unk_0x064 = lbl_8053BF20;
+        self->unk_0x068 = lbl_8053BF24;
+        self->unk_0x06C = lbl_8053BF24;
+        self->unk_0x080 = lbl_8053BF20;
+        self->unk_0x084 = lbl_8053BF20;
+        self->unk_0x088 = lbl_8053BF24;
+        self->unk_0x08C = lbl_8053BF24;
+        self->unk_0x014 = lbl_8053BE8C;
+        break;
+    case 3:
+        self->unk_0x060 = lbl_8053BF18;
+        self->unk_0x064 = lbl_8053BF18;
+        self->unk_0x068 = lbl_8053BED4;
+        self->unk_0x06C = lbl_8053BED4;
+        self->unk_0x080 = lbl_8053BF18;
+        self->unk_0x084 = lbl_8053BF18;
+        self->unk_0x088 = lbl_8053BED4;
+        self->unk_0x08C = lbl_8053BED4;
+        self->mVelocity.x = lbl_8053BE94;
+        self->mVelocity.y = lbl_8053BE94;
+        self->mVelocity.z = lbl_8053BE94;
+        break;
+    case 5:
+        self->unk_0x060 = lbl_8053BF18;
+        self->unk_0x064 = lbl_8053BF18;
+        self->unk_0x068 = lbl_8053BED4;
+        self->unk_0x06C = lbl_8053BED4;
+        self->unk_0x080 = lbl_8053BF18;
+        self->unk_0x084 = lbl_8053BF18;
+        self->unk_0x088 = lbl_8053BED4;
+        self->unk_0x08C = lbl_8053BED4;
+        self->unk_0x240 = lbl_8053BF28 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+        self->unk_0x244 = 0;
+        self->unk_0x248 = 0x300 - (s32)(lbl_8053BF2C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+        self->mVelocity.x = lbl_8053BE94;
+        self->mVelocity.y = lbl_8053BE94;
+        self->mVelocity.z = lbl_8053BE94;
+        break;
+    }
+}

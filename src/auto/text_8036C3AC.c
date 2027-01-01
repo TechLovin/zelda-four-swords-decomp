@@ -185,11 +185,11 @@ extern "C" void fn_8036C3AC(Actor* self) {
     Vec3f topRight;
     Vec3f topLeft;
 
-    pos[0] = self->mPos;
     topLeft.set(self->unk_0x024.x - lbl_80542CBC, self->unk_0x024.y - lbl_80542C9C, lbl_80542C6C);
     topRight.set(self->unk_0x024.x + lbl_80542CBC, self->unk_0x024.y - lbl_80542C9C, lbl_80542C6C);
     bottomLeft.set(self->unk_0x024.x - lbl_80542CBC, self->unk_0x024.y + lbl_80542C9C, lbl_80542C6C);
     bottomRight.set(self->unk_0x024.x + lbl_80542CBC, self->unk_0x024.y + lbl_80542C9C, lbl_80542C6C);
+    pos[0] = self->mPos;
     pos[1] = topLeft;
     pos[2] = topRight;
     pos[3] = bottomLeft;

@@ -42,7 +42,7 @@ typedef struct CRumble {
     /* 0x04 */ u32 mLength;
     /* 0x08 */ u8* mData;
     /* 0x0C */ u32 mFrameCount;
-    /* 0x10 */ u32 unk_0x10;
+    /* 0x10 */ u8* unk_0x10; /* pattern of the frames that stop hard */
 } CRumble; // size 0x14
 
 /* JUTGamePad::CRumble::ERumble */

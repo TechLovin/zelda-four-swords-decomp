@@ -83,17 +83,7 @@ static inline void getCenter(UnkActor_80208520* self, Vec2f* center) {
     count = 0;
     for (i = 0; i < 4; i++) {
         if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-            s32 id = self->mChildren[i].mId;
-
-            if (id >= 0) {
-                UnkActor_80208520* actor = getActor(id);
-
-                if (actor != NULL) {
-                    x += actor->mPos.x;
-                    y += actor->mPos.y;
-                    count++;
-                }
-            }
+            addPosition(self->mChildren[i].mId, &x, &y, &count);
         }
     }
     if (count > 0) {
@@ -123,4 +113,39 @@ static inline s32 chooseDirection(UnkActor_80208520* self) {
         useShortAxis = TRUE;
     }
     return fn_801D0020(self, &center, player, useShortAxis);
+}
+
+void fn_80208520(UnkActor_80208520* self, Vec2f* pos, Vec2f* step) {
+    Vec2f center;
+    s32 direction;
+    f32 offsetX;
+    f32 offsetY;
+
+    if (self->unk_0x2AC == 0) {
+        step->x = lbl_8053F8E0;
+        step->y = lbl_8053F8E4;
+    } else {
+        step->x = lbl_8053F8E4;
+        step->y = lbl_8053F8E0;
+    }
+    getCenter(self, &center);
+    direction = fn_801CD354(chooseDirection(self));
+    offsetX = lbl_8053F8E0;
+    offsetY = offsetX;
+    switch (direction) {
+    case 0:
+        offsetX += lbl_8053F908;
+        break;
+    case 1:
+        offsetX -= lbl_8053F908;
+        break;
+    case 2:
+        offsetY += lbl_8053F908;
+        break;
+    case 3:
+        offsetY -= lbl_8053F908;
+        break;
+    }
+    pos->x = center.x + offsetX - lbl_8053F90C * step->x;
+    pos->y = center.y + offsetY - lbl_8053F90C * step->y;
 }

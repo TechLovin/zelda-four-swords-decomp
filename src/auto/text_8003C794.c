@@ -304,9 +304,7 @@ struct UnkPooledAudible : public UnkAudibleChannels {
 struct JAUVec3 {
     JAUVec3() {}
     void set(const Vec3f& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
+        *this = (const JAUVec3&)other;
     }
     void set(f32 x_, f32 y_, f32 z_) {
         x = x_;
@@ -578,7 +576,7 @@ extern "C" JAUAudibleChannels* fn_8003D03C(UnkAudience* self, const Vec3f& pos, 
         return 0;
     }
     for (int i = 0; i < self->mNumPlayers; i++) {
-        JAUChannel* channel = audible->mChannels[i];
+        JAUChannel* channel = audible->getChannel(i);
         if (channel != 0) {
             fn_80046E84(self->mMics[i].mViewMtx, (Vec3f*)&audible->mPos, &channel->mRelPos);
             channel->mDistance = fn_80047090(&channel->mRelPos);
@@ -586,7 +584,8 @@ extern "C" JAUAudibleChannels* fn_8003D03C(UnkAudience* self, const Vec3f& pos, 
     }
     UnkSoundInfo* soundInfo = lbl_8053A28C;
     if (soundInfo != 0) {
-        audible->setParam(UnkAudibleParam(soundInfo->getAudibleSw(id)));
+        UnkAudibleParam param(soundInfo->getAudibleSw(id));
+        audible->setParam(param);
     }
     return audible;
 }

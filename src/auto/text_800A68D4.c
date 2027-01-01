@@ -324,7 +324,7 @@ typedef struct J2DMaterial {
     u32 getTexGenNum() const { return mTexGenNum; }
     J2DTevBlock* getTevBlock() const { return mTevBlock; }
 
-    /* 0x04 */ u32 unk_0x04;
+    /* 0x04 */ struct J2DPane* unk_0x04; // the pane that uses the material
     /* 0x08 */ u32 mMaterialMode;
     /* 0x0C */ u16 mIndex;
     /* 0x0E */ u8 mVisible;

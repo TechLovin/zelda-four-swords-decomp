@@ -39,10 +39,10 @@ typedef struct UnkModelEntry_801902C0 {
     /* 0x5C */ u8 unk_0x5C;
 } UnkModelEntry_801902C0; // size 0x60
 
-/* the object fn_8019169C resets; the entry count is a guess (the next known field is at 0x248) */
+/* the object fn_8019169C resets; at least 7 entries: sModelIndices goes up to 6 */
 typedef struct UnkStruct_801902C0 {
     /* 0x000 */ u8 unk_0x000[0x8];
-    /* 0x008 */ UnkModelEntry_801902C0 mModels[6];
+    /* 0x008 */ UnkModelEntry_801902C0 mModels[7];
 } UnkStruct_801902C0;
 
 /* the actor's constant tables; the size of mModelIndices is not known */
@@ -106,4 +106,38 @@ static inline void UnkStruct_801902C0_showModel(UnkStruct_801902C0* self, const 
         model->unk_0x54 = 0;
         model->unk_0x58 = 2;
     }
+}
+
+void fn_8011395C(UnkActor_8011395C* self) {
+    Mtx mtx;
+    Mtx rotMtx;
+    Vec3f axisX;
+    Vec3f axisZ;
+
+    fn_80046CFC(mtx, self->mPos.x, self->mPos.y, self->mPos.z);
+    axisX.x = lbl_8053C690;
+    axisX.z = axisX.y = lbl_8053C69C;
+    fn_8010F668(mtx, &axisX, lbl_8053C6A4);
+    Mtx_zero(rotMtx);
+    Vec3f_set(&axisZ, lbl_8053C69C, lbl_8053C69C, lbl_8053C690);
+    fn_8010F668(rotMtx, &axisZ, self->mAngle);
+    fn_800468F8(mtx, rotMtx, mtx);
+    if (self->mIsAnimating) {
+        self->mFrame++;
+    }
+    switch (self->mAnim) {
+        case 0:
+        case 2:
+            if (self->mFrame >= lbl_804647C8.mEndFrames[self->mAnim]) {
+                self->mFrame = lbl_804647C8.mStartFrames[self->mAnim];
+            }
+            break;
+        case 1:
+            if (self->mFrame >= lbl_804647C8.mEndFrames[self->mAnim]) {
+                self->mAnim = 2;
+            }
+            break;
+    }
+    UnkStruct_801902C0_showModel(fn_801902C0(), mtx, lbl_8053C694, lbl_804647C8.mModelIndices[self->mType],
+                                 self->mFrame);
 }

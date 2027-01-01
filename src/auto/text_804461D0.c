@@ -60,28 +60,6 @@ public:
 
 class UnkHorseRaceScreen {
 public:
-    void createPanes() {
-        for (s32 i = 0; i < 4; i++) {
-            unk_0x08[i] = new UnkPane();
-            fn_80402F04(unk_0x08[i], mScreen->search(lbl_8048FC08[i][1]));
-
-            unk_0x18[i] = new UnkPane();
-            fn_80402F04(unk_0x18[i], mScreen->search(lbl_8048FC08[i][8]));
-
-            unk_0x28[i] = new UnkPane();
-            fn_80402F04(unk_0x28[i], mScreen->search(lbl_8048FC08[i][23]));
-        }
-    }
-
-    void reset() {
-        for (s32 i = 0; i < 4; i++) {
-            unk_0x38[i] = 0;
-            unk_0x3C[i] = 0;
-            unk_0x40[i] = 1;
-        }
-        unk_0x44 = 0;
-    }
-
     /* 0x00 */ void** mVtable;
     /* 0x04 */ J2DScreen* mScreen;
     /* 0x08 */ UnkPane* unk_0x08[4];

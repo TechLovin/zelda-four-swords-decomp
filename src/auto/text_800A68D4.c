@@ -343,6 +343,16 @@ typedef enum GXTevRegID {
     GX_TEVREG2
 } GXTevRegID;
 
+typedef enum GXTevKColorSel {
+    GX_TEV_KCSEL_1 = 0x00,
+    GX_TEV_KCSEL_K3_A = 0x1F
+} GXTevKColorSel;
+
+typedef enum GXTevKAlphaSel {
+    GX_TEV_KASEL_1 = 0x00,
+    GX_TEV_KASEL_K3_A = 0x1F
+} GXTevKAlphaSel;
+
 typedef struct J2DTextBoxEx {
     /* 0x08 */ virtual void unk_0x08();
     /* 0x0C */ virtual void unk_0x0C();

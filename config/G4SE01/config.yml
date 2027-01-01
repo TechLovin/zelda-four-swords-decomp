@@ -8,3 +8,9 @@ mw_comment_version: 10
 detect_objects: true
 detect_strings: true
 write_asm: true
+# Data words that only look like addresses in the exception tables. As relocations they stop the files that own those
+# addresses from linking: the compiler's own exception-table labels are local to its objects.
+block_relocations:
+- source: .rodata:0x8045CE60
+- source: .data:0x80494F24
+- source: .data:0x80499220

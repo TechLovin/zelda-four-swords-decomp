@@ -37,14 +37,6 @@ typedef struct UnkStruct_801D70BC {
 
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern f32 lbl_80539D44[];         // __float_epsilon
-extern const f32 lbl_8053F150;     /* 0.0f */
-extern const f32 lbl_8053F158;
-extern const f32 lbl_8053F160;
-extern const f32 lbl_8053F164;
-extern const f32 lbl_8053F16C;
-extern const f32 lbl_8053F170;
-extern const f32 lbl_8053F174;
-extern const f32 lbl_8053F188;
 
 #define FLT_TOLERANCE (32.0f * lbl_80539D44[0])
 
@@ -89,10 +81,13 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 #pragma cplusplus on
 extern "C" void fn_801D70BC(UnkStruct_801D70BC* __restrict self, const Vec3f* __restrict pos, s32 player) {
     s32 id;
+    f32 posX = pos->x;
+    f32 posY = -22.0f + pos->y;
+    f32 posZ = pos->z;
 
-    self->mPos.x = pos->x;
-    self->mPos.y = -22.0f + pos->y;
-    self->mPos.z = pos->z;
+    self->mPos.x = posX;
+    self->mPos.y = posY;
+    self->mPos.z = posZ;
     if (fn_801CD2F8(self->mLayer)) {
         self->mPos.y = -25.0f + pos->y;
     }

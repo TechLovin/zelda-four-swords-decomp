@@ -78,6 +78,22 @@ struct UnkStruct_801902C0 {
 };
 
 struct UnkStruct_8016A3AC {
+    void enable1CA() { unk_0x1CA = 1; }
+    void enable1CF() {
+        unk_0x1CF = 1;
+        unk_0x1D0 = 0;
+    }
+    void enable1D1() { unk_0x1D1 = 1; }
+    void enable1D2() { unk_0x1D2 = 1; }
+    void enable1D3() { unk_0x1D3 = 1; }
+    void start1D8() {
+        if (unk_0x1D8 < 0) {
+            unk_0x1D8 = 0x100;
+        }
+    }
+    void enable1DC() { unk_0x1DC = 1; }
+    void enable1DD() { unk_0x1DD = 1; }
+
     /* 0x000 */ u8 unk_0x000[0x1CA];
     /* 0x1CA */ u8 unk_0x1CA;
     /* 0x1CB */ u8 unk_0x1CB[0x4];
@@ -146,5 +162,108 @@ extern const f32 lbl_80541204; /* 384.0f */
 
 UnkStruct_8016A3AC* fn_8016A3AC(void);
 UnkStruct_801902C0* fn_801902C0(void);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802E43F0(UnkClass_802E484C* self) {
+    Vec3f pos(self->mPos);
+
+    if (self->mParams & 8) {
+        pos.x += lbl_80541200;
+    }
+    if (self->mParams & 4) {
+        pos.x -= lbl_80541200;
+    }
+    if (self->mParams & 2) {
+        pos.y += lbl_80541204;
+    }
+    if (self->mParams & 1) {
+        pos.y -= lbl_80541204;
+    }
+
+    if (self->unk_0x234 != 0) {
+        fn_801902C0()->unk_0x2A8.show(pos);
+    }
+    if (self->unk_0x238 != 0) {
+        fn_801902C0()->unk_0x2C4.show(pos);
+    }
+    if (self->unk_0x23C != 0) {
+        fn_801902C0()->addEntry(pos);
+    }
+
+    if (self->unk_0x240 == 0) {
+        if (self->unk_0x284 != 0) {
+            self->unk_0x284--;
+        }
+    } else if (self->unk_0x284 < self->unk_0x244) {
+        self->unk_0x284++;
+    }
+    fn_8016A3AC()->unk_0x1F2 = self->unk_0x284;
+
+    if (self->unk_0x248 != 0) {
+        fn_8016A3AC()->unk_0x1D1 = 1;
+    }
+    if (self->unk_0x24C != 0) {
+        if (lbl_8053AAF8->unk_0x4C != 0xB) {
+            self->mSoundObject->startSound(0x50078);
+        }
+        fn_8016A3AC()->unk_0x1D2 = 1;
+    }
+    if (self->unk_0x250 != 0) {
+        fn_8016A3AC()->unk_0x1D3 = 1;
+    }
+
+    if (self->unk_0x254 == 0) {
+        if (self->unk_0x285 != 0) {
+            self->unk_0x285--;
+        }
+    } else if (self->unk_0x285 < self->unk_0x258) {
+        self->unk_0x285++;
+    }
+    fn_8016A3AC()->unk_0x1F3 = self->unk_0x285;
+
+    if (self->unk_0x25C != 0) {
+        UnkStruct_8016A3AC* state = fn_8016A3AC();
+        if (state->unk_0x1D8 < 0) {
+            state->unk_0x1D8 = 0x100;
+        }
+    }
+    if (self->unk_0x260 != 0) {
+        fn_8016A3AC()->unk_0x1DC = 1;
+    }
+    if (self->unk_0x264 != 0) {
+        fn_8016A3AC()->unk_0x1CA = 1;
+    }
+
+    if (self->unk_0x268 == 0) {
+        self->unk_0x286 = 0;
+    } else if (self->unk_0x286 < self->unk_0x26C) {
+        self->unk_0x286++;
+    }
+    fn_8016A3AC()->unk_0x1F4 = self->unk_0x286;
+
+    if (self->unk_0x270 == 0) {
+        if (self->unk_0x287 != 0) {
+            self->unk_0x287--;
+        }
+    } else if (self->unk_0x287 < self->unk_0x274) {
+        self->unk_0x287++;
+    }
+    fn_8016A3AC()->unk_0x1F5 = self->unk_0x287;
+
+    if (self->unk_0x278 != 0) {
+        UnkStruct_8016A3AC* state = fn_8016A3AC();
+        state->unk_0x1CF = 1;
+        state->unk_0x1D0 = 0;
+    }
+    if (self->unk_0x27C != 0) {
+        fn_8016A3AC()->unk_0x1DD = 1;
+    }
+
+    if (self->unk_0x280 == 0 && self->unk_0x288 != 0) {
+        self->unk_0x288--;
+    }
+    fn_8016A3AC()->unk_0x1EF = self->unk_0x288;
 }
 #pragma cplusplus reset

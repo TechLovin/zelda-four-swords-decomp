@@ -635,6 +635,10 @@ typedef struct J2DPictureEx {
                                           Mtx* mtx);
     /* 0x148 */ virtual u8 getUsableTlut(u8 index);
 
+    TVec2S16& texCoord(u32 corner) { return mTexCoord[corner]; }
+    J2DGXColor& cornerColor(u32 corner) { return mCornerColor[corner]; }
+    u16& vtxColorIndex(u32 corner) { return mVtxColorIndex[corner]; }
+
     /* 0x004 */ u8 unk_0x004[0x8 - 0x4];
     /* 0x008 */ u32 mKind;
     /* 0x00C */ u8 unk_0x00C[0x20 - 0xC];

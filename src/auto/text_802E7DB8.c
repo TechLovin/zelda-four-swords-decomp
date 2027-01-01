@@ -58,11 +58,8 @@ void* fn_801F856C(void); /* actor manager */
 void fn_802C5284(UnkKeyActor* self);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
 }
 
 static inline void UnkRect_set(UnkRect* rect, f32 x1, f32 y1, f32 x2, f32 y2) {
@@ -169,15 +166,14 @@ static inline void startUnlock(UnkActor_802E7DB8* self, const Vec3f* keyPos) {
 }
 
 BOOL fn_802E7DB8(UnkActor_802E7DB8* self) {
+    UnkKeyActor* key;
     UnkRect rect;
     s32 id = -1;
 
     UnkRect_set(&self->unk_0x060, lbl_80541260, lbl_80541260, lbl_80541264, lbl_80541264);
-    UnkRect_setMoved(&rect, &self->unk_0x060, self->mPos.x, self->mPos.y);
+    UnkRect_setAt(&rect, &self->unk_0x060, &self->mPos);
 
     while (TRUE) {
-        UnkKeyActor* key;
-
         if (!nextActorId('KEY0', &id)) {
             return FALSE;
         }
@@ -189,7 +185,7 @@ BOOL fn_802E7DB8(UnkActor_802E7DB8* self) {
             if (keyPos.z == lbl_80541268) {
                 UnkRect keyRect;
 
-                UnkRect_setMoved(&keyRect, &key->unk_0x060, keyPos.x, keyPos.y);
+                UnkRect_setAt(&keyRect, &key->unk_0x060, &keyPos);
                 if (UnkRect_intersects(&keyRect, &rect)) {
                     startUnlock(self, &keyPos);
                     fn_802C5284(key);

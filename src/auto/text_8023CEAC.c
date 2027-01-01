@@ -103,9 +103,8 @@ static inline s32 getScreenY(s32 screenIndex, Vec3f* height, Vec3f* pos, UnkBox*
     return (s32)(pos->y - height->z - box->top) - getPlayerScrollY(screenIndex);
 }
 
-u16 fn_8023CEAC(s32 playerIndex, s32 screenIndex) {
-    s32 y;
-
+#pragma cplusplus on
+extern "C" u16 fn_8023CEAC(s32 playerIndex, s32 screenIndex) {
     if (lbl_8053AC90 == NULL) {
         return 0;
     }
@@ -115,10 +114,15 @@ u16 fn_8023CEAC(s32 playerIndex, s32 screenIndex) {
     if (!isPlayerActive(screenIndex)) {
         return 0xE0;
     }
-    y = getYInBox(getPlayerPos(playerIndex), getPlayerPos(playerIndex), getLayerBox(getPlayerLayer(playerIndex))) -
-        getPlayerScrollY(screenIndex);
+
+    s32 layer = getPlayerLayer(playerIndex);
+    UnkScene* scene = fn_802D6A9C();
+    const UnkBox& box = layer < 8 ? scene->unk_0xCC : scene->unk_0xDC;
+    s32 y = (s32)(getPlayerPos(playerIndex)->y - getPlayerPos(playerIndex)->z - box.top) - getPlayerScrollY(screenIndex);
+
     if (y >= -0x30 && y < 0xD0) {
         return y;
     }
     return 0xE0;
 }
+#pragma cplusplus reset

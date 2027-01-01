@@ -146,7 +146,10 @@ void fn_800FCCCC(UnkActor_800FCCCC* self) {
     case 3:
         startFade(lbl_8053AB10->unk_0x30, lbl_8053C074);
         requestUnk7F8(lbl_8053AB10->unk_0x24, 4, self->mPos.x, self->mPos.y - lbl_8053BFF8, lbl_8053BFAC);
-        addCalc(&self->unk_0x25C, lbl_8053C00C, lbl_8053BFFC);
+        self->unk_0x25C += 0.2f;
+        if (self->unk_0x25C >= 10.0f) {
+            self->unk_0x25C = 10.0f;
+        }
         self->unk_0x260 += 0x200;
         self->mPos.z = self->unk_0x25C + lbl_8053BFF4 * JMASSin(self->unk_0x260);
         if (self->unk_0x234 > 150) {

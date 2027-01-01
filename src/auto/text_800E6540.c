@@ -461,7 +461,10 @@ typedef struct JPAEmitterWorkData {
     /* 0x1B4 */ Mtx mPrjMtx;
     /* 0x1E4 */ u8 unk_0x1E4[0x4];
     /* 0x1E8 */ JPANode* mCurNode;
-    /* 0x1EC */ u8 unk_0x1EC[0x10];
+    /* 0x1EC */ s32 mVolumeEmitAngleCount;
+    /* 0x1F0 */ s32 mVolumeEmitAngleMax;
+    /* 0x1F4 */ s32 mDivNumCount;
+    /* 0x1F8 */ s32 mDivNum;
     /* 0x1FC */ f32 mScaleAnm;
     /* 0x200 */ u32 mDirType;
     /* 0x204 */ u32 mRotType;
@@ -3003,21 +3006,15 @@ void fn_800EF0CC(const Mtx src, Mtx dst, TVec3f* scale, TVec3f* trans) {
     fn_80046898(dst);
     if (0.0f != scale->x) {
         inv = 1.0f / scale->x;
-        dst[0][0] = src[0][0] * inv;
-        dst[1][0] = src[1][0] * inv;
-        dst[2][0] = src[2][0] * inv;
+        Mtx_setXDir(dst, src[0][0] * inv, src[1][0] * inv, src[2][0] * inv);
     }
     if (0.0f != scale->y) {
         inv = 1.0f / scale->y;
-        dst[0][1] = src[0][1] * inv;
-        dst[1][1] = src[1][1] * inv;
-        dst[2][1] = src[2][1] * inv;
+        Mtx_setYDir(dst, src[0][1] * inv, src[1][1] * inv, src[2][1] * inv);
     }
     if (0.0f != scale->z) {
         inv = 1.0f / scale->z;
-        dst[0][2] = src[0][2] * inv;
-        dst[1][2] = src[1][2] * inv;
-        dst[2][2] = src[2][2] * inv;
+        Mtx_setZDir(dst, src[0][2] * inv, src[1][2] * inv, src[2][2] * inv);
     }
     TVec3f_set(trans, src[0][3], src[1][3], src[2][3]);
 }

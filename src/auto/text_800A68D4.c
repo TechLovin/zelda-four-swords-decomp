@@ -1015,6 +1015,10 @@ static inline void J2DTevStage_setTevSwapModeInfo(J2DTevStage* self, const J2DTe
     self->mData[7] = (self->mData[7] & ~0x03) | info->mRasSel;
 }
 
+static inline u8 J2DCalcTevSwapTable(u8 r, u8 g, u8 b, u8 a) {
+    return (r << 6) + (g << 4) + (b << 2) + a;
+}
+
 /* J2DTevSwapModeTable::setTevSwapModeTableInfo */
 static inline void J2DTevSwapModeTable_setTevSwapModeTableInfo(J2DTevSwapModeTable* self,
                                                                const J2DTevSwapModeTableInfo* info) {
@@ -1766,7 +1770,10 @@ extern "C" void fn_800A745C(J2DTevBlock1* self) {
     self->mFontNo = 0xFFFF;
     J2DTevOrder_setTevOrderInfo(&self->mTevOrder[0], &lbl_8053BAF8);
     for (s32 i = 0; i < 4; i++) {
-        self->mTevColor[i] = J2DGXColorS10(lbl_8053BB00);
+        self->mTevColor[i].r = lbl_8053BB00.r;
+        self->mTevColor[i].g = lbl_8053BB00.g;
+        self->mTevColor[i].b = lbl_8053BB00.b;
+        self->mTevColor[i].a = lbl_8053BB00.a;
     }
     self->mTevStage[0].setStageNo(0);
     for (s32 i = 0; i < 4; i++) {
@@ -1775,7 +1782,9 @@ extern "C" void fn_800A745C(J2DTevBlock1* self) {
     self->mTevKColorSel[0] = 0xFF;
     self->mTevKAlphaSel[0] = 0xFF;
     for (s32 i = 0; i < 4; i++) {
-        J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[i], &lbl_8053BB14);
+        J2DTevSwapModeTable table;
+        J2DTevSwapModeTable_setTevSwapModeTableInfo(&table, &lbl_8053BB14);
+        self->mTevSwapModeTable[i] = table;
     }
     self->mIndTevStage[0].setIndTevStageInfo(lbl_80463264);
     self->mPalette[0] = 0;
@@ -1996,8 +2005,8 @@ extern "C" void fn_800A7E20(J2DTevBlock1* self) {
                 self->mTevStage[0].getCClamp(), self->mTevStage[0].getCReg());
     fn_8005EB5C(0, self->mTevStage[0].getAOp(), self->mTevStage[0].getABias(), self->mTevStage[0].getAScale(),
                 self->mTevStage[0].getAClamp(), self->mTevStage[0].getAReg());
-    fn_8005ED30(0, self->mTevKColorSel[0] != 0xFF ? self->mTevKColorSel[0] : 0);
-    fn_8005ED8C(0, self->mTevKAlphaSel[0] != 0xFF ? self->mTevKAlphaSel[0] : 0);
+    fn_8005ED30(0, self->mTevKColorSel[0] != 0xFF ? (GXTevKColorSel)self->mTevKColorSel[0] : GX_TEV_KCSEL_1);
+    fn_8005ED8C(0, self->mTevKAlphaSel[0] != 0xFF ? (GXTevKAlphaSel)self->mTevKAlphaSel[0] : GX_TEV_KASEL_1);
     for (int i = 0; i < 4; i++) {
         fn_8005ECBC(i, self->mTevKColor[i]);
     }

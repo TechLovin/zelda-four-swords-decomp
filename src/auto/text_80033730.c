@@ -96,7 +96,7 @@ typedef struct JASTrack {
     /* 0x244 */ u8 unk_0x244[0xC];
 } JASTrack; /* size: 0x250 */
 
-static inline JASTrack* JASTrack_getChild(JASTrack* track, u32 index) {
+static inline JASTrack* JASTrack_getChild(JASTrack* track, int index) {
     return track->mChildren[index];
 }
 
@@ -258,7 +258,10 @@ void fn_80033778(void* unused, JASTrack* track, u32 index, u32 value) {
 }
 
 s32 fn_80033984(void* unused, JASTrack* track, u32 index) {
+    JASTrack* child;
     u32 value;
+    u16 mask;
+    u32 i;
 
     if (index < 0x40) {
         return fn_800331CC(track->mRegisters, index);
@@ -284,18 +287,16 @@ s32 fn_80033984(void* unused, JASTrack* track, u32 index) {
     case 0x4F:
         value = track->mPort.mValues[index - 0x40];
         break;
-    case 0x60: {
-        u16 mask = 1;
-        s32 i;
-
+    case 0x60:
+        mask = 1;
         for (i = 0; i < 16; i++) {
-            if (track->mChildren[i] != NULL && track->mChildren[i]->unk_0x240 == 1) {
+            child = track->mChildren[i];
+            if (child != NULL && child->unk_0x240 == 1) {
                 value |= mask;
             }
             mask <<= 1;
         }
         break;
-    }
     case 0x61:
         value = JASTrack_getLoopCount(track);
         break;

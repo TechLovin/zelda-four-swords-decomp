@@ -3131,25 +3131,6 @@ void fn_800EF008(s16 x, s16 y, s16 z, Mtx dst) {
     dst[0][3] = dst[1][3] = dst[2][3] = 0.0f;
 }
 
-/* JGeometry's TRotation3::setXDir, setYDir and setZDir */
-static inline void Mtx_setXDir(Mtx mtx, f32 x, f32 y, f32 z) {
-    mtx[0][0] = x;
-    mtx[1][0] = y;
-    mtx[2][0] = z;
-}
-
-static inline void Mtx_setYDir(Mtx mtx, f32 x, f32 y, f32 z) {
-    mtx[0][1] = x;
-    mtx[1][1] = y;
-    mtx[2][1] = z;
-}
-
-static inline void Mtx_setZDir(Mtx mtx, f32 x, f32 y, f32 z) {
-    mtx[0][2] = x;
-    mtx[1][2] = y;
-    mtx[2][2] = z;
-}
-
 void fn_800EF0A4(const Mtx src, Mtx dst) {
     TVec3f scale;
     TVec3f trans;

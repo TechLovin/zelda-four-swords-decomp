@@ -61,3 +61,90 @@ UnkClass_8011921C* fn_8011921C(void); /* returns a lazily constructed singleton 
 UnkActor_8011CF48** fn_8011871C(UnkClass_8011921C* self, UnkActor_8011CF48** first, u32 id);
 s32 fn_801CD950(f32* value, f32 target, f32 step);
 void fn_8030C7C4(void* arg0, const Vec2f* center, f32 width); /* sets the camera's view */
+
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
+void fn_8011CF48(UnkActor_8011CF48* self) {
+    switch (self->mState) {
+    case 0:
+    case 9:
+        break;
+    case 2: {
+        Vec2f center;
+
+        if (self->mCenter.y - (self->unk_0x24.y - lbl_8053C864) >= lbl_8053C868) {
+            fn_801CD950(&self->mSpeed, lbl_8053C86C, lbl_8053C870);
+        } else {
+            fn_801CD950(&self->mSpeed, lbl_8053C874, lbl_8053C878);
+        }
+        fn_801CD950(&self->mCenter.y, self->unk_0x24.y - lbl_8053C864, self->mSpeed);
+        center.x = self->mCenter.x;
+        center.y = self->mCenter.y;
+        center.y = self->mCenter.y;
+        fn_8030C7C4(lbl_8053AB10->unk_0x24, &center, self->mViewWidth);
+        break;
+    }
+    case 1:
+    case 3:
+    case 4:
+    case 5: {
+        Vec2f center;
+
+        center.x = self->mCenter.x;
+        center.y = self->mCenter.y;
+        fn_8030C7C4(lbl_8053AB10->unk_0x24, &center, self->mViewWidth);
+        break;
+    }
+    case 6: {
+        Vec2f center;
+
+        if (fn_8011921C()->unk_0x8 >= lbl_80464BBC[6] + 20) {
+            f32 remaining = lbl_80464BBC[7] - 75 - fn_8011921C()->unk_0x8;
+
+            if (remaining < lbl_80539D44[0]) {
+                self->mCenter.y = self->unk_0x24.y;
+            } else {
+                self->mCenter.y += lbl_8053C87C / remaining * (self->unk_0x24.y - self->mCenter.y);
+            }
+        }
+        center.x = self->mCenter.x;
+        center.y = self->mCenter.y;
+        center.y = self->mCenter.y;
+        fn_8030C7C4(lbl_8053AB10->unk_0x24, &center, self->mViewWidth);
+        break;
+    }
+    case 7: {
+        Vec2f center;
+
+        center.x = self->mCenter.x;
+        center.y = self->mCenter.y;
+        center.y = self->mCenter.y;
+        fn_8030C7C4(lbl_8053AB10->unk_0x24, &center, self->mViewWidth);
+        break;
+    }
+    case 8: {
+        Vec3f zero;
+        Vec2f center;
+        const Vec3f* target;
+        UnkClass_8011921C* manager = fn_8011921C();
+        UnkActor_8011CF48** it = fn_8011871C(manager, manager->mBegin, 'DMSW');
+
+        if (it == fn_8011921C()->mEnd) {
+            zero.x = lbl_8053C860;
+            zero.y = lbl_8053C860;
+            zero.z = lbl_8053C860;
+            target = &zero;
+        } else {
+            target = &(*it)->mPos;
+        }
+        fn_801CD950(&self->mCenter.y, lbl_8053C880 + target->y, lbl_8053C884);
+        center.x = self->mCenter.x;
+        center.y = self->mCenter.y;
+        fn_8030C7C4(lbl_8053AB10->unk_0x24, &center, self->mViewWidth);
+        break;
+    }
+    }
+}

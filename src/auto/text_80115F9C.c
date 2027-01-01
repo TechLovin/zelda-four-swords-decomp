@@ -103,6 +103,11 @@ static inline void* findActor(u32 type) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
+static inline void setStage(s32 index, s32 bit) {
+    lbl_80529DEC.unk_0x118 = index;
+    lbl_80529DEC.unk_0x11C = bit;
+}
+
 static inline int getFbWidth(JUTVideo* video) {
     return video->mRenderObj->fbWidth;
 }
@@ -134,10 +139,6 @@ extern "C" u8 fn_8038BD08(s32 player, s32 message, s32 layer, TVec3f pos, s32 ar
 
 #pragma cplusplus on
 extern "C" void fn_80115F9C(Actor* self, s32 state) {
-    s32 i;
-    s32 id;
-    void* actor;
-
     switch (state) {
         case 0:
         case 5:
@@ -154,7 +155,7 @@ extern "C" void fn_80115F9C(Actor* self, s32 state) {
             break;
         case 4:
             self->unk_0x03C.y = lbl_8053C6D0;
-            for (i = 0; i < 4; i++) {
+            for (s32 i = 0; i < 4; i++) {
                 fn_80230FD0(i, 0x10003);
             }
             break;
@@ -177,14 +178,14 @@ extern "C" void fn_80115F9C(Actor* self, s32 state) {
             self->unk_0x300 = lbl_8053C6D0;
             fn_801F0E34(self, 0x400BA, 0);
             break;
-        case 9:
+        case 9: {
             fn_80119998(fn_80119DD0(), 120, 0, 1, 0, 0, 70, 0);
-            id = fn_801F7A08(fn_801F856C(), 'SWEV');
-            actor = fn_801F666C(fn_801F856C(), id);
+            void* actor = findActor('SWEV');
             if (actor != NULL) {
                 fn_802B3A3C(actor);
             }
             break;
+        }
         case 10: {
             self->unk_0x11D = 1;
             TVec3f pos(getFbWidth(lbl_8053A980) / 2.0f, getEfbHeight(lbl_8053A980) / 2.0f - lbl_8053C6E4,
@@ -199,8 +200,8 @@ extern "C" void fn_80115F9C(Actor* self, s32 state) {
         case 11:
             lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x71 |= 1;
             lbl_80529DEC.unk_0x118 = 0;
-            lbl_80529DEC.unk_0x11C = 0;
             lbl_80529DEC.unk_0x237 = 6;
+            lbl_80529DEC.unk_0x11C = 0;
             fn_80136798(lbl_8053AAF8, 6, 0);
             break;
     }

@@ -47,15 +47,15 @@ extern void* fn_80021A6C(JSUPtrList* self, s16 flag);
 // This is the static initialiser of the THP player (text_804283D4.c): that file's .bss comes first,
 // its objects are declared there.
 u8 lbl_8052A540[0x199C] __attribute__((aligned(32)));
-static DestructorChain lbl_8052BEDC;
-static DestructorChain lbl_8052BEE8;
-static DestructorChain lbl_8052BEF4;
-static DestructorChain lbl_8052BF00;
-static DestructorChain lbl_8052BF0C;
-static DestructorChain lbl_8052BF18;
-static DestructorChain lbl_8052BF24;
-static DestructorChain lbl_8052BF30;
-static DestructorChain lbl_8052BF3C;
+DestructorChain lbl_8052BEDC;
+DestructorChain lbl_8052BEE8;
+DestructorChain lbl_8052BEF4;
+DestructorChain lbl_8052BF00;
+DestructorChain lbl_8052BF0C;
+DestructorChain lbl_8052BF18;
+DestructorChain lbl_8052BF24;
+DestructorChain lbl_8052BF30;
+DestructorChain lbl_8052BF3C;
 
 extern JSUPtrList lbl_804B21AC;
 extern JSUPtrList lbl_804B21BC;

@@ -5610,7 +5610,7 @@ HandlerTable* fn_800CCC54(HandlerTable* self, s16 shouldDelete) {
 extern "C" void fn_800CCCB0(J3DModelLoader* self, const J3DVertexBlock* block) {
     J3DVertexData& vertexData = *J3DModelData_getVertexData(self->mpModelData);
 
-    vertexData.mVtxAttrFmtList = (GXVtxAttrFmtList*)fn_800CE204((u8*)block, block->mVtxAttrFmtListOffset);
+    vertexData.mVtxAttrFmtList = (GXVtxAttrFmtList*)fn_800CE1EC(block, block->mVtxAttrFmtListOffset);
     vertexData.mVtxPosArray = fn_800CE1EC(block, block->mVtxPosArrayOffset);
     vertexData.mVtxNrmArray = fn_800CE1EC(block, block->mVtxNrmArrayOffset);
     vertexData.mVtxNBTArray = fn_800CE1EC(block, block->mVtxNBTArrayOffset);
@@ -5728,12 +5728,17 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
 #pragma cplusplus on
 extern "C" void fn_800CD3EC(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
     J3DMaterialFactory_v21 factory;
+    JUTNameTab* nameTab;
 
     fn_800DFEFC(&factory, block);
     self->mpMaterialTable->mMaterialNum = block->mMaterialNum;
     self->mpMaterialTable->mUniqueMatNum = fn_800E00DC(&factory);
     if (block->mpNameTable != 0) {
-        self->mpMaterialTable->mMaterialName = J3DMaterialBlock_newNameTab(block);
+        nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
+        if (nameTab != 0) {
+            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, (u32)block->mpNameTable));
+        }
+        self->mpMaterialTable->mMaterialName = nameTab;
     } else {
         self->mpMaterialTable->mMaterialName = 0;
     }
@@ -6162,25 +6167,25 @@ extern "C" J3DShape* fn_800CE4EC(J3DShapeFactory* self, s32 shapeNo, u32 flags, 
 
 #pragma cplusplus on
 extern "C" J3DShapeMtx* fn_800CE6A0(const J3DShapeFactory* self, u32 flags, s32 shapeNo, s32 mtxGroupNo) {
-    J3DShapeMtx* shapeMtx = 0;
     const J3DShapeInitData& initData = self->mpShapeInitData[self->mpIndexTable[shapeNo]];
-    const J3DShapeMtxInitData* mtxInitData = &self->mpMtxInitData[initData.mMtxInitDataIndex] + mtxGroupNo;
+    const J3DShapeMtxInitData& mtxInitData = (&self->mpMtxInitData[initData.mMtxInitDataIndex])[mtxGroupNo];
+    J3DShapeMtx* shapeMtx = 0;
 
     switch (flags & 0x10) {
         case 0x10:
             switch (initData.mShapeMtxType) {
                 case 0:
-                    shapeMtx = new J3DShapeMtxConcatView(mtxInitData->mUseMtxIndex);
+                    shapeMtx = new J3DShapeMtxConcatView(mtxInitData.mUseMtxIndex);
                     break;
                 case 1:
-                    shapeMtx = new J3DShapeMtxBBoardConcatView(mtxInitData->mUseMtxIndex);
+                    shapeMtx = new J3DShapeMtxBBoardConcatView(mtxInitData.mUseMtxIndex);
                     break;
                 case 2:
-                    shapeMtx = new J3DShapeMtxYBBoardConcatView(mtxInitData->mUseMtxIndex);
+                    shapeMtx = new J3DShapeMtxYBBoardConcatView(mtxInitData.mUseMtxIndex);
                     break;
                 case 3:
-                    shapeMtx = new J3DShapeMtxMultiConcatView(mtxInitData->mUseMtxIndex, mtxInitData->mUseMtxNum,
-                                                              &self->mpMtxTable[mtxInitData->mFirstUseMtxIndex]);
+                    shapeMtx = new J3DShapeMtxMultiConcatView(mtxInitData.mUseMtxIndex, mtxInitData.mUseMtxNum,
+                                                              self->mpMtxTable + mtxInitData.mFirstUseMtxIndex);
                     break;
             }
             break;
@@ -6190,11 +6195,11 @@ extern "C" J3DShapeMtx* fn_800CE6A0(const J3DShapeFactory* self, u32 flags, s32 
                 case 0:
                 case 1:
                 case 2:
-                    shapeMtx = new J3DShapeMtx(mtxInitData->mUseMtxIndex);
+                    shapeMtx = new J3DShapeMtx(mtxInitData.mUseMtxIndex);
                     break;
                 case 3:
-                    shapeMtx = new J3DShapeMtxMulti(mtxInitData->mUseMtxIndex, mtxInitData->mUseMtxNum,
-                                                    &self->mpMtxTable[mtxInitData->mFirstUseMtxIndex]);
+                    shapeMtx = new J3DShapeMtxMulti(mtxInitData.mUseMtxIndex, mtxInitData.mUseMtxNum,
+                                                    self->mpMtxTable + mtxInitData.mFirstUseMtxIndex);
                     break;
             }
             break;

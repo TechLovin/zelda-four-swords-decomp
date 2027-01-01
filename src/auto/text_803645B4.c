@@ -61,7 +61,9 @@ u8 fn_801F2618(UnkWalker* self, Vec3f* normal, s32 arg2);
 UnkActorManager* fn_801F856C(void);
 
 static inline s32 atan2Angle(f32 y, f32 x) {
-    return fn_80093340(lbl_80534C00, y, x) * lbl_80542B50;
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+
+    return radians * lbl_80542B50;
 }
 
 static inline void Vec3f_copy(Vec3f* self, const Vec3f* other) {
@@ -76,4 +78,90 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
 
 static inline UnkActor* getActor(s32 index) {
     return fn_801F856C()->mActors[index];
+}
+
+void fn_803645B4(UnkWalker* self) {
+    Vec3f pos;
+    UnkActor* actor;
+    s32 count;
+    s32 i;
+    u16 angle;
+
+    if (self->mTimer != 0 && self->mIsWalking == 0) {
+        return;
+    }
+
+    if (self->mIsWalking == 0) {
+        if (self->mTargetIndex >= 0) {
+            actor = getActor(self->mTargetIndex);
+            if (actor != NULL) {
+                actor->unk_0x11C = 0;
+            }
+        }
+
+        count = fn_801F856C()->mCount;
+        for (i = 0; i < count; i++) {
+            actor = fn_801F856C()->mActors[i];
+            if (actor != NULL && actor->mName == 'RUPY') {
+                Vec3f_copy(&pos, &actor->mPos);
+                pos.y += lbl_80542BBC;
+                if (lbl_80542B0C == pos.z && fn_80047204(&self->mPos, &pos) < lbl_80542B58 &&
+                    fn_80047204(&self->mPos, &pos) > lbl_80542BC0) {
+                    self->mIsWalking = 1;
+                    self->mVelocity.x = (pos.x - self->mPos.x) / lbl_80542B28;
+                    self->mVelocity.y = (pos.y - self->mPos.y) / lbl_80542B28;
+                    self->mTargetIndex = i;
+                    self->mFrame = 0;
+                    self->mFrameIndex = 0;
+                    self->mFrameTimer = 3;
+
+                    angle = atan2Angle(self->mVelocity.y, self->mVelocity.x);
+                    if (angle >= 0x2000 && angle < 0x6000) {
+                        self->mDirection = 0;
+                    } else if (angle >= 0x6000 && angle < 0xA000) {
+                        self->mDirection = 2;
+                    } else if (angle >= 0xA000 && angle < 0xE000) {
+                        self->mDirection = 1;
+                    } else {
+                        self->mDirection = 3;
+                    }
+                    self->mAnim = lbl_80474B58[self->mDirection];
+                    self->mTimer = 60;
+                    return;
+                }
+            }
+        }
+    } else {
+        Vec3f_add(&self->mPos, &self->mVelocity);
+        fn_801F2618(self, NULL, 0);
+
+        actor = getActor(self->mTargetIndex);
+        if (actor == NULL) {
+            self->mTargetIndex = -1;
+            self->mIsWalking = 0;
+            self->mFrame = 0;
+            self->mFrameIndex = 0;
+            return;
+        }
+
+        if (self->mFrameTimer == 0) {
+            self->mFrame++;
+            if (self->mFrame >= 8) {
+                self->mFrame = 0;
+            }
+            self->mFrameTimer = lbl_80474B68[self->mFrame];
+        }
+
+        Vec3f_copy(&pos, &actor->mPos);
+        pos.y += lbl_80542BBC;
+        if (fn_80047204(&self->mPos, &pos) < lbl_80542BBC) {
+            self->mIsWalking = 0;
+            self->mTimer = 30;
+            self->mFrame = 0;
+        } else if (self->mTimer == 0) {
+            self->mIsWalking = 0;
+            self->mTimer = 10;
+            self->mFrame = 0;
+        }
+    }
 }

@@ -54,6 +54,12 @@ static inline s32 getDataSize(u8* src) {
     return lbl_8053AAF8->unk_0xA4->getResSize(src);
 }
 
+/* Two 4-bit pixels */
+struct UnkPixelPair {
+    u8 high : 4;
+    u8 low : 4;
+};
+
 static inline u8* expandData(UnkStruct_802F9714* self, u8* src) {
     if (fn_8007E5F0(src) != 0) {
         fn_8007E2DC(src, self->mExpandBuffer, 0x8000, 0);
@@ -63,3 +69,29 @@ static inline u8* expandData(UnkStruct_802F9714* self, u8* src) {
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_802F9714(UnkStruct_802F9714* self, u8* src, s32 offset, s32 index, s32 dstOffset, u32 size) {
+    s32 end;
+
+    if (size == 0) {
+        s32 dataSize = getDataSize(src);
+        if (dataSize < 0) {
+            end = 0x8000;
+        } else {
+            end = dataSize;
+        }
+    } else {
+        end = size;
+    }
+
+    u8* dst = self->unk_0x88[index] + dstOffset;
+    const u8* data = expandData(self, src) + offset;
+    for (u32 i = 0; i < (u32)end; i++) {
+        u8 value = data[i];
+        u8 low = value & 0xF;
+        u8 high = (value >> 4) & 0xF;
+        dst[i] = high | (low << 4);
+    }
+    DCFlushRange(dst, end);
+}
+#pragma cplusplus reset

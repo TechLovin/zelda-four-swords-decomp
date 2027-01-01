@@ -82,8 +82,18 @@ static inline f32 invSqrt(f32 x) {
     return x;
 }
 
-/* The original is C++: this is a virtual call, which C function pointers don't reproduce. */
-#pragma cplusplus on
+static inline void Vec2f_scale(Vec2f* self, f32 scale) {
+    self->x *= scale;
+    self->y *= scale;
+}
+
+static inline void Vec2f_normalize(Vec2f* self) {
+    f32 lengthSq = self->x * self->x + self->y * self->y;
+
+    if (!(lengthSq <= FLT_TOLERANCE)) {
+        Vec2f_scale(self, invSqrt(lengthSq));
+    }
+}
 
 class UnkActor_802075D8 {
 public:
@@ -155,10 +165,7 @@ static inline void UnkTarget_setVelocityXY(UnkTarget_802075D8* self, f32 x, f32 
 #pragma cplusplus on
 extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
     u8 allDone;
-    s32 rupeeId;
-    s32 player;
     s32 i;
-    UnkTarget_802075D8* actor;
     Vec3f velocity;
     Vec3f pos;
 
@@ -171,6 +178,11 @@ extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
     }
 
     if (self->unk_0x2A8 != 0 && (self->unk_0x2A9 & (1 << index))) {
+        UnkTarget_802075D8* actor;
+        s32 rupeeId;
+        s32 layer;
+        s32 player;
+
         Vec3f_copy(&pos, &self->mPos);
         actor = fn_801F666C(fn_801F856C(), self->unk_0x2B0[index].unk_0x0);
         if (actor != NULL) {
@@ -180,28 +192,31 @@ extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
         }
         rupeeId = fn_801CB434(self->mLayer, &pos, 1);
         player = self->unk_0x2B0[index].unk_0x8;
-        if (player >= 0 && player < 4 && isPlayerOnLayer(player, self->mLayer) &&
-            self->unkVirtual_0x4C(self->mLayer, &pos)) {
-            UnkTarget_802075D8* rupee = getActor(rupeeId);
+        if (player >= 0 && player < 4) {
+            layer = self->mLayer;
+            if (layer == fn_8023DE58(player) && self->unkVirtual_0x4C(self->mLayer, &pos)) {
+                UnkTarget_802075D8* rupee = fn_801F666C(fn_801F856C(), rupeeId);
 
-            if (rupee != NULL) {
-                Vec2f delta;
-                f32 lengthSq;
+                if (rupee != NULL) {
+                    f32 lengthSq;
+                    f32 dx;
+                    f32 dy;
 
-                delta.y = fn_8023E724(player)->y - pos.y;
-                delta.x = fn_8023E724(player)->x - pos.x;
-                lengthSq = delta.x * delta.x + delta.y * delta.y;
-                if (!(lengthSq <= FLT_TOLERANCE)) {
-                    lengthSq = invSqrt(lengthSq);
-                    delta.x *= lengthSq;
-                    delta.y *= lengthSq;
+                    dy = fn_8023E724(player)->y - pos.y;
+                    dx = fn_8023E724(player)->x - pos.x;
+                    lengthSq = lengthSquared(dx, dy);
+                    if (!(lengthSq <= FLT_TOLERANCE)) {
+                        lengthSq = invSqrt(lengthSq);
+                        dx *= lengthSq;
+                        dy *= lengthSq;
+                    }
+                    dx *= lbl_8053F8DC;
+                    dy *= lbl_8053F8DC;
+                    velocity.x = dx;
+                    velocity.y = dy;
+                    velocity.z = rupee->mVelocity.z;
+                    Vec3f_copy(&rupee->mVelocity, &velocity);
                 }
-                delta.x *= lbl_8053F8DC;
-                delta.y *= lbl_8053F8DC;
-                velocity.x = delta.x;
-                velocity.y = delta.y;
-                velocity.z = rupee->mVelocity.z;
-                Vec3f_copy(&rupee->mVelocity, &velocity);
             }
         }
     }

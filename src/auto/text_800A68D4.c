@@ -1324,6 +1324,18 @@ typedef struct J2DAnmVtxColorFull {
     /* 0x38 */ u8* mAValues;
 } J2DAnmVtxColorFull;
 
+typedef struct J2DAnmVtxColorKey {
+    /* 0x00 */ J2DAnmBase base;
+    /* 0x10 */ u16 mAnmTableNum[2];
+    /* 0x14 */ void* mVtxColorIndexData[2];
+    /* 0x1C */ u16* mVtxColorIndexPointer[2];
+    /* 0x24 */ J2DAnmColorKeyTable* mAnmTable[2];
+    /* 0x2C */ s16* mRValues;
+    /* 0x30 */ s16* mGValues;
+    /* 0x34 */ s16* mBValues;
+    /* 0x38 */ s16* mAValues;
+} J2DAnmVtxColorKey;
+
 typedef struct J2DAnmVisibilityFullTable {
     /* 0x0 */ u16 mMaxFrame;
     /* 0x2 */ u16 mOffset;

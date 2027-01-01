@@ -3715,6 +3715,40 @@ void fn_8007061C(void) {
 
 }
 
+#pragma use_lmw_stmw on
+s32 fn_80070620(void* src, u32 size) {
+    u32 v;
+    u32 busyFlag;
+    BOOL level = OSDisableInterrupts();
+
+    do {
+        DBGReadStatus(&busyFlag);
+    } while (busyFlag & 2);
+
+    lbl_80539D48++;
+    v = (lbl_80539D48 & 1) ? 0x1000 : 0;
+
+    while (!fn_80070B9C(v | 0x1C000, src, (size + 3) & ~3)) {
+    }
+
+    do {
+        DBGReadStatus(&busyFlag);
+    } while (busyFlag & 2);
+
+    v = lbl_80539D48;
+    while (!DBGWriteMailbox((v << 16) | 0x1F000000 | size)) {
+    }
+
+    do {
+        while (!DBGReadStatus(&busyFlag)) {
+        }
+    } while (busyFlag & 2);
+
+    OSRestoreInterrupts(level);
+    return 0;
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_80070880(void* buffer, s32 count) {
     BOOL level = OSDisableInterrupts();
 
@@ -4041,6 +4075,9 @@ BOOL EXIDma(s32 chan, void* buf, s32 len, u32 type, EXICallback callback) {
     return TRUE;
 }
 
+#pragma dont_inline reset
+
+#pragma use_lmw_stmw on
 BOOL EXISync(s32 chan) {
     EXIControl* exi = &Ecb_804B97D8[chan];
     BOOL rc = FALSE;
@@ -4065,8 +4102,8 @@ BOOL EXISync(s32 chan) {
     }
     return rc;
 }
+#pragma use_lmw_stmw reset
 
-#pragma dont_inline reset
 
 BOOL __EXIProbe(s32 chan);
 u32 EXIClearInterrupts(s32 chan, BOOL exi, BOOL tc, BOOL ext) {

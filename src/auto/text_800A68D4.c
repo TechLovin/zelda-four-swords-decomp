@@ -5766,6 +5766,7 @@ extern "C" void fn_800B6128(J2DIndTexOrder* self, u8 indStage) {
 }
 
 #pragma cplusplus on
+#ifndef J2DPRINT_DECLARED
 /* See text_80097064.c */
 struct J2DPrint {
     void setFontSize(f32 sizeX, f32 sizeY) {
@@ -5780,6 +5781,7 @@ struct J2DPrint {
     /* 0x58 */ s16 mTabWidth;
     /* 0x5A */ u8 unk_0x5A;
 }; // size 0x5C
+#endif
 
 extern "C" {
 /* J2DPrint::J2DPrint(JUTFont*, f32, f32, TColor, TColor, TColor, TColor) */

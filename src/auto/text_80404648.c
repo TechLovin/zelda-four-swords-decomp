@@ -48,7 +48,8 @@ struct UnkStruct_8040B388 {
     /* 0x010 */ J2DPane* mScreen;
     /* 0x014 */ u8 unk_0x014[0x28 - 0x14];
     /* 0x028 */ UnkPaneAnm* mAreas[8][5];
-    /* 0x0C8 */ UnkPaneAnm* unk_0x0C8[8][3];
+    /* 0x0C8 */ UnkPaneAnm* unk_0x0C8[21];
+    /* 0x11C */ u8 unk_0x11C[0x128 - 0x11C];
     /* 0x128 */ UnkPaneAnm* unk_0x128[8 * 4]; /* 4 per index */
     /* 0x1A8 */ UnkPaneAnm* unk_0x1A8[8 * 3]; /* 3 per index */
     /* 0x208 */ UnkPaneAnm* unk_0x208[8]; /* by index */
@@ -82,13 +83,11 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 #pragma cplusplus on
 extern "C" void fn_80404648(UnkStruct_8040B388* self) {
     if (self->unk_0x38C & 0x10) {
-        for (s32 i = 0; i < 7; i++) {
-            for (s32 j = 0; j < 3; j++) {
-                self->unk_0x0C8[i][j]->unk_0x20 = 0;
-                self->unk_0x0C8[i][j]->unk_0x22 = 0;
-                self->unk_0x0C8[i][j]->unk_0x24 = 0;
-                self->unk_0x0C8[i][j]->unk_0x26 = 0;
-            }
+        for (s32 i = 0; i < 21; i++) {
+            self->unk_0x0C8[i]->unk_0x20 = 0;
+            self->unk_0x0C8[i]->unk_0x22 = 0;
+            self->unk_0x0C8[i]->unk_0x24 = 0;
+            self->unk_0x0C8[i]->unk_0x26 = 0;
         }
         for (s32 i = 0; i < 6; i++) {
             self->unk_0x228[i]->unk_0x22 = 0;

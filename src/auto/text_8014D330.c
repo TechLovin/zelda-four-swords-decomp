@@ -101,7 +101,7 @@ void fn_8014D330(UnkActor* self) {
     if (self->unk_0x298 != NULL) {
         JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
         fn_800EC240(manager, self->unk_0x298);
-        self->unk_0x298 = NULL;
+        self->unk_0x298 = 0;
     }
 
     fn_8013CC50(self->mLayer, &self->mPos, 0x59, 1, 1, NULL, NULL, 1, self->unk_0x27C);

@@ -752,11 +752,11 @@ public:
 
     /* The original compares mMinLOD twice and never mMaxLOD */
     bool operator==(const JUTTexture& other) const {
-        return other.mTexInfo == mTexInfo && other.mPalette == mPalette && other.mWrapS == mWrapS &&
-               other.mWrapT == mWrapT && other.mMinFilter == mMinFilter && other.mMagFilter == mMagFilter &&
-               other.mMinLOD == mMinLOD && other.mMinLOD == mMinLOD && other.mLODBias == mLODBias;
+        return mTexInfo == other.mTexInfo && mPalette == other.mPalette && mWrapS == other.mWrapS &&
+               mWrapT == other.mWrapT && mMinFilter == other.mMinFilter && mMagFilter == other.mMagFilter &&
+               mMinLOD == other.mMinLOD && mMinLOD == other.mMinLOD && mLODBias == other.mLODBias;
     }
-    bool operator!=(const JUTTexture& other) const { return !operator==(other); }
+    bool operator!=(const JUTTexture& other) const { return !(other == *this); }
 
     /* 0x00 */ u8 unk_0x00[0x20];
     /* 0x20 */ const ResTIMG* mTexInfo;
@@ -3378,8 +3378,19 @@ extern "C" void fn_800A01A4(J2DWindow* self) {
         return;
     }
     self->unk_0x145[0] = 0;
-    if (*self->mFrameTexture[0] != *self->mFrameTexture[1]) {
-        self->unk_0x145[0] |= 1;
+    {
+        const JUTTexture* other = self->mFrameTexture[1];
+        bool same = false;
+        if (other->mTexInfo == self->mFrameTexture[0]->mTexInfo && other->mPalette == self->mFrameTexture[0]->mPalette &&
+            other->mWrapS == self->mFrameTexture[0]->mWrapS && other->mWrapT == self->mFrameTexture[0]->mWrapT &&
+            other->mMinFilter == self->mFrameTexture[0]->mMinFilter && other->mMagFilter == self->mFrameTexture[0]->mMagFilter &&
+            other->mMinLOD == self->mFrameTexture[0]->mMinLOD && other->mMinLOD == self->mFrameTexture[0]->mMinLOD &&
+            other->mLODBias == self->mFrameTexture[0]->mLODBias) {
+            same = true;
+        }
+        if (!same) {
+            self->unk_0x145[0] |= 1;
+        }
     }
     if (*self->mFrameTexture[1] != *self->mFrameTexture[3]) {
         self->unk_0x145[0] |= 2;
@@ -3843,8 +3854,8 @@ extern "C" void fn_800A302C(J2DWindowEx* self, f32 x, f32 y, f32 width, f32 heig
                 if (parent != 0 && self->mInfluencedAlpha) {
                     alpha = (alpha * parent->mColorAlpha) / 0xFF;
                 }
-                u32 rgba = 0xFFFFFF00;
-                rgba = (rgba & 0xFFFFFF00) | alpha;
+                s32 rgba = 0xFFFFFF00;
+                rgba |= alpha & 0xFF;
                 color = JUTColor(rgba);
             }
         } else if (parent != 0 && self->mInfluencedAlpha && load) {

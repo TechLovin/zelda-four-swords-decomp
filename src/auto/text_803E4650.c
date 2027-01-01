@@ -90,3 +90,55 @@ void fn_80440EE8(UnkClass_80440C6C* self);
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803E4650(UnkStruct_803E4650* self) {
+    const u64* barTags = lbl_80477970.unk_0x9C0;
+    const u64* cursorTags = lbl_80477970.unk_0x9E0;
+    const u64* cursorTags2 = lbl_80477970.unk_0xA00;
+
+    for (s32 i = 0; i < 4; i++) {
+        f32 ratio;
+
+        if (self->mAlphaFrame[i] < 30) {
+            ratio = (f32)(self->mAlphaFrame[i] * self->mAlphaFrame[i]) / lbl_805436B4;
+        } else {
+            s32 alphaFrame = self->mAlphaFrame[i] - 30;
+            ratio = lbl_80543668 - (f32)(alphaFrame * alphaFrame) / lbl_805436B4;
+        }
+
+        if (i <= self->unk_0x1BC) {
+            if (self->unk_0x1C0[i] < 4) {
+                self->mScreen->search(barTags[i])->setAlpha(lbl_805436B8 * ratio);
+            }
+            if (self->unk_0x1C0[i] == 3) {
+                self->mScreen->search(cursorTags[i])->setAlpha(ratio * self->mCursorAlpha);
+                self->mScreen->search(cursorTags2[i])->setAlpha(ratio * self->mCursorAlpha);
+            }
+        }
+
+        if (self->mState != 12) {
+            f32 x;
+            f32 offset;
+            s32 frame;
+            s32 moveFrame;
+
+            moveFrame = self->mMoveFrame[i];
+            frame = 10 - moveFrame;
+            if (moveFrame < 5) {
+                frame = moveFrame;
+            }
+            offset = lbl_805436BC * (f32)(frame * frame) / lbl_805436C0;
+
+            x = fn_80095FB4(self->mScreen->search(cursorTags[i]))->x0;
+            self->mScreen->search(cursorTags[i])->move(x, self->unk_0x1B0 + offset);
+            if (self->unk_0x1C0[i] >= 3) {
+                fn_80402E08(self->unk_0x068[i], lbl_80543664, offset);
+            }
+        }
+    }
+
+    fn_8009D340(self->mScreen, lbl_80543664, lbl_80543664, lbl_8053AB10->mGrafContext);
+    fn_80440EE8(lbl_8053AED8);
+}
+#pragma cplusplus reset

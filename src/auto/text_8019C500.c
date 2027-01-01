@@ -69,14 +69,52 @@ typedef struct UnkArrow_8019C500 {
     /* 0x26C */ s32 unk_0x26C;
 } UnkArrow_8019C500;
 
-extern u8 lbl_804A2944[]; /* vtable */
+/* 'LIMT' actor */
+typedef struct UnkLimit_8019C500 {
+    /* 0x000 */ u8 unk_0x000[0x24C];
+    /* 0x24C */ s32 unk_0x24C;
+    /* 0x250 */ s32 unk_0x250;
+    /* 0x254 */ f32 unk_0x254;
+} UnkLimit_8019C500;
+
+typedef struct JPABaseEmitter {
+    /* 0x00 */ u8 unk_0x00[0xBC];
+    /* 0xBC */ u8 mGlobalPrmColor[3];
+} JPABaseEmitter;
+
+extern const u8 lbl_804A28C4[6][3]; /* effect colors */
+extern u8 lbl_804A2944[];           /* vtable */
 extern s32 lbl_8053A100;
 extern void* lbl_8053AAF8;
 extern u8 lbl_8053AB98;
+extern s32 lbl_8053AB9C;
+extern s32 lbl_8053ABA0;
+extern s32 lbl_8053ABA4;
 extern u8 lbl_8053ABA8;
+extern void* lbl_8053AF80;
 extern const f32 lbl_8053E370; /* 1.0f */
+extern const f32 lbl_8053E380; /* 255.0f */
 extern const f32 lbl_8053E388; /* 0.0f */
+extern const f32 lbl_8053E3E8; /* -28.0f */
 extern const f32 lbl_8053E3EC; /* 32.0f */
+extern const f32 lbl_8053E434; /* -8.0f */
+extern const f32 lbl_8053E438; /* 8.0f */
+extern const f32 lbl_8053E43C; /* 148.0f */
+
+s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
+void fn_80458F9C(void* self, u32 fadeCount);
+
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
+static inline void JPABaseEmitter_setGlobalPrmColor(JPABaseEmitter* emitter, u8 r, u8 g, u8 b) {
+    emitter->mGlobalPrmColor[0] = r;
+    emitter->mGlobalPrmColor[1] = g;
+    emitter->mGlobalPrmColor[2] = b;
+}
 
 void dtor_80084580(void* ptr);
 void fn_800EC240(JPAEmitterManager* self, void* emitter); /* JPAEmitterManager::forceDeleteEmitter */

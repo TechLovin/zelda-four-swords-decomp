@@ -85,22 +85,25 @@ BOOL fn_803B9120(s32 arg0) {
 UnkStruct_803B9160* fn_803B9160(UnkStruct_803B9160* self) {
     s32 i;
     s32 j;
+    s32 k;
 
     self->vtable = lbl_804AFB3C;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < 4 * 8; i += 8) {
         for (j = 0; j < 8; j++) {
+            self->unk_0x04.unk_0x00[i + j] = 0;
+            self->unk_0x94.unk_0x00[i + j] = 0;
         }
     }
-    for (i = 0; i < 8; i++) {
-        self->unk_0x04.unk_0x20[i] = 0;
-        self->unk_0x94.unk_0x20[i] = 0;
-        self->unk_0x04.unk_0x29[i] = 0;
-        self->unk_0x94.unk_0x29[i] = 0;
-        self->unk_0x04.unk_0x31[i] = 0;
-        self->unk_0x94.unk_0x31[i] = 0;
-        self->unk_0x04.unk_0x39[i] = 0;
-        self->unk_0x94.unk_0x39[i] = 0;
-        self->unk_0x6C[i] = self->unk_0x4C[i] = lbl_80476548[i];
+    for (k = 0; k < 8; k++) {
+        self->unk_0x04.unk_0x20[k] = 0;
+        self->unk_0x94.unk_0x20[k] = 0;
+        self->unk_0x04.unk_0x29[k] = 0;
+        self->unk_0x94.unk_0x29[k] = 0;
+        self->unk_0x04.unk_0x31[k] = 0;
+        self->unk_0x94.unk_0x31[k] = 0;
+        self->unk_0x04.unk_0x39[k] = 0;
+        self->unk_0x94.unk_0x39[k] = 0;
+        self->unk_0x6C[k] = self->unk_0x4C[k] = lbl_80476548[k];
     }
     self->unk_0x04.unk_0x41 = 0;
     self->unk_0x94.unk_0x41 = 0;

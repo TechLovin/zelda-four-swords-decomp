@@ -346,8 +346,6 @@ void fn_8019C8A4(UnkStruct_8019C500* self) {
     }
 }
 
-#ifndef FN_8019CD9C_DEFINED
 void fn_8019CD9C(s32 arg0) {
     fn_8013670C(lbl_8053AAF8, arg0);
 }
-#endif

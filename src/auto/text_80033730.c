@@ -996,7 +996,8 @@ static inline s32 JASSeqParser_parseCommand(JASSeqParser* self, JASTrack* track,
         info = &lbl_80492460[JASSeqReader_readByte(&track->mReader)];
     }
 
-    types = info->mArgTypes | regTypes;
+    types = info->mArgTypes;
+    types |= regTypes;
     for (i = 0; i < info->mArgCount; i++) {
         u32 value = 0;
         switch (types & 3) {

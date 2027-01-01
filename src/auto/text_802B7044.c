@@ -71,10 +71,11 @@ struct JPABaseEmitter {
     }
 
     void setGlobalTranslation(const Vec3f& pos) {
-        f32 x = pos.x;
-        f32 y = pos.y;
-        f32 z = pos.z;
+        f32 z, y, x;
 
+        x = pos.x;
+        y = pos.y;
+        z = pos.z;
         mGlobalTranslation[0] = x;
         mGlobalTranslation[1] = y;
         mGlobalTranslation[2] = z;

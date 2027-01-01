@@ -2,7 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+#pragma cplusplus on
 #pragma exceptions on
+
+extern "C" s32 fn_8022F340(s32 index);
+extern "C" void fn_803068D0(struct UnkPacket_802F53F4* packet);
 
 #define SPRITE_COUNT 19
 #define SPRITE_X_HIDDEN 0x180

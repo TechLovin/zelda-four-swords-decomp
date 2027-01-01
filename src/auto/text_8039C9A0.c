@@ -81,7 +81,9 @@ static inline f32 getLineSpacing(UnkStruct_8039A510* self, s32 line) {
 }
 
 static inline s32 getCenterOffset(f32 boxWidth, f32 lineWidth) {
-    return (boxWidth - lineWidth) * lbl_805431E4 + lbl_805431E4;
+    f32 space = boxWidth - lineWidth;
+
+    return space * lbl_805431E4 + lbl_805431E4;
 }
 
 static inline s32 getLineOffset(UnkStruct_8039D0DC* self, s32 line) {

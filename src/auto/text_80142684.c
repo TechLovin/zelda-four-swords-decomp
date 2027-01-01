@@ -141,6 +141,19 @@ static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[2][2] = z;
 }
 
+/* sets the 3x3 part to a scale along x */
+static inline void Mtx_setScaleX(Mtx mtx, f32 x) {
+    mtx[0][0] = x;
+    mtx[0][1] = lbl_8053CF34;
+    mtx[0][2] = lbl_8053CF34;
+    mtx[1][0] = lbl_8053CF34;
+    mtx[1][1] = lbl_8053CF30;
+    mtx[1][2] = lbl_8053CF34;
+    mtx[2][0] = lbl_8053CF34;
+    mtx[2][1] = lbl_8053CF34;
+    mtx[2][2] = lbl_8053CF30;
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -178,4 +191,41 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 
 static inline void drawShadow(s32 layer, Vec3f* pos, GXColor color, f32 size) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, layer, pos, color, size);
+}
+
+extern "C" void fn_80142684(UnkActor_80142684* self) {
+    if ((self->unk_0x254 != 0 || self->mType < 4 || self->mType > 7 || self->unkVirtual_0x34()) && self->mType != 8) {
+        if (self->unk_0x230 == 1 || self->unk_0x230 == 0) {
+            UnkDrawParams params;
+            Mtx mtx;
+            GXColor color;
+
+            UnkDrawParams_init(&params);
+            color.r = 0;
+            color.g = 0;
+            color.b = 0;
+            color.a = 0x80;
+            drawShadow(self->mLayer, &self->mPos, color, lbl_8053CF28);
+
+            params.mPaletteMap.unk_0x10.rgba.a = self->mAlpha;
+            params.unk_0x30 = 9;
+            if (self->mType == 3 || self->mType == 7) {
+                s32 index = self->mFrame;
+                f32 scaleX = lbl_8053CF2C;
+                void* texture;
+
+                if (index > 5) {
+                    scaleX = lbl_8053CF30;
+                    index -= 6;
+                }
+                Mtx_setScale(mtx, scaleX, lbl_8053CF30, lbl_8053CF30);
+                Mtx_clearTranslation(mtx);
+                params.mMtx = &mtx;
+                texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_8049F318[index]);
+                fn_801EFD34(self, texture, &params, 7, lbl_8053CF34, lbl_8053CF38, lbl_8053CF34);
+            } else {
+                fn_801F06F0(self, lbl_80465B50, self->mFrame + 0x84, lbl_8053CF30, lbl_8053CF30, &params, 7);
+            }
+        }
+    }
 }

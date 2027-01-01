@@ -1133,9 +1133,9 @@ extern "C" JKRCompArchive* fn_8007D368(JKRCompArchive* self, s16 shouldDelete) {
 
 /* JKRCompArchive::fetchResource */
 extern "C" void* fn_8007DA34(JKRCompArchive* self, SDIFileEntry* fileEntry, u32* resourceSize) {
+    s32 compression = JKRConvertAttrToCompressionType(fileEntry->typeFlagsAndNameOffset >> 24);
     u32 localSize;
     u32 fileSize = fileEntry->dataSize;
-    s32 compression = JKRConvertAttrToCompressionType(fileEntry->typeFlagsAndNameOffset >> 24);
 
     if (resourceSize == 0) {
         resourceSize = &localSize;
@@ -1149,9 +1149,10 @@ extern "C" void* fn_8007DA34(JKRCompArchive* self, SDIFileEntry* fileEntry, u32*
             *resourceSize = fileSize;
         } else if (flags & 0x20) {
             void* buffer;
+            u32 size = fn_8007A9A8(fileEntry->dataOffset + self->mAramPart->getAddress() - self->mSizeOfMemPart,
+                                   fileSize, self->mArchive.mHeap, compression, &buffer);
 
-            *resourceSize = fn_8007A9A8(fileEntry->dataOffset + self->mAramPart->getAddress() - self->mSizeOfMemPart,
-                                        fileSize, self->mArchive.mHeap, compression, &buffer);
+            *resourceSize = size;
             fileEntry->data = buffer;
             if (compression == 2) {
                 ((JKRArchiveBase*)self)->setExpandSize(fileEntry, *resourceSize);
@@ -1170,7 +1171,7 @@ extern "C" void* fn_8007DA34(JKRCompArchive* self, SDIFileEntry* fileEntry, u32*
             }
         }
     } else if (resourceSize != 0) {
-        *resourceSize = fileSize;
+        *resourceSize = fileEntry->dataSize;
     }
     return fileEntry->data;
 }
@@ -1312,6 +1313,11 @@ void fn_8007E2DC(u8* src, u8* dst, u32 srcLength, u32 dstLength) {
         fn_8007E50C(src, dst, srcLength, dstLength);
     }
 }
+
+/* Reads a big-endian word */
+#define READ_U32_BE(ptr, offset)                                                                                       \
+    (((u32)(ptr)[(offset)] << 24) | ((u32)(ptr)[(offset) + 1] << 16) | ((u32)(ptr)[(offset) + 2] << 8) |               \
+     (u32)(ptr)[(offset) + 3])
 
 void fn_8007E50C(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
     s32 copyCount;

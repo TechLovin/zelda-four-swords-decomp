@@ -103,29 +103,13 @@ void fn_8009D340(J2DPane* self, f32 x, f32 y, const J2DGrafContext* grafContext)
 void fn_8013B490(UnkStruct_8053AB10* self);
 }
 
-static inline u32 setColorAlpha(u32 color, u8 alpha) {
-    return (color & 0xFFFFFF00) | alpha;
-}
-
-/* adds the next character to the text and its shadow, fading in until it's due */
-static inline void addFadingCharacter(UnkStruct_80394690* self, char* text, char* shadowText, s32 timer,
-                                      s16 interval) {
-    char colorTag[30];
-
-    text[self->unk_0x170] = '\0';
-    shadowText[self->unk_0x170] = '\0';
-
-    if (timer > interval) {
+/* alpha of the next character, which fades in until it's due */
+static inline int getFadeAlpha(int wait, int interval) {
+    int timer = wait;
+    if (wait > interval) {
         timer = 0;
     }
-    u8 alpha = lbl_805431EC * (interval - timer) / interval;
-
-    fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, setColorAlpha(self->unk_0x154, alpha));
-    fn_8006D950(text, colorTag);
-    fn_8006D950(text, self->unk_0x3AB);
-    fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, setColorAlpha(self->unk_0x158, alpha));
-    fn_8006D950(shadowText, colorTag);
-    fn_8006D950(shadowText, self->unk_0x3AB);
+    return lbl_805431EC * (interval - timer) / interval;
 }
 #pragma cplusplus reset
 
@@ -150,23 +134,20 @@ extern "C" void fn_80394690(UnkStruct_80394690* self) {
             char colorTag[30];
             s32 wait = self->unk_0x010->unk_0x4C;
             s16 interval = lbl_8050DB0C.unk_0x4C;
-            s32 timer;
 
             text[self->unk_0x170] = '\0';
             shadowText[self->unk_0x170] = '\0';
 
+            int timer = wait;
             if (wait > interval) {
                 timer = 0;
-            } else {
-                timer = wait;
             }
-            s32 fade = lbl_805431EC * (interval - timer) / interval;
-            u8 alpha = fade;
+            int alpha = lbl_805431EC * (interval - timer) / interval;
 
-            fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, (self->unk_0x154 & 0xFFFFFF00) | alpha);
+            fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, (self->unk_0x154 & 0xFFFFFF00) | (u8)alpha);
             fn_8006D950(text, colorTag);
             fn_8006D950(text, self->unk_0x3AB);
-            fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, (self->unk_0x158 & 0xFFFFFF00) | alpha);
+            fn_8006B414(colorTag, sizeof(colorTag), lbl_80475DC8, (self->unk_0x158 & 0xFFFFFF00) | (u8)alpha);
             fn_8006D950(shadowText, colorTag);
             fn_8006D950(shadowText, self->unk_0x3AB);
         }

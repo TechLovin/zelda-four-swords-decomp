@@ -35,7 +35,12 @@ extern const f32 lbl_805428A8; /* 0.01f */
 extern const f32 lbl_805428AC; /* 15.0f */
 extern const f32 lbl_805428C8; /* 33.0f */
 
+#pragma cplusplus on
+
+extern "C" {
 s32 fn_8022CAF8(s32 player); /* mode of a player */
+void fn_8035AA54(UnkActor_8035A860* self);
+}
 
 static inline f32 fabsf(f32 x) {
     return __fabsf(x);

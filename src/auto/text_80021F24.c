@@ -67,6 +67,7 @@ struct JAITransition {
 }; // size 0xC
 
 struct JAISoundFader {
+    f32 getIntensity() const { return mIntensity; }
     bool isOut() const { return mTransition.mRemainingSteps == 0 && mIntensity < 0.01f; }
 
     /* 0x0 */ f32 mIntensity;

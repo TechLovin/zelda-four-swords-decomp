@@ -89,11 +89,17 @@ static inline f32 sqrtFast(f32 x) {
     return x * (lbl_80542824 * guess * (lbl_8054282C - x * (guess * guess)));
 }
 
+static inline f32 lengthSqXY(f32 x, f32 y) {
+    return x * x + y * y;
+}
+
 static inline f32 distanceToCenter(const Vec3f* pos, const UnkActor* actor) {
     f32 left = actor->mRect.left;
     f32 top = actor->mRect.top;
     f32 right = actor->mRect.right;
     f32 bottom = actor->mRect.bottom;
+    f32 centerX;
+    f32 centerY;
     f32 dx;
     f32 dy;
 
@@ -101,9 +107,11 @@ static inline f32 distanceToCenter(const Vec3f* pos, const UnkActor* actor) {
     top += actor->mPos.y;
     right += actor->mPos.x;
     bottom += actor->mPos.y;
-    dx = pos->x - (lbl_80542824 * (left - right) + right);
-    dy = pos->y - (lbl_80542824 * (top - bottom) + bottom);
-    return sqrtFast(dx * dx + dy * dy);
+    centerX = lbl_80542824 * (left - right) + right;
+    centerY = lbl_80542824 * (top - bottom) + bottom;
+    dx = pos->x - centerX;
+    dy = pos->y - centerY;
+    return sqrtFast(lengthSqXY(dx, dy));
 }
 
 void fn_8035793C(UnkActor* self) {

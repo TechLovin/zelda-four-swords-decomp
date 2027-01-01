@@ -89,22 +89,33 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderObj->efbHeight;
 }
 
-static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
-    self->x = x;
-    self->y = y;
-    self->z = z;
-}
+#pragma cplusplus on
 
-static inline void Vec3f_copy(Vec3f* self, const Vec3f* other) {
-    self->x = other->x;
-    self->y = other->y;
-    self->z = other->z;
-}
+class TVec3f {
+public:
+    TVec3f(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+    TVec3f(const TVec3f& other) {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+    }
+    void mul(const TVec3f& other) {
+        __vec2x32float__ xy = *(__vec2x32float__*)&x * *(const __vec2x32float__*)&other.x;
+        f32 newZ = z * other.z;
+        *(__vec2x32float__*)&x = xy;
+        z = newZ;
+    }
 
-static inline void Vec3f_mul(Vec3f* self, const Vec3f* other) {
-    *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x * *(const __vec2x32float__*)&other->x;
-    self->z *= other->z;
-}
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+#pragma cplusplus reset
 
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
@@ -115,4 +126,80 @@ static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
 static inline void GXTexCoord2f32(f32 s, f32 t) {
     GXWGFifo.f32 = s;
     GXWGFifo.f32 = t;
+}
+
+void fn_8016B4D4(UnkStruct_8016B4D4* self) {
+    if ((self->unk_0x1CC != 0 && self->unk_0x110 != NULL) || (self->unk_0x1CD != 0 && self->unk_0x118 != NULL)) {
+        Vec3f backCenter;
+        Vec3f frontCenter;
+        Vec3f backHalf;
+        Vec3f frontHalf;
+        Vec3f backCenterScale;
+        Vec3f backHalfScale;
+        Vec3f frontCenterScale;
+        Vec3f frontHalfScale;
+        f32 width;
+        f32 height;
+        f32 scroll;
+        f32 zoom;
+        f32 scaleY;
+        f32 scaleX;
+
+        width = getFbWidth(lbl_8053A980);
+        height = getEfbHeight(lbl_8053A980);
+        scroll = (1.0f / 4096.0f) * (self->unk_0x1C0 & 0xFFF);
+        scaleX = 0.125f / lbl_8053AB10->unk_0x20->unk_0x2380;
+        scaleY = 0.125f / lbl_8053AB10->unk_0x20->unk_0x2384;
+        zoom = 1.0f / lbl_8053AB10->unk_0x24->unk_0x858;
+        Vec3f_set(&backHalf, zoom * (0.5f * (scaleX * getFbWidth(lbl_8053A980))),
+                  zoom * (0.5f * (scaleY * getEfbHeight(lbl_8053A980))), 0.0f);
+        Vec3f_set(&backCenter, -lbl_8053AB10->unk_0x24->mViewMtx[0][3] * scaleX,
+                  -lbl_8053AB10->unk_0x24->mViewMtx[1][3] * scaleY, 0.0f);
+        frontCenter = backCenter;
+        frontHalf = backHalf;
+
+        Vec3f_set(&backCenterScale, 1.0f, 3.0f, 1.0f);
+        Vec3f_mul(&backCenter, &backCenterScale);
+        Vec3f_set(&backHalfScale, 1.0f, 3.0f, 1.0f);
+        Vec3f_mul(&backHalf, &backHalfScale);
+        Vec3f_set(&frontCenterScale, 1.0f, 0.75f, 1.0f);
+        Vec3f_mul(&frontCenter, &frontCenterScale);
+        Vec3f_set(&frontHalfScale, 1.0f, 1.5f, 1.0f);
+        Vec3f_mul(&frontHalf, &frontHalfScale);
+        backCenter.x -= scroll;
+
+        fn_8013B460(lbl_8053AB10);
+        fn_8013B1E8(lbl_8053AB10);
+        fn_8005F538(0, 3, 0);
+
+        if (self->unk_0x1CC != 0) {
+            fn_80092984(self->unk_0x114, 0);
+        } else {
+            fn_80092984(self->unk_0x11C, 0);
+        }
+        fn_8005C24C(0x80, 0, 4);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(backCenter.x - backHalf.x, backCenter.y - backHalf.y);
+        GXPosition3f32(width, 0.0f, 0.0f);
+        GXTexCoord2f32(backCenter.x + backHalf.x, backCenter.y - backHalf.y);
+        GXPosition3f32(width, height, 0.0f);
+        GXTexCoord2f32(backCenter.x + backHalf.x, backCenter.y + backHalf.y);
+        GXPosition3f32(0.0f, height, 0.0f);
+        GXTexCoord2f32(backCenter.x - backHalf.x, backCenter.y + backHalf.y);
+
+        if (self->unk_0x1CC != 0) {
+            fn_80092984(self->unk_0x110, 0);
+        } else {
+            fn_80092984(self->unk_0x118, 0);
+        }
+        fn_8005C24C(0x80, 0, 4);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(frontCenter.x - frontHalf.x, frontCenter.y - frontHalf.y);
+        GXPosition3f32(width, 0.0f, 0.0f);
+        GXTexCoord2f32(frontCenter.x + frontHalf.x, frontCenter.y - frontHalf.y);
+        GXPosition3f32(width, height, 0.0f);
+        GXTexCoord2f32(frontCenter.x + frontHalf.x, frontCenter.y + frontHalf.y);
+        GXPosition3f32(0.0f, height, 0.0f);
+        GXTexCoord2f32(frontCenter.x - frontHalf.x, frontCenter.y + frontHalf.y);
+    }
 }

@@ -156,7 +156,8 @@ typedef struct JUTGamePadLongPress {
     /* 0x14 */ u32 mPattern;
     /* 0x18 */ u32 mMaskPattern;
     /* 0x1C */ u32 mThreshold;
-    /* 0x20 */ u8 unk_0x20[0x28];
+    /* 0x20 */ u8 mHeld[4];      /* the pattern is being held since mHoldStart */
+    /* 0x28 */ s64 mHoldStart[4];
     /* 0x48 */ u8 unk_0x48[4];
     /* 0x4C */ LongPressCallback mCallback;
     /* 0x50 */ void* mCallbackArg;

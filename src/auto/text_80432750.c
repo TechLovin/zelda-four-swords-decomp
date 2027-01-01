@@ -51,6 +51,11 @@ class J2DGrafContext;
 
 /* A layout pane and its movement (see fn_80402E08) and scaling (see fn_80402CE0). */
 struct UnkPane {
+    f32 getCenterX() const { return mCenterX; }
+    f32 getCenterY() const { return mCenterY; }
+    f32 getWidth() const { return mWidth; }
+    f32 getHeight() const { return mHeight; }
+
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ J2DPane* mPane;
     /* 0x08 */ f32 mX;
@@ -98,5 +103,65 @@ void fn_8009D340(J2DScreen* screen, f32 x, f32 y, const J2DGrafContext* grafCont
 void fn_8013B490(UnkStruct_8053AB10* self);
 void fn_80402CE0(UnkPane* self, f32 scaleX, f32 scaleY);
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80432750(UnkStruct_80432750* self, bool arg1, f32 x, f32 y, f32 width, f32 height) {
+    fn_8013B490(lbl_8053AB10);
+
+    if (self->unk_0xA4 == 0) {
+        f32 scaleX = width / self->unk_0x18[2]->mWidth;
+        f32 scaleY = height / self->unk_0x18[2]->mHeight;
+        f32 posX = x + width * lbl_80543BB8 -
+                   (self->unk_0x18[2]->mCenterX + fn_80095FB4(self->unk_0x04->search('Ndata01'))->x1);
+        f32 posY = y + height * lbl_80543BB8 -
+                   (self->unk_0x18[2]->mCenterY + fn_80095FB4(self->unk_0x04->search('Ndata01'))->y1);
+
+        for (s32 i = 0; i < 4; i++) {
+            fn_80402E08(self->unk_0x18[i], posX, posY);
+            fn_80402CE0(self->unk_0x18[i], scaleX, scaleY);
+        }
+
+        if (arg1 && lbl_80543BBC == scaleX) {
+            if (self->unk_0x9E == 1 || self->unk_0x9E == 2 || self->unk_0x9E == 3) {
+                self->unk_0xA2 = 1;
+            } else {
+                self->unk_0xA2 = 0;
+            }
+
+            if (self->unk_0xA2 == self->unk_0xA3) {
+                self->unk_0x34->mPane->show();
+                if (self->unk_0xA2 == 1) {
+                    posY += lbl_80543BC0;
+                }
+                fn_80402E08(self->unk_0x34, posX, posY);
+            } else {
+                self->unk_0x34->mPane->hide();
+                self->unk_0xA3 = self->unk_0xA2;
+            }
+        } else {
+            self->unk_0x34->mPane->hide();
+            if (lbl_80543BBC != scaleX && self->unk_0xAC == 1) {
+                self->unk_0xAC = 0;
+            }
+        }
+
+        fn_8009D340(self->unk_0x04, lbl_80543BA8, lbl_80543BA8, lbl_8053AB10->mGrafContext);
+    } else {
+        f32 scaleX = width / self->unk_0x28[1]->mWidth;
+        f32 scaleY = height / self->unk_0x28[1]->mHeight;
+        f32 posX = x + width * lbl_80543BB8 -
+                   (self->unk_0x28[1]->mCenterX + fn_80095FB4(self->unk_0x08->search('Ndata01'))->x1);
+        f32 posY = y + height * lbl_80543BB8 -
+                   (self->unk_0x28[1]->mCenterY + fn_80095FB4(self->unk_0x08->search('Ndata01'))->y1);
+
+        for (s32 i = 0; i < 3; i++) {
+            fn_80402E08(self->unk_0x28[i], posX, posY);
+            fn_80402CE0(self->unk_0x28[i], scaleX, scaleY);
+        }
+
+        fn_8009D340(self->unk_0x08, lbl_80543BA8, lbl_80543BA8, lbl_8053AB10->mGrafContext);
+    }
 }
 #pragma cplusplus reset

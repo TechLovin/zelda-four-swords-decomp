@@ -74,7 +74,8 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_8053F8D4 * guess * (lbl_8053F8D8 - x * (guess * guess));
+    x = lbl_8053F8D4 * guess * (lbl_8053F8D8 - x * (guess * guess));
+    return x;
 }
 
 /* The original is C++: this is a virtual call, which C function pointers don't reproduce. */
@@ -142,7 +143,12 @@ static inline void UnkTarget_setVelocityXY(UnkTarget_802075D8* self, f32 x, f32 
 #pragma cplusplus on
 extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
     u8 allDone;
+    s32 rupeeId;
+    s32 player;
     s32 i;
+    UnkTarget_802075D8* actor;
+    Vec3f velocity;
+    Vec3f pos;
 
     self->unk_0x2B0[index].unk_0x20 = TRUE;
     allDone = TRUE;
@@ -153,11 +159,6 @@ extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
     }
 
     if (self->unk_0x2A8 != 0 && (self->unk_0x2A9 & (1 << index))) {
-        Vec3f pos;
-        UnkTarget_802075D8* actor;
-        s32 rupeeId;
-        s32 player;
-
         Vec3f_copy(&pos, &self->mPos);
         actor = fn_801F666C(fn_801F856C(), self->unk_0x2B0[index].unk_0x0);
         if (actor != NULL) {
@@ -169,9 +170,8 @@ extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
         player = self->unk_0x2B0[index].unk_0x8;
         if (player >= 0 && player < 4 && isPlayerOnLayer(player, self->mLayer) &&
             self->unkVirtual_0x4C(self->mLayer, &pos)) {
-            UnkTarget_802075D8* rupee = fn_801F666C(fn_801F856C(), rupeeId);
-
-            if (rupee != NULL) {
+            actor = fn_801F666C(fn_801F856C(), rupeeId);
+            if (actor != NULL) {
                 Vec2f delta;
                 f32 lengthSq;
 
@@ -185,7 +185,10 @@ extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
                 }
                 delta.x *= lbl_8053F8DC;
                 delta.y *= lbl_8053F8DC;
-                UnkTarget_setVelocityXY(rupee, delta.x, delta.y);
+                velocity.x = delta.x;
+                velocity.y = delta.y;
+                velocity.z = actor->mVelocity.z;
+                Vec3f_copy(&actor->mVelocity, &velocity);
             }
         }
     }

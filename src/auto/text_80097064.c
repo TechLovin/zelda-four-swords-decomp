@@ -597,6 +597,8 @@ struct TBox2 : public TBox<TVec2> {
 
     f32 getWidth() const { return f.x - i.x; }
     f32 getHeight() const { return f.y - i.y; }
+
+    bool isValid() const { return f.isAbove(i); }
 };
 
 typedef f32 Mtx[3][4];
@@ -2711,10 +2713,10 @@ extern "C" void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 h
         lbl_8053A9AC = true;
     }
     u16 lineOffsets[256 + 1]; // one per line and the 0xFFFF terminator
+    u16* offset;
     TVec2 size;
     f32 textHeight = fn_8009B3AC(self, (const u8*)string, length, (int)width, lineOffsets, &size, alpha, false);
-    f32 scale = self->mFontSizeY / self->mFont->getCellHeight();
-    f32 ascent = scale * self->mFont->getAscent();
+    f32 ascent = self->mFontSizeY / self->mFont->getCellHeight() * self->mFont->getAscent();
     textHeight += ascent;
     switch (vBinding) {
         case 2:
@@ -2726,7 +2728,7 @@ extern "C" void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 h
             y += (int)(height - textHeight - 0.5f) / 2;
             break;
     }
-    for (u16* offset = lineOffsets; *offset != 0xFFFF; offset++) {
+    for (offset = lineOffsets; *offset != 0xFFFF; offset++) {
         switch (hBinding) {
             case 2:
                 *offset = 0;
@@ -2735,7 +2737,7 @@ extern "C" void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 h
                 *offset = width - *offset;
                 break;
             case 0:
-                *offset = (width - *offset) * 0.5f;
+                *offset = (width - *offset) / 2.0f;
                 break;
         }
     }

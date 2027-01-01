@@ -5220,7 +5220,7 @@ void* fn_80077894(void* self, s16 flag) {
 #pragma auto_inline off /* TControl, a separate file, calls it */
 extern "C" void fn_800778DC(TProcessor* self) {
     self->mCurrent = 0;
-    self->mStackSize = 0;
+    self->clearStack();
     self->mOnEnd = fn_80077E68;
     self->do_reset(0);
     self->unkVirtual_0x0C();

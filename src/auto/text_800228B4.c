@@ -48,7 +48,8 @@ typedef struct JAISeq {
 typedef struct JAISe {
     /* 0x000 */ u8 unk_0x0[0x10];
     /* 0x010 */ JAISound mSound;
-    /* 0x0B0 */ u8 unk_0xB0[0x268];
+    /* 0x0B0 */ u32 mPriority;
+    /* 0x0B4 */ u8 unk_0xB4[0x264];
     /* 0x318 */ JAISeqData mSeqData;
 } JAISe;
 

@@ -82,12 +82,12 @@ static inline void Mtx_setRotationScale(Mtx mtx, f32 x, f32 y, f32 z, f32 scale)
     f32 sinX, sinY, sinZ;
     f32 cosX, cosY, cosZ;
 
-    sinX = sinf(x);
-    sinY = sinf(y);
-    sinZ = sinf(z);
-    cosX = cosf(x);
-    cosY = cosf(y);
-    cosZ = cosf(z);
+    sinX = (f32)fn_8007023C(x);
+    sinY = (f32)fn_8007023C(y);
+    sinZ = (f32)fn_8007023C(z);
+    cosX = (f32)fn_8006FCD4(x);
+    cosY = (f32)fn_8006FCD4(y);
+    cosZ = (f32)fn_8006FCD4(z);
     sinXsinY = sinX * sinY;
     cosXsinZ = cosX * sinZ;
     cosXcosZ = cosX * cosZ;
@@ -159,7 +159,7 @@ void fn_8028AB7C(UnkActor_8028AB7C* self) {
     UnkDrawParams_init(&params);
     params.unk_0x1D = -1;
     Mtx_setRotationScale(mtx, lbl_805404C0, lbl_805404C4 * (lbl_805404C8 * (lbl_805404CC - self->mScale)), lbl_805404C0, self->mScale);
-    mtx[0][3] = mtx[1][3] = mtx[2][3] = 0.0f;
+    Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
     params.mMtx = &mtx;
     fn_801F06F0(self, lbl_8046C10C, self->unk_0x25C + 0x129, lbl_805404CC, lbl_805404CC, &params, -1);
 }

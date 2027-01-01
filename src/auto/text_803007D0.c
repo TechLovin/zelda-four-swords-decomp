@@ -132,6 +132,14 @@ static inline void initPort(UnkStruct_804DB798* self, s32 port, UnkGbaProgram* p
     self->unk_0xDE = 0;
     fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
 }
+
+static inline void startPort(UnkStruct_804DB798* self, OSThread* thread, u8* stacks, s32 port, UnkGbaProgram* program,
+                             s32 programSize) {
+    initPort(self, port, program, programSize);
+    // the stack grows down from its end
+    fn_8004581C(thread, fn_80300E1C, self, stacks + (port + 1) * 0x1000, 0x1000, 8, 0);
+    fn_80045D44(thread);
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -150,8 +158,9 @@ extern "C" void fn_803007D0(void) {
 
     for (i = 0; i < 4; i++) {
         initPort(&lbl_804DB798[i], i, lbl_8053ACBC, lbl_8053ACC0);
-        fn_8004581C(&lbl_804D6B38[i], fn_80300E1C, &lbl_804DB798[i], lbl_804D7798[i] + sizeof(lbl_804D7798[i]),
-                    sizeof(lbl_804D7798[i]), 8, 0);
+        // the stack grows down from its end
+        fn_8004581C(&lbl_804D6B38[i], fn_80300E1C, &lbl_804DB798[i], lbl_804D7798[0] + (i * 0x1000 + 0x1000),
+                    sizeof(lbl_804D7798[0]), 8, 0);
         fn_80045D44(&lbl_804D6B38[i]);
     }
 }

@@ -88,8 +88,8 @@ static inline BOOL isState15Or16(s32 state) {
 }
 
 // The first of the three actors that still exists.
-static inline UnkActor* findTarget(UnkActor* self) {
-    UnkActor* actor = 0;
+static inline void* findTarget(UnkActor* self) {
+    void* actor = 0;
     s32 id = self->unk_0x2AC;
 
     if (id >= 0) {
@@ -113,24 +113,23 @@ static inline UnkActor* findTarget(UnkActor* self) {
 void fn_801E1AB4(UnkActor* self, u8 arg1) {
     Vec3f pos;
     s32 params;
-    u8 spawn = FALSE;
+    bool spawn = false;
 
     if (arg1) {
         pos.set(self->mPos);
         params = 2;
-        spawn = TRUE;
+        spawn = true;
     } else {
-        UnkActor* target = findTarget(self);
-        s32 state;
+        UnkActor* target = (UnkActor*)findTarget(self);
 
         pos.set(target->mPos);
         params = target->mParams;
-        state = target->unk_0x230;
-        if (state == 0 || state == 15 || state == 16 || state == 1 || state == 2 || state == 9 || state == 13) {
+        if (target->unk_0x230 == 0 || target->unk_0x230 == 15 || target->unk_0x230 == 16 || target->unk_0x230 == 1 ||
+            target->unk_0x230 == 2 || target->unk_0x230 == 9 || target->unk_0x230 == 13) {
             fn_801F3668(target);
         }
         if (!target->unk_0x11C) {
-            spawn = TRUE;
+            spawn = true;
         }
     }
 
@@ -138,12 +137,10 @@ void fn_801E1AB4(UnkActor* self, u8 arg1) {
         self->unk_0x230 &= ~0x8000;
         self->mChildId = fn_801F9484(fn_801F856C(), 'RUPY', self->mLayer, &pos, (params & 0xFFFF) | 0x10000, -1, -1);
         if (self->mChildId >= 0) {
-            UnkActor* child;
-
             if (!arg1 && self->unk_0x2B0 >= 0) {
                 self->unk_0x230 |= 0x8000;
             }
-            child = fn_801F666C(fn_801F856C(), self->mChildId);
+            UnkActor* child = (UnkActor*)fn_801F666C(fn_801F856C(), self->mChildId);
             if (child != 0) {
                 child->unk_0x194 = 1;
                 self->unk_0x2C0 = fn_8032D564(child, (u8)child->mParams);

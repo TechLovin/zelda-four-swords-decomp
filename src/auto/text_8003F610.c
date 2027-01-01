@@ -804,7 +804,12 @@ static inline s32 cntlzd(u64 bit) {
     return 32 + __cntlzw(lo);
 }
 
-static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, u32 xfbMode, u16 dispPosY, u32* tfbb, u32* bfbb) {
+typedef enum {
+    VI_XFBMODE_SF = 0,
+    VI_XFBMODE_DF = 1
+} VIXFBMode;
+
+static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, VIXFBMode xfbMode, u16 dispPosY, u32* tfbb, u32* bfbb) {
     u32 bytesPerLine;
     u32 xoffInWords;
     u32 tmp;
@@ -5582,6 +5587,102 @@ void __DVDInitWA(void) {
     __DVDLowSetWAType(0, 0);
     OSInitAlarm();
 }
+
+#pragma use_lmw_stmw on
+void __DVDInterruptHandler(s16 interrupt, OSContext* context) {
+    u32 cause = 0;
+    u32 reg;
+    u32 intr;
+    u32 mask;
+    DVDLowCallback cb;
+    OSContext exceptionContext;
+
+    if (lbl_8053A4E0) {
+        lbl_8053A4D0 = __OSGetSystemTime();
+        lbl_80539C30 = FALSE;
+        lbl_804B58C8 = lbl_804B58D4;
+        if (StopAtNextInt_8053A4A0 == TRUE) {
+            cause |= 8;
+        }
+    }
+
+    lbl_8053A4E0 = FALSE;
+    StopAtNextInt_8053A4A0 = FALSE;
+
+    reg = __DIRegs[0];
+    mask = reg & 0x2A;
+    intr = (reg & 0x54) & (mask << 1);
+
+    if (intr & 0x40) {
+        cause |= 8;
+    }
+    if (intr & 0x10) {
+        cause |= 1;
+    }
+    if (intr & 4) {
+        cause |= 2;
+    }
+
+    if (cause != 0) {
+        ResetOccurred_8053A4B8 = FALSE;
+        fn_8004061C(&AlarmForTimeout_804B5878);
+    }
+
+    __DIRegs[0] = intr | mask;
+
+    if (ResetOccurred_8053A4B8 && __OSGetSystemTime() - LastResetEnd_8053A4B0 < OSMillisecondsToTicks(200)) {
+        reg = __DIRegs[1];
+        mask = reg & 2;
+        intr = (reg & 4) & (mask << 1);
+        if (intr & 4) {
+            if (lbl_8053A4AC) {
+                lbl_8053A4AC(4);
+            }
+            lbl_8053A4AC = NULL;
+        }
+        __DIRegs[1] = __DIRegs[1];
+    } else if (WaitingCoverClose_8053A4BC) {
+        reg = __DIRegs[1];
+        mask = reg & 2;
+        intr = (reg & 4) & (mask << 1);
+        if (intr & 4) {
+            cause |= 4;
+        }
+        __DIRegs[1] = intr | mask;
+        WaitingCoverClose_8053A4BC = FALSE;
+    } else {
+        __DIRegs[1] = 0;
+    }
+
+    if ((cause & 8) && !lbl_8053A4C0) {
+        cause &= ~8;
+    }
+
+    if (cause & 1) {
+        if (ProcessNextCommand()) {
+            return;
+        }
+    } else {
+        CommandList_804B5810[0].cmd = -1;
+        NextCommandNumber_8053A4E4 = 0;
+    }
+
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
+
+    if (cause != 0) {
+        cb = Callback_8053A4A8;
+        Callback_8053A4A8 = NULL;
+        if (cb) {
+            cb(cause);
+        }
+        lbl_8053A4C0 = FALSE;
+    }
+
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
+}
+#pragma use_lmw_stmw reset
 
 void fn_80047578(void) {
     s32 n = NextCommandNumber_8053A4E4;

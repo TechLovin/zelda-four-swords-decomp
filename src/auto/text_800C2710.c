@@ -2850,7 +2850,7 @@ extern "C" s32 fn_800C29B4(J3DModel* self, J3DModelData* modelData, u32 flags) {
         self->mMatPacket = J3DMatPacket_newArray(modelData->mMaterialTable.mMaterialNum);
     }
 
-    u16 materialNum = modelData->mMaterialTable.mMaterialNum;
+    u16 materialNum = modelData->getMaterialNum();
     for (u16 i = 0; i < materialNum; i++) {
         J3DMaterial* material = modelData->getMaterialNodePointer(i);
         J3DMatPacket* matPacket = &self->mMatPacket[i];

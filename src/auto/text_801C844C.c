@@ -100,8 +100,12 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053EEC8;
 }
 
-static inline u8 RingIndex_getIndex(RingIndex* self) {
-    return self->index;
+/* Entry idx (0xFF: the current one). */
+static inline u8 RingIndex_getIndex(RingIndex* self, u8 idx = 0xFF) {
+    if (idx == 0xFF) {
+        return self->index;
+    }
+    return idx;
 }
 
 static inline void RingIndex_setIndex(RingIndex* self, u8 index) {

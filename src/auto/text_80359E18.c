@@ -151,35 +151,6 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scale)
     mtx[2][2] = scale * (cosX * cosY);
 }
 
-static inline void Mtx_setColumn(Mtx mtx, int column, f32 x, f32 y, f32 z) {
-    mtx[0][column] = x;
-    mtx[1][column] = y;
-    mtx[2][column] = z;
-}
-
-/* same, with a scale per axis */
-static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scaleX, f32 scaleY, f32 scaleZ) {
-    f32 sinX = lbl_8052EBC0[(u16)x >> 5].sin;
-    f32 sinY = lbl_8052EBC0[(u16)y >> 5].sin;
-    f32 sinZ = lbl_8052EBC0[(u16)z >> 5].sin;
-    f32 cosX = lbl_8052EBC0[(u16)x >> 5].cos;
-    f32 cosY = lbl_8052EBC0[(u16)y >> 5].cos;
-    f32 cosZ = lbl_8052EBC0[(u16)z >> 5].cos;
-    f32 cosXcosZ;
-    f32 sinXsinY;
-    f32 cosXsinZ;
-
-    sinXsinY = sinX * sinY;
-    cosXcosZ = cosX * cosZ;
-    cosXsinZ = cosX * sinZ;
-
-    Mtx_setColumn(mtx, 0, scaleX * (cosY * cosZ), scaleX * (cosY * sinZ), scaleX * -sinY);
-    Mtx_setColumn(mtx, 1, scaleY * (sinXsinY * cosZ - cosXsinZ), scaleY * (sinXsinY * sinZ + cosXcosZ),
-                  scaleY * (sinX * cosY));
-    Mtx_setColumn(mtx, 2, scaleZ * (cosXcosZ * sinY + sinX * sinZ), scaleZ * (cosXsinZ * sinY - sinX * cosZ),
-                  scaleZ * (cosX * cosY));
-}
-
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 

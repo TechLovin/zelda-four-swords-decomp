@@ -3785,6 +3785,88 @@ extern "C" void fn_800C5568(const J3DAnmVtxColorFull* self, u8 tableNo, u16 idx,
         color->a = self->mColorA[table->mAOffset + frame];
     }
 }
+
+extern "C" void fn_800C5738(const J3DAnmVtxColorKey* self, u8 tableNo, u16 index, GXColor* color) {
+    J3DAnmColorKeyTable* info = &((J3DAnmColorKeyTable*)self->mAnmTable[tableNo])[index];
+    f32 value;
+
+    switch (info->mRInfo.mMaxFrame) {
+    case 0:
+        color->r = 0;
+        break;
+    case 1:
+        color->r = self->mColorR[info->mRInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mRInfo, &self->mColorR[info->mRInfo.mOffset], self->base.base.mFrame);
+        if (value <= 0.0f) {
+            color->r = 0;
+        } else if (value <= 255.0f) {
+            color->r = (u8)value;
+        } else {
+            color->r = 255;
+        }
+        break;
+    }
+
+    switch (info->mGInfo.mMaxFrame) {
+    case 0:
+        color->g = 0;
+        break;
+    case 1:
+        color->g = self->mColorG[info->mGInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mGInfo, &self->mColorG[info->mGInfo.mOffset], self->base.base.mFrame);
+        if (value <= 0.0f) {
+            color->g = 0;
+        } else if (value <= 255.0f) {
+            color->g = (u8)value;
+        } else {
+            color->g = 255;
+        }
+        break;
+    }
+
+    switch (info->mBInfo.mMaxFrame) {
+    case 0:
+        color->b = 0;
+        break;
+    case 1:
+        color->b = self->mColorB[info->mBInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mBInfo, &self->mColorB[info->mBInfo.mOffset], self->base.base.mFrame);
+        if (value <= 0.0f) {
+            color->b = 0;
+        } else if (value <= 255.0f) {
+            color->b = (u8)value;
+        } else {
+            color->b = 255;
+        }
+        break;
+    }
+
+    switch (info->mAInfo.mMaxFrame) {
+    case 0:
+        color->a = 0;
+        break;
+    case 1:
+        color->a = self->mColorA[info->mAInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mAInfo, &self->mColorA[info->mAInfo.mOffset], self->base.base.mFrame);
+        if (value <= 0.0f) {
+            color->a = 0;
+        } else if (value <= 255.0f) {
+            color->a = (u8)value;
+        } else {
+            color->a = 255;
+        }
+        break;
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -6081,6 +6163,7 @@ extern "C" J3DModelData* fn_800CC2E8(J3DModelLoader* self, const void* data, u32
     }
     self->mpModelData = modelData;
     fn_800DF700(self->mpModelData);
+
     self->mpModelData->mpRawData = data;
     self->mpModelData->getJointTree().mModelDataType = 0;
     self->mpMaterialTable = &self->mpModelData->mMaterialTable;
@@ -6184,7 +6267,7 @@ void fn_800CC6F8(void) {
 }
 
 #pragma cplusplus on
-extern "C" J3DModelData* fn_800CC6FC(J3DModelLoader* self, const JUTDataFileHeader* __restrict const file, u32 flags) {
+extern "C" J3DModelData* fn_800CC6FC(J3DModelLoader* self, const JUTDataFileHeader* file, u32 flags) {
     J3DModelData* modelData = (J3DModelData*)fn_80084370(0xE4); /* sizeof(J3DModelData) */
     if (modelData != 0) {
         modelData = fn_800DF718(modelData);
@@ -7811,6 +7894,54 @@ extern "C" void fn_800D1F20(void* tlut, u32 tmemAddr, u32 size) {
     GDWriteBPCmd(0xFEFFFF00);
     GDWriteBPCmd(0x0F000000);
 }
+
+#pragma auto_inline off /* J3DIndBlockFull, a separate file, calls it */
+extern "C" void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp) {
+    u32 reg0, reg1, reg2;
+    s32 m00, m01, m02;
+    s32 m10, m11, m12;
+    u32 id;
+
+    switch (mtxId) {
+        case 1: /* GX_ITM_0 */
+        case 2:
+        case 3:
+            id = mtxId - 1;
+            break;
+        case 5: /* GX_ITM_S0 */
+        case 6:
+        case 7:
+            id = mtxId - 5;
+            break;
+        case 9: /* GX_ITM_T0 */
+        case 10:
+        case 11:
+            id = mtxId - 9;
+            break;
+        case 4:
+        case 8:
+        default:
+            id = 0;
+            break;
+    }
+
+    m00 = (s32)(1024.0f * offsetMtx[0][0]) & 0x7FF;
+    m10 = (s32)(1024.0f * offsetMtx[1][0]) & 0x7FF;
+    m01 = (s32)(1024.0f * offsetMtx[0][1]) & 0x7FF;
+    m11 = (s32)(1024.0f * offsetMtx[1][1]) & 0x7FF;
+    m02 = (s32)(1024.0f * offsetMtx[0][2]) & 0x7FF;
+    m12 = (s32)(1024.0f * offsetMtx[1][2]) & 0x7FF;
+
+    GDOverflowCheck(15);
+    scaleExp += 17;
+    reg0 = m00 | m10 << 11 | (scaleExp & 3) << 22 | (id * 3 + 6) << 24;
+    reg1 = m01 | m11 << 11 | ((scaleExp >> 2) & 3) << 22 | (id * 3 + 7) << 24;
+    reg2 = m02 | m12 << 11 | ((scaleExp >> 4) & 3) << 22 | (id * 3 + 8) << 24;
+    GDWriteBPCmd(reg0);
+    GDWriteBPCmd(reg1);
+    GDWriteBPCmd(reg2);
+}
+#pragma auto_inline reset
 
 #pragma auto_inline off /* J3DIndBlockFull, a separate file, calls it */
 extern "C" void fn_800D24C0(s32 indStage, s32 scaleS0, s32 scaleT0, s32 scaleS1, s32 scaleT1) {

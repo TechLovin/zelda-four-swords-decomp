@@ -20,8 +20,11 @@ struct Vec3f {
     }
 
     void copy(const Vec3f& other) {
-        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
-        z = other.z;
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
+        f32 otherZ = other.z;
+
+        *(__vec2x32float__*)&x = xy;
+        z = otherZ;
     }
 
     void add(const Vec3f& other) {

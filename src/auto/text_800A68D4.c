@@ -3665,6 +3665,33 @@ extern "C" void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm) {
         }
     }
 }
+
+#pragma cplusplus on
+#pragma auto_inline off /* J2DPictureEx and J2DTextBoxEx, separate files, call it */
+extern "C" void fn_800AF8DC(J2DMaterial* self, J2DAnmTexPattern* anm) {
+    if (anm != NULL || self->mAnmPointer != NULL) {
+        if (self->mAnmPointer == NULL) {
+            self->mAnmPointer = new J2DMaterialAnmPointer();
+        }
+        self->mAnmPointer->mAnmTexPattern = anm;
+        for (s32 i = 0; i < 8; i++) {
+            self->mAnmPointer->mTexPatternIndex[i] = 0xFFFF;
+        }
+        if (anm != NULL) {
+            u16 materialNum = anm->mUpdateMaterialNum;
+            u16 index = self->mIndex;
+            J2DAnmTexPatternFullTable* table = anm->mAnmTable;
+            for (u16 i = 0; i < materialNum; i++) {
+                if (index == anm->mUpdateMaterialID[i]) {
+                    self->mAnmPointer->mTexPatternIndex[table[i].mTexNo] = i;
+                }
+            }
+        }
+    }
+}
+#pragma auto_inline reset
+#pragma cplusplus reset
+
 #pragma auto_inline reset
 #pragma cplusplus reset
 

@@ -185,6 +185,15 @@ static inline void UnkStruct_803CE370_resetPaneAlphas(UnkStruct_803CE370* self) 
     }
 }
 
+static inline void UnkStruct_803CE370_resetConfirmAlphas(UnkStruct_803CE370* self) {
+    for (s32 i = 0; i < 81; i++) {
+        fn_804023D0(self->unk_0x014[0], self->unk_0x004->search(lbl_80476618[i]), self->unk_0x132[i]);
+    }
+    for (s32 i = 0; i < 19; i++) {
+        fn_804023D0(self->unk_0x014[0], self->mScreen->search(lbl_804768A0[i]), self->unk_0x183[i]);
+    }
+}
+
 static inline void UnkStruct_803CE370_resetButtonAlphas(UnkStruct_803CE370* self, s32 button) {
     s32 i;
 
@@ -209,6 +218,88 @@ static inline void UnkStruct_803CE370_resetButtonAlphas(UnkStruct_803CE370* self
                 fn_804023D0(self->unk_0x024[button], self->mScreen->search(lbl_80476D68[i]), self->mButtonPaneAlpha[i]);
             }
             break;
+    }
+}
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void fn_803C5190(UnkStruct_803CE370* self) {
+    s16 outDelay = lbl_8050DB0C.unk_0x21C;
+    s16 outDuration = lbl_8050DB0C.unk_0x21E;
+    s16 buttonDuration = lbl_8050DB0C.unk_0x222;
+    s16 buttonDelay = lbl_8050DB0C.unk_0x220;
+    s16 buttonInterval = lbl_8050DB0C.unk_0x224;
+    s16 inDelay = lbl_8050DB0C.unk_0x226;
+    s16 inDuration = lbl_8050DB0C.unk_0x228;
+    s32 outEnd = outDelay + outDuration;
+    s32 end = buttonDelay + buttonDuration + buttonInterval;
+
+    if (inDelay < outEnd) {
+        inDelay = outEnd;
+    }
+    if (end < inDelay + inDuration) {
+        end = inDelay + inDuration;
+    }
+
+    self->unk_0x0D8++;
+    if (self->unk_0x0D8 > outDelay && self->unk_0x0D8 <= outEnd) {
+        if (self->unk_0x115 & (u8)(1 << self->unk_0x0A4)) {
+            fn_80402B10(self->unk_0x020, outDuration, 0, lbl_80543458, lbl_80543498);
+            fn_80402628(self->unk_0x020, outDuration, self->unk_0x020->mInitAlpha, 0);
+            UnkStruct_803CE370_resetPaneAlphas(self);
+            if (self->unk_0x0D8 == outEnd) {
+                fn_80402E08(self->unk_0x020, lbl_80543498, lbl_80543458);
+                self->unk_0x020->unk_0x20 = 0;
+                self->unk_0x020->mPane->setAlpha(0);
+                UnkStruct_803CE370_resetPaneAlphas(self);
+                self->unk_0x020->unk_0x26 = 0;
+            }
+        } else {
+            fn_80402B10(self->unk_0x014[0], outDuration, 0, lbl_80543458, lbl_80543498);
+            fn_80402628(self->unk_0x014[0], outDuration, self->unk_0x014[0]->mInitAlpha, 0);
+            fn_80402B10(self->unk_0x014[1], outDuration, 0, lbl_80543458, lbl_80543498);
+            fn_80402628(self->unk_0x014[1], outDuration, self->unk_0x014[1]->mInitAlpha, 0);
+            fn_80402B10(self->unk_0x014[2], outDuration, 0, lbl_80543458, lbl_80543498);
+            fn_80402628(self->unk_0x014[2], outDuration, self->unk_0x014[2]->mInitAlpha, 0);
+            for (s32 i = 0; i < 81; i++) {
+                fn_804023D0(self->unk_0x014[0], self->unk_0x004->search(lbl_80476618[i]), self->unk_0x132[i]);
+            }
+            for (s32 i = 0; i < 19; i++) {
+                fn_804023D0(self->unk_0x014[0], self->mScreen->search(lbl_804768A0[i]), self->unk_0x183[i]);
+            }
+        }
+
+        if (self->unk_0x0D8 == outEnd) {
+            self->mMessageId = 0x5F;
+            fn_803832BC(fn_8009F0D0(self->mScreen->search('Tft01')), self->mMessageId, 0, 0, 0);
+            if (self->mMessageId == 0x60 || self->mMessageId == 0x64) {
+                self->mTimer = 90;
+            }
+            fn_803832BC(fn_8009F0D0(self->unk_0x004->search('Tdb01')), 0x67, 0, 0, 0);
+        }
+    }
+
+    for (s32 i = 0; i < 2; i++) {
+        if (self->unk_0x0D8 > buttonDelay + i * buttonInterval) {
+            fn_80402940(self->unk_0x024[i], buttonDuration, 0, lbl_80543458, lbl_8054349C);
+            fn_80402628(self->unk_0x024[i], buttonDuration, self->unk_0x024[i]->mInitAlpha, 0);
+            UnkStruct_803CE370_resetButtonAlphas(self, i);
+        }
+    }
+
+    if (self->unk_0x0D8 > inDelay) {
+        fn_80402B10(self->unk_0x020, inDuration, 0, lbl_80543498, lbl_80543458);
+        fn_80402628(self->unk_0x020, inDuration, 0, self->unk_0x020->mInitAlpha);
+        UnkStruct_803CE370_resetPaneAlphas(self);
+    }
+
+    if (self->unk_0x0D8 > end) {
+        fn_803B933C(&lbl_8050EC80, self->mSlots, self->unk_0x0A4);
+        fn_803BACF8(self->mSlots, self->unk_0x0A4);
+        fn_803B9CCC(&lbl_8051C1A0, self->mSlots, 600, 0);
+        self->mPrevState = self->mState;
+        self->mState = 33;
     }
 }
 #pragma cplusplus reset

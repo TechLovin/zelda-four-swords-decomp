@@ -63,14 +63,9 @@ void fn_800FE8C0(UnkAnim* self) {
 
     const u8* durations;
 
-    if (self->mAnim != self->mPrevAnim) {
-        self->mPrevAnim = self->mAnim;
-        self->mTimer = 0;
-        self->mIndex = 0;
-        self->mFlags &= ~0x20;
-    }
+    UnkAnim_checkChange(self);
 
-    durations = 0;
+    durations = NULL;
     switch (self->mAnim) {
     case 0:
         self->mFrame = lbl_80463AA0[self->mDirection];

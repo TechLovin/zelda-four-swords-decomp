@@ -649,7 +649,15 @@ void fn_800BD2CC(J3DShape* self);                /* J3DShape::makeVcdVatCmd */
 J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* factory, const J3DMaterialBlock* block);
 J3DMaterialFactory* fn_800C919C(J3DMaterialFactory* factory, const J3DMaterialDLBlock* block);
 u8* fn_800CE21C(const void* base, u32 offset); /* JSUConvertOffsetToPtr */
-u32 fn_800E3340(J3DModelLoader* self, const J3DTextureBlock* block);
+s32 fn_800E300C(J3DModelLoader* self, const J3DModelInfoBlock* block, u32 flags);  /* calcSizeInformation */
+u32 fn_800E309C(J3DModelLoader* self, const J3DJointBlock* block);                 /* calcSizeJoint */
+u32 fn_800E30C8(J3DModelLoader* self, const J3DEnvelopeBlock* block);              /* calcSizeEnvelope */
+u32 fn_800E30D8(J3DModelLoader* self, const J3DDrawBlock* block);                  /* calcSizeDraw */
+u32 fn_800E31D0(J3DModelLoader* self, const J3DShapeBlock* block, u32 flags);      /* calcSizeShape */
+u32 fn_800E3284(J3DModelLoader* self, const J3DTextureBlock* block);               /* calcSizeTexture */
+u32 fn_800E3340(J3DModelLoader* self, const J3DTextureBlock* block);               /* calcSizeTextureTable */
+u32 fn_800E335C(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags);   /* calcSizePatchedMaterial */
+u32 fn_800E33FC(J3DModelLoader* self, const J3DMaterialDLBlock* block, u32 flags); /* calcSizeMaterialDL */
 s32 fn_800C9224(const J3DMaterialFactory* factory); /* countUniqueMaterials */
 s32 fn_800CAAB4(J3DMaterialFactory* factory, void* material, s32 type, s32 idx, u32 flags);
 J3DShapeFactory* fn_800CE43C(J3DShapeFactory* factory, const J3DShapeBlock* block);

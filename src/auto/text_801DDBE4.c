@@ -123,7 +123,7 @@ static inline u8 UnkActor_isHurtBy(UnkActor* self, UnkActor* other) {
         return TRUE;
     }
     result = FALSE;
-    if (!(other->mVelocity.y > lbl_8053F38C)) {
+    if (!(other->mVelocity.y > 0.0f)) {
         switch (self->mState) {
             case 12:
                 result = TRUE;

@@ -190,7 +190,9 @@ typedef struct JPABaseShapeData {
     /* 0x22 */ u8 mPrmClrKeyNum;
     /* 0x23 */ u8 mEnvClrKeyNum;
     /* 0x24 */ s16 mClrAnmMaxFrm;
-    /* 0x26 */ u8 unk_0x26[0x9];
+    /* 0x26 */ GXColor mPrmClr;
+    /* 0x2A */ GXColor mEnvClr;
+    /* 0x2E */ u8 unk_0x2E;
     /* 0x2F */ u8 mClrAnmRndmMask;
     /* 0x30 */ u8 mTexAnmRndmMask;
     /* 0x31 */ u8 unk_0x31[0x3];

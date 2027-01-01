@@ -68,11 +68,54 @@ static inline void Vec3f_subFrom(Vec3f* self, const Vec3f* other) {
 }
 
 static inline f32 getMoveDistance(const UnkActor* actor) {
-    Vec3f diff;
     Vec3f temp;
+    Vec3f diff;
 
     Vec3f_copy(&temp, &actor->mPos);
     Vec3f_subFrom(&temp, &actor->mPrevPos);
     Vec3f_copy(&diff, &temp);
     return fn_80047090(&diff);
+}
+
+void fn_80284E04(UnkPlayer* player) {
+    const Vec3f* offset = &lbl_8046BDD8[player->mDirection];
+    Vec3f pos;
+    u16 type;
+    UnkActor* actor;
+    s32 id;
+
+    pos.x = offset->x;
+    pos.y = offset->y;
+    pos.z = offset->z;
+    Vec3f_add(&pos, &player->mPos);
+
+    type = fn_8022461C(&pos, player->mLayer);
+    if ((!fn_802265DC(&pos, player->mLayer, 1) || type == 0xE || type == 0x39 || type == 0xD) &&
+        !fn_802684A4(player, &pos, player->mLayer) && !fn_80250090(player)) {
+        fn_80251AEC(player, 0);
+    } else {
+        id = fn_8024FF84(player);
+        actor = fn_801F666C(fn_801F856C(), id);
+        if (actor != NULL && getMoveDistance(actor) >= lbl_805403B8) {
+            Vec3f_add(&player->mPos, &actor->unk_0x3C);
+
+            player->mFrameTimer++;
+            if (player->mFrameTimer >= 0x80) {
+                player->mFrameTimer = 0;
+            }
+            if (player->mFrameTimer >= 0x40) {
+                player->mFrame = lbl_8046C098[player->mDirection][(player->mFrameTimer - 0x40) / 8];
+            } else {
+                player->mFrame = lbl_8046C098[player->mDirection][player->mFrameTimer / 8];
+            }
+            if (player->mFrameTimer == 0x10) {
+                fn_8024F0E8(player, 0x10012);
+            }
+        } else if (fn_802456FC(player) && !fn_80244630(player)) {
+            fn_80251AEC(player, 0x1A);
+        } else {
+            fn_80251AEC(player, 0xD);
+        }
+    }
+    fn_80268B3C(player);
 }

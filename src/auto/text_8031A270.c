@@ -105,13 +105,13 @@ static inline s32 getSpriteIndex(const UnkActor_8031A270* self, s32 direction) {
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_80541920;
-    mtx[0][2] = lbl_80541920;
-    mtx[1][0] = lbl_80541920;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_80541920;
-    mtx[2][0] = lbl_80541920;
-    mtx[2][1] = lbl_80541920;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -193,9 +193,8 @@ void fn_8031A270(UnkActor_8031A270* self) {
             params.unk_0x1D = fn_8023CB24(self->mPlayer) + 1;
             params.unk_0x1C = fn_8023CA88(self->mPlayer);
         }
-        direction += 8;
-        fn_801F06F0(self, lbl_804716C8, self->mFrame + lbl_804AB038[direction], lbl_80541948, lbl_80541948, &params, -1);
-        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mFrame + lbl_804AB038[direction], 0, 2, -1, 1, 0, 0);
+        fn_801F06F0(self, lbl_804716C8, getSpriteIndex(self, direction + 8), lbl_80541948, lbl_80541948, &params, -1);
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, getSpriteIndex(self, direction + 8), 0, 2, -1, 1, 0, 0);
         return;
     }
 
@@ -208,16 +207,16 @@ void fn_8031A270(UnkActor_8031A270* self) {
     params.mMtx = &mtx;
 
     if (self->unk_0x274 == 1) {
-        fn_801F06F0(self, lbl_804716C8, self->mFrame + lbl_804AB038[direction], lbl_80541948, lbl_80541948, &params, -1);
+        fn_801F06F0(self, lbl_804716C8, getSpriteIndex(self, direction), lbl_80541948, lbl_80541948, &params, -1);
         params.unk_0x1D = -1;
         params.unk_0x1C = 0;
-        index = self->mFrame + lbl_804AB038[direction];
+        index = getSpriteIndex(self, direction);
         if (self->unk_0x138 == NULL) {
             fn_801EF830(self->mLayer, &self->mPos, &params, 7, lbl_804716C8, index, 0);
         }
     } else {
-        fn_801F06F0(self, lbl_804716C8, self->mFrame + lbl_804AB038[direction], lbl_80541948, lbl_80541948, &params, 7);
+        fn_801F06F0(self, lbl_804716C8, getSpriteIndex(self, direction), lbl_80541948, lbl_80541948, &params, 7);
     }
-    fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mFrame + lbl_804AB038[direction], 0, 2, -1, 0, 0, 0);
+    fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, getSpriteIndex(self, direction), 0, 2, -1, 0, 0, 0);
     Vec3f_copy(&self->mPos, &savedPos);
 }

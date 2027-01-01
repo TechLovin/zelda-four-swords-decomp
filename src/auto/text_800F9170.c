@@ -133,7 +133,6 @@ static inline void getRingPos(UnkOwner_800F953C* owner, Vec3f* out) {
     Vec3f pos;
     s32 ring;
     s32 step;
-    u16 offset;
     u16 angle;
     f32 radius;
     f32 x;

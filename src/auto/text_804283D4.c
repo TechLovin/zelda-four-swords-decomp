@@ -1949,8 +1949,8 @@ void fn_8042E2EC(OSMessage textureSet) {
     fn_8042AD10(lbl_8053AE80, textureSet);
 }
 
-void fn_8042E314(s32 arg0) {
-    fn_8042A708(lbl_8053AE84, arg0);
+THPAudioBuffer* fn_8042E314(s32 flags) {
+    return fn_8042A708(lbl_8053AE84, flags);
 }
 
 void fn_8042E33C(OSMessage audioBuffer) {

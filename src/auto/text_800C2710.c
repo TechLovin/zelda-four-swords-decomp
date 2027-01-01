@@ -2119,6 +2119,7 @@ extern "C" void fn_800BEBAC(J3DMaterial* self); /* J3DMaterial::initialize */
 typedef struct J3DMaterial {
     J3DMaterial() {
         vtable = lbl_8049A4A0;
+        mCurrentMtx.init();
         fn_800BEBAC(this);
     }
 
@@ -7987,14 +7988,11 @@ extern "C" void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp) {
 
     GDOverflowCheck(15);
     scaleExp += 17;
-    reg0 = m00 | m10 << 11;
-    reg0 |= (scaleExp & 3) << 22;
+    reg0 = m00 | m10 << 11 | (scaleExp & 3) << 22;
     reg0 |= (id * 3 + 6) << 24;
-    reg1 = m01 | m11 << 11;
-    reg1 |= ((scaleExp >> 2) & 3) << 22;
+    reg1 = m01 | m11 << 11 | ((scaleExp >> 2) & 3) << 22;
     reg1 |= (id * 3 + 7) << 24;
-    reg2 = m02 | m12 << 11;
-    reg2 |= ((scaleExp >> 4) & 3) << 22;
+    reg2 = m02 | m12 << 11 | ((scaleExp >> 4) & 3) << 22;
     reg2 |= (id * 3 + 8) << 24;
     GDWriteBPCmd(reg0);
     GDWriteBPCmd(reg1);

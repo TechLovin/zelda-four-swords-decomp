@@ -66,6 +66,7 @@ extern UnkStruct_8050DB0C lbl_8050DB0C;
 extern const UnkPos_8040B388 lbl_8048C95C[32];
 extern f32 lbl_80534C00[]; /* atan table */
 extern f32 lbl_80539D38[]; /* __float_nan */
+extern const f32 lbl_80543968; /* 32768.0f / 3.1415927f */
 
 f32 fn_80093340(const f32* table, f32 y, f32 x); /* atan2, in radians */
 }
@@ -118,9 +119,9 @@ static inline s16 atan2s(f32 y, f32 x) {
 extern "C" void fn_8040E3A0(UnkStruct_8040B388* self) {
     f32 x = lbl_8048C95C[self->unk_0x348 + self->unk_0x340 * 4].x;
     f32 y = lbl_8048C95C[self->unk_0x348 + self->unk_0x340 * 4].y;
+    f32 speed = 3.4f + lbl_8050DB0C.unk_0x2BA / 100.0f;
     f32 dx = x - self->unk_0x394;
     f32 dy = y - self->unk_0x398;
-    f32 speed = 3.4f + lbl_8050DB0C.unk_0x2BA / 100.0f;
     f32 distance = getLength(dx, dy);
 
     if (self->unk_0x664 != 0) {

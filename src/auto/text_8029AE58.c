@@ -61,6 +61,8 @@ struct UnkWarp {
         return layer == 0 ? layer : layer + 7;
     }
     bool leadsTo(s32 layer) const { return layer == getDestLayer(); }
+    bool isUnk244(s32 value) const { return value == unk_0x244; }
+    bool isUnk248(s32 value) const { return value == unk_0x248; }
 
     /* 0x000 */ u8 unk_0x000[0x4];
     /* 0x004 */ s32 mLayer;
@@ -184,14 +186,14 @@ extern "C" void fn_8029AE58(UnkActor* self) {
         }
 
         UnkWarp* warp = (UnkWarp*)fn_801F666C(fn_801F856C(), warpId);
-        if (warp != NULL && fn_802D6A9C()->getUnk14() == warp->unk_0x244 &&
-            fn_802D6A9C()->getUnk18() == warp->unk_0x248) {
+        if (warp != NULL && warp->unk_0x244 == fn_802D6A9C()->getUnk14() &&
+            warp->unk_0x248 == fn_802D6A9C()->getUnk18()) {
             if (warp->mLayer == self->getDestLayer() && self->mLayer == warp->getDestLayer()) {
                 if (self->mWarpCount < 4) {
                     self->mWarpIds[self->mWarpCount] = warpId;
                     self->mWarpCount++;
                 }
-            } else if (warp->getDestLayer() == self->getDestLayer() && self->mLayer == warp->mLayer) {
+            } else if (warp->leadsTo(self->getDestLayer()) && self->mLayer == warp->mLayer) {
                 if (self->mExitWarpCount < 4) {
                     self->mExitWarpIds[self->mExitWarpCount] = warpId;
                     self->mExitWarpCount++;

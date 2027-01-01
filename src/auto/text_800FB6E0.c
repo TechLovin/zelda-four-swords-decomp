@@ -99,16 +99,17 @@ void* fn_801F856C(void); /* actor manager */
 void fn_800FB6E0(UnkActor* self, s32 arg1);
 }
 
-static inline f32 JMASSin(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].sin;
+static inline f32 JMASSin(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
-static inline f32 JMASCos(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].cos;
+static inline f32 JMASCos(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
 static inline s32 atan2Angle(f32 y, f32 x) {
-    return fn_80093340(lbl_80534C00, y, x) * lbl_8053C050;
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+    return radians * lbl_8053C050;
 }
 
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
@@ -130,4 +131,60 @@ static inline void UnkRect_setScaled(UnkRect* self, f32 scale) {
     self->top = lbl_8053C058 * scale;
     self->right = lbl_8053C05C * scale;
     self->bottom = lbl_8053BFAC;
+}
+
+void fn_800FB6E0(UnkActor* self, s32 arg1) {
+    f32 distance;
+    s32 direction;
+    s32 player;
+    u16 angle;
+
+    angle = 0;
+    distance = lbl_8053BFAC;
+    direction = 0;
+    player = 0;
+    fn_801EEC98(self, self->mId, &angle, &direction, &distance, &player, 0, 0);
+    if (player != -1 && distance < lbl_8053C048) {
+        self->mAngle = angle;
+    } else {
+        if (!(self->mFlags & 8)) {
+            distance = lbl_8053BFD4;
+        } else {
+            UnkActor* child0 = (UnkActor*)fn_801F666C(fn_801F856C(), self->unk_0x288[0]);
+            UnkActor* child1 = (UnkActor*)fn_801F666C(fn_801F856C(), self->unk_0x288[1]);
+            Vec3f diff1(self->mPos);
+            Vec3f diff0(self->mPos);
+
+            diff0 -= child0->mPos;
+            diff1 -= child1->mPos;
+            if (fn_80047090(diff0) < fn_80047090(diff1)) {
+                angle = atan2Angle(-diff0.x, -diff0.y);
+            } else {
+                angle = atan2Angle(-diff1.x, -diff1.y);
+            }
+        }
+        if (distance < lbl_8053C084) {
+            self->mAngle = angle;
+        } else {
+            self->mAngle += (s16)(0x2000 - (s32)(lbl_8053C088 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)));
+        }
+    }
+
+    self->mVelocity.x = lbl_8053BFE8 * JMASSin(self->mAngle);
+    self->mVelocity.y = lbl_8053BFE8 * JMASCos(self->mAngle);
+    if (arg1 == 1) {
+        self->mVelocity.z = lbl_8053BFA8;
+        self->unk_0x257 = 0;
+        fn_801F0E34(self, 0x4002B, 0);
+    } else {
+        self->mVelocity.z = lbl_8053BFF4;
+        self->unk_0x257++;
+        fn_801F0E34(self, 0x400CA, 0);
+    }
+    self->mFlags |= 4;
+    self->mFlags &= ~0x10;
+    UnkRect_setScaled(&self->mRect, lbl_8053C08C * self->mScale);
+    self->mState = 7;
+    self->unk_0x268 = 1;
+    self->unk_0x264 = 0;
 }

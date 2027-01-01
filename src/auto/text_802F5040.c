@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma cplusplus on
 
 typedef f32 Mtx[3][4];
 
@@ -111,4 +112,69 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
     self->z = z;
+}
+
+void fn_802F5040(const Vec3f* pos, const UnkDrawParams* params, Vec3f* drawPos) {
+    Mtx mtx;
+    f32 offset;
+
+    if (params != NULL) {
+        s32 layer;
+        s32 priority;
+        u8 isRaised = lbl_8053AB10->unk_0x20->unk_0xE461;
+
+        if (isRaised) {
+            isRaised = params->unk_0x20;
+        }
+        if (isRaised) {
+            isRaised = pos->z > lbl_805414F8;
+        }
+        layer = params->mLayer;
+        priority = params->mPriority;
+        if (isRaised && layer < 1) {
+            layer++;
+            priority--;
+        }
+        offset = (layer << 10) + (priority << 7);
+    } else {
+        offset = lbl_805414F8;
+    }
+
+    if (!(params != NULL && params->mMtx != NULL && params->unk_0x25) &&
+        ((params != NULL && params->mMtx != NULL) ||
+         (lbl_805414F8 != pos->z && (params == NULL || params->unk_0x1F)))) {
+        if (params != NULL && params->mMtx != NULL) {
+            Mtx_copy(*params->mMtx, mtx);
+        } else {
+            fn_80046898(mtx);
+        }
+        if (lbl_805414F8 != pos->z && (params == NULL || params->unk_0x1F)) {
+            Mtx_scaleAll(mtx, getDepthScale(pos->z));
+        }
+        mtx[0][3] += pos->x;
+        mtx[1][3] += pos->y + offset;
+        mtx[2][3] += pos->z + offset;
+        fn_8013B3CC(lbl_8053AB10, mtx);
+        drawPos->x = drawPos->y = drawPos->z = lbl_805414F8;
+    } else {
+        fn_8013B3F0(lbl_8053AB10);
+        Vec3f_set(drawPos, pos->x, pos->y + offset, pos->z + offset);
+    }
+    fn_8013B1E8(lbl_8053AB10);
+
+    if (params != NULL && params->unk_0x34 == 1) {
+        fn_8005F48C(1, 4, 1, 5); /* GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_NOOP */
+    } else if (params != NULL && params->unk_0x34 == 2) {
+        fn_8005F48C(1, 6, 7, 5); /* GX_BM_BLEND, GX_BL_DSTALPHA, GX_BL_INVDSTALPHA, GX_LO_NOOP */
+    } else {
+        fn_8005F48C(1, 4, 5, 5); /* GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP */
+    }
+    if (params != NULL) {
+        fn_8005EBC4(1, params->unk_0x10);                   /* GX_TEVREG0 */
+        fn_8005EBC4(2, params->unk_0x14);                   /* GX_TEVREG1 */
+        fn_8005F538(params->unk_0x26, 3, params->unk_0x2C); /* GX_LEQUAL */
+    }
+    if (params != NULL && params->unk_0x2D) {
+        fn_8005F50C(1);
+    }
 }

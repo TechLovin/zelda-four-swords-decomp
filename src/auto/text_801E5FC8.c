@@ -121,7 +121,7 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     UnkPaletteMap_init(&self->mPaletteMap);
     self->mPaletteMap.unk_0x10.value = -1;
     self->mPaletteMap.unk_0x14.value = 0;
-    self->mMtx = NULL;
+    self->mMtx = 0;
     self->unk_0x1C = 0;
     self->unk_0x1D = 0;
     self->unk_0x1E = 0;
@@ -145,7 +145,10 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_801E5FC8(UnkActor* self) {
     UnkDrawParams params;
     Mtx mtx;
-    u8 shade;
+    s32 shade;
+    u8 r;
+    u8 g;
+    u8 b;
     void* texture = fn_804032E8('ICEB', fn_801DA938(&self->mAnim));
 
     if (texture != NULL) {
@@ -156,9 +159,12 @@ void fn_801E5FC8(UnkActor* self) {
             params.mMtx = &mtx;
         }
         shade = fn_801DAD2C(fn_801DAC6C());
-        params.mPaletteMap.unk_0x14.rgba.r += shade;
-        params.mPaletteMap.unk_0x14.rgba.g += shade;
-        params.mPaletteMap.unk_0x14.rgba.b += shade;
+        r = params.mPaletteMap.unk_0x14.rgba.r;
+        g = params.mPaletteMap.unk_0x14.rgba.g;
+        b = params.mPaletteMap.unk_0x14.rgba.b;
+        params.mPaletteMap.unk_0x14.rgba.r = r + shade;
+        params.mPaletteMap.unk_0x14.rgba.g = g + shade;
+        params.mPaletteMap.unk_0x14.rgba.b = b + shade;
         fn_801EFD34(self, texture, &params, -1, 0.0f, self->mState < 8 ? 0.0f : -40.0f, 0.0f);
     }
 }

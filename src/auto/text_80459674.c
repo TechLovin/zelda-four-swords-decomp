@@ -301,10 +301,7 @@ extern "C" void fn_80459674(UnkStruct_8053AF80* self) {
     }
     updateVolume(self);
     updatePendingSound(self);
-
-    JAISoundMgr* soundMgr = self->mSoundMgr;
-    fn_8003C0D0(soundMgr);
-    fn_8003C110(soundMgr);
+    updateSoundMgr(self->mSoundMgr);
     self->unk_0x00++;
 
     if (self->unk_0x6C) {

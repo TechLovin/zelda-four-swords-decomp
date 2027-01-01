@@ -40,11 +40,6 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
-static inline void Vec3f_sub(Vec3f* dst, const Vec3f* a, const Vec3f* b) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&a->x - *(const __vec2x32float__*)&b->x;
-    dst->z = a->z - b->z;
-}
-
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
     *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x + *(const __vec2x32float__*)&other->x;
     self->z += other->z;

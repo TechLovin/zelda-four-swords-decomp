@@ -93,5 +93,88 @@ static inline void becomeInvalidEmitter(JPABaseEmitter* emitter) {
     emitter->mMaxFrame = 1;
 }
 
+static inline void UnkActor_deleteEmitters(UnkActor* self) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        JPABaseEmitter* emitter = self->mEmitters[i];
+
+        if (emitter != NULL) {
+            becomeInvalidEmitter(emitter);
+            self->mEmitters[i] = NULL;
+        }
+    }
+}
+
 void fn_801ACCF0(UnkActor* self) {
+    s32 j;
+    s32 i;
+    f32 stepY;
+    f32 stepX;
+    f32 scale = lbl_8053E7D0;
+
+    if (self->unk_0x294 == 1) {
+        scale = lbl_8053E7E0;
+    }
+
+    switch (self->mState) {
+    case 12:
+        self->mEmitters[0] = fn_8013CC50(self->mLayer, &self->mPos, 0x1AC, 1, 1, NULL, NULL, 1, scale);
+        if (self->mEmitters[0] == NULL) {
+            break;
+        }
+        self->mTimer = 8;
+        self->mState = 13;
+        /* fallthrough */
+    case 13:
+        if (self->mEmitters[0] != NULL) {
+            s32 rotX = 0;
+
+            if (self->mDirection == 2) {
+                rotX = 0x4000;
+            }
+            fn_8013CB44(self->mEmitters[0], &self->mPos, 1, 1, 1);
+            setGlobalRotation(self->mEmitters[0], rotX, lbl_804689C0[self->mDirection], -0x8000);
+            fn_801F0E34(self, 0x30011, 0);
+        }
+        if (self->mTimer == 0) {
+            Vec3f pos;
+
+            UnkRect_set(&self->unk_0x060, scale * lbl_804A31C8[self->mDirection].left,
+                        scale * lbl_804A31C8[self->mDirection].top, scale * lbl_804A31C8[self->mDirection].right,
+                        scale * lbl_804A31C8[self->mDirection].bottom);
+            fn_801F2B7C(self, self->unk_0x114, -1, 9);
+            fn_801F2B20(self, 5);
+
+            Vec3f_copy(&pos, &self->mPos);
+            if (self->unk_0x254 == 0) {
+                self->unk_0x254 = 1;
+                stepX = lbl_8053E7E4 * (self->unk_0x060.right - self->unk_0x060.left);
+                stepY = lbl_8053E7E4 * (self->unk_0x060.bottom - self->unk_0x060.top);
+                pos.x = self->mPos.x + self->unk_0x060.left;
+                for (i = 0; i < 8; i++) {
+                    pos.y = self->mPos.y + self->unk_0x060.top;
+                    for (j = 0; j < 8; j++) {
+                        s32 type = fn_8022461C(&pos, self->mLayer);
+
+                        if (type == 0x21 || fn_8022517C(&pos, self->mLayer) == 1) {
+                            fn_801F9484(fn_801F856C(), 'BLZE', self->mLayer, &pos, 0xE0C0, -1, -1);
+                        }
+                        pos.y += stepY;
+                    }
+                    pos.x += stepX;
+                }
+            }
+        }
+        if (self->unk_0x108 <= 0) {
+            for (i = 0; i < 2; i++) {
+                if (self->mEmitters[i] != NULL) {
+                    becomeInvalidEmitter(self->mEmitters[i]);
+                    self->mEmitters[i] = NULL;
+                }
+            }
+            self->unk_0x11C = 0;
+        }
+        break;
+    }
 }

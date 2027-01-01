@@ -29,10 +29,6 @@ typedef struct UnkPlayer {
     /* 0x1240 */ s32 unk_0x1240; // state
 } UnkPlayer;
 
-extern const f32 lbl_805402C4; /* 8.0f */
-extern const f32 lbl_805402D8; /* 16.0f */
-extern const f32 lbl_805402E0; /* 15.0f */
-
 u8 fn_80241230(UnkPlayer* player);
 u8 fn_80241284(UnkPlayer* player);
 u8 fn_802412E0(UnkPlayer* player);

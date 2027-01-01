@@ -4000,6 +4000,17 @@ extern "C" u8 fn_800CAF38(J3DMaterialFactory* factory, s32 idx) {
     return 0;
 }
 
+#pragma cplusplus on
+extern "C" J3DColorChan fn_800CAF70(J3DMaterialFactory* factory, s32 idx, s32 no) {
+    J3DMaterialInitData* initData = &factory->mpMaterialInitData[factory->mpMaterialID[idx]];
+
+    if (initData->mColorChanIdx[no] != 0xFFFF) {
+        return J3DColorChan(factory->mpColorChanInfo[initData->mColorChanIdx[no]]);
+    }
+    return J3DColorChan();
+}
+#pragma cplusplus reset
+
 extern "C" J3DGXColor fn_800CB104(J3DMaterialFactory* factory, s32 idx, s32 no) {
     J3DGXColor defaultColor = (GXColor){0x32, 0x32, 0x32, 0x32};
     const J3DMaterialInitData& initData = factory->mpMaterialInitData[factory->mpMaterialID[idx]];

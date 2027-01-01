@@ -1214,7 +1214,7 @@ extern "C" JKRArcFinder* fn_80082F8C(JKRArcFinder* self, JKRArchive* archive, s3
     self->mArchive = archive;
     self->mIsAvailable = numEntries > 0;
     self->mStartIndex = startIndex;
-    self->mEndIndex = startIndex + (numEntries - 1);
+    self->mEndIndex = startIndex + numEntries - 1;
     self->mNextIndex = self->mStartIndex;
     ((JKRFileFinderBase*)self)->findNextFile();
     return self;

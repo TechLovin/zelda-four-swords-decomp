@@ -127,7 +127,7 @@ extern "C" void fn_80351F28(UnkActor_80351F28* self) {
     }
     if (self->isComplete() == TRUE && !self->unk_vt34()) {
         self->unk_vt30(0xFF, 1);
-        SlotTable* table = (SlotTable*)fn_80204638();
+        SlotTable* table = fn_80204638();
         table->unk_0x0 = 1;
     }
     bit = self->mSwitch;

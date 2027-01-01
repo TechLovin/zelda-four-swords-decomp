@@ -61,7 +61,7 @@ static inline u8 swapPixels(u8 pixels) {
     return ((pixels >> 4) & 0xF) | ((pixels & 0xF) << 4);
 }
 
-static inline void copyPixels(u8* __restrict dst, const u8* __restrict src, u32 size) {
+static inline void copyPixels(u8* dst, const u8* src, u32 size) {
     for (u32 i = 0; i < size; i++) {
         dst[i] = swapPixels(src[i]);
     }
@@ -74,5 +74,34 @@ static inline u8* expandData(UnkStruct_802FA160* self, u8* src) {
         return self->mExpandBuffer;
     }
     return src;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802FA160(UnkStruct_802FA160* self, u8* src, s32 offset, s32 index, s32 dstOffset, u32 size) {
+    s32 end;
+
+    if (size == 0) {
+        s32 dataSize = getDataSize(src);
+        if (dataSize < 0) {
+            end = 0x8000;
+        } else {
+            end = dataSize;
+        }
+    } else {
+        end = size;
+    }
+
+    u8* dst = self->unk_0x0004[index] + dstOffset;
+    u8* data = expandData(self, src) + offset;
+    copyPixels(dst, data, end);
+
+    if (index == 1) {
+        u8* from = self->unk_0x0004[1] + 0x200;
+        u8* to = self->unk_0x238C;
+        for (s32 i = 0; i < 0x100; i++) {
+            to[i] = from[i];
+        }
+    }
 }
 #pragma cplusplus reset

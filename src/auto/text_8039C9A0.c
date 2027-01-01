@@ -80,6 +80,10 @@ static inline f32 getLineSpacing(UnkStruct_8039A510* self, s32 line) {
     return self->unk_0x0F4[line] - lbl_805431E8;
 }
 
+static inline s32 getCenterOffset(f32 boxWidth, f32 lineWidth) {
+    return (boxWidth - lineWidth) * lbl_805431E4 + lbl_805431E4;
+}
+
 static inline s32 getLineOffset(UnkStruct_8039D0DC* self, s32 line) {
     f32 boxWidth;
     f32 lineWidth;
@@ -111,6 +115,7 @@ extern "C" void fn_8039C9A0(UnkStruct_8039D0DC* self, s32 number) {
     u8 negative = FALSE;
     char text[3];
     s32 digit;
+    s32 rest;
 
     if (number < 0) {
         number *= -1;
@@ -142,36 +147,36 @@ extern "C" void fn_8039C9A0(UnkStruct_8039D0DC* self, s32 number) {
     }
 
     digit = number / 10000;
-    number %= 10000;
+    rest = number % 10000;
     if (digit != 0) {
         text[0] = digit + '0';
         started = TRUE;
         appendCharacter(self, text);
     }
 
-    digit = number / 1000;
-    number %= 1000;
+    digit = rest / 1000;
+    rest %= 1000;
     if (digit != 0 || started) {
         text[0] = digit + '0';
         started = TRUE;
         appendCharacter(self, text);
     }
 
-    digit = number / 100;
-    number %= 100;
+    digit = rest / 100;
+    rest %= 100;
     if (digit != 0 || started) {
         text[0] = digit + '0';
         started = TRUE;
         appendCharacter(self, text);
     }
 
-    digit = number / 10;
-    number %= 10;
+    digit = rest / 10;
+    rest %= 10;
     if (digit != 0 || started) {
         text[0] = digit + '0';
         appendCharacter(self, text);
     }
 
-    text[0] = number + '0';
+    text[0] = rest + '0';
     appendCharacter(self, text);
 }

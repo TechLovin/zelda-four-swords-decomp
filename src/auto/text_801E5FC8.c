@@ -150,7 +150,7 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_801E5FC8(UnkActor* self) {
     UnkDrawParams params;
     Mtx mtx;
-    s32 shade;
+    s32 b, g, r;
     void* texture = fn_804032E8('ICEB', fn_801DA938(&self->mAnim));
 
     if (texture != 0) {
@@ -160,8 +160,16 @@ void fn_801E5FC8(UnkActor* self) {
             Mtx_setScale(mtx, -1.0f, 1.0f, 1.0f);
             params.mMtx = &mtx;
         }
-        shade = fn_801DAD2C(fn_801DAC6C());
-        UnkColor_addRGB(&params.mPaletteMap.unk_0x14, shade, shade, shade);
+        s32 shade = fn_801DAD2C(fn_801DAC6C());
+        r = params.mPaletteMap.unk_0x14.rgba.r;
+        g = params.mPaletteMap.unk_0x14.rgba.g;
+        b = params.mPaletteMap.unk_0x14.rgba.b;
+        r += shade;
+        g += shade;
+        b += shade;
+        params.mPaletteMap.unk_0x14.rgba.r = r;
+        params.mPaletteMap.unk_0x14.rgba.g = g;
+        params.mPaletteMap.unk_0x14.rgba.b = b;
         fn_801EFD34(self, texture, &params, -1, 0.0f, self->mState < 8 ? 0.0f : -40.0f, 0.0f);
     }
 }

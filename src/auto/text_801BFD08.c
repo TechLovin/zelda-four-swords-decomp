@@ -42,7 +42,6 @@ typedef struct UnkActor_801BFD08 {
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern f32 lbl_80539D40[];         /* __float_max */
 extern f32 lbl_80539D44[];         /* __float_epsilon */
-extern const f32 lbl_8053ED30;     /* 1.0f */
 
 void fn_801D01A0(UnkActor_801BFD08* self, const Vec2f* target, Vec2f* out, f32 maxSpeed);
 

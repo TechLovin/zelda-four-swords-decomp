@@ -27,28 +27,39 @@ typedef struct UnkPlayer {
     /* 0xD68 */ s32 unk_0xD68; // actor id
 } UnkPlayer;
 
-typedef struct UnkActor UnkActor;
-
-typedef struct UnkActorVtable {
-    /* 0x00 */ u8 unk_0x00[0x48];
-    /* 0x48 */ void (*unkVirtual_0x48)(UnkActor* self);
-} UnkActorVtable;
-
-struct UnkActor {
-    /* 0x00 */ UnkActorVtable* vtable;
-    /* 0x04 */ u8 unk_0x04[0x60 - 0x4];
-    /* 0x60 */ UnkRect unk_0x60; // hit box
-};
-
 typedef struct UnkScene {
     /* 0x00 */ u8 unk_0x00[0xCC];
     /* 0xCC */ UnkRect unk_0xCC; // layers 0-7
     /* 0xDC */ UnkRect unk_0xDC; // layers 8 and up
 } UnkScene;
 
+#pragma cplusplus on
+class UnkActor {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x48 */ virtual void unkVirtual_0x48();
+
+    /* 0x04 */ u8 unk_0x04[0x60 - 0x4];
+    /* 0x60 */ UnkRect unk_0x60; // hit box
+};
+
+extern "C" {
 extern const f32 lbl_8054029C; /* 0.5f */
-extern const f32 lbl_805402C0; /* -8.0f */
-extern const f32 lbl_805402C4; /* 8.0f */
 
 void* fn_801F856C(void); /* actor manager */
 UnkActor* fn_801F666C(void* manager, s32 id);
@@ -57,6 +68,8 @@ u8 fn_802413F0(UnkPlayer* player);
 u8 fn_80249068(UnkPlayer* player);
 u8 fn_8025F590(UnkPlayer* player);
 UnkScene* fn_802D6A9C(void);
+u8 fn_80273518(UnkPlayer* player, const UnkRect* area, s32 layer, UnkVec2f* pos);
+}
 
 static inline const UnkRect* UnkScene_getRect(const UnkScene* scene, s32 layer) {
     return layer < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;

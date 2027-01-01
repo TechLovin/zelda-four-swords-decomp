@@ -83,12 +83,6 @@ UnkActor_800F953C* fn_801F666C(void* manager, s32 id);
 void* fn_801F856C(void); /* actor manager */
 }
 
-static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
-    self->x = x;
-    self->y = y;
-    self->z = z;
-}
-
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;

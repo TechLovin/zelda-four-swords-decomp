@@ -2502,7 +2502,8 @@ typedef struct J3DVertexBlock {
     /* 0x20 */ u32 mVtxTexCoordArrayOffset[8];
 } J3DVertexBlock; /* size = 0x40 */
 
-void* fn_800CE1EC(const void* base, u32 offset); /* JSUConvertOffsetToPtr */
+void* fn_800CE1EC(const void* base, u32 offset);             /* JSUConvertOffsetToPtr */
+GXVtxAttrFmtList* fn_800CE204(const void* base, u32 offset); /* JSUConvertOffsetToPtr */
 
 #pragma cplusplus on
 /* The component type of an attribute in a vertex format list */

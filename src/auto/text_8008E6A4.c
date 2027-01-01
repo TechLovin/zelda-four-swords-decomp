@@ -1062,36 +1062,35 @@ void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); 
 }
 
 /* JUTResFont::setGX(JUTColor, JUTColor) */
-extern "C" void fn_80091438(JUTFont* self, const JUTColor color1, const JUTColor color2) {
+extern "C" void fn_80091438(JUTFont* self, JUTColor color1, JUTColor color2) {
     if (color1 == 0 && color2 == 0xFFFFFFFF) {
         self->setGX();
-        return;
+    } else {
+        fn_8005D3C8(1);
+        fn_8005F11C(2);
+        fn_8005B93C(1);
+        fn_8005EF80(0, 0, 0, 0xFF);       /* GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL */
+        fn_8005D404(4, 0, 0, 1, 0, 0, 2); /* GX_COLOR0A0, GX_SRC_REG, GX_SRC_VTX, GX_DF_NONE, GX_AF_NONE */
+        fn_8005EBC4(1, color1);           /* GX_TEVREG0 */
+        fn_8005EBC4(2, color2);           /* GX_TEVREG1 */
+        fn_8005EA6C(0, 2, 4, 8, 15);      /* GX_CC_C0, GX_CC_C1, GX_CC_TEXC, GX_CC_ZERO */
+        fn_8005EAB0(0, 1, 2, 4, 7);       /* GX_CA_A0, GX_CA_A1, GX_CA_TEXA, GX_CA_ZERO */
+        fn_8005EAF4(0, 0, 0, 0, 1, 0);
+        fn_8005EB5C(0, 0, 0, 0, 1, 0);
+        fn_8005EF80(1, 0xFF, 0xFF, 4);    /* GX_TEVSTAGE1, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0 */
+        fn_8005EA6C(1, 15, 0, 10, 15);    /* GX_CC_ZERO, GX_CC_CPREV, GX_CC_RASC, GX_CC_ZERO */
+        fn_8005EAB0(1, 7, 0, 5, 7);       /* GX_CA_ZERO, GX_CA_APREV, GX_CA_RASA, GX_CA_ZERO */
+        fn_8005EAF4(1, 0, 0, 0, 1, 0);
+        fn_8005EB5C(1, 0, 0, 0, 1, 0);
+        fn_8005F48C(1, 4, 5, 15);         /* GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET */
+        fn_8005ADB4(0, 9, 1, 3, 0);       /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+        fn_8005ADB4(0, 11, 1, 5, 0);      /* GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8 */
+        fn_8005ADB4(0, 13, 1, 2, 15);     /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
+        fn_8005AD7C();
+        fn_8005A464(9, 1);
+        fn_8005A464(11, 1);
+        fn_8005A464(13, 1);
     }
-
-    fn_8005D3C8(1);
-    fn_8005F11C(2);
-    fn_8005B93C(1);
-    fn_8005EF80(0, 0, 0, 0xFF);       /* GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL */
-    fn_8005D404(4, 0, 0, 1, 0, 0, 2); /* GX_COLOR0A0, GX_SRC_REG, GX_SRC_VTX, GX_DF_NONE, GX_AF_NONE */
-    fn_8005EBC4(1, color1);           /* GX_TEVREG0 */
-    fn_8005EBC4(2, color2);           /* GX_TEVREG1 */
-    fn_8005EA6C(0, 2, 4, 8, 15);      /* GX_CC_C0, GX_CC_C1, GX_CC_TEXC, GX_CC_ZERO */
-    fn_8005EAB0(0, 1, 2, 4, 7);       /* GX_CA_A0, GX_CA_A1, GX_CA_TEXA, GX_CA_ZERO */
-    fn_8005EAF4(0, 0, 0, 0, 1, 0);
-    fn_8005EB5C(0, 0, 0, 0, 1, 0);
-    fn_8005EF80(1, 0xFF, 0xFF, 4);    /* GX_TEVSTAGE1, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0 */
-    fn_8005EA6C(1, 15, 0, 10, 15);    /* GX_CC_ZERO, GX_CC_CPREV, GX_CC_RASC, GX_CC_ZERO */
-    fn_8005EAB0(1, 7, 0, 5, 7);       /* GX_CA_ZERO, GX_CA_APREV, GX_CA_RASA, GX_CA_ZERO */
-    fn_8005EAF4(1, 0, 0, 0, 1, 0);
-    fn_8005EB5C(1, 0, 0, 0, 1, 0);
-    fn_8005F48C(1, 4, 5, 15);         /* GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET */
-    fn_8005ADB4(0, 9, 1, 3, 0);       /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
-    fn_8005ADB4(0, 11, 1, 5, 0);      /* GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8 */
-    fn_8005ADB4(0, 13, 1, 2, 15);     /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
-    fn_8005AD7C();
-    fn_8005A464(9, 1);
-    fn_8005A464(11, 1);
-    fn_8005A464(13, 1);
 }
 #pragma cplusplus reset
 
@@ -1822,3 +1821,15 @@ void fn_800932D4(const f32 (*src)[4], f32 (*dst)[4], f32 xScale, f32 yScale, f32
 void fn_80093338(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
+
+f32 fn_80093340(const f32* table, f32 y, f32 x) {
+    return y >= 0.0f
+               ? (x >= 0.0f ? (x >= y ? TAtanTable_get(table, y, x) : 1.5707964f - TAtanTable_get(table, x, y))
+                            : (-x < y ? 1.5707964f + TAtanTable_get(table, -x, y)
+                                      : 3.1415927f - TAtanTable_get(table, y, -x)))
+               : (x < 0.0f ? (-x >= -y ? -3.1415927f + TAtanTable_get(table, -y, -x)
+                                       : -1.5707964f - TAtanTable_get(table, -x, -y))
+                           : (x < -y ? -1.5707964f + TAtanTable_get(table, x, -y)
+                                     : -TAtanTable_get(table, -y, x)));
+}
+

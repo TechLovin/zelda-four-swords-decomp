@@ -221,6 +221,6 @@ extern "C" void fn_8036C3AC(Actor* self) {
     }
     self->mPartPos[5] = self->mPos;
 
-    findTarget(self, 'GOL2');
+    findGol2(self);
 }
 #pragma cplusplus reset

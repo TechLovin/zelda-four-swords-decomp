@@ -64,8 +64,8 @@ static inline void activateActors(UnkActorGroup_801C0DCC* self) {
 }
 
 static inline void updateActors(UnkActorGroup_801C0DCC* self) {
+    u32 allReady = getReadyCount(self) >= self->unk_0x2;
     s32 i;
-    u32 allReady = isAllReady(self);
 
     for (i = 0; i < self->mCount; i++) {
         UnkActor_801C0DCC* actor = getActor(self->mIds[i]);

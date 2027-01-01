@@ -1339,6 +1339,10 @@ static inline void TVec3f_sub(TVec3f* self, const TVec3f* other) {
 
 extern f32 lbl_80539D44[]; // __float_epsilon
 
+static inline f32 TVec3f_dot(const TVec3f* self, const TVec3f* other) {
+    return self->x * other->x + self->y * other->y + self->z * other->z;
+}
+
 static inline f32 TVec3f_squared(const TVec3f* self) {
     return self->x * self->x + self->y * self->y + self->z * self->z;
 }

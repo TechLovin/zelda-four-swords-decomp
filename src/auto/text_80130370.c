@@ -58,10 +58,22 @@ static inline s32 atan2Angle(f32 y, f32 x) {
     return radians * lbl_8053CC84;
 }
 
+/* angle of the direction from one position to another */
+static inline s32 Vec3f_getAngleTo(const Vec3f* from, const Vec3f* to) {
+    return atan2Angle(to->x - from->x, to->y - from->y);
+}
+
+/* moves value towards *target, FALSE once it's there */
+static inline s32 approach(f32* value, const f32* target, f32 step) {
+    return fn_801CD950(value, *target, step);
+}
+
 s32 fn_80130370(UnkActor* self) {
     Vec3f target;
     Vec3f pos;
     s32 allReached;
+    u8 reachedX;
+    u8 reachedY;
     s32 i;
     UnkActor* actor = fn_801F666C(fn_801F856C(), self->unk_0x238);
 
@@ -70,30 +82,28 @@ s32 fn_80130370(UnkActor* self) {
     }
 
     Vec3f_copy(&target, &actor->mPos);
-    target.x += lbl_8053CC78;
-    target.y += lbl_8053CC7C;
+    Vec3f_addXY(&target, lbl_8053CC78, lbl_8053CC7C);
     allReached = 1;
     for (i = 0; i < 4; i++) {
         u16 angle;
         s32 direction;
         f32 stepX;
         f32 stepY;
-        u8 reachedX;
-        u8 reachedY;
+        const Vec3f* to = &target;
 
         target.x += lbl_8053CC80;
         Vec3f_copy(&pos, fn_8023E724(i));
-        angle = atan2Angle(target.x - pos.x, target.y - pos.y);
+        angle = atan2Angle(to->x - pos.x, to->y - pos.y);
         direction = fn_801F681C(angle);
         stepX = lbl_8052EBC0[angle >> 5].sin;
         stepY = lbl_8052EBC0[angle >> 5].cos;
-        if (fn_801CD950(&pos.x, target.x, stepX)) {
+        if (fn_801CD950(&pos.x, to->x, stepX)) {
             allReached = 0;
             reachedX = 0;
         } else {
             reachedX = 1;
         }
-        if (fn_801CD950(&pos.y, target.y, stepY)) {
+        if (fn_801CD950(&pos.y, to->y, stepY)) {
             allReached = 0;
             reachedY = 0;
         } else {

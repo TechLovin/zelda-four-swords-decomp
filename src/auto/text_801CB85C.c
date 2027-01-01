@@ -106,28 +106,29 @@ u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radiu
             dy = dir.x * sinShort(0x2000) + dir.y * cosShort(0x2000);
         }
     } else if (distanceSq <= radius * radius) {
-        SAngle angle;
-        SAngle away;
-        SAngle left;
-        SAngle right;
+        s16 velocityAngle;
+        s16 awayAngle;
+        s32 angle;
+        s16 left;
 
         pushed = TRUE;
-        angle.value = atan2Angle(velocity->x, velocity->y);
-        away.value = atan2Angle(dx, dy);
-        if (lbl_8053EF88 * fabsf((s16)(angle.value - away.value)) > lbl_8053EF8C) {
+        velocityAngle = atan2Angle(velocity->x, velocity->y);
+        awayAngle = atan2Angle(dx, dy);
+        angle = velocityAngle;
+        if (lbl_8053EF88 * fabsf((s16)(angle - awayAngle)) > lbl_8053EF8C) {
             f32 leftDistance;
             f32 rightDistance;
 
-            left.value = angle.value + 0x4000;
-            right.value = angle.value - 0x4000;
-            rightDistance = fabsf((s16)(away.value - right.value));
-            leftDistance = fabsf((s16)(away.value - left.value));
+            left = angle + 0x4000;
+            angle = (s16)(angle - 0x4000);
+            rightDistance = fabsf((s16)(awayAngle - angle));
+            leftDistance = fabsf((s16)(awayAngle - left));
             if (lbl_8053EF88 * leftDistance < lbl_8053EF88 * rightDistance) {
-                dx = sinShort(left.value);
-                dy = cosShort(left.value);
+                dx = sinShort(left);
+                dy = cosShort(left);
             } else {
-                dx = sinShort(right.value);
-                dy = cosShort(right.value);
+                dx = sinShort(angle);
+                dy = cosShort(angle);
             }
         }
     }

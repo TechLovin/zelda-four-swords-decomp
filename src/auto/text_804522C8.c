@@ -232,7 +232,9 @@ struct UnkStruct_8053AAF8 {
 }; /* only the start is known */
 
 struct UnkStruct_80529DEC {
-    /* 0x000 */ u8 unk_0x000[0x118];
+    /* 0x000 */ u8 unk_0x000[0x4C];
+    /* 0x04C */ JKRArchive* unk_0x04C;
+    /* 0x050 */ u8 unk_0x050[0x118 - 0x50];
     /* 0x118 */ s32 unk_0x118;
     /* 0x11C */ s32 unk_0x11C;
 }; /* only the start is known */

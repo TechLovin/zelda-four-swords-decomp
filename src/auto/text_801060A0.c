@@ -124,7 +124,6 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char* lbl_80539EC8;
 extern const f32 lbl_8053C274; /* 0.0f */
-extern const f32 lbl_8053C278; /* 1.0f */
 
 void fn_80046CFC(Mtx mtx, f32 x, f32 y, f32 z); /* PSMTXTrans */
 f64 fn_8006FCD4(f64 x);                         /* cos */

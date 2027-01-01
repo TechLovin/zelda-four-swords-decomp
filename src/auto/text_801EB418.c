@@ -1,3 +1,87 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+#pragma use_lmw_stmw on
+
+typedef struct SinCosEntry {
+    /* 0x0 */ f32 sin;
+    /* 0x4 */ f32 cos;
+} SinCosEntry; // size: 0x8
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size: 0xC
+
+typedef struct JPAEmitterManager JPAEmitterManager;
+
+typedef struct JPABaseEmitter {
+    /* 0x00 */ u8 unk_0x00[0xBB];
+    /* 0xBB */ u8 mAlpha; /* name inferred */
+} JPABaseEmitter;
+
+typedef struct UnkStruct_8053AB10_0x28 {
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ JPAEmitterManager* unk_0x0C;
+} UnkStruct_8053AB10_0x28;
+
+/* ring of seven effects around a center one, constructed by fn_801EB950 */
+typedef struct UnkStruct_801EB950 {
+    /* 0x00 */ Vec3f mPos;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ s32 unk_0x10;
+    /* 0x14 */ u8 unk_0x14[0x34 - 0x14];
+    /* 0x34 */ JPABaseEmitter* mEffects[7];
+    /* 0x50 */ JPABaseEmitter* mCenterEffect;
+    /* 0x54 */ f32 mAlpha;
+    /* 0x58 */ f32 mTargetAlpha;
+    /* 0x5C */ u8 unk_0x5C;
+    /* 0x5E */ s16 mAngle;
+} UnkStruct_801EB950;
+
+extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
+extern const f32 lbl_8053F678;     /* 0.0f */
+extern const f32 lbl_8053F690;
+extern const f32 lbl_8053F694;
+extern const f32 lbl_8053F698; /* 14.0f */
+
+void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitterManager::forceDeleteEmitter
+UnkStruct_8053AB10_0x28* fn_8013C824(void);
+u8 fn_8013CB44(JPABaseEmitter* emitter, const Vec3f* pos, s32 layer, s32 priority, u8 checkHeight);
+s32 fn_801CD950(f32* value, f32 target, f32 step);
+
+static inline f32 sinShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 cosShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
+static inline void rotate(f32* outX, f32* outY, f32 x, f32 y, s16 angle) {
+    f32 sin = sinShort(angle);
+    f32 cos = cosShort(angle);
+    f32 rotatedY = x * sin + y * cos;
+    f32 rotatedX = x * cos - y * sin;
+
+    *outX = rotatedX;
+    *outY = rotatedY;
+}
+
+static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
+static inline u8 isFadedOut(const UnkStruct_801EB950* self) {
+    u8 result = FALSE;
+
+    if (self->unk_0x5C != 0 && lbl_8053F678 == self->mAlpha) {
+        result = TRUE;
+    }
+    return result;
+}

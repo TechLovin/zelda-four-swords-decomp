@@ -327,6 +327,72 @@ typedef struct J3DAnmTevRegKeyData {
     /* 0x54 */ u32 mKAOffset;
 } J3DAnmTevRegKeyData; // size 0x58
 
+typedef struct J3DAnmTextureSRTKey {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mAttribute;
+    /* 0x06 */ s16 mFrameMax;
+    /* 0x08 */ f32 mFrame;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ s32 mDecShift;
+    /* 0x14 */ u16 mTrackNum;
+    /* 0x18 */ void* mAnmTable;
+    /* 0x1C */ u16 mScaleNum;
+    /* 0x1E */ u16 mRotNum;
+    /* 0x20 */ u16 mTransNum;
+    /* 0x24 */ f32* mScaleData;
+    /* 0x28 */ s16* mRotData;
+    /* 0x2C */ f32* mTransData;
+    /* 0x30 */ u8* mUpdateTexMtxID;
+    /* 0x34 */ u16* mUpdateMaterialID;
+    /* 0x38 */ JUTNameTab mUpdateMaterialName;
+    /* 0x48 */ void* mSRTCenter;
+    /* 0x4C */ u16 mPostScaleNum;
+    /* 0x4E */ u16 mPostRotNum;
+    /* 0x50 */ u16 mPostTransNum;
+    /* 0x54 */ f32* mPostScaleData;
+    /* 0x58 */ s16* mPostRotData;
+    /* 0x5C */ f32* mPostTransData;
+    /* 0x60 */ u16 mPostTrackNum;
+    /* 0x64 */ void* mPostAnmTable;
+    /* 0x68 */ u8* mPostUpdateTexMtxID;
+    /* 0x6C */ u16* mPostUpdateMaterialID;
+    /* 0x70 */ JUTNameTab mPostUpdateMaterialName;
+    /* 0x80 */ void* mPostSRTCenter;
+    /* 0x84 */ s32 mTexMtxCalcType;
+} J3DAnmTextureSRTKey; // size 0x88
+
+typedef struct J3DAnmTextureSRTKeyData {
+    /* 0x00 */ u8 unk_0x00[0x8];
+    /* 0x08 */ u8 mAttribute;
+    /* 0x09 */ u8 mDecShift;
+    /* 0x0A */ s16 mFrameMax;
+    /* 0x0C */ u16 mTrackNum;
+    /* 0x0E */ u16 mScaleNum;
+    /* 0x10 */ u16 mRotNum;
+    /* 0x12 */ u16 mTransNum;
+    /* 0x14 */ u32 mTableOffset;
+    /* 0x18 */ u32 mUpdateMaterialIDOffset;
+    /* 0x1C */ u32 mNameTabOffset;
+    /* 0x20 */ u32 mUpdateTexMtxIDOffset;
+    /* 0x24 */ u32 mSRTCenterOffset;
+    /* 0x28 */ u32 mScaleOffset;
+    /* 0x2C */ u32 mRotOffset;
+    /* 0x30 */ u32 mTransOffset;
+    /* 0x34 */ u16 mPostTrackNum;
+    /* 0x36 */ u16 mPostScaleNum;
+    /* 0x38 */ u16 mPostRotNum;
+    /* 0x3A */ u16 mPostTransNum;
+    /* 0x3C */ u32 mPostTableOffset;
+    /* 0x40 */ u32 mPostUpdateMaterialIDOffset;
+    /* 0x44 */ u32 mPostNameTabOffset;
+    /* 0x48 */ u32 mPostUpdateTexMtxIDOffset;
+    /* 0x4C */ u32 mPostSRTCenterOffset;
+    /* 0x50 */ u32 mPostScaleOffset;
+    /* 0x54 */ u32 mPostRotOffset;
+    /* 0x58 */ u32 mPostTransOffset;
+    /* 0x5C */ s32 mTexMtxCalcType;
+} J3DAnmTextureSRTKeyData; // size 0x60
+
 typedef struct J3DTevStageInfo {
     /* 0x00 */ u8 mTevMode;
     /* 0x01 */ u8 mTevColorA;

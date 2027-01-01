@@ -72,8 +72,12 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053F8F8;
 }
 
+static inline UnkActor_80208520* findActor(void* manager, s32 id) {
+    return (UnkActor_80208520*)fn_801F666C(manager, id);
+}
+
 static inline UnkActor_80208520* getActor(s32 id) {
-    return (UnkActor_80208520*)fn_801F666C(fn_801F856C(), id);
+    return findActor(fn_801F856C(), id);
 }
 
 /* average position of the remaining children */
@@ -137,6 +141,8 @@ void fn_80208520(UnkActor_80208520* self, Vec2f* pos, Vec2f* step) {
     s32 direction;
     f32 offsetX;
     f32 offsetY;
+    f32 x;
+    f32 y;
 
     if (self->unk_0x2AC == 0) {
         step->x = lbl_8053F8E0;
@@ -163,6 +169,8 @@ void fn_80208520(UnkActor_80208520* self, Vec2f* pos, Vec2f* step) {
         offsetY -= lbl_8053F908;
         break;
     }
-    pos->x = center.x + offsetX - lbl_8053F90C * step->x;
-    pos->y = center.y + offsetY - lbl_8053F90C * step->y;
+    x = center.x + offsetX - lbl_8053F90C * step->x;
+    y = center.y + offsetY - lbl_8053F90C * step->y;
+    pos->x = x;
+    pos->y = y;
 }

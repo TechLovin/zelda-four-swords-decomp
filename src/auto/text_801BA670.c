@@ -31,7 +31,7 @@ typedef struct UnkPaletteMap {
 typedef struct UnkDrawParams {
     /* 0x00 */ UnkPaletteMap mPaletteMap;
     /* 0x18 */ Mtx* mMtx;
-    /* 0x1C */ u8 unk_0x1C;
+    /* 0x1C */ s8 unk_0x1C;
     /* 0x1D */ u8 unk_0x1D;
     /* 0x1E */ u8 unk_0x1E;
     /* 0x1F */ u8 unk_0x1F;
@@ -112,4 +112,35 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_801BA670(UnkActor_801BA670* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    switch (self->unk_0x248) {
+        case 0:
+        case 1:
+            break;
+        default:
+            if (!(Vec3f_LengthSq(&self->mScale) <= 32.0f * lbl_80539D44[0])) {
+                UnkDrawParams_init(&params);
+                Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
+                Mtx_setScale(mtx, self->mScale.x, self->mScale.y, self->mScale.z);
+                params.mMtx = &mtx;
+                switch (self->unk_0x280) {
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 14:
+                    case 15:
+                        params.unk_0x1C = -1;
+                        break;
+                }
+                fn_801F06F0(self, lbl_80469380, self->unk_0x280 + 0xD5, 1.0f, 1.0f, &params, -1);
+            }
+            break;
+    }
 }

@@ -108,8 +108,10 @@ static inline void UnkActor_getBox(const UnkActor_802C89FC* self, Box2f* box) {
 }
 
 static inline void UnkActor_press(UnkActor_802C89FC* self) {
-    if (self->mPressedTile == 0x30 || self->mPressedTile == 0x10) {
-        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + self->mLayerOffset, self->mTileIndex, self->mPressedTile);
+    s32 pressedTile = self->mPressedTile;
+
+    if (pressedTile == 0x30 || pressedTile == 0x10) {
+        fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + self->mLayerOffset, self->mTileIndex, pressedTile);
     } else {
         u16 tile = fn_80226998(&self->mPos, self->mLayer);
 
@@ -134,4 +136,50 @@ static inline void UnkActor_press(UnkActor_802C89FC* self) {
 
 static inline void UnkActor_putReleasedTile(UnkActor_802C89FC* self) {
     fn_802A3884(lbl_8053AC98, &self->mPos, 0, self->mLayer + self->mLayerOffset, self->mReleasedTile);
+}
+
+extern "C" void fn_802C89FC(UnkActor_802C89FC* self) {
+    if (self->mParams >> 27 == 0) {
+        Box2f box;
+        s32 player;
+
+        Box2f_set(&self->mBox, lbl_80540D68, lbl_80540D68, lbl_80540D6C, lbl_80540D6C);
+        UnkActor_getBox(self, &box);
+        player = fn_8023AF14(&box, self->mLayer, lbl_80540D5C, 0);
+        switch (self->mState) {
+        case 0:
+            if (player >= 0) {
+                UnkActor_press(self);
+            }
+            break;
+        case 1:
+            if (player < 0) {
+                UnkActor_putReleasedTile(self);
+                self->unkVirtual_0x54(0);
+                self->mState = 0;
+            }
+            break;
+        }
+    } else {
+        switch (self->mState) {
+        case 0:
+            if (self->unkVirtual_0x34() == TRUE) {
+                UnkActor_press(self);
+            }
+            break;
+        case 1:
+            if (!self->unkVirtual_0x34()) {
+                UnkActor_putReleasedTile(self);
+                self->unkVirtual_0x54(0);
+                self->mState = 0;
+            }
+            break;
+        case 2:
+            break;
+        case 3:
+            UnkActor_putReleasedTile(self);
+            self->mState = 0;
+            break;
+        }
+    }
 }

@@ -147,6 +147,7 @@ s32 fn_8004810C(const char* path);                               /* DVDConvertPa
 /* The paths of the stream files, in a "bsft" resource */
 struct JAUStreamPathTable {
     JAUStreamPathTable() { fn_8003C794(this); }
+    void init(const void* data) { fn_8003C7A0(this, data); }
     bool isValid() const { return mData != 0; }
 
     /* 0x0 */ const void* mData;
@@ -753,20 +754,20 @@ extern "C" JAUSoundNameTable* fn_8003D728(JAUSection* self, const void* bstn, u3
 extern "C" JAIStreamDataMgr* fn_8003D7F4(JAUSection* self, const void* bsft, bool convertPaths) {
     {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
-        StreamDataMgrBase* dataMgr = 0;
+        JAIStreamDataMgr* dataMgr = 0;
         if (convertPaths) {
-            StreamFileTable* fileTable = new StreamFileTable(bsft);
+            JAUStreamFileTable* fileTable = new JAUStreamFileTable(bsft);
             if (fileTable->isValid()) {
                 dataMgr = fileTable;
             }
         } else {
-            StreamPathMgr* pathMgr = new StreamPathMgr();
-            fn_8003C7A0(&pathMgr->mTable, bsft);
+            JAUStreamPathMgr* pathMgr = new JAUStreamPathMgr();
+            fn_8003C7A0(pathMgr, bsft);
             if (pathMgr->isValid()) {
                 dataMgr = pathMgr;
             }
         }
-        self->mSectionHeap->mStreamDataMgr = (JAIStreamDataMgr*)dataMgr;
+        self->mSectionHeap->mStreamDataMgr = dataMgr;
     }
     return self->mSectionHeap->mStreamDataMgr;
 }

@@ -266,6 +266,45 @@ extern const f32 lbl_8053D268;
 void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void* dtor_801F593C(void* self, s16 shouldDelete); /* base class destructor */
 void dtor_80084580(void* ptr);                     /* operator delete */
+BOOL fn_801535B4(UnkActor_801535B4* self) {
+    s32 type;
+
+    if (getLayerFlag(self->mLayer)) {
+        return FALSE;
+    }
+    if (self->mState == 14) {
+        return TRUE;
+    }
+    if (self->mPos.z > lbl_8053D288) {
+        return FALSE;
+    }
+
+    self->unk_0x2B8.x = self->mPos.x;
+    self->unk_0x2B8.y = self->mPos.y;
+    self->unk_0x2B8.z = self->mPos.z;
+    self->unk_0x2B8.x = (s32)self->unk_0x2B8.x & 0xFFF8;
+    self->unk_0x2B8.y = (s32)self->unk_0x2B8.y & 0xFFF8;
+    self->unk_0x2B8.x += lbl_8053D314 * sinShort(fn_801F6874(self->mDirection));
+    self->unk_0x2B8.y += lbl_8053D314 * cosShort(fn_801F6874(self->mDirection));
+
+    type = fn_8022461C(&self->unk_0x2B8, self->mLayer);
+    if (type == 2 || type == 3 || type == 14) {
+        self->unk_0x250 = 10000;
+        self->unk_0x108 = 200;
+        self->unk_0x280 = 0;
+        if (type == 14 && fn_802DE9A0() == TRUE) {
+            self->unk_0x280 = 1;
+        }
+        zeroVec3f(&self->unk_0x3C);
+        zeroVec3f(&self->unk_0x2AC);
+        self->unk_0xD8 = 0;
+        self->unk_0xDC = 0;
+        self->mState = 13;
+        return TRUE;
+    }
+    return FALSE;
+}
+
 void* fn_801537A0(UnkStruct_8015394C* self, s16 shouldDelete) {
     s32 i;
 

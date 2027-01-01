@@ -1596,7 +1596,7 @@ typedef struct JUTDataFileHeader {
     /* 0x00 */ u32 mMagic;
     /* 0x04 */ u32 mType;
     /* 0x08 */ u32 mFileSize;
-    /* 0x0C */ u32 mBlockNum;
+    /* 0x0C */ const u32 mBlockNum;
     /* 0x10 */ u8 unk_0x10[0x10];
     /* 0x20 */ JUTDataBlockHeader mFirstBlock;
 } JUTDataFileHeader;
@@ -5155,7 +5155,7 @@ extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32
 }
 
 #pragma cplusplus on
-extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* __restrict self, J3DMaterial* material, s32 idx, u32 flags) {
+extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* __restrict self, J3DMaterial* __restrict material, s32 idx, u32 flags) {
     if (material == 0) {
         material = new J3DLockedMaterial();
         material->mColorBlock = (J3DColorBlock*)new J3DColorBlockNull();
@@ -6070,6 +6070,10 @@ void* fn_800CC2A0(void* self, s16 flag) {
 
 #pragma cplusplus on
 extern "C" J3DModelData* fn_800CC2E8(J3DModelLoader* self, const void* data, u32 flags) {
+    const JUTDataFileHeader* file = (const JUTDataFileHeader*)data;
+    const JUTDataBlockHeader* block;
+    u32 i;
+
     fn_80083A68(lbl_8053A8AC);
     J3DModelData* modelData = (J3DModelData*)fn_80084370(0xE4); /* sizeof(J3DModelData) */
     if (modelData != 0) {
@@ -6077,15 +6081,13 @@ extern "C" J3DModelData* fn_800CC2E8(J3DModelLoader* self, const void* data, u32
     }
     self->mpModelData = modelData;
     fn_800DF700(self->mpModelData);
-
-    const JUTDataFileHeader* file = (const JUTDataFileHeader*)data;
-    u32 blockNum = file->mBlockNum;
-    const JUTDataBlockHeader* block = &file->mFirstBlock;
     self->mpModelData->mpRawData = data;
     self->mpModelData->getJointTree().mModelDataType = 0;
     self->mpMaterialTable = &self->mpModelData->mMaterialTable;
 
-    for (u32 i = 0; i < blockNum; i++) {
+    u32 blockNum = file->mBlockNum;
+    block = &file->mFirstBlock;
+    for (i = 0; i < blockNum; i++) {
         switch (block->mType) {
             case 'INF1':
                 fn_800CCAEC(self, (const J3DModelInfoBlock*)block, flags);
@@ -6124,8 +6126,8 @@ extern "C" J3DModelData* fn_800CC2E8(J3DModelLoader* self, const void* data, u32
     fn_800E36AC(&self->mpModelData->getJointTree());
     self->setupBBoardInfo();
     if (self->mpModelData->mFlags & 0x100) {
-        for (u16 i = 0; i < self->mpModelData->getShapeNum(); i++) {
-            self->mpModelData->getShapeNodePointer(i)->onFlag(0x200);
+        for (u16 j = 0; j < self->mpModelData->getShapeNum(); j++) {
+            self->mpModelData->getShapeNodePointer(j)->onFlag(0x200);
         }
     }
     return self->mpModelData;

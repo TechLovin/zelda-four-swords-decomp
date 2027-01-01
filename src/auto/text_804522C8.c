@@ -212,9 +212,34 @@ struct UnkClass_8045270C {
     /* 0xEC */ UnkPane* unk_0xEC;
     /* 0xF0 */ u8 unk_0xF0[0xF4 - 0xF0];
     /* 0xF4 */ UnkPane* unk_0xF4;
+    /* 0xF8 */ s16 unk_0xF8; /* index into unk_0x108 */
+    /* 0xFA */ s16 unk_0xFA;
+    /* 0xFC */ s16 unk_0xFC;
+    /* 0xFE */ s16 unk_0xFE;
+    /* 0x100 */ u8 unk_0x100[0x108 - 0x100];
+    /* 0x108 */ f32 unk_0x108[3];
+    /* 0x114 */ f32 unk_0x114;
+    /* 0x118 */ f32 unk_0x118;
+    /* 0x11C */ u8 unk_0x11C[0x132 - 0x11C];
+    /* 0x132 */ s16 unk_0x132;
+    /* 0x134 */ u8 unk_0x134[0x184 - 0x134];
+    /* 0x184 */ s32 unk_0x184;
 };
 
 extern "C" {
+extern const char lbl_80491400[17]; /* "kk_pYback_01.bti" */
+extern const char lbl_80491414[19]; /* "kk_pCselect_01.bti" */
+extern UnkStruct_80529DEC lbl_80529DEC;
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern const f32 lbl_80543DF8; /* 300.0f */
+extern const f32 lbl_80543E18; /* -480.0f */
+
+void fn_80402E08(UnkPane* self, f32 x, f32 y);
+void* fn_80403084(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x4C */
+void* fn_804030C4(u32 type, const char* name); /* gets a resource from the archive */
+void fn_804310CC(UnkStruct_804316EC* self);
+void fn_8044D894(UnkClass_8045270C* self);
+
 extern u8 lbl_804B1D58[]; /* UnkClass_8045270C vtable */
 extern UnkClass_8045270C* lbl_8053AF40; /* the only instance */
 extern void* lbl_8053AF80; /* sound manager */

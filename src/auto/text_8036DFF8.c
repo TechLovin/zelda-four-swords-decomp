@@ -51,10 +51,99 @@ void* fn_802D6A9C(void);              /* scene */
 const char* fn_802D9C4C(void* scene); /* the scene's name */
 s32 fn_802F9908(void* self, s32 layer, s32 index);
 
+static inline void Vec2f_set(UnkVec2_80226AE0* vec, f32 x, f32 y) {
+    vec->x = x;
+    vec->y = y;
+}
+
+static inline u32 getTile(UnkVec2_80226AE0* pos, s32 layer) {
+    return fn_802F9908(lbl_8053AB10->unk_0x20, layer, fn_80226BC4(pos, layer)) & 0x3FF;
+}
+
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+
+void fn_8036DFF8(UnkLeaf* self) {
+    u32 tile = self->mParams & 0x3FF;
+
+    if (tile == 0x1E1) {
+        Vec3f_copy(&self->mTilePos, &self->mPos);
+        self->mPos.x += lbl_80542D4C;
+        self->mPos.y += lbl_80542D50;
+        self->mTile = tile;
+    } else if (tile == 0x1E2) {
+        UnkVec2_80226AE0 left;
+
+        left.x = self->mPos.x - lbl_80542D4C;
+        left.y = self->mPos.y;
+        tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&left, self->mLayer)) & 0x3FF;
+        if (tile == 0x1E1) {
+            self->unk_0x11C = 0;
+            return;
+        }
+        Vec3f_copy(&self->mTilePos, &self->mPos);
+        self->mPos.y += lbl_80542D50;
+        self->mTile = tile;
+    } else if (tile == 0x1F1) {
+        UnkVec2_80226AE0 up;
+
+        up.x = self->mPos.x;
+        up.y = self->mPos.y - lbl_80542D4C;
+        tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&up, self->mLayer)) & 0x3FF;
+        if (tile == 0x1E1) {
+            self->unk_0x11C = 0;
+            return;
+        }
+        Vec3f_copy(&self->mTilePos, &self->mPos);
+        self->mPos.x += lbl_80542D4C;
+        self->mPos.y += lbl_80542D54;
+        self->mTile = tile;
+    } else {
+        UnkVec2_80226AE0 left;
+        UnkVec2_80226AE0 upLeft;
+
+        left.x = self->mPos.x - lbl_80542D4C;
+        left.y = self->mPos.y;
+        tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&left, self->mLayer)) & 0x3FF;
+        if (tile == 0x1F1) {
+            self->unk_0x11C = 0;
+            return;
+        }
+        upLeft.x = self->mPos.x - lbl_80542D4C;
+        upLeft.y = self->mPos.y - lbl_80542D4C;
+        tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&upLeft, self->mLayer)) & 0x3FF;
+        if (tile == 0x1E2) {
+            self->unk_0x11C = 0;
+            return;
+        }
+        Vec3f_copy(&self->mTilePos, &self->mPos);
+        self->mPos.y += lbl_80542D54;
+        self->mTile = tile;
+    }
+
+    self->mSceneName = fn_802D9C4C(fn_802D6A9C());
+    self->mSoundId = -1;
+    if (self->mSceneName[0] == 'r' || self->mSceneName[0] == 's') {
+        self->mType = 1;
+        self->mSoundId = 0x50046;
+    } else if (self->mSceneName[0] == 'l' || self->mSceneName[0] == 'x' || self->mSceneName[0] == 'p' ||
+               self->mSceneName[0] == 't') {
+        self->mType = 2;
+        self->mSoundId = 0x50047;
+    } else if (self->mSceneName[0] == 'u') {
+        self->mType = 3;
+        self->mSoundId = 0x50070;
+    } else if (self->mSceneName[0] != '1' || self->mSceneName[1] != 'b') {
+        self->mType = 0;
+        self->mSoundId = 0x50046;
+    } else {
+        self->unk_0x11C = 0;
+    }
+    self->unk_0x250 = 0;
+    self->unk_0x230 = 0;
 }

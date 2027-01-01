@@ -136,7 +136,7 @@ typedef struct J2DTevStage {
     u8 getAClamp() const { return (mData[5] & 0x08) >> 3; }
     u8 getAReg() const { return (mData[5] & 0xC0) >> 6; }
     u8 getAOp() const {
-        return getABias() != 3 ? getAOpMode() : (u8)(getAOpMode() + 8 + ((mData[5] & 0x30) >> 3));
+        return getABias() != 3 ? getAOpMode() : (u8)(getAOpMode() + 8 + getAScale() * 2);
     }
 
     u8 getRasSel() const { return mData[7] & 3; }
@@ -5399,51 +5399,13 @@ extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* 
     }
 }
 
+#pragma always_inline on
 extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent, JSURandomInputStream* stream, u32 flags,
                                      J2DMaterial* materials) {
-    fn_80097064(self);
-    *(void***)self = lbl_8049A0A8;
-    self->unk_0x19C = 0;
-    self->mAnmVtxColor = 0;
-
-    s32 position = stream->getPosition();
-    J2DScrnBlockHeader header;
-    fn_80086AF8(stream, &header, sizeof(header));
-    self->mKind = header.mTag;
-
-    s32 panePosition = stream->getPosition();
-    J2DScrnBlockHeader paneHeader;
-    fn_80086CC0(stream, &paneHeader, sizeof(paneHeader));
-    fn_80096684((struct J2DPane*)self, parent, stream);
-    fn_80086D7C(stream, panePosition + paneHeader.mSize, 0);
-
-    J2DPictureExInfo info;
-    fn_80066FFC(info.mTexCoord, (void*)fn_80097128, 0, sizeof(TVec2S16), 4);
-    fn_80086AF8(stream, &info, sizeof(info));
-    self->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
-    self->mMaterialIndex = info.mMaterialIndex;
-    self->setCornerInfo(info);
-    fn_80086D7C(stream, position + header.mSize, 0);
-
-    self->mMaterial = 0;
-    if (self->mMaterialIndex != 0xFFFF) {
-        self->mMaterial = &materials[self->mMaterialIndex];
-        materials[self->mMaterialIndex].unk_0x04 = (struct J2DPane*)self;
-    }
-    self->unk_0x198 = 0;
-    self->mAlpha = 0xFF;
-    self->unkVirtual_0x58();
-    for (int i = 0; i < 4; i++) {
-        self->mBlendColorRatio[i] = 1.0f;
-        self->mBlendAlphaRatio[i] = 1.0f;
-    }
-    for (int i = 0; i < 4; i++) {
-        self->mBlendColorRatioEx[i] = 1.0f;
-        self->mBlendAlphaRatioEx[i] = 1.0f;
-    }
+    ((J2DPictureExCtor*)self)->__ct(parent, stream, materials);
     return self;
 }
-
+#pragma always_inline reset
 extern "C" J2DPictureEx* fn_800B1CFC(J2DPictureEx* self, s16 flag) {
     if (self != 0) {
         *(void***)self = lbl_8049A0A8;

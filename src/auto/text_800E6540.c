@@ -953,6 +953,8 @@ void fn_800EC1E0(JPAEmitterManager* self, u8 groupID); // JPAEmitterManager::for
 void fn_800EA2C0(JPABaseShape* self, JPAEmitterWorkData* work); // JPABaseShape::setGX
 void fn_800F2478(JPAResource* self, JPAEmitterWorkData* work);  // JPAResource::drawP
 void fn_800F27AC(JPAResource* self, JPAEmitterWorkData* work);  // JPAResource::drawC
+void fn_800F2A9C(JPAResource* self);                            // JPAResource::setPTev
+void fn_800F2D14(JPAResource* self, JPAEmitterWorkData* work);  // JPAResource::setCTev
 void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work);  // JPAResource::calcWorkData_d
 
 static inline BOOL JPABaseShape_isDrawParentAhead(const JPABaseShape* self) {

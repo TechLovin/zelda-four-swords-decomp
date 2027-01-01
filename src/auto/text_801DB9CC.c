@@ -143,19 +143,20 @@ void fn_801DB9CC(Actor* self) {
     self->unk_0x2DE = 0;
     self->unk_0x2DC = fn_801CD664(0x10000);
     if (self->unk_0x16C == -1) {
-        Vec2f velocity;
+        f32 y;
+        f32 x;
 
-        velocity.x = self->unk_0x2B4.x;
-        velocity.y = self->unk_0x2B4.y;
-        if (Vec2f_isZero(&velocity) == FALSE) {
+        x = self->unk_0x2B4.x;
+        y = self->unk_0x2B4.y;
+        if (isZero(x, y) == FALSE) {
             Vec2f direction;
 
-            if (velocity.x < lbl_8053F2E4) {
+            if (x < lbl_8053F2E4) {
+                Vec2f_setRotated(&direction, x, y, -0x4000);
                 self->unk_0x230 |= 0x2000;
-                Vec2f_rotate(&direction, &velocity, -0x4000);
             } else {
+                Vec2f_setRotated(&direction, x, y, 0x4000);
                 self->unk_0x230 &= ~0x2000;
-                Vec2f_rotate(&direction, &velocity, 0x4000);
             }
             if (fn_801CD664(2) == 0) {
                 direction.x = -direction.x;
@@ -166,10 +167,8 @@ void fn_801DB9CC(Actor* self) {
             self->unk_0x2DE = lbl_8053F30C * (lbl_8053F310 * sqrtf(Vec2f_lengthSq(&self->unk_0x2B4)));
         }
     }
-    offset.x = -sinShort(self->unk_0x2DC);
-    offset.y = -cosShort(self->unk_0x2DC);
-    offset.x *= self->unk_0x2D4;
-    offset.y *= self->unk_0x2D4;
+    Vec2f_set(&offset, -sinShort(self->unk_0x2DC), -cosShort(self->unk_0x2DC));
+    Vec2f_scale(&offset, self->unk_0x2D4);
     self->unk_0x2BC.x = self->mPos.x;
     self->unk_0x2BC.y = self->mPos.y;
     self->unk_0x2BC.x += offset.x;

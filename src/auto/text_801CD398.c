@@ -42,32 +42,21 @@ static inline s32 getRandomIndexExcept(s32 exclude) {
 }
 
 s32 fn_801CD398(s32 exclude0, s32 exclude1) {
-    s32 i;
+    s32 candidates[2];
+    s32* candidate;
     s32 count;
+    s32 i;
 
     if (exclude0 == exclude1) {
-        s32 candidates[3];
-        s32* candidate = candidates;
-
-        count = 0;
-        for (i = 0; i < 4; i++) {
-            if (i != exclude0) {
-                *candidate++ = i;
-                count++;
-            }
-        }
-        return candidates[(s32)(count * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
-    } else {
-        s32 candidates[2];
-        s32* candidate = candidates;
-
-        count = 0;
-        for (i = 0; i < 4; i++) {
-            if (i != exclude0 && i != exclude1) {
-                *candidate++ = i;
-                count++;
-            }
-        }
-        return candidates[(s32)(count * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
+        return getRandomIndexExcept(exclude0);
     }
+    candidate = candidates;
+    count = 0;
+    for (i = 0; i < 4; i++) {
+        if (i != exclude0 && i != exclude1) {
+            *candidate++ = i;
+            count++;
+        }
+    }
+    return candidates[(s32)(count * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))];
 }

@@ -205,7 +205,7 @@ extern "C" void fn_8015F9C0(UnkStruct_80160278* self) {
     }
 
     if (self->unk_0x288 > 0.0f) {
-        drawBars(self->unk_0x288 * self->unk_0x288);
+        drawBars(self->unk_0x288);
     }
 }
 #pragma cplusplus reset

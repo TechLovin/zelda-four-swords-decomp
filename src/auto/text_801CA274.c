@@ -100,8 +100,7 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    x = lbl_8053EF30 * guess * (lbl_8053EF34 - x * (guess * guess));
-    return x;
+    return lbl_8053EF30 * guess * (lbl_8053EF34 - x * (guess * guess));
 }
 
 static inline void Vec2f_scale(Vec2f* self, f32 scale) {

@@ -216,17 +216,10 @@ s32 fn_800282C8(s32 priority, s32 msgCount, u32 stackSize) {
     return TRUE;
 }
 
-JASHeap* fn_80028374(JASHeap* self, void* disposer) {
-    void* ptr = self;
-    JSUTree* tree = ptr;
-
-    fn_80086F44((JSUPtrList*)tree);
-    fn_80086E2C((JSUPtrLink*)((u8*)tree + sizeof(JSUPtrList)), self);
-    self->mDisposer = disposer;
-    self->mBase = NULL;
-    self->mSize = 0;
-    self->unk_0x40 = 0;
-    fn_80043530(self->mMutex);
+#pragma cplusplus on
+/* JASHeap::JASHeap */
+extern "C" JASHeap* fn_80028374(JASHeap* self, void* disposer) {
+    self->__ct(disposer);
     return self;
 }
 #pragma cplusplus reset

@@ -154,3 +154,87 @@ static inline void playSound(UnkObject_803E9A20* object, u32 soundId) {
 
 #pragma exceptions reset
 #pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma exceptions on
+extern "C" void fn_803E9A20(UnkStruct_803E9A20* self) {
+    switch (self->unk_0x26C) {
+    case 0:
+        if (fn_804317AC(lbl_8053AEC0)) {
+            self->unk_0x26C = 1;
+        }
+        break;
+    case 2:
+        if (fn_80431740(lbl_8053AEC0)) {
+            self->unk_0x26C = 0;
+            self->unk_0x1D8 = self->mState;
+            self->mState = 7;
+        }
+        break;
+    case 1:
+    default:
+        if (self->mControllerCount == self->unk_0x1BC + 1) {
+            self->unk_0x26C = 2;
+            fn_80458880(lbl_8053AF80, 0xB, -1);
+        } else if ((lbl_8053AAF8->unk_0x82 & 0x10) && fn_8030A308(lbl_8053AD30, fn_8030AAF4(0))) {
+            if (fn_80309C4C(lbl_8053AD30, 0x1100, lbl_80529DEC.unk_0x23C + 1)) {
+                self->unk_0x26C = 2;
+                fn_80458880(lbl_8053AF80, 0xB, -1);
+            } else if (fn_80309C4C(lbl_8053AD30, 0x200, lbl_80529DEC.unk_0x23C + 1)) {
+                self->unk_0x26C = 2;
+                fn_80458880(lbl_8053AF80, 0xC, -1);
+            }
+        } else if (fn_80309C4C(lbl_8053AD30, 0x1300, lbl_80529DEC.unk_0x23C + 1)) {
+            self->unk_0x26C = 2;
+            fn_80458880(lbl_8053AF80, 0xB, -1);
+        }
+        break;
+    }
+
+    self->unk_0x25E++;
+    if (self->unk_0x25E >= 100) {
+        self->unk_0x25E = 0;
+    }
+    self->unk_0x25C++;
+    if (self->unk_0x25C >= 100) {
+        self->unk_0x25C = 0;
+    }
+
+    for (s32 i = 0; i < 4; i++) {
+        if (lbl_8053AAF8->unk_0x82 & (u8)(1 << (i + 4))) {
+            self->unk_0x220[i]++;
+            if (self->unk_0x220[i] >= 130) {
+                self->unk_0x220[i] = 100;
+            }
+            if (self->unk_0x220[i] == 11) {
+                self->unk_0x07C[i]->unk_0x44 = 0;
+                self->unk_0x07C[i]->unk_0x45 = 0;
+                playSound(self->unk_0x07C[i], 0x10001);
+            } else if (self->unk_0x220[i] == 36) {
+                Vec3f pos1;
+                Vec3f pos2;
+                J2DPane* pane;
+
+                f32 width = self->mScreen->search(lbl_80478190[i])->getWidth();
+                pane = self->mScreen->search(lbl_80478190[i]);
+                self->unk_0x08C.x = lbl_805436D8 * (width * lbl_80543658 + pane->mGlobalBounds.x0) / lbl_8053A980->getFbWidth();
+                f32 height = self->mScreen->search(lbl_80478190[i])->getHeight();
+                pane = self->mScreen->search(lbl_80478190[i]);
+                self->unk_0x08C.y =
+                    lbl_805436DC * (lbl_80543660 + (height * lbl_80543658 + pane->mGlobalBounds.y0)) / lbl_8053A980->getEfbHeight();
+                self->unk_0x08C.z = lbl_80543664;
+                self->unk_0x07C[i]->unk_0x44 = 0;
+                self->unk_0x07C[i]->unk_0x45 = 0;
+                playSound(self->unk_0x07C[i], 0x2000E);
+                getEffectPos(&pos1, self);
+                fn_8013CC50(0, &pos1, 0xCB, 1, 0, NULL, NULL, 1, lbl_80543668);
+                getEffectPos(&pos2, self);
+                fn_8013CC50(0, &pos2, 0xCC, 1, 0, NULL, NULL, 1, lbl_80543668);
+            }
+        } else {
+            self->unk_0x220[i] = 0;
+        }
+    }
+}
+#pragma exceptions reset
+#pragma cplusplus reset

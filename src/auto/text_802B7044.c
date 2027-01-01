@@ -152,7 +152,7 @@ s32 fn_8023DE58(s32 player);    // the player's layer
 Vec3f* fn_8023E724(s32 player); // the player's position
 Vec3f* fn_8023E7B0(s32 player);
 u8 fn_8023F264(s32 player);
-void fn_8029D8F0(void* self, Vec3f* pos, s32 layer, s32 arg3, s32 arg4);
+void fn_8029D8F0(void* self, const Vec3f* pos, s32 layer, s32 arg3, s32 arg4);
 void* fn_802D6A9C(void);
 void fn_802D7584(void* self, s32 index, u8 value);
 u8 fn_8030C210(void* self, const Vec3f* pos);

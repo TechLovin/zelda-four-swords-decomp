@@ -100,9 +100,9 @@ typedef struct J2DTevStage {
     u8 getABias() const { return mData[5] & 0x03; }
     u8 getAScale() const { return (mData[5] & 0x30) >> 4; }
     u8 getAClamp() const { return (mData[5] & 0x08) >> 3; }
-    u8 getAReg() const { return (mData[5] & 0xC0) >> 6; }
+    u8 getAReg() const { return (mData[5] >> 6) & 0x03; }
     u8 getAOp() const {
-        return getABias() != 3 ? getAOpMode() : (u8)(getAOpMode() + getAScale() * 2 + 8);
+        return getABias() != 3 ? getAOpMode() : (u8)(getAScale() * 2 + getAOpMode() + 8);
     }
 
     u8 getRasSel() const { return mData[7] & 3; }

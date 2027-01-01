@@ -22,8 +22,12 @@ typedef struct UnkWave {
     /* 0x2BC */ u8 mId;
 } UnkWave;
 
-static inline f32 JMASSin(s32 angle) {
+static inline f32 sinShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 JMASSin(s32 angle) {
+    return sinShort(angle);
 }
 
 static inline void UnkWave_start(UnkWave* self, u8 id, u8 type) {
@@ -77,9 +81,8 @@ s32* fn_8030B1E8(UnkWave* self, u8 id, u8 type, s32 pos) {
     }
 
     angle = self->mPhase;
-    for (i = 0; i < WAVE_LINE_COUNT; i++) {
+    for (i = 0; i < WAVE_LINE_COUNT; i++, angle += 0x200) {
         self->mOffsets[i] = self->mAmplitude * JMASSin(angle);
-        angle += 0x200;
     }
 
     if (self->mType == 0 || self->mType == 4) {

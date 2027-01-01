@@ -4771,7 +4771,7 @@ extern "C" TProcessResult fn_80077E68(TProcessor* self) {
 }
 
 /* process_onSelect_: a choice's text has ended */
-extern "C" BOOL fn_80077EE8(TProcessor* self) {
+extern "C" TProcessResult fn_80077EE8(TProcessor* self) {
     self->mSelectRest--;
     if (self->mSelectRest != 0) {
         self->popCurrent();

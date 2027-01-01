@@ -80,15 +80,16 @@ static inline void applyFlags(UnkActorGroup_801C0DCC* self, u32 allReady) {
             }
         }
     }
+}
 
+static inline void updateActors(UnkActorGroup_801C0DCC* self) {
+    u32 allReady = isAllReady(self);
+
+    applyFlags(self, allReady);
     self->mFlags &= ~0x28;
     if (allReady) {
         self->mFlags &= ~0x10;
     }
-}
-
-static inline void updateActors(UnkActorGroup_801C0DCC* self) {
-    applyFlags(self, getReadyCount(self) >= self->unk_0x2);
 }
 
 void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {

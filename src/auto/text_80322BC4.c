@@ -55,3 +55,89 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541AEC;
 }
+
+void fn_80322BC4(UnkActor_80322BC4* self) {
+    s32 items[10];
+    s32 rank = 0;
+    s32 count = 0;
+    f32 chance;
+
+    if (lbl_8053AAF8->unk_0x7E == 0) {
+        rank = 4;
+    } else if (lbl_8053AAF8->unk_0x7F == 1) {
+        s32 own = fn_80236228(self->mPlayer);
+        s32 i;
+
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) == 1 && self->mLayer == fn_8023DE58(i) && !fn_80230188(i) && own < fn_80236228(i)) {
+                rank++;
+            }
+        }
+    } else {
+        s32 own = fn_80237774(self->mPlayer);
+        s32 i;
+
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i) && !fn_80230188(i) && own < fn_80237774(i)) {
+                rank++;
+            }
+        }
+    }
+
+    if ((self->mParams >> 18) & 1) {
+        items[0] = 10;
+        count++;
+    }
+    if ((self->mParams >> 19) & 1) {
+        items[count++] = 3;
+    }
+    if ((self->mParams >> 20) & 1) {
+        items[count++] = 4;
+    }
+    if ((self->mParams >> 21) & 1) {
+        items[count++] = 8;
+    }
+    if ((self->mParams >> 22) & 1) {
+        items[count++] = 6;
+    }
+    if ((self->mParams >> 23) & 1) {
+        items[count++] = 5;
+    }
+    if ((self->mParams >> 24) & 1) {
+        items[count++] = 7;
+    }
+    if ((self->mParams >> 25) & 1) {
+        items[count++] = 1;
+    }
+    if ((self->mParams >> 26) & 1) {
+        items[count++] = 9;
+    }
+    if ((self->mParams >> 4) & 1) {
+        items[count++] = 2;
+    }
+
+    self->unk_0x294 = items[(s32)(count * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) % count];
+    if (self->unk_0x294 != 2) {
+        switch (rank) {
+            case 0:
+                chance = lbl_80541B48;
+                break;
+            case 1:
+                chance = lbl_80541B2C;
+                break;
+            case 2:
+                chance = lbl_80541B4C;
+                break;
+            case 3:
+                chance = lbl_80541AD8;
+                break;
+            case 4:
+                chance = lbl_80541AE8;
+                break;
+        }
+        if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) >= chance) {
+            self->unk_0x298 = 2;
+        }
+    }
+    self->mState = 4;
+}

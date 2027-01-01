@@ -3,17 +3,26 @@
 #include "common.h"
 
 #pragma exceptions on
-extern u8 lbl_8053ACE8[4];
-extern u8 lbl_8053ACEC[4];
-extern u8 lbl_8053ACF0[4];
-extern u8 lbl_8053ACF4[4];
-extern u8 lbl_8053ACF8[4];
+u8 lbl_8053ACE8[4];
+u8 lbl_8053ACEC[4];
+u8 lbl_8053ACF0[4];
+u8 lbl_8053ACF4[4];
+u8 lbl_8053ACF8[4];
 s32 fn_8022EA0C(s32 player);
 s32 fn_8022F340(s32 index);
 s32 fn_8023ECF0(s32 index);
 u8 fn_8023ED8C(s32 index);
-void fn_80301D54(s32 player) {
-    resetPlayer(fn_8022F340(player));
+#pragma cplusplus on
+extern "C" void fn_80301D54(s32 player) {
+    s32 index = fn_8022F340(player);
+
+    if (lbl_8053ACF0[index] == 0) {
+        lbl_8053ACE8[index] = 0;
+        lbl_8053ACEC[index] = 0;
+        lbl_8053ACF4[index] = 0;
+    } else {
+        lbl_8053ACEC[index] = 0xFF;
+    }
     lbl_8053ACF8[player] = 0;
 
     if (fn_8023ED8C(player)) {
@@ -23,3 +32,4 @@ void fn_80301D54(s32 player) {
         }
     }
 }
+#pragma cplusplus reset

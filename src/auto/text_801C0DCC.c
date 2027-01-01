@@ -1,3 +1,31 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct UnkActor_801C0DCC {
+    /* 0x000 */ u8 unk_0x0[0x230];
+    /* 0x230 */ u32 unk_0x230;
+    /* 0x234 */ u8 unk_0x234[0x568 - 0x234];
+    /* 0x568 */ s32 unk_0x568;
+} UnkActor_801C0DCC;
+
+typedef struct UnkActorGroup_801C0DCC {
+    /* 0x00 */ u16 mFlags;
+    /* 0x02 */ u16 unk_0x2;
+    /* 0x04 */ u8 unk_0x4[0x8];
+    /* 0x0C */ s32 mCount;
+    /* 0x10 */ s32 mIds[16];
+    /* 0x50 */ s32 unk_0x50;
+} UnkActorGroup_801C0DCC;
+
+void* fn_8011921C(void);
+u8 fn_801186B0(void* self, s32 arg1);
+void* fn_801F856C(void);
+void* fn_801F666C(void* manager, s32 id);
+void fn_801F7AB8(void* manager, u32 type, s32 arg2);
+void fn_801C186C(void* actor);
+void fn_801C26FC(UnkActor_801C0DCC* actor);
+void fn_801C272C(UnkActor_801C0DCC* actor);
+void fn_801C27A8(UnkActor_801C0DCC* actor);

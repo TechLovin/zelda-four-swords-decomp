@@ -64,9 +64,7 @@ struct UnkClass_8012B0D8 {
     /* 0x070 */ u8 unk_0x070[0x230 - 0x70];
     /* 0x230 */ s32 mState;
     /* 0x234 */ s32 unk_0x234;
-    /* 0x238 */ f32 unk_0x238; // center of the camera range
-    /* 0x23C */ f32 unk_0x23C;
-    /* 0x240 */ f32 unk_0x240;
+    /* 0x238 */ Vec3f unk_0x238; // center of the camera range
     /* 0x244 */ u8 unk_0x244[0x248 - 0x244];
     /* 0x248 */ f32 unk_0x248; // half height of the camera range
     /* 0x24C */ u8 unk_0x24C[0x250 - 0x24C];

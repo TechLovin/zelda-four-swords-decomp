@@ -177,7 +177,6 @@ typedef void (*JASChannelCallback)(u32 type, struct JASChannel* channel, void* d
 
 extern struct JASGenericMemPool lbl_804B21CC; /* JASChannel's pool */
 extern const u8 lbl_8045D1DC[];               /* JASAramStream's oscillator data */
-extern const u32 lbl_8053B218;                /* 1 */
 
 void* fn_80028A8C(struct JASGenericMemPool* self, u32 size);                                       /* JASGenericMemPool::alloc */
 f32 fn_8002A1F0(void);                                                                             /* JASDriver::getDacRate */

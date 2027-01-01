@@ -71,9 +71,42 @@ u8 fn_802D800C(void* self, s32 bit);
 void fn_8012A008(UnkClass_8012A364* self);
 }
 
-void fn_8012A008(UnkClass_8012A364* self) {
+static inline void UnkClass_8012A364_setState(UnkClass_8012A364* self, s32 state) {
     s32 i;
 
+    self->mState = state;
+    switch (self->mState) {
+        case 0:
+            break;
+        case 1:
+            if (!fn_802D800C(fn_802D6A9C(), self->unk_0x230)) {
+                fn_8013CC50(self->mLayer, &self->mPos, 0x39F, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                for (i = 0; i < 5; i++) {
+                    if (self->mEffects[i] == NULL) {
+                        self->mEffects[i] = fn_8013CC50(self->mLayer, &self->mPos, lbl_80465098[i], 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                    }
+                }
+                fn_8013CC50(self->mLayer, &self->mPos, 0x3A0, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x39B, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x39C, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x39D, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x39E, 0, -1, NULL, NULL, 1, lbl_8053CB48);
+            } else {
+                for (i = 0; i < 5; i++) {
+                    if (self->mEffects[i] == NULL) {
+                        self->mEffects[i] = fn_8013CC50(self->mLayer, &self->mPos, lbl_804650A4[i], 0, -1, NULL, NULL, 1, lbl_8053CB48);
+                    }
+                }
+            }
+            if (!fn_802D800C(fn_802D6A9C(), self->unk_0x230)) {
+                fn_801F0E34(self, 0x5004D, 0);
+                self->unk_0x234 = 0;
+            }
+            break;
+    }
+}
+
+void fn_8012A008(UnkClass_8012A364* self) {
     fn_801F5938(self);
     self->unk_0x230 = (self->mParams >> 22) & 0x1F;
     if (self->unk_vt_0x34()) {
@@ -84,7 +117,7 @@ void fn_8012A008(UnkClass_8012A364* self) {
             case 1:
                 if (!fn_802D800C(fn_802D6A9C(), self->unk_0x230)) {
                     fn_8013CC50(self->mLayer, &self->mPos, 0x39F, 0, -1, NULL, NULL, 1, lbl_8053CB48);
-                    for (i = 0; i < 5; i++) {
+                    for (s32 i = 0; i < 5; i++) {
                         if (self->mEffects[i] == NULL) {
                             self->mEffects[i] = fn_8013CC50(self->mLayer, &self->mPos, lbl_80465098[i], 0, -1, NULL, NULL, 1, lbl_8053CB48);
                         }
@@ -95,7 +128,7 @@ void fn_8012A008(UnkClass_8012A364* self) {
                     fn_8013CC50(self->mLayer, &self->mPos, 0x39D, 0, -1, NULL, NULL, 1, lbl_8053CB48);
                     fn_8013CC50(self->mLayer, &self->mPos, 0x39E, 0, -1, NULL, NULL, 1, lbl_8053CB48);
                 } else {
-                    for (i = 0; i < 5; i++) {
+                    for (s32 i = 0; i < 5; i++) {
                         if (self->mEffects[i] == NULL) {
                             self->mEffects[i] = fn_8013CC50(self->mLayer, &self->mPos, lbl_804650A4[i], 0, -1, NULL, NULL, 1, lbl_8053CB48);
                         }

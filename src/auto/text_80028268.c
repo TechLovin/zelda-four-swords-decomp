@@ -103,9 +103,7 @@ void* fn_80086EDC(void* self, s16 flag);
 void fn_80086F44(JSUPtrList* self);
 
 #pragma cplusplus on
-static inline JSUTree* JSUTree_ct(void* ptr, void* owner) {
-    JSUTree* self = (JSUTree*)ptr;
-
+static inline JSUTree* JSUTree_ct(JSUTree* self, void* owner) {
     fn_80086F44(self);
     fn_80086E2C(&static_cast<JSUPtrLink&>(*self), owner);
     return self;

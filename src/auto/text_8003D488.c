@@ -502,6 +502,22 @@ extern JAUSectionHeap* lbl_8053A280; /* JASGlobalInstance<JAUSectionHeap>::sInst
 void* fn_80024B98(void* self, s16 flag); /* JAISeqDataMgr::~JAISeqDataMgr */
 }
 
+/* JASGlobalInstance<JAUSectionHeap>::~JASGlobalInstance */
+static inline void JAUSectionHeapInstance_dt(JAUSectionHeapInstance* self) {
+    if (self != NULL) {
+        if (lbl_8053A280 == static_cast<JAUSectionHeap*>(self)) {
+            lbl_8053A280 = 0;
+        }
+    }
+}
+
+/* JAUSectionHeap::TSectionHeapData::~TSectionHeapData */
+static inline void JAUSectionHeapData_dt(JAUSectionHeapData* self) {
+    if (self != NULL) {
+        JAUDynamicSeqDataMgr_dt(&self->mSeqDataMgr);
+    }
+}
+
 /* JASGlobalInstance<JAUSectionHeap>::~JASGlobalInstance, self is the base at 0xD4 */
 static inline void JAUSectionHeapInstance_dt(void** self) {
     if (self != NULL) {

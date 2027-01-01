@@ -947,6 +947,36 @@ typedef struct J3DColorBlockAmbientOn {
     /* 0x1C */ u32 mColorChanOffset;
     /* 0x20 */ J3DGXColor mAmbColor[2];
 } J3DColorBlockAmbientOn;
+
+extern "C" u32 lbl_80539E18;                                            /* SizeOfLoadColorChans */
+extern "C" void fn_800BFF38(const struct J3DLightObj* self, u32 lightNo); /* J3DLightObj::load */
+
+static inline u32 calcChanCtrl(u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffuseFn, s32 attnFn) {
+    return matSrc << 0 | enable << 1 | (lightMask & 0x0F) << 2 | ambSrc << 6 | (attnFn == 0 ? 0 : diffuseFn) << 7 |
+           (attnFn != 2) << 9 | (attnFn != 0) << 10 | (lightMask >> 4 & 0x0F) << 11;
+}
+
+static inline u8 getColorChanAttnFn(const J3DColorChan* chan) {
+    u8 attnFnTable[] = {2, 0, 2, 1};
+    return attnFnTable[(chan->mColorChanID >> 9) & 3];
+}
+
+static inline u8 getColorChanLightMask(const J3DColorChan* chan) {
+    return ((chan->mColorChanID >> 2) & 0x0F) | ((chan->mColorChanID >> 11) & 0x0F) << 4;
+}
+
+static inline void loadColorChan(const J3DColorChan* chan) {
+    GDWrite_u32(calcChanCtrl((chan->mColorChanID >> 1) & 1, (chan->mColorChanID >> 6) & 1, chan->mColorChanID & 1,
+                             getColorChanLightMask(chan), (chan->mColorChanID >> 7) & 3, getColorChanAttnFn(chan)));
+}
+
+static inline void loadColorChans(const J3DColorChan* chans) {
+    GDWriteXFCmdHdr(0x100E, 4);
+    loadColorChan(&chans[0]);
+    loadColorChan(&chans[2]);
+    loadColorChan(&chans[1]);
+    loadColorChan(&chans[3]);
+}
 #pragma cplusplus reset
 
 void* fn_80084370(u32 size); /* operator new */

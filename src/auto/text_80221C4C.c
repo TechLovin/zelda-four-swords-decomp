@@ -7,11 +7,8 @@
 #pragma cplusplus on
 struct Vec3f {
     Vec3f(const Vec3f& other) {
-        __vec2x32float__ otherXY = *(const __vec2x32float__*)&other.x;
-        f32 otherZ = other.z;
-
-        *(__vec2x32float__*)&x = otherXY;
-        z = otherZ;
+        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+        z = other.z;
     }
     Vec3f(f32 x_, f32 y_, f32 z_) {
         x = x_;

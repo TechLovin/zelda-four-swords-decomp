@@ -91,7 +91,7 @@ public:
     }
 
     /* 0x0000 */ u8 unk_0x0[0x4];
-    /* 0x0004 */ s32 mIndex;
+    /* 0x0004 */ const s32 mIndex;
     /* 0x0008 */ u8 unk_0x8[0xD60 - 0x8];
     /* 0x0D60 */ s32 mLeader; /* player index, negative if none */
     /* 0x0D64 */ u8 unk_0xD64[0x120C - 0xD64];
@@ -205,7 +205,7 @@ static inline bool isInactive(UnkPlayer* player) {
     return player->mLeader >= 0;
 }
 
-extern "C" BOOL fn_80240F28(UnkPlayer* player) {
+extern "C" bool fn_80240F28(UnkPlayer* player) {
     if (getMode(player) == 5 && isInactive(player)) {
         return fn_8023513C(fn_8022EA0C(player->mIndex));
     }

@@ -81,3 +81,63 @@ static inline void findNearest(UnkStruct_800FD498* self, const Vec3f* pos, s32 t
         }
     }
 }
+
+s32 fn_800FE3EC(UnkStruct_800FD498* self, u8 id, const Vec3f* pos, s32 type) {
+    UnkEntry_800FD498* entries[MAX_ENTRIES];
+    Vec3f start;
+    Vec3f diff;
+    s32 count;
+    f32 nearest;
+    f32 dist;
+    u16 idx;
+    int i;
+    UnkEntry_800FD498* entry;
+    u8 found;
+
+    self->mId = id;
+    self->mCount = 0;
+    self->mNearest = 0;
+    self->unk_0x01 = 0;
+    count = 0;
+    for (i = 0; i < MAX_ENTRIES; i++) {
+        self->mEntries[i] = 0;
+    }
+
+    found = fn_801F71E8(fn_801F856C(), self->mId, entries, &count, MAX_ENTRIES);
+    self->mCount = count;
+    if (!found || self->mCount == 0) {
+        return 0;
+    }
+
+    for (i = 0; i < self->mCount; i++) {
+        u32 index;
+
+        entry = entries[i];
+        index = getEntryIndex(entry);
+        if (index >= self->mCount || self->mEntries[(u8)index] != NULL) {
+            return 0;
+        }
+        self->mEntries[(u8)index] = entry;
+    }
+
+    for (i = 0; i < self->mCount; i++) {
+        if (self->mEntries[i] == NULL) {
+            return 0;
+        }
+    }
+
+    Vec3f_copy(&start, pos);
+    nearest = lbl_8053C0D8;
+    for (idx = 0; idx < self->mCount; idx++) {
+        if (type == getEntryType(self, idx)) {
+            Vec3f_copy(&diff, &self->mEntries[idx]->mPos);
+            Vec3f_subFrom(&diff, &start);
+            dist = fn_80047090(&diff);
+            if (dist < nearest) {
+                nearest = dist;
+                self->mNearest = idx;
+            }
+        }
+    }
+    return 1;
+}

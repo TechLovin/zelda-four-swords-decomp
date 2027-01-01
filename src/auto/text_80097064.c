@@ -828,6 +828,12 @@ struct GXColorS10 {
 
 struct J2DGXColorS10 : public GXColorS10 {
     J2DGXColorS10() {}
+    J2DGXColorS10(const J2DGXColorS10& other) {
+        r = other.r;
+        g = other.g;
+        b = other.b;
+        a = other.a;
+    }
 };
 
 /* Slot and member names follow JSystem where the use is clear */

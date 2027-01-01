@@ -49,3 +49,42 @@ static inline bool isPlayerBitSet(u8 flags, s32 index) {
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_8041E3B4(UnkStruct_8041E3B4* self, s32 index) {
+    bool active = isPlayerBitSet(lbl_8053AAF8->unk_0x82, index);
+    if (!active) {
+        self->unk_0x28F &= ~(u8)(1 << index);
+        return;
+    }
+    bool requested = isPlayerBitSet(lbl_8053AED0->unk_0xDD, index);
+    if (requested && !(self->unk_0x290 & (u8)(1 << index))) {
+        self->unk_0x290 |= (u8)(1 << index);
+        self->unk_0x28F |= (u8)(1 << index);
+        return;
+    }
+    if (lbl_8053AED0->unk_0xDC & 0x10) {
+        self->unk_0x28F &= ~(u8)(1 << index);
+        return;
+    }
+    if (fn_802D6A9C()->unk_0x131EF != 0 || fn_8022AF5C() || fn_8022B1AC() || fn_8022B160()) {
+        self->unk_0x28F &= ~(u8)(1 << index);
+        self->unk_0x293 |= (u8)(1 << index);
+        return;
+    }
+    if (lbl_8053AEC8->unk_0x5E == 1) {
+        for (s32 i = 0; i < fn_80138A30(lbl_8053AAF8); i++) {
+            self->unk_0x28F |= (u8)(1 << i);
+        }
+        lbl_8053AEC8->unk_0x5E = 0;
+        return;
+    }
+    if (lbl_8053AAF8->unk_0x4C == 0xB) {
+        self->unk_0x28F &= ~(u8)(1 << index);
+        return;
+    }
+    if (!fn_8022B1AC() && !fn_8022B160() && (self->unk_0x293 & (u8)(1 << index))) {
+        self->unk_0x28F |= (u8)(1 << index);
+        self->unk_0x293 &= ~(u8)(1 << index);
+    }
+}
+#pragma cplusplus reset

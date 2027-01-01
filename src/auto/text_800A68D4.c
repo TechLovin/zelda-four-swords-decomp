@@ -383,6 +383,33 @@ typedef enum GXTevRegID {
     GX_TEVREG2
 } GXTevRegID;
 
+typedef enum GXTevOp {
+    GX_TEV_ADD = 0,
+    GX_TEV_SUB = 1,
+    GX_TEV_COMP_R8_GT = 8,
+    GX_TEV_COMP_R8_EQ = 9,
+    GX_TEV_COMP_GR16_GT = 10,
+    GX_TEV_COMP_GR16_EQ = 11,
+    GX_TEV_COMP_BGR24_GT = 12,
+    GX_TEV_COMP_BGR24_EQ = 13,
+    GX_TEV_COMP_RGB8_GT = 14,
+    GX_TEV_COMP_RGB8_EQ = 15
+} GXTevOp;
+
+typedef enum GXTevBias {
+    GX_TB_ZERO,
+    GX_TB_ADDHALF,
+    GX_TB_SUBHALF,
+    GX_MAX_TEVBIAS
+} GXTevBias;
+
+typedef enum GXTevScale {
+    GX_CS_SCALE_1,
+    GX_CS_SCALE_2,
+    GX_CS_SCALE_4,
+    GX_CS_DIVIDE_2
+} GXTevScale;
+
 typedef enum GXTevKColorSel {
     GX_TEV_KCSEL_1 = 0x00,
     GX_TEV_KCSEL_K3_A = 0x1F

@@ -852,7 +852,7 @@ extern "C" bool fn_80082734(JKRExpHeap* self) {
     for (block = self->mHeadUsedList; block != 0; block = block->mNext) {
         if (block->mMagic != 'HM') {
             ok = false;
-            fn_800890B0(lbl_8045E37C, block, (block->mMagic >> 8) & 0xFF, JSULoByte(block->mMagic));
+            fn_800890B0(lbl_8045E37C, block, JSUHiByte(block->mMagic), JSULoByte(block->mMagic));
         }
         if (block->mNext != 0) {
             if (block->mNext->mMagic != 'HM') {

@@ -145,4 +145,74 @@ static inline u8 isLayerUnk131DF(s32 layer) {
 static inline bool isSwitchOn(s32 bit) {
     return bit > 0 && fn_802D800C(fn_802D6A9C(), bit);
 }
+static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
+    return self->unk_0x131DF[layer];
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801056E4(UnkActor* self) {
+    fn_801F5930(self);
+
+    if (isLayerUnk131DF(self->mLayer)) {
+        Rect rect(self->mRect);
+
+        rect.move(self->mPos.x, self->mPos.y);
+        fn_80239914(&rect, self->mLayer, self->mId);
+    }
+
+    if (isSwitchOn(self->mSwitch)) {
+        self->unk_0x11C = 0;
+        return;
+    }
+
+    switch (self->mState) {
+        case 0:
+            if (self->mRailId > 0) {
+                fn_800FE3EC(&self->mRail, self->mRailId, self->mPos, self->mLayer);
+                if (self->mRailId > 0 && self->mStartIndex > 0 &&
+                    self->mStartIndex <= fn_800FD894(&self->mRail, -1, 0, 0)) {
+                    self->mRail.setNearest(self->mStartIndex);
+                }
+                self->mTimer = 0;
+                self->mState = 1;
+            }
+            break;
+        case 1:
+            if (self->mRailId > 0) {
+                Vec3f velocity;
+                s32 layer;
+                s16 angle;
+
+                velocity.set(lbl_8053C228, lbl_8053C228, lbl_8053C228);
+                layer = self->mLayer;
+                s32 result = fn_800FDEA0(&self->mRail, self->mPos, &velocity, &layer, &angle, 0x200,
+                                         lbl_8053C240 * self->mSpeed + lbl_8053C234);
+                self->mVelocity.x = velocity.x;
+                self->mVelocity.y = velocity.y;
+                self->mVelocity.z = velocity.z;
+                self->mPos += self->mVelocity;
+                if (result != 0 && fn_800FE21C(&self->mRail, 0xFF)) {
+                    self->mTimer = 0;
+                    self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053C228;
+                    self->mState = 2;
+                }
+            }
+            break;
+        case 2:
+            self->mTimer++;
+            if (self->mTimer >= 60) {
+                self->mTimer = 0;
+                self->mState = 1;
+            }
+            break;
+    }
+
+    for (s32 i = 0; i < 4; i++) {
+        if (fn_801053E8(self, i) && !fn_8022D75C(i) && !fn_80230188(i) && !(fn_8023E724(i)->z > lbl_8053C228)) {
+            fn_8023DF68(i, self->mPos - self->mPrevPos);
+        }
+    }
+    fn_801D1C18((UnkAnim*)self->mAnim);
+}
 #pragma cplusplus reset

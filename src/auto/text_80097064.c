@@ -934,6 +934,11 @@ static inline void GXTexCoord2u16(const u16 s, const u16 t) {
     GXWGFifo.u16 = t;
 }
 
+static inline void GXTexCoord2f32(const f32 s, const f32 t) {
+    GXWGFifo.f32 = s;
+    GXWGFifo.f32 = t;
+}
+
 static inline void GXTexCoord2s16(const s16 s, const s16 t) {
     GXWGFifo.s16 = s;
     GXWGFifo.s16 = t;
@@ -3101,6 +3106,114 @@ extern "C" J2DPane* fn_8009CFDC(J2DScreen* self, const J2DScrnBlockHeader& heade
 }
 
 #pragma cplusplus on
+extern "C" J2DPane* fn_8009D00C(J2DScreen* self, const J2DScrnBlockHeader& header, JSURandomInputStream* stream, J2DPane* parent,
+                                u32 flags, JKRArchive* archive) {
+    J2DPane* pane;
+
+    switch ((s32)header.mTag) {
+    case 'PAN1': {
+        J2DPane* newPane = (J2DPane*)fn_80084370(0x100);
+        if (newPane != 0) {
+            newPane = fn_80094DB8(newPane, parent, stream, false);
+        }
+        pane = newPane;
+        break;
+    }
+    case 'WIN1': {
+        J2DWindow* window = (J2DWindow*)fn_80084370(0x148);
+        if (window != 0) {
+            window = fn_8009F6B4(window, parent, stream, archive);
+        }
+        pane = window;
+        break;
+    }
+    case 'PIC1': {
+        J2DPicture* picture = (J2DPicture*)fn_80084370(0x168);
+        if (picture != 0) {
+            picture = fn_8009712C(picture, parent, stream, archive);
+        }
+        pane = picture;
+        break;
+    }
+    case 'TBX1': {
+        J2DTextBox* textBox = (J2DTextBox*)fn_80084370(0x138);
+        if (textBox != 0) {
+            textBox = fn_8009E0BC(textBox, parent, stream, archive);
+        }
+        pane = (J2DPane*)textBox;
+        break;
+    }
+    case 'PAN2': {
+        J2DPane* newPane = (J2DPane*)fn_80084370(0x100);
+        if (newPane != 0) {
+            newPane = fn_80094DB8(newPane, parent, stream, true);
+        }
+        pane = newPane;
+        break;
+    }
+    case 'WIN2':
+        if (flags & 0x1F0000) {
+            J2DWindowEx* window = (J2DWindowEx*)fn_80084370(0x180);
+            if (window != 0) {
+                window = fn_800A1EAC(window, parent, stream, flags, self->mMaterials);
+            }
+            pane = window;
+        } else {
+            J2DWindow* window = (J2DWindow*)fn_80084370(0x148);
+            if (window != 0) {
+                window = fn_8009F760(window, parent, stream, self->mMaterials);
+            }
+            pane = window;
+        }
+        break;
+    case 'PIC2':
+        if (flags & 0x1F0000) {
+            J2DPictureEx* picture = (J2DPictureEx*)fn_80084370(0x1A8);
+            if (picture != 0) {
+                picture = fn_800B1A60(picture, parent, stream, flags, self->mMaterials);
+            }
+            pane = (J2DPane*)picture;
+        } else {
+            J2DPicture* picture = (J2DPicture*)fn_80084370(0x168);
+            if (picture != 0) {
+                picture = fn_800971F8(picture, parent, stream, self->mMaterials);
+            }
+            pane = picture;
+        }
+        break;
+    case 'TBX2':
+        if (flags & 0x1F0000) {
+            J2DTextBoxEx* textBox = (J2DTextBoxEx*)fn_80084370(0x148);
+            if (textBox != 0) {
+                textBox = fn_800B6158(textBox, parent, stream, flags, self->mMaterials);
+            }
+            pane = (J2DPane*)textBox;
+        } else {
+            J2DTextBox* textBox = (J2DTextBox*)fn_80084370(0x138);
+            if (textBox != 0) {
+                textBox = fn_8009E150(textBox, parent, stream, flags, self->mMaterials);
+            }
+            pane = (J2DPane*)textBox;
+        }
+        break;
+    default: {
+        /* unknown block: make an empty pane of it and skip the rest */
+        s32 position = stream->getPosition();
+        position = header.mSize + position;
+        J2DPane* newPane = (J2DPane*)fn_80084370(0x100);
+        if (newPane != 0) {
+            newPane = fn_80094DB8(newPane, parent, stream, false);
+        }
+        pane = newPane;
+        fn_80086D7C(stream, position, 0);
+        break;
+    }
+    }
+    return pane;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8009D340(J2DScreen* self, f32 x, f32 y, const J2DGrafContext* grafContext) {
     u32 left;
     u32 top;
@@ -3469,6 +3582,92 @@ extern "C" J2DTextBox* fn_8009E0BC(J2DTextBox* self, J2DPane* parent, JSURandomI
     fn_8009E904(self, parent, stream, archive);
     return self;
 }
+
+#pragma cplusplus on
+extern "C" J2DTextBox* fn_8009E150(J2DTextBox* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
+                                   J2DMaterial* materials) {
+    fn_800948E0(self);
+    self->vtable = lbl_80499888;
+    self->mFont = 0;
+    self->mCharColor = 0xFFFFFFFF;
+    self->mGradientColor = 0xFFFFFFFF;
+    self->mStringPtr = 0;
+    self->mWhite = 0xFFFFFFFF;
+    self->mBlack = 0xFFFFFFFF;
+
+    s32 position = stream->getPosition();
+    J2DScrnBlockHeader header;
+    fn_80086AF8(stream, &header, sizeof(header));
+    ((J2DPane*)self)->mKind = 'TBX1';
+
+    s32 panePosition = stream->getPosition();
+    J2DScrnBlockHeader paneHeader;
+    fn_80086CC0(stream, &paneHeader, sizeof(paneHeader));
+    fn_80096684((J2DPane*)self, parent, stream);
+    fn_80086D7C(stream, panePosition + paneHeader.mSize, 0);
+
+    J2DTextBoxExInfo info;
+    fn_80086AF8(stream, &info, sizeof(info));
+    J2DMaterial* material = 0;
+    if (info.mMaterialIndex != 0xFFFF) {
+        material = &materials[info.mMaterialIndex];
+        if (material != 0) {
+            if (material->getTevBlock() != 0) {
+                JUTFont* font = material->getTevBlock()->getFont();
+                if (font != 0) {
+                    self->mFont = font;
+                    material->getTevBlock()->setFontUndeleteFlag();
+                }
+            }
+            ((J2DPane*)self)->mAlpha = material->getColorBlock()->getMatColor(0)->a;
+        }
+    }
+    self->mCharSpacing = info.mCharSpacing;
+    self->mLineSpacing = info.mLineSpacing;
+    self->mFontSizeX = info.mFontSizeX;
+    self->mFontSizeY = info.mFontSizeY;
+    self->mBinding = (info.mHBinding << 2) | info.mVBinding;
+    *(JUTColor*)&self->mCharColor = JUTColor(info.mCharColor);
+    *(JUTColor*)&self->mGradientColor = JUTColor(info.mGradientColor);
+    ((J2DPane*)self)->setConnectParent(info.mConnectParent != 0);
+
+    u16 bufferSize = 0;
+    if (!(flags & 0x02000000)) {
+        bufferSize = info.mBufferSize;
+        if ((s16)info.mBufferSize == -1) {
+            bufferSize = info.mStringLength + 1;
+        }
+    }
+    self->mStringLength = 0;
+    self->mStringPtr = 0;
+    if (bufferSize != 0) {
+        self->mStringPtr = (char*)fn_80084478(bufferSize);
+    }
+    if (self->mStringPtr != 0) {
+        self->mStringLength = bufferSize;
+        u16 length = bufferSize - 1 < info.mStringLength ? (u16)(bufferSize - 1) : info.mStringLength;
+        fn_80086CC0(stream, self->mStringPtr, length);
+        self->mStringPtr[length] = 0;
+    }
+    stream->skip(info.mStringLength);
+    fn_80086D7C(stream, position + header.mSize, 0);
+
+    *(JUTColor*)&self->mBlack = JUTColor(0);
+    *(JUTColor*)&self->mWhite = JUTColor(0xFFFFFFFF);
+    if (material != 0 && material->getTevBlock() != 0 && material->getTevBlock()->getTevStageNum() != 1) {
+        J2DGXColorS10 color0 = *material->getTevBlock()->getTevColor(0);
+        J2DGXColorS10 color1 = *material->getTevBlock()->getTevColor(1);
+
+        *(JUTColor*)&self->mBlack = JUTColor(color0.r, color0.g, color0.b, color0.a);
+        *(JUTColor*)&self->mWhite = JUTColor(color1.r, color1.g, color1.b, color1.a);
+    }
+    self->unk_0x10C[0] = 0.0f;
+    self->unk_0x10C[1] = 0.0f;
+    self->mFontOwned = true;
+    return self;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_8009E5B0(void) {

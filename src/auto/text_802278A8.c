@@ -169,7 +169,7 @@ extern "C" void fn_802278A8(UnkActor* self, Rect rect) {
                 continue;
             }
         }
-        if (fn_8023B0F4(i, &rect, self->mLayer, 8.0f, 0)) {
+        if (fn_8023B0F4(i, &rect, self->mLayer, lbl_8053FF70, 0)) {
             if ((self->getType() == 0x15 || self->getType() == 0x23) &&
                 UnkScene_getUnk131DF(fn_802D6A9C(), self->mLayer)) {
                 if (!fn_8022C5EC(i, 8) && !fn_8022C5EC(i, 4) && !fn_8022C46C(i, 8) && !fn_8022C46C(i, 4)) {

@@ -127,7 +127,12 @@ void fn_80134DE4(UnkStruct_80134DE4* self, s32 arg1, s32 arg2) {
             self->unk_0x10C = 1;
             self->unk_0x108 = 91;
         } else if (arg1 == 10) {
-            self->unk_0x108 = arg2 != 0 ? arg2 : 120;
+            s32 frames = arg2;
+
+            if (arg2 == 0) {
+                frames = 120;
+            }
+            self->unk_0x108 = frames;
         } else {
             self->unk_0x108 = arg1;
         }

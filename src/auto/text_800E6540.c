@@ -222,7 +222,8 @@ typedef struct JPABaseShape {
 } JPABaseShape;
 
 typedef struct JPAExtraShapeData {
-    /* 0x00 */ u8 unk_0x0[0xC];
+    /* 0x00 */ u8 unk_0x0[0x8];
+    /* 0x08 */ u32 mFlags; // 0x3000: scale center x, 0xC000: scale center y
     /* 0x0C */ f32 mScaleInTiming;
     /* 0x10 */ f32 mScaleOutTiming;
     /* 0x14 */ f32 mScaleInValueX;
@@ -3036,6 +3037,39 @@ void fn_800ED614(JPAFieldVortex* self, JPAEmitterWorkData* work, JPAFieldBlock* 
     TVec3f_normalize(&self->mAxis);
     self->mSqRadius = block->mPos.z * block->mPos.z;
     self->mInvSqRadius = 1.0f / self->mSqRadius;
+}
+
+void fn_800EE044(JPAFieldBase* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
+    TVec3f accel;
+
+    if (ptcl->mAge != 0 && (block->mData->mCycle == 0 || ptcl->mAge % block->mData->mCycle != 0)) {
+        return;
+    }
+
+    TVec3f_set(&self->mAccel, JPABaseEmitter_getRandomZH(work->mEmitter), JPABaseEmitter_getRandomZH(work->mEmitter),
+               JPABaseEmitter_getRandomZH(work->mEmitter));
+    *(__vec2x32float__*)&self->mAccel.x = *(__vec2x32float__*)&self->mAccel.x * block->mMag;
+    self->mAccel.z *= block->mMag;
+
+    *(__vec2x32float__*)&accel.x = *(const __vec2x32float__*)&self->mAccel.x;
+    accel.z = self->mAccel.z;
+    if (!(ptcl->mStatus & 4) && (JPAFieldBlock_getStatus(block) & 0x78)) {
+        f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
+
+        *(__vec2x32float__*)&accel.x = *(__vec2x32float__*)&accel.x * affect;
+        accel.z *= affect;
+    }
+    switch (JPAFieldBlock_getAddType(block)) {
+    case 0:
+        TVec3f_add(&ptcl->mVelType0, &accel);
+        break;
+    case 1:
+        TVec3f_add(&ptcl->mVelType1, &accel);
+        break;
+    case 2:
+        TVec3f_add(&ptcl->mVelType2, &accel);
+        break;
+    }
 }
 
 void fn_800EE2A4(void* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {

@@ -591,6 +591,18 @@ static inline const char** copyTexts(const char* const* first, const char* const
     return copyTexts_(first, last, dest);
 }
 
+/* texts to return to */
+struct TTextStack {
+    TTextStack& operator=(const TTextStack& other) {
+        mSize = other.mSize;
+        copyTexts(other.mTexts, other.mTexts + other.mSize, mTexts);
+        return *this;
+    }
+
+    /* 0x00 */ u32 mSize;
+    /* 0x04 */ const char* mTexts[4];
+};
+
 /* replaces the stack of texts to return to */
 static inline void TProcessor_setStack(TProcessor* self, const u32& size, const char* const* stack) {
     self->mStackSize = size;
@@ -3649,6 +3661,45 @@ BOOL fn_800735F0(s32 chan, u32 dev, u32* revision) {
     }
     return *revision != 0xFFFFFFFF ? TRUE : FALSE;
 }
+
+void __OSEnableBarnacle(s32 chan, u32 dev) {
+    u32 id;
+
+    if (EXIGetID(chan, dev, &id)) {
+        switch (id) {
+            case 0xFFFFFFFF:
+            case 0x00000004:
+            case 0x00000008:
+            case 0x00000010:
+            case 0x00000020:
+            case 0x80000004:
+            case 0x80000008:
+            case 0x80000010:
+            case 0x80000020:
+            case 0x01010000:
+            case 0x01020000:
+            case 0x02020000:
+            case 0x03010000:
+            case 0x04020100:
+            case 0x04020200:
+            case 0x04020300:
+            case 0x04040404:
+            case 0x04060000:
+            case 0x04120000:
+            case 0x04130000:
+            case 0x04220000:
+                break;
+            default:
+                if (fn_800735F0(chan, dev, &id)) {
+                    lbl_8053A770 = chan;
+                    lbl_8053A774 = dev;
+                    lbl_8053A778 = lbl_8053A77C = EXI_MAGIC;
+                }
+                break;
+        }
+    }
+}
+
 #pragma dont_inline reset
 
 extern u32 fn_8003F938(void);

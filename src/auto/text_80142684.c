@@ -128,19 +128,6 @@ static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[2][3] = lbl_8053CF34;
 }
 
-/* sets the 3x3 part to a scale */
-static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
-    mtx[0][0] = x;
-    mtx[0][1] = lbl_8053CF34;
-    mtx[0][2] = lbl_8053CF34;
-    mtx[1][0] = lbl_8053CF34;
-    mtx[1][1] = y;
-    mtx[1][2] = lbl_8053CF34;
-    mtx[2][0] = lbl_8053CF34;
-    mtx[2][1] = lbl_8053CF34;
-    mtx[2][2] = z;
-}
-
 /* sets the 3x3 part to a scale along x */
 static inline void Mtx_setScaleX(Mtx mtx, f32 x) {
     mtx[0][0] = x;
@@ -218,7 +205,7 @@ extern "C" void fn_80142684(UnkActor_80142684* self) {
                     scaleX = lbl_8053CF30;
                     index -= 6;
                 }
-                Mtx_setScale(mtx, scaleX, lbl_8053CF30, lbl_8053CF30);
+                Mtx_setScaleX(mtx, scaleX);
                 Mtx_clearTranslation(mtx);
                 params.mMtx = &mtx;
                 texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_8049F318[index]);

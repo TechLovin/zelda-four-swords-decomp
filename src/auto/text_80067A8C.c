@@ -2527,6 +2527,30 @@ s32 fn_8006E030(__file_handle handle, u8* buffer, u32* count, void* ref_con) {
     return 0;
 }
 
+static inline f64 fabs(f64 x) {
+    return __fabs(x);
+}
+
+extern f64 fn_800705C0(f64 x); /* sqrt */
+
+extern const f64 lbl_8053B430; /* pio2_hi */
+extern const f64 lbl_8053B438; /* pio2_lo */
+extern const f64 lbl_8053B440; /* 1e300 */
+extern const f64 lbl_8053B448; /* 1.0 */
+extern const f64 lbl_8053B450; /* pS0 */
+extern const f64 lbl_8053B458; /* pS1 */
+extern const f64 lbl_8053B460; /* pS2 */
+extern const f64 lbl_8053B468; /* pS3 */
+extern const f64 lbl_8053B470; /* pS4 */
+extern const f64 lbl_8053B478; /* pS5 */
+extern const f64 lbl_8053B480; /* qS1 */
+extern const f64 lbl_8053B488; /* qS2 */
+extern const f64 lbl_8053B490; /* qS3 */
+extern const f64 lbl_8053B498; /* qS4 */
+extern const f64 lbl_8053B4A0; /* 0.5 */
+extern const f64 lbl_8053B4A8; /* 2.0 */
+extern const f64 lbl_8053B4B0; /* pio4_hi */
+
 /* the math functions were separate files: their callers don't inline them */
 #pragma auto_inline off
 /* __kernel_cos */
@@ -2576,10 +2600,6 @@ f64 fn_8006F8B0(f64 x, f64 y, s32 iy) {
     } else {
         return x - ((z * (lbl_8053B620 * y - v * r) - y) - lbl_8053B618 * v);
     }
-}
-
-static inline f64 fabs(f64 x) {
-    return __fabs(x);
 }
 
 static const f64 atanhi[] = {

@@ -129,3 +129,41 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+static inline void drawSob(s32 layer, Vec3f* pos, const char* sobName, s32 index, UnkDrawParams* params) {
+    if (layer < 8) {
+        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', sobName);
+        fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, lbl_8053C690, lbl_8053C690, params);
+    }
+}
+
+void fn_80113B54(UnkActor_80113B54* self, s32 index) {
+    UnkDrawParams params;
+    UnkDrawParams params2;
+    Vec3f pos2;
+
+    UnkDrawParams_init(&params);
+    UnkDrawParams_init(&params2);
+    Vec3f_copy(&pos2, &self->mPos);
+    pos2.y = self->unk_0x28;
+
+    if (index == 0x1D6) {
+        fn_801EF830(self->mLayer, &pos2, &params2, 7, lbl_80464968, index + self->unk_0x274, 0);
+
+        s32 sprite = index + self->unk_0x274;
+        Vec3f* pos = &self->mPos;
+        if (self->mLayer < 8) {
+            void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80464968);
+            fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, sprite, lbl_8053C690, lbl_8053C690, &params);
+        }
+    } else {
+        fn_801EF830(self->mLayer, &pos2, &params2, 7, lbl_8046497C, index + self->unk_0x274, 0);
+
+        s32 sprite = index + self->unk_0x274;
+        Vec3f* pos = &self->mPos;
+        if (self->mLayer < 8) {
+            void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_8046497C);
+            fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, sprite, lbl_8053C690, lbl_8053C690, &params);
+        }
+    }
+}

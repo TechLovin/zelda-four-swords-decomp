@@ -11,13 +11,6 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
-typedef struct UnkRect {
-    /* 0x0 */ f32 left;
-    /* 0x4 */ f32 top;
-    /* 0x8 */ f32 right;
-    /* 0xC */ f32 bottom;
-} UnkRect; // size 0x10
-
 struct Vec2f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;

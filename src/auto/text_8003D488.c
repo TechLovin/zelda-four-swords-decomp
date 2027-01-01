@@ -193,6 +193,51 @@ struct JAUStreamFileTable : public JAIStreamDataMgr {
     /* 0x8 */ s32* mEntryNums;
 }; // size 0xC
 
+/* JAIStreamDataMgr, JAUStreamFileTable and JAUStreamPathMgr with virtual functions */
+class StreamDataMgrBase {
+public:
+    virtual ~StreamDataMgrBase();
+    virtual s32 getStreamFileEntry(u32 id);
+};
+
+class StreamFileTable : public StreamDataMgrBase {
+public:
+    StreamFileTable(const void* data) {
+        JAUStreamPathTable table;
+        fn_8003C7A0(&table, data);
+        if (!table.isValid()) {
+            mNumFiles = 0;
+            mEntryNums = 0;
+            return;
+        }
+        mNumFiles = fn_8003C7EC(&table);
+        mEntryNums = (s32*)fn_80084478(mNumFiles * sizeof(s32));
+        if (mEntryNums == 0) {
+            mNumFiles = 0;
+            return;
+        }
+        for (u32 i = 0; i < mNumFiles; i++) {
+            mEntryNums[i] = fn_8004810C(fn_8003C7F8(&table, i));
+        }
+    }
+    bool isValid() const { return mNumFiles != 0; }
+    virtual ~StreamFileTable();
+    virtual s32 getStreamFileEntry(u32 id);
+
+    /* 0x4 */ u32 mNumFiles;
+    /* 0x8 */ s32* mEntryNums;
+};
+
+class StreamPathMgr : public StreamDataMgrBase {
+public:
+    StreamPathMgr() {}
+    bool isValid() const { return mTable.isValid(); }
+    virtual ~StreamPathMgr();
+    virtual s32 getStreamFileEntry(u32 id);
+
+    /* 0x4 */ JAUStreamPathTable mTable;
+};
+
 /* JAIStreamDataMgr::JAIStreamDataMgr */
 static inline JAIStreamDataMgr* JAIStreamDataMgr_ct(JAIStreamDataMgr* self) {
     self->vtbl = lbl_80491870;
@@ -1045,6 +1090,23 @@ extern "C" JAUSectionHeap* fn_8003E45C(bool setInstance) {
     }
     return sectionHeap;
 }
+
+#pragma use_lmw_stmw on
+extern "C" JAUSectionHeap* fn_8003E4F8(JAUSectionHeap* self, JKRHeap* heap, bool setInstance, s32 freeSize) {
+    JAUSection_ct((JAUSection*)self, self, 0, freeSize);
+    JAUSectionHeapInstance_ct(self, setInstance);
+    self->seqDataMgrVtable = lbl_80491790;
+    self->vtable = lbl_80495540;
+    self->seqDataMgrVtable = lbl_80495540 + 0x10;
+    self->mHeap = heap;
+    fn_80086F44(&self->mSectionList);
+    JAUSectionHeapData_ct(&static_cast<JAUSectionHeapData&>(*self));
+    self->mSeqDataUser = 0;
+    self->unk_0x0DC = 0;
+    fn_80086F58(&self->mSectionList, JAUSection_getLink((JAUSection*)self));
+    return self;
+}
+#pragma use_lmw_stmw reset
 
 extern "C" JAUSection* fn_8003E6F8(JAUSection* self, s16 shouldDelete) {
     if (self != NULL) {

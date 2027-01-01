@@ -76,12 +76,24 @@ static inline s16 atan2Angle(f32 y, f32 x) {
 
 #pragma use_lmw_stmw on
 void fn_801BE3BC(UnkActor_801BE3BC* self) {
-    if ((self->mFlags & 0x2000) && self->mStartSwitch != 0 && fn_802D800C(fn_802D6A9C(), self->mStartSwitch)) {
-        self->mFlags &= ~0x2000;
-        fn_801BE6C4(self, 0);
+    s32 i;
+    s32 target;
+    s16 angle;
+
+    if (self->mFlags & 0x2000) {
+        s32 startSwitch = self->mStartSwitch;
+
+        if (startSwitch != 0 && isSwitchOn(startSwitch)) {
+            self->mFlags &= ~0x2000;
+            fn_801BE6C4(self, 0);
+        }
     }
-    if (!(self->mFlags & 0x2000) && self->mStopSwitch != 0 && fn_802D800C(fn_802D6A9C(), self->mStopSwitch)) {
-        self->mFlags |= 0x2000;
+    if (!(self->mFlags & 0x2000)) {
+        s32 stopSwitch = self->mStopSwitch;
+
+        if (stopSwitch != 0 && isSwitchOn(stopSwitch)) {
+            self->mFlags |= 0x2000;
+        }
     }
     if (self->mFlags & 0x2000) {
         fn_801BE6C4(self, 1);
@@ -103,17 +115,15 @@ void fn_801BE3BC(UnkActor_801BE3BC* self) {
         }
         self->mAngle += 0x100;
         if (self->mStateTime >= 30) {
-            s32 i;
-            s32 target = -1;
-            s16 angle = atan2Angle(lbl_8053ECAC * getSin(self->mAngle), lbl_8053ECA8 * getCos(self->mAngle));
+            target = -1;
+            angle = atan2Angle(lbl_8053ECAC * getSin(self->mAngle), lbl_8053ECA8 * getCos(self->mAngle));
 
             for (i = 0; i < 4; i++) {
                 if (fn_801D08B4(self, i, &self->mPos, lbl_8053ECBC * self->mRange)) {
                     f32 dy = fn_8023E724(i)->y - (lbl_8053ECA4 + self->mPos.y);
                     f32 dx = fn_8023E724(i)->x - self->mPos.x;
-                    s16 diff = angle - atan2Angle(dx, dy);
 
-                    if (lbl_8053ECC0 * __fabsf(diff) <= lbl_8053ECC4) {
+                    if (lbl_8053ECC0 * absf((s16)(angle - atan2Angle(dx, dy))) <= lbl_8053ECC4) {
                         target = i;
                         break;
                     }

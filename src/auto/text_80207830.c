@@ -49,6 +49,12 @@ static inline void setFlag(u8* flag) {
     *flag = TRUE;
 }
 
+static inline s32 getPlayerCount(void) {
+    void* game = lbl_8053AAF8;
+
+    return fn_80138A30(game);
+}
+
 /* Removes value from the first *count entries */
 static inline void removeFromList(s32* values, s32* count, s32 value) {
     s32* entry = values;

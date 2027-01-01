@@ -3512,6 +3512,7 @@ extern "C" J2DWindow* fn_8009F5BC(J2DWindow* self) {
     self->mWhite = JUTColor(0xFFFFFFFF);
     return self;
 }
+#pragma auto_inline reset
 #pragma cplusplus reset
 
 #pragma cplusplus on

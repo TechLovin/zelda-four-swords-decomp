@@ -2325,30 +2325,24 @@ extern "C" {
 /* J3DAnmTextureSRTKey::calcTransform */
 void fn_800C5134(const J3DAnmTextureSRTKey* self, f32 frame, u16 idx, J3DTextureSRTInfo* srt);
 /* J3DAnmTevRegKey::getTevColorReg */
-void fn_800C6334(const J3DAnmTevRegKey* self, u16 idx, J3DGXColorS10* color);
+void fn_800C6334(const J3DAnmTevRegKey* self, u16 idx, GXColorS10* color);
 /* J3DAnmTevRegKey::getTevKonstReg */
-void fn_800C6600(const J3DAnmTevRegKey* self, u16 idx, J3DGXColor* color);
+void fn_800C6600(const J3DAnmTevRegKey* self, u16 idx, GXColor* color);
 }
 
 /* J3DMatColorAnm::calc */
-static inline void J3DMatColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColor* color) {
-    const J3DAnmColorVirtual* anmColor = (const J3DAnmColorVirtual*)anm->mAnmData;
-
-    anmColor->getColor(anm->mAnmIndex, color);
+static inline void J3DMatColorAnm_calc(const J3DMaterialValueAnm* anm, GXColor* color) {
+    ((const J3DAnmColorVirtual*)anm->mAnmData)->getColor(anm->mAnmIndex, color);
 }
 
 /* J3DTevColorAnm::calc */
-static inline void J3DTevColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColorS10* color) {
-    const J3DAnmTevRegKey* anmTevReg = (const J3DAnmTevRegKey*)anm->mAnmData;
-
-    fn_800C6334(anmTevReg, anm->mAnmIndex, color);
+static inline void J3DTevColorAnm_calc(const J3DMaterialValueAnm* anm, GXColorS10* color) {
+    fn_800C6334((const J3DAnmTevRegKey*)anm->mAnmData, anm->mAnmIndex, color);
 }
 
 /* J3DTevKColorAnm::calc */
-static inline void J3DTevKColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColor* color) {
-    const J3DAnmTevRegKey* anmTevReg = (const J3DAnmTevRegKey*)anm->mAnmData;
-
-    fn_800C6600(anmTevReg, anm->mAnmIndex, color);
+static inline void J3DTevKColorAnm_calc(const J3DMaterialValueAnm* anm, GXColor* color) {
+    fn_800C6600((const J3DAnmTevRegKey*)anm->mAnmData, anm->mAnmIndex, color);
 }
 
 /* J3DAnmTextureSRTKey::getTransform */
@@ -2852,20 +2846,15 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 
 #pragma cplusplus on
 extern "C" s32 fn_800C29B4(J3DModel* self, J3DModelData* modelData, u32 flags) {
-    J3DMatPacket* matPacket;
-    u16 i;
-    J3DMaterial* material;
-    u16 materialNum;
-
     if (modelData->mMaterialTable.mMaterialNum != 0) {
         self->mMatPacket = J3DMatPacket_newArray(modelData->mMaterialTable.mMaterialNum);
     }
 
-    materialNum = modelData->getMaterialNum();
-    for (i = 0; i < materialNum; i++) {
-        material = modelData->getMaterialNodePointer(i);
-        matPacket = self->getMatPacket(i);
-        J3DShapePacket* shapePacket = self->getShapePacket(material->getShape()->getIndex());
+    u16 materialNum = modelData->mMaterialTable.mMaterialNum;
+    for (u16 i = 0; i < materialNum; i++) {
+        J3DMaterial* material = modelData->getMaterialNodePointer(i);
+        J3DMatPacket* matPacket = &self->mMatPacket[i];
+        J3DShapePacket* shapePacket = &self->mShapePacket[material->getShape()->getIndex()];
 
         matPacket->setMaterial(material);
         matPacket->setInitShapePacket(shapePacket);

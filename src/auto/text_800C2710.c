@@ -2087,15 +2087,122 @@ typedef struct J3DMaterial {
     /* 0x24 */ J3DColorBlock* mColorBlock;
     /* 0x28 */ struct J3DTexGenBlock* mTexGenBlock;
     /* 0x2C */ J3DTevBlock* mTevBlock;
-    /* 0x30 */ u8 unk_0x30[0x8];
+    /* 0x30 */ J3DIndBlock* mIndBlock;
+    /* 0x34 */ J3DPEBlock* mPEBlock;
     /* 0x38 */ struct J3DMaterial* mpOrigMaterial;
     /* 0x3C */ struct J3DMaterialAnmVirtual* mMaterialAnm; /* J3DMaterialAnm */
     /* 0x40 */ u32 mCurrentMtx[2]; /* J3DCurrentMtx */
     /* 0x48 */ void* mSharedDLObj;
 } J3DMaterial; /* size = 0x4C */
-#pragma cplusplus reset
 
-extern void* lbl_8049A4A0[];     /* J3DMaterial vtable */
+extern "C" void* lbl_8049A4A0[];                /* J3DMaterial vtable */
+extern "C" void* lbl_8049A440[];                /* J3DLockedMaterial vtable */
+extern "C" void fn_800BEBAC(J3DMaterial* self); /* J3DMaterial::initialize */
+extern "C" void fn_800BFCB0(J3DMaterial* self); /* J3DLockedMaterial::initialize */
+
+/* A material whose display list is ready-made */
+typedef struct J3DLockedMaterial : public J3DMaterial {
+    J3DLockedMaterial() {
+        /* J3DMaterial's constructor */
+        vtable = lbl_8049A4A0;
+        mCurrentMtx[0] = 0x3CF3CF00;
+        mCurrentMtx[1] = 0x00F3CF3C;
+        fn_800BEBAC(this);
+
+        vtable = lbl_8049A440;
+        fn_800BFCB0(this);
+    }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+} J3DLockedMaterial; /* size = 0x4C */
+
+/* The blocks of a locked material. Their constructors store the base class' vtable first. */
+extern "C" u8 lbl_8049A650[];    /* J3DColorBlock vtable */
+extern "C" u8 lbl_8049ABFC[];    /* J3DColorBlockNull vtable */
+extern "C" u8 lbl_8049A5E4[];    /* J3DTexGenBlock vtable */
+extern "C" u8 lbl_8049AB90[];    /* J3DTexGenBlockNull vtable */
+extern "C" void* lbl_8049A598[]; /* J3DIndBlock vtable */
+extern "C" void* lbl_8049A54C[]; /* J3DIndBlockNull vtable */
+extern "C" u8 lbl_8049A4D0[];    /* J3DPEBlock vtable */
+extern "C" u8 lbl_8049AA38[];    /* J3DPEBlockNull vtable */
+
+struct J3DColorBlockNull {
+    J3DColorBlockNull() {
+        vtable = lbl_8049A650;
+        vtable = lbl_8049ABFC;
+    }
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x0 */ void* vtable;
+};
+
+struct J3DTexGenBlockNull {
+    J3DTexGenBlockNull() {
+        vtable = lbl_8049A5E4;
+        vtable = lbl_8049AB90;
+    }
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x0 */ void* vtable;
+};
+
+struct J3DIndBlockNull {
+    J3DIndBlockNull() {
+        vtable = lbl_8049A598;
+        vtable = lbl_8049A54C;
+    }
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x0 */ void* vtable;
+};
+
+struct J3DPEBlockNull {
+    J3DPEBlockNull() {
+        vtable = lbl_8049A4D0;
+        vtable = lbl_8049AA38;
+    }
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x0 */ void* vtable;
+};
+
+typedef struct J3DDisplayListObj {
+    J3DDisplayListObj() {
+        mpDisplayList[0] = 0;
+        mpDisplayList[1] = 0;
+        mSize = 0;
+        mMaxSize = 0;
+    }
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x0 */ void* mpDisplayList[2];
+    /* 0x8 */ u32 mSize;
+    /* 0xC */ u32 mMaxSize;
+} J3DDisplayListObj; /* size = 0x10 */
+
+/* J3DDisplayListObj::setSingleDisplayList */
+extern "C" void fn_800BC2BC(J3DDisplayListObj* self, void* displayList, u32 size);
+
+/* What a J3DMaterialDLBlock has for each material */
+struct J3DDisplayListInit {
+    /* 0x0 */ u32 mOffset; /* from this struct */
+    /* 0x4 */ u32 mSize;
+};
+
+struct J3DPatchingInfo {
+    /* 0x0 */ u16 mMatColorOffset;
+    /* 0x2 */ u16 mColorChanOffset;
+    /* 0x4 */ u16 mTexMtxOffset;
+    /* 0x6 */ u16 mTexNoOffset;
+    /* 0x8 */ u16 mTevRegOffset;
+    /* 0xA */ u16 mFogOffset;
+    /* 0xC */ u8 unk_0xC[0x4];
+}; /* size = 0x10 */
+
+struct J3DCurrentMtxInfo {
+    /* 0x0 */ u32 mCurrentMtx[2];
+};
+#pragma cplusplus reset
 
 /* Shared by the joints, the shapes and the materials' and textures' tables */
 typedef struct J3DDrawMtxData {
@@ -3979,6 +4086,87 @@ void fn_800C6334(const J3DAnmTevRegKey* self, u16 idx, GXColorS10* color) {
     }
 }
 
+void fn_800C6600(const J3DAnmTevRegKey* self, u16 idx, GXColor* color) {
+    J3DAnmTevRegKeyTable* info = (J3DAnmTevRegKeyTable*)self->mAnmKRegKeyTable + idx;
+    f32 value;
+
+    switch (info->mRInfo.mMaxFrame) {
+    case 0:
+        color->r = 0;
+        break;
+    case 1:
+        color->r = self->mAnmKRegDataR[info->mRInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mRInfo, &self->mAnmKRegDataR[info->mRInfo.mOffset], self->base.mFrame);
+        if (value < 0.0f) {
+            color->r = 0;
+        } else if (value > 255.0f) {
+            color->r = 255;
+        } else {
+            color->r = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mGInfo.mMaxFrame) {
+    case 0:
+        color->g = 0;
+        break;
+    case 1:
+        color->g = self->mAnmKRegDataG[info->mGInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mGInfo, &self->mAnmKRegDataG[info->mGInfo.mOffset], self->base.mFrame);
+        if (value < 0.0f) {
+            color->g = 0;
+        } else if (value > 255.0f) {
+            color->g = 255;
+        } else {
+            color->g = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mBInfo.mMaxFrame) {
+    case 0:
+        color->b = 0;
+        break;
+    case 1:
+        color->b = self->mAnmKRegDataB[info->mBInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mBInfo, &self->mAnmKRegDataB[info->mBInfo.mOffset], self->base.mFrame);
+        if (value < 0.0f) {
+            color->b = 0;
+        } else if (value > 255.0f) {
+            color->b = 255;
+        } else {
+            color->b = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mAInfo.mMaxFrame) {
+    case 0:
+        color->a = 0;
+        break;
+    case 1:
+        color->a = self->mAnmKRegDataA[info->mAInfo.mOffset];
+        break;
+    default:
+        value = fn_800C703C(&info->mAInfo, &self->mAnmKRegDataA[info->mAInfo.mOffset], self->base.mFrame);
+        if (value < 0.0f) {
+            color->a = 0;
+        } else if (value > 255.0f) {
+            color->a = 255;
+        } else {
+            color->a = (u8)value;
+        }
+        break;
+    }
+}
+
 void fn_800C68CC(J3DAnmTevRegKey* self, J3DModelData* modelData) {
     u16 i;
 
@@ -5840,6 +6028,70 @@ void* fn_800CC2A0(void* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" J3DModelData* fn_800CC2E8(J3DModelLoader* self, const void* data, u32 flags) {
+    const JUTDataFileHeader* file = (const JUTDataFileHeader*)data;
+
+    fn_80083A68(lbl_8053A8AC);
+    J3DModelData* modelData = (J3DModelData*)fn_80084370(0xE4); /* sizeof(J3DModelData) */
+    if (modelData != 0) {
+        modelData = fn_800DF718(modelData);
+    }
+    self->mpModelData = modelData;
+    fn_800DF700(self->mpModelData);
+    self->mpModelData->mpRawData = data;
+    self->mpModelData->getJointTree().mModelDataType = 0;
+    self->mpMaterialTable = &self->mpModelData->mMaterialTable;
+
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    for (u32 i = 0; i < blockNum; i++) {
+        switch (block->mType) {
+            case 'INF1':
+                fn_800CCAEC(self, (const J3DModelInfoBlock*)block, flags);
+                break;
+            case 'VTX1':
+                fn_800CCCB0(self, (const J3DVertexBlock*)block);
+                break;
+            case 'EVP1':
+                fn_800CCEE8(self, (const J3DEnvelopeBlock*)block);
+                break;
+            case 'DRW1':
+                fn_800CCF80(self, (const J3DDrawBlock*)block);
+                break;
+            case 'JNT1':
+                fn_800CD038(self, (const J3DJointBlock*)block);
+                break;
+            case 'MAT3':
+                self->readMaterial((const J3DMaterialBlock*)block, flags);
+                break;
+            case 'MAT2':
+                self->readMaterial_v21((const J3DMaterialBlock*)block, flags);
+                break;
+            case 'SHP1':
+                fn_800CD648(self, (const J3DShapeBlock*)block, flags);
+                break;
+            case 'TEX1':
+                fn_800CD764(self, (const J3DTextureBlock*)block);
+                break;
+        }
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+    }
+
+    const J3DModelHierarchy* hierarchy = self->mpModelData->getHierarchy();
+    J3DModelData_makeHierarchy(self->mpModelData, 0, &hierarchy);
+    fn_800E47DC(self->mpModelData->getShapeTable());
+    fn_800E36AC(&self->mpModelData->getJointTree());
+    self->setupBBoardInfo();
+    if (self->mpModelData->mFlags & 0x100) {
+        for (u16 i = 0; i < self->mpModelData->getShapeNum(); i++) {
+            self->mpModelData->getShapeNodePointer(i)->onFlag(0x200);
+        }
+    }
+    return self->mpModelData;
+}
+#pragma cplusplus reset
 
 void fn_800CC5A4(void) {
 

@@ -86,6 +86,12 @@ static inline f32 minf(f32 a, f32 b) {
     return a <= b ? a : b;
 }
 
+static inline void clampToBox(Vec3f* pos, const UnkBox* box) {
+    pos->y = maxf(pos->y, lbl_8053FC60 + box->top);
+    pos->x = maxf(pos->x, lbl_8053FC60 + box->left);
+    pos->x = minf(pos->x, box->right - lbl_8053FC60);
+}
+
 static inline u8 isInBox(const UnkBox* box, const Vec3f* pos) {
     u8 result = FALSE;
 
@@ -120,7 +126,7 @@ void fn_80218CF4(UnkActor* self) {
         case 5:
         case 8:
         case 9:
-            setUnk28C(lbl_8053AB10->unk_0x30, lbl_8053FC58);
+            setUnk28C(lbl_8053AB10->unk_0x30, 0.05f);
             break;
         }
     }
@@ -148,10 +154,10 @@ void fn_80218CF4(UnkActor* self) {
             } else {
                 box = &scene->unk_0xDC;
             }
-            Vec3f_set(&pos, self->mPos.x, self->mPos.y - self->mPos.z, lbl_8053FC5C);
-            pos.y = maxf(lbl_8053FC60 + box->top, pos.y);
-            pos.x = maxf(lbl_8053FC60 + box->left, pos.x);
-            pos.x = minf(pos.x, box->right - lbl_8053FC60);
+            Vec3f_set(&pos, self->mPos.x, self->mPos.y - self->mPos.z, 0.0f);
+            pos.y = maxf(pos.y, 0.001f + box->top);
+            pos.x = maxf(pos.x, 0.001f + box->left);
+            pos.x = minf(pos.x, box->right - 0.001f);
 
             if (isInBox(box, &pos)) {
                 if (self->unk_0x2B4 == 0 && (self->mState == 4 || self->mState == 5)) {
@@ -161,7 +167,7 @@ void fn_80218CF4(UnkActor* self) {
                     switch (self->mState) {
                     case 8:
                     case 9:
-                        pos.y = maxf(lbl_8053FC60 + box->top, pos.y - lbl_8053FC64);
+                        pos.y = maxf(pos.y - 24.0f, 0.001f + box->top);
                         fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
                         break;
                     }

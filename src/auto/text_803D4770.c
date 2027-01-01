@@ -127,8 +127,7 @@ void fn_803D4770(UnkStruct_803D4770* self) {
     self->mTimer++;
 
     if (self->mTimer > delay0) {
-        UnkPaneMove* pane = self->unk_0x14;
-        arrived0 = fn_80402628(pane, duration0, 0, pane->mAlpha);
+        arrived0 = fn_80402628(self->unk_0x14, duration0, 0, self->unk_0x14->mAlpha);
     }
 
     if (self->mTimer > delay1) {
@@ -151,11 +150,7 @@ void fn_803D4770(UnkStruct_803D4770* self) {
     }
 
     if (self->mTimer > delay4) {
-        for (j = 0; j < 8; j++) {
-            arrived4 = fn_8040271C(self->unk_0x2C[j], duration4, lbl_805434D0, lbl_805434CC);
-            fadeIn(self->unk_0x2C[j], duration4);
-        }
-        fn_803D49A4(self);
+        arrived4 = openPanes(self, duration4);
     }
 
     if (arrived0 && arrived1 && arrived2 && arrived3 && arrived4) {

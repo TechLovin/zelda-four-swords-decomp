@@ -81,15 +81,12 @@ static inline bool drawPlayerScreens(UnkStruct_802FF0EC* self) {
 
     for (s32 i = 0; i < 4; i++) {
         if (self->unk_0x0148[i] != 0 && lbl_8053AAF8->unk_0x4C != 0xC) {
-            if (self->unk_0x0214 != 0) {
-                const UnkRect* rect = &self->unk_0x021C;
-                s32 player = self->unk_0x0230;
-                bool isAll = player == -1;
+            s32 player;
 
-                if (i == player || isAll) {
-                    fn_80432750(self->unk_0x00FC, isAll, rect->x, rect->y, rect->width, rect->height);
-                    drawn = true;
-                }
+            if (self->unk_0x0214 != 0 && (i == (player = self->unk_0x0230) || player == -1)) {
+                fn_80432750(self->unk_0x00FC, player == -1, self->unk_0x021C.x, self->unk_0x021C.y,
+                            self->unk_0x021C.width, self->unk_0x021C.height);
+                drawn = true;
             }
 
             s32 size = 0;

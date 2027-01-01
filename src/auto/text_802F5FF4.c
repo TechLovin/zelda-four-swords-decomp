@@ -199,8 +199,116 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
+static inline void UnkSprite_set(UnkSprite* self, f32 x, f32 y, f32 z, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    self->mPos.x = x;
+    self->mPos.y = y;
+    self->mPos.z = z;
+    self->unk_0xC = arg4;
+    self->unk_0x10 = arg5;
+    self->unk_0x14 = arg6;
+    self->unk_0x18 = arg7;
+}
+
 extern const f32 lbl_805414FC;
 extern const f32 lbl_80541500;
 f32 fn_802F5FF4(f32 x) {
     return 192.0f / (192.0f - (x >= 96.0f ? 96.0f : x));
 }
+
+void fn_802F601C(UnkDrawList* self, const Vec3f* __restrict pos, s32 type, const Vec3f* __restrict direction, f32 arg4, f32 arg5) {
+    s32 minTimer = -1;
+    s32 oldestIndex = 0;
+    s32 index = -1;
+    s32 i;
+    UnkEffect* effect;
+    f32 z;
+    f32 y;
+    f32 x;
+
+    for (i = 0; i < 16; i++) {
+        effect = &self->mEffects[i];
+        if (effect->mType == 0) {
+            index = i;
+            break;
+        }
+        if (minTimer < 0 || minTimer > effect->mTimer) {
+            minTimer = effect->mTimer;
+            oldestIndex = i;
+        }
+    }
+    if (index < 0) {
+        index = oldestIndex;
+    }
+
+    x = pos->x;
+    y = pos->y;
+    z = pos->z;
+    effect = &self->mEffects[index];
+    effect->mType = type;
+    Vec3f_set(&effect->mPos, x, y, z);
+    effect->unk_0x14 = arg4;
+    effect->unk_0x18 = arg5;
+    switch (type) {
+        case 2:
+            effect->mTimer = 60;
+            break;
+        case 1:
+            effect->mTimer = 5;
+            break;
+        case 3:
+            effect->mTimer = 18;
+            effect->mDirection.x = direction->x;
+            effect->mDirection.y = direction->y;
+            effect->mDirection.z = direction->z;
+            Vec3f_normalize(&effect->mDirection);
+            break;
+        case 4:
+            effect->mType = 5;
+            effect->unk_0x14 = -effect->unk_0x14;
+            effect->mTimer = 1;
+            break;
+        case 5:
+            effect->mTimer = 1;
+            break;
+        case 6:
+            effect->mTimer = 300;
+            break;
+    }
+}
+
+s32 fn_802F6298(UnkDrawList* self, const Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, const UnkDrawParams* params) {
+    u8 added = FALSE;
+
+    if (self->unk_0xE424 < 32) {
+        UnkSprite* sprite;
+        f32 z;
+        f32 y;
+        f32 x;
+
+        x = pos->x;
+        y = pos->y;
+        z = pos->z;
+        sprite = &self->unk_0xD324[self->unk_0xE424];
+        sprite->mPos.x = x;
+        sprite->mPos.y = y;
+        sprite->mPos.z = z;
+        sprite->unk_0xC = arg2;
+        sprite->unk_0x10 = arg3;
+        sprite->unk_0x14 = arg4;
+        sprite->unk_0x18 = arg5;
+        if (params != NULL) {
+            UnkDrawParams_copy(&sprite->mParams, params);
+            sprite->mParams.unk_0x22 = 0;
+            if (params->mMtx != NULL) {
+                Mtx_copy(*params->mMtx, sprite->mMtx);
+                sprite->mParams.mMtx = &sprite->mMtx;
+            }
+        } else {
+            UnkDrawParams_init(&sprite->mParams);
+        }
+        added = TRUE;
+        self->unk_0xE424++;
+    }
+    return added;
+}
+

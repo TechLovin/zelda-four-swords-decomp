@@ -106,6 +106,12 @@ static inline void UnkActor_deleteEffect(UnkActor* self) {
     }
 }
 
+static inline void clampMin(f32* value, f32 min) {
+    if (*value < min) {
+        *value = min;
+    }
+}
+
 static inline void UnkActor_startFade(UnkActor* self) {
     s32 i;
 

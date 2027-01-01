@@ -88,10 +88,6 @@ static inline u8 startTalk(UnkActor* self, s32 player) {
     return FALSE;
 }
 
-static inline bool isKind(u32 kind, u32 other) {
-    return kind == other;
-}
-
 static inline void setPartnerState(s32 id, s32 state) {
     if (id >= 0) {
         UnkActor* partner = (UnkActor*)fn_801F666C(fn_801F856C(), id);

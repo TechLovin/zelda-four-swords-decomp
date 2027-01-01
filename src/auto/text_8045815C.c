@@ -18,18 +18,18 @@ extern const f32 lbl_80543EC4; /* slowed down pitch */
 struct JASTrack;
 
 struct JAISoundID {
-    JAISoundID(u32 id) { mFull = id; }
-    JAISoundID(const JAISoundID& other) { mFull = other.mFull; }
-    operator u32() const { return mFull; }
+    JAISoundID(u32 id) { mId.mFull = id; }
+    JAISoundID(const JAISoundID& other) { mId.mFull = other.mId.mFull; }
+    operator u32() const { return mId.mFull; }
 
     /* 0x0 */ union {
         u32 mFull;
         struct {
-            u8 mSection;
-            u8 mGroup;
-            u16 mWave;
-        } mParts;
-    };
+            u8 mSectionID;
+            u8 mGroupID;
+            u16 mWaveID;
+        } mInfo;
+    } mId;
 }; // size 0x4
 
 struct JASSoundParams {

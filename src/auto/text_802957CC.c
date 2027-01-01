@@ -35,6 +35,8 @@ struct Vec3f {
 
 // JGeometry::TBox2<f32>
 struct TBox2 {
+    bool isInside(const Vec3f& pos) const { return pos.x >= x0 && pos.y >= y0 && pos.x < x1 && pos.y < y1; }
+
     void set(f32 newX0, f32 newY0, f32 newX1, f32 newY1) {
         x0 = newX0;
         y0 = newY0;
@@ -125,4 +127,80 @@ static inline u8 checkList(int layer, const Vec3f* pos, s32 id) {
     return fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, 0);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" u8 fn_802957CC(UnkActor* self, u8 direction) {
+    u8 canMove = TRUE;
+    Vec3f oldPos(self->mPos);
+
+    self->mVelocity.set(lbl_8046C268[direction].x, lbl_8046C268[direction].y, lbl_8046C268[direction].z);
+    self->mPos.add(self->mVelocity);
+    self->mBox.set(lbl_80540668, lbl_80540668, lbl_8054066C, lbl_8054066C);
+
+    TBox2 layerBox = fn_802D6A9C()->getLayerBox(self->mLayer);
+    layerBox.expand(lbl_80540670);
+
+    Vec3f pos(self->mPos);
+    pos.z = lbl_80540674;
+
+    if (direction == 0 || direction == 1) {
+        if (direction == 0) {
+            pos.x += self->mBox.x1;
+            pos.x += lbl_80540678;
+        } else {
+            pos.x += self->mBox.x0;
+            pos.x -= lbl_80540678;
+        }
+        pos.y += self->mBox.y0;
+        pos.y += lbl_80540678;
+        for (s32 i = 0; i < 6; i++) {
+            if (!fn_802A1490(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
+                canMove = FALSE;
+                break;
+            }
+            pos.y += lbl_8054067C;
+        }
+    } else {
+        if (direction == 2) {
+            pos.y += self->mBox.y1;
+            pos.y += lbl_80540678;
+        } else {
+            pos.y += self->mBox.y0;
+            pos.y -= lbl_80540678;
+        }
+        pos.x += self->mBox.x0;
+        pos.x += lbl_80540678;
+        for (s32 i = 0; i < 6; i++) {
+            if (!fn_802A1490(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
+                canMove = FALSE;
+                break;
+            }
+            pos.x += lbl_8054067C;
+        }
+    }
+
+    if (!canMove) {
+        TBox2 box;
+
+        canMove = TRUE;
+        box.set(self->mBox.x0, self->mBox.y0, self->mBox.x1, self->mBox.y1);
+        box.move(self->mPos.x, self->mPos.y);
+        for (s32 i = 0; i < 4; i++) {
+            if (fn_8023B0F4(i, &box, self->mLayer, lbl_80540674, 0)) {
+                Vec3f playerPos(*fn_8023E724(i));
+
+                playerPos.add(Vec3f(lbl_8046C298[direction].x, lbl_8046C298[direction].y, lbl_8046C298[direction].z));
+                if (fn_802A1490(lbl_8053AC98, &playerPos) != TRUE || checkList(self->mLayer, &playerPos, self->mId)) {
+                    canMove = FALSE;
+                }
+            }
+        }
+    }
+
+    self->mPos.copy(oldPos);
+    self->mVelocity.set(lbl_80540674, lbl_80540674, lbl_80540674);
+    self->mBox.set(lbl_80540680, lbl_80540680, lbl_80540684, lbl_80540684);
+    return canMove;
+}
 #pragma cplusplus reset

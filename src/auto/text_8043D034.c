@@ -95,6 +95,7 @@ void fn_8043D034(UnkStruct_8043D034* self) {
         Vec3f origin;
         Vec3f offset;
         u8 areas[4]; /* per player; 1: behind the lower window, 2: behind the upper one */
+        s32 player;
         f32 height;
         f32 y;
 
@@ -102,8 +103,8 @@ void fn_8043D034(UnkStruct_8043D034* self) {
             self->mPanes[i]->unk_0x22 = 0;
         }
 
-        fn_803837A4(self->mText, lbl_8053AED0->unk_0xE8, lbl_8053AED0->unk_0xFC, lbl_8053AED0->unk_0x100,
-                    self->mTextPanes[0]->mWidth, lbl_80543CCC);
+        fn_803837A4(self->mText, lbl_8053AED0->unk_0xE8, self->mTextPanes[0]->mWidth, lbl_80543CCC,
+                    lbl_8053AED0->unk_0xFC, lbl_8053AED0->unk_0x100);
 
         for (i = 0; i < 2; i++) {
             fn_8006D9C0(fn_8009F0D0(self->mTextPanes[i]->mPane), self->mText);
@@ -122,23 +123,23 @@ void fn_8043D034(UnkStruct_8043D034* self) {
         height = (offsetScreenPos.y - originScreenPos.y) + (getEfbHeight(lbl_8053A980) - self->mPanes[9]->mInitPosY);
         self->unk_0x10C = 0;
 
-        for (i = 0; i < 4; i++) {
-            fn_8030C5F0(lbl_8053AB10->unk_0x24, fn_8023E724(i), 0, 0, &screenPos);
-            areas[i] = 0;
+        for (player = 0; player < 4; player++) {
+            fn_8030C5F0(lbl_8053AB10->unk_0x24, fn_8023E724(player), 0, 0, &screenPos);
+            areas[player] = 0;
             if (screenPos.x > lbl_80543C88 && screenPos.x < getFbWidth(lbl_8053A980) && screenPos.y > lbl_80543C88 &&
                 screenPos.y < getEfbHeight(lbl_8053A980)) {
                 if (screenPos.y > getEfbHeight(lbl_8053A980) - height) {
-                    areas[i] = 1;
+                    areas[player] = 1;
                     self->unk_0x10C = 1;
                 } else if (screenPos.y < height) {
-                    areas[i] = 2;
+                    areas[player] = 2;
                 }
             }
         }
 
         if (self->unk_0x10C == 1) {
-            for (i = 0; i < 4; i++) {
-                if (areas[i] == 2) {
+            for (player = 0; player < 4; player++) {
+                if (areas[player] == 2) {
                     self->unk_0x10C = 0;
                 }
             }

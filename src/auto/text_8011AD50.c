@@ -126,8 +126,8 @@ static inline void Actor_getBox(const Actor* self, Box2f* box) {
     box->maxX = self->unk_0x060.maxX;
     box->maxY = self->unk_0x060.maxY;
     box->minX += self->mPos.x;
-    box->maxX += self->mPos.x;
     box->minY += self->mPos.y;
+    box->maxX += self->mPos.x;
     box->maxY += self->mPos.y;
 }
 
@@ -169,9 +169,7 @@ extern "C" void fn_8011AD50(Actor* self) {
     UnkStruct_801902C0_setUnk7A8(fn_801902C0(), 1);
 
     switch (self->mState) {
-        case 0:
-            break;
-        case 1:
+        case 3:
             break;
         case 2:
             if (self->unkVirtual_0x34()) {

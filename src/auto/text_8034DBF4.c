@@ -65,3 +65,52 @@ extern const f32 lbl_80542580;
 extern const f32 lbl_80542594;
 extern const f32 lbl_80542598;
 
+void fn_8034DBF4(UnkActor_8034DBF4* self) {
+    s32 i;
+
+    self->unk_0x060.x = lbl_80542594;
+    self->unk_0x060.y = lbl_80542594;
+    self->unk_0x068.x = lbl_80542598;
+    self->unk_0x068.y = lbl_80542598;
+    self->unk_0x1A4 = 2;
+    self->unk_0x080.x = lbl_8054257C;
+    self->unk_0x080.y = lbl_8054257C;
+    self->unk_0x088.x = lbl_80542580;
+    self->unk_0x088.y = lbl_80542580;
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x234[i] = -1;
+        self->unk_0x25C[i] = 0;
+        self->unk_0x320[i].unk_0x00 = 1;
+        self->unk_0x320[i].unk_0x04.x = self->unk_0x320[i].unk_0x04.y = self->unk_0x320[i].unk_0x04.z = lbl_80542570;
+        self->unk_0x320[i].unk_0x10 = 0;
+    }
+
+    self->unk_0x254 = -1;
+    self->unk_0x258 = -1;
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x244[i] = 0;
+    }
+
+    for (i = 0; i < 8; i++) {
+        self->unk_0x260[i].unk_0x00 = 0;
+        self->unk_0x260[i].unk_0x04.x = self->unk_0x260[i].unk_0x04.y = self->unk_0x260[i].unk_0x04.z = lbl_80542570;
+        self->unk_0x260[i].unk_0x10 = 0;
+        self->unk_0x260[i].unk_0x14 = -1;
+    }
+
+    self->unk_0x0B8 = 2;
+    self->unk_0x230 = 0;
+    self->unk_0x378 = 0;
+    self->unk_0x37C = 0;
+    self->unk_0x388 = -1;
+    self->unk_0x374 = 0;
+    self->unk_0x370 = 1;
+    self->unk_0x380 = (self->unk_0x090 >> 4) & 1;
+    self->unk_0x383 = (self->unk_0x090 >> 5) & 1;
+    self->unk_0x381 = 0;
+    self->unk_0x384 = 0;
+    self->unk_0x385 = 0;
+    self->unk_0x382 = 0;
+}

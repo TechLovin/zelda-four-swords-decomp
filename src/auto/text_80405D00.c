@@ -35,11 +35,65 @@ extern void* lbl_8053AF80;
 
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 
+static inline int getRow(UnkStruct_80405B10* self) {
+    return self->unk_0x340;
+}
+
 static inline void resetChildren(UnkStruct_80405B10* self) {
     if (self->unk_0x65E == 1) {
         self->unk_0x120->unk_0x22 = 0;
         self->unk_0x120->unk_0x26 = 0;
         self->unk_0x124->unk_0x26 = 0;
         self->unk_0x65E = 0;
+    }
+}
+
+void fn_80405D00(UnkStruct_80405B10* self, int direction) {
+    int row;
+    int count = 0;
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        if (self->unk_0x38C & (1 << (self->unk_0x340 * 4 + i))) {
+            count++;
+        }
+    }
+
+    if (count == 1) {
+        return;
+    }
+
+    if (((row = self->unk_0x340) == 0 || row == 1 || row == 2 || row == 3 || row == 4 || row == 5 || row == 6) &&
+        !(self->unk_0x38C & (1 << (row * 4 + 1)))) {
+        /* The middle position is not available: skip it */
+        if (self->unk_0x348 == 0) {
+            if (lbl_80543880[row] == direction) {
+                self->unk_0x348 = 2;
+                self->unk_0x34C = self->unk_0x348;
+                resetChildren(self);
+                fn_80458880(lbl_8053AF80, 0x26, -1);
+            }
+        } else if (self->unk_0x348 == 2) {
+            if (lbl_80543888[row] == direction) {
+                self->unk_0x348 = 0;
+                self->unk_0x34C = self->unk_0x348;
+                resetChildren(self);
+                fn_80458880(lbl_8053AF80, 0x26, -1);
+            }
+        }
+    } else {
+        if (self->unk_0x348 < count - 1 && direction == lbl_8048C90C[row][self->unk_0x348]) {
+            self->unk_0x348++;
+            self->unk_0x34C = self->unk_0x348;
+            resetChildren(self);
+            fn_80458880(lbl_8053AF80, 0x26, -1);
+        }
+
+        if (self->unk_0x348 > 0 && direction == lbl_8048C924[self->unk_0x340][self->unk_0x348 - 1]) {
+            self->unk_0x348--;
+            self->unk_0x34C = self->unk_0x348;
+            resetChildren(self);
+            fn_80458880(lbl_8053AF80, 0x26, -1);
+        }
     }
 }

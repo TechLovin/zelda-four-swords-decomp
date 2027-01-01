@@ -165,6 +165,10 @@ static inline void callFn_8029D8F0(f32 x, f32 y, f32 z, s32 layer, s32 arg3, s32
     fn_8029D8F0(lbl_8053AC98, &pos, layer, arg3, arg4);
 }
 
+static inline void callFn_8029D8F0(const Vec3f& pos, s32 layer, s32 arg3, s32 arg4) {
+    fn_8029D8F0(lbl_8053AC98, &pos, layer, arg3, arg4);
+}
+
 static inline JPABaseEmitter* createEffect(s32 layer, const Vec3f& pos, u16 id) {
     return fn_8013CC50(layer, &pos, id, 0, 0, 0, 0, 1, lbl_80540A78);
 }

@@ -95,22 +95,6 @@ typedef struct UnkActor_8031B994 {
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
-extern const f32 lbl_80541920; /* 0.0f */
-extern const f32 lbl_80541938; /* 4.0f */
-extern const f32 lbl_80541948; /* 1.0f */
-extern const f32 lbl_80541958; /* 16.0f */
-extern const f32 lbl_80541980; /* 24.0f */
-extern const f32 lbl_80541988; /* 30.0f */
-extern const f32 lbl_8054198C; /* 65536.0f */
-extern const f32 lbl_80541990; /* 65535.0f */
-extern const f32 lbl_80541994; /* 8.0f */
-extern const f32 lbl_80541998; /* 1.99f */
-extern const f32 lbl_8054199C; /* -7.0f */
-extern const f32 lbl_805419A0; /* -4.0f */
-extern const f32 lbl_805419A4; /* 7.0f */
-extern const f32 lbl_805419A8; /* -23.0f */
-extern const f32 lbl_805419AC; /* -8.0f */
-extern const f32 lbl_805419B0; /* -32.0f */
 
 UnkScene* fn_802D6A9C(void);
 void fn_801F3668(UnkActor_8031B994* self);

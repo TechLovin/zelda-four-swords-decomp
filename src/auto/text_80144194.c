@@ -194,9 +194,10 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_80144194(UnkActor_80144194* self) {
     UnkDrawParams params;
     Mtx mtx;
+    f32 zero = 0.0f;
 
     UnkDrawParams_init(&params);
-    Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
+    Mtx_setTranslation(mtx, zero, zero, zero);
     if (self->mState == 4) {
         UnkDrawParams rotatedParams;
         Mtx rotatedMtx;
@@ -205,24 +206,24 @@ void fn_80144194(UnkActor_80144194* self) {
         f32 scale;
 
         UnkDrawParams_init(&rotatedParams);
-        Mtx_setTranslation(rotatedMtx, 0.0f, 0.0f, 0.0f);
+        Mtx_setTranslation(rotatedMtx, lbl_8053CFD8, lbl_8053CFD8, lbl_8053CFD8);
         rotationY = self->mRotationY;
         scale = self->mScale;
-        Mtx_setRotationScale(rotatedMtx, 0.0f, rotationY, 0.0f, scale);
+        Mtx_setRotationScale(rotatedMtx, lbl_8053CFD8, rotationY, lbl_8053CFD8, scale);
         rotatedParams.mMtx = &rotatedMtx;
         index = lbl_8049F408[self->mFrame] + 0x10;
         if (self->mLayer < 8) {
             void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80465B80);
-            fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, 1.0f, 1.0f, &rotatedParams);
+            fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_8053CFDC, lbl_8053CFDC, &rotatedParams);
         }
     } else if (self->mState != 3) {
         Mtx_setScale(mtx, self->mScaleX, self->mScaleY, self->mScaleY);
         params.mMtx = &mtx;
-        if (self->mPos.z != 0.0f) {
+        if (self->mPos.z != zero) {
             params.unk_0x30 = 0x11;
         }
-        fn_801F06F0(self, lbl_80465B80, lbl_8049F408[self->mFrame] + 0x10, 1.0f, 1.0f, &params, 0);
+        fn_801F06F0(self, lbl_80465B80, lbl_8049F408[self->mFrame] + 0x10, lbl_8053CFDC, lbl_8053CFDC, &params, 0);
     } else {
-        fn_801F06F0(self, lbl_80465B80, lbl_8049F418[self->mFrame] + 0x10, 1.0f, 1.0f, 0, 0);
+        fn_801F06F0(self, lbl_80465B80, lbl_8049F418[self->mFrame] + 0x10, lbl_8053CFDC, lbl_8053CFDC, 0, 0);
     }
 }

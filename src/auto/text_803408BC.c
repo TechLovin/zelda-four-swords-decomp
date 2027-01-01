@@ -142,7 +142,12 @@ static inline bool isPlayerOn(const UnkActor* self, s32 player) {
         s16 angle = atan2s(pos.y, pos.x);
         f32 length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
         pos.set(length * coss(angle), length * sins(angle), lbl_80542268);
-        if (isInside(&pos, self->mRect.left, self->mRect.top, self->mRect.right, self->mRect.bottom)) {
+
+        f32 left = self->mRect.left;
+        f32 top = self->mRect.top;
+        f32 right = self->mRect.right;
+        f32 bottom = self->mRect.bottom;
+        if (isInside(&pos, left, top, right, bottom)) {
             fn_8022DF48(player);
             return true;
         }

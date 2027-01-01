@@ -711,7 +711,7 @@ extern "C" u16 fn_8007C138(const JKRArcName* self) {
 }
 
 /* JKRArchive::isSameName */
-extern "C" bool fn_8007BD84(const JKRArchive* __restrict self, JKRArcName* name, u32 nameOffset, u16 nameHash) {
+extern "C" bool fn_8007BD84(const JKRArchive* self, JKRArcName* name, u32 nameOffset, u16 nameHash) {
     u16 hash = fn_8007C138(name);
 
     if (hash != nameHash) {

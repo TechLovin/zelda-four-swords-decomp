@@ -100,7 +100,7 @@ extern "C" void fn_801F62AC(UnkStruct_801F62AC* self, JKRHeap* heap) {
         char c = text[i];
         if (c == ',' || c == '\n') {
             if (column > 1) {
-                self->columnKeys[column - 2] = readKey(&text[start]);
+                self->columnKeys[column - 2] = makeKey((u8*)&text[start]);
             }
             if (c == ',') {
                 column++;
@@ -116,16 +116,16 @@ extern "C" void fn_801F62AC(UnkStruct_801F62AC* self, JKRHeap* heap) {
         if (c == ',' || c == '\n' || c == '\0') {
             if (row > 0 && (c != '\0' || column >= 2)) {
                 if (column == 0) {
-                    self->rowKeys[row - 1] = readKey(&text[start]);
+                    self->rowKeys[row - 1] = makeKey((u8*)&text[start]);
                 } else if (column == 1) {
                     self->rowNames[row - 1] = &text[start];
                     text[i] = '\0';
                 } else {
                     s32 value = 0;
                     for (s32 j = start; j < i; j++) {
-                        char digit = text[j];
-                        if (digit >= '0' && digit <= '9') {
-                            value = value * 10 + (digit - '0');
+                        if (text[j] >= '0' && text[j] <= '9') {
+                            value *= 10;
+                            value += text[j] - '0';
                         }
                     }
                     self->values[column + (row - 1) * self->columnCount - 2] = value;

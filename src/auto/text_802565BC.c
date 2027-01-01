@@ -72,7 +72,9 @@ s32 fn_8023DE58(s32 player); /* the player's layer */
 }
 
 static inline s32 atan2Angle(f32 y, f32 x) {
-    return fn_80093340(lbl_80534C00, y, x) * lbl_805400A8;
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+
+    return radians * lbl_805400A8;
 }
 
 static inline f32 sins(s16 angle) {

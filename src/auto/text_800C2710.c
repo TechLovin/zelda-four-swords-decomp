@@ -2287,8 +2287,24 @@ typedef struct J3DTexMtxObj {
     /* 0x0 */ Mtx* mpTexMtx[2];
 } J3DTexMtxObj; /* the rest isn't known yet */
 
+/* J3DMatPacket, for its virtual functions */
+struct J3DMatPacketVirtual {
+    /* 0x08 */ virtual bool entry(J3DDrawBuffer* buffer);
+};
+
 typedef struct J3DMatPacket {
-    /* 0x00 */ u8 unk_0x00[0x40];
+    bool entry(J3DDrawBuffer* buffer) { return ((J3DMatPacketVirtual*)this)->entry(buffer); }
+    u32 isLocked() const { return mFlags & 1; }
+    void setShapePacket(struct J3DShapePacket* packet) { mpShapePacket = packet; }
+    void setMaterialAnmID(J3DMaterialAnmVirtual* materialAnm) { mpMaterialAnm = materialAnm; }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0xC];
+    /* 0x10 */ u32 mFlags; /* 1: locked */
+    /* 0x14 */ u8 unk_0x14[0x18];
+    /* 0x2C */ struct J3DShapePacket* mpShapePacket;
+    /* 0x30 */ u8 unk_0x30[0xC];
+    /* 0x3C */ J3DMaterialAnmVirtual* mpMaterialAnm;
 } J3DMatPacket; /* size = 0x40 */
 
 typedef struct J3DShapePacket {

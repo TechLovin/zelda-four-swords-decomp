@@ -345,7 +345,12 @@ struct JAUBankTableLink : public JAUBankTableListLink, public JAUBankTable {
     /* 0x20 */ void* linkVtbl;
 }; // size 0x24
 
+struct JAUSectionHeap;
+
 struct JAUSectionHeapBase {
+    JAUSectionHeapBase() {}
+    inline JAUSectionHeapBase(JAUSectionHeap* sectionHeap, u32 sectionID, s32 freeSize);
+
     /* 0x000 */ void* vtable;
     /* 0x004 */ u8 unk_0x004[0xD0]; /* rest of JAUSection */
 }; // size 0xD4
@@ -757,7 +762,7 @@ extern "C" JAIStreamDataMgr* fn_8003D7F4(JAUSection* self, const void* bsft, boo
                 dataMgr = fileTable;
             }
         } else {
-            JAUStreamPathMgr* pathMgr = new JAUStreamPathMgr();
+            JAUStreamPathMgr* pathMgr = new JAUStreamPathMgr;
             pathMgr->init(bsft);
             if (pathMgr->isValid()) {
                 dataMgr = pathMgr;
@@ -999,17 +1004,7 @@ extern "C" JAUSectionHeap* fn_8003E45C(bool setInstance) {
 
 #pragma use_lmw_stmw on
 extern "C" JAUSectionHeap* fn_8003E4F8(JAUSectionHeap* self, JKRHeap* heap, bool setInstance, s32 freeSize) {
-    JAUSection_ct((JAUSection*)self, self, 0, freeSize);
-    JAUSectionHeapInstance_ct(self, setInstance);
-    self->seqDataMgrVtable = lbl_80491790;
-    self->vtable = lbl_80495540;
-    self->seqDataMgrVtable = lbl_80495540 + 0x10;
-    self->mHeap = heap;
-    fn_80086F44(&self->mSectionList);
-    JAUSectionHeapData_ct(&static_cast<JAUSectionHeapData&>(*self));
-    self->mSeqDataUser = 0;
-    self->unk_0x0DC = 0;
-    fn_80086F58(&self->mSectionList, JAUSection_getLink((JAUSection*)self));
+    self->__ct(heap, setInstance, freeSize);
     return self;
 }
 #pragma use_lmw_stmw reset

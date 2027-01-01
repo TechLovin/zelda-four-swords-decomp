@@ -354,6 +354,18 @@ u32 fn_8007A9A8(u32 address, u32 size, JKRHeap* heap, s32 compression,
                 void** outBuffer); /* JKRAramArchive::fetchResource_subroutine */
 u32 fn_80080414(s32 entryNum, u32 offset, u32 size, JKRHeap* heap, s32 fileCompression, s32 archiveCompression,
                 void** outBuffer); /* JKRDvdArchive::fetchResource_subroutine */
+
+/* The same, into a buffer the caller provides */
+u32 fn_80084A44(u8* src, u32 srcLength, u8* dst, u32 dstLength, int compression); /* JKRMemArchive */
+u32 fn_8007A8E8(u32 address, u32 size, void* buffer, u32 bufferSize, s32 compression); /* JKRAramArchive */
+u32 fn_80080214(s32 entryNum, u32 offset, u32 size, void* dst, u32 dstLength, s32 fileCompression,
+                s32 archiveCompression); /* JKRDvdArchive */
+
+void fn_800842AC(void* dst, void* src, u32 size); /* JKRHeap::copyMemory */
+
+extern const char lbl_8045E1C0[];  /* "JKRCompArchive.cpp" */
+extern const char lbl_8045E1D4[];  /* "illegal archive." */
+extern const char lbl_8053B6E8[3]; /* "%s" */
 }
 
 /* JSystem's JKRCompArchive; member names from there */

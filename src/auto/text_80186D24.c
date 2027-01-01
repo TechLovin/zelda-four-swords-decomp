@@ -88,3 +88,55 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053DF40;
 }
 
+void fn_80186D24(UnkActor* self) {
+    s32 i;
+    s32 offset;
+
+    self->unk_0x060 = lbl_8053DFD0;
+    self->unk_0x064 = lbl_8053DFD0;
+    self->unk_0x068 = lbl_8053DF60;
+    self->unk_0x06C = lbl_8053DF60;
+    self->unk_0x080 = lbl_8053DFD0;
+    self->unk_0x084 = lbl_8053DFD0;
+    self->unk_0x088 = lbl_8053DF60;
+    self->unk_0x08C = lbl_8053DF60;
+    self->unk_0x070 = lbl_8053DFD4;
+    self->unk_0x074 = lbl_8053DFD4;
+    self->unk_0x078 = lbl_8053DF54;
+    self->unk_0x07C = lbl_8053DF54;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->mDirection = lbl_8053DFD8 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->mAngle = fn_801F6874(self->mDirection);
+    offset = self->mDirection * 2;
+    self->unk_0x264 = offset + self->unk_0x24C;
+    self->unk_0x288.x = self->unk_0x288.y = self->unk_0x288.z = lbl_8053DF44;
+    self->unk_0x384.x = self->mPos.x;
+    self->unk_0x384.y = self->mPos.y;
+    self->unk_0x384.z = self->mPos.z;
+    self->unk_0x270 = 0xFFFF;
+    for (i = 0; i < 10; i++) {
+        self->unk_0x294[i].x = self->mPos.x;
+        self->unk_0x294[i].y = self->mPos.y;
+        self->unk_0x294[i].z = self->mPos.z;
+        self->unk_0x30C[i].x = self->mPos.x;
+        self->unk_0x30C[i].y = self->mPos.y;
+        self->unk_0x30C[i].z = self->mPos.z;
+        self->unk_0x274[i] = 0;
+    }
+    self->unk_0x26C = lbl_8053DF44;
+    self->unk_0x268 = 3;
+    self->unk_0x260 = -1;
+    self->unk_0x118 = 4;
+    self->unk_0x0B0 = 0x0A040004;
+    self->unk_0x230 = 0;
+}

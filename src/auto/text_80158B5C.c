@@ -68,6 +68,29 @@ void fn_8005F50C(u8 updateEnable);                                              
 void fn_8005F538(u8 compareEnable, s32 func, u8 updateEnable);                              /* GXSetZMode */
 void fn_8005F56C(u8 beforeTex);                                                             /* GXSetZCompLoc */
 
+/* The original is C++: the tint is a JUTColor temporary passed by value. */
+#pragma cplusplus on
+
+/* Class and member names follow JSystem (inferred) */
+struct JUTColor {
+    JUTColor(u8 red, u8 green, u8 blue, u8 alpha) { set(red, green, blue, alpha); }
+    void set(u8 red, u8 green, u8 blue, u8 alpha) {
+        r = red;
+        g = green;
+        b = blue;
+        a = alpha;
+    }
+
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+};
+
+extern "C" void fn_8005EBC4(s32 reg, JUTColor color); /* GXSetTevColor */
+
+#pragma cplusplus reset
+
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;

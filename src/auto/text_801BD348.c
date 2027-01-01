@@ -65,8 +65,11 @@ void* fn_802D6A9C(void);
 u8 fn_802D800C(void* self, s32 bit);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline void Rect_set(Rect* self, f32 left, f32 top, f32 right, f32 bottom) {

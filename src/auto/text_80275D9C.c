@@ -62,28 +62,75 @@ static inline u8 areTimersRunning(UnkPlayer* player) {
     return TRUE;
 }
 
-static inline u8 hasStickInput(UnkPlayer* player, s32 index) {
-    u8 result = FALSE;
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        if (player->unk_0x119C[index][i] == 1) {
-            result = TRUE;
-        }
-    }
-    return result;
-}
-
 static inline s32 countStickInputs(UnkPlayer* player) {
     s32 i;
+    s32 j;
+    u8 pressed;
 
     for (i = 0; i < 4; i++) {
         if (player->unk_0x118C[i] <= 0) {
             return i;
         }
-        if (!hasStickInput(player, i)) {
+        pressed = FALSE;
+        for (j = 0; j < 4; j++) {
+            if (player->unk_0x119C[i][j] == 1) {
+                pressed = TRUE;
+            }
+        }
+        if (!pressed) {
             return i;
         }
     }
     return 4;
+}
+
+s32 fn_80275D9C(UnkPlayer* player) {
+    if (player->unk_0xC9C > 0) {
+        return FALSE;
+    }
+    if (fn_80240808(player) && fn_802486A0(player) == 5) {
+        return FALSE;
+    }
+    if (fn_80240808(player) && fn_8023EA28(fn_80240644(player)) && fn_802486A0(player) != 4) {
+        return FALSE;
+    }
+    if (fn_802DEBF8()) {
+        return FALSE;
+    }
+    if (fn_80241544(player) <= 0) {
+        return FALSE;
+    }
+
+    if (fn_802466B4(player)) {
+        if (areTimersRunning(player)) {
+            if (fn_80251AEC(player, 9)) {
+                player->unk_0x11AC = 2;
+                return TRUE;
+            }
+        } else if (countStickInputs(player) >= 3) {
+            if (fn_80251AEC(player, 9)) {
+                player->unk_0x11AC = 3;
+                return TRUE;
+            }
+        } else if (player->unk_0x11D4 > 0) {
+            if (fn_80251AEC(player, 9)) {
+                player->unk_0x11AC = 4;
+                return TRUE;
+            }
+        } else if (player->unk_0xBF0->unk_0xB4) {
+            if (fn_80243234(player)) {
+                if (fn_80251AEC(player, 7)) {
+                    player->mVelocity.x = lbl_8046BCA8[player->unk_0x3DC].x;
+                    player->mVelocity.y = lbl_8046BCA8[player->unk_0x3DC].y;
+                    player->mVelocity.z = lbl_805402DC;
+                    return TRUE;
+                }
+            } else if (fn_80251AEC(player, 5)) {
+                return TRUE;
+            }
+        } else if (fn_80251AEC(player, 4)) {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }

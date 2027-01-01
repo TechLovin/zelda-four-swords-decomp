@@ -3659,7 +3659,7 @@ void fn_800F2A9C(JPAResource* self) {
     }
     fn_8005B93C(texGens);
 }
-#pragma cplusplus reset
+
 void fn_800F2D14(JPAResource* self, JPAEmitterWorkData* work) {
     u8 hasPlane = JPAChildShape_getType(self->mChildShape) == 3 || JPAChildShape_getType(self->mChildShape) == 7;
     u32 plane = hasPlane ? JPAChildShape_getBasePlaneType(self->mChildShape) : 0;

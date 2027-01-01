@@ -9061,6 +9061,18 @@ extern "C" void fn_800D516C(J3DColorBlockLightOff* self) {
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
+extern "C" void fn_800D5318(J3DColorBlockLightOff* self) {
+    GDSetCurrOffset(self->mColorChanOffset);
+    u8* start = GDGetCurrPointer();
+    GDOverflowCheck(lbl_80539E18);
+    GDWriteXFCmdHdr(0x100E, 4);
+    loadColorChan(&self->mColorChan[0]);
+    loadColorChan(&self->mColorChan[2]);
+    loadColorChan(&self->mColorChan[1]);
+    loadColorChan(&self->mColorChan[3]);
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+
 extern "C" void fn_800D5750(J3DColorBlock* self) {
     self->patchMatColor();
     self->patchLight();
@@ -9075,6 +9087,23 @@ extern "C" void fn_800D579C(J3DColorBlockLightOn* self) {
     GDWriteXFCmdHdr(0x100C, 2);
     GDWrite_u32(*(u32*)&self->mMatColor[0]);
     GDWrite_u32(*(u32*)&self->mMatColor[1]);
+    fn_80040F90(start, GDGetCurrPointer() - start);
+}
+
+extern "C" void fn_800D5948(J3DColorBlockLightOn* self) {
+    GDSetCurrOffset(self->mColorChanOffset);
+    u8* start = GDGetCurrPointer();
+    GDOverflowCheck(lbl_80539E18);
+    GDWriteXFCmdHdr(0x100E, 4);
+    self->mColorChan[0].load();
+    self->mColorChan[2].load();
+    self->mColorChan[1].load();
+    self->mColorChan[3].load();
+    for (u32 i = 0; i < 8; i++) {
+        if (self->mLight[i] != 0) {
+            fn_800BFF38(self->mLight[i], i);
+        }
+    }
     fn_80040F90(start, GDGetCurrPointer() - start);
 }
 
@@ -9119,6 +9148,22 @@ extern "C" void fn_800D6404(J3DColorBlockLightOff* self) {
     GDWriteXFCmdHdr(0x100C, 2);
     GDWrite_u32(*(u32*)&self->mMatColor[0]);
     GDWrite_u32(*(u32*)&self->mMatColor[1]);
+}
+
+extern "C" void fn_800D6580(J3DColorBlockLightOn* self) {
+    u32 i;
+
+    GDOverflowCheck(lbl_80539E18);
+    GDWriteXFCmdHdr(0x100E, 4);
+    self->mColorChan[0].load();
+    self->mColorChan[2].load();
+    self->mColorChan[1].load();
+    self->mColorChan[3].load();
+    for (i = 0; i < 8; i++) {
+        if (self->mLight[i] != 0) {
+            fn_800BFF38(self->mLight[i], i);
+        }
+    }
 }
 
 extern "C" void fn_800D69B4(J3DTexGenBlockBasic* self) {

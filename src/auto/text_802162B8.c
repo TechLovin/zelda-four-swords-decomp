@@ -65,13 +65,12 @@ static inline void approach(f32* value, f32 target, f32 remaining) {
     }
 }
 
-static inline s32 getLeader(s32 player) {
-    s32 leader = player;
-
+/* sprite of a player, or of its leader if it follows one */
+static inline u16 getPlayerSprite(s32 player) {
     if (fn_8022F514(player)) {
-        leader = fn_8022F3DC(player);
+        player = fn_8022F3DC(player);
     }
-    return leader;
+    return fn_8023CBC0(player);
 }
 
 static inline void UnkStruct_802162B8_draw(UnkStruct_802162B8* self, s32 player, s32 row) {

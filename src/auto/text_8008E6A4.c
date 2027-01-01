@@ -89,7 +89,8 @@ typedef struct ResFontMap1 {
     /* 0x0A */ u16 startCode;
     /* 0x0C */ u16 endCode;
     /* 0x0E */ u16 numEntries;
-} ResFontMap1; /* only the start is declared */
+    /* 0x10 */ u16 entries[1]; /* numEntries values, or code / glyph pairs for method 3 */
+} ResFontMap1;
 
 /* start of every block of a BFN font resource */
 typedef struct ResFontBlock {

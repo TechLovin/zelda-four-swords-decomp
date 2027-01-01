@@ -104,33 +104,11 @@ u8 fn_802242F4(UnkActor* self);
 s32 fn_801A6160(UnkActor* self);
 }
 
-// Counts down to the end of a defeated actor; TRUE while it is running
-static inline BOOL updateDefeat(UnkActor* self) {
-    s32 timer = self->unk_0x0A8;
-
-    if (timer != 0) {
-        if (timer == 30) {
-            f32 scale = fn_801EE4F0(self);
-
-            if (scale < lbl_8053E5D0) {
-                scale = lbl_8053E5D0;
-            }
-            fn_8013CC50(self->mLayer, &self->mPos, 0x17C, 0, 1, 0, 0, 1, scale);
-        }
-        if (timer - 1 <= 0) {
-            self->unkVirtual_0x24();
-        }
-        self->unk_0x0A8 = timer - 1;
-        return TRUE;
-    }
-    return FALSE;
-}
-
 s32 fn_801A6160(UnkActor* self) {
+    s32 result = 0;
     Rect rect(self->unk_0x070);
     Vec2f center(self->mPos.x, self->mPos.y - self->mPos.z);
     s32 timer = self->unk_0x0A8;
-    s32 result = 0;
     s32 hit;
 
     if (timer != 0) {

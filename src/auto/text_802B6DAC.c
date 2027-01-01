@@ -75,8 +75,6 @@ struct UnkDrawParams {
 
 extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
-extern const f32 lbl_80540A88;
-extern const f32 lbl_80540A8C;
 
 void fn_801EFD34(UnkActor_802B6DAC* self, void* texture, UnkDrawParams* params, s32 arg3, f32 offsetX, f32 offsetY, f32 offsetZ);
 void fn_802B6DAC(UnkActor_802B6DAC* self);

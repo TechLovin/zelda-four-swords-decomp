@@ -2227,6 +2227,103 @@ void fn_800C1128(J3DTexMtx* self, const f32 (*mtx)[4]) {
     }
 }
 
+void fn_800C1414(J3DTexMtx* self, const f32 (*mtx)[4]) {
+    f32 texMtx[4][4];
+    f32 srtMtx[4][4];
+    u32 mode = self->mTexMtxInfo.mInfo & 0x3F;
+    u32 maya = (self->mTexMtxInfo.mInfo >> 7) & 1;
+
+    switch (mode) {
+    case 8:
+    case 11:
+        if (maya == 0) {
+            fn_800BBC3C(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, srtMtx);
+        } else if (maya == 1) {
+            fn_800BBD94(&self->mTexMtxInfo.mSRT, srtMtx);
+        }
+        fn_800468F8(srtMtx, lbl_8049A768, srtMtx);
+        fn_800BBF9C(srtMtx, self->mTexMtxInfo.mEffectMtx, texMtx);
+        fn_800468F8(texMtx, mtx, self->mMtx);
+        break;
+    case 9:
+        if (maya == 0) {
+            fn_800BBC3C(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, srtMtx);
+        } else if (maya == 1) {
+            fn_800BBD94(&self->mTexMtxInfo.mSRT, srtMtx);
+        }
+        fn_800468F8(srtMtx, lbl_8049A768, srtMtx);
+        fn_800BBF9C(srtMtx, self->mTexMtxInfo.mEffectMtx, self->mMtx);
+        break;
+    case 7:
+        if (maya == 0) {
+            fn_800BBC3C(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, texMtx);
+        } else if (maya == 1) {
+            fn_800BBD94(&self->mTexMtxInfo.mSRT, texMtx);
+        }
+        fn_800468F8(texMtx, lbl_8049A768, self->mMtx);
+        break;
+    case 10:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, srtMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, srtMtx);
+        }
+        fn_800468F8(srtMtx, lbl_8049A798, srtMtx);
+        fn_800BBF9C(srtMtx, self->mTexMtxInfo.mEffectMtx, texMtx);
+        fn_800468F8(texMtx, mtx, self->mMtx);
+        break;
+    case 6:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, texMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, texMtx);
+        }
+        fn_800468F8(texMtx, lbl_8049A798, self->mMtx);
+        break;
+    case 1:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, self->mMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, self->mMtx);
+        }
+        break;
+    case 2:
+    case 5:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, srtMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, srtMtx);
+        }
+        fn_800BBF9C(srtMtx, self->mTexMtxInfo.mEffectMtx, texMtx);
+        fn_800468F8(texMtx, mtx, self->mMtx);
+        break;
+    case 3:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, srtMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, srtMtx);
+        }
+        fn_800BBF9C(srtMtx, self->mTexMtxInfo.mEffectMtx, self->mMtx);
+        break;
+    case 4:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, srtMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, srtMtx);
+        }
+        fn_800BBF9C(srtMtx, self->mTexMtxInfo.mEffectMtx, self->mMtx);
+        break;
+    case 0:
+    default:
+        if (maya == 0) {
+            fn_800BBCE8(&self->mTexMtxInfo.mSRT, &self->mTexMtxInfo.mCenter, self->mMtx);
+        } else if (maya == 1) {
+            fn_800BBE3C(&self->mTexMtxInfo.mSRT, self->mMtx);
+        }
+        break;
+    }
+}
+
 u8 fn_800C176C(void* reg) {
     u8 cmd = ((u8*)reg)[1];
     if (cmd >= 0x80 && cmd <= 0xBB) {

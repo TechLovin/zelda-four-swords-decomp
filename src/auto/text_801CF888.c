@@ -46,24 +46,17 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    x = 0.5f * guess * (3.0f - x * (guess * guess));
-    return x;
+    return 0.5f * guess * (3.0f - x * (guess * guess));
 }
 
 u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
     u8 blocked = fn_801CFA70(self, from, to, layer);
 
     if (!blocked) {
-        f32 length;
-        f32 x;
-        f32 y;
-        BOOL zero;
+        f32 dy = to->y - from->y;
+        f32 dx = to->x - from->x;
+        BOOL zero = isZero(dx, dy);
 
-        y = to->y - from->y;
-        x = to->x - from->x;
-        length = lengthSquared(x, y);
-        zero = length <= 32.0f * lbl_80539D44[0] ? TRUE : FALSE;
-        zero = isZero(x, y);
         if (!zero) {
             Vec2f start;
             Vec2f end;
@@ -71,8 +64,11 @@ u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
             f32 sin;
             f32 offsetX;
             f32 offsetY;
+            f32 length = lengthSquared(dx, dy);
+            f32 x = dx;
+            f32 y = dy;
 
-            if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
+            if (!(length <= 32.0f * lbl_80539D44[0])) {
                 length = invSqrt(length);
                 x *= length;
                 y *= length;

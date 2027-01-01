@@ -29,7 +29,8 @@ typedef struct UnkScene {
 
 typedef struct UnkActor {
     /* 0x000 */ void* vtable;
-    /* 0x004 */ u8 unk_0x004[0x8];
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[0x4];
     /* 0x00C */ Vec3f unk_0x00C;
     /* 0x018 */ u8 unk_0x018[0x78];
     /* 0x090 */ u32 unk_0x090;

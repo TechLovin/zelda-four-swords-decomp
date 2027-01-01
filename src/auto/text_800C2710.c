@@ -5297,7 +5297,8 @@ extern "C" void fn_800CA68C(J3DMaterialFactory* self, J3DMaterial* material, s32
 }
 
 #pragma cplusplus on
-inline J3DMaterial* J3DMaterialFactory::createLockedMaterial(J3DMaterial* material, int idx, u32 flags) const {
+/* J3DMaterialFactory::createLockedMaterial */
+extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* self, J3DMaterial* material, s32 idx, u32 flags) {
     if (material == 0) {
         material = new J3DLockedMaterial();
         material->mColorBlock = (J3DColorBlock*)new J3DColorBlockNull();
@@ -5306,28 +5307,24 @@ inline J3DMaterial* J3DMaterialFactory::createLockedMaterial(J3DMaterial* materi
         material->mIndBlock = (J3DIndBlock*)new J3DIndBlockNull();
         material->mPEBlock = (J3DPEBlock*)new J3DPEBlockNull();
         material->mIndex = idx;
-        material->mMaterialMode = mpMaterialMode[idx];
+        material->mMaterialMode = self->mpMaterialMode[idx];
     }
 
-    material->mCurrentMtx = mpCurrentMtxInfo[idx];
+    material->mCurrentMtx = self->mpCurrentMtxInfo[idx];
 
-    material->mColorBlock->setMatColorOffset(mpPatchingInfo[idx].mMatColorOffset);
-    material->mColorBlock->setColorChanOffset(mpPatchingInfo[idx].mColorChanOffset);
-    material->mTexGenBlock->setTexMtxOffset(mpPatchingInfo[idx].mTexMtxOffset);
-    material->mTevBlock->setTexNoOffset(mpPatchingInfo[idx].mTexNoOffset);
-    material->mTevBlock->setTevRegOffset(mpPatchingInfo[idx].mTevRegOffset);
-    material->mPEBlock->setFogOffset(mpPatchingInfo[idx].mFogOffset);
+    material->mColorBlock->setMatColorOffset(self->mpPatchingInfo[idx].mMatColorOffset);
+    material->mColorBlock->setColorChanOffset(self->mpPatchingInfo[idx].mColorChanOffset);
+    material->mTexGenBlock->setTexMtxOffset(self->mpPatchingInfo[idx].mTexMtxOffset);
+    material->mTevBlock->setTexNoOffset(self->mpPatchingInfo[idx].mTexNoOffset);
+    material->mTevBlock->setTevRegOffset(self->mpPatchingInfo[idx].mTevRegOffset);
+    material->mPEBlock->setFogOffset(self->mpPatchingInfo[idx].mFogOffset);
 
     if (material->mSharedDLObj == 0) {
         material->mSharedDLObj = new J3DDisplayListObj();
-        J3DDisplayListInit* init = &mpDisplayListInit[idx];
+        J3DDisplayListInit* init = &self->mpDisplayListInit[idx];
         fn_800BC2BC((J3DDisplayListObj*)material->mSharedDLObj, (void*)(init->mOffset + (u32)init), init->mSize);
     }
     return material;
-}
-
-extern "C" J3DMaterial* fn_800CA7F0(J3DMaterialFactory* self, J3DMaterial* material, s32 idx, u32 flags) {
-    return self->createLockedMaterial(material, idx, flags);
 }
 #pragma cplusplus reset
 
@@ -7962,8 +7959,8 @@ extern "C" void fn_800D1F20(void* tlut, u32 tmemAddr, u32 size) {
 extern "C" void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp) {
     u32 reg0, reg1, reg2;
     s32 m00, m01, m02;
-    s32 m10, m11, m12;
     u32 id;
+    s32 m10, m11, m12;
 
     switch (mtxId) {
         case 1: /* GX_ITM_0 */
@@ -7997,12 +7994,12 @@ extern "C" void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp) {
 
     GDOverflowCheck(15);
     scaleExp += 17;
-    reg0 = m00 | m10 << 11 | (scaleExp & 3) << 22;
-    reg1 = m01 | m11 << 11 | ((scaleExp >> 2) & 3) << 22;
-    reg2 = m02 | m12 << 11 | ((scaleExp >> 4) & 3) << 22;
-    reg0 |= (id * 3 + 6) << 24;
-    reg1 |= (id * 3 + 7) << 24;
-    reg2 |= (id * 3 + 8) << 24;
+    reg0 = (id * 3 + 6) << 24;
+    reg1 = (id * 3 + 7) << 24;
+    reg2 = (id * 3 + 8) << 24;
+    reg0 = m00 | m10 << 11 | (scaleExp & 3) << 22 | reg0;
+    reg1 = m01 | m11 << 11 | ((scaleExp >> 2) & 3) << 22 | reg1;
+    reg2 = m02 | m12 << 11 | ((scaleExp >> 4) & 3) << 22 | reg2;
     GDWriteBPCmd(reg0);
     GDWriteBPCmd(reg1);
     GDWriteBPCmd(reg2);

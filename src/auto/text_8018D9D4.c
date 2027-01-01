@@ -160,31 +160,20 @@ static inline f32 fabsf(f32 x) {
     return __fabs(x);
 }
 
-static inline void clampMin(f32* value, f32 min) {
-    if (*value < min) {
-        *value = min;
+/* slows a speed down with the distance, to a minimum */
+static inline void slowDown(f32* speed, f32 distance, f32 rate) {
+    *speed -= rate * distance;
+    if (*speed < 0.2f) {
+        *speed = 0.2f;
     }
 }
 
-#pragma cplusplus on
-/* calls unk_vt24 on the fires just below the actor */
-static inline void hitFires(UnkStruct_8018D9D4* self) {
-    UnkFireActor* fires[1024];
-    s32 count = findFires(self->mLayer, fires);
-    UnkFireActor** it = fires;
-
-    for (s32 i = 0; i < count; it++, i++) {
-        UnkFireActor* fire = *it;
-
-        if (fire != NULL && ((fire->mParams >> 6) & 3) == 0 &&
-            fabsf(fire->mPos.x - self->mPos.x) < lbl_8053E0EC &&
-            self->mPos.y - lbl_8053E0CC < fire->mPos.y &&
-            fabsf(fire->mPos.y - self->mPos.y) < lbl_8053E100) {
-            fire->unk_vt24();
-        }
+static inline void slowDown2(f32* speed, f32 rate, f32 distance) {
+    *speed -= rate * distance;
+    if (*speed < 0.2f) {
+        *speed = 0.2f;
     }
 }
-#pragma cplusplus reset
 
 static inline BOOL isPlayerLayer(s32 layer, s32 player) {
     return layer == fn_8023DE58(player);

@@ -55,7 +55,10 @@ extern const f32 lbl_8054321C;    /* 1.0f */
 extern const f32 lbl_80543230;    /* 10.0f */
 }
 
-static inline f32 calcRatio(f32 time, f32 duration) {
+static inline f32 calcRatio(int frame, int frameNum) {
+    f32 time = frame;
+    f32 duration = frameNum;
+
     return (time * time) / (duration * duration);
 }
 #pragma cplusplus reset
@@ -82,7 +85,7 @@ extern "C" void fn_80395834(UnkStruct_80395834* self, J2DPane* pane) {
     }
 
     if (self->mTimer <= delay) {
-        scaleX = scaleY = lbl_8054321C;
+        scaleY = scaleX = lbl_8054321C;
     } else if (self->mTimer <= end0) {
         f32 ratio = calcRatio(self->mTimer - delay, end0 - delay);
         scaleX = ratio * (lbl_80475D78[1] - lbl_80475D78[0]) + lbl_80475D78[0];
@@ -100,7 +103,7 @@ extern "C" void fn_80395834(UnkStruct_80395834* self, J2DPane* pane) {
         scaleX = ratio * (lbl_80475D78[4] - lbl_80475D78[3]) + lbl_80475D78[3];
         scaleY = ratio * (lbl_80475D8C[4] - lbl_80475D8C[3]) + lbl_80475D8C[3];
     } else {
-        scaleX = scaleY = lbl_8054321C;
+        scaleY = scaleX = lbl_8054321C;
         self->mTimer = 0;
     }
 

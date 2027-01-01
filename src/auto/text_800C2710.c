@@ -141,8 +141,6 @@ struct J3DFog;
 #pragma cplusplus on
 struct J3DTevStageInfo;
 typedef struct J3DMaterialFactory {
-    inline struct J3DMaterial* createLockedMaterial(struct J3DMaterial* material, int idx, u32 flags) const;
-
     /* 0x00 */ u16 mMaterialNum;
     /* 0x04 */ J3DMaterialInitData* mpMaterialInitData;
     /* 0x08 */ u16* mpMaterialID;

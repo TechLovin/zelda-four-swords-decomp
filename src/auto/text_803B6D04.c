@@ -86,14 +86,6 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitte
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 }
 
-static inline void deleteEmitter(JPABaseEmitter** emitter) {
-    JPABaseEmitter* e = *emitter;
-    if (e != NULL) {
-        e->mFlags |= 1;
-        e->unk_0x24 = 1;
-        *emitter = 0;
-    }
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

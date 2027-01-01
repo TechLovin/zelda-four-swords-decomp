@@ -149,3 +149,52 @@ static inline void drawShadow(s32 layer, Vec3f* pos, GXColor color, f32 size) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, layer, pos, color, size);
 }
 
+void fn_8016545C(UnkActor_8016545C* self) {
+    if (self->unk_0x094 == 3) {
+        return;
+    }
+    if (self->unk_0x24C >= 50 || !(self->unk_0x24C & 2)) {
+        UnkDrawParams params;
+        s32 index;
+        s32 base;
+
+        UnkDrawParams_init(&params);
+        params.mPaletteMap.unk_0x10.color.a = self->mAlpha;
+        params.unk_0x1D = 1;
+        if (fn_8022B160() == 1) {
+            switch (self->unk_0x090) {
+                case 0:
+                    params.unk_0x30 = 0;
+                    break;
+                case 1:
+                    params.unk_0x30 = 1;
+                    break;
+                case 2:
+                    params.unk_0x30 = 2;
+                    break;
+                case 3:
+                    params.unk_0x30 = 3;
+                    break;
+            }
+        }
+        index = self->unk_0x268 + 0x4C;
+        if (self->mLayer < 8) {
+            void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_8046630C);
+            fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_8053D7C0, lbl_8053D7C0, &params);
+        }
+        base = 0x4C;
+        if ((self->unk_0x094 == 0 || self->unk_0x094 == 4) && self->mState == 0) {
+            base = 0x2DF;
+        }
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, base + self->unk_0x268, 0, 2, -1, 0, 0, 0);
+    }
+    if ((self->unk_0x094 == 2 || self->unk_0x094 == 4) && self->mState != 4) {
+        GXColor color;
+
+        color.r = 0;
+        color.g = 0;
+        color.b = 0;
+        color.a = 0x80;
+        drawShadow(self->mLayer, &self->mPos, color, lbl_8053D7C4);
+    }
+}

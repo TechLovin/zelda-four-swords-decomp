@@ -41,6 +41,8 @@ public:
     /* 0x2C */ virtual void unkVirtual_0x2C();
     /* 0x30 */ virtual void unkVirtual_0x30(s32 arg1, s32 arg2);
 
+    const Vec3f& getPos() const { return mPos; }
+
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0xC - 0x8];
     /* 0x00C */ Vec3f mPos;
@@ -105,5 +107,102 @@ static inline bool UnkActor_isOnPlayerLayer(const UnkActor_8032B0A4* self, s32 p
     s32 layer = self->mLayer;
 
     return layer == fn_8023DE58(player);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8032BB90(UnkActor_8032B0A4* self) {
+    for (s32 i = 0; i < 4; i++) {
+        if (fn_8023A51C(i) == 1 && UnkActor_isOnPlayerLayer(self, i) &&
+            !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8) &&
+            fn_8030C2A8(lbl_8053AB10->unk_0x24, &self->mPos) == 1) {
+            self->mPos.z = lbl_80541DBC;
+            if (self->mState == 7 || self->unk_0x248 != 0) {
+                s32 type = 'RUPY';
+                s32 direction;
+
+                if (self->unk_0x248 != 0) {
+                    type = 'ESRY';
+                    self->unk_0x268 |= self->mParams & 0xF8000000;
+                    self->unk_0x268 |= 0x10000;
+                    if (self->unk_0x094 == 0x20 || self->unk_0x094 == 0x21) {
+                        direction = fn_8023A240();
+                    } else if (self->unk_0x248 == 1) {
+                        direction = self->unk_0x094 - 0x11;
+                    } else {
+                        direction = self->unk_0x094 - 0x15;
+                    }
+                } else {
+                    self->unk_0x268 |= 0x2000000;
+                    if (self->unk_0x094 == 0x1D || self->unk_0x094 == 0x1E) {
+                        direction = fn_8023A240();
+                    } else if (self->unk_0x094 >= 4 && self->unk_0x094 <= 7) {
+                        direction = self->unk_0x094 - 4;
+                    } else {
+                        direction = self->unk_0x094 - 8;
+                    }
+                }
+
+                s32 id = fn_801F8544(fn_801F856C(), type, self->mLayer, &self->mPos, self->unk_0x268);
+                if (id >= 0) {
+                    UnkActor_8032B0A4* item = (UnkActor_8032B0A4*)fn_801F666C(fn_801F856C(), id);
+
+                    switch (direction) {
+                        case 0:
+                            item->mVelocity = Vec3f(lbl_80541DB0, lbl_80541D88, lbl_80541DBC);
+                            break;
+                        case 1:
+                            item->mVelocity = Vec3f(lbl_80541DA0, lbl_80541D88, lbl_80541DBC);
+                            break;
+                        case 2:
+                            item->mVelocity = Vec3f(lbl_80541D88, -lbl_80541DA0, lbl_80541DBC);
+                            break;
+                        case 3:
+                            item->mVelocity = Vec3f(lbl_80541D88, lbl_80541DA0, lbl_80541DBC);
+                            break;
+                    }
+                }
+                fn_801F3668(self);
+            } else {
+                s32 direction;
+
+                if (self->unk_0x094 == 0x1F) {
+                    direction = fn_8023A240();
+                } else {
+                    direction = self->unk_0x094 - 0xC;
+                }
+                switch (direction) {
+                    case 0:
+                        self->mVelocity = Vec3f(lbl_80541DB0, lbl_80541D88, lbl_80541DBC);
+                        break;
+                    case 1:
+                        self->mVelocity = Vec3f(lbl_80541DA0, lbl_80541D88, lbl_80541DBC);
+                        break;
+                    case 2:
+                        self->mVelocity = Vec3f(lbl_80541D88, -lbl_80541DA0, lbl_80541DBC);
+                        break;
+                    case 3:
+                        self->mVelocity = Vec3f(lbl_80541D88, lbl_80541DA0, lbl_80541DBC);
+                        break;
+                }
+                if (lbl_8053AAF8->unk_0x7E == 1) {
+                    self->unk_0x24C = 0x3D9;
+                } else {
+                    self->unk_0x24C = 0x325;
+                }
+                self->unk_0x0B0 = 0x20000;
+                if (self->unk_0x268 >= 4) {
+                    self->unk_0x0B0 = 0x2000A;
+                }
+                self->mState = 0;
+            }
+
+            if ((self->unk_0x094 >= 4 && self->unk_0x094 <= 7) || (self->unk_0x094 >= 0xC && self->unk_0x094 <= 0xF) ||
+                self->unk_0x094 == 0x1D || self->unk_0x094 == 0x1F) {
+                self->unkVirtual_0x30(0xFF, 1);
+            }
+            break;
+        }
+    }
 }
 #pragma cplusplus reset

@@ -149,3 +149,31 @@ static inline void drawSob(s32 layer, Vec3f* pos, s32 index, UnkDrawParams* para
     }
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802A4780(UnkActor* self) {
+    if (self->mState >= 2 && self->mState < 9) {
+        UnkDrawParams params;
+
+        UnkDrawParams_init(&params);
+        for (s32 i = 0; i < 4; i++) {
+            Vec3f pos;
+
+            params.unk_0x1D = -1;
+            s32 index = self->unk_0x250 + 0x10D;
+            pos.set(self->mPos.x, self->mPos.y, self->mPos.z);
+            drawSob(self->mLayer, &pos, index, &params);
+        }
+        for (s32 i = 0; i < 4; i++) {
+            if (self->unk_0x254[i] >= 0) {
+                Vec3f pos;
+
+                params.unk_0x1D = -1;
+                s32 index = self->unk_0x250 + 0x10A;
+                pos.set(self->unk_0x264[i].x, self->unk_0x264[i].y, self->unk_0x264[i].z);
+                drawSob(self->mLayer, &pos, index, &params);
+            }
+        }
+    }
+}
+#pragma cplusplus reset

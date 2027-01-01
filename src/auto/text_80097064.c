@@ -1220,6 +1220,13 @@ extern void* lbl_80499948[]; /* J2DWindow vtable */
 extern void* lbl_80499A18[]; /* J2DWindowEx vtable */
 }
 
+/* The constructor of J2DWindowEx, apart from the class so that no vtables are emitted for it */
+struct J2DWindowExCtor {
+    inline J2DWindowExCtor(J2DPane* parent, JSURandomInputStream* stream, J2DMaterial* materials);
+
+    J2DWindowEx* window() { return (J2DWindowEx*)this; }
+};
+
 class JSURandomInputStream {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();

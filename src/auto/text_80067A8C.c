@@ -77,7 +77,7 @@ static inline void __dorounddecup(decimal* dec, int digits) {
 
     while (TRUE) {
         if (*i < 9) {
-            *i = *i + 1;
+            (*i)++;
             break;
         }
         if (i == first) {

@@ -68,10 +68,7 @@ extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern Vec2f lbl_8049C5FC[4];      /* dash velocities */
 extern const f32 lbl_8053BFA0;
 extern const f32 lbl_8053BFCC; /* 1.0f */
-extern const f32 lbl_8053BFF0;
 extern const f32 lbl_8053C078; /* 100.0f */
-extern const f32 lbl_8053C098;
-extern const f32 lbl_8053C09C;
 extern const f32 lbl_8053C0A0; /* 960.0f */
 extern const f32 lbl_8053C0A4;
 

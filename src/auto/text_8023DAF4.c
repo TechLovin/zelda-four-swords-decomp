@@ -67,20 +67,20 @@ static inline u8 isPlayerActive(s32 index) {
 
 static inline Vec3f* getPlayerPos(s32 index) {
     if (lbl_8053AC90 == NULL) {
-        return (Vec3f*)&lbl_804CF460;
+        return &lbl_804CF460;
     }
     if (!isPlayerActive(index)) {
-        return (Vec3f*)&lbl_804CF460;
+        return &lbl_804CF460;
     }
     return &lbl_8053AC90->unk_0x4[index]->mPos;
 }
 
 static inline Vec3f* getPlayerOffset(s32 index) {
     if (lbl_8053AC90 == NULL) {
-        return (Vec3f*)&lbl_804CF460;
+        return &lbl_804CF460;
     }
     if (!isPlayerActive(index)) {
-        return (Vec3f*)&lbl_804CF460;
+        return &lbl_804CF460;
     }
     return fn_8024E018(lbl_8053AC90->unk_0x4[index]);
 }

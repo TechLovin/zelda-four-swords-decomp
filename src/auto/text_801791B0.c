@@ -21,16 +21,6 @@ typedef struct UnkActor_801791B0 {
     /* 0x34C */ Vec unk_0x34C;
 } UnkActor_801791B0;
 
-typedef union UnkColor {
-    u32 value;
-    struct {
-        u8 r;
-        u8 g;
-        u8 b;
-        u8 a;
-    } rgba;
-} UnkColor;
-
 typedef struct UnkStruct_8053AB10 {
     /* 0x00 */ u8 unk_0x00[0x2C];
     /* 0x2C */ void* unk_0x2C;

@@ -3827,7 +3827,7 @@ extern "C" void fn_800C8C10(J3DJoint* self) {
         if (mesh->getShape()->checkFlag(1)) {
             mesh = mesh->getNext();
         } else {
-            J3DMatPacket* matPacket = lbl_80536C50.getModel()->getMatPacket(mesh->getIndex());
+            J3DMatPacket* matPacket = lbl_80536C50.getModel()->getMatPacket(mesh->mIndex);
             J3DShapePacket* shapePacket = lbl_80536C50.getModel()->getShapePacket(mesh->getShape()->getIndex());
 
             if (!matPacket->isLocked()) {

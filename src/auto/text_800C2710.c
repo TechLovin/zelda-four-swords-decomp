@@ -3669,6 +3669,75 @@ J3DAnmTransform* fn_800C4094(J3DAnmTransform* self, s16 frameMax, f32* scaleData
     return self;
 }
 
+void fn_800C40E4(const J3DAnmTransformFull* self, u16 idx, J3DTransformInfo* __restrict info) {
+    u16 track = idx * 3;
+    J3DAnmTransformFullTable* xTable = &((J3DAnmTransformFullTable*)self->mAnmTable)[track];
+    J3DAnmTransformFullTable* yTable = &((J3DAnmTransformFullTable*)self->mAnmTable)[track + 1];
+    J3DAnmTransformFullTable* zTable = &((J3DAnmTransformFullTable*)self->mAnmTable)[track + 2];
+
+    if (self->base.base.mFrame < 0.0f) {
+        info->mScale.x = self->base.mScaleData[xTable->mScaleOffset];
+        info->mScale.y = self->base.mScaleData[yTable->mScaleOffset];
+        info->mScale.z = self->base.mScaleData[zTable->mScaleOffset];
+        info->mRotation[0] = self->base.mRotData[xTable->mRotationOffset];
+        info->mRotation[1] = self->base.mRotData[yTable->mRotationOffset];
+        info->mRotation[2] = self->base.mRotData[zTable->mRotationOffset];
+        info->mTranslate.x = self->base.mTransData[xTable->mTranslateOffset];
+        info->mTranslate.y = self->base.mTransData[yTable->mTranslateOffset];
+        info->mTranslate.z = self->base.mTransData[zTable->mTranslateOffset];
+    } else {
+        u32 frame = (s32)(0.5f + self->base.base.mFrame);
+
+        if (frame >= xTable->mScaleMaxFrame) {
+            info->mScale.x = self->base.mScaleData[xTable->mScaleOffset + (xTable->mScaleMaxFrame - 1)];
+        } else {
+            info->mScale.x = self->base.mScaleData[xTable->mScaleOffset + frame];
+        }
+        if (frame >= xTable->mRotationMaxFrame) {
+            info->mRotation[0] = self->base.mRotData[xTable->mRotationOffset + (xTable->mRotationMaxFrame - 1)];
+        } else {
+            info->mRotation[0] = self->base.mRotData[xTable->mRotationOffset + frame];
+        }
+        if (frame >= xTable->mTranslateMaxFrame) {
+            info->mTranslate.x = self->base.mTransData[xTable->mTranslateOffset + (xTable->mTranslateMaxFrame - 1)];
+        } else {
+            info->mTranslate.x = self->base.mTransData[xTable->mTranslateOffset + frame];
+        }
+
+        if (frame >= yTable->mScaleMaxFrame) {
+            info->mScale.y = self->base.mScaleData[yTable->mScaleOffset + (yTable->mScaleMaxFrame - 1)];
+        } else {
+            info->mScale.y = self->base.mScaleData[yTable->mScaleOffset + frame];
+        }
+        if (frame >= yTable->mRotationMaxFrame) {
+            info->mRotation[1] = self->base.mRotData[yTable->mRotationOffset + (yTable->mRotationMaxFrame - 1)];
+        } else {
+            info->mRotation[1] = self->base.mRotData[yTable->mRotationOffset + frame];
+        }
+        if (frame >= yTable->mTranslateMaxFrame) {
+            info->mTranslate.y = self->base.mTransData[yTable->mTranslateOffset + (yTable->mTranslateMaxFrame - 1)];
+        } else {
+            info->mTranslate.y = self->base.mTransData[yTable->mTranslateOffset + frame];
+        }
+
+        if (frame >= zTable->mScaleMaxFrame) {
+            info->mScale.z = self->base.mScaleData[zTable->mScaleOffset + (zTable->mScaleMaxFrame - 1)];
+        } else {
+            info->mScale.z = self->base.mScaleData[zTable->mScaleOffset + frame];
+        }
+        if (frame >= zTable->mRotationMaxFrame) {
+            info->mRotation[2] = self->base.mRotData[zTable->mRotationOffset + (zTable->mRotationMaxFrame - 1)];
+        } else {
+            info->mRotation[2] = self->base.mRotData[zTable->mRotationOffset + frame];
+        }
+        if (frame >= zTable->mTranslateMaxFrame) {
+            info->mTranslate.z = self->base.mTransData[zTable->mTranslateOffset + (zTable->mTranslateMaxFrame - 1)];
+        } else {
+            info->mTranslate.z = self->base.mTransData[zTable->mTranslateOffset + frame];
+        }
+    }
+}
+
 J3DAnmTextureSRTKey* fn_800C507C(J3DAnmTextureSRTKey* self) {
     self->vtable = lbl_8049AA08;
     self->mAttribute = 0;

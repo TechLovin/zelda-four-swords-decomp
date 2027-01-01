@@ -1807,6 +1807,47 @@ typedef struct J3DShapeFactory {
     const Vec3f& getMin(int idx) const { return mpShapeInitData[mpIndexTable[idx]].mMin; }
     const Vec3f& getMax(int idx) const { return mpShapeInitData[mpIndexTable[idx]].mMax; }
 
+    J3DShapeMtx* newShapeMtx(u32 flags, int shapeNo, int mtxGroupNo) const {
+        J3DShapeMtx* shapeMtx = 0;
+        const J3DShapeInitData& initData = mpShapeInitData[mpIndexTable[shapeNo]];
+        const J3DShapeMtxInitData& mtxInitData = (&mpMtxInitData[initData.mMtxInitDataIndex])[mtxGroupNo];
+
+        switch (flags & 0x10) {
+            case 0x10:
+                switch (initData.mShapeMtxType) {
+                    case 0:
+                        shapeMtx = new J3DShapeMtxConcatView(mtxInitData.mUseMtxIndex);
+                        break;
+                    case 1:
+                        shapeMtx = new J3DShapeMtxBBoardConcatView(mtxInitData.mUseMtxIndex);
+                        break;
+                    case 2:
+                        shapeMtx = new J3DShapeMtxYBBoardConcatView(mtxInitData.mUseMtxIndex);
+                        break;
+                    case 3:
+                        shapeMtx = new J3DShapeMtxMultiConcatView(mtxInitData.mUseMtxIndex, mtxInitData.mUseMtxNum,
+                                                                  &mpMtxTable[mtxInitData.mFirstUseMtxIndex]);
+                        break;
+                }
+                break;
+            case 0:
+            default:
+                switch (initData.mShapeMtxType) {
+                    case 0:
+                    case 1:
+                    case 2:
+                        shapeMtx = new J3DShapeMtx(mtxInitData.mUseMtxIndex);
+                        break;
+                    case 3:
+                        shapeMtx = new J3DShapeMtxMulti(mtxInitData.mUseMtxIndex, mtxInitData.mUseMtxNum,
+                                                        &mpMtxTable[mtxInitData.mFirstUseMtxIndex]);
+                        break;
+                }
+                break;
+        }
+        return shapeMtx;
+    }
+
     /* 0x00 */ J3DShapeInitData* mpShapeInitData;
     /* 0x04 */ u16* mpIndexTable;
     /* 0x08 */ void* mpVtxDescList;
@@ -4282,6 +4323,46 @@ extern "C" void fn_800C7A4C(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx)
 }
 
 #pragma cplusplus on
+extern "C" void fn_800C7BB4(J3DDeformer* self, J3DVertexBuffer* buffer, J3DCluster* cluster, J3DClusterKey* key, f32* weightList) {
+    int posNum = cluster->mPosNum;
+    int keyNum = cluster->mKeyNum;
+    f32* dstArray = (f32*)buffer->mVtxPosArray[0];
+    f32* srcArray = self->mDeformData->mVtxPos;
+    u16* posDstIdx = cluster->mPosDstIdx;
+
+    for (int i = 0; i < posNum; i++) {
+        int idx = posDstIdx[i] * 3;
+        dstArray[idx + 0] = 0.0f;
+        dstArray[idx + 1] = 0.0f;
+        dstArray[idx + 2] = 0.0f;
+    }
+
+    f32 sign[2] = {1.0f, -1.0f};
+
+    for (u16 i = 0; i < posNum; i++) {
+        int dstIdx = cluster->mPosDstIdx[i] * 3;
+        f32* dst = &dstArray[dstIdx];
+
+        for (u16 j = 0; j < keyNum; j++) {
+            u32 posIdx = key[j].mPosIdx[i];
+            f32* src = &srcArray[(posIdx & ~0xE000) * 3];
+            f32 x = src[0];
+            f32 y = src[1];
+            f32 z = src[2];
+
+            x *= sign[(posIdx >> 15) & 1];
+            y *= sign[(posIdx >> 14) & 1];
+            z *= sign[(posIdx >> 13) & 1];
+
+            dst[0] += x * weightList[j];
+            dst[1] += y * weightList[j];
+            dst[2] += z * weightList[j];
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800C8290(J3DDeformer* self, J3DVertexBuffer* buffer, u16 idx, f32* weightList) {
     if ((self->mFlags & 2) && buffer->mVtxData->mVtxPosType == 4 /* GX_F32 */) {
         J3DCluster* cluster = J3DDeformData_getClusterPointer(self->mDeformData, idx);
@@ -5665,59 +5746,59 @@ HandlerTable* fn_800CCC54(HandlerTable* self, s16 shouldDelete) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CCCB0(J3DModelLoader* __restrict const self, const J3DVertexBlock* __restrict const block) {
-    J3DVertexData& vertexData = *J3DModelData_getVertexData(self->mpModelData);
+extern "C" void fn_800CCCB0(J3DModelLoader* self, const J3DVertexBlock* block) {
+    J3DVertexData* const vertexData = J3DModelData_getVertexData(self->mpModelData);
 
-    vertexData.mVtxAttrFmtList = fn_800CE204(block, block->mVtxAttrFmtListOffset);
-    vertexData.mVtxPosArray = fn_800CE1EC(block, block->mVtxPosArrayOffset);
-    vertexData.mVtxNrmArray = fn_800CE1EC(block, block->mVtxNrmArrayOffset);
-    vertexData.mVtxNBTArray = fn_800CE1EC(block, block->mVtxNBTArrayOffset);
+    vertexData->mVtxAttrFmtList = fn_800CE204(block, block->mVtxAttrFmtListOffset);
+    vertexData->mVtxPosArray = fn_800CE1EC(block, block->mVtxPosArrayOffset);
+    vertexData->mVtxNrmArray = fn_800CE1EC(block, block->mVtxNrmArrayOffset);
+    vertexData->mVtxNBTArray = fn_800CE1EC(block, block->mVtxNBTArrayOffset);
     for (int i = 0; i < 2; i++) {
-        vertexData.mVtxColorArray[i] = fn_800CE1EC(block, block->mVtxColorArrayOffset[i]);
+        vertexData->mVtxColorArray[i] = fn_800CE1EC(block, block->mVtxColorArrayOffset[i]);
     }
     for (int i = 0; i < 8; i++) {
-        vertexData.mVtxTexCoordArray[i] = fn_800CE1EC(block, block->mVtxTexCoordArrayOffset[i]);
+        vertexData->mVtxTexCoordArray[i] = fn_800CE1EC(block, block->mVtxTexCoordArrayOffset[i]);
     }
 
-    s32 nrmType = getFmtType(vertexData.mVtxAttrFmtList, 0xA); /* GX_VA_NRM */
-    u32 nrmSize = nrmType == 4 ? 12 : 6;                       /* GX_F32 */
+    s32 nrmType = getFmtType(vertexData->mVtxAttrFmtList, 0xA); /* GX_VA_NRM */
+    u32 nrmSize = nrmType == 4 ? 12 : 6;                        /* GX_F32 */
 
     void* nrmEnd = 0;
-    if (vertexData.mVtxNBTArray != 0) {
-        nrmEnd = vertexData.mVtxNBTArray;
-    } else if (vertexData.mVtxColorArray[0] != 0) {
-        nrmEnd = vertexData.mVtxColorArray[0];
-    } else if (vertexData.mVtxTexCoordArray[0] != 0) {
-        nrmEnd = vertexData.mVtxTexCoordArray[0];
+    if (vertexData->mVtxNBTArray != 0) {
+        nrmEnd = vertexData->mVtxNBTArray;
+    } else if (vertexData->mVtxColorArray[0] != 0) {
+        nrmEnd = vertexData->mVtxColorArray[0];
+    } else if (vertexData->mVtxTexCoordArray[0] != 0) {
+        nrmEnd = vertexData->mVtxTexCoordArray[0];
     }
 
-    if (vertexData.mVtxNrmArray == 0) {
-        vertexData.mNrmNum = 0;
+    if (vertexData->mVtxNrmArray == 0) {
+        vertexData->mNrmNum = 0;
     } else if (nrmEnd != 0) {
-        vertexData.mNrmNum = ((u32)nrmEnd - (u32)vertexData.mVtxNrmArray) / nrmSize + 1;
+        vertexData->mNrmNum = ((u32)nrmEnd - (u32)vertexData->mVtxNrmArray) / nrmSize + 1;
     } else {
-        vertexData.mNrmNum = (block->mBlockSize - block->mVtxNrmArrayOffset) / nrmSize + 1;
+        vertexData->mNrmNum = (block->mBlockSize - block->mVtxNrmArrayOffset) / nrmSize + 1;
     }
 
     void* colEnd = 0;
-    if (vertexData.mVtxColorArray[1] != 0) {
-        colEnd = vertexData.mVtxColorArray[1];
-    } else if (vertexData.mVtxTexCoordArray[0] != 0) {
-        colEnd = vertexData.mVtxTexCoordArray[0];
+    if (vertexData->mVtxColorArray[1] != 0) {
+        colEnd = vertexData->mVtxColorArray[1];
+    } else if (vertexData->mVtxTexCoordArray[0] != 0) {
+        colEnd = vertexData->mVtxTexCoordArray[0];
     }
 
-    if (vertexData.mVtxColorArray[0] == 0) {
-        vertexData.mColNum = 0;
+    if (vertexData->mVtxColorArray[0] == 0) {
+        vertexData->mColNum = 0;
     } else if (colEnd != 0) {
-        vertexData.mColNum = ((u32)colEnd - (u32)vertexData.mVtxColorArray[0]) / 4 + 1;
+        vertexData->mColNum = ((u32)colEnd - (u32)vertexData->mVtxColorArray[0]) / 4 + 1;
     } else {
-        vertexData.mColNum = (block->mBlockSize - block->mVtxColorArrayOffset[0]) / 4 + 1;
+        vertexData->mColNum = (block->mBlockSize - block->mVtxColorArrayOffset[0]) / 4 + 1;
     }
 
-    if (vertexData.mVtxTexCoordArray[0] == 0) {
-        vertexData.mTexCoordNum = 0;
+    if (vertexData->mVtxTexCoordArray[0] == 0) {
+        vertexData->mTexCoordNum = 0;
     } else {
-        vertexData.mTexCoordNum = (block->mBlockSize - block->mVtxTexCoordArrayOffset[0]) / 8 + 1;
+        vertexData->mTexCoordNum = (block->mBlockSize - block->mVtxTexCoordArrayOffset[0]) / 8 + 1;
     }
 }
 #pragma cplusplus reset
@@ -7758,6 +7839,33 @@ extern "C" void fn_800D39E0(J3DTevBlock4* self) {
     self->mTexNoOffset = 0;
     self->mTevRegOffset = 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D3B40(J3DTevBlock16* self) {
+    for (s32 i = 0; i < 8; i++) {
+        self->mTexNo[i] = 0xFFFF;
+    }
+    self->mTevStageNum = 1;
+    for (s32 i = 0; i < 3; i++) {
+        self->mTevColor[i] = lbl_8053BBBC;
+    }
+    for (s32 i = 0; i < 4; i++) {
+        self->mTevKColor[i] = lbl_8053BBC8;
+    }
+    for (s32 i = 0; i < 16; i++) {
+        self->mTevKColorSel[i] = 0xC;
+    }
+    for (s32 i = 0; i < 16; i++) {
+        self->mTevKAlphaSel[i] = 0x1C;
+    }
+    for (s32 i = 0; i < 16; i++) {
+        J3DTevStage_setStageNo(&self->mTevStage[i], i);
+    }
+    self->mTexNoOffset = 0;
+    self->mTevRegOffset = 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

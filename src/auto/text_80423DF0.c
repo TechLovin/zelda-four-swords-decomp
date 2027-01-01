@@ -38,7 +38,7 @@ struct UnkClass_8053AED0 {
 
 // Same object as UnkScreen_80421A34 (text_80421A34.c, inferred)
 struct UnkScreen_80421A34 {
-    bool isIconShown(s32 player) { return unk_0x259 & (u8)(1 << player); }
+    bool isIconShown(s32 player) { return (unk_0x259 & (u8)(1 << player)) ? true : false; }
     void setIconShown(u8 bit) { unk_0x259 |= bit; }
     void clearIconShown(u8 bit) { unk_0x259 &= ~bit; }
 
@@ -209,16 +209,15 @@ s32 fn_8030AAF4(s32 player);
 #pragma cplusplus on
 extern "C" void fn_80423DF0(UnkScreen_80421A34* self, s32 player) {
     s32 item = -1;
-    u8 bit = 1 << player;
 
-    if (!self->isIconShown(bit) && !fn_80230188(player)) {
-        if (fn_8023BE0C(fn_8022EA0C(player)) && !(lbl_8053AED0->unk_0x255 & bit)) {
-            self->unk_0x259 |= bit;
+    if (!self->isIconShown(player) && !fn_80230188(player)) {
+        if (fn_8023BE0C(fn_8022EA0C(player)) && !(lbl_8053AED0->unk_0x255 & (u8)(1 << player))) {
+            self->setIconShown(1 << player);
             self->unk_0x004->search(lbl_8048EFE0[player])->show();
         }
-    } else if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x100) == 0 || (lbl_8053AED0->unk_0x255 & bit) ||
-               fn_80230188(player)) {
-        self->unk_0x259 &= ~bit;
+    } else if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x100) == 0 ||
+               (lbl_8053AED0->unk_0x255 & (u8)(1 << player)) || fn_80230188(player)) {
+        self->clearIconShown(1 << player);
         self->unk_0x004->search(lbl_8048EFE0[player])->hide();
     }
 
@@ -262,7 +261,7 @@ extern "C" void fn_80423DF0(UnkScreen_80421A34* self, s32 player) {
             break;
     }
 
-    if (item != self->mItem[player] || (lbl_8053AED0->unk_0x255 & bit)) {
+    if (item != self->mItem[player] || (lbl_8053AED0->unk_0x255 & (u8)(1 << player))) {
         self->mItem[player] = item;
         for (s32 i = 0; i < 12; i++) {
             if (i == item) {

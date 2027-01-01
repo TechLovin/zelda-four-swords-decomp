@@ -134,3 +134,19 @@ public:
     /* 0x1240 */ s32 unk_0x1240;
     /* 0x1244 */ s32 unk_0x1244;
 };
+
+extern "C" void fn_8025250C(UnkPlayer* self) {
+    if (!self->unk_0x454 && !fn_8025F448(self) && !self->isState1B() && self->unk_0x3B0 <= 0 && self->unk_0x3B4 < 8) {
+        UnkBox box = fn_802D6A9C()->unk_0xCC;
+
+        if (self->mPosX <= lbl_80540070 + box.left) {
+            self->mPosX = lbl_80540070 + box.left;
+        } else if (self->mPosX >= box.right - lbl_80540070) {
+            self->mPosX = box.right - lbl_80540070;
+        } else if (self->mPosY <= lbl_80540070 + box.top) {
+            self->mPosY = lbl_80540070 + box.top;
+        } else if (self->mPosY >= box.bottom - lbl_80540070) {
+            self->mPosY = box.bottom - lbl_80540070;
+        }
+    }
+}

@@ -274,16 +274,15 @@ static inline void JAISe_delete(JAISe* se) {
 
 /* JAISeCategoryMgr::freeDeadSe_ */
 static inline void JAISeCategoryMgr_freeDeadSe(JAISeCategoryMgr* self) {
-    JSUPtrLink* link = self->mSeList.mHead;
+    JSUPtrLink* next;
+    JSUPtrLink* link;
 
-    while (link != NULL) {
-        JSUPtrLink* next = link->mNext;
-
+    for (link = self->mSeList.mHead; link != NULL; link = next) {
+        next = link->mNext;
         if (((JAISe*)link->mObject)->mSound.mState == 6) {
             fn_80087298(&self->mSeList, link);
             JAISe_delete((JAISe*)link->mObject);
         }
-        link = next;
     }
 }
 

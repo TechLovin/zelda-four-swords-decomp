@@ -33,7 +33,7 @@ struct UnkStruct_80335D4C {
     /* 0x34 */ virtual u8 unk_vf34();
 
     void onParam(u32 flag) { mParams |= flag; }
-    void offParam(u32 flag) { mParams &= flag ^ 0xFFFFFFFFLL; }
+    void offParam(u32 flag) { mParams &= (s32)flag ^ 0xFFFFFFFFLL; }
 
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0x90 - 0x8];

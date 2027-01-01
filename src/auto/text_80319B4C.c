@@ -5,6 +5,11 @@
 #pragma exceptions on
 
 #pragma cplusplus on
+struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+};
+
 struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
@@ -95,5 +100,128 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80319B4C(UnkActor_80319B4C* self) {
+    self->unk_0x230 = 0;
+    self->unk_0x234 = -1;
+    self->unk_0x244 = (self->mParams & 0xFFF) + 299;
+    self->unk_0x258 = -1;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x264 = 2;
+    self->unk_0x268 = 0;
+
+    switch ((self->mParams >> 16) & 0xF) {
+        case 0:
+            self->unk_0x238 = 0;
+            self->unk_0x23C = 0;
+            self->unk_0x26C = 0;
+            break;
+        case 1:
+            self->unk_0x238 = 1;
+            self->unk_0x23C = 2;
+            self->unk_0x26C = 0x2F;
+            break;
+        case 2:
+            self->unk_0x238 = 1;
+            self->unk_0x23C = 1;
+            self->unk_0x26C = 0xC3;
+            break;
+        case 3:
+            self->unk_0x238 = 2;
+            self->unk_0x23C = 1;
+            self->unk_0x26C = 0x12E;
+            if (fn_802D7F40(fn_802D6A9C(), 2) == 1) {
+                self->unk_0x11C = 0;
+            }
+            break;
+        case 4:
+            self->unk_0x238 = 3;
+            self->unk_0x23C = 1;
+            self->unk_0x26C = 0x130;
+            break;
+        case 5:
+            self->unk_0x238 = 4;
+            self->unk_0x23C = 3;
+            self->unk_0x26C = 0x530;
+            self->unk_0x25C |= self->unk_0x264 << 1;
+            break;
+        case 6:
+            self->unk_0x238 = 5;
+            self->unk_0x23C = 1;
+            self->unk_0x26C = 0x132;
+            self->unk_0x244 = 0x580;
+            self->unk_0x264 = 0;
+            break;
+        case 7: {
+            Vec3f pos;
+
+            Vec3f_copy(&pos, &self->mPos);
+            pos.x += lbl_80541904;
+            self->unk_0x258 = fn_801F9484(fn_801F856C(), 'SNPC', self->mLayer, &pos, 0x80000, -1, -1);
+
+            s32 id = self->unk_0x258;
+            if (id >= 0) {
+                ((UnkActor_80319B4C*)fn_801F666C(fn_801F856C(), id))->unk_0x258 = self->mId;
+            }
+            self->unk_0x238 = 6;
+            self->unk_0x23C = 1;
+            self->unk_0x26C = 0x126;
+            self->unk_0x244 = 0x591;
+            self->unk_0x260 = 10;
+            if (fn_802D800C(fn_802D6A9C(), 0x1F) == 1) {
+                self->unk_0x264 = 3;
+            }
+            break;
+        }
+        case 8:
+            self->unk_0x238 = 7;
+            self->unk_0x23C = 1;
+            self->unk_0x26C = 0x120;
+            self->unk_0x244 = 0x58E;
+            self->unk_0x260 = 20;
+            if (fn_802D800C(fn_802D6A9C(), 0x1E) == 1) {
+                self->unk_0x264 = 3;
+            }
+            break;
+        case 9:
+            self->unk_0x238 = 8;
+            self->unk_0x23C = 2;
+            self->unk_0x26C = 0x315;
+            break;
+        case 10:
+            self->unk_0x238 = 2;
+            self->unk_0x23C = 2;
+            self->unk_0x26C = 0x37E;
+            self->unk_0x260 = 60;
+            if (fn_802D7F40(fn_802D6A9C(), 2) == 1) {
+                self->unk_0x11C = 0;
+            }
+            break;
+    }
+
+    if (self->unk_0x238 == 0) {
+        self->unk_0x248.set(lbl_80541908, lbl_8054190C, lbl_80541910, lbl_80541914);
+    } else {
+        self->unk_0x248.set(lbl_80541918, lbl_80541918, lbl_8054191C, lbl_8054191C);
+    }
+    self->unk_0x060 = self->unk_0x248;
+
+    if (self->mParams >> 27) {
+        self->unk_0x240 = (self->mParams >> 24) & 3;
+
+        bool isOn = self->unkVirtual_0x34();
+        if ((self->unk_0x240 == 1 && isOn == true) || (self->unk_0x240 == 2 && !isOn)) {
+            self->unk_0x270 = 0;
+        } else {
+            self->unk_0x270 = 1;
+        }
+    } else {
+        self->unk_0x240 = 0;
+        self->unk_0x270 = 1;
+    }
 }
 #pragma cplusplus reset

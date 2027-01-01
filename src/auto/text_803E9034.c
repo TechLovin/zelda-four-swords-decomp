@@ -43,6 +43,8 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
 
 extern "C" void fn_803E9034(UnkClass_803E9034* self) {
+    s32 lastPlayer;
+
     if (self->unk_0x254 != 0) {
         self->unk_0x254++;
         if (self->unk_0x254 > 10) {
@@ -54,7 +56,8 @@ extern "C" void fn_803E9034(UnkClass_803E9034* self) {
         self->unk_0x220 = 0;
     }
 
-    if (self->mControllerCount != self->unk_0x1BC + 1 && self->unk_0x1BC > 0) {
+    lastPlayer = self->unk_0x1BC;
+    if (self->mControllerCount != lastPlayer + 1 && lastPlayer > 0) {
         self->unk_0x26C = 0xFF;
         (self->*lbl_804B0754[5])();
     } else if (fn_80309C4C(lbl_8053AD30, 0x1100, lbl_80529DEC.unk_0x23C + 1)) {

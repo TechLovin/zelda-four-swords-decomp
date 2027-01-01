@@ -2929,6 +2929,46 @@ extern "C" void fn_800AA7CC(J2DTevBlock4* self, u8 index, bool insert) {
     self->mUndeleteFlag |= fontFlag;
 }
 
+#pragma cplusplus on
+extern "C" void fn_800AA854(J2DTevBlock4* self) {
+    for (int i = 0; i < 4; i++) {
+        self->loadTexture(i, i);
+    }
+    for (int i = 0; i < self->mTevStageNum; i++) {
+        fn_8005EF80(i, self->mTevOrder[i].mTexCoordID, self->mTevOrder[i].mTexMapID, self->mTevOrder[i].mColorChannelID);
+    }
+    for (int i = 0; i < 4; i++) {
+        fn_8005EC40(i != 3 ? (GXTevRegID)(i + 1) : GX_TEVPREV, *(GXColorS10*)&self->mTevColor[i]);
+    }
+    fn_8005F11C(self->mTevStageNum);
+    for (int i = 0; i < self->mTevStageNum; i++) {
+        fn_8005EA6C(i, self->mTevStage[i].getColorA(), self->mTevStage[i].getColorB(), self->mTevStage[i].getColorC(),
+                    self->mTevStage[i].getColorD());
+        fn_8005EAB0(i, self->mTevStage[i].getAlphaA(), self->mTevStage[i].getAlphaB(), self->mTevStage[i].getAlphaC(),
+                    self->mTevStage[i].getAlphaD());
+        fn_8005EAF4(i, self->mTevStage[i].getCOp(), self->mTevStage[i].getCBias(), self->mTevStage[i].getCScale(),
+                    self->mTevStage[i].getCClamp(), self->mTevStage[i].getCReg());
+        fn_8005EB5C(i, self->mTevStage[i].getAOp(), self->mTevStage[i].getABias(), self->mTevStage[i].getAScale(),
+                    self->mTevStage[i].getAClamp(), self->mTevStage[i].getAReg());
+        fn_8005ED30(i, self->mTevKColorSel[i] != 0xFF ? (GXTevKColorSel)self->mTevKColorSel[i] : GX_TEV_KCSEL_1);
+        fn_8005ED8C(i, self->mTevKAlphaSel[i] != 0xFF ? (GXTevKAlphaSel)self->mTevKAlphaSel[i] : GX_TEV_KASEL_1);
+    }
+    for (int i = 0; i < 4; i++) {
+        fn_8005ECBC(i, self->mTevKColor[i]);
+    }
+    for (int i = 0; i < self->mTevStageNum; i++) {
+        fn_8005EDE8(i, self->mTevStage[i].getRasSel(), self->mTevStage[i].getTexSel());
+    }
+    for (int i = 0; i < 4; i++) {
+        fn_8005EE30(i, self->mTevSwapModeTable[i].getR(), self->mTevSwapModeTable[i].getG(),
+                    self->mTevSwapModeTable[i].getB(), self->mTevSwapModeTable[i].getA());
+    }
+    for (u8 i = 0; i < self->mTevStageNum; i++) {
+        fn_800B6074(&self->mIndTevStage[i], i);
+    }
+}
+#pragma cplusplus reset
+
 extern "C" void* lbl_80499C9C[]; /* J2DTevBlock8's vtable */
 extern "C" void fn_800AAB3C(J2DTevBlock4* self, s32 texMapID, u32 index) {
     if (index < 4 && self->mTexture[index] != NULL && self->mTexture[index]->mTexInfo != NULL) {
@@ -5385,7 +5425,6 @@ extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* 
     }
 }
 
-#pragma always_inline on
 extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent, JSURandomInputStream* stream, u32 flags,
                                      J2DMaterial* materials) {
     fn_80097064(self);

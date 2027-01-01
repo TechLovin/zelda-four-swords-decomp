@@ -71,8 +71,8 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
 }
 
 static inline void UnkRect_getCenter(const UnkRect* self, Vec2f* center) {
-    center->x = lbl_8053F74C * (self->left - self->right) + self->right;
-    center->y = lbl_8053F74C * (self->top - self->bottom) + self->bottom;
+    Vec2f_set(center, lbl_8053F74C * (self->left - self->right) + self->right,
+              lbl_8053F74C * (self->top - self->bottom) + self->bottom);
 }
 
 static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
@@ -121,8 +121,8 @@ static inline u8 isPlayerOnOtherLayer(UnkActor* self, s32 player) {
     return result;
 }
 
-u8 fn_801F2B7C(UnkActor* self, s32 arg1, s32 arg2, s32 arg3) {
-    u8 mask = getTouchingPlayers(self, arg2);
+s32 fn_801F2B7C(UnkActor* self, s32 arg1, s32 arg2, s32 arg3) {
+    s32 mask = getTouchingPlayers(self, arg2);
     s32 i;
 
     if (mask) {

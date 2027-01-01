@@ -100,14 +100,12 @@ static inline BOOL updateAngleSpeed(UnkActor_8035A860* self) {
     } else {
         self->mAngleAccel = (-(0.1f * self->mAngleSpeed) - 0.01f * self->mAngle) / 15.0f;
     }
+    self->mAngleSpeed += self->mAngleAccel;
     return resetPush;
 }
 
 void fn_8035AA54(UnkActor_8035A860* self) {
-    BOOL resetPush = updateAngleAccel(self);
-
-    self->mAngleSpeed += self->mAngleAccel;
-    if (resetPush) {
+    if (updateAngleSpeed(self)) {
         self->unk_0x240 = 0.0f;
     }
 }

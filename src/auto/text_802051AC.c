@@ -84,7 +84,9 @@ static inline bool isUnk354Set(const UnkActor* self) {
 }
 
 static inline const TBox2& getLayerBox(s32 layer) {
-    return fn_802D6A9C()->getLayerBox(layer);
+    UnkScene* scene = fn_802D6A9C();
+
+    return layer < 8 ? scene->unk_0xCC : scene->unk_0xDC;
 }
 
 // Same code as fn_8020609C
@@ -131,31 +133,29 @@ void fn_802051AC(UnkActor* self, s32 arg1) {
         self->unk_0x349--;
     }
 
-    if (isOutsideLayerBox(self)) {
-        return;
-    }
+    if (!isOutsideLayerBox(self)) {
+        switch (self->mState) {
+            case 3:
+            case 4:
+            case 9:
+                break;
+            default:
+                if (!fn_80204638()->unk_0x0 && !isUnk354Set(self)) {
+                    TBox2 box;
 
-    switch (self->mState) {
-        case 3:
-        case 4:
-        case 9:
-            break;
-        default:
-            if (!fn_80204638()->unk_0x0 && !isUnk354Set(self)) {
-                TBox2 box;
-
-                fn_801F31C4(self, &box);
-                for (int i = 0; i < 4; i++) {
-                    if (fn_801CCFE4(i) && isPlayerOnLayer(i, self->mLayer) && fn_80239C00(i, &box, self->mLayer) &&
-                        fn_8022F9E4(i, self->unk_0x198, 1, 0)) {
-                        fn_80205E0C(self, 3);
-                        break;
+                    fn_801F31C4(self, &box);
+                    for (int i = 0; i < 4; i++) {
+                        if (fn_801CCFE4(i) && isPlayerOnLayer(i, self->mLayer) && fn_80239C00(i, &box, self->mLayer) &&
+                            fn_8022F9E4(i, self->unk_0x198, 1, 0)) {
+                            fn_80205E0C(self, 3);
+                            break;
+                        }
                     }
                 }
-            }
-            break;
-    }
+                break;
+        }
 
-    fn_801CE0A4(self, arg1);
-    fn_8020FADC(self);
+        fn_801CE0A4(self, arg1);
+        fn_8020FADC(self);
+    }
 }

@@ -121,3 +121,23 @@ extern const f32 lbl_8053F774; /* 1.0f */
 void fn_802F86CC(void* arg0, const Vec3f* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params);
 void fn_801EF574(const char* fileName, s32 index, const Vec3f* pos, const UnkDrawParams* baseParams);
 }
+
+void fn_801EF574(const char* fileName, s32 index, const Vec3f* pos, const UnkDrawParams* baseParams) {
+    UnkDrawParams params;
+
+    if (baseParams != 0) {
+        params = *baseParams;
+    }
+    params.mPaletteMap.unk_0x10.r = 0;
+    params.mPaletteMap.unk_0x10.g = 0;
+    params.mPaletteMap.unk_0x10.b = 0;
+    params.mPaletteMap.unk_0x10.a = params.mPaletteMap.unk_0x10.a >> 1;
+    params.unk_0x28 = 1;
+    params.unk_0x2E = 0x3F;
+    params.unk_0x1C = 0;
+    params.unk_0x1D = -2;
+    params.unk_0x20 = 0;
+
+    void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', fileName);
+    fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, lbl_8053F774, lbl_8053F774, &params);
+}

@@ -247,7 +247,7 @@ void fn_802B7044(UnkActor* self) {
                             self->mEmitter->becomeInvalid();
                             self->mEmitter = 0;
                         } else {
-                            self->mEmitter->setGlobalTranslation(self->mPos.x, self->mPos.y, self->mPos.z);
+                            self->mEmitter->setGlobalTranslation(self->mPos);
                             self->mEmitterTimer--;
                         }
                     }

@@ -7225,6 +7225,15 @@ extern "C" void fn_800D1E88(u32 texMap, u32 tmemAddr, u32 format) {
     GDWriteBPCmd((tmemAddr - 0x80000) >> 9 | format << 10 | lbl_80539DEC[texMap] << 24);
 }
 
+extern "C" void fn_800D1F20(void* tlut, u32 tmemAddr, u32 size) {
+    GDWriteBPCmd(0xFEFFFF00);
+    GDWriteBPCmd(0x0F000000);
+    GDWriteBPCmd(((u32)tlut - 0x80000000) >> 5 | 0x64000000);
+    GDWriteBPCmd((tmemAddr - 0x80000) >> 9 | size << 10 | 0x65000000);
+    GDWriteBPCmd(0xFEFFFF00);
+    GDWriteBPCmd(0x0F000000);
+}
+
 #pragma auto_inline off /* J3DIndBlockFull, a separate file, calls it */
 extern "C" void fn_800D24C0(s32 indStage, s32 scaleS0, s32 scaleT0, s32 scaleS1, s32 scaleT1) {
     GDOverflowCheck(5);

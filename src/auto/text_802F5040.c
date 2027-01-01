@@ -110,12 +110,7 @@ static inline f32 getDepthScale(f32 z) {
     return distance / (distance - (z >= maxZ ? maxZ : z));
 }
 
-static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
-    self->x = x;
-    self->y = y;
-    self->z = z;
-}
-
+// Sets the matrix, the blending and the colors to draw a sprite at pos; drawPos is set to where it is drawn with them.
 extern "C" void fn_802F5040(const Vec3f* __restrict pos, const UnkDrawParams* params, Vec3f* __restrict drawPos) {
     Mtx mtx;
     f32 offset;

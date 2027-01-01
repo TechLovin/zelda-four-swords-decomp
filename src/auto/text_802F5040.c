@@ -48,7 +48,7 @@ typedef struct UnkDrawParams {
 
 typedef struct UnkDrawList {
     /* 0x0000 */ u8 unk_0x0000[0xE461];
-    /* 0xE461 */ u8 unk_0xE461;
+    /* 0xE461 */ bool unk_0xE461;
 } UnkDrawList;
 
 typedef struct UnkStruct_8053AB10 {
@@ -56,7 +56,9 @@ typedef struct UnkStruct_8053AB10 {
     /* 0x20 */ UnkDrawList* unk_0x20;
 } UnkStruct_8053AB10;
 
-extern UnkStruct_8053AB10* lbl_8053AB10;
+extern "C" void fn_802F5040(const Vec3f* pos, const UnkDrawParams* params, Vec3f* drawPos);
+
+extern "C" UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_805414F8; /* 0.0f */
 extern const f32 lbl_805414FC;
 extern const f32 lbl_80541500;

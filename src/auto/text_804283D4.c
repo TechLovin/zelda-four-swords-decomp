@@ -221,6 +221,10 @@ extern s32 lbl_8053AEA0;             // AudioSystem
 
 void* memset(void* dst, int value, u32 size);
 void LCDisable(void);
+void DCInvalidateRange(void* addr, u32 size);
+
+#define OSRoundUp32B(x) (((u32)(x) + 32 - 1) & ~(32 - 1))
+
 void fn_80040F90(void* addr, u32 size);   // DCStoreRange
 void fn_80041168(void);                   // LCEnable
 BOOL fn_8004853C(DVDFileInfo* fileInfo);  // DVDClose

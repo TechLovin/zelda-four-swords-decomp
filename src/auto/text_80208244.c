@@ -111,6 +111,11 @@ static inline void arrangeChildren(UnkActor_80208244* self, Vec2f* pos, const Ve
     }
 }
 
+/* one to three steps */
+static inline u8 getRandomSteps(void) {
+    return fn_801CD664(3) + 1;
+}
+
 /* average position of the remaining children */
 static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
     s32 id;

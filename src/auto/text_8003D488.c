@@ -371,7 +371,9 @@ struct JAUBankTableLink : public JAUBankTableListLink, public JAUBankTable {
 }; // size 0x24
 
 typedef struct JAUSectionHeap {
-    /* 0x000 */ u8 unk_0x000[0xD8];
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ u8 unk_0x004[0xD0]; /* rest of JAUSection */
+    /* 0x0D4 */ void* seqDataMgrVtable; /* JAISeqDataMgr base */
     /* 0x0D8 */ JKRHeap* mHeap;
     /* 0x0DC */ u8 unk_0x0DC[0x4];
     /* 0x0E0 */ JSUPtrList mSectionList; /* of JAUSection */

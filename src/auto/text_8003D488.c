@@ -199,17 +199,6 @@ public:
     /* 0x8 */ s32* mEntryNums;
 }; // size 0xC
 
-typedef JAIStreamDataMgr StreamDataMgrBase;
-typedef JAUStreamFileTable StreamFileTable;
-class StreamPathMgr : public JAIStreamDataMgr {
-public:
-    StreamPathMgr() {}
-    bool isValid() const { return mTable.isValid(); }
-    virtual s32 getStreamFileEntry(JAISoundID id);
-    virtual ~StreamPathMgr();
-    JAUStreamPathTable mTable;
-};
-
 struct JASBank;
 struct JASHeap;
 struct JASWaveArc;
@@ -762,7 +751,7 @@ extern "C" JAIStreamDataMgr* fn_8003D7F4(JAUSection* self, const void* bsft, boo
             }
         } else {
             JAUStreamPathMgr* pathMgr = new JAUStreamPathMgr();
-            fn_8003C7A0(pathMgr, bsft);
+            pathMgr->init(bsft);
             if (pathMgr->isValid()) {
                 dataMgr = pathMgr;
             }

@@ -187,4 +187,3 @@ void fn_8015F454(JUTTexture* texture, const UnkBox_8015F454* box, const UnkBox_8
         GXTexCoord2f32(s0, t1);
     }
 }
-#pragma cplusplus reset

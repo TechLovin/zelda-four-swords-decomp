@@ -242,6 +242,32 @@ static inline bool intersectsRange(u32 start, u32 end, const JAISeqData& seqData
     return true;
 }
 
+/* JSUListIterator<JAISeq> */
+struct JAISeqIterator {
+    /* 0x0 */ JSUPtrLink* mLink;
+
+    JAISeqIterator(JSUPtrLink* link) : mLink(link) {}
+    JAISeq* getObject() const { return (JAISeq*)mLink->mObject; }
+    void next() { mLink = mLink->mNext; }
+}; // size 0x4
+
+static inline s32 releaseSeqList(JSUPtrList* list, u32 size, u32 addr) {
+    bool found = false;
+
+    for (JAISeqIterator it(list->mHead); it.mLink != 0; it.next()) {
+        JAISeq* seq = it.getObject();
+        if (intersectsRange(addr, addr + size, seq->mSeqData)) {
+            fn_80025784(seq);
+            found = true;
+        }
+    }
+    s32 result = 2;
+    if (found) {
+        result = 1;
+    }
+    return result;
+}
+
 static inline bool intersectsLink(u32 addr, u32 size, const JSUPtrLink* link) {
     if (addr + size < ((JAISeq*)link->mObject)->mSeqData.mAddr) {
         return false;
@@ -288,15 +314,16 @@ extern "C" bool fn_80024BE0(JAISeqMgr* self, const JAISeqDataRegion& region) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80024C4C(JAISeqMgr* self, const JAISeqDataRegion& region) {
-    JAISeqDataRegion range = region;
+extern "C" s32 fn_80024C4C(JAISeqMgr* self, const JAISeqDataRegion region) {
+    u32 size = region.mSize;
+    u32 addr = region.mAddr;
     bool found = false;
     s32 result;
 
     for (JSUPtrLink* link = self->mSeqList.mHead; link != 0; link = link->mNext) {
         JAISeq* seq = (JAISeq*)link->mObject;
-        if (intersectsRange(range.mAddr, range.mAddr + range.mSize, seq->mSeqData)) {
-            fn_80025784((JAISound*)seq);
+        if (intersectsRange(addr, addr + size, seq->mSeqData)) {
+            fn_80025784(seq);
             found = true;
         }
     }

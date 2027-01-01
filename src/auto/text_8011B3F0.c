@@ -63,16 +63,6 @@ typedef struct UnkClass_8011921C {
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const s32 lbl_80464AF8[]; // frames at which the states start
-extern const f32 lbl_8053C7D8;   // 0.0f
-extern const f32 lbl_8053C7DC;   // -0.007f
-extern const f32 lbl_8053C7E0;   // 0.1f
-extern const f32 lbl_8053C7E4;   // 0.0035f
-extern const f32 lbl_8053C7E8;   // 32.0f
-extern const f32 lbl_8053C7EC;   // 24.0f
-extern const f32 lbl_8053C7F0;   // 64.0f
-extern const f32 lbl_8053C7F4;   // 0.8f
-extern const f32 lbl_8053C7F8;   // 1.0f
-extern const f32 lbl_8053C7FC;   // -1.0f
 
 UnkClass_8011921C* fn_8011921C(void); // returns a lazily constructed singleton
 s32 fn_801CD950(f32* value, f32 target, f32 step);

@@ -2,6 +2,20 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+typedef struct J2DPaneC J2DPaneC;
+
+/* Slot and member names follow JSystem (inferred) */
+typedef struct J2DPaneVtbl {
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ void (*setAlpha)(J2DPaneC* self, u8 alpha);
+    /* 0x28 */ u8 unk_0x28[0x3C - 0x28];
+    /* 0x3C */ J2DPaneC* (*search)(J2DPaneC* self, u64 tag);
+} J2DPaneVtbl;
+
+struct J2DPaneC {
+    /* 0x00 */ J2DPaneVtbl* vtbl;
+};
+
 #pragma cplusplus on
 #pragma exceptions on
 
@@ -91,8 +105,23 @@ static inline f32 getMoveOffset(UnkSelectScreen* self) {
 #pragma cplusplus on
 #pragma exceptions on
 extern "C" void fn_803DD1A4(UnkSelectScreen* self) {
-    f32 ratio = getColorRatio(self);
-    f32 offset = getMoveOffset(self);
+    f32 ratio;
+    f32 offset;
+    s32 frame;
+    s32 moveFrame;
+
+    if (self->mColorFrame < 30) {
+        ratio = (f32)(self->mColorFrame * self->mColorFrame) / lbl_805435F8;
+    } else {
+        ratio = lbl_805435E8 - (f32)((self->mColorFrame - 30) * (self->mColorFrame - 30)) / lbl_805435F8;
+    }
+
+    moveFrame = self->mMoveFrame;
+    frame = 10 - moveFrame;
+    if (moveFrame < 5) {
+        frame = moveFrame;
+    }
+    offset = lbl_805435FC * (f32)(frame * frame) / lbl_80543600;
 
     if (self->unk_0x80 == 0) {
         fn_80402E08(self->unk_0x50, lbl_80543604, offset);
@@ -104,8 +133,7 @@ extern "C" void fn_803DD1A4(UnkSelectScreen* self) {
         fn_80402E08(self->unk_0x58, self->unk_0x54->unk_0x08 - self->unk_0x50->unk_0x08, offset);
     }
 
-    self->mScreen->search('Paccur01')->setAlpha(self->mCursorAlpha * ratio);
-    self->mScreen->search('Paccur02')->setAlpha(self->mCursorAlpha * ratio);
+    setCursorAlpha(self, ratio);
 }
 #pragma exceptions reset
 #pragma cplusplus reset

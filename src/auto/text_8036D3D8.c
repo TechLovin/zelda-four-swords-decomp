@@ -107,33 +107,28 @@ static inline void UnkBox_set(UnkBox* box, f32 a, f32 b, f32 c, f32 d) {
     box->unk_0xC = d;
 }
 
-static inline s32 spawnActor(s32 type, s32 layer, const Vec3f* pos, s32 params) {
-    return fn_801F9484(fn_801F856C(), type, layer, pos, params, -1, -1);
-}
-
 static inline UnkActor_8036D3D8* getActor(s32 id) {
     return (UnkActor_8036D3D8*)fn_801F666C(fn_801F856C(), id);
 }
 
 void fn_8036D3D8(UnkStruct_8036D3D8* self) {
     if (((self->mParams >> 4) & 3) == 0) {
+        s32 params;
+        s32 id;
         s32 i;
 
         for (i = 0; i < 3; i++) {
-            s32 index = i + 1;
             Vec3f spawnPos;
             Vec3f offset;
             Vec3f pos;
 
             self->mChildIds[i] = -1;
-            u32 params = (self->mParams & ~0x07FFFFF0) | (index << 4);
-            f32 offsetX = lbl_80542CF4 * index;
+            params = (self->mParams & ~0x07FFFFF0) | ((i + 1) << 4);
+            Vec3f_set(&offset, lbl_80542CF4 * (i + 1), lbl_80542CD8, lbl_80542CD8);
             Vec3f_copy(&pos, &self->mPos);
-            Vec3f_set(&offset, offsetX, lbl_80542CD8, lbl_80542CD8);
             Vec3f_add(&pos, &offset);
             Vec3f_copy(&spawnPos, &pos);
-            s32 id = fn_801F9484(fn_801F856C(), 'PSW2', self->mLayer, &spawnPos, params, -1, -1);
-            self->mChildIds[i] = id;
+            self->mChildIds[i] = fn_801F9484(fn_801F856C(), 'PSW2', self->mLayer, &spawnPos, params, -1, -1);
             id = self->mChildIds[i];
             if (id >= 0) {
                 getActor(id)->mParentId = self->mId;

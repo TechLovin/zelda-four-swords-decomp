@@ -105,7 +105,7 @@ void fn_801746DC(UnkActor* self) {
         if (self->mFrameTimer == 0) {
             /* the original takes the duration from the frame table, not from lbl_804A09C0 */
             self->mFrameTimer = lbl_804A0940[self->mFrameIndex];
-            self->mFrame = lbl_804A0940[self->mDirection * 8 + self->mFrameIndex];
+            self->mFrame = lbl_804A0940[(self->mDirection << 3) + self->mFrameIndex];
             self->mFrameIndex++;
             self->mFrameIndex &= 7;
             if (self->mFrameIndex == 0) {

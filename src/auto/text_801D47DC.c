@@ -89,12 +89,6 @@ typedef struct UnkStruct_8053AB10 {
 
 extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_8053F0C8; /* 0.0f */
-extern const f32 lbl_8053F0CC; /* 0.001f */
-extern const f32 lbl_8053F0D0; /* 32.0f */
-extern const f32 lbl_8053F0D4; /* 0.05f */
-extern const f32 lbl_8053F0D8; /* 1.0f */
-extern const f32 lbl_8053F0DC; /* -1.0f */
 
 UnkScene* fn_802D6A9C(void);
 u8 fn_8030C210(void* self, const Vec3f& pos);

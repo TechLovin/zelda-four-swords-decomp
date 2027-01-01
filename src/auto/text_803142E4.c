@@ -120,3 +120,96 @@ static inline u8 UnkActor_nextMessage(UnkActor* self, s32 message) {
     }
     return FALSE;
 }
+
+void fn_803142E4(UnkActor* self) {
+    Rect rect;
+    Vec3f direction;
+    Vec3f pos;
+    f32 distance;
+
+    if (self->mTimer <= 0) {
+        self->mTimer = 20;
+        if (self->mPlayerIndex < 0 || fn_8023DE58(self->mPlayerIndex) != UnkActor_getLayer(self)) {
+            fn_801EE558(self, &direction, &distance, 0);
+        } else {
+            fn_801EE558(self, &direction, &distance, self->mPlayerIndex + 1);
+        }
+
+        if (distance < lbl_80541880) {
+            u16 angle = atan2Angle(-direction.x, -direction.y);
+
+            if (angle < 0x2000 || angle >= 0xE000) {
+                self->mDirection = 3;
+            } else if (angle >= 0x2000 && angle < 0x6000) {
+                self->mDirection = 1;
+            } else if (angle >= 0x6000 && angle <= 0xA000) {
+                self->mDirection = 2;
+            } else {
+                self->mDirection = 0;
+            }
+        } else {
+            self->mDirection = 2;
+        }
+    } else {
+        self->mTimer--;
+    }
+
+    rect.min.x = self->mTalkRect.min.x;
+    rect.min.y = self->mTalkRect.min.y;
+    rect.max.x = self->mTalkRect.max.x;
+    rect.max.y = self->mTalkRect.max.y;
+    Rect_move(&rect, &self->mPos);
+
+    if (self->mState == 0) {
+        switch (self->mStep) {
+            case 0: {
+                s32 player;
+
+                fn_8022FEB8(&rect, self->mLayer, self->mId, 0, 0);
+                player = fn_8022FD8C(self->mId);
+                if (player >= 0 && fn_802300EC(player) &&
+                    fn_8038AD24(player, 0x4CE, self->mId, self->mLayer, Vec3f_copy(&pos, &self->mPos), 0x110)) {
+                    self->mPlayerIndex = player;
+                    self->mMessage = 0x4CE;
+                    self->mState = 1;
+                }
+                break;
+            }
+            case 1:
+                fn_8022FF8C(self->mPlayerIndex, &rect, self->mLayer, self->mId, 1, 0);
+                UnkActor_nextMessage(self, 0x4CF);
+                break;
+            case 2: {
+                s32 count;
+                s32 winner;
+
+                fn_8022FF8C(self->mPlayerIndex, &rect, self->mLayer, self->mId, 1, 0);
+                count = fn_80138A30(lbl_8053AAF8);
+                winner = (s32)(UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) * count) & 3;
+                fn_803894BC(self->mPlayerIndex, winner + 1);
+                if (UnkActor_nextMessage(self, 0x4DA)) {
+                    fn_8043D874(lbl_8053AED0, winner, 300, 0);
+                }
+                break;
+            }
+            default:
+                self->unk_0x230 = 4;
+                self->mStep = 5;
+                self->mPlayerIndex = 0;
+                self->mState = 0;
+                break;
+        }
+    } else if (self->mState == 1) {
+        fn_8022FF8C(self->mPlayerIndex, &rect, self->mLayer, self->mId, 1, 0);
+        if (fn_803865B8(self->mPlayerIndex)) {
+            if (self->mStep < 2) {
+                self->mStep++;
+                self->mState = 0;
+            } else {
+                self->unk_0x230 = 4;
+                self->mStep = 0;
+                self->mState = 0;
+            }
+        }
+    }
+}

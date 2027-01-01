@@ -93,7 +93,7 @@ static inline bool isActive(const UnkStruct_8053AAF8* self) {
 
 /* the values below are kept as they are in this stage */
 static inline bool isStatusLocked(void) {
-    return lbl_8053AAF8->unk_0x7F && lbl_80529DEC.unk_0x118 == 9 && lbl_80529DEC.unk_0x11C == 3;
+    return (lbl_8053AAF8->unk_0x7F && lbl_80529DEC.unk_0x118 == 9 && lbl_80529DEC.unk_0x11C == 3) ? true : false;
 }
 
 static inline void setUnk150(s32 player, s32 value) {
@@ -141,6 +141,54 @@ static inline void setFrames(u8 frames) {
 static inline void setUnk215(u8 value) {
     if (!isStatusLocked()) {
         lbl_80529DEC.unk_0x215 = value;
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80139D9C(UnkClass_8013A27C* self) {
+    s32 mode = lbl_8053AAF8->unk_0x4C;
+
+    if ((mode == 7 && lbl_8053AAF8->unk_0x60 < 4) || isActive(lbl_8053AAF8) ||
+        (!lbl_8053AAF8->unk_0x7F && (mode == 0xA || mode == 0xC))) {
+        fn_80136500(lbl_8053AAF8);
+        self->unk_0x0C->unkVirtual_0x10();
+        fn_8023F390();
+        fn_801914C4(self->unk_0x20);
+        fn_8016DE30(self->unk_0x24);
+        fn_801F871C(self->unk_0x08);
+        fn_80190DC8(self->unk_0x20);
+        fn_8016DCEC(self->unk_0x24);
+        fn_802A3A0C(lbl_8053AC98);
+        fn_8038D570();
+        fn_80136364(lbl_8053AAF8);
+        if (self->unk_0x2C != NULL) {
+            fn_8044B960(self->unk_0x2C);
+        }
+    } else {
+        fn_8023F390();
+        fn_802A3A0C(lbl_8053AC98);
+    }
+
+    fn_80118E20(fn_8011921C());
+    self->mFrame++;
+
+    for (int i = 0; i < 4; i++) {
+        setUnk150(i, fn_80236100(i));
+        setUnk160(i, fn_80237774(i));
+        setUnk170(i, fn_80235A30(i));
+        setUnk180(i, fn_8023587C(i));
+        setUnk190(i, fn_80235ACC(i));
+    }
+
+    setSeconds(lbl_8053AAF8->unk_0xF8);
+    setFrames(lbl_8053AAF8->unk_0xFC);
+
+    if (!(lbl_80529DEC.unk_0x24A & 1) && !(lbl_80529DEC.unk_0x24A & 2) && !(lbl_80529DEC.unk_0x24A & 4) &&
+        !(lbl_80529DEC.unk_0x24A & 8)) {
+        setUnk215(1);
+    } else {
+        setUnk215(0);
     }
 }
 #pragma cplusplus reset

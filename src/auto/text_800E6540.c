@@ -828,6 +828,21 @@ static inline void JPAList_push_front(JPAList* self, JPANode* node) {
     self->mNum++;
 }
 
+static inline void JPAList_push_back(JPAList* self, JPANode* node) {
+    if (self->mLast != NULL) {
+        node->mPrev = self->mLast;
+        node->mNext = NULL;
+        self->mLast->mNext = node;
+        self->mLast = node;
+    } else {
+        self->mFirst = node;
+        self->mLast = node;
+        node->mPrev = NULL;
+        node->mNext = NULL;
+    }
+    self->mNum++;
+}
+
 void fn_800EC1E0(JPAEmitterManager* self, u8 groupID); // JPAEmitterManager::forceDeleteGroupEmitter
 
 void fn_800EA2C0(JPABaseShape* self, JPAEmitterWorkData* work); // JPABaseShape::setGX
@@ -2188,6 +2203,7 @@ void fn_800EA928(JPAEmitterWorkData* work) {
 void fn_800EAA30(JPAEmitterWorkData* work) {
     s16 phi;
     s16 theta;
+    f32 rnd;
     f32 rad;
 
     if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 2) {
@@ -2209,11 +2225,11 @@ void fn_800EAA30(JPAEmitterWorkData* work) {
         phi = JPABaseEmitter_getRandomSS(work->mEmitter) >> 1;
         theta = work->mVolumeSweep * JPABaseEmitter_getRandomSS(work->mEmitter);
     }
-    rad = JPABaseEmitter_getRandomF(work->mEmitter);
+    rnd = JPABaseEmitter_getRandomF(work->mEmitter);
     if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 1) {
-        rad = 1.0f - rad * rad * rad;
+        rnd = 1.0f - rnd * rnd * rnd;
     }
-    rad = work->mVolumeSize * (work->mVolumeMinRad + rad * (1.0f - work->mVolumeMinRad));
+    rad = work->mVolumeSize * (work->mVolumeMinRad + rnd * (1.0f - work->mVolumeMinRad));
     TVec3f_set(&work->mVolumePos, rad * JMASCos(phi) * JMASSin(theta), -rad * JMASSin(phi),
                rad * JMASCos(phi) * JMASCos(theta));
     TVec3f_mul(&work->mVelOmni, &work->mVolumePos, &work->mPublicScale);

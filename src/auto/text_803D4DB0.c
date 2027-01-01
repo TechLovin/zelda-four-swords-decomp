@@ -74,3 +74,76 @@ void fn_80382B48(char* dst, u32 messageId, s32 arg2, char* yes, char* no);
 BOOL fn_80431A9C(UnkSelectWindow* self, s32 arg1, s32 arg2, u8* arg3);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803D4DB0(UnkClass_803D5090* self) {
+    if (self->mNextMessageId != self->mMessageId && self->mNextMessageId != 0) {
+        if (self->mWindowState == 0) {
+            self->mMessageId = self->mNextMessageId;
+            if (self->mMessageId == 0x6B || self->mMessageId == 0x6C || self->mMessageId == 0x6D ||
+                self->mMessageId == 0x6E || self->mMessageId == 0x70 || self->mMessageId == 0x71 ||
+                self->mMessageId == 0x77 || self->mMessageId == 0x7C) {
+                fn_80431A9C(lbl_8053AEC0, self->mMessageId, 0, 0);
+                self->mWindowAlpha = 0;
+                self->mWindowState = 2;
+                if (self->unk_0x216F != 0) {
+                    self->unk_0x1C[0]->mMoveTimer = 0;
+                    self->unk_0x1C[1]->mMoveTimer = 0;
+                    self->unk_0x216F = 2;
+                }
+                fn_8006D9C0(fn_8009F0D0(self->unk_0x10), lbl_805434F8);
+            } else {
+                char* yes = fn_8009F0D0(self->mScreen->search('Tyes01'));
+                char* no = fn_8009F0D0(self->mScreen->search('Tno01'));
+
+                fn_80382B48(self->mMessage, self->mMessageId, 0, yes, no);
+                if (self->mMessageId == 0x6F || self->mMessageId == 0x72 || self->mMessageId == 0x76 ||
+                    self->mMessageId == 0x7B || self->mMessageId == 0x7D || self->mMessageId == 0x82 ||
+                    self->mMessageId == 0x86 || self->mMessageId == 0x87) {
+                    f32 left;
+                    f32 top;
+                    f32 right;
+                    f32 bottom;
+                    s32 i;
+
+                    fn_8037EB0C(&left, &right, &top, &bottom, &self->mCursor);
+                    if (self->unk_0x216F != 3) {
+                        self->unk_0x1C[0]->mMoveTimer = 0;
+                        self->unk_0x1C[1]->mMoveTimer = 0;
+                        self->unk_0x216F = 1;
+                    }
+                    /* cut the text at the first full-width space */
+                    for (i = 0; yes[i] != '\0'; i++) {
+                        if ((u8)yes[i] == 0x81 && (u8)yes[i + 1] == 0x40) {
+                            yes[i] = '\0';
+                            break;
+                        }
+                    }
+                    fn_8006D9C0(fn_8009F0D0(self->unk_0x10), self->mMessage);
+                } else {
+                    if (self->unk_0x216F != 0) {
+                        self->unk_0x1C[0]->mMoveTimer = 0;
+                        self->unk_0x1C[1]->mMoveTimer = 0;
+                        self->unk_0x216F = 2;
+                    }
+                    fn_8006D9C0(fn_8009F0D0(self->unk_0x10), self->mMessage);
+                }
+            }
+
+            if (self->unk_0x2177 != 0) {
+                self->mTimer = 0;
+                fn_8006D9C0(fn_8009F0D0(self->unk_0x0C), self->mMessage);
+                self->mState = 0;
+            } else {
+                self->mNextMessageId = self->mMessageId;
+                self->unk_0x86 = 0;
+                self->mState = 1;
+            }
+            self->unk_0x0C->setAlpha(255);
+            self->unk_0x10->setAlpha(0);
+        } else if (self->mWindowState == 1) {
+            self->mWindowState = 3;
+        }
+    }
+}
+#pragma cplusplus reset

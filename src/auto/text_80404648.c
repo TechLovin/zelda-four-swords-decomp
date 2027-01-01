@@ -88,33 +88,31 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 
 #pragma cplusplus on
 extern "C" void fn_80404648(UnkStruct_8040B388* self) {
-    int i;
-
     if (self->unk_0x38C & 0x10) {
-        for (i = 0; i < 3; i++) {
-            self->unk_0x0C8[i]->unk_0x20 = 0;
-            self->unk_0x0C8[i]->unk_0x22 = 0;
-            self->unk_0x0C8[i]->unk_0x24 = 0;
-            self->unk_0x0C8[i]->unk_0x26 = 0;
+        for (int i = 0; i < 3; i++) {
+            self->unk_0x0C8[i]->setUnk20(0);
+            self->unk_0x0C8[i]->setUnk22(0);
+            self->unk_0x0C8[i]->setUnk24(0);
+            self->unk_0x0C8[i]->setUnk26(0);
         }
-        for (; i < 21; i++) {
-            self->unk_0x0C8[i]->unk_0x20 = 0;
-            self->unk_0x0C8[i]->unk_0x22 = 0;
-            self->unk_0x0C8[i]->unk_0x24 = 0;
-            self->unk_0x0C8[i]->unk_0x26 = 0;
+        for (int i = 0; i < 18; i++) {
+            self->unk_0x0D4[i]->setUnk20(0);
+            self->unk_0x0D4[i]->setUnk22(0);
+            self->unk_0x0D4[i]->setUnk24(0);
+            self->unk_0x0D4[i]->setUnk26(0);
         }
-        for (i = 0; i < 6; i++) {
+        for (int i = 0; i < 6; i++) {
             self->unk_0x228[i]->unk_0x22 = 0;
         }
         self->unk_0x41E = 0;
 
         if (self->mIndex <= 7) {
-            for (i = self->mIndex * 4; i < self->mIndex * 4 + 4; i++) {
+            for (int i = self->mIndex * 4; i < self->mIndex * 4 + 4; i++) {
                 self->unk_0x128[i]->unk_0x26 = 0;
                 self->unk_0x128[i]->mPane->setAlpha(0);
                 fn_804023D0(self->unk_0x128[i], self->mScreen->search(lbl_8048C2F8[i * 2 + 1]), self->unk_0x641);
             }
-            for (i = self->mIndex * 3; i < self->mIndex * 3 + 3; i++) {
+            for (int i = self->mIndex * 3; i < self->mIndex * 3 + 3; i++) {
                 self->unk_0x1A8[i]->unk_0x26 = 0;
                 self->unk_0x1A8[i]->mPane->setAlpha(0);
             }
@@ -122,7 +120,7 @@ extern "C" void fn_80404648(UnkStruct_8040B388* self) {
             self->unk_0x208[self->mIndex]->mPane->setAlpha(0);
         }
 
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             fn_80402E08(self->mAreas[i][0], lbl_805438C0, lbl_80543898);
             self->mAreas[i][0]->unk_0x20 = 0;
             for (int j = 0; j < 3; j++) {

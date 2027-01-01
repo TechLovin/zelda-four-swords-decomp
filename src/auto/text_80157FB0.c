@@ -131,6 +131,111 @@ static inline void setVec2f(Vec2f* vec, f32 x, f32 y) {
     vec->y = y;
 }
 
+static inline void setVec3i(s32* vec, s32 x, s32 y, s32 z) {
+    vec[0] = x;
+    vec[1] = y;
+    vec[2] = z;
+}
+
 static inline void zeroVec3f(Vec3f* vec) {
     vec->x = vec->y = vec->z = lbl_8053D378;
+}
+
+void fn_80157FB0(UnkActor* self) {
+    s32 i;
+
+    setVec2f(&self->unk_0x60, lbl_8053D390, lbl_8053D388);
+    setVec2f(&self->unk_0x68, lbl_8053D394, lbl_8053D38C);
+    setVec2f(&self->unk_0x80, lbl_8053D410, lbl_8053D410);
+    setVec2f(&self->unk_0x88, lbl_8053D380, lbl_8053D380);
+    setVec2f(&self->unk_0x70, lbl_8053D414, lbl_8053D414);
+    setVec2f(&self->unk_0x78, lbl_8053D3C0, lbl_8053D3C0);
+
+    self->unk_0x94 = (self->mType >> 16) & 0xFF;
+    self->unk_0x280 = self->mType >> 24;
+    self->unk_0x28C = 0;
+    if (self->unk_0x280 == 0) {
+        self->unk_0x280 = -1;
+    }
+
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x264 = 0;
+    self->unk_0x268 = 0;
+    self->unk_0x26C = 0;
+    self->unk_0x270 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->mType &= 0xFF;
+    self->unk_0x108 = lbl_8049FDC8[self->mType][0];
+    self->unk_0x274 = 0;
+    self->unk_0x278 = 0;
+    self->unk_0x298 = 1.0f;
+    self->unk_0x2AC.x = self->unk_0x2AC.y = self->unk_0x2AC.z = 0.0f;
+    self->unk_0x3C.x = self->unk_0x3C.y = self->unk_0x3C.z = 0.0f;
+    self->mDirection = (s32)(4.0f * (bitsToFloat((UnkStruct_8053AAF8_getRandom(lbl_8053AAF8) >> 9) | 0x3F800000) - 1.0f)) & 3;
+    self->unk_0x2A8 = 0;
+    self->unk_0x238 = 8;
+    self->unk_0x284 = -1;
+    self->unk_0x27C = lbl_8053AB50;
+    self->unk_0x2AA = 0xFFFF;
+    lbl_8053AB50++;
+
+    self->unk_0xB0 = 0x12205;
+    if (self->unk_0x94 == 2 || self->mType == 3) {
+        self->unk_0xB0 = 0x4000000;
+    }
+
+    self->unk_0x290 = 0;
+    if (self->mType == 2 && lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 3) {
+        self->unk_0x108 = 1;
+        for (i = 0; i < 6; i++) {
+            if ((s32)(lbl_8053D3F4 * self->mPos.x) == lbl_8049FFD8[i].x &&
+                (s32)(lbl_8053D3F4 * self->mPos.y) == lbl_8049FFD8[i].y) {
+                self->unk_0x290 = i;
+                break;
+            }
+        }
+    }
+
+    self->unk_0x2A4 = lbl_8053D41C;
+    if (self->unk_0x94 == 1) {
+        self->unk_0x2A4 = lbl_8053D3FC;
+    }
+    self->unk_0x294 = lbl_8053D3C4 * self->unk_0x2A4 + lbl_8053D3A4 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->unk_0x234 = 0;
+
+    switch ((s32)self->mType) {
+    case 2:
+        self->unk_0xBC = 4;
+        self->unk_0xB8 = 1;
+        self->mState = 15;
+        break;
+    case 0:
+    case 1:
+    default:
+        self->unk_0xBC = 2;
+        self->unk_0xB8 = 1;
+        self->mState = 0;
+        break;
+    case 3:
+        self->unk_0x298 = lbl_8053D378;
+        self->unk_0x278 = 1;
+        self->mState = 8;
+        break;
+    }
+
+    self->unk_0x29C = lbl_8053D378;
+    self->unk_0x2A0 = lbl_8053D37C;
+    self->unk_0x288 = 0;
+    if (self->unk_0x280 >= 0) {
+        self->mState = 14;
+    }
 }

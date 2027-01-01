@@ -29,11 +29,6 @@ typedef struct UnkStruct_8053AB10 {
 } UnkStruct_8053AB10;
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_80542D18; /* 512.0f, room width */
-extern const f32 lbl_80542D1C; /* 1.0f / 512.0f */
-extern const f32 lbl_80542D20; /* 384.0f, room height */
-extern const f32 lbl_80542D24; /* 16.0f, tile size */
-extern const f32 lbl_80542D28; /* 0.0f */
 
 void* fn_801F856C(void); /* actor manager */
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);

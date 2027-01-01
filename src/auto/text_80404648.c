@@ -24,8 +24,10 @@ public:
     /* 0x38 */ virtual void unk_0x38();
     /* 0x3C */ virtual J2DPane* search(u64 tag);
 
+    void hide() { mVisible = false; }
+
     /* 0x04 */ u8 unk_0x04[0xB0 - 0x4];
-    /* 0xB0 */ u8 mVisible;
+    /* 0xB0 */ bool mVisible;
 };
 
 /* A layout pane and its movement (see fn_80402E08). */
@@ -77,3 +79,50 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80404648(UnkStruct_8040B388* self) {
+    if (self->unk_0x38C & 0x10) {
+        for (s32 i = 0; i < 7; i++) {
+            for (s32 j = 0; j < 3; j++) {
+                self->unk_0x0C8[i][j]->unk_0x20 = 0;
+                self->unk_0x0C8[i][j]->unk_0x22 = 0;
+                self->unk_0x0C8[i][j]->unk_0x24 = 0;
+                self->unk_0x0C8[i][j]->unk_0x26 = 0;
+            }
+        }
+        for (s32 i = 0; i < 6; i++) {
+            self->unk_0x228[i]->unk_0x22 = 0;
+        }
+        self->unk_0x41E = 0;
+
+        if (self->mIndex <= 7) {
+            for (s32 i = self->mIndex * 4; i < self->mIndex * 4 + 4; i++) {
+                self->unk_0x128[i]->unk_0x26 = 0;
+                self->unk_0x128[i]->mPane->setAlpha(0);
+                fn_804023D0(self->unk_0x128[i], self->mScreen->search(lbl_8048C2F8[i * 2 + 1]), self->unk_0x641);
+            }
+            for (s32 i = self->mIndex * 3; i < self->mIndex * 3 + 3; i++) {
+                self->unk_0x1A8[i]->unk_0x26 = 0;
+                self->unk_0x1A8[i]->mPane->setAlpha(0);
+            }
+            self->unk_0x208[self->mIndex]->unk_0x26 = 0;
+            self->unk_0x208[self->mIndex]->mPane->setAlpha(0);
+        }
+
+        for (s32 i = 0; i < 8; i++) {
+            fn_80402E08(self->mAreas[i][0], lbl_805438C0, lbl_80543898);
+            self->mAreas[i][0]->unk_0x20 = 0;
+            for (s32 j = 0; j < 3; j++) {
+                self->mAreas[i][j]->mPane->setAlpha(0);
+                self->mAreas[i][j]->unk_0x26 = 0;
+            }
+        }
+
+        self->mScreen->search('Ndata10')->mVisible = FALSE;
+        self->unk_0x350 = 0x13;
+    } else {
+        self->unk_0x668 = 4;
+        fn_80458880(lbl_8053AF80, 11, -1);
+    }
+}
+#pragma cplusplus reset

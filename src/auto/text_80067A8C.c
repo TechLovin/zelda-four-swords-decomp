@@ -5712,6 +5712,10 @@ HandlerTable* fn_80078050(HandlerTable* self, s16 shouldDelete) {
 extern "C" const char* fn_800780AC(TSequenceProcessor* self, const char* end) {
     do {
         switch (self->mStatus) {
+            case 0:
+            case 1:
+            case 2:
+                break;
             case 3: {
                 if (!fn_8007836C(self)) {
                     return self->mCurrent;

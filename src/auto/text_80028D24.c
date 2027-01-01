@@ -612,6 +612,33 @@ void fn_80029BF0(void) {
     fn_80028E14(3);
     lbl_8053A304++;
 }
+
+void fn_8002A018(void) {
+    s32 next;
+    u32 samples;
+    s16* buffer;
+
+    next = lbl_8053A2E4 + 1;
+    if (next == lbl_80539BC0) {
+        next = 0;
+    }
+    if (next == lbl_8053A2E8) {
+        lbl_8053A2EC = 0;
+        return;
+    }
+    lbl_8053A2E4 = next;
+    lbl_8053A318 = fn_8002A1F8();
+    fn_80028DA8(7, "DSP-MAIN");
+    samples = fn_8002A20C();
+    buffer = lbl_8053A2E0[lbl_8053A2E4];
+    fn_8002CE0C(fn_8002A1F8(), buffer, buffer + samples);
+    lbl_8053A2EC = 1;
+    fn_80029BF0();
+    if (lbl_8053A2F0 != NULL) {
+        lbl_8053A2F0(lbl_8053A2E0[lbl_8053A2E4], samples);
+    }
+}
+
 #pragma pop
 /* JASDriver::registerMixCallback */
 void fn_8002A1E4(JASMixCallback callback, s32 mixMode) {

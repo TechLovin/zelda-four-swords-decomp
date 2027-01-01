@@ -200,6 +200,16 @@ struct JAISeqData {
     /* 0x4 */ u32 mOffset;
 }; // size 0x8
 
+struct JAISeqDataMgr {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual s32 getSeqData(JAISoundID id, JAISeqData* seqData);
+};
+
+struct JAISeqMgr {
+    /* 0x0 */ u8 unk_0x0[0xC];
+    /* 0xC */ JAISeqDataMgr* mSeqDataMgr;
+};
+
 /* The part of JAISeq that its constructor sets up through its own pointer */
 extern "C" JASTrack* fn_80036188(JASTrack* self); /* JASTrack::JASTrack */
 

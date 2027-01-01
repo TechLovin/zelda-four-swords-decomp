@@ -902,10 +902,6 @@ u8 fn_802DD3D4(UnkStruct_802D7544* self, s32* direction) {
 }
 #pragma use_lmw_stmw reset
 
-void fn_802DD548(void) {
-
-}
-
 static inline void setOffset(UnkStruct_8053AB10_24* self, f32 x, f32 y, f32 z) {
     self->unk_0x1DC = x;
     self->unk_0x1E0 = y;
@@ -925,6 +921,10 @@ static inline u8 isLateStage(void) {
         return TRUE;
     }
     return FALSE;
+}
+
+void fn_802DD548(void) {
+
 }
 
 extern u8 lbl_804A9950[];

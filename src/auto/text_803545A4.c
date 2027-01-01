@@ -44,17 +44,6 @@ struct UnkStruct_801EBA14;
 struct UnkStruct_801EB950;
 
 extern "C" {
-extern const f32 lbl_80542734; /* 96.0f */
-extern const f32 lbl_80542738; /* 0.5f */
-extern const f32 lbl_8054273C; /* 0.0f */
-extern const f32 lbl_80542768; /* 64.0f */
-extern const f32 lbl_8054276C; /* 100.0f */
-extern const f32 lbl_80542770; /* 90.0f */
-extern const f32 lbl_80542774; /* 20.0f */
-extern const f32 lbl_80542778; /* 0.4f */
-extern const f32 lbl_8054277C; /* 60.0f */
-extern const f32 lbl_80542780; /* -2.0f */
-
 void fn_801EBA14(UnkStruct_801EBA14* self);
 void fn_801EB710(UnkStruct_801EB950* self, s32 layer, const Vec3f* pos);
 TColor fn_8018330C();

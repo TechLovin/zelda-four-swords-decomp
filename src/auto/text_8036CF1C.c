@@ -148,7 +148,7 @@ static inline bool pressAll(UnkActor_8036CBBC* self) {
         return false;
     }
     for (i = 0; i < 3; i++) {
-        if (getActor(self->mOtherIds[i])->mHeight < lbl_80542CE0) {
+        if (getActor(self->mOtherIds[i])->mHeight < 8.0f) {
             return false;
         }
     }
@@ -164,7 +164,7 @@ extern "C" void fn_8036CF1C(UnkActor_8036CBBC* self) {
     Box2f box(self->mBox);
 
     box.move(self->mPos.x, self->mPos.y);
-    self->mVelocity.set(0.0f, 0.0f, 0.0f);
+    self->mVelocity.set(lbl_80542CD8, lbl_80542CD8, lbl_80542CD8);
     if (self->mTimer > 0) {
         self->mTimer--;
     }
@@ -177,62 +177,67 @@ extern "C" void fn_8036CF1C(UnkActor_8036CBBC* self) {
 
         f32 dx = self->mPos.x - fn_8023E724(player)->x;
 
-        if (__fabsf(dx) >= 2.0f) {
-            fn_8023DFF4(player, Vec3f(dx, 0.0f, 0.0f));
+        if (__fabsf(dx) >= lbl_80542CE8) {
+            fn_8023DFF4(player, Vec3f(dx, lbl_80542CD8, lbl_80542CD8));
         }
         if (self->mPressed) {
-            self->mHeight = 8.0f;
+            self->mHeight = lbl_80542CE0;
             self->mPos.y = self->mHomePos.y + self->mHeight;
-        } else if (self->mHeight >= 4.0f) {
-            self->mHeight += 0.1f;
-            if (self->mHeight >= 8.0f) {
-                self->mHeight = 8.0f;
+        } else if (self->mHeight >= lbl_80542CEC) {
+            self->mHeight += lbl_80542CF0;
+            if (self->mHeight >= lbl_80542CE0) {
+                self->mHeight = lbl_80542CE0;
                 if (pressAll(self) == true) {
                     self->mPressed = TRUE;
                     fn_801F0E34(self, 0x3004B, 0);
                     self->mPos.y = self->mHomePos.y + self->mHeight;
-                    self->mVelocity.set(0.0f, 4.0f, 0.0f);
+                    self->mVelocity.set(lbl_80542CD8, lbl_80542CEC, lbl_80542CD8);
                     if (fn_8023077C()) {
                         self->mTimer = 50;
                         self->mState = 4;
                         self->mFrame = 0;
+                        for (s32 i = 0; i < 4; i++) {
+                            Vec3f pos(*fn_8023E724(i));
+
+                            fn_80230498(i, pos + Vec3f(lbl_80542CD8, lbl_80542CDC, lbl_80542CD8), 0x2E2, 0xFF, -0x80, -0x80, 1);
+                        }
                     } else {
                         self->mState = 0;
                     }
                 }
             } else {
-                self->mPos.y = 4.0f + self->mHomePos.y;
+                self->mPos.y = lbl_80542CEC + self->mHomePos.y;
             }
         } else {
-            if (self->mHeight <= 0.0f) {
+            if (self->mHeight <= lbl_80542CD8) {
                 self->unk_0x240 = self->mPos;
-                self->unk_0x240.y += 16.0f;
+                self->unk_0x240.y += lbl_80542CF4;
 
                 Vec3f playerPos(*fn_8023E724(player));
 
                 fn_8023DFF4(player, self->unk_0x240 - playerPos);
             }
-            self->mHeight += 0.25f;
-            self->mVelocity.set(0.0f, 0.25f, 0.0f);
+            self->mHeight += lbl_80542CF8;
+            self->mVelocity.set(lbl_80542CD8, lbl_80542CF8, lbl_80542CD8);
             self->mPos.y = self->mHomePos.y + self->mHeight;
         }
     } else if (self->mPressed) {
-        self->mHeight = 8.0f;
+        self->mHeight = lbl_80542CE0;
         self->mPos.y = self->mHomePos.y + self->mHeight;
     } else {
-        self->mHeight -= 0.25f;
-        if (self->mHeight < 0.0f) {
-            self->mHeight = 0.0f;
+        self->mHeight -= lbl_80542CF8;
+        if (self->mHeight < lbl_80542CD8) {
+            self->mHeight = lbl_80542CD8;
         }
-        self->mVelocity.set(0.0f, -0.25f, 0.0f);
+        self->mVelocity.set(lbl_80542CD8, lbl_80542CFC, lbl_80542CD8);
         self->mPos.y = self->mHomePos.y + self->mHeight;
     }
 
-    if (self->mHeight < 1.0f) {
+    if (self->mHeight < lbl_80542CE4) {
         self->unk_0x24C = 0;
-    } else if (self->mHeight < 3.0f) {
+    } else if (self->mHeight < lbl_80542D00) {
         self->unk_0x24C = 1;
-    } else if (self->mHeight < 8.0f) {
+    } else if (self->mHeight < lbl_80542CE0) {
         self->unk_0x24C = 2;
     } else {
         self->unk_0x24C = 4;

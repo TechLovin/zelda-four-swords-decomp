@@ -479,6 +479,11 @@ typedef struct JPAEmitterWorkData {
     /* 0x216 */ u8 mDrawCount;
 } JPAEmitterWorkData;
 
+typedef struct JPADrawInfo {
+    /* 0x00 */ Mtx mCamMtx;
+    /* 0x30 */ Mtx mPrjMtx;
+} JPADrawInfo; // size 0x60
+
 typedef void (*JPAProjectionFunc)(JPAEmitterWorkData* work, const Mtx mtx);
 typedef void (*JPADirTypeFunc)(JPAEmitterWorkData* work, JPABaseParticle* ptcl, TVec3f* dir);
 typedef void (*JPARotTypeFunc)(Mtx dst, f32 sin, f32 cos);

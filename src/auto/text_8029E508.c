@@ -76,11 +76,15 @@ static inline u8 isPlayerBitSet(s32 index) {
     return (lbl_8053AAF8->unk_0x82 & (u8)(1 << index)) != 0;
 }
 
+static inline void writeTile(s32 layer, s32 index, s32 tile) {
+    fn_802D782C(fn_802D6A9C(), 1);
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
+}
+
 static inline void setTileAt(s32 index, s32 layer, s32 tile) {
     s32 slot;
 
-    fn_802D782C(fn_802D6A9C(), 1);
-    fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
+    writeTile(layer, index, tile);
     slot = fn_802D4C10(fn_802D6A9C(), layer, index);
     if (slot != -1) {
         fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
@@ -110,6 +114,7 @@ BOOL fn_8029E508(UnkClass_8029E888* self, const UnkVec2_80226AE0* pos, s32 playe
     Vec3f effectPos;
     BOOL found;
     s32 i;
+    UnkClass_8029E888* controller;
 
     Vec2_set(&tilePos, pos->x, pos->y);
     self->mTileIndex = fn_80226BC4(&tilePos, layer);
@@ -133,13 +138,15 @@ BOOL fn_8029E508(UnkClass_8029E888* self, const UnkVec2_80226AE0* pos, s32 playe
                 effectPos.x = pos->x - lbl_80540780;
                 effectPos.y = pos->y;
                 effectPos.z = lbl_80540784;
-                setTile(lbl_8053AC98, &effectPos, layer, 0x19E);
+                controller = lbl_8053AC98;
+                setTile(controller, &effectPos, layer, 0x19E);
             } else {
                 setTileAt(self->mTileIndex, layer, 0x19E);
                 effectPos.x = lbl_80540780 + pos->x;
                 effectPos.y = pos->y;
                 effectPos.z = lbl_80540784;
-                setTile(lbl_8053AC98, &effectPos, layer, 0x19F);
+                controller = lbl_8053AC98;
+                setTile(controller, &effectPos, layer, 0x19F);
             }
             fn_80230FD0(player, 0x30007);
         } else {

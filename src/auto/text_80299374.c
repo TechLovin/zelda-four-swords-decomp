@@ -150,63 +150,63 @@ static inline void UnkActor_scrollTowards(UnkActor* self, Vec3f pos, s32 directi
     if (self->unk_0x2A4 > 0 && self->unk_0x2CC == -1) {
         direction ^= 1;
     }
-    pos += Vec3f(lbl_8046C238[direction]);
+    Vec3f step(lbl_8046C238[direction]);
+    pos += step;
     fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
+}
+
+static inline void setFlag(s32 flag, u8 set) {
+    if (flag > 0) {
+        fn_802D8050(fn_802D6A9C(), flag, set, 0xFF);
+    }
 }
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80299374(UnkActor* self) {
-    if (self->mRemaining.y > lbl_80540674) {
+    if (self->mRemaining.y > 0.0f) {
         self->unk_0x248++;
 
         s32 layer = self->getParamsLayer();
-        fn_802D79E8(fn_802D6A9C(), layer, 1, lbl_80540688, lbl_80540674);
+        fn_802D79E8(fn_802D6A9C(), layer, 1, 1.0f, 0.0f);
 
-        if (self->mRemaining.y > lbl_805406F0) {
-            self->mPos.y += lbl_805406F0;
-            self->mRemaining.y -= lbl_805406F0;
+        if (self->mRemaining.y > 0.32f) {
+            self->mPos.y += 0.32f;
+            self->mRemaining.y -= 0.32f;
         } else {
             self->mPos.y += self->mRemaining.y;
-            self->mRemaining.setAll(lbl_80540674);
+            self->mRemaining.setAll(0.0f);
         }
 
-        Vec3f pos(self->mPos);
-        pos.x += self->unk_0x060.left;
-        pos.y += self->unk_0x060.bottom;
-        pos.z = lbl_80540674;
-        pos.x += lbl_80540678;
-        pos.y -= lbl_8054068C;
+        Vec3f edge(self->mPos);
+        edge.x += self->unk_0x060.left;
+        edge.x += 8.0f;
+        edge.y += self->unk_0x060.bottom;
+        edge.z = 0.0f;
+        edge.y -= 2.0f;
         for (s32 i = 0; i < 6; i++) {
-            fn_802A20F0(lbl_8053AC98, &pos, -1, self->mLayer, 0, 1);
-            fn_802A1050(lbl_8053AC98, &pos);
-            pos.x += lbl_8054067C;
+            fn_802A20F0(lbl_8053AC98, &edge, -1, self->mLayer, 0, 1);
+            fn_802A1050(lbl_8053AC98, &edge);
+            edge.x += 16.0f;
         }
 
-        Vec3f offset;
-        s32 direction = 2;
-        Vec3f cameraPos(self->mPos);
-        if (self->unk_0x2A4 > 0 && self->unk_0x2CC == -1) {
-            direction ^= 1;
-        }
-        cameraPos += Vec3f(lbl_8046C238[direction]);
-        fn_8030C210(lbl_8053AB10->unk_0x24, &cameraPos);
+        UnkActor_scrollTowards(self, self->mPos, 2);
 
         if (self->mRemaining.isZero()) {
-            offset.set(lbl_80540674, lbl_8054067C, lbl_80540674);
+            Vec3f offset(0.0f, 16.0f, 0.0f);
             for (s32 i = 0; i < self->mRiderCount; i++) {
                 UnkActor* rider = (UnkActor*)fn_801F666C(fn_801F856C(), self->mRiderIds[i]);
-
                 if (rider != NULL) {
                     rider->mPos = rider->mPos + offset;
                     fn_802C59B0(rider, &offset);
                 }
             }
+
             self->unk_0x248 = 0;
-            self->unk_0x2B8 = FALSE;
-            self->mVelocity.setAll(lbl_80540674);
-            self->mRemaining.setAll(lbl_80540674);
+            self->unk_0x2B8 = 0;
+            self->mVelocity.setAll(0.0f);
+            self->mRemaining.setAll(0.0f);
             if (self->unk_0x2CC == 1) {
                 s32 flag = (self->mParams >> 22) & 0x1F;
                 if (flag > 0) {
@@ -219,7 +219,7 @@ extern "C" void fn_80299374(UnkActor* self) {
                 }
             }
             self->unk_0x2CC = 0;
-            self->unk_0x2C0 = TRUE;
+            self->unk_0x2C0 = 1;
         } else if (self->unk_0x2CC == 1) {
             s32 flag = (self->mParams >> 22) & 0x1F;
             if (flag > 0) {

@@ -112,7 +112,7 @@ public:
     }
 
     /* the player can't act: not its turn, or it only follows its leader */
-    bool isInactive() const {
+    bool isInactive() {
         u8 bit = 1 << mIndex;
 
         if (!(lbl_8053AAF8->unk_0x82 & bit) && mLeader < 0) {

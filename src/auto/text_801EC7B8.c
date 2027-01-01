@@ -73,6 +73,118 @@ static inline u8 UnkEntryList_hasId(UnkEntryList* self, s32 index) {
     return fn_80215E48(self, index) >= 0;
 }
 
+static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
+    return fn_8023DE58(player) == layer;
+}
+
+/* when in this frame the player passed x: 1.0f is the end of it, 0.0f the start */
+static inline f32 getCrossingTime(s32 player, f32 goalX) {
+    f32 x = fn_8023E724(player)->x;
+    f32 step = 0.6f * (x - fn_8023E578(player)->x);
+    f32 time = 1.0f;
+    f32 pos = x - step;
+
+    while (pos < goalX) {
+        time -= 0.6f;
+        pos -= step;
+        if (time <= 0.0f) {
+            break;
+        }
+    }
+    if (time > 1.0f) {
+        time = 1.0f;
+    } else if (time < 0.0f) {
+        time = 0.0f;
+    }
+    return time;
+}
+
 static inline u8 UnkEntryList_isComplete(UnkEntryList* self) {
     return self->mCount == fn_80215E98(self);
+}
+
+void fn_801EC7B8(UnkActor* self) {
+    u8 crossed[4];
+    f32 times[4];
+    const UnkBox* box;
+    f32 goalX;
+    f32 middleY;
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        crossed[i] = FALSE;
+        times[i] = 1.0f;
+    }
+
+    box = getLayerBox(self->mLayer);
+    goalX = 88.0f + box->left;
+    middleY = 0.5f * (box->top + box->bottom);
+
+    for (i = 0; i < self->mPlayerCount; i++) {
+        if (!UnkEntryList_hasId(&self->mResults, i) && self->mLayer == fn_8023DE58(i) &&
+            fn_8023E724(i)->y > middleY && fn_8023E724(i)->x < goalX) {
+            f32 x;
+            f32 step;
+            f32 time;
+
+            crossed[i] = TRUE;
+            x = fn_8023E724(i)->x;
+            step = 0.6f * (x - fn_8023E578(i)->x);
+            time = 1.0f;
+            x -= step;
+            while (x < goalX) {
+                time -= 0.6f;
+                x -= step;
+                if (time <= 0.0f) {
+                    break;
+                }
+            }
+            if (time > 1.0f) {
+                time = 1.0f;
+            } else if (time < 0.0f) {
+                time = 0.0f;
+            }
+            times[i] = time;
+            count++;
+        }
+    }
+
+    if (count > 0) {
+        s32 place;
+
+        fn_801F0D20(self, 0x3A);
+        place = fn_80215E98(&self->mResults);
+        while (count > 0) {
+            f32 minTime = lbl_80539D40[0];
+            s32 first = -1;
+
+            for (i = 0; i < self->mPlayerCount; i++) {
+                if (crossed[i] && times[i] <= minTime) {
+                    first = i;
+                    minTime = times[i];
+                }
+            }
+            fn_80215FB8(&self->mResults, first, place, times[first]);
+            fn_80215D8C(&self->mResults, first);
+            if (place == 0 && fn_80215C6C(&self->mResults, first)) {
+                self->unk_0x230 |= 0x2000;
+            }
+            crossed[first] = FALSE;
+            count--;
+            place++;
+        }
+    }
+
+    if (UnkEntryList_isComplete(&self->mResults)) {
+        fn_801ECB08(self, 0xB);
+    } else if (fn_8021606C(&self->mResults)) {
+        for (i = 0; i < self->mPlayerCount; i++) {
+            if (!UnkEntryList_hasId(&self->mResults, i)) {
+                fn_80215D8C(&self->mResults, i);
+            }
+        }
+        fn_801F0D20(self, 0x3B);
+        fn_801ECB08(self, 0xB);
+    }
 }

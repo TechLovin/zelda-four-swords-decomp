@@ -155,17 +155,14 @@ void fn_801BC9DC(UnkActor_801BC9DC* self) {
         f32 offsetX = lbl_8053EC0C;
         f32 offsetY = offsetX;
         s32 layer = self->unk_0x2AC;
-        f32 x;
-        f32 y;
 
         if (layer == 0) {
             const UnkBox* box = getLayerBox(layer);
             offsetX = box->left;
             offsetY = box->top;
         }
-        y = ((self->unk_0x90 >> 8) & 0x3F) * 8;
-        x = ((self->unk_0x90 >> 16) & 0x3F) * 8;
-        Vec2f_set(&self->unk_0x2B0, lbl_8053EC3C + (x + offsetX), lbl_8053EC3C + (y + offsetY));
+        Vec2f_set(&self->unk_0x2B0, getTileCenter((self->unk_0x90 >> 16) & 0x3F, offsetX),
+                  getTileCenter((self->unk_0x90 >> 8) & 0x3F, offsetY));
     }
     self->unk_0x60 = lbl_8053EC08;
     self->unk_0x64 = lbl_8053EC08;

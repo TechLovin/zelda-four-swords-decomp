@@ -107,13 +107,13 @@ s32* fn_801189B0(UnkVector* self, s32* pos, u32 count) {
     }
 
     UnkDeallocator deallocator(self->allocator, data);
-    void** gap = copyForward(self->begin, first, data);
+    s32* gap = (s32*)copyForward(self->begin, first, data);
 
-    copyForward(first, self->end, gap + count);
+    copyForward(first, self->end, (void**)gap + count);
     self->destroyElements(self->begin, self->end);
     deallocator.set(self->begin);
     self->end = data + (count + (self->end - self->begin));
     self->begin = data;
     self->capacity = newCapacity;
-    return (s32*)gap;
+    return gap;
 }

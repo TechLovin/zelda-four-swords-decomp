@@ -129,12 +129,69 @@ struct JAUDynamicSeqDataMgr {
     /* 0x24 */ void* unk_0x24;
 }; // size 0x28
 
-/* The stream manager's table of file entry numbers (vtable lbl_80495594) */
-struct JAUStreamFileTable {
+struct JAUStreamPathTable;
+
+extern "C" {
+extern void* lbl_80491870[]; /* JAIStreamDataMgr's vtable */
+extern void* lbl_804954C8[]; /* JAUStreamPathMgr's vtable */
+extern void* lbl_80495594[]; /* JAUStreamFileTable's vtable */
+
+void* fn_80084478(u32 size);                                     /* operator new[] */
+void fn_8003C794(JAUStreamPathTable* self);                      /* constructor */
+void fn_8003C7A0(JAUStreamPathTable* self, const void* data);    /* init */
+s32 fn_8003C7EC(const JAUStreamPathTable* self);                 /* getNumFiles */
+const char* fn_8003C7F8(const JAUStreamPathTable* self, int index); /* getFilePath */
+s32 fn_8004810C(const char* path);                               /* DVDConvertPathToEntrynum */
+}
+
+/* The paths of the stream files, in a "bsft" resource */
+struct JAUStreamPathTable {
+    JAUStreamPathTable() { fn_8003C794(this); }
+    bool isValid() const { return mData != 0; }
+
+    /* 0x0 */ const void* mData;
+}; // size 0x4
+
+struct JAIStreamDataMgr {
+    JAIStreamDataMgr() { vtbl = lbl_80491870; }
+
     /* 0x0 */ void* vtbl;
+}; // size 0x4
+
+/* Looks the files up by path */
+struct JAUStreamPathMgr : public JAIStreamDataMgr {
+    JAUStreamPathMgr() { vtbl = lbl_804954C8; }
+    bool isValid() const { return mTable.isValid(); }
+
+    /* 0x4 */ JAUStreamPathTable mTable;
+}; // size 0x8
+
+/* The stream manager's table of file entry numbers */
+struct JAUStreamFileTable : public JAIStreamDataMgr {
+    JAUStreamFileTable(const void* data) {
+        vtbl = lbl_80495594;
+        JAUStreamPathTable table;
+        fn_8003C7A0(&table, data);
+        if (!table.isValid()) {
+            mNumFiles = 0;
+            mEntryNums = 0;
+            return;
+        }
+        mNumFiles = fn_8003C7EC(&table);
+        mEntryNums = (s32*)fn_80084478(mNumFiles * sizeof(s32));
+        if (mEntryNums == 0) {
+            mNumFiles = 0;
+            return;
+        }
+        for (u32 i = 0; i < mNumFiles; i++) {
+            mEntryNums[i] = fn_8004810C(fn_8003C7F8(&table, i));
+        }
+    }
+    bool isValid() const { return mNumFiles != 0; }
+
     /* 0x4 */ u32 mNumFiles;
     /* 0x8 */ s32* mEntryNums;
-};
+}; // size 0xC
 
 struct JASBank;
 struct JASHeap;

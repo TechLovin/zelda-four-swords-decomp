@@ -124,3 +124,92 @@ static inline u8 UnkActor_updateUnk268(UnkActor* self) {
     }
     return FALSE;
 }
+
+void fn_800FC4A8(UnkActor* self) {
+    UnkStruct_801F1184* soundObject;
+    f32 strength;
+
+    if (UnkActor_startDeath(self)) {
+        return;
+    }
+    if (self->mHitTimer != 0) {
+        self->mHitTimer--;
+    }
+    if (self->mAnimFrame == 3 || self->mAnimFrame == 6) {
+        self->unk_0x0B0 = 0x10;
+    } else {
+        self->unk_0x0B0 = 4;
+    }
+    if (UnkActor_updateUnk268(self) == TRUE) {
+        fn_801F3D94(self, 1);
+        return;
+    }
+
+    if (self->unk_0x234 > 300) {
+        self->unk_0x2B0 += 4;
+        if (self->unk_0x2B0 > 0x400) {
+            self->unk_0x2B0 = 0x400;
+        }
+        self->unk_0x2A8 += 0.01f;
+        if (self->unk_0x2A8 > 2.0f) {
+            self->unk_0x2A8 = 2.0f;
+        }
+    } else if (self->unk_0x234 < 100) {
+        self->unk_0x2B0 -= 0x10;
+        if (self->unk_0x2B0 < 0x40) {
+            self->unk_0x2B0 = 0x40;
+        }
+        self->unk_0x2A8 -= 0.03f;
+        if (self->unk_0x2A8 < 1.0f) {
+            self->unk_0x2A8 = 1.0f;
+        }
+    }
+    self->unk_0x2AE += self->unk_0x2B0;
+    strength = (self->unk_0x2B0 - 0x40) / lbl_8053C0A0;
+    soundObject = fn_801F1184(self);
+    soundObject->unk_0x48 = strength;
+    fn_801F0E34(self, 0x4002F, 0);
+    self->unk_0x234--;
+    if (self->unk_0x234 <= 0) {
+        self->mState = 2;
+        self->unk_0x234 = lbl_8053C0A4 + (s32)(lbl_8053C078 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+    }
+
+    self->unk_0x260 += 0x200;
+    self->mPos.z = self->unk_0x25C + 5.0f * JMASSin(self->unk_0x260);
+    if (self->unk_0x234 == 350) {
+        self->unk_0x264 = lbl_8053BFA0 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+        switch (self->unk_0x264) {
+            case 0:
+                self->mAnim = 5;
+                break;
+            case 1:
+                self->mAnim = 6;
+                break;
+            case 2:
+                self->mAnim = 4;
+                break;
+            case 3:
+                self->mAnim = 5;
+                break;
+        }
+    }
+    if (self->unk_0x234 <= 300 && self->unk_0x234 > 200) {
+        self->unk_0x23C.x += lbl_8049C5FC[self->unk_0x264].x;
+        self->unk_0x23C.y += lbl_8049C5FC[self->unk_0x264].y;
+    } else if (self->unk_0x234 <= 200 && self->unk_0x234 > 100) {
+        self->unk_0x23C.x -= lbl_8049C5FC[self->unk_0x264].x;
+        self->unk_0x23C.y -= lbl_8049C5FC[self->unk_0x264].y;
+        self->mAngle += 0xB0;
+    } else {
+        self->mAngle += 0xB0;
+    }
+    self->mPos.x = self->unk_0x23C.x + 100.0f * JMASSin(self->mAngle);
+    self->mPos.y = self->unk_0x23C.y + 50.0f * JMASCos(self->mAngle) - 50.0f;
+    fn_801F3D94(self, 1);
+    if (self->unk_0x234 == 580) {
+        self->mAnim = 0;
+    } else if (self->unk_0x234 == 50) {
+        self->mAnim = 1;
+    }
+}

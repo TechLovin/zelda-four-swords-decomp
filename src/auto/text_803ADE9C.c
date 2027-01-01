@@ -55,7 +55,7 @@ struct UnkActor_803ADE9C {
 
 struct UnkStruct_80529DEC {
     /* 0x000 */ u8 unk_0x000[0x170];
-    /* 0x170 */ s32 unk_0x170[8]; // points of each player, in hundreds
+    /* 0x170 */ s32 unk_0x170[4]; // points of each player, in hundreds
 };
 
 struct UnkStruct_8053AAF8;
@@ -72,5 +72,111 @@ s32 fn_80403070(s32 index);
 s32 fn_80403414(s32 index);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 void fn_803ADE9C(UnkActor_803ADE9C* self);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_803ADE9C(UnkActor_803ADE9C* self) {
+    s32 finished = 0;
+
+    self->unk_0x440--;
+    if (self->unk_0x440 == 120) {
+        s32 points[8];
+
+        self->mLastSelected = 0xFF;
+        self->unk_0x448 = 0;
+        self->mFrame = 0;
+        self->mTimer = 0;
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            points[i] = lbl_80529DEC.unk_0x170[i] * 100;
+        }
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            if (self->mShownPoints[i] < points[i]) {
+                self->mShownPoints[i] += 100;
+                if (self->mLastSelected == 0xFF) {
+                    self->mLastSelected = 0;
+                } else {
+                    self->mLastSelected++;
+                }
+                self->unk_0x4AC[self->mLastSelected] = i;
+                self->unk_0x174[i]->func_0x14(0x10004);
+            } else {
+                self->mShownPoints[i] = points[i];
+                finished++;
+            }
+        }
+        if (finished >= self->mPlayerCount) {
+            self->mFinishedCount++;
+            self->unk_0x440 = 1;
+        } else {
+            fn_80458880(lbl_8053AF80, 0x22, -1);
+        }
+    } else if (self->unk_0x440 == 0) {
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            self->unk_0x3C0[i] = 0x3E;
+        }
+        if (self->mFinishedCount != 0) {
+            u8 hasBonus = FALSE;
+
+            self->mLastSelected = 0xFF;
+            self->mFinishedCount = 0;
+            self->unk_0x440 = 150;
+            for (s32 i = 0; i < fn_80138A30(lbl_8053AAF8); i++) {
+                if (fn_80403070(fn_80403414(i)) > 0) {
+                    hasBonus = TRUE;
+                }
+            }
+            if (hasBonus) {
+                self->mState = 0x14;
+            } else if (self->unk_0x450 < 2) {
+                self->mState = 0x16;
+            } else {
+                self->mState = 0x1C;
+            }
+
+            u8 isAllZero = TRUE;
+            for (s32 i = 0; i < self->mPlayerCount; i++) {
+                if (self->mShownPoints[i] != 0) {
+                    isAllZero = FALSE;
+                    break;
+                }
+            }
+            if (isAllZero) {
+                fn_80458880(lbl_8053AF80, 0x2A, -1);
+            }
+        } else {
+            self->unk_0x440 = 150;
+            fn_80458880(lbl_8053AF80, 0x2D, -1);
+        }
+    }
+
+    if (self->mLastSelected != 0xFF) {
+        if (self->unk_0x448 == 0) {
+            self->mTimer++;
+            if (self->mTimer <= 10) {
+                for (s32 i = 0; i < self->mLastSelected + 1; i++) {
+                    self->unk_0x3C0[self->unk_0x4AC[i]] = 0xAF;
+                }
+            } else {
+                self->unk_0x448 = 1;
+                self->mTimer = 0;
+            }
+        } else if (self->unk_0x448 == 1) {
+            s32 time = lbl_804AF948[self->mFrame];
+
+            if (time != -1) {
+                if (self->mTimer >= time) {
+                    self->mFrame++;
+                }
+                self->mTimer++;
+            }
+            for (s32 i = 0; i < self->mLastSelected + 1; i++) {
+                self->unk_0x3C0[self->unk_0x4AC[i]] = lbl_804AF910[self->mFrame] + 0xBD;
+            }
+            if (lbl_804AF948[self->mFrame] == -1) {
+                self->unk_0x448 = 2;
+            }
+        }
+    }
 }
 #pragma cplusplus reset

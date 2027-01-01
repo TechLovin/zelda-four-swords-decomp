@@ -81,9 +81,6 @@ extern f32 lbl_80534C00[]; // atan table
 extern f32 lbl_80539D38[]; // __float_nan
 extern const f32 lbl_8053C9B4; /* 0.0f */
 extern const f32 lbl_8053C9F0; /* 32768.0f / 3.1415927f */
-extern f64 lbl_8053CA08; /* 0.5 */
-extern f64 lbl_8053CA10; /* 3.0 */
-extern f64 lbl_8053CA18; /* 0.0 */
 
 f32 fn_80093340(const f32* table, f32 y, f32 x); // atan2, in radians
 void fn_801EEC98(UnkActor* self, s32 id, u16* angle, s32* direction, f32* distance, s32* player, s32 arg6, s32 arg7);

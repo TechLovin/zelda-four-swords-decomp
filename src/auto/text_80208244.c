@@ -77,13 +77,6 @@ static inline UnkActor_80208244* getActor(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
-static inline UnkActor_80208244* findActor(s32 id) {
-    if (id < 0) {
-        return NULL;
-    }
-    return getActor(id);
-}
-
 /* makes the remaining children move */
 static inline void moveChildren(UnkActor_80208244* self, s32 direction, u8 steps) {
     s32 i;

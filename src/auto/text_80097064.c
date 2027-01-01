@@ -3958,7 +3958,6 @@ extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURando
     fn_800A21B4(self);
     return self;
 }
-#pragma always_inline reset
 #pragma cplusplus reset
 
 s32 fn_800A2194(void) {

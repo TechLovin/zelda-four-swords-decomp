@@ -17,8 +17,7 @@ struct Vec3f {
     }
 
     Vec3f& operator-=(const Vec3f& other) {
-        x -= other.x;
-        y -= other.y;
+        *(__vec2x32float__*)&x = *(__vec2x32float__*)&x - *(const __vec2x32float__*)&other.x;
         z -= other.z;
         return *this;
     }

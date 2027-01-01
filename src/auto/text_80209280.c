@@ -128,9 +128,11 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
 
 static inline void UnkPath_init(UnkPath_80209280* self, s32 side) {
     const UnkRect* area = &fn_802D6A9C()->unk_0xCC;
-    f32 centerY = lbl_8053F930 * (area->top + area->bottom);
-    f32 centerX = lbl_8053F930 * (area->left + area->right);
+    f32 centerX;
+    f32 centerY;
 
+    centerY = lbl_8053F930 * (area->top + area->bottom);
+    centerX = lbl_8053F930 * (area->left + area->right);
     self->unk_0x00 = 0;
     switch (side) {
     case 0:
@@ -188,4 +190,45 @@ static inline void UnkActor_spawnChildren(UnkActor_80209280* self) {
         pos.x += stepX;
         pos.y += stepY;
     }
+}
+
+void fn_80209280(UnkActor_80209280* self) {
+    Vec2f start;
+
+    fn_801D0ED0(self);
+    self->unk_0x2AC = self->unk_0x90 & 3;
+    if (self->unk_0x2AC >= 2 || self->unk_0x2AC < 0) {
+        self->unk_0x2AC = fn_801CD664(2);
+    }
+    self->unk_0x340 = (self->unk_0x90 >> 4) & 3;
+    if (self->unk_0x340 >= 2 || self->unk_0x340 < 0) {
+        self->unk_0x340 = fn_801CD664(2);
+    }
+    self->unk_0x344 = (self->unk_0x90 >> 8) & 1;
+    self->unk_0x348 = self->unk_0x90 >> 27;
+    UnkRect_set(&self->unk_0x60, lbl_8053F928, lbl_8053F928, lbl_8053F92C, lbl_8053F92C);
+    self->unk_0x70.left = self->unk_0x60.left;
+    self->unk_0x70.top = self->unk_0x60.top;
+    self->unk_0x70.right = self->unk_0x60.right;
+    self->unk_0x70.bottom = self->unk_0x60.bottom;
+    UnkRect_set(&self->unk_0x80, lbl_8053F928, lbl_8053F928, lbl_8053F92C, lbl_8053F92C);
+    self->unk_0xB0 = 0;
+    self->unk_0x98 = 2;
+    self->unk_0x230 |= 0x380;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    self->unk_0x194 = 1;
+    self->mState = 0;
+    self->mTimer = 0;
+    self->unk_0x250 = fn_801CD664(1201) + 600;
+    self->unk_0x254 = lbl_8053F918;
+    self->unk_0x258 = lbl_8053F918;
+    UnkPath_init(&self->mPath, self->unk_0x340 != 0);
+    UnkPath_getStart(&self->mPath, &start);
+    self->unk_0x24.x = start.x;
+    if (self->unk_0x344 == 0) {
+        self->unk_0x24.y = start.y;
+    }
+    self->unk_0x24.z = lbl_8053F940;
+    UnkActor_spawnChildren(self);
 }

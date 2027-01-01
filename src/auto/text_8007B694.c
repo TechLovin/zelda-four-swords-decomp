@@ -1439,11 +1439,6 @@ void fn_8007E368(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
     } while (dstOffset < decodedSize);
 }
 
-/* Reads a big-endian word */
-#define READ_U32_BE(ptr, offset)                                                                                       \
-    (((u32)(ptr)[(offset)] << 24) | ((u32)(ptr)[(offset) + 1] << 16) | ((u32)(ptr)[(offset) + 2] << 8) |               \
-     (u32)(ptr)[(offset) + 3])
-
 void fn_8007E50C(u8* src, u8* dst, u32 srcLength, u32 skipCount) {
     s32 copyCount;
     s32 numBytes;

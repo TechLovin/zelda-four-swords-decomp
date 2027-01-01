@@ -2027,6 +2027,73 @@ JSUIosBase* fn_800BA08C(JSUIosBase* self, s16 shouldDelete);
 
 /* J2DDataManage::get(const char*) */
 
+extern "C" J2DTextBoxEx* fn_800B6158(J2DTextBoxEx* self, struct J2DPane* parent, JSURandomInputStream* stream, u32 flags,
+                                     J2DMaterial* materials) {
+    fn_8009DFA0(self);
+    *(void***)self = lbl_8049A1F8;
+    self->mAnmVisibility = 0;
+
+    s32 position = stream->getPosition();
+    J2DScrnBlockHeader header;
+    fn_80086AF8(stream, &header, sizeof(header));
+    self->mKind = header.mTag;
+
+    s32 panePosition = stream->getPosition();
+    J2DScrnBlockHeader paneHeader;
+    fn_80086CC0(stream, &paneHeader, sizeof(paneHeader));
+    fn_80096684((struct J2DPane*)self, parent, stream);
+    fn_80086D7C(stream, panePosition + paneHeader.mSize, 0);
+
+    J2DTextBoxExInfo info;
+    fn_80086AF8(stream, &info, sizeof(info));
+    self->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
+    self->mMaterialIndex = info.mMaterialIndex;
+    self->mMaterial = 0;
+    if (self->mMaterialIndex != 0xFFFF) {
+        self->mMaterial = &materials[self->mMaterialIndex];
+        materials[self->mMaterialIndex].unk_0x04 = (struct J2DPane*)self;
+        self->rewriteAlpha();
+        if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
+            self->mFont = self->mMaterial->mTevBlock->getFont();
+        }
+    }
+    self->mCharSpacing = info.mCharSpacing;
+    self->mLineSpacing = info.mLineSpacing;
+    self->mFontSizeX = info.mFontSizeX;
+    self->mFontSizeY = info.mFontSizeY;
+    self->mBinding = (info.mHBinding << 2) | info.mVBinding;
+    *(JUTColor*)&self->mCharColor = JUTColor(info.mCharColor);
+    *(JUTColor*)&self->mGradientColor = JUTColor(info.mGradientColor);
+    self->setConnectParent(info.mConnectParent != 0);
+
+    u16 bufferSize = 0;
+    if (!(flags & 0x02000000)) {
+        bufferSize = info.mBufferSize;
+        if ((s16)info.mBufferSize == -1) {
+            bufferSize = info.mStringLength + 1;
+        }
+    }
+    self->mStringLength = 0;
+    self->mStringPtr = 0;
+    if (bufferSize != 0) {
+        self->mStringPtr = (char*)fn_80084478(bufferSize);
+    }
+    if (self->mStringPtr != 0) {
+        self->mStringLength = bufferSize;
+        u16 length = bufferSize - 1 < info.mStringLength ? (u16)(bufferSize - 1) : info.mStringLength;
+        fn_80086CC0(stream, self->mStringPtr, length);
+        self->mStringPtr[length] = 0;
+    }
+    stream->skip(info.mStringLength);
+    fn_80086D7C(stream, position + header.mSize, 0);
+
+    self->unk_0x10C[0] = 0.0f;
+    self->unk_0x10C[1] = 0.0f;
+    self->mFontOwned = 0;
+    self->unk_0x140 = 0;
+    return self;
+}
+
 extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
     if (self != 0) {
         *(void***)self = lbl_8049A1F8;

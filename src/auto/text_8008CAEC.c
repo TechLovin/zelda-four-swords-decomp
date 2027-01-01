@@ -74,6 +74,10 @@ static inline bool CRumble_isEnabledPort(int port) {
     return CRumble_isEnabled(lbl_80499470[port]);
 }
 
+static inline u8 CRumble_getStatus(s16 port) {
+    return lbl_8053A934[port];
+}
+
 /* Bit `index` of a rumble pattern, most significant bit first */
 static inline bool getNumBit(u8* data, int index) {
     u8 bit = (0x80 >> (index & 7)) & data[index >> 3];
@@ -640,7 +644,7 @@ void fn_8008DF30(s32 port, u8 stopHard) {
 
 #pragma cplusplus on
 extern "C" void fn_8008DFA0(CRumble* self, s16 port) {
-    if (!CRumble_isEnabled(lbl_80499470[port])) {
+    if (!CRumble_isEnabledPort(port)) {
         self->mFrame = 0;
         self->mLength = 0;
         self->mData = 0;

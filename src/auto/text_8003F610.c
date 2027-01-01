@@ -4119,6 +4119,50 @@ extern void ICFlashInvalidate(void);
 extern void Reset(u32 resetCode);
 extern void DCFlushRange(void* addr, u32 length);
 extern u32 __OSMaskInterrupts(u32 mask);
+
+#define OS_RESET_RESTART 0
+#define OS_RESET_HOTRESET 1
+#define OS_RESET_SHUTDOWN 2
+
+extern u32 bootThisDol_8053A460;
+extern void __OSStopAudioSystem(void);
+extern BOOL __PADDisableRecalibration(BOOL disable);
+extern OSSram* __OSLockSram(void);
+extern BOOL __OSUnlockSram(BOOL commit);
+extern BOOL __OSSyncSram(void);
+extern void LCDisable(void);
+extern void OSCancelThread(OSThread* thread);
+extern void __OSReboot(u32 resetCode, BOOL forceMenu);
+
+static inline BOOL CallResetFunctions(BOOL final) {
+    OSResetFunctionInfo* info;
+    BOOL err = FALSE;
+
+    for (info = ResetFunctionQueue_8053A458.head; info != NULL && !err; info = info->next) {
+        err |= !info->func(final);
+    }
+    err |= !__OSSyncSram();
+    if (err) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
+static inline void KillThreads(void) {
+    OSThread* thread;
+    OSThread* next;
+
+    for (thread = __OSActiveThreadQueue.head; thread != NULL; thread = next) {
+        next = thread->linkActiveNext;
+        switch (thread->state) {
+        case OS_THREAD_STATE_READY:
+        case OS_THREAD_STATE_WAITING:
+            OSCancelThread(thread);
+            break;
+        }
+    }
+}
+
 void fn_80043DA8(s32 resetCode) {
     OSDisableInterrupts();
     ((volatile u16*)0xCC002000)[1] = 0;

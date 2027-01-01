@@ -87,10 +87,6 @@ void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archi
 
 #pragma gen_fsel on
 
-static inline f32 maxf(f32 a, f32 b) {
-    return a >= b ? a : b;
-}
-
 static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;

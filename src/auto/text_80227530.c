@@ -78,23 +78,73 @@ static inline void Rect_Copy(Rect* dst, const Rect* src) {
     dst->bottom = src->bottom;
 }
 
-static inline void Rect_Move(Rect* rect, const f32& x, const f32& y) {
-    rect->left += x;
-    rect->top += y;
-    rect->right += x;
-    rect->bottom += y;
+static inline void Rect_Set(Rect* rect, f32 left, f32 top, f32 right, f32 bottom) {
+    rect->left = left;
+    rect->top = top;
+    rect->right = right;
+    rect->bottom = bottom;
+}
+
+static inline void Rect_Move(Rect* rect, f32 x, f32 y) {
+    Rect_Set(rect, rect->left + x, rect->top + y, rect->right + x, rect->bottom + y);
 }
 
 static inline void Rect_Expand(Rect* rect, f32 size) {
-    rect->left -= size;
-    rect->top -= size;
-    rect->right += size;
-    rect->bottom += size;
+    Rect_Set(rect, rect->left - size, rect->top - size, rect->right + size, rect->bottom + size);
 }
 
 static inline s32 getParamsLayer(const UnkActor* self) {
     s32 layer = (self->mParams >> 24) & 7;
 
     return layer == 0 ? layer : layer + 7;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80227530(UnkActor* self, Rect* rect) {
+    for (s32 i = 0; i < 4; i++) {
+        fn_80226FC8(self, i);
+        Rect_Copy(rect, &self->mRect);
+        Rect_Move(rect, self->mPos.x, self->mPos.y);
+        if (lbl_8053AAF8->unk_0x7E != 0 && !fn_8022C8EC(i) && getParamsLayer(self) != fn_8023DE58(i)) {
+            continue;
+        }
+        if (fn_8023B0F4(i, rect, self->mLayer, lbl_8053FF70, 0)) {
+            if (self->unk_0x234[i] == 1) {
+                continue;
+            }
+            self->unk_0x234[i] = 1;
+            if (fn_802373EC(i) == 1 && fn_8023725C(i) >= 2 && fn_8023513C(i)) {
+                continue;
+            }
+            if (fn_8022F514(i) && fn_8022CAF8(i) != 4) {
+                s32 leader = fn_8022F3DC(i);
+
+                if (fn_802373EC(leader) == 1 && fn_8023725C(leader) >= 2 && fn_8023513C(leader)) {
+                    continue;
+                }
+            }
+            if (fn_802317F0(i, getParamsLayer(self), &self->mPos, &self->unk_0x238, self->mParams & 0x7F) &&
+                self->unk_0x254 == 1) {
+                fn_802A3948(lbl_8053AC98, Vec3f(self->mPos.x - lbl_8053FF70, self->mPos.y - lbl_8053FF70, lbl_8053FF74),
+                            i, self->mLayer, 0xC);
+                fn_802A3948(lbl_8053AC98, Vec3f(lbl_8053FF70 + self->mPos.x, self->mPos.y - lbl_8053FF70, lbl_8053FF74),
+                            i, self->mLayer, 0xC);
+                fn_802A3948(lbl_8053AC98, Vec3f(self->mPos.x - lbl_8053FF70, lbl_8053FF70 + self->mPos.y, lbl_8053FF74),
+                            i, self->mLayer, 0xC);
+                fn_802A3948(lbl_8053AC98, Vec3f(lbl_8053FF70 + self->mPos.x, lbl_8053FF70 + self->mPos.y, lbl_8053FF74),
+                            i, self->mLayer, 0xC);
+                if (self->unk_0x255 == 0) {
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x3E3, 0, -2, 0, 0, 1, lbl_8053FF78);
+                    self->unk_0x255 = 1;
+                }
+            }
+        } else {
+            Rect_Expand(rect, lbl_8053FF78);
+            if (!fn_8023B0F4(i, rect, self->mLayer, lbl_8053FF74, 0)) {
+                self->unk_0x234[i] = 0;
+            }
+        }
+    }
 }
 #pragma cplusplus reset

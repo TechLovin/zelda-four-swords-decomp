@@ -123,37 +123,6 @@ static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[2][3] = 0.0f;
 }
 
-/* sets the 3x3 part to a rotation around x, y, then z, scaled */
-static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scaleX, f32 scaleY, f32 scaleZ) {
-    f32 sinX = lbl_8052EBC0[(u16)x >> 5].sin;
-    f32 cosX = lbl_8052EBC0[(u16)x >> 5].cos;
-    f32 sinY = lbl_8052EBC0[(u16)y >> 5].sin;
-    f32 cosY = lbl_8052EBC0[(u16)y >> 5].cos;
-    f32 sinZ = lbl_8052EBC0[(u16)z >> 5].sin;
-    f32 cosZ = lbl_8052EBC0[(u16)z >> 5].cos;
-    f32 cosXcosZ;
-    f32 sinXsinY;
-    f32 cosXsinZ;
-    f32 sinXsinZ;
-    f32 sinXcosZ;
-
-    sinXsinZ = sinX * sinZ;
-    cosXcosZ = cosX * cosZ;
-    sinXsinY = sinX * sinY;
-    cosXsinZ = cosX * sinZ;
-    sinXcosZ = sinX * cosZ;
-
-    mtx[0][0] = scaleX * (cosY * cosZ);
-    mtx[1][0] = scaleX * (cosY * sinZ);
-    mtx[2][0] = scaleX * -sinY;
-    mtx[0][1] = scaleY * (sinXsinY * cosZ - cosXsinZ);
-    mtx[1][1] = scaleY * (sinXsinY * sinZ + cosXcosZ);
-    mtx[2][1] = scaleY * (sinX * cosY);
-    mtx[0][2] = scaleZ * (cosXcosZ * sinY + sinXsinZ);
-    mtx[1][2] = scaleZ * (cosXsinZ * sinY - sinXcosZ);
-    mtx[2][2] = scaleZ * (cosX * cosY);
-}
-
 /* sets the 3x3 part to a rotation around x, y, then z, scaled; the x and z scales are given together */
 static inline void Mtx_setRotationScaleXZ(Mtx mtx, s16 x, s16 y, s16 z, const UnkVec2& scaleXZ, f32 scaleY) {
     f32 scaleX, scaleZ;

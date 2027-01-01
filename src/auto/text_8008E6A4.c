@@ -303,7 +303,15 @@ VIRetraceCallback fn_8004BA50(VIRetraceCallback callback); /* VISetPreRetraceCal
 VIRetraceCallback fn_8004BA94(VIRetraceCallback callback); /* VISetPostRetraceCallback */
 BOOL fn_80042F1C(OSMessageQueue* queue, OSMessage message, s32 flags); /* OSSendMessage */
 void fn_8005BD44(void);                              /* GXSetDrawDone */
-extern s8 lbl_8053A98C;                              /* sDrawWaiting */
+extern u8 lbl_8053A98C;                              /* sDrawWaiting */
+extern void* lbl_8053A990;                           /* static frameBuffer of preRetraceProc */
+extern s8 lbl_8053A994;                              /* its guard */
+typedef struct JUTDirectPrint JUTDirectPrint;
+extern JUTDirectPrint* lbl_8053A8F8;                 /* JUTDirectPrint::sDirectPrint */
+void fn_80089C70(JUTDirectPrint* self, void* frameBuffer, u16 width, u16 height); /* JUTDirectPrint::changeFrameBuffer */
+void* fn_8004D0B4(void);                             /* VIGetNextFrameBuffer */
+void fn_8005CE08(void* dest, u8 clear);              /* GXCopyDisp */
+void fn_8005BA0C(void);                              /* GXFlush */
 extern JUTVideoVtable lbl_80499510[];                /* JUTVideo vtable */
 extern u32 lbl_8053A984;                             /* JUTVideo::sVideoLastTick */
 extern u32 lbl_8053A988;                             /* JUTVideo::sVideoInterval */

@@ -32,6 +32,7 @@ typedef struct ResTIMG {
     /* 0x08 */ u8 indexTexture;
     /* 0x09 */ u8 colorFormat;
     /* 0x0A */ u16 numColors;
+    /* 0x0C */ u32 paletteOffset;
 } ResTIMG;
 typedef struct JUTPalette JUTPalette;
 typedef struct JUTTexture JUTTexture;

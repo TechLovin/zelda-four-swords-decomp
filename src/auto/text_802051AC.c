@@ -147,7 +147,12 @@ void fn_802051AC(UnkActor* self, s32 arg1) {
         self->unk_0x349--;
     }
 
-    if (isOutsideLayerBox(self)) {
+    // Same check as fn_8020609C
+    bool isOutside = false;
+    if (self->unk_0x094 == 1 && !fn_801CD2F8(self->mLayer) && !getLayerBox(self->mLayer).isInside(self->mPos)) {
+        isOutside = true;
+    }
+    if (isOutside) {
         return;
     }
 

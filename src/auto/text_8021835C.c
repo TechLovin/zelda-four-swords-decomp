@@ -62,24 +62,6 @@ void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 u8 fn_8022BA58(s32 layer, const Vec3f* pos);
 u8 fn_8030C2A8(void* self, const Vec3f* pos);
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
-}
-
-static inline void Vec3f_addX(Vec3f* self, const f32* x) {
-    self->x += *x;
-}
-
-#pragma cplusplus on
-static inline bool isWiderThan(const UnkActor* self, f32 width) {
-    return self->mRight - self->mLeft > width;
-}
-#pragma cplusplus reset
-
 #pragma cplusplus on
 extern "C" void fn_8021835C(UnkActor* self) {
     if (self->unk_0x248 == 1) {

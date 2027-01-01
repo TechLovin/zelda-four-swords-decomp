@@ -12,9 +12,14 @@ struct OSMessageQueue {
 
 struct JASTaskThread;
 
+extern "C" const u32 lbl_80539BD8[2]; /* JASWaveInfo::one (name inferred) */
+
 /* JAudio2's JASWaveInfo */
 struct JASWaveInfo {
-    JASWaveInfo() { mBaseKey = 60; }
+    JASWaveInfo() {
+        mBaseKey = 60;
+        unk_0x24 = lbl_80539BD8;
+    }
 
     /* 0x00 */ u8 mFormat;
     /* 0x01 */ u8 mBaseKey;

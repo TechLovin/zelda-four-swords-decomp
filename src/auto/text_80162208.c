@@ -162,6 +162,8 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_80162208(UnkActor* self) {
     UnkDrawParams params;
     Mtx mtx;
+    f32 rotationY;
+    f32 scale;
 
     UnkDrawParams_init(&params);
     Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
@@ -214,8 +216,10 @@ void fn_80162208(UnkActor* self) {
         params.mPaletteMap.unk_0x14.c.g = 65;
     }
 
-    Mtx_setRotationScale(mtx, lbl_8053D6C0, self->unk_0x290 / lbl_8053D6E4, lbl_8053D6C0, self->unk_0x27C);
-    params.mMtx = &mtx;
+    rotationY = self->unk_0x290 / lbl_8053D6E4;
+    scale = self->unk_0x27C;
+    Mtx_setRotationScale(mtx, lbl_8053D6C0, rotationY, lbl_8053D6C0, scale);
     params.unk_0x2D = 1;
+    params.mMtx = &mtx;
     fn_801618D0(self, &self->mPosition, &params);
 }

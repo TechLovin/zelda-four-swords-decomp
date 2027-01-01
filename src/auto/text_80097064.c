@@ -4607,14 +4607,41 @@ J3DTevStage* fn_800A6650(J3DTevStage* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800A66B8(J3DTevStage* __restrict self, const J3DTevStageInfo* __restrict info) {
-    J2DTevStage_setTevColorAB(self, info->mTevColorA, info->mTevColorB);
-    J2DTevStage_setTevColorCD(self, info->mTevColorC, info->mTevColorD);
-    J2DTevStage_setTevColorOp(self, info->mTevColorOp, info->mTevColorBias, info->mTevColorScale, info->mTevColorClamp,
-                              info->mTevColorReg);
-    J2DTevStage_setTevAlphaABCD(self, info->mTevAlphaA, info->mTevAlphaB, info->mTevAlphaC, info->mTevAlphaD);
-    J2DTevStage_setTevAlphaOp(self, info->mTevAlphaOp, info->mTevAlphaBias, info->mTevAlphaScale, info->mTevAlphaClamp,
-                              info->mTevAlphaReg);
+void fn_800A66B8(void *arg0, void *arg1) {
+    u8 temp_r0;
+    u8 temp_r6;
+    u8 temp_r8;
+
+    M2C_FIELD(arg0, s8 *, 2) = (s8) ((M2C_FIELD(arg1, u8 *, 1) * 0x10) | M2C_FIELD(arg1, u8 *, 2));
+    temp_r6 = M2C_FIELD(arg1, u8 *, 5);
+    M2C_FIELD(arg0, s8 *, 3) = (s8) (((M2C_FIELD(arg1, u8 *, 3) * 0x10) & 0xFF0) | M2C_FIELD(arg1, u8 *, 4));
+    M2C_FIELD(arg0, u8 *, 1) = (u8) ((M2C_FIELD(arg0, u8 *, 1) & 0xFFFFFFFB) | ((temp_r6 * 4) & 0x3FC));
+    if (temp_r6 <= 1U) {
+        M2C_FIELD(arg0, u8 *, 1) = (u8) ((M2C_FIELD(arg0, u8 *, 1) & 0xFFFFFFCF) | ((M2C_FIELD(arg1, u8 *, 7) * 0x10) & 0xFF0));
+        M2C_FIELD(arg0, u8 *, 1) = (u8) ((M2C_FIELD(arg0, u8 *, 1) & 0xFFFFFFFC) | M2C_FIELD(arg1, u8 *, 6));
+    } else {
+        M2C_FIELD(arg0, u8 *, 1) = (u8) ((M2C_FIELD(arg0, u8 *, 1) & ~0x30) | ((temp_r6 << 3) & 0x30));
+        M2C_FIELD(arg0, u8 *, 1) = (u8) ((M2C_FIELD(arg0, u8 *, 1) & 0xFFFFFFFC) | 3);
+    }
+    temp_r8 = M2C_FIELD(arg1, u8 *, 0xC);
+    temp_r0 = M2C_FIELD(arg1, u8 *, 0xE);
+    M2C_FIELD(arg0, u8 *, 1) = (u8) ((M2C_FIELD(arg0, u8 *, 1) & 0xFFFFFFF7) | ((M2C_FIELD(arg1, u8 *, 8) * 8) & 0x7F8));
+    M2C_FIELD(arg0, u8 *, 1) = (u8) (((M2C_FIELD(arg1, u8 *, 9) << 6) & 0x3FC0 & ~0x3F) | (M2C_FIELD(arg0, u8 *, 1) & 0x3F));
+    M2C_FIELD(arg0, u8 *, 6) = (u8) (((M2C_FIELD(arg1, u8 *, 0xA) << 5) & ~0x1F) | (M2C_FIELD(arg0, u8 *, 6) & 0x1F));
+    M2C_FIELD(arg0, u8 *, 6) = (u8) ((M2C_FIELD(arg0, u8 *, 6) & 0xFFFFFFE3) | ((M2C_FIELD(arg1, u8 *, 0xB) * 4) & 0x3FC));
+    M2C_FIELD(arg0, u8 *, 6) = (u8) ((M2C_FIELD(arg0, u8 *, 6) & 0xFFFFFFFC) | ((temp_r8 >> 1U) & 0x7F));
+    M2C_FIELD(arg0, u8 *, 7) = (u8) (((temp_r8 << 7) & 0x7F80 & ~0x7F) | (M2C_FIELD(arg0, u8 *, 7) & 0x7F));
+    M2C_FIELD(arg0, u8 *, 7) = (u8) ((M2C_FIELD(arg0, u8 *, 7) & 0xFFFFFF8F) | ((M2C_FIELD(arg1, u8 *, 0xD) * 0x10) & 0xFF0));
+    M2C_FIELD(arg0, u8 *, 5) = (u8) ((M2C_FIELD(arg0, u8 *, 5) & 0xFFFFFFFB) | ((temp_r0 * 4) & 0x3FC));
+    if (temp_r0 <= 1U) {
+        M2C_FIELD(arg0, u8 *, 5) = (u8) ((M2C_FIELD(arg0, u8 *, 5) & 0xFFFFFFFC) | M2C_FIELD(arg1, u8 *, 0xF));
+        M2C_FIELD(arg0, u8 *, 5) = (u8) ((M2C_FIELD(arg0, u8 *, 5) & 0xFFFFFFCF) | ((M2C_FIELD(arg1, u8 *, 0x10) * 0x10) & 0xFF0));
+    } else {
+        M2C_FIELD(arg0, u8 *, 5) = (u8) ((M2C_FIELD(arg0, u8 *, 5) & ~0x30) | ((temp_r0 << 3) & 0x30));
+        M2C_FIELD(arg0, u8 *, 5) = (u8) ((M2C_FIELD(arg0, u8 *, 5) & 0xFFFFFFFC) | 3);
+    }
+    M2C_FIELD(arg0, u8 *, 5) = (u8) ((M2C_FIELD(arg0, u8 *, 5) & 0xFFFFFFF7) | ((M2C_FIELD(arg1, u8 *, 0x11) * 8) & 0x7F8));
+    M2C_FIELD(arg0, u8 *, 5) = (u8) (((M2C_FIELD(arg1, u8 *, 0x12) << 6) & 0x3FC0 & ~0x3F) | (M2C_FIELD(arg0, u8 *, 5) & 0x3F));
 }
 #pragma cplusplus reset
 

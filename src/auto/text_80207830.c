@@ -28,33 +28,6 @@ extern const u8 lbl_8053F8C8[4]; // countdown by number of players: 2, 30, 30, 3
 s32 fn_80138A30(void* arg0); /* number of players */
 s32 fn_801CD664(s32 max);    /* random integer in [0, max) */
 
-/* Removes value from the first count entries, returns whether it was there */
-static inline u8 removeValue(s32* values, s32 count, s32 value) {
-    u8 found = FALSE;
-    s32 i;
-
-    for (i = 0; i < count; i++) {
-        if (!found) {
-            if (value == values[i]) {
-                found = TRUE;
-            }
-        } else {
-            values[i - 1] = values[i];
-        }
-    }
-    return found;
-}
-
-static inline void setFlag(u8* flag) {
-    *flag = TRUE;
-}
-
-static inline s32 getPlayerCount(void) {
-    void* game = lbl_8053AAF8;
-
-    return fn_80138A30(game);
-}
-
 /* Removes value from the first *count entries */
 static inline void removeFromList(s32* values, s32* count, s32 value) {
     s32* entry = values;

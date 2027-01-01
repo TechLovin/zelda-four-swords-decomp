@@ -3018,6 +3018,28 @@ void fn_800A21B0(void) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800A21B4(J2DWindowEx* self) {
+    self->mMinWidth = 1;
+    self->mMinHeight = 1;
+    if (self->mFrameMaterial[0] != NULL && self->mFrameMaterial[1] != NULL && self->mFrameMaterial[2] != NULL &&
+        self->mFrameMaterial[3] != NULL) {
+        if (self->mFrameMaterial[0]->getTevBlock() != NULL && self->mFrameMaterial[1]->getTevBlock() != NULL &&
+            self->mFrameMaterial[2]->getTevBlock() != NULL && self->mFrameMaterial[3]->getTevBlock() != NULL) {
+            if (self->mFrameMaterial[0]->getTevBlock()->getTexture(0) != NULL &&
+                self->mFrameMaterial[1]->getTevBlock()->getTexture(0) != NULL &&
+                self->mFrameMaterial[2]->getTevBlock()->getTexture(0) != NULL &&
+                self->mFrameMaterial[3]->getTevBlock()->getTexture(0) != NULL) {
+                self->mMinWidth = ((JUTTexture*)self->mFrameMaterial[0]->getTevBlock()->getTexture(0))->getWidth() +
+                                  ((JUTTexture*)self->mFrameMaterial[1]->getTevBlock()->getTexture(0))->getWidth();
+                self->mMinHeight = ((JUTTexture*)self->mFrameMaterial[0]->getTevBlock()->getTexture(0))->getHeight() +
+                                   ((JUTTexture*)self->mFrameMaterial[2]->getTevBlock()->getTexture(0))->getHeight();
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" J2DWindowEx* fn_800A2378(J2DWindowEx* self, s16 flag) {
     if (self != NULL) {
         *(void***)self = lbl_80499A18;

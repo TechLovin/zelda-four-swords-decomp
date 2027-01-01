@@ -2395,27 +2395,29 @@ extern "C" void fn_800B3494(J2DPictureEx* self, const TBox2& box, const TBox2& t
                 color[3].a = self->mColorAlpha * color[3].a / 0xFF;
             }
 
-            f32 width = texBox.getWidth();
-            f32 height = texBox.getHeight();
-            f32 s0 = (box.i.x - texBox.i.x) / width;
-            f32 s1 = 1.0f + (box.f.x - texBox.f.x) / width;
-            f32 t0 = (box.i.y - texBox.i.y) / height;
-            f32 t1 = 1.0f + (box.f.y - texBox.f.y) / height;
-            f32 z = 0.0f;
+            f32 s0 = (box.i.x - texBox.i.x) / texBox.getWidth();
+            f32 s1 = 1.0f + (box.f.x - texBox.f.x) / texBox.getWidth();
+            f32 t0 = (box.i.y - texBox.i.y) / texBox.getHeight();
+            f32 t1 = 1.0f + (box.f.y - texBox.f.y) / texBox.getHeight();
 
             fn_8005ADB4(0, 13, 1, 4, 0);  /* GX_VA_TEX0, GX_TEX_ST, GX_F32 */
             fn_8005ADB4(0, 9, 1, 4, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
             fn_8005C24C(0x80, 0, 4);      /* GX_QUADS */
-            GXPosition3f32(box.i.x, box.i.y, z);
+            f32 x0 = box.i.x;
+            f32 y0 = box.i.y;
+            f32 z = 0.0f;
+            GXPosition3f32(x0, y0, z);
             GXColor1u32(color[0].toUInt32());
             GXTexCoord2f32(s0, t0);
-            GXPosition3f32(box.f.x, box.i.y, z);
+            f32 x1 = box.f.x;
+            GXPosition3f32(x1, y0, z);
             GXColor1u32(color[1].toUInt32());
             GXTexCoord2f32(s1, t0);
-            GXPosition3f32(box.f.x, box.f.y, z);
+            f32 y1 = box.f.y;
+            GXPosition3f32(x1, y1, z);
             GXColor1u32(color[3].toUInt32());
             GXTexCoord2f32(s1, t1);
-            GXPosition3f32(box.i.x, box.f.y, z);
+            GXPosition3f32(x0, y1, z);
             GXColor1u32(color[2].toUInt32());
             GXTexCoord2f32(s0, t1);
             fn_8005ADB4(0, 9, 1, 3, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_S16 */

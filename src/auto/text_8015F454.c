@@ -12,7 +12,7 @@ typedef union PPCWGPipe {
     f32 f32;
 } PPCWGPipe;
 
-static volatile PPCWGPipe GXWGFifo : 0xCC008000;
+volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
 extern const f32 lbl_8053D628; /* 0.0f */
 extern const f32 lbl_8053D638; /* -1.0f */

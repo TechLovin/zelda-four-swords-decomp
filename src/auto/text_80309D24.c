@@ -103,6 +103,13 @@ u32 fn_80309D6C(UnkStruct_8030ABFC* self, s32 port, u32 mask) {
     return self->unk_0x24[port] & mask;
 }
 
+f32 fn_80309D90(UnkStruct_8030ABFC* self, s32 port) {
+    f32 y = getAxisY(self, port);
+    f32 x = getAxisX(self, port);
+
+    return calcSqrt(x * x + y * y);
+}
+
 f32 fn_80309F20(UnkStruct_8030ABFC* self, s32 port) {
     return getAxisY(self, port);
 }

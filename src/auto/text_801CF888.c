@@ -33,7 +33,7 @@ static inline f32 lengthSquared(f32 x, f32 y) {
 }
 
 static inline BOOL isZero(f32 x, f32 y) {
-    return lengthSquared(x, y) <= 32.0f * lbl_80539D44[0];
+    return lengthSquared(x, y) <= FLT_TOLERANCE;
 }
 
 static inline f32 invSqrt(f32 x) {
@@ -46,6 +46,7 @@ static inline f32 invSqrt(f32 x) {
     return lbl_8053EFE4 * guess * (lbl_8053EFE8 - x * (guess * guess));
 }
 
+/* Is the way blocked, on the line itself or on the parallel lines at either side of it? */
 u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
     u8 blocked = fn_801CFA70(self, from, to, layer);
 
@@ -65,7 +66,7 @@ u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
             f32 offsetY;
             f32 lengthSq = lengthSquared(delta.x, delta.y);
 
-            if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
+            if (!(lengthSq <= FLT_TOLERANCE)) {
                 lengthSq = invSqrt(lengthSq);
                 delta.x *= lengthSq;
                 delta.y *= lengthSq;

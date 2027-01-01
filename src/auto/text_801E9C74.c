@@ -112,14 +112,60 @@ static inline void drawActors(const s32* ids, s32 count) {
     }
 }
 
+static inline void drawEntryShadows(const UnkList_801EA75C* list) {
+    s32 i;
+    s32 count = list->count;
+
+    for (i = 0; i < count; i++) {
+        if (list->entries[i].actor != NULL) {
+            fn_801E8080(list->entries[i].actor);
+        }
+    }
+}
+
+static inline void drawEntries(const UnkList_801EA75C* list) {
+    s32 i;
+    s32 count = list->count;
+
+    for (i = 0; i < count; i++) {
+        if (list->entries[i].actor != NULL) {
+            fn_801E801C(list->entries[i].actor);
+        }
+    }
+}
+
+static inline void drawActors(const UnkList_801EA75C* list) {
+    s32 id;
+    s32 i;
+    s32 count = list->mActorIdCount;
+
+    for (i = 0; i < count; i++) {
+        id = list->mActorIds[i];
+        if (id >= 0) {
+            UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+            if (actor != NULL) {
+                fn_801E6DE8(actor);
+            }
+        }
+    }
+}
+
 static inline void drawList(const UnkList_801EA75C* list) {
+    s32 id;
+
     for (s32 i = 0; i < list->count; i++) {
         if (list->entries[i].actor != NULL) {
             fn_801E801C(list->entries[i].actor);
         }
     }
     for (s32 i = 0; i < list->mActorIdCount; i++) {
-        drawActorById(list->mActorIds[i]);
+        id = list->mActorIds[i];
+        if (id >= 0) {
+            UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+            if (actor != NULL) {
+                fn_801E6DE8(actor);
+            }
+        }
     }
 }
 #pragma cplusplus reset
@@ -127,19 +173,19 @@ static inline void drawList(const UnkList_801EA75C* list) {
 #pragma cplusplus on
 extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
     u8 drawBoth = fn_802DCD0C(fn_802D6A9C());
-    u8 drawEntries;
-    bool drawActors;
+    u8 hasEntries;
+    bool hasActors;
 
     if (drawBoth) {
-        drawEntries = (self->mLists[0].count > 0 || self->mLists[1].count > 0) ? true : false;
-        drawActors = (drawEntries || self->mLists[0].mActorIdCount > 0 || self->mLists[1].mActorIdCount > 0) ? true : false;
+        hasEntries = (self->mLists[0].count > 0 || self->mLists[1].count > 0) ? true : false;
+        hasActors = (hasEntries || self->mLists[0].mActorIdCount > 0 || self->mLists[1].mActorIdCount > 0) ? true : false;
     } else {
         UnkList_801EA75C* list = &self->mLists[self->mCurrent];
-        drawEntries = list->count > 0 ? true : false;
-        drawActors = (drawEntries || list->mActorIdCount > 0) ? true : false;
+        hasEntries = list->count > 0 ? true : false;
+        hasActors = (hasEntries || list->mActorIdCount > 0) ? true : false;
     }
 
-    if (drawEntries || drawActors) {
+    if (hasEntries || hasActors) {
         fn_8013B438(lbl_8053AB10);
         fn_8005AD7C();
         fn_8005A464(9, 1);
@@ -162,32 +208,16 @@ extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
         fn_8005F56C(TRUE);
         fn_8005EEB0(2, 0xFF, 0, 7, 0);
 
-        if (drawEntries) {
+        if (hasEntries) {
             if (drawBoth) {
-                s32 i;
-                s32 count = self->mLists[0].count;
-                for (i = 0; i < count; i++) {
-                    if (self->mLists[0].entries[i].actor != NULL) {
-                        fn_801E8080(self->mLists[0].entries[i].actor);
-                    }
-                }
-                count = self->mLists[1].count;
-                for (i = 0; i < count; i++) {
-                    if (self->mLists[1].entries[i].actor != NULL) {
-                        fn_801E8080(self->mLists[1].entries[i].actor);
-                    }
-                }
+                drawEntryShadows(self->mLists[0].entries, self->mLists[0].count);
+                drawEntryShadows(self->mLists[1].entries, self->mLists[1].count);
             } else {
-                UnkList_801EA75C* list = &self->mLists[self->mCurrent];
-                for (s32 i = 0; i < list->count; i++) {
-                    if (list->entries[i].actor != NULL) {
-                        fn_801E8080(list->entries[i].actor);
-                    }
-                }
+                drawListShadows(&self->mLists[self->mCurrent]);
             }
         }
 
-        if (drawActors) {
+        if (hasActors) {
             fn_8005F48C(1, 4, 5, 5);
             fn_8005F56C(FALSE);
             fn_8005EEB0(4, 0, 0, 7, 0);
@@ -195,54 +225,12 @@ extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
             fn_8005DC74(&self->mTexObjs[2], 0);
 
             if (drawBoth) {
-                s32 count = self->mLists[0].count;
-                for (s32 i = 0; i < count; i++) {
-                    if (self->mLists[0].entries[i].actor != NULL) {
-                        fn_801E801C(self->mLists[0].entries[i].actor);
-                    }
-                }
-                count = self->mLists[0].mActorIdCount;
-                for (s32 i = 0; i < count; i++) {
-                    s32 id = self->mLists[0].mActorIds[i];
-                    if (id >= 0) {
-                        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
-                        if (actor != NULL) {
-                            fn_801E6DE8(actor);
-                        }
-                    }
-                }
-                count = self->mLists[1].count;
-                for (s32 i = 0; i < count; i++) {
-                    if (self->mLists[1].entries[i].actor != NULL) {
-                        fn_801E801C(self->mLists[1].entries[i].actor);
-                    }
-                }
-                count = self->mLists[1].mActorIdCount;
-                for (s32 i = 0; i < count; i++) {
-                    s32 id = self->mLists[1].mActorIds[i];
-                    if (id >= 0) {
-                        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
-                        if (actor != NULL) {
-                            fn_801E6DE8(actor);
-                        }
-                    }
-                }
+                drawEntries(self->mLists[0].entries, self->mLists[0].count);
+                drawActors(self->mLists[0].mActorIds, self->mLists[0].mActorIdCount);
+                drawEntries(self->mLists[1].entries, self->mLists[1].count);
+                drawActors(self->mLists[1].mActorIds, self->mLists[1].mActorIdCount);
             } else {
-                UnkList_801EA75C* list = &self->mLists[self->mCurrent];
-                for (s32 i = 0; i < list->count; i++) {
-                    if (list->entries[i].actor != NULL) {
-                        fn_801E801C(list->entries[i].actor);
-                    }
-                }
-                for (s32 i = 0; i < list->mActorIdCount; i++) {
-                    s32 id = list->mActorIds[i];
-                    if (id >= 0) {
-                        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
-                        if (actor != NULL) {
-                            fn_801E6DE8(actor);
-                        }
-                    }
-                }
+                drawList(&self->mLists[self->mCurrent]);
             }
         }
     }

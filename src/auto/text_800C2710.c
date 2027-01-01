@@ -3717,6 +3717,76 @@ void fn_800C3608(J3DFrameCtrl* self, s16 endFrame) {
     self->mFrame = 0.0f;
 }
 
+void fn_800C3BD8(J3DFrameCtrl* self) {
+    self->mState = 0;
+    self->mFrame += self->mRate;
+
+    switch (self->mAttribute) {
+    case 0: /* play once, stop at the end */
+        if (self->mFrame < self->mStart) {
+            self->mFrame = self->mStart;
+            self->mRate = 0.0f;
+            self->mState |= 1;
+        }
+        if (self->mFrame >= self->mEnd) {
+            self->mFrame = self->mEnd - 0.001f;
+            self->mRate = 0.0f;
+            self->mState |= 1;
+        }
+        break;
+    case 1: /* play once, back to the start */
+        if (self->mFrame < self->mStart) {
+            self->mFrame = self->mStart;
+            self->mRate = 0.0f;
+            self->mState |= 1;
+        }
+        if (self->mFrame >= self->mEnd) {
+            self->mFrame = self->mStart;
+            self->mRate = 0.0f;
+            self->mState |= 1;
+        }
+        break;
+    case 2: /* loop */
+        while (self->mFrame < self->mStart) {
+            self->mState |= 2;
+            if (self->mLoop - self->mStart <= 0.0f) {
+                break;
+            }
+            self->mFrame += self->mLoop - self->mStart;
+        }
+        while (self->mFrame >= self->mEnd) {
+            self->mState |= 2;
+            if (self->mEnd - self->mLoop <= 0.0f) {
+                break;
+            }
+            self->mFrame -= self->mEnd - self->mLoop;
+        }
+        break;
+    case 3: /* there and back once */
+        if (self->mFrame >= self->mEnd) {
+            self->mFrame = self->mEnd - (self->mFrame - self->mEnd);
+            self->mRate = -self->mRate;
+        }
+        if (self->mFrame < self->mStart) {
+            self->mFrame = self->mStart - (self->mFrame - self->mStart);
+            self->mRate = 0.0f;
+            self->mState |= 1;
+        }
+        break;
+    case 4: /* there and back, looped */
+        if (self->mFrame >= self->mEnd - 1.0f) {
+            self->mFrame = (self->mEnd - 1.0f) - (self->mFrame - (self->mEnd - 1.0f));
+            self->mRate = -self->mRate;
+        }
+        if (self->mFrame < self->mStart) {
+            self->mFrame = self->mStart - (self->mFrame - self->mStart);
+            self->mRate = -self->mRate;
+            self->mState |= 2;
+        }
+        break;
+    }
+}
+
 void* fn_800C404C(void* self, s16 flag) {
     if (self != NULL) {
         *(void**)self = lbl_8049AA08;

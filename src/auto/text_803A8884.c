@@ -1,3 +1,102 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+const char lbl_804761A0[] = "gb_ch_obj_base_sch.szs";
+const char lbl_804761B8[] = "gb_ch_obj_tr_schE.szs";
+const char lbl_804761D0[] = "cu_cl_obj_base_scl.szs";
+const char lbl_804761E8[] = "player_sch.szs";
+const char lbl_804761F8[] = "gals_sch.szs";
+
+#pragma cplusplus on
+struct JKRHeap;
+struct UnkStruct_80458090;
+
+/* Class, slot and parameter names follow JSystem (inferred) */
+class JKRArchive {
+public:
+    /* 0x08 */ virtual ~JKRArchive();
+    /* 0x0C */ virtual void unmount();
+    /* 0x10 */ virtual bool becomeCurrent(const char* path);
+    /* 0x14 */ virtual void* getResource(const char* path);
+    /* 0x18 */ virtual void* getResource(u32 type, const char* name);
+};
+
+struct UnkStruct_8053AAF8 {
+    /* 0x00 */ u8 unk_0x00[0xA4];
+    /* 0xA4 */ JKRArchive* unk_0xA4;
+};
+
+struct UnkStruct_802F9714 {
+    /* 0x0000 */ u8 unk_0x0000[0x2364];
+    /* 0x2364 */ u8 unk_0x2364;
+};
+
+struct UnkStruct_8053AB10 {
+    /* 0x00 */ u8 unk_0x00[0x20];
+    /* 0x20 */ UnkStruct_802F9714* unk_0x20;
+};
+
+struct UnkStruct_8053AF80 {
+    /* 0x00 */ u8 unk_0x00[0x58];
+    /* 0x58 */ u32 unk_0x58; // sound ID of the current music
+};
+
+struct UnkStruct_80529DEC {
+    /* 0x000 */ u8 unk_0x000[0x8];
+    /* 0x008 */ JKRHeap* unk_0x008;
+    /* 0x00C */ UnkStruct_80458090* unk_0x00C;
+    /* 0x010 */ u8 unk_0x010[0x242 - 0x10];
+    /* 0x242 */ u8 unk_0x242; // object graphics are loaded
+    /* 0x243 */ u8 unk_0x243[0x248 - 0x243];
+    /* 0x248 */ u8 unk_0x248;
+}; // only the start is known
+
+struct UnkStruct_803EE254 {
+    /* 0x000 */ u8 unk_0x000[0x364];
+}; // size 0x364
+
+struct UnkStruct_803FCBC4 {
+    /* 0x000 */ u8 unk_0x000[0x354];
+}; // size 0x354
+
+struct UnkStruct_8053AD98 {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ UnkStruct_803EE254* unk_0x4;
+    /* 0x8 */ UnkStruct_803FCBC4* unk_0x8;
+    /* 0xC */ s32 unk_0xC;
+}; // size 0x10
+
+extern "C" {
+extern u8 lbl_804AF878[]; /* UnkStruct_8053AD98 vtable */
+extern UnkStruct_80529DEC lbl_80529DEC;
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern UnkStruct_8053AB10* lbl_8053AB10;
+extern UnkStruct_8053AD98* lbl_8053AD98;
+extern UnkStruct_8053AF80* lbl_8053AF80; // sound manager
+
+s32 fn_80083A68(JKRHeap* heap); /* JKRHeap::getTotalFreeSize */
+void fn_802F93F4(UnkStruct_802F9714* self, void* src, s32 offset, s32 index, s32 dstOffset, u32 size, u8 rotate);
+void fn_802F9714(UnkStruct_802F9714* self, void* src, s32 offset, s32 index, s32 dstOffset, u32 size);
+void fn_802FF798(UnkStruct_802F9714* self);
+void* fn_803EE254(void* self); /* constructor */
+void* fn_803FCBC4(void* self); /* constructor */
+void fn_80458090(void* self);
+u8 fn_804580DC(UnkStruct_80458090* self, u8 index);
+void fn_80458408(void* self, s32 soundId, u8 enabled);
+void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
+}
+
+class UnkClass_803EE254 : public UnkStruct_803EE254 {
+public:
+    UnkClass_803EE254() { fn_803EE254(this); }
+};
+
+class UnkClass_803FCBC4 : public UnkStruct_803FCBC4 {
+public:
+    UnkClass_803FCBC4() { fn_803FCBC4(this); }
+};
+#pragma cplusplus reset
+

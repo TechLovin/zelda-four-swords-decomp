@@ -66,6 +66,13 @@ struct Vec3f {
     /* 0x8 */ f32 z;
 }; // size 0xC
 
+static inline void Vec3f_setSum(Vec3f* self, const Vec3f& a, const Vec3f& b) {
+    Vec3f sum(a);
+
+    sum.add(b);
+    self->copy(sum);
+}
+
 static inline Vec3f operator+(const Vec3f& a, const Vec3f& b) {
     Vec3f result(a);
 

@@ -30,7 +30,7 @@ typedef struct UnkDrawParams {
     /* 0x1D */ s8 mPriority;
     /* 0x1E */ u8 unk_0x1E;
     /* 0x1F */ u8 unk_0x1F; // scale by the distance to the camera
-    /* 0x20 */ u8 unk_0x20;
+    /* 0x20 */ bool unk_0x20;
     /* 0x21 */ u8 unk_0x21;
     /* 0x22 */ u8 unk_0x22;
     /* 0x23 */ u8 unk_0x23;

@@ -148,6 +148,10 @@ inline void* operator new[](u32 size, JKRHeap* heap, s32 alignment) {
     return fn_80084514(size, heap, alignment);
 }
 
+static inline u8* JASHeap_getEnd(JASHeap* self) {
+    return self->mBase + self->mSize;
+}
+
 /* JASHeap::initRootHeap */
 static inline void initRootHeap(JASHeap* self, u8* base, u32 size) {
     JASCriticalSection lock(self->mMutex);
@@ -200,6 +204,70 @@ JASHeap* fn_80028374(JASHeap* self, void* disposer) {
     fn_80043530(self->mMutex);
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800286DC(JSUTree* tree, JASHeap* heap, JASHeap* next, u8* base, u32 size, bool noTailUpdate);
+extern "C" JASHeap* fn_800287BC(JASHeap* self);
+extern "C" u32 fn_80028848(JASHeap* self);
+extern "C" u32 fn_8002890C(JASHeap* self);
+#pragma use_lmw_stmw on
+extern "C" u32 fn_800283E8(JASHeap* self, JASHeap* mother, u32 size) {
+    JASCriticalSection lock(self->mMutex);
+
+    if (self->mBase != 0) {
+        return FALSE;
+    }
+    if (mother->mBase == 0) {
+        return FALSE;
+    }
+
+    size = (size + 0x1F) & ~0x1F;
+    u32 tailOffset = fn_8002890C(mother);
+    u32 curOffset = fn_80028848(mother);
+    u8* base;
+    if (tailOffset + size <= curOffset) {
+        JASHeap* tail = fn_800287BC(mother);
+        base = mother->mBase + tailOffset;
+        fn_800286DC(&mother->mTree, self, tail, base, size, false);
+        return TRUE;
+    }
+
+    u32 bestSize = -1;
+    u8* bestBase;
+    bool found = false;
+    JASHeap* next = 0;
+    base = mother->mBase;
+    JSUTreeIterator it;
+    for (it = mother->mTree.getFirstChild(); it != 0; ++it) {
+        if (base >= mother->mBase + curOffset) {
+            break;
+        }
+        u32 freeSize = ((JASHeap*)it.getObject())->mBase - base;
+        if (freeSize >= size && freeSize < bestSize) {
+            next = (JASHeap*)it.getObject();
+            bestBase = base;
+            bestSize = freeSize;
+            found = true;
+        }
+        base = ((JASHeap*)it.getObject())->mBase;
+        base += ((JASHeap*)it.getObject())->mSize;
+    }
+    if (base != mother->mBase && base < mother->mBase + curOffset) {
+        u32 freeSize = mother->mBase + mother->mSize - base;
+        if (freeSize >= size && freeSize < bestSize) {
+            bestBase = base;
+            next = 0;
+            found = true;
+        }
+    }
+    if (!found) {
+        return FALSE;
+    }
+    fn_800286DC(&mother->mTree, self, next, bestBase, size, false);
+    return TRUE;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus on
 /* JASHeap::free */

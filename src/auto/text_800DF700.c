@@ -536,7 +536,7 @@ typedef struct J3DJointTree {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0x28];
     /* 0x2C */ f32 (*mInvJointMtx)[3][4];
-    /* 0x30 */ u8 unk_0x30[0x4];
+    /* 0x30 */ u16* mWEvlpImportantMtxIdx; /* name inferred from J3D */
     /* 0x34 */ J3DDrawMtxData mDrawMtxData;
     /* 0x40 */ u8 unk_0x40[0x8];
 } J3DJointTree; /* size = 0x48 */

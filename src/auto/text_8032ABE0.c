@@ -130,15 +130,18 @@ static inline void Box2f_setMoved(Box2f* box, const Box2f* src, f32 x, f32 y) {
     Box2f_move(box, x, y);
 }
 
-static inline void UnkActor_spawnPickup(const UnkActor_8032B0A4* self, s32 player, const Vec3f* pos) {
-    void* manager = fn_801F856C();
+static inline s32 getPickupParams(s32 player) {
     s32 params = player << 26;
-    s32 kind;
 
     params = (player << 24) + params;
-    kind = self->mKind;
     params += 0xA00000;
-    fn_801F9484(manager, 'IMUP', self->mLayer, pos, kind + params, -1, -1);
+    return params;
+}
+
+static inline void UnkActor_spawnPickup(const UnkActor_8032B0A4* self, s32 player, const Vec3f* pos) {
+    void* manager = fn_801F856C();
+
+    fn_801F9484(manager, 'IMUP', self->mLayer, pos, self->mKind + getPickupParams(player), -1, -1);
 }
 
 static inline void UnkActor_setPickedUp(UnkActor_8032B0A4* self, s32 player) {

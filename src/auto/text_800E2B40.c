@@ -664,6 +664,9 @@ s64 fn_80067944(f64 value);       /* runtime f64 to s64 conversion */
 void fn_800E5C54(JFWDisplay* self, s32 x, s32 y, s32 width, s32 height, GXColor color); /* JFWDisplay::clearEfb */
 void fn_800E6314(OSAlarm* alarm, OSContext* context); /* JFWGXAbortAlarmHandler */
 void fn_800E633C(void);           /* diagnoseGpHang */
+void OSReport(const char* msg, ...);
+void fn_80060AC4(u32* xfWaitIn, u32* xfWaitOut, u32* rasBusy, u32* clocks);                   /* GXReadXfRasMetric */
+void fn_8005A144(u8* overhi, u8* underlow, u8* readIdle, u8* cmdIdle, u8* brkpt);             /* GXGetGPStatus */
 
 static inline int getFbWidth(const JUTVideo* video) {
     return video->mRenderMode->fbWidth;
@@ -1423,11 +1426,10 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
 
 #pragma push
 #pragma use_lmw_stmw off
-void fn_800E43B4(J3DMtxBuffer* self) {
+extern "C" void fn_800E43B4(J3DMtxBuffer* self) {
     u16 drawMtxNum = J3DJointTree_getDrawMtxNum(self->mJointTree);
-    u16 i;
 
-    for (i = 0; i < drawMtxNum; i++) {
+    for (u16 i = 0; i < drawMtxNum; i++) {
         if (J3DJointTree_getDrawMtxFlag(self->mJointTree, i) == 0) {
             if (self->mpScaleFlagArr[J3DJointTree_getDrawMtxIndex(self->mJointTree, i)] == 1) {
                 Mtx34_copyTo33(*J3DMtxBuffer_getDrawMtx(self, i), *J3DMtxBuffer_getNrmMtx(self, i));

@@ -94,3 +94,80 @@ void fn_804310BC(void* self);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803CD2DC(UnkStruct_803CE370* self) {
+    if (fn_80309C4C(lbl_8053AD30, 0x1100, 1) != 0) {
+        if (self->unk_0x115 & (u8)(1 << self->unk_0x0A4)) {
+            self->mCursor = 1;
+            self->mMessageId = 0x5E;
+            fn_803832BC(fn_8009F0D0(self->mScreen->search('Tft01')), self->mMessageId, 0, 0, 0);
+            if (self->mMessageId == 0x60 || self->mMessageId == 0x64) {
+                self->mTimer = 90;
+            }
+            fn_803832BC(fn_8009F0D0(self->unk_0x004->search('Tdb01')), 0x65, 0, 0, 0);
+            fn_803BF9C4(self);
+        } else {
+            self->unk_0x0A0 = 0;
+            fn_803C1734(self);
+        }
+        fn_80458880(lbl_8053AF80, 0xB, -1);
+    } else if (fn_80309C4C(lbl_8053AD30, 0x200, 1) != 0) {
+        if (self->unk_0x116 != 0) {
+            fn_804310BC(lbl_8053AEC0);
+            self->unk_0x1A3 = 0;
+        }
+        self->unk_0x1A8 = 2;
+        fn_80458880(lbl_8053AF80, 0xC, -1);
+    } else if (fn_80309A9C(lbl_8053AD30, 4, 1) != 0) {
+        fn_80458880(lbl_8053AF80, 0x26, -1);
+        self->unk_0x0A4++;
+        if (self->unk_0x0A4 >= 3) {
+            self->unk_0x0A4 = 0;
+        }
+        self->unk_0x0DA = 1;
+        self->unk_0x050->unk_0x26 = 30;
+    } else if (fn_80309A9C(lbl_8053AD30, 8, 1) != 0) {
+        fn_80458880(lbl_8053AF80, 0x26, -1);
+        self->unk_0x0A4--;
+        if (self->unk_0x0A4 < 0) {
+            self->unk_0x0A4 = 2;
+        }
+        self->unk_0x0DA = 1;
+        self->unk_0x050->unk_0x26 = 30;
+    }
+
+    if (self->mState == 5) {
+        f32 offset = 0.0f;
+        s32 i;
+
+        if (self->unk_0x0DA != 0) {
+            if (self->unk_0x0DA < 5) {
+                offset = 5.0f * (f32)(self->unk_0x0DA * self->unk_0x0DA) / 25.0f;
+                self->unk_0x0DA++;
+            } else if (self->unk_0x0DA < 10) {
+                offset = 5.0f * (f32)((10 - self->unk_0x0DA) * (10 - self->unk_0x0DA)) / 25.0f;
+                self->unk_0x0DA++;
+            } else {
+                self->unk_0x0DA = 0;
+            }
+        }
+
+        for (i = 0; i < 3; i++) {
+            if (0.0f != offset && i == self->unk_0x0A4) {
+                fn_80402E08(self->unk_0x044[i], 0.0f, offset);
+            } else {
+                fn_80402E08(self->unk_0x044[i], 0.0f, 0.0f);
+            }
+        }
+
+        fn_80402E08(self->unk_0x050, 0.0f,
+                    self->unk_0x044[self->unk_0x0A4]->getGlobalPosY() - self->unk_0x044[0]->getInitPosY());
+        fn_8040245C(self->unk_0x050, 60, 0, self->unk_0x050->mInitAlpha, 1);
+        fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur01'), self->unk_0x050->mInitAlpha);
+        fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur02'), self->unk_0x050->mInitAlpha);
+        fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur03'), self->unk_0x050->mInitAlpha);
+        fn_804023D0(self->unk_0x050, self->mScreen->search('Pfcur04'), self->unk_0x050->mInitAlpha);
+    }
+}
+#pragma cplusplus reset

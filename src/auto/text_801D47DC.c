@@ -9,11 +9,21 @@ typedef struct Vec2f {
     /* 0x4 */ f32 y;
 } Vec2f; // size 0x8
 
-typedef struct Vec3f {
+#pragma cplusplus on
+struct Vec3f {
+    Vec3f() {}
+    Vec3f(f32 newX, f32 newY, f32 newZ) { set(newX, newY, newZ); }
+
+    void set(f32 newX, f32 newY, f32 newZ) {
+        x = newX;
+        y = newY;
+        z = newZ;
+    }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-} Vec3f; // size 0xC
+}; // size 0xC
 
 typedef struct UnkBox {
     /* 0x0 */ f32 left;
@@ -160,17 +170,9 @@ static inline void setUnk28C(UnkStruct_8053AB10_30* self, f32 value) {
 
 void fn_801D47DC(UnkActor* self) {
     Vec3f pos;
-    s32 layer = self->mLayer;
-    UnkScene* scene = fn_802D6A9C();
-    const UnkBox* box;
+    const UnkBox* box = getLayerBox(self->mLayer);
 
-    if (layer < 8) {
-        box = &scene->unk_0xCC;
-    } else {
-        box = &scene->unk_0xDC;
-    }
-    Vec3f_set(&pos, self->mPos.x, self->mPos.y - self->mPos.z, lbl_8053F0C8);
-    pos.y = maxf(lbl_8053F0CC + box->top, pos.y);
+    getScreenPos(self, box, &pos);
 
     switch (self->mState) {
     case 0:
@@ -187,7 +189,6 @@ void fn_801D47DC(UnkActor* self) {
         setUnk28C(lbl_8053AB10->unk_0x30, lbl_8053F0D4);
         requestUnk7F8Pos(lbl_8053AB10->unk_0x24, 4, &pos);
         break;
-    case 24:
     case 25:
         setCameraFocus(lbl_8053AB10->unk_0x24, (Vec2f*)&pos, lbl_8053F0D8);
         lbl_8053AB10->unk_0x20->unk_0x216 = 1;
@@ -196,25 +197,6 @@ void fn_801D47DC(UnkActor* self) {
         requestUnk7F8(lbl_8053AB10->unk_0x24, -1);
         lbl_8053AB10->unk_0x20->unk_0x216 = 1;
         break;
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    case 16:
-    case 17:
-    case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
     default:
         fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
         if (lbl_8053AB10->unk_0x24->unk_0x179 == 0) {

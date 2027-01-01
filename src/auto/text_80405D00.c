@@ -70,15 +70,15 @@ void fn_80405D00(UnkStruct_80405B10* self, int direction) {
          getRow(self) == 5 || getRow(self) == 6) &&
         !(self->unk_0x38C & (1 << (getRow(self) * 4 + 1)))) {
         /* The middle position is not available: skip it */
-        if (self->unk_0x348 == 0) {
-            if (lbl_80543880[getRow(self)] == direction) {
+        if (getPosition(self) == 0) {
+            if (lbl_80543880[self->unk_0x340] == direction) {
                 self->unk_0x348 = 2;
                 self->unk_0x34C = self->unk_0x348;
                 resetChildren(self);
                 fn_80458880(lbl_8053AF80, 0x26, -1);
             }
-        } else if (self->unk_0x348 == 2) {
-            if (lbl_80543888[getRow(self)] == direction) {
+        } else if (getPosition(self) == 2) {
+            if (lbl_80543888[self->unk_0x340] == direction) {
                 self->unk_0x348 = 0;
                 self->unk_0x34C = self->unk_0x348;
                 resetChildren(self);
@@ -86,14 +86,14 @@ void fn_80405D00(UnkStruct_80405B10* self, int direction) {
             }
         }
     } else {
-        if (self->unk_0x348 < count - 1 && direction == lbl_8048C90C[getRow(self)][self->unk_0x348]) {
+        if (getPosition(self) < count - 1 && direction == lbl_8048C90C[getRow(self)][getPosition(self)]) {
             self->unk_0x348++;
             self->unk_0x34C = self->unk_0x348;
             resetChildren(self);
             fn_80458880(lbl_8053AF80, 0x26, -1);
         }
 
-        if (self->unk_0x348 > 0 && direction == lbl_8048C924[getRow(self)][self->unk_0x348 - 1]) {
+        if (getPosition(self) > 0 && direction == lbl_8048C924[getRow(self)][getPosition(self) - 1]) {
             self->unk_0x348--;
             self->unk_0x34C = self->unk_0x348;
             resetChildren(self);

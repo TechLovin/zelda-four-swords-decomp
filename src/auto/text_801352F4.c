@@ -36,7 +36,32 @@ typedef struct UnkStruct_8053AAF8 {
     /* 0xFC */ u8 unk_0xFC;  // frames
     /* 0xFD */ u8 unk_0xFD;
     /* 0xFE */ u8 unk_0xFE;  // timer running
+    /* 0xFF */ u8 unk_0xFF[9];
+    /* 0x108 */ s32 unk_0x108;
+    /* 0x10C */ s32 unk_0x10C;
 } UnkStruct_8053AAF8;
+
+/* JUTGamePad::CRumble */
+typedef struct CRumble {
+    /* 0x00 */ u32 mFrame;
+    /* 0x04 */ u32 mLength;
+    /* 0x08 */ u8* mData;
+    /* 0x0C */ u32 mFrameCount;
+    /* 0x10 */ u32 unk_0x10;
+} CRumble; // size 0x14
+
+typedef struct JUTGamePad {
+    /* 0x00 */ u8 unk_0x00[0x68];
+    /* 0x68 */ CRumble mRumble;
+    /* 0x7C */ s16 mPortNum;
+} JUTGamePad;
+
+typedef struct UnkClass_8037B0B8 {
+    /* 0x0 */ void** mVtable;
+    /* 0x4 */ void* unk_0x4;
+    /* 0x8 */ void* unk_0x8;
+    /* 0xC */ u8 unk_0xC;
+} UnkClass_8037B0B8; // size 0x10
 
 typedef struct UnkStruct_80529DEC {
     /* 0x000 */ u8 unk_0x000[0x118];

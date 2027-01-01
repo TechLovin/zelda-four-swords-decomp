@@ -113,49 +113,6 @@ static inline s32 getLeader(s32 player) {
     return player;
 }
 
-/* moves count values to order, picking them at random */
-static inline void pickValues(s32* order, s32* values, s32 count) {
-    if (count > 1) {
-        s32 remaining = count;
-
-        for (int i = 0; i < count; i++, remaining--) {
-            s32 index = fn_801CD664(remaining);
-
-            *order++ = values[index];
-            for (; index < remaining - 1; index++) {
-                values[index] = values[index + 1];
-            }
-        }
-    }
-}
-
-/* puts the numbers from 0 to count - 1 in a random order */
-static inline void shuffle(s32* order, s32 count) {
-    s32 values[4];
-    int i;
-
-    for (i = 0; i < 4; i++) {
-        order[i] = i;
-        values[i] = i;
-    }
-    if (count < 2) {
-        return;
-    }
-    if (count > 1) {
-        s32 remaining = count;
-
-        for (i = 0; i < count; i++) {
-            s32 index = fn_801CD664(remaining);
-
-            *order++ = values[index];
-            for (; index < remaining - 1; index++) {
-                values[index] = values[index + 1];
-            }
-            remaining--;
-        }
-    }
-}
-
 /* puts the numbers from 0 to count - 1 in a random order */
 static inline void shuffleOrder(s32 count, s32* order) {
     s32 values[4];
@@ -269,18 +226,33 @@ void fn_801ECB08(UnkActor* self, u32 state) {
         case 6:
             fadeOut();
             break;
-        case 7:
+        case 7: {
+            Vec3f pos;
+            s32 order[4];
+            int i;
+            const UnkBox* box;
+
             setSwitch(self->mSwitchId, TRUE);
-            for (int i = 0; i < self->mPlayerCount; i++) {
+            for (i = 0; i < self->mPlayerCount; i++) {
                 if (fn_80236B50(i)) {
                     fn_8023764C(i, 4);
                 }
             }
             fn_8022B064();
-            UnkActor_startRace(self);
+
+            box = getLayerBox(self->mLayer);
+            shuffleOrder(self->mPlayerCount, order);
+            for (i = 0; i < 4; i++) {
+                pos.y = 16.0f * (3.5f + order[getLeader(i)]) + box->top;
+                pos.x = 72.0f + box->left;
+                pos.z = 0.0f;
+                fn_80230498(i, &pos, 0x356, 0xFF, -0x80, -0x80, 1);
+                fn_80230BF4(i, 0);
+            }
             self->mDirection = 2;
             fn_802160F4(&self->mResults);
             break;
+        }
         case 9:
             fn_801ED968(&self->mTimer);
             break;

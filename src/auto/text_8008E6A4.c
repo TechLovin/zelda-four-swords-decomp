@@ -641,6 +641,33 @@ void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op);           /* G
 void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac);          /* GXSetVtxAttrFmt */
 void fn_8005AD7C(void);                                                     /* GXClearVtxDesc */
 void fn_8005A464(s32 attr, s32 type);                                       /* GXSetVtxDesc */
+void fn_8005C24C(s32 type, s32 fmt, u16 count);                             /* GXBegin */
+
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    s16 s16;
+    f32 f32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+
+static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
+}
+
+static inline void GXColor1u32(u32 color) {
+    GXWGFifo.u32 = color;
+}
+
+static inline void GXTexCoord2u16(u16 s, u16 t) {
+    GXWGFifo.u16 = s;
+    GXWGFifo.u16 = t;
+}
+
 void* memcpy(void* dst, const void* src, u32 n);
 
 s32 fn_80086AF8(void* stream, void* buffer, s32 length);

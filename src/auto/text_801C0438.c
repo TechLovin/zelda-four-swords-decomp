@@ -53,3 +53,65 @@ BOOL fn_801D22A0(AnimPlayer* anim, s32 index, s32 mode);
 void fn_801D22DC(AnimPlayer* anim, s32 index, s32 mode, s32 arg3);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 Vec2f* fn_8023E724(s32 player); /* the player's position */
+
+void fn_801C0438(UnkActor* self, s32 state) {
+    Vec2f* playerPos;
+
+    switch (state) {
+        case 0:
+            self->unk_0x250 = fn_801CD664(55) + 6;
+            self->unk_0x2A8 = -1;
+            fn_801D22DC((AnimPlayer*)self->anim, 0, 0, 0);
+            break;
+        case 1:
+            fn_801D22A0((AnimPlayer*)self->anim, 1, 2);
+            if (self->mState != 6) {
+                fn_801F0E34(self, 0x400AA, 0);
+            }
+            break;
+        case 2:
+            if (self->mFlags & 0x4000) {
+                self->unk_0x250 = fn_801CD664(421) + 180;
+            } else {
+                self->unk_0x250 = fn_801CD664(181) + 120;
+            }
+            fn_801D22A0((AnimPlayer*)self->anim, 1, 2);
+            self->mTargetPos.x = self->mPos.x;
+            self->mTargetPos.y = self->mPos.y;
+            if (self->unk_0x2A8 >= 0) {
+                playerPos = fn_8023E724(self->unk_0x2A8);
+                self->unk_0x2C0.x = playerPos->x;
+                self->unk_0x2C0.y = playerPos->y;
+            } else {
+                self->unk_0x2C0.x = self->unk_0x24.x;
+                self->unk_0x2C0.y = self->unk_0x24.y;
+            }
+            break;
+        case 3:
+            fn_801D22A0((AnimPlayer*)self->anim, 1, 2);
+            self->unk_0x258 = lbl_8053ED34;
+            self->mSpeed = lbl_8053ED34;
+            break;
+        case 4:
+            fn_801D22A0((AnimPlayer*)self->anim, 1, 2);
+            self->unk_0x258 = lbl_8053ED68;
+            self->mAngle = fn_801D0280(self, self->unk_0x2A8);
+            break;
+        case 5:
+            fn_801D22A0((AnimPlayer*)self->anim, 1, 2);
+            self->mTargetPos.x = self->mPos.x;
+            self->mTargetPos.y = self->mPos.y;
+            playerPos = fn_8023E724(self->unk_0x2A8);
+            self->unk_0x2C0.x = playerPos->x;
+            self->unk_0x2C0.y = playerPos->y;
+            self->unk_0x2C8.x = self->mVelocity.x;
+            self->unk_0x2C8.y = self->mVelocity.y;
+            break;
+        case 6:
+            self->unk_0x2A8 = -1;
+            fn_801D22A0((AnimPlayer*)self->anim, 1, 2);
+            break;
+    }
+    self->unk_0x24C = 0;
+    self->mState = state;
+}

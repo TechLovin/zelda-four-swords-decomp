@@ -85,7 +85,7 @@ extern "C" void fn_803DF810(UnkStruct_8053ADD0* self) {
         if (self->unk_0x68 != 2 || fn_802B1DCC(lbl_8053ACA8)) {
             fn_80427D94(self->mMoviePlayer);
             self->mMovieState = 0;
-        } else if (self->mMoviePlayer->unk_vt_0x10() == NULL || !playing) {
+        } else if (self->mMoviePlayer->unk_0x10(self->mMoviePlayer) == NULL || !playing) {
             fn_80427D94(self->mMoviePlayer);
             if (fn_80427DB4(self->mMoviePlayer, self->unk_0x9E)) {
                 self->unk_0xA1 = 0;

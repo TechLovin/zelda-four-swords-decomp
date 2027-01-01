@@ -353,7 +353,7 @@ void fn_8002585C(JAISound* self) {
 
 bool fn_800258A8(JAISound* self) {
     self->mStatus.mCalculated = 1;
-    if (self->isStopping() && self->vtbl->tryDie(self)) {
+    if (self->isStopping()) {
         return false;
     }
 

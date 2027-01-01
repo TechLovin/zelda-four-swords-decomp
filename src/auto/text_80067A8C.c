@@ -293,9 +293,9 @@ public:
     /* 0x1A, size, 24-bit tag code, data */
     void processTag() {
         const u8* tagText = (const u8*)mCurrent;
-        u32 size = tagText[1];
-        u32 tag;
         const void* data;
+        u32 tag;
+        u32 size = tagText[1];
 
         mCurrent = (const char*)tagText + size;
         tag = toTagCode(tagText[2], tagText[3], tagText[4]);

@@ -192,9 +192,9 @@ void fn_80174B44(UnkActor* self) {
     kind = (u8)self->mParams;
     if (kind != 7 && kind != 8 && kind != 6) {
         s32 parentLayer;
+        s32 id;
         s32 layer;
         s32 type;
-        s32 id;
 
         if (kind != 2 && kind != 3 && self->unk_0x23C == 0 && lbl_8053AAF8->unk_0x7F == 1) {
             fn_80458FF0(lbl_8053AF80, 0x01000021, 0, 0);

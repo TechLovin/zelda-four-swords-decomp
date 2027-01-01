@@ -1011,7 +1011,7 @@ typedef struct J3DIndInitData {
     /* 0x004 */ J3DIndTexOrderInfo mIndTexOrderInfo[4];
     /* 0x014 */ J3DIndTexMtxInfo mIndTexMtxInfo[3];
     /* 0x068 */ J3DIndTexCoordScaleInfo mIndTexCoordScaleInfo[4];
-    /* 0x078 */ u8 unk_0x78[0xC0];
+    /* 0x078 */ J3DIndTevStageInfo mIndTevStageInfo[16];
 } J3DIndInitData; /* size = 0x138 */
 
 typedef struct J3DIndBlockFull {

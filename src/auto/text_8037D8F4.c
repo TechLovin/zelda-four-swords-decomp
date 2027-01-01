@@ -75,6 +75,7 @@ struct UnkActor {
     /* 0x238 */ s32 mBounces; // left
 };
 
+extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_80543090; /* 0.0f */
@@ -88,10 +89,11 @@ void fn_80230EB8(s32 index, s32 arg1);
 u8 fn_80236B50(s32 index);
 void fn_80237524(s32 index, s32 arg1);
 s32 fn_802375B0(s32 index);
-s32 fn_8023AF14(const Box2f* box, s32 layer, f32 arg2, u8 arg3);            /* player in the box, or -1 */
+s32 fn_8023AF14(const Box2f* box, s32 layer, f32 arg2, u8 arg3);          /* player in the box, or -1 */
 s32 fn_8023B8E4(const Box2f* box, s32 layer, const Vec2f* pos, s32 arg3); /* player in the box, or -1 */
 UnkScene* fn_802D6A9C(void);
 u8 fn_8030C210(void* self, const Vec3f* pos);
+}
 
 static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->x = x;

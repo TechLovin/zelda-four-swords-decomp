@@ -118,11 +118,6 @@ static inline f32 lengthSquared(f32 x, f32 y) {
     return x * x + y * y;
 }
 
-static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
-    self->x = x;
-    self->y = y;
-}
-
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 

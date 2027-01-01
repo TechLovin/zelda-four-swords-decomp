@@ -5600,14 +5600,6 @@ void fn_8005FDF4(const Mtx mtx, u32 id);                                        
 void fn_8005FE94(u32 id);                                                          /* GXSetCurrentMtx */
 }
 
-/* J2DTextBoxEx::getFont */
-static inline JUTFont* J2DTextBoxEx_getFont(const J2DTextBoxEx* self) {
-    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
-        return self->mMaterial->mTevBlock->getFont();
-    }
-    return 0;
-}
-
 extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
     if (self != 0) {
         *(void***)self = lbl_8049A1F8;

@@ -131,19 +131,20 @@ static inline void setVec2f(Vec2f* vec, f32 x, f32 y) {
     vec->y = y;
 }
 
-static inline void setVec3i(s32* vec, s32 x, s32 y, s32 z) {
-    vec[0] = x;
-    vec[1] = y;
-    vec[2] = z;
+static inline void clearCounters(s32* counters) {
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        counters[i] = 0;
+    }
 }
 
 static inline void zeroVec3f(Vec3f* vec) {
     vec->x = vec->y = vec->z = lbl_8053D378;
 }
 
-void fn_80157FB0(UnkActor* self) {
-    s32 i;
-
+#pragma cplusplus on
+extern "C" void fn_80157FB0(UnkActor* self) {
     setVec2f(&self->unk_0x60, lbl_8053D390, lbl_8053D388);
     setVec2f(&self->unk_0x68, lbl_8053D394, lbl_8053D38C);
     setVec2f(&self->unk_0x80, lbl_8053D410, lbl_8053D410);
@@ -177,10 +178,10 @@ void fn_80157FB0(UnkActor* self) {
     self->unk_0x108 = lbl_8049FDC8[self->mType][0];
     self->unk_0x274 = 0;
     self->unk_0x278 = 0;
-    self->unk_0x298 = 1.0f;
-    self->unk_0x2AC.x = self->unk_0x2AC.y = self->unk_0x2AC.z = 0.0f;
-    self->unk_0x3C.x = self->unk_0x3C.y = self->unk_0x3C.z = 0.0f;
-    self->mDirection = (s32)(4.0f * (bitsToFloat((UnkStruct_8053AAF8_getRandom(lbl_8053AAF8) >> 9) | 0x3F800000) - 1.0f)) & 3;
+    self->unk_0x298 = lbl_8053D37C;
+    zeroVec3f(&self->unk_0x2AC);
+    zeroVec3f(&self->unk_0x3C);
+    self->mDirection = (s32)(lbl_8053D418 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) & 3;
     self->unk_0x2A8 = 0;
     self->unk_0x238 = 8;
     self->unk_0x284 = -1;
@@ -196,7 +197,7 @@ void fn_80157FB0(UnkActor* self) {
     self->unk_0x290 = 0;
     if (self->mType == 2 && lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 3) {
         self->unk_0x108 = 1;
-        for (i = 0; i < 6; i++) {
+        for (s32 i = 0; i < 6; i++) {
             if ((s32)(lbl_8053D3F4 * self->mPos.x) == lbl_8049FFD8[i].x &&
                 (s32)(lbl_8053D3F4 * self->mPos.y) == lbl_8049FFD8[i].y) {
                 self->unk_0x290 = i;
@@ -239,3 +240,4 @@ void fn_80157FB0(UnkActor* self) {
         self->mState = 14;
     }
 }
+#pragma cplusplus reset

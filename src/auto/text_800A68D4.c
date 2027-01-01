@@ -240,7 +240,6 @@ typedef struct J2DMaterial {
 
     u32 getTexGenNum() const { return mTexGenNum; }
     J2DTevBlock* getTevBlock() const { return mTevBlock; }
-    J2DGXColorS10 getTevColor(u32 index) const { return *mTevBlock->getTevColor(index); }
 
     /* 0x04 */ u32 unk_0x04;
     /* 0x08 */ u32 mMaterialMode;
@@ -3988,7 +3987,7 @@ void* fn_800B18F4(const void* base, u32 offset);
 void* fn_800B190C(const void* base, u32 offset);
 void* fn_800B1924(const void* base, u32 offset);
 void* fn_800B193C(const void* base, u32 offset);
-J2DMaterialFactory* fn_800B014C(J2DMaterialFactory* self, const J2DMaterialBlock* block) {
+J2DMaterialFactory* fn_800B014C(J2DMaterialFactory* __restrict self, const J2DMaterialBlock* __restrict block) {
     self->mMaterialNum = block->mMaterialNum;
     self->mpMaterialInitData = fn_800B193C(block, block->mMaterialInitDataOffset);
     self->mpMaterialID = fn_800A64FC(block, block->mMaterialIDOffset);
@@ -4807,6 +4806,39 @@ extern "C" bool fn_800B4CA8(J2DPictureEx* self, JUTColor white) {
     return self->setBlackWhite(black, white);
 }
 
+#pragma cplusplus on
+#pragma auto_inline off
+extern "C" bool fn_800B5184(const J2DPictureEx* self, JUTColor* black, JUTColor* white) {
+    if (self->mMaterial == 0) {
+        return false;
+    }
+    if (self->mMaterial->getTevBlock() == 0) {
+        return false;
+    }
+
+    u8 texGenNum = self->mMaterial->getTexGenNum();
+    u8 tevStageNum = self->mMaterial->getTevBlock()->getTevStageNum();
+    bool isBlackWhite;
+    if (texGenNum == 1) {
+        isBlackWhite = tevStageNum != 1;
+    } else {
+        isBlackWhite = tevStageNum != texGenNum + 1;
+    }
+
+    *black = JUTColor(0);
+    *white = JUTColor(0xFFFFFFFF);
+    if (isBlackWhite) {
+        J2DGXColorS10 color0 = *self->mMaterial->getTevBlock()->getTevColor(0);
+        J2DGXColorS10 color1 = *self->mMaterial->getTevBlock()->getTevColor(1);
+
+        *black = JUTColor((color0.g & 0xFF) << 16 | color0.r << 24 | (color0.b & 0xFF) << 8 | (color0.a & 0xFF));
+        *white = JUTColor((color1.g & 0xFF) << 16 | color1.r << 24 | (color1.b & 0xFF) << 8 | (color1.a & 0xFF));
+    }
+    return true;
+}
+#pragma auto_inline reset
+#pragma cplusplus reset
+
 /* J2DPictureEx::isSetBlackWhite */
 extern "C" bool fn_800B5348(const J2DPictureEx* self, JUTColor black, JUTColor white) {
     if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
@@ -5266,8 +5298,8 @@ extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* black, JUTColor*
     *black = JUTColor(0);
     *white = JUTColor(0xFFFFFFFF);
     if (isBlackWhite) {
-        J2DGXColorS10 color0 = self->mMaterial->getTevColor(0);
-        J2DGXColorS10 color1 = self->mMaterial->getTevColor(1);
+        J2DGXColorS10 color0 = *self->mMaterial->getTevBlock()->getTevColor(0);
+        J2DGXColorS10 color1 = *self->mMaterial->getTevBlock()->getTevColor(1);
 
         *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
         *white = JUTColor(color1.r, color1.g, color1.b, color1.a);

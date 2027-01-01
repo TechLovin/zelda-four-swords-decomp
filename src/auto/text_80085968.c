@@ -2682,7 +2682,7 @@ void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code) {
             s32 cbPrev = (data & 0x80000000) ? self->mCharColorCb4 : 0x20;
             s32 cbNext = (data & 0x20000000) ? self->mCharColorCb4 : 0x20;
             s32 luma = (data & 0x40000000) ? self->mCharColorY : 0;
-            u16 value = luma | (cbPrev + (cb + cbNext));
+            u16 value = luma | (cb + cbPrev + cbNext);
             s32 cr;
             s32 crPrev;
             s32 crNext;
@@ -2696,7 +2696,7 @@ void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code) {
             crPrev = (data & 0x40000000) ? self->mCharColorCr4 : 0x20;
             crNext = (data & 0x10000000) ? self->mCharColorCr4 : 0x20;
             luma = (data & 0x20000000) ? self->mCharColorY : 0;
-            value = luma | (crPrev + (cr + crNext));
+            value = luma | (cr + crPrev + crNext);
             pixel[1] = value;
             if (scaleY > 1) {
                 pixel[self->mStride + 1] = value;
@@ -3019,6 +3019,7 @@ void fn_8008A50C(JUTException* self, OSContext* context) {
 }
 
 /* JUTException::showStack */
+#pragma dont_inline on
 void fn_8008AC7C(JUTException* self) {
     u32 i;
     u32* stackPointer;
@@ -3041,7 +3042,7 @@ void fn_8008AC7C(JUTException* self) {
         stackPointer = (u32*)stackPointer[0];
     }
 }
-
+#pragma dont_inline reset
 void fn_8008AD78(JUTException* self, u16 error, OSContext* context, u32 dsisr, u32 dar) {
     if (lbl_8053A914 == NULL) {
         return;

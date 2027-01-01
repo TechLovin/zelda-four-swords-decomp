@@ -18,6 +18,8 @@ public:
     /* 0x20 */ virtual void unkVirtual_0x20();
     /* 0x24 */ virtual void setAlpha(u8 alpha);
 
+    u8 getAlpha() const { return mAlpha; }
+
     /* 0x04 */ u8 unk_0x04[0xB2 - 0x4];
     /* 0xB2 */ u8 mAlpha;
 };
@@ -62,5 +64,60 @@ static inline f32 getSquaredRatio(s32 frame, s32 duration) {
 
 static inline f32 lerp(f32 start, f32 end, f32 ratio) {
     return ratio * (end - start) + start;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80395480(UnkStruct_80395480* self, J2DPane* pane) {
+    s32 frame0 = lbl_8050DB0C.unk_0x286;
+    s32 frame1 = frame0 + lbl_8050DB0C.unk_0x288;
+    s32 frame2 = frame1 + lbl_8050DB0C.unk_0x28A;
+    s32 frame3 = frame2 + lbl_8050DB0C.unk_0x28C;
+    s32 frame4 = frame3 + lbl_8050DB0C.unk_0x28E;
+
+    self->mTimer++;
+
+    if (pane->mAlpha < self->mAlpha) {
+        if (self->mTimer == 10) {
+            self->mTimer = 0;
+            pane->setAlpha(self->mAlpha);
+        } else {
+            u8 alpha = self->mAlpha;
+            f32 ratio = self->mTimer / lbl_80543230;
+            pane->setAlpha(alpha * ratio);
+        }
+    } else {
+        f32 scaleX;
+        f32 scaleY;
+
+        if (self->mTimer <= frame0) {
+            scaleY = scaleX = lbl_8054321C;
+        } else if (self->mTimer <= frame1) {
+            f32 ratio = getSquaredRatio(self->mTimer - frame0, frame1 - frame0);
+            scaleX = ratio * (lbl_80475DA0[1] - lbl_80475DA0[0]) + lbl_80475DA0[0];
+            scaleY = ratio * (lbl_80475DB4[1] - lbl_80475DB4[0]) + lbl_80475DB4[0];
+        } else if (self->mTimer <= frame2) {
+            f32 ratio = getSquaredRatio(self->mTimer - frame1, frame2 - frame1);
+            scaleX = ratio * (lbl_80475DA0[2] - lbl_80475DA0[1]) + lbl_80475DA0[1];
+            scaleY = ratio * (lbl_80475DB4[2] - lbl_80475DB4[1]) + lbl_80475DB4[1];
+        } else if (self->mTimer <= frame3) {
+            f32 ratio = getSquaredRatio(self->mTimer - frame2, frame3 - frame2);
+            scaleX = ratio * (lbl_80475DA0[3] - lbl_80475DA0[2]) + lbl_80475DA0[2];
+            scaleY = ratio * (lbl_80475DB4[3] - lbl_80475DB4[2]) + lbl_80475DB4[2];
+        } else if (self->mTimer <= frame4) {
+            f32 ratio = getSquaredRatio(self->mTimer - frame3, frame4 - frame3);
+            scaleX = ratio * (lbl_80475DA0[4] - lbl_80475DA0[3]) + lbl_80475DA0[3];
+            scaleY = ratio * (lbl_80475DB4[4] - lbl_80475DB4[3]) + lbl_80475DB4[3];
+        } else {
+            scaleY = scaleX = lbl_8054321C;
+            self->mTimer = 0;
+        }
+
+        f32 width = scaleX * self->mWidth;
+        f32 height = scaleY * self->mHeight;
+        pane->resize(width, height);
+        pane->move(self->mPosX + self->mWidth * lbl_805431E4 - width * lbl_805431E4,
+                   self->mPosY + self->mHeight - height);
+    }
 }
 #pragma cplusplus reset

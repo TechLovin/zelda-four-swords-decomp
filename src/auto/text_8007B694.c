@@ -693,20 +693,30 @@ JKRArchive* fn_8007BD24(JKRArchive* self, s16 shouldDelete) {
     return self;
 }
 
-/* JKRArchive::isSameName */
 #pragma cplusplus on
+/* JKRArchive::CArcName's constructor */
+extern "C" JKRArcName* fn_8007C0EC(JKRArcName* self, const char** name, char endChar) {
+    *name = fn_8007C78C(self, *name, endChar);
+    return self;
+}
+
+/* JKRArchive::CArcName::getString */
+extern "C" const char* fn_8007C130(const JKRArcName* self) {
+    return self->mString;
+}
+
+/* JKRArchive::CArcName::getHash */
+extern "C" u16 fn_8007C138(const JKRArcName* self) {
+    return self->mHash;
+}
+
+/* JKRArchive::isSameName */
 extern "C" bool fn_8007BD84(const JKRArchive* self, JKRArcName* name, u32 nameOffset, u16 nameHash) {
     if (name->mHash != nameHash) {
         return false;
     }
     return fn_8006D828(self->mStringTable + nameOffset, name->mString) == 0;
 }
-
-extern "C" JKRArcName* fn_8007C0EC(JKRArcName* self, const char** name, char endChar) {
-    *name = fn_8007C78C(self, *name, endChar);
-    return self;
-}
-
 #pragma cplusplus reset
 
 /* JKRArchive::findResType */
@@ -721,14 +731,6 @@ static inline SDIDirEntry* JKRArchive_findResType(JKRArchive* self, u32 type) {
         node++;
     }
     return NULL;
-}
-
-s32 fn_8007C130(s32 arg0) {
-    return arg0 + 4;
-}
-
-u16 fn_8007C138(u16 *arg0) {
-    return *arg0;
 }
 
 #pragma cplusplus on
@@ -753,6 +755,31 @@ extern "C" SDIFileEntry* fn_8007C140(JKRArchive* self, u32 type, const char* nam
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" SDIFileEntry* fn_8007C234(JKRArchive* self, const char* path, u32 directoryId) {
+    if (path != 0) {
+        JKRArcName arcName;
+        fn_8007C0EC(&arcName, &path, '/');
+        SDIDirEntry* dirEntry = &self->mNodes[directoryId];
+        SDIFileEntry* fileEntry = &self->mFiles[dirEntry->firstFileIndex];
+
+        for (int i = 0; i < dirEntry->numEntries; fileEntry++, i++) {
+            if (fn_8007BD84(self, &arcName, fileEntry->typeFlagsAndNameOffset & 0xFFFFFF, fileEntry->hash)) {
+                if ((fileEntry->typeFlagsAndNameOffset >> 24) & 2) {
+                    return fn_8007C234(self, path, fileEntry->dataOffset);
+                }
+                if (path == 0) {
+                    return fileEntry;
+                }
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 SDIFileEntry* fn_8007C574(JKRArchive* self, u32 index) {
     if (index < self->mArcInfoBlock->numFileEntries) {

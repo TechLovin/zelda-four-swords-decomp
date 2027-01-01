@@ -65,8 +65,11 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline u8 isPlayerBitSet(s32 index) {
@@ -127,11 +130,15 @@ BOOL fn_8029E508(UnkClass_8029E888* self, const UnkVec2_80226AE0* pos, s32 playe
         if (!found) {
             if (self->mTile == 0x19D) {
                 setTileAt(self->mTileIndex, layer, 0x19F);
-                Vec3f_set(&effectPos, pos->x - lbl_80540780, pos->y, lbl_80540784);
+                effectPos.x = pos->x - lbl_80540780;
+                effectPos.y = pos->y;
+                effectPos.z = lbl_80540784;
                 setTile(lbl_8053AC98, &effectPos, layer, 0x19E);
             } else {
                 setTileAt(self->mTileIndex, layer, 0x19E);
-                Vec3f_set(&effectPos, lbl_80540780 + pos->x, pos->y, lbl_80540784);
+                effectPos.x = lbl_80540780 + pos->x;
+                effectPos.y = pos->y;
+                effectPos.z = lbl_80540784;
                 setTile(lbl_8053AC98, &effectPos, layer, 0x19F);
             }
             fn_80230FD0(player, 0x30007);

@@ -178,8 +178,19 @@ extern "C" void fn_8036C3AC(Actor* self) {
     Vec3f bottomLeft;
     Vec3f topRight;
     Vec3f topLeft;
+    s32 i;
 
-    for (s32 i = 0; i < 5; i++) {
+    topLeft.set(self->unk_0x024.x - lbl_80542CBC, self->unk_0x024.y - lbl_80542C9C, lbl_80542C6C);
+    topRight.set(self->unk_0x024.x + lbl_80542CBC, self->unk_0x024.y - lbl_80542C9C, lbl_80542C6C);
+    bottomLeft.set(self->unk_0x024.x - lbl_80542CBC, self->unk_0x024.y + lbl_80542C9C, lbl_80542C6C);
+    bottomRight.set(self->unk_0x024.x + lbl_80542CBC, self->unk_0x024.y + lbl_80542C9C, lbl_80542C6C);
+    pos[0] = self->mPos;
+    pos[1] = topLeft;
+    pos[2] = topRight;
+    pos[3] = bottomLeft;
+    pos[4] = bottomRight;
+
+    for (i = 0; i < 5; i++) {
         self->mEmitters[i] = fn_8013CC50(self->mLayer, &pos[i], lbl_80474CE0[i], 0, lbl_80474CEC[i], NULL, NULL, 1, lbl_80542C58);
     }
     fn_802D7440(fn_802D6A9C(), 0);

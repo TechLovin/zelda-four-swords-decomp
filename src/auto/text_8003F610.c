@@ -2912,6 +2912,62 @@ void DBPrintf(char* str, ...) {
 extern BOOL DBVerbose;
 extern void __DBExceptionDestination(void);
 extern OSBootInfo* BootInfo_8053A3D0;
+
+// Dolphin SDK OS.c (OSInit)
+#define OS_BI2_DEBUGFLAG_OFFSET 0xC
+#define OS_BI2_PADSPEC_OFFSET 0x24
+
+// OS.c's drive inquiry .bss, addressed from its first symbol
+typedef struct OSDriveBss {
+    /* 0x00 */ DVDDriveInfo DriveInfo;
+    /* 0x20 */ DVDCommandBlock DriveBlock;
+} OSDriveBss;
+
+#define OS_DRIVE_BSS ((OSDriveBss*)&DriveInfo_804B4D00)
+
+extern BOOL AreWeInitialized_8053A3F0;
+extern u32* BI2DebugFlag_8053A3D4;
+extern u32 BI2DebugFlagHolder_8053A3D8;
+extern u32 __PADSpec;
+extern BOOL __OSInIPL;
+extern BOOL __OSIsGcam;
+extern const char* __OSVersion;
+extern u8 __ArenaLo[];
+extern u8 __ArenaHi[];
+
+extern void PPCMtmmcr0(u32 newMmcr0);
+extern void PPCMtmmcr1(u32 newMmcr1);
+extern void PPCMtpmc1(u32 newPmc1);
+extern void PPCMtpmc2(u32 newPmc2);
+extern void PPCMtpmc3(u32 newPmc3);
+extern void PPCMtpmc4(u32 newPmc4);
+extern void PPCSetFpNonIEEEMode(void);
+extern u32 PPCMfhid2(void);
+extern void PPCMthid2(u32 newHid2);
+
+extern s32 OSGetArenaHi(void);
+extern s32 OSGetArenaLo(void);
+extern void OSSetArenaHi(s32 newHi);
+extern void OSSetArenaLo(s32 newLo);
+extern void OSExceptionInit(void);
+extern void ClearArena(void);
+extern void InquiryCallback(s32 result, DVDCommandBlock* block);
+extern void __OSInitSystemCall(void);
+extern void __OSModuleInit(void);
+extern void __OSInterruptInit(void);
+extern void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context);
+extern void __OSContextInit(void);
+extern void __OSCacheInit(void);
+extern void __OSInitSram(void);
+extern void __OSThreadInit(void);
+extern void __OSInitAudioSystem(void);
+extern void __OSInitMemoryProtection(void);
+extern void EXIInit(void);
+extern void SIInit(void);
+extern void DVDInit(void);
+extern BOOL DVDInquiryAsync(DVDCommandBlock* block, DVDDriveInfo* info, DVDCBCallback callback);
+extern void EnableMetroTRKInterrupts(void);
+
 u32 fn_8003F938(void) {
     u32 consoleType;
 
@@ -15393,6 +15449,39 @@ void fn_8005F714(u8 fieldMode, u8 halfAspectRatio) {
     __GXFlushTextureState();
     GX_WRITE_BP_REG(0x68000000 | fieldMode);
     __GXFlushTextureState();
+}
+
+void fn_8005F78C(u8 depth, f32* v0, f32* v1, f32* v2) {
+    f32 v01[3];
+    f32 v12[3];
+    f32 v20[3];
+    u32 i;
+
+    if (depth == 0) {
+        fn_8005C24C(0x90, 3, 3);
+        GXPosition3f32(v0[0], v0[1], v0[2]);
+        GXNormal3f32(v0[0], v0[1], v0[2]);
+        GXPosition3f32(v1[0], v1[1], v1[2]);
+        GXNormal3f32(v1[0], v1[1], v1[2]);
+        GXPosition3f32(v2[0], v2[1], v2[2]);
+        GXNormal3f32(v2[0], v2[1], v2[2]);
+        return;
+    }
+
+    for (i = 0; i < 3; i++) {
+        v01[i] = v0[i] + v1[i];
+        v12[i] = v1[i] + v2[i];
+        v20[i] = v2[i] + v0[i];
+    }
+
+    normalize(v01);
+    normalize(v12);
+    normalize(v20);
+
+    fn_8005F78C(depth - 1, v0, v01, v20);
+    fn_8005F78C(depth - 1, v1, v12, v01);
+    fn_8005F78C(depth - 1, v2, v20, v12);
+    fn_8005F78C(depth - 1, v01, v12, v20);
 }
 
 void fn_8005FB40(u8 depth) {

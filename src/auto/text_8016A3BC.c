@@ -53,6 +53,8 @@ struct J3DMaterialTable {
 struct J3DModelData {
     u16 getMaterialNum() const { return mMaterialTable.mMaterialNum; }
     J3DMaterial* getMaterialNodePointer(u16 idx) const { return mMaterialTable.mMaterialNodePointer[idx]; }
+    s32 entryTexMtxAnimator(J3DAnmTextureSRTKey* anm);
+    s32 entryTevRegAnimator(J3DAnmTevRegKey* anm);
 
     /* 0x00 */ u8 unk_0x00[0x58];
     /* 0x58 */ J3DMaterialTable mMaterialTable;

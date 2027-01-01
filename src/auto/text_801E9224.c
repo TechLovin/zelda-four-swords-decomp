@@ -71,11 +71,11 @@ static inline f32 invSqrt(f32 x) {
 
 // Point of the curve at step / 16 of a segment. The curve's end points count twice.
 static inline void getCurvePoint(UnkActor* self, u8 segment, u8 step, f32* x, f32* y) {
-    f32 x0, y0;
-    f32 x1, y1;
+    f32 t;
     f32 x2, y2;
     f32 x3, y3;
-    f32 t;
+    f32 x1, y1;
+    f32 x0, y0;
 
     switch (step) {
         case 0:
@@ -112,6 +112,7 @@ static inline void getCurvePoint(UnkActor* self, u8 segment, u8 step, f32* x, f3
     }
 }
 
+#pragma use_lmw_stmw on
 void fn_801E9224(UnkActor* self) {
     u8 finished;
     u8 segment;
@@ -129,8 +130,8 @@ void fn_801E9224(UnkActor* self) {
     }
 
     finished = FALSE;
-    remaining = __fsel(lbl_8053F60C, lbl_8053F60C, lbl_8053F5FC);
-    while (remaining > lbl_8053F5FC) {
+    remaining = maxf(0.5f, 0.0f);
+    while (remaining > 0.0f) {
         getCurvePoint(self, self->unk_0x3B0, self->unk_0x3B4, &x, &y);
 
         segment = self->unk_0x3B0;
@@ -152,25 +153,25 @@ void fn_801E9224(UnkActor* self) {
         distanceSq = dx * dx + dy * dy;
         distance = fastSqrt(distanceSq);
         if (remaining >= distance) {
-            Vec3f_set(&self->mPos, nextX, nextY, lbl_8053F5FC);
+            Vec3f_set(&self->mPos, nextX, nextY, 0.0f);
             if (finished) {
                 self->unk_0x230 |= 0x4000;
                 self->unk_0x3B0 = self->unk_0x2AD - 2;
-                self->unk_0x3B4 = lbl_8053F640;
+                self->unk_0x3B4 = 16.0f;
                 return;
             }
             remaining -= distance;
             self->unk_0x3B4 = step;
             self->unk_0x3B0 = segment;
         } else {
-            if (!(distanceSq <= lbl_8053F644 * lbl_80539D44[0])) {
+            if (!(distanceSq <= 32.0f * lbl_80539D44[0])) {
                 f32 scale = invSqrt(distanceSq);
                 dx *= scale;
                 dy *= scale;
             }
             self->mPos.x += dx * remaining;
             self->mPos.y += dy * remaining;
-            self->unk_0x3B4 += remaining * (lbl_8053F600 / fastSqrt(curveX * curveX + curveY * curveY));
+            self->unk_0x3B4 += remaining * (1.0f / fastSqrt(curveX * curveX + curveY * curveY));
             return;
         }
     }

@@ -261,10 +261,14 @@ const JASOscillatorData lbl_8045D368 = { 0, 1.0f, NULL, NULL, 1.0f, 0.0f };
 const JASOscillatorData lbl_8045D380 = { 1, 1.0f, NULL, NULL, 1.0f, 0.0f };
 
 #pragma cplusplus on
-/* JAudio2's JASDefaultBankTable, only its base */
+/* JAudio2's JASDefaultBankTable */
 struct JASDefaultBankTable : public JASBankList {
     virtual JASBank* getBank(u32 bankNumber) const;
-};
+
+    /* 0x004 */ JASBank** mEntries;
+    /* 0x008 */ u32 mCount;
+    /* 0x00C */ JASBank* mBanks[256];
+}; /* size: 0x40C */
 extern "C" JASDefaultBankTable lbl_8052E330; /* the default bank table's instance */
 #pragma cplusplus reset
 
@@ -1039,23 +1043,25 @@ u16 fn_80038128(JASTrack* track, u32 index) {
 }
 
 void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value);
+#pragma cplusplus on
 #pragma use_lmw_stmw on
-void fn_8003814C(JASTrack* track, JASPauseFlag value) {
-    u32 i;
-    s32 j;
-
-    for (i = 0; i < track->mChannelMgrCount; i++) {
-        if (track->mChannelMgrs[i] != NULL) {
-            fn_800394DC(track->mChannelMgrs[i], value);
+extern "C" void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value);
+extern "C" void fn_8003814C(JASTrack* track, JASPauseFlag value) {
+    for (u32 i = 0; i < track->mChannelMgrCount; i++) {
+        TChannelMgr* mgr = track->mChannelMgrs[i];
+        if (mgr) {
+            fn_800394DC(mgr, value);
         }
     }
-    for (j = 0; j < 16; j++) {
-        if (track->mChildren[j] != NULL) {
-            fn_8003814C(track->mChildren[j], value);
+    for (int i = 0; i < 16; i++) {
+        JASTrack* child = track->mChildren[i];
+        if (child) {
+            fn_8003814C(child, value);
         }
     }
 }
 #pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 void fn_800383D4(JASTrack* track, JASPauseFlag value) {
     if (track->unk_0x244_0 != value) {

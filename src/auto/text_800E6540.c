@@ -1305,6 +1305,7 @@ void fn_80046D7C(Mtx m, f32 x, f32 y, f32 z);                      // PSMTXScale
 void fn_80046E84(const Mtx m, const TVec3f* src, TVec3f* dst);     // PSMTXMultVec
 void fn_80046ED8(const Mtx m, const TVec3f* src, TVec3f* dst);     // PSMTXMultVecSR
 f32 fn_80047090(const TVec3f* vec);                                // PSVECMag
+void fn_800470F4(const TVec3f* a, const TVec3f* b, TVec3f* axb);   // PSVECCrossProduct
 void fn_800EF008(s16 x, s16 y, s16 z, Mtx dst);                    // JPAGetXYZRotateMtx
 u8 fn_800F1E2C(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* emitter); // JPAResource::calc
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitterManager::forceDeleteEmitter
@@ -3387,6 +3388,48 @@ void fn_800EDA24(JPAFieldConvection* self, JPAEmitterWorkData* work, JPAFieldBlo
     TVec3f_normalize(&self->mAxisX);
     TVec3f_normalize(&self->mAxisY);
     TVec3f_normalize(&self->mAxisZ);
+}
+
+void fn_800EDCA0(JPAFieldConvection* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
+    TVec3f center; // closest point of the ring the particles turn around
+    TVec3f diff;
+    TVec3f axis;
+    TVec3f accel;
+    f32 squared;
+
+    TVec3f_scale(&center, &self->mAxisX, TVec3f_dot(&self->mAxisX, &ptcl->mLocalPosition));
+    TVec3f_scale(&axis, &self->mAxisZ, TVec3f_dot(&self->mAxisZ, &ptcl->mLocalPosition));
+    TVec3f_add(&center, &axis);
+    squared = TVec3f_squared(&center);
+    if (squared <= 32.0f * lbl_80539D44[0]) {
+        TVec3f_zero(&center);
+    } else {
+        TVec3f_scaleSelf(&center, TUtil_invSqrt(squared) * block->mData->mVal1);
+    }
+    TVec3f_subTo(&diff, &ptcl->mLocalPosition, &center);
+    fn_800470F4(&self->mAxisY, &center, &axis); /* PSVECCrossProduct */
+    fn_800470F4(&axis, &diff, &self->base.mAccel);
+    TVec3f_setLength(&self->base.mAccel, block->mMag);
+
+    *(__vec2x32float__*)&accel.x = *(const __vec2x32float__*)&self->base.mAccel.x;
+    accel.z = self->base.mAccel.z;
+    if (!(ptcl->mStatus & 4) && (JPAFieldBlock_getStatus(block) & 0x78)) {
+        f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
+
+        *(__vec2x32float__*)&accel.x = *(__vec2x32float__*)&accel.x * affect;
+        accel.z *= affect;
+    }
+    switch (JPAFieldBlock_getAddType(block)) {
+    case 0:
+        TVec3f_add(&ptcl->mVelType0, &accel);
+        break;
+    case 1:
+        TVec3f_add(&ptcl->mVelType1, &accel);
+        break;
+    case 2:
+        TVec3f_add(&ptcl->mVelType2, &accel);
+        break;
+    }
 }
 
 void fn_800EE044(JPAFieldBase* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {

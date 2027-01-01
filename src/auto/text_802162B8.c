@@ -104,7 +104,7 @@ static inline void UnkStruct_802162B8_draw(UnkStruct_802162B8* self, s32 player,
     }
 }
 
-static inline void UnkStruct_802162B8_update(UnkStruct_802162B8* self, s32 player, s32 row) {
+extern "C" void fn_802162B8(UnkStruct_802162B8* self, s32 player, s32 row) {
     if (self->mActive) {
         if (self->mTimer) {
             fn_8021BFA8(&self->mAnim);

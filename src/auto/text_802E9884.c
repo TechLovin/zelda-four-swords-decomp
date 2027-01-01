@@ -91,4 +91,3 @@ BOOL fn_802E9884(UnkStruct_802E9884* self, const Vec3f* pos) {
     }
     return FALSE;
 }
-#pragma cplusplus reset

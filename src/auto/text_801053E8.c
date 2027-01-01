@@ -100,12 +100,55 @@ static inline void Rect_Copy(Rect* dst, const Rect* src) {
 
 static inline void Rect_Move(Rect* rect, f32 x, f32 y) {
     rect->left += x;
-    rect->top += y;
     rect->right += x;
+    rect->top += y;
     rect->bottom += y;
 }
 
 static inline bool Rect_Contains(const Rect* rect, const Vec3f* pos) {
     return pos->x >= rect->left && pos->y >= rect->top && pos->x < rect->right && pos->y < rect->bottom;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_801053E8(UnkActor* self, s32 player) {
+    Rect rect;
+
+    if (player < 0) {
+        return FALSE;
+    }
+    s32 playerLayer = fn_8023DE58(player);
+    s32 layer = self->mLayer;
+    if (layer != playerLayer) {
+        return FALSE;
+    }
+    Rect_Copy(&rect, &self->mRect);
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
+        f32 x = self->mPos.x;
+        f32 y = self->mPos.y;
+
+        Rect_Move(&rect, x, y);
+        rect.top -= lbl_8053C22C;
+        if (fn_8023B0F4(player, &rect, self->mLayer, lbl_8053C228, 0)) {
+            fn_8022DF48(player);
+            return TRUE;
+        }
+        return FALSE;
+    }
+    for (s32 i = 0; i < 8; i++) {
+        Vec3f pos;
+
+        fn_8022E088(player, i, &pos);
+        Vec3f_Sub(&pos, &self->mPos);
+        pos.z = lbl_8053C228;
+        s16 angle = atan2s(pos.y, pos.x);
+        f32 length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
+        Vec3f_Set(&pos, length * coss(angle), length * sins(angle), lbl_8053C228);
+        if (Rect_Contains(&rect, &pos)) {
+            fn_8022DF48(player);
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 #pragma cplusplus reset

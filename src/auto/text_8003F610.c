@@ -8516,6 +8516,28 @@ extern OSResetFunctionInfo lbl_80496800; // ResetFunctionInfo (Pad.c)
 extern void fn_8004EADC(u32 spec);       // PADSetSpec
 extern void fn_80075508(void);           // SIRefreshSamplingRate
 
+#define SI_TYPE_MASK 0x18000000
+#define SI_TYPE_GC 0x08000000
+#define SI_GC_STANDARD 0x01000000
+
+extern u32 lbl_80539C94; // CmdCalibrate
+extern u32 lbl_8053A5D4; // RecalibrateBits
+
+// DoReset, with Origin addressed from the start of Pad.c's .bss
+static inline void DoResetBss(void) {
+    u32 chanBit;
+
+    lbl_80539C7C = __cntlzw(lbl_8053A5D0);
+    if (lbl_80539C7C == 32) {
+        return;
+    }
+
+    chanBit = PAD_CHAN0_BIT >> lbl_80539C7C;
+    lbl_8053A5D0 &= ~chanBit;
+    memset(&lbl_804B5B50.origin[lbl_80539C7C], 0, sizeof(PADStatus));
+    fn_80075178(lbl_80539C7C, fn_8004DF44);
+}
+
 extern void fn_8004D640(s8* px, s8* py, s8 max, s8 xy, s8 min);
 void fn_8004D918(PADStatus* status) {
     s32 i;

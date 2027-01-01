@@ -56,9 +56,10 @@ const char* fn_802D9C1C(void* scene);
 const char* fn_802D9C4C(void* scene); /* the scene's name */
 u8 fn_8030A308(void* arg0, s32 arg1);
 s32 fn_8030AAF4(s32 arg0);
+u32 fn_80403284(const char* name); /* resource size */
 }
 
-/* same as fn_80304C10, for files of the archive only */
+/* same as fn_80304C10 */
 static inline BOOL queueTransfer(s32 index, const char* fileName, u32 gbaAddress, u8 arg3, s32 id) {
     UnkTransfer* transfer;
     s32 size;
@@ -72,7 +73,11 @@ static inline BOOL queueTransfer(s32 index, const char* fileName, u32 gbaAddress
 
     transfer = &lbl_804FBC18[index][lbl_80504A28[index]];
     transfer->unk_0x104 = 0;
-    size = lbl_8053AAF8->unk_0xA4->getResSize(lbl_8053AAF8->unk_0xA4->getResource('????', fileName));
+    if (gbaAddress == 0x0600C000 || gbaAddress == 0x0600E000) {
+        size = fn_80403284(fileName);
+    } else {
+        size = lbl_8053AAF8->unk_0xA4->getResSize(lbl_8053AAF8->unk_0xA4->getResource('????', fileName));
+    }
     transfer->sizeInWords = (size + 3) / 4;
     transfer->gbaAddress = gbaAddress;
     transfer->unk_0x119 = 0;
@@ -87,5 +92,28 @@ static inline BOOL queueTransfer(s32 index, const char* fileName, u32 gbaAddress
         lbl_80504A28[index] = 0;
     }
     return TRUE;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80303870(s32 index) {
+    char fileName[0x20];
+    char paletteName[0x20];
+    const char* sceneName = fn_802D9C4C(fn_802D6A9C());
+
+    if (sceneName[0] != 'c') {
+        fn_8006B334(fileName, "bg_%s_sch.szs", sceneName);
+        queueTransfer(index, fileName, 0x06000000, 1, 0);
+    } else {
+        queueTransfer(index, "bg_c2_sch.szs", 0x06000000, 1, 0);
+    }
+
+    fn_8006B334(paletteName, "bg_%s_gb_scl.szs", sceneName);
+    queueTransfer(index, paletteName, 0x05000001, 1, 0);
+
+    fn_8006B334(fileName, "gb_ch_obj_tr_sch%s.szs", fn_802D9C1C(fn_802D6A9C()));
+    queueTransfer(index, fileName, 0x06017000, 1, 0);
+
+    lbl_8053ACE4[index] = 1;
 }
 #pragma cplusplus reset

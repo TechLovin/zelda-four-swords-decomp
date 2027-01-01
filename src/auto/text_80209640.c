@@ -147,7 +147,7 @@ extern "C" void fn_80209640(UnkStruct_80209640* self, Vec2f* delta) {
             }
             break;
         case 2:
-            if (moveStraight(self, isSecondLineToRightSet(self))) {
+            if (moveStraight(self, isSecondLineToRight(self))) {
                 self->mState = 3;
             }
             break;

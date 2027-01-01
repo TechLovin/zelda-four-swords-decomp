@@ -3780,58 +3780,8 @@ static inline void J2DWindow_setTevMode(JUTTexture* texture, const JUTColor& bla
     }
 }
 
-void fn_800A1938(void *arg1, u32 *arg2, u32 *arg3) {
-    M2C_UNK fn_8005EA6C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EAB0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EAF4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EB5C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EBC4(M2C_UNK, u32 *);
-    u32 sp1C;
-    s32 sp18;
-    u32 sp14;
-    u32 sp10;
-    u32 spC;
-    s32 sp8;
-
-    if (((u32) *arg2 == 0U) && ((u32) (*arg3 + 0x10000) == -1U)) {
-        fn_8005EF80(0, 0, 0, 4);
-        fn_8005EA6C(0, 0xF, 8, 0xA, 0xF);
-        if ((s32) M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), u8 *, 1) != 0) {
-            fn_8005EAB0(0, 7, 4, 5, 7);
-        } else {
-            sp18 = -1;
-            sp1C = -1U;
-            fn_8005EBC4(3, &sp1C);
-            fn_8005EAB0(0, 7, 3, 5, 7);
-        }
-        fn_8005EAF4(0, 0, 0, 0, 1, 0);
-        fn_8005EB5C(0, 0, 0, 0, 1, 0);
-        fn_8005F11C(1);
-        fn_8005F48C(1, 4, 5, 0xF);
-    } else {
-        fn_8005EF80(0, 0, 0, 0xFF);
-        sp14 = *arg2;
-        fn_8005EBC4(1, &sp14);
-        sp10 = *arg3;
-        fn_8005EBC4(2, &sp10);
-        fn_8005EA6C(0, 2, 4, 8, 0xF);
-        if ((s32) M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), u8 *, 1) != 0) {
-            fn_8005EAB0(0, 1, 2, 4, 7);
-        } else {
-            sp8 = -1;
-            spC = -1U;
-            fn_8005EBC4(3, &spC);
-            fn_8005EAB0(0, 1, 2, 3, 7);
-        }
-        fn_8005EAF4(0, 0, 0, 0, 1, 0);
-        fn_8005EB5C(0, 0, 0, 0, 1, 0);
-        fn_8005EF80(1, 0xFF, 0xFF, 4);
-        fn_8005EA6C(1, 0xF, 0, 0xA, 0xF);
-        fn_8005EAB0(1, 7, 0, 5, 7);
-        fn_8005EAF4(1, 0, 0, 0, 1, 0);
-        fn_8005EB5C(1, 0, 0, 0, 1, 0);
-        fn_8005F11C(2);
-    }
+extern "C" void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white) {
+    J2DWindow_setTevMode(texture, black, white);
     fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D);
     fn_8005F48C(1, 4, 5, 0xF);
 }
@@ -3949,67 +3899,62 @@ void fn_800A1EA8(void) {
 
 }
 
-#pragma cplusplus on
-inline J2DWindowExCtor::J2DWindowExCtor(J2DPane* parent, JSURandomInputStream* stream, J2DMaterial* materials) {
-    fn_8009F5BC(window());
-    *(void***)this = lbl_80499A18;
-    window()->unk_0x174 = 0;
-    window()->mAnmVtxColor = 0;
-
-    s32 position = stream->getPosition();
-    J2DScrnBlockHeader header;
-    fn_80086AF8(stream, &header, sizeof(header));
-    window()->mKind = header.mTag;
-
-    s32 panePosition = stream->getPosition();
-    J2DScrnBlockHeader paneHeader;
-    fn_80086CC0(stream, &paneHeader, sizeof(paneHeader));
-    fn_80096684(window(), parent, stream);
-    fn_80086D7C(stream, panePosition + paneHeader.mSize, 0);
-
-    J2DWindowExInfo info;
-    fn_80086AF8(stream, &info, sizeof(info));
-    JUTColor* contentsColor[4] = { &window()->mContentsColor[0], &window()->mContentsColor[1],
-                                   &window()->mContentsColor[2], &window()->mContentsColor[3] };
-    for (int i = 0; i < 4; i++) {
-        window()->mFrameMaterialIndex[i] = info.mFrameMaterialIndex[i];
-        window()->mFrameMaterial[i] = 0;
-        if (window()->mFrameMaterialIndex[i] != 0xFFFF) {
-            window()->mFrameMaterial[i] = &materials[window()->mFrameMaterialIndex[i]];
-            materials[window()->mFrameMaterialIndex[i]].mPane = window();
-        }
-        window()->mVtxColorIndex[i] = info.mVtxColorIndex[i];
-        *contentsColor[i] = JUTColor(info.mContentsColor[i]);
-    }
-    window()->unk_0x144 = info.unk_0x18;
-    window()->mContentsBounds.set(info.mContentsX, info.mContentsY, info.mContentsX + info.mContentsWidth,
-                                  info.mContentsY + info.mContentsHeight);
-    window()->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
-    window()->mContentsMaterialIndex = info.mContentsMaterialIndex;
-    window()->mContentsMaterial = 0;
-    if (window()->mContentsMaterialIndex != 0xFFFF) {
-        window()->mContentsMaterial = &materials[window()->mContentsMaterialIndex];
-        materials[window()->mContentsMaterialIndex].mPane = window();
-    }
-    fn_80086D7C(stream, position + header.mSize, 0);
-
-    window()->rewriteAlpha();
-    window()->mFrameTexture[0] = 0;
-    window()->mFrameTexture[1] = 0;
-    window()->mFrameTexture[2] = 0;
-    window()->mFrameTexture[3] = 0;
-    window()->mPalette = 0;
-    window()->mContentsTexture = 0;
-    window()->unk_0x170 = 0;
-    fn_800A21B4(window());
-}
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
                                     J2DMaterial* materials) {
-    ((J2DWindowExCtor*)self)->__ct(parent, stream, materials);
+    fn_8009F5BC(self);
+    *(void***)self = lbl_80499A18;
+    self->unk_0x174 = 0;
+    self->mAnmVtxColor = 0;
+
+    s32 position = stream->getPosition();
+    J2DScrnBlockHeader header;
+    fn_80086AF8(stream, &header, sizeof(header));
+    self->mKind = header.mTag;
+
+    s32 panePosition = stream->getPosition();
+    J2DScrnBlockHeader paneHeader;
+    fn_80086CC0(stream, &paneHeader, sizeof(paneHeader));
+    fn_80096684(self, parent, stream);
+    fn_80086D7C(stream, panePosition + paneHeader.mSize, 0);
+
+    J2DWindowExInfo info;
+    fn_80086AF8(stream, &info, sizeof(info));
+    JUTColor* contentsColor[4] = { &self->mContentsColor[0], &self->mContentsColor[1], &self->mContentsColor[2],
+                                   &self->mContentsColor[3] };
+    for (u32 i = 0; i < 4; i++) {
+        self->frameMaterialIndex(i) = info.mFrameMaterialIndex[i];
+        self->frameMaterial(i) = 0;
+        if (self->frameMaterialIndex(i) != 0xFFFF) {
+            self->frameMaterial(i) = &materials[self->frameMaterialIndex(i)];
+            materials[self->frameMaterialIndex(i)].mPane = self;
+        }
+        self->vtxColorIndex(i) = info.mVtxColorIndex[i];
+        *contentsColor[i] = JUTColor(info.mContentsColor[i]);
+    }
+    self->unk_0x144 = info.unk_0x18;
+    self->mContentsBounds.set(info.mContentsX, info.mContentsY, info.mContentsX + info.mContentsWidth,
+                              info.mContentsY + info.mContentsHeight);
+    self->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
+    self->mContentsMaterialIndex = info.mContentsMaterialIndex;
+    self->mContentsMaterial = 0;
+    if (self->mContentsMaterialIndex != 0xFFFF) {
+        self->mContentsMaterial = &materials[self->mContentsMaterialIndex];
+        materials[self->mContentsMaterialIndex].mPane = self;
+    }
+    fn_80086D7C(stream, position + header.mSize, 0);
+
+    self->rewriteAlpha();
+    self->mFrameTexture[0] = 0;
+    self->mFrameTexture[1] = 0;
+    self->mFrameTexture[2] = 0;
+    self->mFrameTexture[3] = 0;
+    self->mPalette = 0;
+    self->mContentsTexture = 0;
+    self->unk_0x170 = 0;
+    fn_800A21B4(self);
     return self;
 }
 #pragma always_inline reset

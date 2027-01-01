@@ -418,6 +418,16 @@ void fn_8002EA60(JASBasicWaveBank* self, u32 count, JKRHeap* heap); /* JASBasicW
 void fn_8002EB40(JASBasicWaveBank* self, s32 count, JKRHeap* heap); /* JASBasicWaveBank::setWaveTableSize */
 void fn_8002ED08(JASWaveGroup* self, u32 count, JKRHeap* heap);     /* JASWaveGroup::setWaveCount */
 
+/* new (heap, 0) JASBasicWaveBank() */
+static inline JASBasicWaveBank* newBasicWaveBank(JKRHeap* heap) {
+    JASBasicWaveBank* waveBank = (JASBasicWaveBank*)fn_8008440C(sizeof(JASBasicWaveBank), heap, 0);
+
+    if (waveBank != NULL) {
+        waveBank = fn_8002E90C(waveBank);
+    }
+    return waveBank;
+}
+
 #pragma cplusplus on
 /* JASWaveGroup::setWaveInfo */
 extern "C" void fn_8002EEC4(JASWaveGroup* self, s32 index, u32 waveId, const JASWaveInfo* info);
@@ -431,6 +441,59 @@ extern "C" void* fn_8002DCD0(const void* stream, JKRHeap* heap) {
     return ((const THeader*)stream)->mCtrlGroupOffset.ptr(stream)->mGroupCount == 1 ? fn_8002DF5C(stream, heap)
                                                                                       : fn_8002DD34(stream, heap);
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void* fn_8002DD34(const void* stream, JKRHeap* heap) {
+    if (heap == NULL) {
+        heap = lbl_8053A2C0;
+    }
+    s32 freeSize = fn_80083A3C(heap);
+    const THeader* header = (const THeader*)stream;
+    JASBasicWaveBank* waveBank = (JASBasicWaveBank*)fn_8008440C(sizeof(JASBasicWaveBank), heap, 0);
+    if (waveBank != NULL) {
+        waveBank = fn_8002E90C(waveBank);
+    }
+    if (waveBank == NULL) {
+        return NULL;
+    }
+
+    const TCtrlGroup* ctrlGroup = header->mCtrlGroupOffset.ptr(header);
+    fn_8002EA60(waveBank, ctrlGroup->mGroupCount, heap);
+    u32 maxWaveId = 0;
+    for (u32 i = 0; i < ctrlGroup->mGroupCount; i++) {
+        const TCtrl* ctrl = ctrlGroup->mCtrlSceneOffsets[i].ptr(header)->mCtrlOffset.ptr(header);
+        JASWaveGroup* waveGroup = fn_8002EA3C(waveBank, i);
+        const TWaveArchive* archive = header->mArchiveBankOffset.ptr(header)->mArchiveOffsets[i].ptr(header);
+        fn_8002ED08(waveGroup, ctrl->mWaveCount, heap);
+        for (u32 j = 0; j < ctrl->mWaveCount; j++) {
+            const TWave* wave = archive->mWaveOffsets[j].ptr(header);
+            JASWaveInfo waveInfo;
+            waveInfo.mFormat = wave->mFormat;
+            waveInfo.mBaseKey = wave->mBaseKey;
+            waveInfo.unk_0x04 = wave->unk_0x04;
+            waveInfo.mOffsetStart = wave->mOffsetStart;
+            waveInfo.unk_0x0C = wave->unk_0x0C;
+            waveInfo.unk_0x10 = wave->unk_0x10;
+            waveInfo.unk_0x14 = wave->unk_0x14;
+            waveInfo.unk_0x18 = wave->unk_0x18;
+            waveInfo.unk_0x1C = wave->unk_0x1C;
+            waveInfo.unk_0x20 = wave->unk_0x20;
+            waveInfo.unk_0x22 = wave->unk_0x22;
+            u32 waveId = (u16)ctrl->mCtrlWaveOffsets[j].ptr(header)->unk_0x0;
+            fn_8002EEC4(waveGroup, j, waveId, &waveInfo);
+            if (maxWaveId < waveId) {
+                maxWaveId = waveId;
+            }
+        }
+        fn_80031358(waveGroup, archive->mFileName);
+    }
+    fn_8002EB40(waveBank, maxWaveId + 1, heap);
+    lbl_8053A340 += freeSize - fn_80083A3C(heap);
+    return waveBank;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

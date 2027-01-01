@@ -6173,7 +6173,8 @@ extern "C" void fn_800D0CD4(s32 light, GXColor color) {
     GDWriteXFCmd(offset + 0x603, reg);
 }
 
-void fn_800D0DE4(s32 light, f32 x, f32 y, f32 z) {
+#pragma cplusplus on
+extern "C" void fn_800D0DE4(s32 light, f32 x, f32 y, f32 z) {
     u16 offset;
 
     offset = __GDLightID2Offset(light);
@@ -6182,7 +6183,7 @@ void fn_800D0DE4(s32 light, f32 x, f32 y, f32 z) {
     GDWrite_f32(y);
     GDWrite_f32(z);
 }
-
+#pragma cplusplus reset
 extern "C" void fn_800D1704(s32 type, u32 src) {
     u32 texGenType;
     u32 form = 0;

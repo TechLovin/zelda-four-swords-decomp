@@ -241,9 +241,9 @@ static inline void UnkAudible_ct(UnkAudible* self, const Vec3f* pos, u32 dropMas
 }
 
 extern "C" {
-extern const f32 lbl_8053B2C8; /* 0.0f */
-extern const f32 lbl_8053B2CC; /* 1.0f */
-extern const f32 lbl_8053B2D4; /* 0.5f */
+extern f32 lbl_8053B2C8; /* 0.0f */
+extern f32 lbl_8053B2CC; /* 1.0f */
+extern f32 lbl_8053B2D4; /* 0.5f */
 }
 
 static inline void JASSoundParams_reset(JASSoundParams* self) {
@@ -480,15 +480,12 @@ void* fn_8003CFC0(void** self, s16 shouldDelete) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" UnkAudible* fn_8003D03C(UnkAudience* self, const Vec3f* pos, JAISoundID id, const Vec3f* velocity, u32 dropMask) {
-    u32 mask = dropMask | ~((1 << self->mNumPlayers) - 1);
-    if (mask == 0xFFFFFFFF) {
+extern "C" UnkPooledAudible* fn_8003D03C(UnkAudience* self, const Vec3f& pos, JAISoundID id, const Vec3f* velocity, u32 dropMask) {
+    dropMask |= ~((1 << self->mNumPlayers) - 1);
+    if (dropMask == 0xFFFFFFFF) {
         return 0;
     }
-    UnkAudible* audible = (UnkAudible*)fn_80028A8C(&lbl_804B21DC, sizeof(UnkAudible));
-    if (audible != 0) {
-        UnkAudible_ct(audible, pos, mask);
-    }
+    UnkPooledAudible* audible = new UnkPooledAudible(pos, dropMask);
     if (audible == 0) {
         return 0;
     }

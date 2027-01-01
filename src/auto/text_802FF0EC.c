@@ -42,10 +42,53 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern u8 lbl_8053ACF0[4];
 extern void* lbl_8053AD30; /* global instance */
 
+#pragma cplusplus on
+extern "C" {
 void fn_802FB69C(UnkStruct_802FF0EC* self, s32 player, void* arg2, UnkRect* arg3, UnkRect* arg4, u8 arg5, s32 arg6,
                  u8 arg7);
 u8 fn_80301D30(s32 index);
 u8 fn_8030A364(void* self, s32 port);
 s32 fn_8030AAF4(s32 player);
 void fn_80432638(void* self);
-void fn_80432750(void* self, u8 arg1, f32 x, f32 y, f32 width, f32 height);
+void fn_80432750(void* self, bool arg1, f32 x, f32 y, f32 width, f32 height);
+}
+#pragma cplusplus reset
+
+#pragma exceptions on
+void fn_802FF0EC(UnkStruct_802FF0EC* self) {
+    s32 i;
+    u8 drawn = FALSE;
+
+    for (i = 0; i < 4; i++) {
+        if (self->unk_0x0148[i] != 0 && lbl_8053AAF8->unk_0x4C != 0xC) {
+            s32 size;
+            s32 alpha;
+
+            if (self->unk_0x0214 != 0 && (i == self->unk_0x0230 || self->unk_0x0230 == -1)) {
+                fn_80432750(self->unk_0x00FC, self->unk_0x0230 == -1, self->unk_0x021C.x, self->unk_0x021C.y,
+                            self->unk_0x021C.width, self->unk_0x021C.height);
+                drawn = TRUE;
+            }
+
+            size = 0;
+            alpha = 0xFF;
+            if (fn_80301D30(i) == 1) {
+                size = lbl_8053ACF0[i] >> 1;
+            } else if (fn_80301D30(i) == 2 &&
+                       (fn_8030A364(lbl_8053AD30, fn_8030AAF4(i)) || lbl_80506D88[i] == lbl_80506D98[i])) {
+                alpha = (0x10 - lbl_8053ACF0[i]) * 0x10;
+                if (alpha > 0xFF) {
+                    alpha = 0xFF;
+                }
+            }
+
+            fn_802FB69C(self, i, self->unk_0x011C[i], &self->unk_0x0150[i], &self->unk_0x0190[i], self->unk_0x0210[i],
+                        size, alpha);
+        }
+    }
+
+    if (drawn) {
+        fn_80432638(self->unk_0x00FC);
+    }
+    self->unk_0xBF98 = 0;
+}

@@ -6423,6 +6423,35 @@ extern "C" void fn_800D24C0(s32 indStage, s32 scaleS0, s32 scaleT0, s32 scaleS1,
     GDWriteBPCmd(scaleS0 | scaleT0 << 4 | scaleS1 << 8 | scaleT1 << 12 | ((indStage >> 1) + 0x25) << 24);
 }
 
+extern "C" void fn_800D25B0(u32 indTexStageNum, s32 texCoord0, s32 texMap0, s32 texCoord1, s32 texMap1, s32 texCoord2,
+                            s32 texMap2, s32 texCoord3, s32 texMap3) {
+    u32 texMapMask;
+    u32 i;
+
+    GDOverflowCheck(10);
+    GDWriteBPCmd((texMap0 & 7) | (texCoord0 & 7) << 3 | (texMap1 & 7) << 6 | (texCoord1 & 7) << 9 | (texMap2 & 7) << 12 |
+                 (texCoord2 & 7) << 15 | (texMap3 & 7) << 18 | (texCoord3 & 7) << 21 | 0x27000000);
+
+    texMapMask = 0;
+    for (i = 0; i < indTexStageNum; i++) {
+        switch (i) {
+        case 0:
+            texMapMask |= 1 << (texMap0 & 7);
+            break;
+        case 1:
+            texMapMask |= 1 << (texMap1 & 7);
+            break;
+        case 2:
+            texMapMask |= 1 << (texMap2 & 7);
+            break;
+        case 3:
+            texMapMask |= 1 << (texMap3 & 7);
+            break;
+        }
+    }
+    GDWriteBPCmd(texMapMask | 0x0F000000);
+}
+
 #pragma auto_inline off /* the tev blocks, a separate file, call it */
 #pragma use_lmw_stmw on
 extern "C" void fn_800D27A8(s32 stage, s32 texCoord0, s32 texMap0, s32 color0, s32 texCoord1, s32 texMap1, s32 color1) {

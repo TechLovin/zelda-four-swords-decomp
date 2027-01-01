@@ -127,6 +127,7 @@ static inline int __fpclassify(f64 x) {
 }
 
 #define fpclassify(x) __fpclassify(x)
+#define isfinite(x) (fpclassify(x) > FP_INFINITE)
 #define signbit(x) (*(s32*)&(x) & 0x80000000)
 
 f64 fn_8006FEF0(f64 x, s32* eptr); /* frexp */

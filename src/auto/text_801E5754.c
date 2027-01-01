@@ -98,13 +98,9 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->y = y;
 }
 
-static inline s32 UnkActor_getLayer(const UnkActor* self) {
-    return self->mLayer;
-}
-
 static inline u8 UnkActor_isPlayerInLayer(const UnkActor* self, s32 player) {
     s32 layer = self->mLayer;
-    return fn_8023DE58(player) == layer;
+    return layer == fn_8023DE58(player);
 }
 
 /* lets go of the players who left, died or changed layer */

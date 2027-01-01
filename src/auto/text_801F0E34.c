@@ -90,7 +90,7 @@ void* fn_801F0E34(UnkActor* self, u32 soundId, u32 fadeTime) {
     UnkSoundObject* sound;
     SoundID id;
 
-    if (isOutOfRange(self)) {
+    if (self->mLayer >= 8 && !fn_8022BB48(self->mLayer, &self->mPos)) {
         return NULL;
     }
 

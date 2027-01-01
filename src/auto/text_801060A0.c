@@ -33,15 +33,56 @@ struct UnkStruct_8053AB10 {
     /* 0x20 */ void* unk_0x20;
 };
 
+struct UnkColor {
+    UnkColor() { set(0xFFFFFFFF); }
+
+    void set(u32 rgba) { *(u32*)&r = rgba; }
+
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+}; // size 0x4
+
 // Palette remapping: entry i is the palette drawn in place of palette i.
 struct UnkPaletteMap {
+    UnkPaletteMap() {
+        for (u8 i = 0; i < 16; i++) {
+            mEntries[i] = i;
+        }
+    }
+
     /* 0x00 */ u8 mEntries[16];
-    /* 0x10 */ s32 unk_0x10;
-    /* 0x14 */ s32 unk_0x14;
-};
+    /* 0x10 */ UnkColor unk_0x10;
+    /* 0x14 */ UnkColor unk_0x14;
+}; // size 0x18
 
 // Optional draw parameters of fn_802F745C.
 struct UnkDrawParams {
+    UnkDrawParams() {
+        mPaletteMap.unk_0x10.set(0xFFFFFFFF);
+        mPaletteMap.unk_0x14.set(0);
+        mMtx = 0;
+        unk_0x1C = 0;
+        unk_0x1D = 0;
+        unk_0x1E = 0;
+        unk_0x1F = 1;
+        unk_0x20 = 1;
+        unk_0x21 = 0;
+        unk_0x22 = 0;
+        unk_0x23 = 0;
+        unk_0x24 = 0;
+        unk_0x25 = 0;
+        unk_0x26 = 1;
+        unk_0x28 = 3;
+        unk_0x2C = 1;
+        unk_0x2D = 0;
+        unk_0x2E = 0;
+        unk_0x30 = -1;
+        unk_0x34 = 0;
+        unk_0x38 = 2;
+    }
+
     /* 0x00 */ UnkPaletteMap mPaletteMap;
     /* 0x18 */ Mtx* mMtx;
     /* 0x1C */ u8 unk_0x1C;

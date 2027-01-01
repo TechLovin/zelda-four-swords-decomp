@@ -78,25 +78,19 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
-static inline f32 getHitLeft(const UnkActor* self) {
-    return self->mHitBox.left + self->mPos.x;
-}
-
-static inline f32 getHitTop(const UnkActor* self) {
-    return self->mHitBox.top + self->mPos.y;
-}
-
-static inline f32 getHitRight(const UnkActor* self) {
-    return self->mHitBox.right + self->mPos.x;
-}
-
-static inline f32 getHitBottom(const UnkActor* self) {
-    return self->mHitBox.bottom + self->mPos.y;
+static inline void UnkBox_getCenter(const UnkBox* self, Vec2f* center) {
+    Vec2f_set(center, 0.5f * (self->left - self->right) + self->right,
+              0.5f * (self->top - self->bottom) + self->bottom);
 }
 
 static inline void getHitCenter(const UnkActor* self, Vec2f* center) {
-    Vec2f_set(center, lbl_8053DAC8 * (getHitLeft(self) - getHitRight(self)) + getHitRight(self),
-              lbl_8053DAC8 * (getHitTop(self) - getHitBottom(self)) + getHitBottom(self));
+    UnkBox box;
+
+    box.left = self->mHitBox.left + self->mPos.x;
+    box.top = self->mHitBox.top + self->mPos.y;
+    box.right = self->mHitBox.right + self->mPos.x;
+    box.bottom = self->mHitBox.bottom + self->mPos.y;
+    UnkBox_getCenter(&box, center);
 }
 
 void fn_80174220(UnkActor* self) {

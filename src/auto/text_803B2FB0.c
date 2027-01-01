@@ -28,7 +28,7 @@ struct UnkSoundObject {
     /* 0x08 */ virtual void unkVirtual_0x08();
     /* 0x0C */ virtual void unkVirtual_0x0C();
     /* 0x10 */ virtual void unkVirtual_0x10();
-    /* 0x14 */ virtual void startSound(JAISoundID id);
+    /* 0x14 */ virtual void startSound(const JAISoundID& id);
 };
 
 struct UnkSlots_8015F8FC;
@@ -86,4 +86,28 @@ u8 fn_8015F8FC(UnkSlots_8015F8FC* self, s32 layer, const Vec3f* pos, s32 type);
 u32 fn_80309D24(void* self, s32 port, u32 mask);
 s32 fn_8030AAF4(s32 player);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
+}
+
+extern "C" void fn_803B2FB0(UnkStruct_803B2FB0* self) {
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(i), 0x40) != 0) {
+            if (!self->isHeld(i)) {
+                self->mOrder[self->getHeldCount()] = i;
+                fn_80458880(lbl_8053AF80, 0x1E, -1);
+                self->mFlags[i] |= 2;
+                if (self->unk_0x3C0[i] == 0xE7) {
+                    self->mSoundObjects[i]->startSound(0x10008);
+                }
+            }
+        } else if (self->isHeld(i)) {
+            self->removeFromOrder(i);
+            self->mFlags[i] &= ~2;
+        }
+    }
+
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (self->mOrder[i] != UNK_ORDER_NONE) {
+            fn_8015F8FC(lbl_8053AB10->unk_0x30, 0, &self->mPositions[self->mOrder[i]], 5);
+        }
+    }
 }

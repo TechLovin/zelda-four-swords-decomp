@@ -1,2 +1,78 @@
 /* Functions from 0x8039D30C to 0x8039D770, found by decomp-toolkit. */
 #include "common.h"
+
+#pragma exceptions on
+#pragma cplusplus on
+
+#define ENTRY_MAX 42
+#define ICON_MAX 3
+#define ICON_TAG -2
+#define LINE_LENGTH 28
+
+/* same object as in text_8039A510.c */
+typedef struct UnkStruct_8039A510 {
+    /* 0x000 */ u8 unk_0x000[0x3C];
+    /* 0x03C */ u32 unk_0x03C; /* flags of lines 0-31 */
+    /* 0x040 */ u32 unk_0x040; /* flags of lines 32-63 */
+    /* 0x044 */ u8 unk_0x044[0x1EE - 0x44];
+    /* 0x1EE */ u8 unk_0x1EE[ICON_MAX]; /* icon lines */
+    /* 0x1F1 */ u8 unk_0x1F1[0x1FE - 0x1F1];
+    /* 0x1FE */ s8 unk_0x1FE[ICON_MAX]; /* icon columns */
+    /* 0x201 */ u8 unk_0x201;
+    /* 0x202 */ s8 unk_0x202[ENTRY_MAX]; /* first line of each page */
+    /* 0x22C */ u8 unk_0x22C;
+    /* 0x22D */ s8 unk_0x22D[ENTRY_MAX]; /* characters per line */
+    /* 0x257 */ u8 unk_0x257[0x284 - 0x257];
+} UnkStruct_8039A510; // size 0x284
+
+typedef struct UnkActor {
+    /* 0x000 */ u8 unk_0x000[0x15C];
+    /* 0x15C */ s32 unk_0x15C; /* page */
+    /* 0x160 */ u8 unk_0x160[0xC];
+    /* 0x16C */ s32 unk_0x16C;
+    /* 0x170 */ u8 unk_0x170[0x1A1 - 0x170];
+    /* 0x1A1 */ u8 unk_0x1A1;
+    /* 0x1A2 */ u8 unk_0x1A2[0x3B2 - 0x1A2];
+    /* 0x3B2 */ u8 unk_0x3B2[ICON_MAX];
+} UnkActor;
+
+/* same object as in text_8039CDF8.c */
+typedef struct UnkStruct_8039D0DC {
+    /* 0x000 */ u8 unk_0x000[0x38];
+    /* 0x038 */ UnkStruct_8039A510 unk_0x038;
+    /* 0x2BC */ u8 unk_0x2BC[0x4];
+    /* 0x2C0 */ char* unk_0x2C0;
+    /* 0x2C4 */ char* unk_0x2C4;
+    /* 0x2C8 */ u8 unk_0x2C8[0x4];
+    /* 0x2CC */ s32 unk_0x2CC; /* line */
+    /* 0x2D0 */ s32 unk_0x2D0; /* length of the text */
+    /* 0x2D4 */ u8 unk_0x2D4;  /* next icon */
+    /* 0x2D5 */ u8 unk_0x2D5;
+    /* 0x2D8 */ UnkActor* unk_0x2D8;
+} UnkStruct_8039D0DC;
+
+static inline BOOL isLineFlagSet(UnkStruct_8039A510* self, s32 line) {
+    if (line < 32) {
+        return ((u64)self->unk_0x03C & (1 << line)) != 0 ? TRUE : FALSE;
+    } else if (line < 64) {
+        return ((u64)self->unk_0x040 & (1 << (line - 32))) != 0 ? TRUE : FALSE;
+    }
+    return FALSE;
+}
+
+/* line of the next icon in its page */
+static inline s32 getNextIconLine(UnkStruct_8039D0DC* self) {
+    return self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1;
+}
+
+/* appends the position of the next icon: each icon has its own range of codes */
+static inline void addIconPos(UnkStruct_8039D0DC* self, s32 offset, s32 base) {
+    self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
+    self->unk_0x2C0[self->unk_0x2D0++] = offset + self->unk_0x038.unk_0x1FE[self->unk_0x2D4] + base;
+    self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
+    if (self->unk_0x2D8->unk_0x1A1 && getNextIconLine(self) == 0) {
+        self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLine(self) + base + 0x21;
+    } else {
+        self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLine(self) + base + 0x20;
+    }
+}

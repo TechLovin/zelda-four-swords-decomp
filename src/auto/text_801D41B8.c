@@ -99,9 +99,6 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char lbl_80469488[]; /* "player_sob.bin" */
 extern const s32 lbl_8053EE00;    /* 110, duration of the fade */
-extern const f32 lbl_8053F0A0;    /* 255.0f */
-extern const f32 lbl_8053F0A4;    /* 1.0f */
-extern const f32 lbl_8053F0B0;    /* 0.0f */
 
 u8 fn_801CD2F8(s32 layer);
 u16 fn_8022461C(Vec3f* pos, s32 layer); /* the tile type at a position */
@@ -154,4 +151,52 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_801D41B8(UnkActor* __restrict self) {
+    Vec3f pos;
+    s32 index;
+    u8 alpha;
+    u8 visible = FALSE;
+
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    if (fn_801CD2F8(self->unk_0x56C)) {
+        pos.x = self->mPos.x;
+        pos.y = self->mPos.y;
+        pos.z = self->mPos.z;
+        index = 0x3E;
+        alpha = 255.0f * self->mTimer * (1.0f / lbl_8053EE00);
+    } else {
+        pos.x = self->unk_0x570.x;
+        pos.y = self->unk_0x570.y;
+        pos.z = self->unk_0x570.z;
+        index = 0x3F;
+        alpha = 255.0f - 255.0f * self->mTimer * (1.0f / lbl_8053EE00);
+    }
+    if (fn_8022461C(&pos, 0) == 1) {
+        switch (fn_80226850(&pos, 0)) {
+            case 0x9B:
+            case 0x9C:
+                visible = TRUE;
+                break;
+        }
+    }
+    if (visible && alpha != 0) {
+        UnkDrawParams params;
+
+        UnkDrawParams_init(&params);
+        params.unk_0x30 = 0xE;
+        params.unk_0x2E = 0;
+        params.mPaletteMap.unk_0x10.color.a = alpha;
+        if (UnkScene_getUnk131DF(fn_802D6A9C(), self->mLayer)) {
+            params.unk_0x1F = 0;
+        }
+        if (self->unk_0x560 != 4) {
+            params.mPaletteMap.mEntries[7] = self->unk_0x560 + 0xC;
+        }
+        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80469488);
+        fn_802F86CC(lbl_8053AB10->unk_0x20, &pos, sob, index, 1.0f, 1.0f, &params);
+    }
 }

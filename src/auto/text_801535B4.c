@@ -171,7 +171,11 @@ void* fn_801F8544(void* manager, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void* fn_801F9484(void* manager, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 typedef struct {
-    /* 0x000 */ u8 unk_0x000[0x94];
+    /* 0x000 */ void* vtbl;
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[0x4];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x7C];
     /* 0x094 */ u16 unk_0x094;
     /* 0x096 */ u8 unk_0x096[0x22];
     /* 0x0B8 */ s32 unk_0x0B8;

@@ -169,6 +169,7 @@ extern "C" void fn_8011AD50(Actor* self) {
     UnkStruct_801902C0_setUnk7A8(fn_801902C0(), 1);
 
     switch (self->mState) {
+        case 1:
         case 3:
             break;
         case 2:

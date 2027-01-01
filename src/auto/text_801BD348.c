@@ -178,4 +178,3 @@ void fn_801BD348(UnkActor_801BD348* self) {
     }
     UnkActor_spawnParts(self);
 }
-#pragma cplusplus reset

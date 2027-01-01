@@ -126,6 +126,10 @@ static inline u8 UnkStruct_80529DEC_getCount(const UnkStruct_80529DEC* self) {
     return self->unk_0x24F;
 }
 
+static inline UnkClass_8053AED0* UnkClass_8053AED0_getInstance() {
+    return lbl_8053AED0;
+}
+
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
     return self->mRandomSeed;
@@ -213,7 +217,7 @@ extern "C" void fn_80161290(UnkActor_80160650* self) {
     if ((self->unk_0x230 == 0 || self->unk_0x230 == 5) && lbl_8053AAF8->unk_0x7F == 1) {
         if (!(getSlotFlags() & 1)) {
             getCurrentSlot()->unk_0x73 |= 1;
-            fn_8043D67C(lbl_8053AED0, 0x339, 0, lbl_80529DEC.unk_0x24F);
+            fn_8043D67C(lbl_8053AED0, 0x339, 0, UnkStruct_80529DEC_getCount(&lbl_80529DEC));
         }
     }
 }

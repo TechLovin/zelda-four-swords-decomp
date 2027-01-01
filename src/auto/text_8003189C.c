@@ -31,6 +31,15 @@ struct JASWaveInfo {
 }; // size 0x28
 
 struct JASChannelParams {
+    void operator=(const JASChannelParams& other) {
+        mVolume = other.mVolume;
+        mPitch = other.mPitch;
+        unk_0x08 = other.unk_0x08;
+        mPan = other.mPan;
+        mFxMix = other.mFxMix;
+        mDolby = other.mDolby;
+    }
+
     /* 0x00 */ f32 mVolume;
     /* 0x04 */ f32 mPitch;
     /* 0x08 */ f32 unk_0x08;
@@ -380,6 +389,63 @@ extern "C" s32 fn_800323C0(void* arg) {
 
 extern "C" void fn_8003241C(u32 type, struct JASChannel* channel, void* dspChannel, void* arg) {
     fn_80032458((JASAramStream*)arg, type, channel, dspChannel);
+}
+
+extern "C" BOOL fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags); /* OSReceiveMessage */
+extern "C" void fn_80032D54(JASAramStream* self);                                  /* JASAramStream::channelStart */
+extern "C" void fn_80032F48(JASAramStream* self, u16 directRelease);               /* JASAramStream::channelStop */
+extern "C" s32 fn_80032BAC(JASAramStream* self) {
+    OSMessage message;
+
+    while (fn_80042FE4(&self->mLoadQueue, &message, 0)) {
+        switch ((s32)message) {
+            case 4:
+                self->mPrepared = true;
+                break;
+            case 5:
+                self->unk_0xAD = true;
+                break;
+        }
+    }
+    if (!self->mPrepared) {
+        return 0;
+    }
+    while (fn_80042FE4(&self->mCommandQueue, &message, 0)) {
+        switch ((u32)message & 0xFF) {
+            case 0:
+                fn_80032D54(self);
+                break;
+            case 1:
+                fn_80032F48(self, (u32)message >> 16);
+                break;
+            case 2:
+                self->mPauseFlags |= 1;
+                break;
+            case 3:
+                self->mPauseFlags &= ~1;
+                break;
+        }
+    }
+    if (lbl_8053A379) {
+        self->mPauseFlags |= 8;
+    }
+    if (lbl_8053A378) {
+        self->mPauseFlags |= 2;
+    }
+    for (int i = 0; i < self->mChannelNum; i++) {
+        JASChannel* channel = self->mChannels[i];
+        if (channel != 0) {
+            JASChannelParams params;
+            params.mVolume = self->mChannelVolume * self->mVolume[i];
+            params.mPitch = self->mPitch;
+            params.unk_0x08 = 0.0f;
+            params.mPan = self->mPan[i];
+            params.mFxMix = self->mFxMix[i];
+            params.mDolby = self->mDolby[i];
+            channel->mParams = params;
+        }
+    }
+    return 0;
 }
 
 extern "C" void fn_80032F48(JASAramStream* self, u16 directRelease) {

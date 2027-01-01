@@ -25,7 +25,8 @@ typedef struct UnkActor_801D4C70 {
     /* 0x000 */ u8 unk_0x000[0xC];
     /* 0x00C */ Vec3f mPos;
     /* 0x018 */ u8 unk_0x018[0x3C - 0x18];
-    /* 0x03C */ Vec3f mVelocity;
+    /* 0x03C */ Vec2f mVelocity;
+    /* 0x044 */ f32 mVelocityZ;
     /* 0x048 */ u8 unk_0x048[0x248 - 0x48];
     /* 0x248 */ s32 mState;
     /* 0x24C */ u8 unk_0x24C[0x254 - 0x24C];
@@ -109,8 +110,8 @@ void fn_801D4C70(UnkActor_801D4C70* self) {
         if (self->unk_0x5D1 != 0) {
             Vec2f velocity;
 
-            velocity.x = lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].sin;
-            velocity.y = lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].cos;
+            Vec2f_set(&velocity, lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].sin,
+                      lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].cos);
             self->mVelocity.x = velocity.x;
             self->mVelocity.y = velocity.y;
         } else {
@@ -147,8 +148,7 @@ void fn_801D4C70(UnkActor_801D4C70* self) {
                 break;
             }
             if (moving) {
-                velocity.y = target.y - self->mPos.y;
-                velocity.x = target.x - self->mPos.x;
+                Vec2f_set(&velocity, target.x - self->mPos.x, target.y - self->mPos.y);
                 if (!(velocity.x * velocity.x + velocity.y * velocity.y <= lbl_8053F0D0 * lbl_80539D44[0])) {
                     Vec2f_scale(&velocity, invSqrt(velocity.x * velocity.x + velocity.y * velocity.y));
                 }

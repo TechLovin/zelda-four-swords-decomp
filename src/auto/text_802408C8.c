@@ -85,7 +85,10 @@ public:
     }
 
     /* restart the trail of positions at a point on the ground */
-    void resetTrail(f32 x, f32 y, f32 z) {
+    void resetTrail(const Vec3f& pos) {
+        f32 x = pos.x;
+        f32 y = pos.y;
+        f32 z = pos.z;
         for (s32 i = 0; i < TRAIL_LENGTH; i++) {
             mTrail[i].set(x, y, z);
             mTrail[i].z = 0.0f;
@@ -112,13 +115,19 @@ public:
 };
 
 extern "C" void fn_802408C8(UnkPlayer* self, s32 id, const Vec3f* pos) {
-    if (self->mLeader >= 0) {
+    if (self->mLeader >= 0 || !self->isOnScreen(id, pos) || fn_80270A8C(self) || self->unk_0xCE8) {
         return;
     }
-    if (self->isOnScreen(id, pos) && !fn_80270A8C(self) && !self->unk_0xCE8) {
-        fn_80248004(self, 5, 0);
-        if (self->getMode() == 5) {
-            self->resetTrail(pos->x, pos->y, pos->z);
+    fn_80248004(self, 5, 0);
+    if (self->getMode() == 5) {
+        f32 x = pos->x;
+        f32 y = pos->y;
+        f32 z = pos->z;
+        for (s32 i = 0; i < TRAIL_LENGTH; i++) {
+            self->mTrail[i].set(x, y, z);
+            self->mTrail[i].z = 0.0f;
+            self->unk_0x284[i] = 0;
         }
+        self->unk_0x1216 = 1;
     }
 }

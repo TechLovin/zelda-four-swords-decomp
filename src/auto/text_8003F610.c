@@ -3884,6 +3884,72 @@ void fn_80045A04(void* val) {
     OSRestoreInterrupts(enabled);
 }
 
+#pragma auto_inline off
+void OSCancelThread(OSThread* thread) {
+    BOOL enabled;
+    OSThread* next;
+    OSThread* prev;
+
+    enabled = OSDisableInterrupts();
+    switch (thread->state) {
+    case OS_THREAD_STATE_READY:
+        if (thread->suspend <= 0) {
+            fn_800452D4(thread);
+        }
+        break;
+    case OS_THREAD_STATE_RUNNING:
+        RunQueueHint_8053A48C = TRUE;
+        break;
+    case OS_THREAD_STATE_WAITING:
+        next = thread->link.next;
+        prev = thread->link.prev;
+        if (next == NULL) {
+            thread->queue->tail = prev;
+        } else {
+            next->link.prev = prev;
+        }
+        if (prev == NULL) {
+            thread->queue->head = next;
+        } else {
+            prev->link.next = next;
+        }
+        thread->queue = NULL;
+        if (thread->suspend <= 0 && thread->mutex != NULL) {
+            UpdatePriority(thread->mutex->thread);
+        }
+        break;
+    default:
+        OSRestoreInterrupts(enabled);
+        return;
+    }
+
+    OSClearContext(&thread->context);
+    if (thread->attr & OS_THREAD_ATTR_DETACH) {
+        next = thread->linkActiveNext;
+        prev = thread->linkActivePrev;
+        if (next == NULL) {
+            __OSActiveThreadQueue.tail = prev;
+        } else {
+            next->linkActivePrev = prev;
+        }
+        if (prev == NULL) {
+            __OSActiveThreadQueue.head = next;
+        } else {
+            prev->linkActiveNext = next;
+        }
+        thread->state = 0;
+    } else {
+        thread->state = OS_THREAD_STATE_MORIBUND;
+    }
+    fn_8004370C(thread);
+    fn_80046228(&thread->queueJoin);
+    if (RunQueueHint_8053A48C) {
+        SelectThread(FALSE);
+    }
+    OSRestoreInterrupts(enabled);
+}
+#pragma auto_inline reset
+
 void fn_80045CA4(OSThread* thread) {
     BOOL enabled = OSDisableInterrupts();
 

@@ -900,6 +900,87 @@ s16* fn_80429918(s32 numSamples) {
     return lbl_8052AD40[lbl_8053AE94];
 }
 
+void fn_804299C0(s16* destination, s16* source, u32 sample) {
+    u32 sampleNum;
+    u32 requestSample;
+    u32 i;
+    s32 mix;
+    s16* dst;
+    s16* src;
+    u16 attenuation;
+
+    if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mInternalState == 2 && lbl_8052AAD0.mAudioExist) {
+        requestSample = sample;
+        dst = destination;
+
+        while (TRUE) {
+            if (lbl_8052AAD0.mPlayAudioBuffer == NULL) {
+                if ((lbl_8052AAD0.mPlayAudioBuffer = fn_8042E314(0)) == NULL) {
+                    memset(dst, 0, requestSample * 4);
+                    return;
+                }
+                lbl_8052AAD0.mCurAudioNumber++;
+            }
+
+            if (lbl_8052AAD0.mPlayAudioBuffer->mValidSample != 0) {
+                if (lbl_8052AAD0.mPlayAudioBuffer->mValidSample >= requestSample) {
+                    sampleNum = requestSample;
+                } else {
+                    sampleNum = lbl_8052AAD0.mPlayAudioBuffer->mValidSample;
+                }
+
+                src = lbl_8052AAD0.mPlayAudioBuffer->mCurPtr;
+
+                for (i = 0; i < sampleNum; i++) {
+                    if (lbl_8052AAD0.mRampCount != 0) {
+                        lbl_8052AAD0.mRampCount--;
+                        lbl_8052AAD0.mCurVolume += lbl_8052AAD0.mDeltaVolume;
+                    } else {
+                        lbl_8052AAD0.mCurVolume = lbl_8052AAD0.mTargetVolume;
+                    }
+
+                    attenuation = lbl_804B14C0[(s32)lbl_8052AAD0.mCurVolume];
+
+                    mix = 0.7f * ((attenuation * src[0]) >> 15);
+                    if (mix < -32768) {
+                        mix = -32768;
+                    }
+                    if (mix > 32767) {
+                        mix = 32767;
+                    }
+                    dst[0] = mix;
+
+                    mix = 0.7f * ((attenuation * src[1]) >> 15);
+                    if (mix < -32768) {
+                        mix = -32768;
+                    }
+                    if (mix > 32767) {
+                        mix = 32767;
+                    }
+                    dst[1] = mix;
+
+                    dst += 2;
+                    src += 2;
+                }
+
+                requestSample -= sampleNum;
+                lbl_8052AAD0.mPlayAudioBuffer->mValidSample -= sampleNum;
+                lbl_8052AAD0.mPlayAudioBuffer->mCurPtr = src;
+
+                if (lbl_8052AAD0.mPlayAudioBuffer->mValidSample == 0) {
+                    fn_8042E33C(lbl_8052AAD0.mPlayAudioBuffer);
+                    lbl_8052AAD0.mPlayAudioBuffer = NULL;
+                }
+
+                if (requestSample == 0) {
+                    return;
+                }
+            }
+        }
+    }
+    memset(destination, 0, sample * 4);
+}
+
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_80429BE4(void* yImage, void* uImage, void* vImage, s16 x, s16 y, s16 textureWidth, s16 textureHeight,
@@ -1877,6 +1958,118 @@ void fn_8042DA10(void) {
     }
 }
 
+u32 PPCMfhid2(void);
+void fn_80041018(u8* addr, u32 nBytes); /* DCZeroRange */
+u8 fn_8042D3E4(void);                   /* __THPReadQuantizationTable */
+#pragma push
+#pragma use_lmw_stmw on
+s32 fn_8042DA54(void* file, void* tileY, void* tileU, void* tileV, void* work) {
+    u8 allDone;
+    u8 status;
+
+    if (file == NULL) {
+        goto err_no_input;
+    }
+    if (tileY == NULL || tileU == NULL || tileV == NULL) {
+        goto err_no_output;
+    }
+    if (work == NULL) {
+        goto err_no_work;
+    }
+    if (!(PPCMfhid2() & 0x10000000)) {
+        goto err_lc_not_enabled;
+    }
+    if (lbl_8053AE78 == FALSE) {
+        goto err_not_initialized;
+    }
+
+    lbl_8053AE70 = (u8*)work;
+    lbl_8053AE74 = (THPFileInfo*)OSRoundUp32B(lbl_8053AE70);
+    lbl_8053AE70 = (u8*)OSRoundUp32B(lbl_8053AE70) + sizeof(THPFileInfo);
+    fn_80041018((u8*)lbl_8053AE74, sizeof(THPFileInfo));
+    lbl_8053AE74->cnt = 33;
+    lbl_8053AE74->currentY = 0;
+    lbl_8053AE74->file = (u8*)file;
+    allDone = FALSE;
+
+    for (;;) {
+        if (*(lbl_8053AE74->file)++ != 0xFF) {
+            goto err_bad_syntax;
+        }
+        while (*lbl_8053AE74->file == 0xFF) {
+            lbl_8053AE74->file++;
+        }
+
+        status = *(lbl_8053AE74->file)++;
+
+        if (status <= 0xD7) {
+            if (status == 0xC4) {
+                status = fn_8042D20C();
+                if (status != 0) {
+                    goto err_bad_status;
+                }
+            } else if (status == 0xC0) {
+                status = fn_8042D8D4();
+                if (status != 0) {
+                    goto err_bad_status;
+                }
+            } else {
+                goto err_unsupported_marker;
+            }
+        } else if (0xD8 <= status && status <= 0xDF) {
+            if (status == 0xDD) {
+                fn_8042CF9C();
+            } else if (status == 0xDB) {
+                status = fn_8042D3E4();
+                if (status != 0) {
+                    goto err_bad_status;
+                }
+            } else if (status == 0xDA) {
+                status = fn_8042D7B8();
+                if (status != 0) {
+                    goto err_bad_status;
+                }
+                allDone = TRUE;
+            } else if (status == 0xD8) {
+                /* start of image: nothing to read */
+            } else {
+                goto err_unsupported_marker;
+            }
+        } else if (0xE0 <= status) {
+            if ((0xE0 <= status && status <= 0xEF) || status == 0xFE) {
+                lbl_8053AE74->file += (lbl_8053AE74->file[0] << 8) | lbl_8053AE74->file[1];
+            } else {
+                goto err_unsupported_marker;
+            }
+        }
+
+        if (allDone) {
+            break;
+        }
+    }
+
+    fn_8042DA10();
+    fn_8042CC50(tileY, tileU, tileV);
+    return 0;
+
+err_no_input:
+    return 25;
+err_no_output:
+    return 27;
+err_no_work:
+    return 26;
+err_unsupported_marker:
+    return 11;
+err_bad_syntax:
+    return 3;
+err_bad_status:
+    return status;
+err_lc_not_enabled:
+    return 28;
+err_not_initialized:
+    return 29;
+}
+#pragma pop
 void fn_8042DC88(THPAudioDecodeInfo* info, u8* ptr) {
     info->encodeData = ptr;
     info->offset = 2;

@@ -84,6 +84,29 @@ void fn_80043644(OSMutex* mutex);                          // OSUnlockMutex
 void* fn_800838C8(JKRHeap* heap, u32 size, int alignment); // JKRHeap::alloc
 void fn_800838F4(void* ptr, JKRHeap* heap);                // JKRHeap::free
 s32 fn_80080F1C(u8* src, u8* dst);                         // decompSZS_subroutine
+void* fn_80083868(u32 size, int alignment, JKRHeap* heap); // JKRHeap::alloc
+s32 fn_8007E5F0(u8* src);                                  // JKRDecomp::checkCompressed
+s32 fn_8007E23C(u8* src, u8* dst, u32 srcLength, u32 dstLength);       // JKRDecomp::orderSync
+void fn_8008A324(const char* file, int line, const char* format, ...); // JUTException::panic_f
+
+typedef struct JKRDvdFileVtbl {
+    /* 0x00 */ void* unk_0x0[7];
+    /* 0x1C */ s32 (*getFileSize)(JKRDvdFile* self);
+} JKRDvdFileVtbl;
+
+// JKRDecomp::checkCompressed, with ASR archives treated as uncompressed
+static inline s32 checkCompressed_noASR(u8* src) {
+    s32 compression = fn_8007E5F0(src);
+    if (compression == 3) {
+        compression = 0;
+    }
+    return compression;
+}
+
+// size of the expanded data, from an SZP / SZS header
+static inline u32 getExpandSize(u8* src) {
+    return (src[4] << 24) | (src[5] << 16) | (src[6] << 8) | src[7];
+}
 // JKRDecompressFromDVD
 s32 fn_80080DA8(JKRDvdFile* file, u8* dst, u32 fileSize, u32 maxDest, u32 fileOffset, u32 srcOffset, u32* returnSize);
 

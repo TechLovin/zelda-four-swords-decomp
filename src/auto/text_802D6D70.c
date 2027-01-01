@@ -366,7 +366,7 @@ u8 fn_802D6D70(void* scene, const Vec2f* pos, const Vec2f* key, u32 params, u32 
     return result;
 }
 
-void fn_802D6F38(UnkStruct_8053AAF8_04_0C* self, u32 params, const Vec2f* pos, u32 id, u8 add) {
+void fn_802D6F38(UnkStruct_8053AAF8_04_0C* __restrict self, u32 params, const Vec2f* __restrict pos, u32 id, u8 add) {
     s32 i = 0;
     s32 j;
 
@@ -388,7 +388,8 @@ void fn_802D6F38(UnkStruct_8053AAF8_04_0C* self, u32 params, const Vec2f* pos, u
             }
         }
         self->unk_0x13068[i] = params;
-        Vec2f_copy(&self->unk_0x13088[i], pos);
+        self->unk_0x13088[i].x = pos->x;
+        self->unk_0x13088[i].y = pos->y;
         self->unk_0x130C8[i] = id;
     } else {
         for (i = 0; i < 8; i++) {

@@ -614,6 +614,17 @@ static inline void GDWriteXFCmdHdr(u16 addr, u8 len) {
     GDWrite_u16(addr);
 }
 
+static inline void GDWriteXFCmd(u16 addr, u32 val) {
+    GDWrite_u8(0x10);
+    GDWrite_u16(0);
+    GDWrite_u16(addr);
+    GDWrite_u32(val);
+}
+
+static inline void J3DGDSetNumTexGens(u8 numTexGens) {
+    GDWriteXFCmd(0x103F, numTexGens);
+}
+
 typedef struct J3DTexMtxInfo {
     /* 0x00 */ u8 mProjection;
     /* 0x01 */ u8 mInfo;

@@ -36,3 +36,85 @@ UnkScene* fn_802D6A9C(void);
 static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
+
+void fn_80274988(UnkPlayer* player) {
+    s32 layer;
+
+    player->unk_0x3FA++;
+    player->unk_0x11C0 = 0;
+    if (fn_802486A0(player) == 3 && !fn_8023434C(player->unk_0x4)) {
+        if (player->unk_0x3FA < 3) {
+            player->unk_0x3FB = 9;
+            player->unk_0x11C0 = -0x6000;
+        } else if (player->unk_0x3FA < 7) {
+            player->unk_0x3FB = 8;
+            player->unk_0x11C0 = -0x7000;
+        } else if (player->unk_0x3FA < 8) {
+            player->unk_0x3FB = 9;
+            player->unk_0x11C0 = -0x6000;
+        } else if (player->unk_0x3FA < 9) {
+            player->unk_0x3FB = 10;
+            player->unk_0x11C0 = -0x4000;
+        } else if (player->unk_0x3FA < 10) {
+            player->unk_0x3FB = 0;
+            player->unk_0x11C0 = -0x2000;
+        } else if (player->unk_0x3FA < 31) {
+            player->unk_0x3FB = ((player->unk_0x3FA - 10) / 3 + 1) & 7;
+            player->unk_0x11C0 = (player->unk_0x3FA - 10) * 0xAAA;
+        } else if (player->unk_0x3FA < 34) {
+            player->unk_0x3FB = 11;
+            player->unk_0x11C0 = (player->unk_0x3FA - 10) * 0xAAA;
+        } else {
+            player->unk_0x3FB = 11;
+            fn_802A20F0(lbl_8053AC98, player->unk_0x8, player->unk_0x4, player->unk_0x3B4, 0, 1);
+            fn_80251AEC(player, 0);
+        }
+    } else {
+        if (player->unk_0x3FA < 3) {
+            player->unk_0x3FB = 9;
+            player->unk_0x11C0 = -0x6000;
+        } else if (player->unk_0x3FA < 7) {
+            player->unk_0x3FB = 8;
+            player->unk_0x11C0 = -0x7000;
+        } else if (player->unk_0x3FA < 8) {
+            player->unk_0x3FB = 9;
+            player->unk_0x11C0 = -0x6000;
+        } else if (player->unk_0x3FA < 9) {
+            player->unk_0x3FB = 10;
+            player->unk_0x11C0 = -0x4000;
+        } else if (player->unk_0x3FA < 10) {
+            player->unk_0x3FB = 0;
+            player->unk_0x11C0 = -0x2000;
+        } else if (player->unk_0x3FA < 24) {
+            player->unk_0x3FB = ((player->unk_0x3FA - 10) / 2 + 1) & 7;
+            player->unk_0x11C0 = (player->unk_0x3FA - 10) * 0x1000;
+        } else if (player->unk_0x3FA < 26) {
+            player->unk_0x3FB = 11;
+            player->unk_0x11C0 = (player->unk_0x3FA - 10) * 0x1000;
+        } else {
+            player->unk_0x3FB = 11;
+            fn_802A20F0(lbl_8053AC98, player->unk_0x8, player->unk_0x4, player->unk_0x3B4, 0, 1);
+            fn_80251AEC(player, 0);
+        }
+    }
+
+    switch (player->unk_0x3DC) {
+        case 0:
+            break;
+        case 1:
+            player->unk_0x11C0 += 0x8000;
+            break;
+        case 2:
+            player->unk_0x11C0 += 0x4000;
+            break;
+        case 3:
+            player->unk_0x11C0 -= 0x4000;
+            break;
+    }
+
+    layer = player->unk_0x3B4;
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
+        player->unk_0x11C0 = -player->unk_0x11C0;
+    }
+    fn_802765C0(player);
+}

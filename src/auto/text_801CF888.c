@@ -31,7 +31,7 @@ static inline f32 lengthSquared(f32 x, f32 y) {
 }
 
 static inline BOOL isZero(f32 x, f32 y) {
-    return lengthSquared(x, y) <= lbl_8053EFE0 * lbl_80539D44[0];
+    return lengthSquared(x, y) <= 32.0f * lbl_80539D44[0];
 }
 
 static inline void scaleXY(f32* x, f32* y, f32 scale) {

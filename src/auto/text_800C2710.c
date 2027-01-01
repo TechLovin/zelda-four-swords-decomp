@@ -429,8 +429,8 @@ public:
     /* 0x3C */ virtual void unkVirtual_0x3C();
     /* 0x40 */ virtual s32 countDLSize();
     /* 0x44 */ virtual u32 getType();
-    /* 0x48 */ virtual void setTexNo(u32 idx, u16 texNo);
-    /* 0x4C */ virtual void setTexNo(u32 idx, const u16* texNo);
+    /* 0x48 */ virtual void setTexNo(u32 idx, const u16* texNo);
+    /* 0x4C */ virtual void setTexNo(u32 idx, u16 texNo);
     /* 0x50 */ virtual u16 getTexNo(u32 idx);
     /* 0x54 */ virtual void setTevOrder(u32 idx, J3DTevOrder order);
     /* 0x58 */ virtual void setTevOrder(u32 idx, const J3DTevOrder* order);

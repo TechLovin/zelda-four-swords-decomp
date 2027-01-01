@@ -62,5 +62,77 @@ static inline f32 getCos(s16 angle) {
 }
 
 static inline s16 atan2Angle(f32 y, f32 x) {
-    return fn_80093340(lbl_80534C00, y, x) * lbl_8053ECB8;
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+    return radians * lbl_8053ECB8;
+}
+
+#pragma use_lmw_stmw on
+void fn_801BE3BC(UnkActor_801BE3BC* self) {
+    if (self->mFlags & 0x2000) {
+        s32 startSwitch = self->mStartSwitch;
+
+        if (startSwitch != 0 && fn_802D800C(fn_802D6A9C(), startSwitch)) {
+            self->mFlags &= ~0x2000;
+            fn_801BE6C4(self, 0);
+        }
+    }
+    if (!(self->mFlags & 0x2000)) {
+        s32 stopSwitch = self->mStopSwitch;
+
+        if (stopSwitch != 0 && fn_802D800C(fn_802D6A9C(), stopSwitch)) {
+            self->mFlags |= 0x2000;
+        }
+    }
+    if (self->mFlags & 0x2000) {
+        fn_801BE6C4(self, 1);
+        return;
+    }
+    if (self->unk_0x108 <= 0) {
+        return;
+    }
+
+    switch (self->mState) {
+    case 0:
+        if (self->mStateTime >= self->mTimer) {
+            fn_801BE6C4(self, 1);
+        }
+        break;
+    case 1:
+        if (!(self->mFlags & 0x2000)) {
+            fn_801F0E34(self, 0x400C1, 0);
+        }
+        self->mAngle += 0x100;
+        if (self->mStateTime >= 30) {
+            s32 target = -1;
+            s16 angle = atan2Angle(lbl_8053ECAC * getSin(self->mAngle), lbl_8053ECA8 * getCos(self->mAngle));
+            s32 i;
+
+            for (i = 0; i < 4; i++) {
+                if (fn_801D08B4(self, i, &self->mPos, lbl_8053ECBC * self->mRange)) {
+                    f32 dy = fn_8023E724(i)->y - (lbl_8053ECA4 + self->mPos.y);
+                    f32 dx = fn_8023E724(i)->x - self->mPos.x;
+                    s16 diff = angle - atan2Angle(dx, dy);
+
+                    if (lbl_8053ECC0 * __fabsf(diff) <= lbl_8053ECC4) {
+                        target = i;
+                        break;
+                    }
+                }
+            }
+            if (target >= 0) {
+                fn_801BE6C4(self, 2);
+            }
+        }
+        break;
+    case 2:
+        if (self->mStateTime >= 15) {
+            fn_801BE6C4(self, 3);
+        }
+        break;
+    case 3:
+        if (self->mStateTime >= self->mTimer) {
+            fn_801BE6C4(self, 1);
+        }
+        break;
+    }
 }

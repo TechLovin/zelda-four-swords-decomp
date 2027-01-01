@@ -163,6 +163,15 @@ extern const char lbl_8045E488[] = ":::there is some error in this heap!\n";
 extern const char lbl_8045E4B0[] = " attr  address:   size    gid aln   prev_ptr next_ptr\n";
 extern const char lbl_8045E4E8[] = "(Used Blocks)\n";
 extern const char lbl_8045E4F8[] = "xxxxx %08x: --------  --- ---  (-------- --------)\nabort\n";
+extern const char lbl_8045E534[] = "%s %08x: %08x  %3d %3d  (%08x %08x)\n";
+extern const char lbl_8045E55C[] = "(Free Blocks)\n";
+extern const char lbl_8045E56C[] = "%d / %d bytes (%6.2f%%) used (U:%d F:%d)\n";
+extern const char lbl_8053B70C[7]; /* " NONE\n" */
+extern const char lbl_8053B714[6]; /* " temp" */
+extern const char lbl_8053B71C[6]; /* "alloc" */
+extern const char lbl_8053B724[6]; /* " free" */
+void fn_80088FA8(const char* format, ...); /* JUTReportConsole_f */
+void fn_80089084(const char* message);     /* JUTReportConsole */
 extern const char lbl_8053B708[3];                                     /* "%s" */
 void fn_8008A324(const char* file, int line, const char* format, ...); /* JUTException::panic_f */
 

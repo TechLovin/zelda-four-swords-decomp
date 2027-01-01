@@ -125,6 +125,10 @@ static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
     return layer == fn_8023DE58(player);
 }
 
+static inline void UnkTarget_setVelocity(UnkTarget_802075D8* self, const Vec3f& velocity) {
+    Vec3f_copy(&self->mVelocity, &velocity);
+}
+
 /* Keeps the vertical velocity */
 static inline void UnkTarget_setVelocityXY(UnkTarget_802075D8* self, f32 x, f32 y) {
     Vec3f velocity;

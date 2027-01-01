@@ -75,14 +75,6 @@ static inline void UnkGeldmanScreen_setFlag(u8 flag) {
     lbl_8053AF18->unk_0x32 |= flag;
 }
 
-static inline void UnkGeldmanScreen_setFrames(s32 frames) {
-    s32 seconds = frames / 60;
-
-    lbl_8053AF18->unk_0x30 = seconds;
-    lbl_8053AF18->unk_0x31 = (f32)(frames - seconds * 60) / 0.6f;
-    lbl_8053AF18->unk_0x32 |= 0x10;
-}
-
 static inline s32 getSpriteIndex(UnkActor_80101B48* self) {
     s32 index = self->unk_0x246;
     s32 offset = self->unk_0x247 * 2;

@@ -66,8 +66,11 @@ Vec3f* fn_8023E724(s32 player); /* the player's position */
 u8 fn_8030C210(void* self, Vec3f* pos);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, f32 x0, f32 y0, f32 x1, f32 y1) {
@@ -110,5 +113,101 @@ static inline void setCameraFocus(UnkStruct_8053AB10_24* camera, const Vec3f* po
         camera->unk_0x854 = lbl_8053C550;
         camera->unk_0x1D4 = lbl_8053C5D0;
         camera->unk_0x1D8 = lbl_8053C5D0;
+    }
+}
+
+void fn_80110454(UnkActor* self) {
+    switch (self->mState) {
+    case 3:
+    case 4:
+    case 5: {
+        Vec3f pos;
+
+        lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+        Vec3f_copy(&pos, fn_8023E724(0));
+        pos.y += -8.0f;
+        setCameraRange(lbl_8053AB10->unk_0x24, pos.x, pos.y - 96.0f, pos.x, 96.0f + pos.y);
+        break;
+    }
+    case 6:
+    case 7: {
+        Vec3f pos;
+
+        lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+        Vec3f_copy(&pos, fn_8023E724(0));
+        pos.y += self->unk_0x278;
+        requestUnk7F8(lbl_8053AB10->unk_0x24, 5, pos.x, pos.y - 96.0f, pos.x, 96.0f + pos.y);
+        break;
+    }
+    case 8:
+    case 9:
+    case 10: {
+        Vec3f pos;
+
+        lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+        Vec3f_copy(&pos, fn_8023E724(0));
+        fn_801CD950(&self->unk_0x278, -8.0f, 1.0f);
+        pos.y += self->unk_0x278;
+        requestUnk7F8(lbl_8053AB10->unk_0x24, 5, pos.x, pos.y - 96.0f, pos.x, 96.0f + pos.y);
+        break;
+    }
+    case 11:
+    case 12:
+    case 13:
+        lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+        lbl_8053AB10->unk_0x24->unk_0x17D = 1;
+        break;
+    case 14:
+    case 15: {
+        Vec3f pos;
+
+        lbl_8053AB10->unk_0x24->unk_0x17C = 1;
+        lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+        Vec3f_copy(&pos, &self->unk_0x024);
+        pos.y += -40.0f;
+        setCameraRange(lbl_8053AB10->unk_0x24, pos.x, pos.y - 180.0f, pos.x, 180.0f + pos.y);
+        break;
+    }
+    case 16:
+    case 17:
+    case 18:
+        lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+        setCameraRange(lbl_8053AB10->unk_0x24, self->unk_0x024.x, self->unk_0x024.y - lbl_8053C5E0,
+                       self->unk_0x024.x, lbl_8053C5E0 + self->unk_0x024.y);
+        break;
+    case 19:
+        lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+        setCameraRange(lbl_8053AB10->unk_0x24, self->unk_0x2D0.x, self->unk_0x2D0.y - lbl_8053C5E0,
+                       self->unk_0x2D0.x, lbl_8053C5E0 + self->unk_0x2D0.y);
+        break;
+    case 20: {
+        Vec3f pos;
+
+        lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+        Vec3f_copy(&pos, &self->mPos);
+        pos.y += -75.0f;
+        setCameraRange(lbl_8053AB10->unk_0x24, pos.x, pos.y - 130.0f, pos.x, 130.0f + pos.y);
+        break;
+    }
+    case 21:
+    case 22:
+    case 23: {
+        Vec3f pos;
+
+        lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+        Vec3f_copy(&pos, &self->mPos);
+        pos.y += -75.0f;
+        requestUnk7F8(lbl_8053AB10->unk_0x24, 5, pos.x, pos.y - 130.0f, pos.x, 130.0f + pos.y);
+        break;
+    }
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+        requestUnk17A(lbl_8053AB10->unk_0x24);
+        fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+        setCameraFocus(lbl_8053AB10->unk_0x24, &self->mPos);
+        break;
     }
 }

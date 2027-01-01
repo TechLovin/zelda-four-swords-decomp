@@ -85,6 +85,11 @@ struct UnkPane {
 };
 
 struct UnkActor_8039FB28 {
+    s32 get_0x178() const { return unk_0x178; }
+    s32 get_0x17C() const { return unk_0x17C; }
+    s16 get_0x190() const { return unk_0x190; }
+    s16 get_0x192() const { return unk_0x192; }
+
     void resetFlags() {
         unk_0x3AD = 0;
         unk_0x3AC = 0;

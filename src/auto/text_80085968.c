@@ -3210,8 +3210,8 @@ static void JUTException_showGPR(JUTException* self, OSContext* context) {
 
 #pragma cplusplus on
 /* JUTException::searchPartialModule */
-static bool JUTException_searchPartialModule(u32 address, u32* moduleId, u32* sectionId, u32* sectionOffset,
-                                             u32* nameOffset) {
+static inline bool JUTException_searchPartialModule(u32 address, u32* moduleId, u32* sectionId, u32* sectionOffset,
+                                                    u32* nameOffset) {
     if (address == 0) {
         return false;
     }
@@ -3293,18 +3293,15 @@ extern "C" u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) 
 
 /* JUTException::showGPRMap */
 extern "C" void fn_8008B214(JUTException* self, OSContext* context) {
-    bool found;
-    int i;
-    u32 address;
-
     if (lbl_8053A914 == 0) {
         return;
     }
 
-    found = false;
+    bool found = false;
     fn_80088710(lbl_8053A914, "-------------------------------- GPRMAP\n");
-    for (i = 0; i < 31; i++) {
-        address = context->gpr[i];
+    for (int i = 0; i < 31; i++) {
+        u32 address = context->gpr[i];
+
         if (address >= 0x80000000 && address <= 0x82FFFFFF) {
             found = true;
             fn_80088684(lbl_8053A914, "R%02d: %08XH", i, address);

@@ -4523,6 +4523,66 @@ void fn_80043858(OSCond* cond, OSMutex* mutex) {
     OSRestoreInterrupts(enabled);
 }
 
+typedef struct AppLoaderHeader {
+    /* 0x00 */ char date[16];
+    /* 0x10 */ void* entry;
+    /* 0x14 */ u32 size;
+    /* 0x18 */ u32 rebootSize;
+    /* 0x1C */ u32 reserved;
+} AppLoaderHeader; // size 0x20
+
+#define OS_BOOTROM_ADDR 0x81300000
+#define OS_APPLOADER_OFFSET 0x2440
+
+extern AppLoaderHeader lbl_804B4DA0; // Header
+extern s32 lbl_8053A448;             // SaveStart
+extern s32 lbl_8053A44C;             // SaveEnd
+extern BOOL __OSIsGcam;
+
+extern void fn_8004394C(u32 entryPoint);                                // Run
+extern void fn_80043DA8(s32 resetCode);                                 // __OSDoHotReset
+extern BOOL fn_8004A81C(DVDCommandBlock* block, DVDCBCallback callback); // DVDCancelStreamAsync
+extern s32 fn_8004A9EC(const DVDCommandBlock* block);                   // DVDGetCommandBlockStatus
+extern s32 fn_8004AAE4(s32 autoInval);                                  // DVDSetAutoInvalidation
+extern void fn_8004AAF4(void);                                          // DVDResume
+extern BOOL fn_8004AE98(void);                                          // DVDCheckDisk
+extern void fn_8004AF90(DVDCBCallback callback);                        // __DVDPrepareResetAsync
+extern void DVDInit(void);
+extern void ICFlashInvalidate(void);
+
+static inline void CheckDiskTimeout(s64 start) {
+    if (!fn_8004AE98() || OSGetTime() - start > OSSecondsToTicks(1)) {
+        fn_80043DA8(*(s32*)0x817FFFFC);
+    }
+}
+
+static inline void ReadApploader(void* addr, s32 length, s32 offset) {
+    DVDCommandBlock block;
+    s64 start;
+
+    fn_8004A59C(&block, addr, length, offset, NULL, 0);
+    start = OSGetTime();
+    while (fn_8004A9EC(&block) != 0) {
+        CheckDiskTimeout(start);
+    }
+}
+
+static inline void StopStreaming(void) {
+    DVDCommandBlock block;
+    s64 start;
+
+    if (!__OSIsGcam && AudioBufferOn()) {
+        fn_8004F8B0(0);
+        fn_8004F8DC(0);
+        fn_8004A81C(&block, NULL);
+        start = OSGetTime();
+        while (fn_8004A9EC(&block) != 0) {
+            CheckDiskTimeout(start);
+        }
+        fn_8004F5F0(0);
+    }
+}
+
 void fn_8004395C(void) {
     lbl_8053A450 = TRUE;
 }

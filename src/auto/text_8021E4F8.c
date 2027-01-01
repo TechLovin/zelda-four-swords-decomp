@@ -121,6 +121,15 @@ static inline void approach(f32* value, f32 target, f32 frames) {
     }
 }
 
+static inline s16 clampShort(s16 value, s16 min, s16 max) {
+    if (value > max) {
+        value = max;
+    } else if (value < min) {
+        value = min;
+    }
+    return value;
+}
+
 static inline u8 isFollowingPlayer(UnkActor* self) {
     u8 result = FALSE;
 
@@ -133,52 +142,52 @@ static inline u8 isFollowingPlayer(UnkActor* self) {
 extern "C" void fn_8021E4F8(UnkActor* self) {
     switch (self->mState) {
         case 4:
-            approach(&self->mRadius, lbl_8053FDA0, 120 - self->mTimer);
+            approach(&self->mRadius, 18.0f, 120 - self->mTimer);
             break;
         case 7:
-            approach(&self->mRadius, lbl_8053FD5C, 120 - self->mTimer);
+            approach(&self->mRadius, 1.0f, 120 - self->mTimer);
             break;
     }
 
     Vec2f dir = Vec2f(self->mTargetPos) -= self->mCenter;
     f32 length = lengthSquared(dir.x, dir.y);
 
-    if (!(length <= lbl_8053FDA4 * lbl_80539D44[0])) {
+    if (!(length <= 32.0f * lbl_80539D44[0])) {
         length = invSqrt(length);
         scale(dir, length);
     }
     scale(dir, self->mRadius);
 
     Vec2f center;
+    s32 player = self->mPlayerIndex;
     if (isFollowingPlayer(self)) {
-        const Vec2f* playerPos = fn_8023E724(self->mPlayerIndex);
+        const Vec2f* playerPos = fn_8023E724(player);
         center.x = playerPos->x;
         center.y = playerPos->y;
     } else {
         center.x = self->unk_0x24.x;
         center.y = self->unk_0x24.y;
     }
-    fn_801CD8E4(&self->mCenter.x, center.x, lbl_8053FD5C, lbl_8053FD58);
-    fn_801CD8E4(&self->mCenter.y, center.y, lbl_8053FD5C, lbl_8053FD58);
+    fn_801CD8E4(&self->mCenter.x, center.x, 1.0f, 0.0f);
+    fn_801CD8E4(&self->mCenter.y, center.y, 1.0f, 0.0f);
 
     Vec2f pos = Vec2f(self->mCenter) += dir;
     if (self->mState == 7 && isFollowingPlayer(self)) {
-        fn_801CD754(&self->mTargetPos, &pos, lbl_8053FDB0, lbl_8053FD5C, lbl_8053FDB4);
+        fn_801CD754(&self->mTargetPos, &pos, 0.3f, 1.0f, 4.0f);
     } else {
         self->mTargetPos.x = pos.x;
         self->mTargetPos.y = pos.y;
     }
 
-    const Vec2f& offset = Vec2f(self->mTargetPos) -= self->mCenter;
-    f32 offsetY = offset.y;
-    f32 distance = sqrtf(lengthSquared(offset.x, offset.y));
+    Vec2f offset = Vec2f(self->mTargetPos) -= self->mCenter;
+    f32 distance = sqrtf(lengthSquared(offset.y, offset.x));
 
     s16 turn = 0x622;
-    if (distance > lbl_8053FDB8) {
-        s16 speed = lbl_8053FD5C / distance * (lbl_8053FDBC * self->mRadius);
+    if (distance > 0.001f) {
+        s16 speed = 1.0f / distance * (turn * self->mRadius);
 
-        if (speed > 0x622) {
-            speed = 0x622;
+        if (speed > turn) {
+            speed = turn;
         } else if (speed < 0x200) {
             speed = 0x200;
         }
@@ -188,10 +197,9 @@ extern "C" void fn_8021E4F8(UnkActor* self) {
         turn = -turn;
     }
 
-    f32 offsetX = offset.x;
     Vec2f rotated;
-    rotated.x = offsetX * cosShort(-turn) - offsetY * sinShort(-turn);
-    rotated.y = offsetX * sinShort(-turn) + offsetY * cosShort(-turn);
+    rotated.x = offset.x * cosShort(-turn) - offset.y * sinShort(-turn);
+    rotated.y = offset.x * sinShort(-turn) + offset.y * cosShort(-turn);
     Vec2f newPos = Vec2f(self->mCenter) += rotated;
     self->mTargetPos.x = newPos.x;
     self->mTargetPos.y = newPos.y;

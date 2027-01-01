@@ -67,3 +67,58 @@ void fn_802D7920(void* self, u8 value);
 void fn_802FA160(void* arg0, void* sch, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void fn_802AAC60(UnkActor_802AAC60* self);
 }
+
+void fn_802AAC60(UnkActor_802AAC60* self) {
+    switch (self->unk_0x230) {
+        case 0:
+            self->unk_0x238--;
+            if (self->unk_0x238 == 0) {
+                void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C878);
+                fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0, 0, 0x40, 0xC0);
+                self->unk_0x230 = 1;
+                fn_801F0E34(self, 0x30015, 0);
+            }
+            /* fallthrough */
+        case 1:
+            switch (self->unk_0x234) {
+                case 0:
+                    if (self->unkVirtual_0x34()) {
+                        fn_801F0D20(self, 3);
+                        self->unk_0x230 = 2;
+                        self->unk_0x238 = 8;
+                    }
+                    break;
+                case 1:
+                default:
+                    if (fn_801F856C()->unk_0x305C == 1) {
+                        fn_801F0D20(self, 3);
+                        self->unk_0x238 = 8;
+                        self->unk_0x230 = 2;
+                    }
+                    break;
+            }
+            break;
+        case 2:
+            self->unk_0x238--;
+            if (self->unk_0x238 == 0) {
+                void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C878);
+                fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0xC0, 0, 0x40, 0xC0);
+                self->unk_0x230 = 3;
+                fn_801F0E34(self, 0x30016, 0);
+                self->unk_0x238 = 2;
+            }
+            break;
+        case 3:
+            self->unk_0x238--;
+            if (self->unk_0x238 == 0) {
+                void* sch = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_8046C878);
+                fn_802FA160(lbl_8053AB10->unk_0x20, sch, 0x180, 0, 0x40, 0xC0);
+                fn_802D7920(fn_802D6A9C(), 0);
+                self->unk_0x11C = 0;
+            }
+            break;
+        default:
+            self->unk_0x11C = 0;
+            break;
+    }
+}

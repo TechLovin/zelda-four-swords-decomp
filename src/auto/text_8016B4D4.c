@@ -91,7 +91,17 @@ static inline int getEfbHeight(JUTVideo* video) {
 
 #pragma cplusplus on
 
-class TVec3f {
+class TVec2f {
+public:
+    void mul(const TVec2f& other) {
+        *(__vec2x32float__*)this = *(__vec2x32float__*)this * *(const __vec2x32float__*)&other;
+    }
+
+    f32 x;
+    f32 y;
+};
+
+class TVec3f : public TVec2f {
 public:
     TVec3f(f32 x_, f32 y_, f32 z_) {
         x = x_;
@@ -131,21 +141,41 @@ static inline void GXTexCoord2f32(f32 s, f32 t) {
 
 #pragma cplusplus on
 extern "C" void fn_8016B4D4(UnkStruct_8016B4D4* self) {
+    struct Pair {
+        f32 x;
+        f32 y;
+    };
+    struct Nested {
+        Pair xy;
+        f32 z;
+    };
     f32 s = -lbl_8053AB10->unk_0x24->mViewMtx[0][3];
     f32 t = -lbl_8053AB10->unk_0x24->mViewMtx[1][3];
-    TVec3f backCenter(s, t, lbl_8053D944);
-    TVec3f frontCenter(s, t, lbl_8053D944);
-    TVec3f backHalf(t, s, lbl_8053D944);
-    TVec3f frontHalf(t, s, lbl_8053D944);
+    Vec3f a;
+    Vec3f b;
+    Nested c;
+    Nested d;
 
-    backCenter.mul(TVec3f(lbl_8053D93C, lbl_8053D984, lbl_8053D93C));
-    backCenter.x -= s;
-    backHalf.mul(TVec3f(lbl_8053D93C, lbl_8053D984, lbl_8053D93C));
-    frontCenter.mul(TVec3f(lbl_8053D93C, lbl_8053D97C, lbl_8053D93C));
-    frontHalf.mul(TVec3f(lbl_8053D93C, lbl_8053D950, lbl_8053D93C));
+    a.x = s;
+    a.y = t;
+    a.z = lbl_8053D944;
+    b.x = lbl_8053D93C;
+    b.y = lbl_8053D984;
+    b.z = lbl_8053D93C;
+    *(__vec2x32float__*)&a = *(__vec2x32float__*)&a * *(__vec2x32float__*)&b;
+    a.z *= b.z;
+
+    c.xy.x = s;
+    c.xy.y = t;
+    c.z = lbl_8053D944;
+    d.xy.x = lbl_8053D93C;
+    d.xy.y = lbl_8053D97C;
+    d.z = lbl_8053D93C;
+    *(__vec2x32float__*)&c.xy = *(__vec2x32float__*)&c.xy * *(__vec2x32float__*)&d.xy;
+    c.z *= d.z;
 
     fn_8013B460(lbl_8053AB10);
-    GXTexCoord2f32(backCenter.x - backHalf.x, backCenter.y - backHalf.y);
-    GXTexCoord2f32(frontCenter.x - frontHalf.x, frontCenter.y - frontHalf.y);
+    GXPosition3f32(a.x, a.y, a.z);
+    GXPosition3f32(c.xy.x, c.xy.y, c.z);
 }
 #pragma cplusplus reset

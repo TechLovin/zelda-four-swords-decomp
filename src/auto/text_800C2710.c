@@ -8827,6 +8827,37 @@ extern "C" void fn_800DC574(J3DTevBlock1* self, J3DTevBlock* block) {
     self->mIndTevStage[0] = *block->getIndTevStage(0);
 }
 
+#pragma cplusplus on
+extern "C" void fn_800DCDD4(J3DTevBlock16* self, J3DTevBlock* block) {
+    self->mTevStageNum = block->getTevStageNum();
+    for (u32 i = 0; i < 8; i++) {
+        self->mTexNo[i] = block->getTexNo(i);
+    }
+    for (u32 i = 0; i < 16; i++) {
+        *(u32*)&self->mTevOrder[i] = *(const u32*)block->getTevOrder(i);
+    }
+    for (u32 i = 0; i < 16; i++) {
+        J3DTevStage_copy(&self->mTevStage[i], block->getTevStage(i));
+        self->mIndTevStage[i] = *block->getIndTevStage(i);
+    }
+    for (u32 i = 0; i < 4; i++) {
+        self->mTevColor[i] = *block->getTevColor(i);
+    }
+    for (u32 i = 0; i < 4; i++) {
+        self->mTevKColor[i] = *block->getTevKColor(i);
+    }
+    for (u32 i = 0; i < 16; i++) {
+        self->mTevKColorSel[i] = block->getTevKColorSel(i);
+    }
+    for (u32 i = 0; i < 16; i++) {
+        self->mTevKAlphaSel[i] = block->getTevKAlphaSel(i);
+    }
+    for (u32 i = 0; i < 4; i++) {
+        self->mTevSwapModeTable[i] = *block->getTevSwapModeTable(i);
+    }
+}
+#pragma cplusplus reset
+
 /* J3DIndBlockFull::reset */
 extern "C" void fn_800DD040(J3DIndBlockFull* self, J3DIndBlock* block) {
     u32 i;

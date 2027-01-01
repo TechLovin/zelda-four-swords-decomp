@@ -1080,6 +1080,7 @@ public:
         fn_800D3B40(this);
     }
     /* 0x08 */ virtual void reset(J3DTevBlock* block);
+    virtual ~J3DTevBlock16Obj();
 
     /* 0x004 */ u32 mTexNoOffset;
     /* 0x008 */ u16 mTexNo[8];

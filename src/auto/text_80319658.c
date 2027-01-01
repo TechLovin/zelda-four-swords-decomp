@@ -88,6 +88,10 @@ static inline u8 startTalk(UnkActor* self, s32 player) {
     return FALSE;
 }
 
+static inline bool isKind(const UnkActor* actor, u32 kind) {
+    return actor->unk_0x238 == kind;
+}
+
 static inline void setPartnerState(s32 id, s32 state) {
     if (id >= 0) {
         UnkActor* partner = (UnkActor*)fn_801F666C(fn_801F856C(), id);
@@ -100,4 +104,30 @@ static inline void setPartnerState(s32 id, s32 state) {
     }
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80319658(UnkActor* self) {
+    if (self->unk_0x264 == 2) {
+        Rect rect(self->mTalkRect);
+        rect.move(self->mPos.x, self->mPos.y);
+
+        if (self->mTalkState != 1) {
+            fn_8022FEB8(&rect, self->mLayer, self->mId, 0, 0);
+
+            s32 player = fn_8022FD8C(self->mId);
+            if (player >= 0 && fn_802300EC(player) && fn_802373EC(player) == 6) {
+                if (startTalk(self, player)) {
+                    setPartnerState(self->mPartnerId, 3);
+                }
+            }
+        } else {
+            fn_8022FF8C(self->mPlayerIndex, &rect, self->mLayer, self->mId, 1, 0);
+            if (fn_80388CAC(self->mPlayerIndex, self->mId)) {
+                setPartnerState(self->mPartnerId, 2);
+                fn_801F35AC(self);
+            }
+        }
+    }
+}
 #pragma cplusplus reset

@@ -2912,7 +2912,6 @@ JUTNameTabCpp* fn_8008E97C(JUTNameTabCpp* self, const ResNTAB* nameTable);   /* 
 extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive) {
     J2DScrnBlockHeader header;
     u16 materialNum;
-    u16 i;
 
     s32 position = stream->getPosition();
     fn_80086AF8(stream, &header, sizeof(header));
@@ -2936,7 +2935,7 @@ extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 f
 
         J2DMaterialFactory factory;
         fn_800B014C(&factory, buffer);
-        for (i = 0; i < self->mMaterialNum; i++) {
+        for (u16 i = 0; i < self->mMaterialNum; i++) {
             fn_800B0310(&factory, &self->mMaterials[i], i, flags, self->mTexRes, self->mFontRes, archive);
         }
 
@@ -2945,16 +2944,16 @@ extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 f
             const char* nameTable =
                 (const char*)buffer + ((buffer[0x14] << 24) | (buffer[0x15] << 16) | (buffer[0x16] << 8) | buffer[0x17]);
             const ResNTAB* ntab = (const ResNTAB*)nameTable;
-            u16 end = ntab->mEntries[ntab->mEntryNum - 1].mOffs;
-            while (nameTable[end] != '\0') {
-                end++;
+            u16 size = ntab->mEntries[ntab->mEntryNum - 1].mOffs;
+            while (nameTable[size] != '\0') {
+                size++;
             }
-            u16 size = end + 1;
+            size = size + 1;
             char* nameTableCopy = (char*)fn_80084478(size);
             if (nameTableCopy == 0) {
                 goto failed;
             }
-            for (i = 0; i < size; i++) {
+            for (u16 i = 0; i < size; i++) {
                 nameTableCopy[i] = nameTable[i];
             }
             JUTNameTabCpp* nameTab = (JUTNameTabCpp*)fn_80084370(sizeof(JUTNameTabCpp));
@@ -3737,7 +3736,7 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                        
 void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevColorOp */
 void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevAlphaOp */
 void fn_8005EBC4(s32 reg, GXColor color);                                       /* GXSetTevColor */
-void fn_800A1938(J2DWindow* __restrict self, JUTTexture* __restrict texture, JUTColor black, JUTColor white, int) {
+void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white, int) {
     if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
         fn_8005EF80(0, 0, 0, 4);
         fn_8005EA6C(0, 0xF, 8, 0xA, 0xF);
@@ -3891,6 +3890,8 @@ void fn_800A1EA8(void) {
 #pragma cplusplus on
 extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
                                     J2DMaterial* materials) {
+    s32 i;
+
     fn_8009F5BC(self);
     *(void***)self = lbl_80499A18;
     self->unk_0x174 = 0;
@@ -3911,7 +3912,7 @@ extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURando
     fn_80086AF8(stream, &info, sizeof(info));
     JUTColor* contentsColor[4] = { &self->mContentsColor[0], &self->mContentsColor[1], &self->mContentsColor[2],
                                    &self->mContentsColor[3] };
-    for (int i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         self->frameMaterialIndex(i) = info.mFrameMaterialIndex[i];
         self->frameMaterial(i) = 0;
         if (self->frameMaterialIndex(i) != 0xFFFF) {

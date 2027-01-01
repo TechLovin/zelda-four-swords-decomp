@@ -777,7 +777,7 @@ public:
     /* 0x4C */ virtual void unkVirtual_0x4C();
     /* 0x50 */ virtual void unkVirtual_0x50();
     /* 0x54 */ virtual void unkVirtual_0x54();
-    /* 0x58 */ virtual void unkVirtual_0x58();
+    /* 0x58 */ virtual u8 getTevStageNum();
     /* 0x5C */ virtual void unkVirtual_0x5C();
     /* 0x60 */ virtual J3DTevStage* getTevStage(u32 index);
     /* 0x64 */ virtual void unkVirtual_0x64();

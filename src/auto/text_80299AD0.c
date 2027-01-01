@@ -156,7 +156,9 @@ static inline s32 getOppositeDirection(s32 direction) {
 }
 
 static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
-    return layer == fn_8023DE58(player);
+    s32 playerLayer = fn_8023DE58(player);
+
+    return playerLayer == layer;
 }
 
 // whether the block can move in direction 0: the tiles next to it are free and inside the layer
@@ -263,43 +265,16 @@ extern "C" void fn_80299AD0(UnkActor* self) {
                 }
             }
 
-            if (direction == 0) {
-                u8 canMove = TRUE;
-                TBox2 layerBox = fn_802D6A9C()->getLayerBox(self->mLayer);
-                layerBox.expand(lbl_80540670);
-
-                Vec3f pos(self->mPos);
-                pos.x += self->mBox.x1;
-                pos.x += lbl_80540678;
-                pos.y += self->mBox.y0;
-                pos.y += lbl_80540678;
-                pos.z = lbl_80540674;
-                for (s32 i = 0; i < 6; i++) {
-                    if (!fn_802A1554(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
-                        canMove = FALSE;
-                        break;
-                    }
-                    if (!layerBox.isInside(pos)) {
-                        canMove = FALSE;
-                        break;
-                    }
-                    pos.y += lbl_8054067C;
+            if (direction == 0 && canMoveRight(self) == TRUE) {
+                if (direction == 0) {
+                    fn_80238E08(self->mId);
+                    self->mVelocity.x = lbl_805406F0;
+                    self->unk_0x2B8 = TRUE;
                 }
-                if (!fn_802957CC(self, 0)) {
-                    canMove = FALSE;
-                }
-
-                if (canMove == TRUE) {
-                    if (direction == 0) {
-                        fn_80238E08(self->mId);
-                        self->mVelocity.x = lbl_805406F0;
-                        self->unk_0x2B8 = TRUE;
-                    }
-                    fn_801F0E34(self, 0x30004, 0);
-                    self->unk_0x250.x = lbl_8054067C;
-                    self->unk_0x248 = 0;
-                    setTiles(self);
-                }
+                fn_801F0E34(self, 0x30004, 0);
+                self->unk_0x250.x = lbl_8054067C;
+                self->unk_0x248 = 0;
+                setTiles(self);
             }
         }
     }

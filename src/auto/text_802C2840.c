@@ -80,6 +80,14 @@ static inline const UnkRect* UnkScene_getRect(const UnkScene* scene, s32 layer) 
     return layer < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
 }
 
+static inline u8 isLayerUnk131DF(s32 layer) {
+    return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+}
+
+static inline const UnkRect* getLayerRect(s32 layer) {
+    return UnkScene_getRect(fn_802D6A9C(), layer);
+}
+
 static inline UnkActor_802C2840* UnkActorManager_getActor(UnkActorManager* self, s32 id) {
     return self->mActors[id];
 }
@@ -122,4 +130,71 @@ static inline void UnkRect_toScreen(UnkRect* rect, const UnkRect* sceneRect) {
     offset.x = -sceneRect->x1;
     offset.y = -sceneRect->y1;
     UnkRect_move(rect, offset.x, offset.y);
+}
+
+void fn_802C2840(UnkActor_802C2840* self) {
+    UnkRect rect;
+    s32 i;
+    s32 count;
+    s32 layer = self->mLayer;
+
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0 || self->mPos.z > 2.0f || self->mVelocity.z > 0.0f) {
+        self->unk_0x298 = -1;
+        return;
+    }
+
+    // the feet, to look for an actor to stand on
+    if (self->mState == 0) {
+        UnkRect_set(&self->unk_0x60, -2.0f, -3.0f, 2.0f, 3.0f);
+    } else if (self->mState == 1 || self->mState >= 6) {
+        UnkRect_set(&self->unk_0x60, -3.0f, -3.0f, 3.0f, 3.0f);
+    } else {
+        UnkRect_set(&self->unk_0x60, -4.0f, -4.0f, 4.0f, 4.0f);
+    }
+    rect.x1 = self->unk_0x60.x1;
+    rect.y1 = self->unk_0x60.y1;
+    rect.x2 = self->unk_0x60.x2;
+    rect.y2 = self->unk_0x60.y2;
+
+    // back to the normal rect
+    if (self->mState == 0) {
+        UnkRect_set(&self->unk_0x60, -4.0f, -6.0f, 4.0f, 6.0f);
+    } else if (self->mState == 1 || self->mState >= 6) {
+        UnkRect_set(&self->unk_0x60, -6.0f, -6.0f, 6.0f, 6.0f);
+    } else {
+        UnkRect_set(&self->unk_0x60, -8.0f, -8.0f, 8.0f, 8.0f);
+    }
+
+    UnkRect_move(&rect, self->mPos.x, self->mPos.y);
+    layer = self->mLayer;
+    UnkRect_toScreen(&rect, UnkScene_getRect(fn_802D6A9C(), layer));
+
+    if (self->unk_0x298 != -1) {
+        UnkActor_802C2840* other = UnkActorManager_getActor(fn_801F856C(), self->unk_0x298);
+
+        if (fn_802C2684(self, other, &rect)) {
+            Vec3f delta;
+
+            self->mPos.z = 0.0f;
+            Vec3f_copy(&delta, &other->mPos);
+            Vec3f_sub(&delta, &self->unk_0x254);
+            Vec3f_add(&self->mPos, &delta);
+            Vec3f_copy(&self->unk_0x254, &other->mPos);
+            return;
+        }
+    }
+
+    self->unk_0x298 = -1;
+    count = fn_801F856C()->mCount;
+    for (i = 0; i < count; i++) {
+        if (i != self->mId) {
+            UnkActor_802C2840* other = UnkActorManager_getActor(fn_801F856C(), i);
+
+            if (fn_802C2684(self, other, &rect)) {
+                self->unk_0x298 = i;
+                self->mPos.z = 0.0f;
+                Vec3f_copy(&self->unk_0x254, &other->mPos);
+            }
+        }
+    }
 }

@@ -13,9 +13,9 @@ struct Vec3f {
 
     Vec3f() {}
     Vec3f(const Vec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other;
+        x = other.x;
+        y = other.y;
         z = other.z;
-        *(__vec2x32float__*)this = xy;
     }
 }; // size 0xC
 typedef struct Vec3f Vec3f;
@@ -112,40 +112,13 @@ static inline void UnkStruct_802162B8_draw(UnkStruct_802162B8* self, s32 player,
     }
 }
 
-void fn_802162B8(UnkStruct_802162B8* self, s32 player, s32 row) {
-    s32 i;
-    u16 sprite;
-    f32 offsetY;
-
+extern "C" void fn_802162B8(UnkStruct_802162B8* self, s32 player, s32 row) {
     if (self->mActive) {
         if (self->mTimer) {
             fn_8021BFA8(&self->mAnim);
             self->mTimer--;
             if (self->mTimer) {
-                sprite = getPlayerSprite(player);
-                offsetY = lbl_8053FBD8 * (lbl_8053FBDC + row);
-                for (i = 0; i < 4; i++) {
-                    if (fn_8022E438(i, player)) {
-                        Vec3f pos;
-
-                        Vec3f_copy(&pos, fn_8023E724(player));
-                        if (row < 0) {
-                            fn_80230498(i, &pos, sprite, 0xFF, -0x80, -0x80, 1);
-                        } else if (self->mTimer == 30) {
-                            fn_80230498(i, &pos, sprite, 0xFF, -0x80, -0x80, 1);
-                        } else {
-                            UnkScene* scene = fn_802D6A9C();
-                            f32 y = scene->mTop + offsetY;
-                            f32 remaining = self->mTimer;
-                            f32 x = lbl_8053FBE0 + scene->mLeft;
-
-                            approach(&pos.x, x, remaining);
-                            approach(&pos.y, y, remaining);
-                            approach(&pos.z, lbl_8053FBE8, remaining);
-                            fn_80230498(i, &pos, self->mAnim.mFrame + 0x33A, 0xFF, -0x80, -0x80, 1);
-                        }
-                    }
-                }
+                UnkStruct_802162B8_draw(self, player, row);
             }
         }
     } else if (self->mRequested && fn_802308E0(player)) {

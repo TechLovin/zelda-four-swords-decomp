@@ -5774,11 +5774,12 @@ static inline void J2DTextBoxEx_setTevOrder(J2DTextBoxEx* self, bool twoStages) 
     }
     for (u8 i = 0; i < 2; i++) {
         if (self->mMaterial->getTevBlock()->getMaxStage() > i) {
-            s32 texID = tevOrder[i] >> 8;
+            s32 orderInfo = tevOrder[i];
+            u8 texID = orderInfo >> 8;
             J2DTevOrder order;
             order.mTexCoordID = texID;
             order.mTexMapID = texID;
-            order.mColorChannelID = tevOrder[i];
+            order.mColorChannelID = orderInfo;
             self->mMaterial->getTevBlock()->setTevOrder(i, order);
         }
     }

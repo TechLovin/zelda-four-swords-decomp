@@ -209,12 +209,25 @@ struct JAIAudience {
     /* 0x18 */ virtual u32 calcPriority(JAIAudible* audible);
 };
 
+struct JASTrack;
+struct JAITempoMgr;
+
 struct JAISoundVtbl {
-    /* 0x00 */ u8 unk_0x00[0x2C];
-    /* 0x2C */ bool (*tryDie)(JAISound* self);
+    /* 0x00 */ void* mEntries[12];
 }; // size 0x30
 
 struct JAISound {
+    /* 0x08 */ virtual s32 getNumChild() const;
+    /* 0x0C */ virtual JAISound* getChild(int index);
+    /* 0x10 */ virtual void releaseChild(int index);
+    /* 0x14 */ virtual void* asSe();     /* fn_800257BC */
+    /* 0x18 */ virtual void* asSeq();    /* fn_800257C4 */
+    /* 0x1C */ virtual void* asStream(); /* fn_800257CC */
+    /* 0x20 */ virtual JASTrack* getTrack();
+    /* 0x24 */ virtual JASTrack* getChildTrack(int index);
+    /* 0x28 */ virtual JAITempoMgr* getTempoMgr();
+    /* 0x2C */ virtual bool tryDie();
+
     bool isStopping() const {
         return mStatus.mDead && (!mStatus.mFadingOut || mFader.isOut());
     }
@@ -226,7 +239,6 @@ struct JAISound {
         }
     }
 
-    /* 0x00 */ JAISoundVtbl* vtbl;
     /* 0x04 */ JAISoundHandle* mHandle;
     /* 0x08 */ JAIAudible* mAudible;
     /* 0x0C */ JAIAudience* mAudience;

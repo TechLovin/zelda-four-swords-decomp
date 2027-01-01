@@ -154,7 +154,10 @@ void fn_801A0910(UnkActor_801A0910* self) {
     self->mPos.y = y;
 
     if (self->mTimer >= 0) {
+        f32 frames;
+
         UnkVolleyballScreen_setUnk10(self->unk_0x26C);
-        UnkVolleyballScreen_setTime(self->mTimer / 60, self->mTimer % 60);
+        frames = self->mTimer % 60;
+        UnkVolleyballScreen_setTime(self->mTimer / 60, 100.0f * frames / 60.0f);
     }
 }

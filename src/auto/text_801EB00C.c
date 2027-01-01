@@ -46,11 +46,11 @@ static inline f32 fastSqrt(f32 x) {
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053F678) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_8053F684 * guess * (lbl_8053F688 - x * (guess * guess));
+    return 0.5f * guess * (3.0f - x * (guess * guess));
 }
 
 static inline f32 minf(f32 a, f32 b) {

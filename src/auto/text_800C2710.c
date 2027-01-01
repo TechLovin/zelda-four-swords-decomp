@@ -2114,12 +2114,6 @@ extern "C" void fn_800BFCB0(J3DMaterial* self); /* J3DLockedMaterial::initialize
 /* A material whose display list is ready-made */
 typedef struct J3DLockedMaterial : public J3DMaterial {
     J3DLockedMaterial() {
-        /* J3DMaterial's constructor */
-        vtable = lbl_8049A4A0;
-        mCurrentMtx[0] = 0x3CF3CF00;
-        mCurrentMtx[1] = 0x00F3CF3C;
-        fn_800BEBAC(this);
-
         vtable = lbl_8049A440;
         fn_800BFCB0(this);
     }

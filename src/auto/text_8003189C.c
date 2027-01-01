@@ -152,6 +152,11 @@ struct JASAramStreamBlockHeader {
 extern "C" struct JKRAramBlock* fn_80079358(u8* buffer, u32 address, u32 size, s32 expandSwitch, u32 expandSize,
                                             struct JKRHeap* heap, int id, u32* outSize);
 
+static inline struct JKRAramBlock* JKRMainRamToAram(u8* buffer, u32 address, u32 size, s32 expandSwitch, u32 expandSize,
+                                                    struct JKRHeap* heap, int id, u32* outSize) {
+    return fn_80079358(buffer, address, size, expandSwitch, expandSize, heap, id, outSize);
+}
+
 /* DVDReadPrio */
 extern "C" s32 fn_80048874(struct DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 prio);
 
@@ -478,6 +483,76 @@ extern "C" bool fn_80031F0C(JASAramStream* self, u32 bufferSize, s32 prepareCoun
     self->mPendingLoads++;
     return true;
 }
+
+#pragma use_lmw_stmw on
+extern "C" bool fn_800320D8(JASAramStream* self) {
+    {
+        JASCriticalSection cs;
+        self->mPendingLoads--;
+    }
+    if (lbl_8053A379) {
+        return false;
+    }
+    if (self->mCancelled) {
+        return false;
+    }
+    u32 loopEndBlock = (self->mLoopEnd - 1) / JASAramStream_getBlockSamples(self);
+    u32 loopStartBlock = self->mLoopStart / JASAramStream_getBlockSamples(self);
+    if (self->mBlock > loopEndBlock) {
+        return false;
+    }
+    u32 blockSize = lbl_8053A370 * self->mChannelNum + sizeof(JASAramStreamBlockHeader);
+    u32 offset = self->mBlock * blockSize + sizeof(JASAramStreamHeader);
+    u32 size = blockSize;
+    if (self->mBlock == loopEndBlock) {
+        size = self->mDvdFileLength - offset;
+    }
+    if (fn_80048874((struct DVDFileInfo*)self->mDvdFileInfo, lbl_8053A36C, size, offset, 1) < 0) {
+        lbl_8053A379 = true;
+        return false;
+    }
+    JASAramStreamBlockHeader* header = (JASAramStreamBlockHeader*)lbl_8053A36C;
+    if (self->mCancelled) {
+        return false;
+    }
+    u32 address = self->mAramAddress;
+    address += self->unk_0x10C * lbl_8053A370;
+    for (int i = 0; i < self->mChannelNum; i++) {
+        if (!fn_80079358(lbl_8053A36C + header->mSize * i + sizeof(JASAramStreamBlockHeader),
+                         address + lbl_8053A370 * self->mAramBlocksPerChannel * i, header->mSize, 0, 0, 0, -1, 0)) {
+            lbl_8053A379 = true;
+            return false;
+        }
+    }
+    self->unk_0x10C++;
+    if (self->unk_0x10C >= self->unk_0x108) {
+        u32 block = self->unk_0x108 + self->mBlock;
+        block--;
+        if (self->mLoop) {
+            while (block > loopEndBlock) {
+                block -= loopEndBlock;
+                block += loopStartBlock;
+            }
+        }
+        if (block == loopEndBlock || block + 2 == loopEndBlock) {
+            self->unk_0x108 = self->mAramBlocksPerChannel;
+            fn_80042F1C(&self->mLoadQueue, (OSMessage)5, 1);
+        } else {
+            self->unk_0x108 = self->mAramBlocksPerChannel - 1;
+        }
+        for (int i = 0; i < self->mChannelNum; i++) {
+            self->mLoopLast[i] = header->mAdpcmContinuation[i].mLast;
+            self->mLoopPenult[i] = header->mAdpcmContinuation[i].mPenult;
+        }
+        self->unk_0x10C = 0;
+    }
+    self->mBlock++;
+    if (self->mBlock > loopEndBlock && self->mLoop) {
+        self->mBlock = loopStartBlock;
+    }
+    return true;
+}
+#pragma use_lmw_stmw reset
 
 extern "C" s32 fn_80032BAC(JASAramStream* self); /* JASAramStream::channelProc */
 /* JASAramStream::channelProcCallback */

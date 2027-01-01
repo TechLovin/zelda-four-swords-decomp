@@ -288,6 +288,14 @@ static inline u32 JPAChildShape_getRotType(const JPAChildShape* self) {
     return (self->mData->mFlags >> 7) & 7;
 }
 
+static inline f32 JPAChildShape_getScaleX(const JPAChildShape* self) {
+    return self->mData->mScaleX;
+}
+
+static inline f32 JPAChildShape_getScaleY(const JPAChildShape* self) {
+    return self->mData->mScaleY;
+}
+
 static inline BOOL JPAChildShape_isInheritedScale(const JPAChildShape* self) {
     return self->mData->mFlags & 0x10000;
 }
@@ -3827,6 +3835,63 @@ void fn_800F2388(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* em
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800F27AC(JPAResource* self, JPAEmitterWorkData* work) {
+    work->mEmitter->mStatus |= 0x80;
+    if (JPAChildShape_isInheritedScale(self->mChildShape)) {
+        work->mGlobalPtclSclX = work->mEmitter->mGlobalPtclSclX * self->mBaseShape->mData->mBaseSizeX;
+        work->mGlobalPtclSclY = work->mEmitter->mGlobalPtclSclY * self->mBaseShape->mData->mBaseSizeY;
+    } else {
+        work->mGlobalPtclSclX = work->mEmitter->mGlobalPtclSclX * self->mChildShape->mData->mScaleX;
+        work->mGlobalPtclSclY = work->mEmitter->mGlobalPtclSclY * self->mChildShape->mData->mScaleY;
+    }
+
+    u32 type = JPAChildShape_getType(self->mChildShape);
+    if (type == 0) {
+        work->mGlobalPtclSclX *= 1.02f;
+    } else if (type == 1) {
+        work->mGlobalPtclSclX *= 1.02f;
+        work->mGlobalPtclSclY *= 0.4f;
+    }
+    work->mPivotX = work->mPivotY = 0.0f;
+    work->mDirType = JPAChildShape_getDirType(self->mChildShape);
+    work->mRotType = JPAChildShape_getRotType(self->mChildShape);
+    u8 isCross = JPAChildShape_getType(self->mChildShape) == 4 || JPAChildShape_getType(self->mChildShape) == 8;
+    work->mDLType = isCross;
+    work->mPlaneType = work->mDLType ? 2 : JPAChildShape_getBasePlaneType(self->mChildShape);
+    work->mPrjType = 0;
+    work->mAlivePtcls = &work->mEmitter->mAlivePtclChild;
+    fn_800F2D14(self, work);
+
+    for (s32 i = self->mDrawEmitterChildFuncNum - 1; i >= 0; i--) {
+        self->mDrawEmitterChildFuncs[i](work);
+    }
+    if (JPABaseShape_isDrawFwdAhead(self->mBaseShape)) {
+        for (JPANode* node = work->mEmitter->mAlivePtclChild.mLast; node != NULL; node = node->mPrev) {
+            work->mCurNode = node;
+            if (self->mDrawParticleChildFuncs != NULL) {
+                for (s32 i = self->mDrawParticleChildFuncNum - 1; i >= 0; i--) {
+                    self->mDrawParticleChildFuncs[i](work, &node->mObject);
+                }
+            }
+        }
+    } else {
+        for (JPANode* node = work->mEmitter->mAlivePtclChild.mFirst; node != NULL; node = node->mNext) {
+            work->mCurNode = node;
+            if (self->mDrawParticleChildFuncs != NULL) {
+                for (s32 i = self->mDrawParticleChildFuncNum - 1; i >= 0; i--) {
+                    self->mDrawParticleChildFuncs[i](work, &node->mObject);
+                }
+            }
+        }
+    }
+    GXSetMisc(1, 0); /* GX_MT_XF_FLUSH */
+    if (work->mEmitter->mEmitterCallBack != NULL) {
+        work->mEmitter->mEmitterCallBack->drawAfter(work->mEmitter);
+    }
+}
+#pragma cplusplus reset
 
 /* JPAResource::setPTev */
 void fn_800F2A9C(JPAResource* self) {

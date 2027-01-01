@@ -525,6 +525,106 @@ static inline J3DIndBlockFull* J3DIndBlockFull_ct(J3DIndBlockFull* self) {
     return self;
 }
 
+typedef struct J3DFog {
+    /* 0x00 */ u8 mType;
+    /* 0x01 */ u8 mAdjEnable;
+    /* 0x02 */ u16 mCenter;
+    /* 0x04 */ f32 mStartZ;
+    /* 0x08 */ f32 mEndZ;
+    /* 0x0C */ f32 mNearZ;
+    /* 0x10 */ f32 mFarZ;
+    /* 0x14 */ GXColor mColor;
+    /* 0x18 */ u16 mFogAdjTable[10];
+} J3DFog; // size 0x2C
+
+typedef struct J3DAlphaComp {
+    /* 0x0 */ u16 mID;
+    /* 0x2 */ u8 mRef0;
+    /* 0x3 */ u8 mRef1;
+} J3DAlphaComp; // size 0x4
+
+typedef struct J3DBlendInfo {
+    /* 0x0 */ u8 mType;
+    /* 0x1 */ u8 mSrcFactor;
+    /* 0x2 */ u8 mDstFactor;
+    /* 0x3 */ u8 mOp;
+} J3DBlendInfo; // size 0x4
+
+typedef struct J3DZMode {
+    /* 0x0 */ u16 mZModeID;
+} J3DZMode; // size 0x2
+
+typedef struct J3DPEBlockNull {
+    /* 0x0 */ void* vtbl;
+} J3DPEBlockNull; // size 0x4, also J3DPEBlockOpa, J3DPEBlockTexEdge and J3DPEBlockXlu
+
+typedef struct J3DPEBlockFogOff {
+    /* 0x0 */ J3DPEBlockNull base;
+    /* 0x4 */ J3DAlphaComp mAlphaComp;
+    /* 0x8 */ J3DBlendInfo mBlend;
+    /* 0xC */ J3DZMode mZMode;
+    /* 0xE */ u8 mZCompLoc;
+    /* 0xF */ u8 mDither;
+} J3DPEBlockFogOff; // size 0x10
+
+typedef struct J3DPEBlockFull {
+    /* 0x00 */ J3DPEBlockNull base;
+    /* 0x04 */ J3DFog mFog;
+    /* 0x30 */ J3DAlphaComp mAlphaComp;
+    /* 0x34 */ J3DBlendInfo mBlend;
+    /* 0x38 */ J3DZMode mZMode;
+    /* 0x3A */ u8 mZCompLoc;
+    /* 0x3B */ u8 mDither;
+    /* 0x3C */ u32 mFogOffset;
+} J3DPEBlockFull; // size 0x40
+
+extern const J3DFog lbl_80463510;       /* j3dDefaultFogInfo */
+extern const J3DBlendInfo lbl_8053BBD4; /* j3dDefaultBlendInfo */
+extern const u16 lbl_8053BBE2;          /* j3dDefaultAlphaCmpID */
+extern const u16 lbl_8053BBE4;          /* j3dDefaultZModeID */
+extern u8 lbl_8049A4D0[];               /* J3DPEBlock's vtable */
+extern u8 lbl_8049AFD8[];               /* J3DPEBlockFull's vtable */
+extern u8 lbl_8049B054[];               /* J3DPEBlockFogOff's vtable */
+extern u8 lbl_8049B770[];               /* J3DPEBlockXlu's vtable */
+extern u8 lbl_8049B7EC[];               /* J3DPEBlockTexEdge's vtable */
+extern u8 lbl_8049B868[];               /* J3DPEBlockOpa's vtable */
+
+void fn_800D3DC0(J3DPEBlockFogOff* self);        /* J3DPEBlockFogOff::initialize */
+void fn_800D3DE4(J3DPEBlockFull* self);          /* J3DPEBlockFull::initialize */
+void fn_800E4910(J3DFog* dst, const J3DFog* src); /* J3DFog::operator= */
+
+static inline J3DPEBlockNull* J3DPEBlock_ct(J3DPEBlockNull* self) {
+    self->vtbl = lbl_8049A4D0;
+    return self;
+}
+
+static inline void J3DAlphaComp_ct(J3DAlphaComp* self) {
+    self->mID = lbl_8053BBE2;
+    self->mRef0 = 0;
+    self->mRef1 = 0;
+}
+
+static inline J3DPEBlockFogOff* J3DPEBlockFogOff_ct(J3DPEBlockFogOff* self) {
+    J3DPEBlock_ct(&self->base);
+    self->base.vtbl = lbl_8049B054;
+    J3DAlphaComp_ct(&self->mAlphaComp);
+    self->mBlend = lbl_8053BBD4;
+    self->mZMode.mZModeID = lbl_8053BBE4;
+    fn_800D3DC0(self);
+    return self;
+}
+
+static inline J3DPEBlockFull* J3DPEBlockFull_ct(J3DPEBlockFull* self) {
+    J3DPEBlock_ct(&self->base);
+    self->base.vtbl = lbl_8049AFD8;
+    fn_800E4910(&self->mFog, &lbl_80463510);
+    J3DAlphaComp_ct(&self->mAlphaComp);
+    self->mBlend = lbl_8053BBD4;
+    self->mZMode.mZModeID = lbl_8053BBE4;
+    fn_800D3DE4(self);
+    return self;
+}
+
 typedef struct J3DTexGenBlockPatched {
     /* 0x00 */ void* vtbl;
     /* 0x04 */ u32 mTexGenNum;
@@ -1676,13 +1776,13 @@ static inline u32 calcZModeID(u32 compareEnable, u32 func, u32 updateEnable) {
 #pragma cplusplus on
 extern "C" void fn_800C1C3C(void) {
     for (int i = 0; i < 2; i++) {
-        for (u32 j = 0; j < 8; j++) {
-            for (u32 k = 0; k < 2; k++) {
-                u8* entry = &lbl_80539AB4[calcZModeID(i, j, k) * 3];
+        for (int j = 0; j < 8; j++) {
+            for (int k = 0; k < 2; k++) {
+                u32 index = calcZModeID(i, j, k);
 
-                entry[0] = i;
-                entry[1] = j;
-                entry[2] = k;
+                lbl_80539AB4[index * 3 + 0] = i;
+                lbl_80539AB4[index * 3 + 1] = j;
+                lbl_80539AB4[index * 3 + 2] = k;
             }
         }
     }

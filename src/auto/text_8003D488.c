@@ -346,9 +346,6 @@ struct JAUBankTableLink : public JAUBankTableListLink, public JAUBankTable {
 struct JAUSectionHeap;
 
 struct JAUSectionHeapBase {
-    JAUSectionHeapBase() {}
-    inline JAUSectionHeapBase(JAUSectionHeap* sectionHeap, u32 sectionID, s32 freeSize);
-
     /* 0x000 */ void* vtable;
     /* 0x004 */ u8 unk_0x004[0xD0]; /* rest of JAUSection */
 }; // size 0xD4

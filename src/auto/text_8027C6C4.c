@@ -95,8 +95,8 @@ UnkScene* fn_802D6A9C(void);
 
 /* the jump's velocity goes on as sliding velocity */
 static inline void startSliding(UnkPlayer* player) {
-    player->unk_0x368.set(player->mVelocity.x, player->mVelocity.y, lbl_8054028C);
-    player->mVelocity.set(lbl_8054028C, lbl_8054028C, lbl_8054028C);
+    player->unk_0x368.set(player->mVelocity.x, player->mVelocity.y, 0.0f);
+    player->mVelocity.set(0.0f, 0.0f, 0.0f);
 }
 
 static inline void land(UnkPlayer* player) {
@@ -110,3 +110,65 @@ static inline void land(UnkPlayer* player) {
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_8027C6C4(UnkPlayer* self) {
+    self->mVelocity.z -= lbl_805402B8;
+    if (self->mVelocity.z < lbl_805402C0) {
+        self->mVelocity.z = lbl_805402C0;
+    }
+
+    s32 layer = self->mLayer;
+    if (fn_802D6A9C()->getUnk131DF(layer)) {
+        self->mPos.x += self->mVelocity.x;
+        self->mPos.y -= self->mVelocity.z;
+        self->mPos.z = lbl_8054029C;
+
+        s32 boxLayer = self->mLayer;
+        TBox2 box = fn_802D6A9C()->getLayerBox(boxLayer);
+        box.expand(lbl_805402D4);
+        if (self->mVelocity.z < lbl_8054028C && (self->unk_0xBF0->unk_0x4A != 0 || !box.isInside(self->mPos))) {
+            self->mPos.z = lbl_8054028C;
+        }
+    } else {
+        self->mPos.add(self->mVelocity);
+        if (self->mVelocity.z < lbl_8054028C && self->mPos.z <= lbl_8054028C) {
+            self->mPos.z = lbl_8054028C;
+        }
+    }
+
+    if (self->mAnimTimer < 6) {
+        self->mAnimFrame = 0;
+    } else if (self->mAnimTimer < 7) {
+        self->unk_0x458 = 1;
+        self->mAnimFrame = 1;
+    } else if (self->mAnimTimer < 8) {
+        self->mAnimFrame = 2;
+    } else if (self->mAnimTimer < 9) {
+        self->mAnimFrame = 3;
+    } else if (self->mAnimTimer < 11) {
+        self->mAnimFrame = 4;
+    } else {
+        self->mAnimFrame = 5;
+    }
+
+    if (self->mAnimTimer >= 15) {
+        s32 currentLayer = self->mLayer;
+        if (fn_802D6A9C()->getUnk131DF(currentLayer) && fn_8022C76C(self->mIndex) != lbl_8054028C) {
+            Vec3f pos;
+
+            fn_8024B298(self, 2, &pos);
+            pos.y += lbl_805402B0;
+            if (fn_8022461C(&pos, self->mLayer) != 2) {
+                land(self);
+            }
+        }
+        if (self->mVelocity.z < lbl_8054028C && self->mPos.z <= lbl_8054028C) {
+            land(self);
+        }
+    } else {
+        self->mAnimTimer++;
+    }
+    fn_80276E5C(self);
+    fn_802685D4(self);
+}
+#pragma cplusplus reset

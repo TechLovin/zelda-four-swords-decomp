@@ -49,23 +49,32 @@ static inline void GXTexCoord2f32(f32 s, f32 t) {
 
 /* one corner of the sprite: offset turned by angle around the centre */
 static inline void drawCorner(f32 centerX, f32 centerY, f32 offsetX, f32 offsetY, f32 z, s16 angle, f32 s, f32 t) {
+    f32 rotatedY;
+    f32 rotatedX;
     f32 cos = cosShort(angle);
     f32 sin = sinShort(angle);
 
-    GXPosition3f32(centerX + (offsetX * cos - offsetY * sin), z + (centerY + (offsetX * sin + offsetY * cos)), z);
+    rotatedX = offsetX * cos - offsetY * sin;
+    rotatedY = offsetX * sin + offsetY * cos;
+    GXPosition3f32(centerX + rotatedX, z + (centerY + rotatedY), z);
     GXTexCoord2f32(s, t);
 }
 
+extern const f32 lbl_8053F660; /* 0.0f */
+extern const f32 lbl_8053F664; /* 4.0f */
+extern const f32 lbl_8053F668; /* 1.0f */
+extern const f32 lbl_8053F66C; /* 2.0f */
+extern const f32 lbl_8053F670; /* -4.0f */
 void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
-    s32 rotation;
     f32 x;
     f32 y;
-    f32 left = 0.0f;
-    f32 right = 1.0f;
-    f32 offsetX = 2.0f;
+    f32 left = lbl_8053F660;
+    f32 right = lbl_8053F668;
     f32 offsetY = left;
     f32 rotatedX;
-    f32 rotatedY;
+    f32 offsetX = lbl_8053F66C;
+    f32 cos;
+    f32 sin;
 
     if (angle < 0) {
         f32 temp = left;
@@ -75,11 +84,16 @@ void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
         right = temp;
         offsetX = -offsetX;
     }
-    rotation = -angle;
-    rotatedX = rotateX(offsetX, offsetY, rotation);
-    rotatedY = rotateY(offsetX, offsetY, rotation);
+    sin = lbl_8052EBC0[(u16)-angle >> 5].sin;
+    cos = lbl_8052EBC0[(u16)-angle >> 5].cos;
+    rotatedX = offsetX * cos - offsetY * sin;
+    offsetY = offsetX * sin + offsetY * cos;
+    y = pos->y + offsetY;
     x = pos->x + rotatedX;
-    y = pos->y + rotatedY;
 
-    drawQuad(x, y, -4.0f, -4.0f, 4.0f, 4.0f, z, rotation, left, 0.0f, right, 1.0f);
+    fn_8005C24C(0x80, 0, 4); /* GX_QUADS */
+    drawCorner(x, y, lbl_8053F670, lbl_8053F670, z, -angle, left, lbl_8053F660);
+    drawCorner(x, y, lbl_8053F664, lbl_8053F670, z, -angle, right, lbl_8053F660);
+    drawCorner(x, y, lbl_8053F664, lbl_8053F664, z, -angle, right, lbl_8053F668);
+    drawCorner(x, y, lbl_8053F670, lbl_8053F664, z, -angle, left, lbl_8053F668);
 }

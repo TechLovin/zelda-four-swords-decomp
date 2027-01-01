@@ -63,6 +63,18 @@ typedef struct UnkStruct_8018D9D4 {
 
 extern u8 lbl_804A1E50[]; /* vtable */
 
+extern const f32 lbl_8053E0F8;
+extern const f32 lbl_8053E130;
+extern const f32 lbl_8053E140;
+extern const f32 lbl_8053E1B4;
+
+void fn_801F0E34(UnkStruct_8018D9D4* actor, u32 soundId, s32 arg2);
+u8 fn_8022F478(s32 player);
+u8 fn_80230188(s32 player);
+u8 fn_8023061C(s32 index, s32 arg1);
+s32 fn_8023DE58(s32 player);
+u8 fn_8023F264(s32 player);
+u8 fn_802D800C(void* self, s32 bit);
 void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);
 void fn_801EE434(void* arg0);

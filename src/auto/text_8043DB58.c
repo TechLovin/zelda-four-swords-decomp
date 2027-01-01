@@ -129,7 +129,19 @@ typedef struct UnkClass_8053AED0 {
     /* 0x2AC */ void* unk_0x2AC;
     /* 0x2B0 */ void* unk_0x2B0;
     /* 0x2B4 */ void* unk_0x2B4;
+    /* 0x2B8 */ void* unk_0x2B8;
+    /* 0x2BC */ void* unk_0x2BC;
 } UnkClass_8053AED0;
+
+/* table of s16 settings (delays, durations, offsets) read by many menu files */
+typedef struct UnkStruct_8050DB0C {
+    /* 0x000 */ u8 unk_0x000[0x2A2];
+    /* 0x2A2 */ s16 unk_0x2A2;
+    /* 0x2A4 */ s16 unk_0x2A4;
+    /* 0x2A6 */ u8 unk_0x2A6[0x6A];
+} UnkStruct_8050DB0C; // size 0x310
+
+extern UnkStruct_8050DB0C lbl_8050DB0C;
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;

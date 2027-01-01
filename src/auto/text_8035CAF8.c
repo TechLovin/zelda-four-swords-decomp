@@ -84,42 +84,6 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = src->z;
 }
 
-#pragma cplusplus on
-struct TVec3f {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    inline TVec3f() {}
-    inline TVec3f(f32 x_, f32 y_, f32 z_) {
-        x = x_;
-        y = y_;
-        z = z_;
-    }
-    inline TVec3f(const TVec3f& other) {
-        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
-        z = other.z;
-    }
-};
-
-static inline TVec3f getEllipsePos(const UnkClass_8035E394* self) {
-    return TVec3f(self->mCenterX + self->mRadiusX * cosShort(self->mAngle),
-                  self->mCenterY + self->mRadiusY * sinShort(self->mAngle), self->mPos.z);
-}
-
-static inline void approach(UnkClass_8035E394* self, TVec3f dest) {
-    Vec3f delta;
-    f32 length;
-
-    delta.x = dest.x - self->mPos.x;
-    delta.y = dest.y - self->mPos.y;
-    delta.z = lbl_80542930;
-    length = fn_80093280(&delta);
-    self->mPos.x += delta.x * self->mSpeed / length;
-    self->mPos.y += delta.y * self->mSpeed / length;
-}
-#pragma cplusplus reset
-
 void fn_8035CAF8(UnkClass_8035E394* self) {
     Vec3f target;
     Vec3f temp;
@@ -141,15 +105,13 @@ void fn_8035CAF8(UnkClass_8035E394* self) {
               self->mCenterY + self->mRadiusY * sinShort(self->mAngle), self->mPos.z);
     Vec3f_copy(&target, &temp);
     Vec3f_copy(&dest, &target);
-    delta.x = dest.x - self->mPos.x;
-    delta.y = dest.y - self->mPos.y;
-    delta.z = 0.0f;
+    Vec3f_subXY(&delta, &dest, &self->mPos);
     length = fn_80093280(&delta);
     self->mPos.x += delta.x * self->mSpeed / length;
     self->mPos.y += delta.y * self->mSpeed / length;
 
     if (absf(self->mPos.x - target.x) + absf(self->mPos.y - target.y) < lbl_80542934) {
-        self->mSpeed = 0.0f;
+        self->mSpeed = lbl_80542930;
         self->mPos.x = self->mCenterX + self->mRadiusX * cosShort(self->mAngle);
         self->mPos.y = self->mCenterY + self->mRadiusY * sinShort(self->mAngle);
         self->unk_0x234 = lbl_804727A4[self->mParams & 7] + 0x50;

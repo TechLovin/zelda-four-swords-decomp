@@ -122,14 +122,6 @@ static inline void rotate(Vec2f& v, s16 angle) {
     v.y = x * sinShort(angle) + v.y * cosShort(angle);
 }
 
-static inline Vec2f getRotated(f32 x, f32 y, s16 angle) {
-    Vec2f rotated;
-
-    rotated.x = x * cosShort(angle) - y * sinShort(angle);
-    rotated.y = x * sinShort(angle) + y * cosShort(angle);
-    return rotated;
-}
-
 /* angle per frame on the circle: slower the further away, never more than turn; state 7 turns the other way */
 static inline s16 calcTurnSpeed(UnkActor* self, f32 distance, s16 turn) {
     if (distance > 0.001f) {

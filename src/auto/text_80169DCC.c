@@ -134,11 +134,11 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053D8A8) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_8053D8DC * guess * (lbl_8053D8E0 - x * (guess * guess));
+    return 0.5f * guess * (3.0f - x * (guess * guess));
 }
 
 static inline void Vec2f_normalize(Vec2f* self) {

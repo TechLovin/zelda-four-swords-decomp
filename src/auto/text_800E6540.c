@@ -3080,8 +3080,10 @@ void fn_800EC4A8(JPAEmitterWorkData* work) {
     }
 }
 
-void fn_800EC5A4(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
+/* JPAExTexShape::JPAExTexShape */
+JPAExTexShape* fn_800EC5A4(JPAExTexShape* self, const JPAExTexShapeData* data) {
+    self->mData = (JPAExTexShapeData*)data;
+    return self;
 }
 
 void fn_800EC5AC(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {

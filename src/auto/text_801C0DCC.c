@@ -83,7 +83,8 @@ static inline void applyFlags(UnkActorGroup_801C0DCC* self, u32 allReady) {
 }
 
 static inline void updateActors(UnkActorGroup_801C0DCC* self) {
-    u32 allReady = isAllReady(self);
+    u16 readyCount = getReadyCount(self);
+    u32 allReady = readyCount >= self->unk_0x2;
 
     applyFlags(self, allReady);
     self->mFlags &= ~0x28;

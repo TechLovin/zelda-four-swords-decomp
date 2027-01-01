@@ -89,12 +89,16 @@ static inline void Box2f_move(Box2f* box, f32 x, f32 y) {
     box->maxY += y;
 }
 
+static inline void Box2f_setMoved(Box2f* box, const Box2f* src, f32 x, f32 y) {
+    box->minX = src->minX;
+    box->minY = src->minY;
+    box->maxX = src->maxX;
+    box->maxY = src->maxY;
+    Box2f_move(box, x, y);
+}
+
 static inline void UnkActor_getBox(const UnkActor* self, Box2f* box) {
-    box->minX = self->mBox.minX;
-    box->minY = self->mBox.minY;
-    box->maxX = self->mBox.maxX;
-    box->maxY = self->mBox.maxY;
-    Box2f_move(box, self->unk_0x234.x, self->unk_0x234.y);
+    Box2f_setMoved(box, &self->mBox, self->unk_0x234.x, self->unk_0x234.y);
 }
 
 static inline void showAt(const Vec3f* pos) {
@@ -134,3 +138,93 @@ static inline void UnkActor_updateAlpha(UnkActor* self) {
     }
 }
 
+extern "C" void fn_802AFCE8(UnkActor* self) {
+    Box2f box;
+    s32 player;
+
+    UnkActor_getBox(self, &box);
+    player = fn_8023AF14(&box, self->mLayer, lbl_80540974, 0);
+
+    switch (self->mState) {
+        case 0:
+            self->mTimer--;
+            if (self->mTimer == 0) {
+                self->mTimer = 8;
+                self->mIsVisible = (self->mIsVisible + 1) & 3;
+            }
+            break;
+        case 1:
+            switch (self->unk_0x230) {
+                case 0:
+                    if (self->unkVirtual_0x34()) {
+                        UnkActor_appear(self);
+                    } else if (player >= 0) {
+                        self->unk_0x25C = 1;
+                        self->unkVirtual_0x30(0xFF, 1);
+                    }
+                    break;
+                case 1: {
+                    Vec3f pos;
+
+                    self->mAlpha += lbl_80540968[self->unk_0x258];
+                    fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+                    Vec3f_copy(&pos, &self->mPos);
+                    showAt(&pos);
+                    if (self->unkVirtual_0x34()) {
+                        UnkActor_updateAlpha(self);
+                        if (player < 0) {
+                            if (self->unk_0x25C != 0) {
+                                self->unkVirtual_0x30(0xFF, 0);
+                            }
+                            self->unk_0x25C = 0;
+                        } else {
+                            self->unk_0x25C = 1;
+                            self->unkVirtual_0x30(0xFF, 1);
+                        }
+                    } else {
+                        UnkActor_disappear(self);
+                    }
+                    break;
+                }
+            }
+            break;
+        case 2:
+            switch (self->unk_0x230) {
+                case 0:
+                    if (player >= 0) {
+                        self->unk_0x230 = 1;
+                        fn_801F0D20(self, 6);
+                    }
+                    break;
+                case 1:
+                    if (player < 0) {
+                        self->unk_0x230 = 0;
+                    }
+                    break;
+            }
+            break;
+        case 3:
+            switch (self->unk_0x230) {
+                case 0:
+                    if (self->unkVirtual_0x34()) {
+                        UnkActor_appear(self);
+                    }
+                    break;
+                case 1: {
+                    Vec3f pos;
+
+                    self->mAlpha += lbl_80540968[self->unk_0x258];
+                    fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+                    Vec3f_copy(&pos, &self->mPos);
+                    showAt(&pos);
+                    if (self->unkVirtual_0x34()) {
+                        UnkActor_updateAlpha(self);
+                    } else {
+                        UnkActor_disappear(self);
+                    }
+                    break;
+                }
+            }
+            break;
+    }
+}

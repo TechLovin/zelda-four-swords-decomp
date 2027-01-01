@@ -30,6 +30,8 @@ struct UnkScene {
 };
 
 struct UnkActor_8013FA08 {
+    s32 getFrameIndex(s32 frame) const { return mDirection * 4 + frame; }
+
     /* 0x000 */ u8 unk_0x000[0x4];
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0x4];
@@ -152,4 +154,52 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    s32 frame;
+
+    UnkDrawParams_init(&params);
+    Mtx_clearTranslation(mtx);
+    params.mPaletteMap.mEntries[3] = self->mPalette;
+    if (self->mState == 2 || self->mState == 1) {
+        frame = self->unk_0x24C + 2;
+    } else if (self->mParams == 1) {
+        frame = (self->mTimer >> 3) & 1;
+    } else {
+        frame = (self->mTimer >> 2) & 1;
+    }
+    Mtx_setScale(mtx, self->mScale, self->mScale, self->mScale);
+    params.mMtx = &mtx;
+    if (self->mLayer == 8) {
+        s32 base = 0;
+        UnkBox box = fn_802D6A9C()->unk_0xCC;
+        Vec3f pos;
+
+        pos.x = self->mPos.x;
+        pos.y = self->mPos.y;
+        pos.z = self->mPos.z;
+        pos.x += box.from.x;
+        pos.y += box.from.y;
+        if (self->mParams == 1) {
+            base = 0x446;
+        }
+        fn_801EF574(lbl_80465A80, base + (self->mDirection * 4 + frame), &pos, &params);
+
+        s32 icon;
+        if (self->mState == 2 || self->mState == 1) {
+            icon = lbl_8049F1E0[self->unk_0x258];
+        } else {
+            icon = lbl_8049F1C0[self->mDirection][(self->mTimer >> 3) & 1];
+        }
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, icon + 0x158, false, 2, -1, 0, 0, 0);
+    } else if (self->mParams == 1) {
+        fn_801F02BC(self, lbl_80465A80, self->mDirection * 4 + frame + 0x446, lbl_8053CE2C, lbl_8053CE2C, &params, 7, 0, 0);
+    } else {
+        fn_801F02BC(self, lbl_80465A80, self->mDirection * 4 + frame, lbl_8053CE2C, lbl_8053CE2C, &params, 7, 0, 0);
+    }
+}
 #pragma cplusplus reset

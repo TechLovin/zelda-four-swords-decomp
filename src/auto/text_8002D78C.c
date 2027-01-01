@@ -415,6 +415,7 @@ extern "C" void* fn_8002DCD0(const void* stream, JKRHeap* heap) {
 }
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
 extern "C" void* fn_8002DF5C(const void* stream, JKRHeap* heap) {
     if (heap == NULL) {
         heap = lbl_8053A2C0;
@@ -426,10 +427,7 @@ extern "C" void* fn_8002DF5C(const void* stream, JKRHeap* heap) {
         return NULL;
     }
 
-    JASSimpleWaveBank* waveBank = (JASSimpleWaveBank*)fn_8008440C(sizeof(JASSimpleWaveBank), heap, 0);
-    if (waveBank != NULL) {
-        waveBank = fn_80030BD0(waveBank);
-    }
+    JASSimpleWaveBank* waveBank = newSimpleWaveBank(heap);
     if (waveBank == NULL) {
         return NULL;
     }
@@ -466,6 +464,7 @@ extern "C" void* fn_8002DF5C(const void* stream, JKRHeap* heap) {
     lbl_8053A340 += freeSize - fn_80083A3C(heap);
     return waveBank;
 }
+#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset

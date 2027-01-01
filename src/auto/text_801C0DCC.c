@@ -49,16 +49,7 @@ static inline u32 getReadyCount(UnkActorGroup_801C0DCC* self) {
 }
 
 static inline u32 isAllReady(UnkActorGroup_801C0DCC* self) {
-    u16 readyCount = 0;
-    s32 i;
-
-    for (i = 0; i < self->mCount; i++) {
-        UnkActor_801C0DCC* actor = getActor(self->mIds[i]);
-        if (actor != NULL && (actor->unk_0x230 & 0x8000)) {
-            readyCount++;
-        }
-    }
-    return readyCount >= self->unk_0x2;
+    return getReadyCount(self) >= self->unk_0x2;
 }
 
 static inline void activateActors(UnkActorGroup_801C0DCC* self) {

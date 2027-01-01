@@ -70,7 +70,7 @@ struct UnkActor_801871A0 {
     /* 0x2C8 */ f32 mScaleX;
     /* 0x2CC */ f32 mScaleY;
     /* 0x2D0 */ u8 unk_0x2D0[0x2EE - 0x2D0];
-    /* 0x2EE */ u8 unk_0x2EE;
+    /* 0x2EE */ s8 unk_0x2EE;
 };
 
 union UnkColor {

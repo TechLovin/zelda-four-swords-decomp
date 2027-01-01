@@ -919,7 +919,7 @@ typedef union PPCWGPipe {
 
 volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
-static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
+static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
     GXWGFifo.f32 = z;

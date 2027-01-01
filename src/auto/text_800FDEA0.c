@@ -60,6 +60,27 @@ static inline s16 atan2s(f32 y, f32 x) {
     return radians * lbl_8053C0D0;
 }
 
+static inline s32 atan2Angle(f32 y, f32 x) {
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+    return radians * lbl_8053C0D0;
+}
+
+// Turns from current towards target, by maxTurn at most.
+static inline s32 turnTowards(s32 current, s32 target, s32 maxTurn) {
+    s16 diff = target - current;
+
+    if (diff >= 0) {
+        if (diff > (s16)maxTurn) {
+            return current + maxTurn;
+        }
+    } else {
+        if (diff < -(s16)maxTurn) {
+            return current - maxTurn;
+        }
+    }
+    return target;
+}
+
 static inline f32 sins(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
@@ -92,11 +113,18 @@ static inline s16 limitTurn(s16 current, s16 target, s16 maxTurn) {
 #pragma cplusplus on
 extern "C" s32 fn_800FDEA0(UnkStruct_800FD498* self, Vec3f* pos, Vec3f* velocity, s32* layer, s16* angle, s16 maxTurn, f32 speed) {
     Vec3f target;
-    s32 result = fn_800FE090(self, *pos, &target);
-    f32 dx = target.x - pos->x;
-    f32 dy = target.y - pos->y;
-    s16 targetAngle = atan2s(dx, dy);
+    Vec3f current;
+    s32 result;
+    f32 dx;
+    f32 dy;
+    s16 targetAngle;
     s16 newAngle;
+
+    Vec3f_copy(&current, pos);
+    result = fn_800FE090(self, current, &target);
+    dx = target.x - pos->x;
+    dy = target.y - pos->y;
+    targetAngle = atan2s(dx, dy);
 
     if (layer != NULL) {
         s32 type = self->mEntries[self->mNearest]->mType;
@@ -108,10 +136,20 @@ extern "C" s32 fn_800FDEA0(UnkStruct_800FD498* self, Vec3f* pos, Vec3f* velocity
             return 4;
         }
     }
-    if (lbl_8053C0B8 == velocity->x && lbl_8053C0B8 == velocity->y && canTurnFreely(self)) {
+    if (lbl_8053C0B8 == velocity->x && lbl_8053C0B8 == velocity->y && UnkEntry_canTurnFreely(self->mEntries[self->mNearest])) {
         newAngle = targetAngle;
     } else {
-        newAngle = limitTurn(atan2s(velocity->x, velocity->y), targetAngle, maxTurn);
+        s16 oldAngle = atan2s(velocity->x, velocity->y);
+        s16 diff = targetAngle - oldAngle;
+
+        if (diff >= 0) {
+            if (diff > maxTurn) {
+                targetAngle = oldAngle + maxTurn;
+            }
+        } else if (diff < -maxTurn) {
+            targetAngle = oldAngle - maxTurn;
+        }
+        newAngle = targetAngle;
     }
     velocity->x = speed * sins(newAngle);
     velocity->y = speed * coss(newAngle);

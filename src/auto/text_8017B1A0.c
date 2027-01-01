@@ -82,9 +82,6 @@ extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char lbl_804668A8[]; /* "enemy_both2_sob.bin" */
-extern const f32 lbl_8053DCA0;    /* 0.0f */
-extern const f32 lbl_8053DCA4;    /* 2.0f */
-extern const f32 lbl_8053DCA8;    /* 1.0f */
 
 void fn_802F86CC(void* arg0, Vec3f* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params);
 s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, bool arg4, s32 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);

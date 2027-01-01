@@ -91,9 +91,39 @@ static inline s32 getPlayerScrollY(s32 index) {
 
 static inline UnkBox* getLayerBox(s32 layer) {
     UnkScene* scene = fn_802D6A9C();
+    UnkBox* box;
 
     if (layer < 8) {
-        return &scene->unk_0xCC;
+        box = &scene->unk_0xCC;
+    } else {
+        box = &scene->unk_0xDC;
     }
-    return &scene->unk_0xDC;
+    return box;
+}
+
+u16 fn_8023CEAC(s32 playerIndex, s32 screenIndex) {
+    UnkBox* box;
+    f32 top;
+    s32 y;
+
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (!isPlayerActive(playerIndex)) {
+        return 0xE0;
+    }
+    if (!isPlayerActive(screenIndex)) {
+        return 0xE0;
+    }
+    box = getLayerBox(getPlayerLayer(playerIndex));
+    {
+        Vec3f* pos = getPlayerPos(playerIndex);
+        Vec3f* height = getPlayerPos(playerIndex);
+
+        y = (s32)(pos->y - height->z - box->top) - getPlayerScrollY(screenIndex);
+    }
+    if (y >= -0x30 && y < 0xD0) {
+        return y;
+    }
+    return 0xE0;
 }

@@ -1220,6 +1220,9 @@ enum strtoul_scan_states {
 #define final_state(scan_state) ((scan_state) & (finished | failure))
 #define success(scan_state) ((scan_state) & (leading_zero | digit_loop | finished))
 
+#define fetch() (count++, (*readProc)(readProcArg, 0, 0)) /* __GetAChar */
+#define unget(c) (*readProc)(readProcArg, (c), 1)         /* __UngetAChar */
+
 /* ctype (MSL) */
 extern u8 lbl_80497CF0[0x100]; /* __ctype_map */
 extern u8 lbl_80497EF0[0x100]; /* __upper_map */

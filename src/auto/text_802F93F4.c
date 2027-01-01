@@ -73,7 +73,7 @@ static inline void writeColor(u8* dst, u16 color) {
 static inline u16 convertColor(const u8* src) {
     u16 color = src[0] | (src[1] << 8);
 
-    return (color & 0x3E0) | ((color & 0x1F) << 10) | ((color >> 10) & 0x1F) | 0x8000;
+    return ((color & 0x1F) << 10) | (color & 0x3E0) | ((color >> 10) & 0x1F) | 0x8000;
 }
 
 /* The first color of each palette of 16 is transparent */
@@ -126,5 +126,26 @@ static inline void tintPalettes(u8* dst, const u8* src, u32 size, u8 rotate) {
         writeColor(&dst[i], color);
     }
     DCFlushRange(dst, size);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802F93F4(UnkStruct_802F9714* self, u8* src, s32 offset, s32 index, s32 dstOffset, u32 size, u8 rotate) {
+    s32 end;
+
+    if (size == 0) {
+        s32 dataSize = getDataSize(src);
+        if (dataSize < 0) {
+            end = 0x200;
+        } else {
+            end = dataSize;
+        }
+    } else {
+        end = size;
+    }
+
+    u8* dst = self->mPalettes[index] + dstOffset;
+    convertPalettes(dst, expandData(self, src) + offset, end);
+    tintPalettes(self->mTintedPalettes[index] + dstOffset, self->mPalettes[index] + dstOffset, end, rotate);
 }
 #pragma cplusplus reset

@@ -13,21 +13,21 @@ struct Vec3f {
     /* 0x8 */ f32 z;
 }; // size 0xC
 
-struct Vec2f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-}; // size 0x8
-
 struct UnkBox {
-    // the bottom stays as it is
     void grow(f32 amount) {
-        min.x -= amount;
-        min.y -= amount;
-        max.x += amount;
+        left -= amount;
+        top -= amount;
+        right += amount;
+        bottom += amount;
+    }
+    bool contains(const Vec3f& pos) const {
+        return pos.x >= left && pos.y >= top && pos.x < right && pos.y < bottom;
     }
 
-    /* 0x0 */ Vec2f min;
-    /* 0x8 */ Vec2f max;
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 top;
+    /* 0x8 */ f32 right;
+    /* 0xC */ f32 bottom;
 }; // size 0x10
 
 struct UnkScene {

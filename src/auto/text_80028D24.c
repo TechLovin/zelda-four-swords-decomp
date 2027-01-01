@@ -342,10 +342,9 @@ void* fn_80085674(void* self, s16 shouldDelete); // JKRThread's destructor
 #pragma cplusplus on
 /* JASTaskThread::allocCallStack, with a copy of the message in the command */
 static inline JASThreadCallStack* JASThread_allocCallStack(JASThreadCallback callback, const void* msg, u32 size) {
-    JASThreadCallStack* command;
     u32 commandSize = size + 8;
+    JASThreadCallStack* command = (JASThreadCallStack*)fn_80028C14()->alloc(commandSize);
 
-    command = (JASThreadCallStack*)fn_80028C14()->alloc(commandSize);
     if (command == 0) {
         return 0;
     }
@@ -523,6 +522,23 @@ extern "C" JASThread* fn_800291DC(JASThread* self, s16 shouldDelete) {
     }
     return self;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" s32 fn_80029300(JASThread* self, JASThreadCallback callback, const void* msg, u32 size) {
+    JASThreadCallStack* command = JASThread_allocCallStack(callback, msg, size);
+
+    if (command == 0) {
+        return FALSE;
+    }
+    s32 sent = fn_80042F1C(&self->mMessageQueue, command, 0);
+    if (!sent) {
+        fn_80028C14()->free(command);
+    }
+    return sent;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

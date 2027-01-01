@@ -106,6 +106,19 @@ void fn_8016890C(UnkActor* self, const Vec3f* pos, s32 layer, Box2f* box);
 s32 fn_8023DE58(s32 player); /* the player's layer */
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 
+static inline f32 sinShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 cosShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
@@ -125,4 +138,73 @@ static inline void Vec2f_normalize(Vec2f* self) {
         self->x *= scale;
         self->y *= scale;
     }
+}
+
+void fn_80169DCC(UnkActor* self) {
+    Vec2f dir;
+    s32 angle;
+    s32 i;
+
+    self->mDirection = (self->mPlayer >> 4) & 7;
+    self->unk_0x25C = (self->mPlayer >> 8) & 1;
+    self->mPlayer &= 3;
+    self->unk_0x080 = lbl_8053D900;
+    self->unk_0x084 = lbl_8053D900;
+    self->unk_0x088 = lbl_8053D8C0;
+    self->unk_0x08C = lbl_8053D8C0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+
+    for (i = 0; i < 5; i++) {
+        self->mTrail[i].mPos.x = self->mPos.x;
+        self->mTrail[i].mPos.y = self->mPos.y;
+        self->mTrail[i].mLayer = self->mLayer;
+    }
+    for (i = 0; i < 5; i++) {
+        const Vec3f* pos = fn_8023E724(self->mPlayer);
+
+        self->mPlayerTrail[i].mPos.x = pos->x;
+        self->mPlayerTrail[i].mPos.y = pos->y;
+        self->mPlayerTrail[i].mLayer = fn_8023DE58(self->mPlayer);
+    }
+
+    self->unk_0x264 = 0;
+    self->unk_0x268 = 0;
+    self->unk_0x26C = 0;
+    self->unk_0x270 = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x364.x = self->unk_0x364.y = self->unk_0x364.z = lbl_8053D8A8;
+    self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053D8A8;
+    fn_8016890C(self, &self->mPos, self->mLayer, &self->unk_0x370);
+
+    angle = lbl_804A0718[self->mDirection];
+    dir.x = lbl_8053D904 * lbl_8052EBC0[(u16)angle >> 5].sin;
+    dir.y = lbl_8053D904 * lbl_8052EBC0[(u16)angle >> 5].cos;
+    Vec2f_normalize(&dir);
+    if (self->unk_0x25C != 0) {
+        self->mVelocity.x = lbl_8053D8E4 * dir.x;
+        self->mVelocity.y = lbl_8053D8E4 * dir.y;
+    } else {
+        self->mVelocity.x = lbl_8053D8E8 * dir.x;
+        self->mVelocity.y = lbl_8053D8E8 * dir.y;
+    }
+
+    self->unk_0x094 = 0;
+    self->unk_0x23C = 4;
+    if (self->mDirection > 3) {
+        self->mVelocity.x *= lbl_8053D908;
+        self->mVelocity.y *= lbl_8053D908;
+    }
+    self->unk_0x254 = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x261 = 0;
+    self->unk_0x258 = 300;
+    self->unk_0x180 = 60;
+    self->unk_0x184 = lbl_8053D90C;
+    self->unk_0x230 = 0;
 }

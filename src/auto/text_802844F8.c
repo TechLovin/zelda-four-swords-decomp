@@ -57,7 +57,11 @@ typedef struct UnkPlayer {
     /* 0x124D */ u8 unk_0x124D;
 } UnkPlayer;
 
-extern s32 lbl_8053A190; /* player index */
+extern "C" {
+extern s32 lbl_8053A190;       /* player index */
+extern const f32 lbl_80540380; /* 3.0f */
+extern const f32 lbl_805403B0; /* 2.0f */
+extern const f32 lbl_80540408; /* 39.0f */
 
 void fn_80231368(void);
 u8 fn_80233EDC(s32 player);
@@ -70,6 +74,8 @@ u8 fn_8025F684(UnkPlayer* player);
 void fn_8026152C(UnkPlayer* player, u8 isSlow);
 void fn_8027E5BC(UnkPlayer* player, f32 speed);
 UnkScene* fn_802D6A9C(void);
+void fn_802844F8(UnkPlayer* self);
+}
 
 static inline u8 UnkRect_contains(const UnkRect* rect, const Vec3f* pos) {
     u8 result = FALSE;

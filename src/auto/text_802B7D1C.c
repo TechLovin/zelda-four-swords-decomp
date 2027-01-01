@@ -3,17 +3,43 @@
 #include "common.h"
 
 #pragma exceptions on
-
-typedef struct Vec2f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-} Vec2f;
+#pragma cplusplus on
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
 } Vec3f;
+
+struct Vec2f {
+    Vec2f() {}
+    Vec2f(const Vec2f& other) {
+        x = other.x;
+        y = other.y;
+    }
+    Vec2f(const Vec3f& other) {
+        x = other.x;
+        y = other.y;
+    }
+    Vec2f& operator=(const Vec2f& other) {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
+    Vec2f& operator-=(const Vec3f& other) {
+        x -= other.x;
+        y -= other.y;
+        return *this;
+    }
+
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+};
+
+/* the difference on the ground */
+static inline Vec2f operator-(const Vec3f& a, const Vec3f& b) {
+    return Vec2f(a) -= b;
+}
 
 /* same actor as in text_802B8C44.c */
 typedef struct UnkActor {
@@ -119,4 +145,79 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
 
 static inline s32 UnkActor_getLayer(const UnkActor* self) {
     return self->mLayer;
+}
+
+void fn_802B7D1C(UnkActor* self, s32 index, s32 state) {
+    Vec3f playerPos;
+    Vec2f direction;
+    Vec3f* target;
+    s32 damage;
+    s32 damageType;
+    s32 mask;
+
+    Vec3f_copy(&playerPos, fn_8023E724(self->mPlayer));
+    if ((s32)absf(self->mPos.x - playerPos.x) < 40) {
+        self->unk_0x250 = 1;
+    } else if (self->mPos.x < playerPos.x) {
+        self->unk_0x250 = 2;
+    } else {
+        self->unk_0x250 = 4;
+    }
+    fn_801F0E34(self, 0x40040, 0);
+
+    if (fn_8023DE58(self->mPlayer) == UnkActor_getLayer(self)) {
+        target = fn_8023E724(self->mPlayer);
+        Vec2f_set(&direction, target->x, target->y);
+        direction.x -= self->mPos.x;
+        direction.y -= self->mPos.y;
+        self->mDirection.x = direction.x;
+        self->mDirection.y = direction.y;
+        Vec2f_normalize(&self->mDirection);
+        self->mTargetVelocity.x = self->mDirection.x * self->mSpeed[index];
+        self->mTargetVelocity.y = self->mDirection.y * self->mSpeed[index];
+        fn_801F71A4(&self->mVelocity.x, self->mTargetVelocity.x, lbl_80540AC8, self->mAcceleration[index]);
+        fn_801F71A4(&self->mVelocity.y, self->mTargetVelocity.y, lbl_80540AC8, self->mAcceleration[index]);
+        fn_801F71A4(&self->mAcceleration[index], lbl_80540ACC, lbl_80540AD0, lbl_80540AD0);
+        Vec3f_add(&self->mPos, &self->mVelocity);
+
+        damage = self->unk_0x114;
+        damageType = 18;
+        if (lbl_8053AAF8->unk_0x7F == 0) {
+            s32 health = fn_80237774(self->mPlayer);
+
+            if (health > 1) {
+                damage = health - 1;
+            } else {
+                damage = 0;
+            }
+            damageType = 4;
+        }
+
+        if (fn_8023F264(self->mPlayer) == 1 && !fn_80236B50(self->mPlayer)) {
+            mask = fn_801F2B7C(self, damage, -1, damageType);
+            if (mask) {
+                fn_801F0E34(self, 0x40041, 0);
+                self->mTimer = 140;
+                Vec3f_copy(&self->unk_0x234, &self->mPos);
+                if (self->mPlayer == lbl_804A8858[mask >> 1]) {
+                    self->mState = state;
+                    self->unk_0x250 = 0;
+                }
+                self->unk_0x280 = 100;
+                if (lbl_8053AAF8->unk_0x7E == 0) {
+                    self->unk_0x11C = 0;
+                    fn_801F0E34(self, 0x40041, 0);
+                }
+            }
+        } else {
+            self->mTimer = 180;
+            self->mState = state;
+            self->unk_0x250 = 0;
+        }
+    } else {
+        self->mTimer = 180;
+        Vec3f_copy(&self->unk_0x234, &self->mPos);
+        self->mState = 3;
+        self->unk_0x250 = 0;
+    }
 }

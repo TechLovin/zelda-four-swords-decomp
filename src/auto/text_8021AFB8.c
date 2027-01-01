@@ -80,25 +80,6 @@ void fn_801F06F0(UnkActor* self, const char* fileName, s32 index, f32 scaleX, f3
 void fn_8021AFB8(UnkActor* self);
 }
 
-static inline void Mtx_setTranslation(Mtx mtx, f32 x, f32 y, f32 z) {
-    mtx[0][3] = x;
-    mtx[1][3] = y;
-    mtx[2][3] = z;
-}
-
-/* sets the 3x3 part to a scale */
-static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
-    mtx[0][0] = x;
-    mtx[0][1] = lbl_8053FCCC;
-    mtx[0][2] = lbl_8053FCCC;
-    mtx[1][0] = lbl_8053FCCC;
-    mtx[1][1] = y;
-    mtx[1][2] = lbl_8053FCCC;
-    mtx[2][0] = lbl_8053FCCC;
-    mtx[2][1] = lbl_8053FCCC;
-    mtx[2][2] = z;
-}
-
 static inline s8 UnkActor_getDrawPriority(UnkActor* self) {
     s8 priority = 0;
 

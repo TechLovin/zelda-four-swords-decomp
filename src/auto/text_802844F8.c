@@ -58,6 +58,15 @@ void fn_8026152C(UnkPlayer* player, u8 isSlow);
 void fn_8027E5BC(UnkPlayer* player, f32 speed);
 UnkScene* fn_802D6A9C(void);
 
+static inline u8 UnkRect_containsPoint(const UnkRect* rect, f32 x, f32 y) {
+    u8 result = FALSE;
+
+    if (x >= rect->left && y >= rect->top && x < rect->right && y < rect->bottom) {
+        result = TRUE;
+    }
+    return result;
+}
+
 static inline u8 UnkRect_contains(const UnkRect* rect, const Vec3f* pos) {
     u8 result = FALSE;
 
@@ -65,4 +74,95 @@ static inline u8 UnkRect_contains(const UnkRect* rect, const Vec3f* pos) {
         result = TRUE;
     }
     return result;
+}
+
+void fn_802844F8(UnkPlayer* self) {
+    UnkRect rect;
+    u8 allInside = TRUE;
+    s32 i;
+
+    self->unk_0x3FE++;
+    rect = fn_802D6A9C()->unk_0xCC;
+    if (self->mDirection == 3 || self->mDirection == 2) {
+        rect.top += lbl_80540408;
+        rect.bottom -= lbl_80540408;
+    } else {
+        rect.left += lbl_80540408;
+        rect.right -= lbl_80540408;
+    }
+
+    if (!UnkRect_contains(&rect, &self->mPos) || self->unk_0x3FE >= 40) {
+        if (self->unk_0x3FD == 3) {
+            fn_8027E5BC(self, lbl_80540380);
+        } else {
+            fn_8027E5BC(self, lbl_805403B0);
+        }
+    }
+
+    for (i = 0; i < 4; i++) {
+        if (fn_8023F264(i) && fn_80233EDC(i) && !UnkRect_contains(&rect, fn_8023E724(i))) {
+            allInside = FALSE;
+            break;
+        }
+    }
+
+    if (allInside) {
+        self->unk_0x124D = 0;
+        if (self->unk_0x43F) {
+            fn_80248A24(self);
+            if (lbl_8053A190 == self->mIndex) {
+                fn_80231368();
+            }
+        } else {
+            if (fn_8025F684(self)) {
+                fn_80251AEC(self, 0x12);
+            } else if (self->unk_0x3FD == 1) {
+                fn_80251AEC(self, 0x4A);
+            } else if (self->unk_0x3FD == 2) {
+                fn_80251AEC(self, 0x4B);
+            } else if (self->unk_0x3FD == 3) {
+                fn_80251AEC(self, 0xB);
+            } else {
+                fn_80251AEC(self, 0);
+            }
+            if (lbl_8053A190 == self->mIndex) {
+                fn_80231368();
+            }
+        }
+    }
+
+    if (!self->unk_0x43F) {
+        if (fn_8025F684(self)) {
+            fn_8026152C(self, FALSE);
+        } else if (self->unk_0x3FD == 0) {
+            self->mFrameTimer++;
+            if (self->mFrameTimer >= 16) {
+                self->mFrameTimer = 0;
+            }
+            self->mFrame = self->mFrameTimer / 2;
+        } else if (self->unk_0x3FD == 3) {
+            self->mFrameTimer++;
+            if (self->mFrameTimer >= 19) {
+                self->mFrameTimer = 0;
+            }
+            if (self->mFrameTimer < 7) {
+                self->mFrame = 0;
+            } else if (self->mFrameTimer < 12) {
+                self->mFrame = 1;
+            } else {
+                self->mFrame = 2;
+            }
+        } else {
+            self->mFrameTimer++;
+            if (self->mFrameTimer >= 24) {
+                self->mFrameTimer = 0;
+            }
+            self->mFrame = self->mFrameTimer / 6;
+        }
+    }
+
+    if (self->unk_0x440) {
+        fn_8024F0E8(self, 0x1000D);
+        fn_8024F0E8(self, 0x2003E);
+    }
 }

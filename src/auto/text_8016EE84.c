@@ -75,3 +75,83 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitte
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_8016EE84* fn_8016EE84(UnkStruct_8016EE84* self, s16 shouldDelete) {
+    if (self != NULL) {
+        for (s32 i = 0; i < 4; i++) {
+            JPABaseEmitter* emitter = self->unk_0x140[i].mEmitter;
+            if (emitter != NULL) {
+                fn_800EC240(fn_8013C824()->unk_0x0C, emitter);
+            }
+            if (self->unk_0x140[i].unk_0x18 != NULL) {
+                delete self->unk_0x140[i].unk_0x18;
+            }
+        }
+
+        if (self->unk_0x138 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x138);
+        }
+        if (self->unk_0x13C != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x13C);
+        }
+        if (self->unk_0x130 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x130);
+        }
+        if (self->unk_0x134 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x134);
+        }
+        if (self->unk_0x124 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x124);
+        }
+        if (self->unk_0x128 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x128);
+        }
+        if (self->unk_0x12C != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+            fn_800EC240(manager, self->unk_0x12C);
+        }
+
+        if (self->unk_0x120 != NULL) {
+            dtor_80092364(self->unk_0x120, 1);
+        }
+        if (self->unk_0x11C != NULL) {
+            dtor_80092364(self->unk_0x11C, 1);
+        }
+        if (self->unk_0x118 != NULL) {
+            dtor_80092364(self->unk_0x118, 1);
+        }
+        if (self->unk_0x114 != NULL) {
+            dtor_80092364(self->unk_0x114, 1);
+        }
+        if (self->unk_0x110 != NULL) {
+            dtor_80092364(self->unk_0x110, 1);
+        }
+        if (self->unk_0x10C != NULL) {
+            dtor_80092364(self->unk_0x10C, 1);
+        }
+        if (self->unk_0x108 != NULL) {
+            dtor_80092364(self->unk_0x108, 1);
+        }
+        if (self->unk_0x104 != NULL) {
+            dtor_80092364(self->unk_0x104, 1);
+        }
+        dtor_80092364(self->unk_0x100, 1);
+        dtor_80092364(self->unk_0x0FC, 1);
+        dtor_80092364(self->unk_0x0F8, 1);
+        dtor_80092364(self->unk_0x0F4, 1);
+
+        fn_8008383C(self->mHeap);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

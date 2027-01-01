@@ -94,14 +94,10 @@ extern "C" void fn_802A7D40(UnkActor_802A7D40* self) {
             if (self->mTimer == 0) {
                 self->mState = 1;
                 switch ((u8)self->unk_0x090) {
-                    case 1:
-                        (s32)(self->mPos.x - scene->unk_0xD0);
-                        UnkActor_getHeight(self, scene);
-                        switch ((s32)(self->mPos.z - scene->unk_0xD0)) {
-                            default:
-                                break;
-                        }
+                    case 1: {
+                        s32 distance = abs(self->mPos.y - scene->unk_0xD0);
                         break;
+                    }
                 }
             }
             break;

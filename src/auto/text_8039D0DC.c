@@ -70,17 +70,44 @@ static inline BOOL isLineFlagSet(UnkStruct_8039A510* self, s32 line) {
     return FALSE;
 }
 
-static inline void UnkActor_setIconPos(UnkActor* actor, s32 index, f32 x, f32 y) {
+/* space between the characters of a line: none after the last one */
+static inline f32 getLineSpacing(UnkStruct_8039A510* self, s32 line) {
+    return self->unk_0x0F4[line] - lbl_805431E8;
+}
+
+static inline s32 getCenterOffset(f32 boxWidth, f32 lineWidth) {
+    return (boxWidth - lineWidth) * lbl_805431E4 + lbl_805431E4;
+}
+
+static inline void UnkActor_setIconPos(UnkActor* actor, s32 index, f32 x, s32 y) {
     actor->unk_0x124[index] = x;
     actor->unk_0x130[index] = y;
 }
 
 void fn_8039D0DC(UnkStruct_8039D0DC* self, u8 arg1) {
-    f32 x = getLineOffset(self) + self->unk_0x038.unk_0x19C[self->unk_0x2D4];
-    f32 y = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1;
+    s32 offset = 0;
+    s32 line = self->unk_0x2CC;
 
-    self->unk_0x2D8->unk_0x124[self->unk_0x2D4] = x;
-    self->unk_0x2D8->unk_0x130[self->unk_0x2D4] = y;
+    if (!isLineFlagSet(&self->unk_0x038, line) &&
+        (self->unk_0x2D8->unk_0x16C == 0 || !isLineFlagSet(&self->unk_0x038, line))) {
+        f32 boxWidth;
+        f32 lineWidth;
+
+        if (!(self->unk_0x2D8->unk_0x3B8->unk_0x28 & 0x40)) {
+            boxWidth = self->unk_0x2D8->unk_0x0E8;
+            lineWidth = self->unk_0x038.unk_0x04C[line];
+        } else {
+            boxWidth = self->unk_0x2D8->unk_0x0F0;
+            lineWidth = self->unk_0x038.unk_0x04C[line];
+            lineWidth += self->unk_0x038.unk_0x0F4[line] - lbl_805431E8;
+        }
+        offset = lbl_805431E4 + (boxWidth - lineWidth) * lbl_805431E4;
+    }
+    {
+        s32 y = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1;
+
+        UnkActor_setIconPos(self->unk_0x2D8, self->unk_0x2D4, offset + self->unk_0x038.unk_0x19C[self->unk_0x2D4], y);
+    }
     self->unk_0x2D8->unk_0x3B2[self->unk_0x2D4] = arg1;
     self->unk_0x2D4++;
 }

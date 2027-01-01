@@ -226,8 +226,15 @@ extern "C" void fn_80092984(JUTTexture* self, s32 texMapID);
 /* JUTTexture::attachPalette(JUTPalette*) */
 extern "C" void fn_800926F0(JUTTexture* self, JUTPalette* palette);
 
+/* JUTPalette::storeTLUT(_GXTlut, _GXTlutFmt, JUTTransparency, u16, void*) */
+extern "C" void fn_8008EBCC(JUTPalette* self, s32 tlutName, u8 format, u8 transparency, u16 numColors,
+                            void* colorTable);
+
 struct JUTPalette {
     JUTPalette(s32 tlutName, const ResTLUT* tlut) { fn_8008EB34(this, tlutName, tlut); }
+    JUTPalette(s32 tlutName, u8 format, u8 transparency, u16 numColors, void* colorTable) {
+        fn_8008EBCC(this, tlutName, format, transparency, numColors, colorTable);
+    }
 
     void* operator new(u32 size) { return fn_80084370(size); }
 
@@ -4571,8 +4578,9 @@ extern "C" bool fn_800B2934(J2DPictureEx* self, u8 index) {
     if (!fn_800B2C0C(self, index)) {
         return false;
     }
+    bool hasBlackWhite;
     u32 texGenNum = (u8)self->mMaterial->mTexGenNum;
-    bool hasBlackWhite = self->mMaterial->mTevBlock->getTevStageNum() != texGenNum + 1;
+    hasBlackWhite = texGenNum + 1 != self->mMaterial->mTevBlock->getTevStageNum();
     fn_800B4680(self, index, 0.0f, true, false);
     fn_800B4680(self, index, 0.0f, false, false);
     self->mMaterial->mTexGenNum = (u8)(texGenNum - 1);

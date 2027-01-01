@@ -89,11 +89,14 @@ static inline f32 getCrossingTime(s32 player, f32 goalX) {
     f32 x = fn_8023E724(player)->x;
     f32 distance = x - fn_8023E578(player)->x;
     f32 time = 1.0f;
-    f32 step = lbl_8053F6D0 * distance;
-    f32 pos = x - step;
+    f32 step;
+    f32 timeStep = lbl_8053F6D0;
+    f32 pos;
 
+    step = timeStep * distance;
+    pos = x - step;
     while (pos < goalX) {
-        time -= lbl_8053F6D0;
+        time -= timeStep;
         pos -= step;
         if (time <= 0.0f) {
             break;
@@ -134,9 +137,9 @@ static inline bool UnkEntryList_isComplete(UnkEntryList* self) {
 void fn_801EC7B8(UnkActor* self) {
     u8 crossed[4];
     f32 times[4];
-    s32 count = 0;
+    int count = 0;
 
-    for (s32 i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         crossed[i] = FALSE;
         times[i] = 1.0f;
     }
@@ -145,7 +148,7 @@ void fn_801EC7B8(UnkActor* self) {
     f32 goalX = 88.0f + box->left;
     f32 middleY = 0.5f * (box->top + box->bottom);
 
-    for (s32 i = 0; i < self->mPlayerCount; i++) {
+    for (int i = 0; i < self->mPlayerCount; i++) {
         if (!UnkEntryList_hasId(&self->mResults, i) && isPlayerOnLayer(i, self->mLayer) &&
             fn_8023E724(i)->y > middleY && fn_8023E724(i)->x < goalX) {
             crossed[i] = TRUE;
@@ -156,10 +159,17 @@ void fn_801EC7B8(UnkActor* self) {
 
     if (count > 0) {
         fn_801F0D20(self, 0x3A);
-        s32 place = fn_80215E98(&self->mResults);
+        int place = fn_80215E98(&self->mResults);
         while (count > 0) {
-            s32 first = findFirst(crossed, times, self->mPlayerCount);
+            f32 minTime = lbl_80539D40[0];
+            int first = -1;
 
+            for (int i = 0; i < self->mPlayerCount; i++) {
+                if (crossed[i] && times[i] <= minTime) {
+                    first = i;
+                    minTime = times[i];
+                }
+            }
             fn_80215FB8(&self->mResults, first, place, times[first]);
             fn_80215D8C(&self->mResults, first);
             if (place == 0 && fn_80215C6C(&self->mResults, first)) {
@@ -174,7 +184,7 @@ void fn_801EC7B8(UnkActor* self) {
     if (UnkEntryList_isComplete(&self->mResults)) {
         fn_801ECB08(self, 0xB);
     } else if (fn_8021606C(&self->mResults)) {
-        for (s32 i = 0; i < self->mPlayerCount; i++) {
+        for (int i = 0; i < self->mPlayerCount; i++) {
             if (!UnkEntryList_hasId(&self->mResults, i)) {
                 fn_80215D8C(&self->mResults, i);
             }

@@ -3848,11 +3848,11 @@ void fn_800F2388(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* em
 extern "C" void fn_800F27AC(JPAResource* self, JPAEmitterWorkData* work) {
     work->mEmitter->mStatus |= 0x80;
     if (JPAChildShape_isInheritedScale(self->mChildShape)) {
-        work->mGlobalPtclSclX = work->mEmitter->mGlobalPtclSclX * self->mBaseShape->mData->mBaseSizeX;
-        work->mGlobalPtclSclY = work->mEmitter->mGlobalPtclSclY * self->mBaseShape->mData->mBaseSizeY;
+        work->mGlobalPtclSclX = work->mEmitter->mGlobalPtclSclX * JPABaseShape_getBaseSizeX(self->mBaseShape);
+        work->mGlobalPtclSclY = work->mEmitter->mGlobalPtclSclY * JPABaseShape_getBaseSizeY(self->mBaseShape);
     } else {
-        work->mGlobalPtclSclX = work->mEmitter->mGlobalPtclSclX * self->mChildShape->mData->mScaleX;
-        work->mGlobalPtclSclY = work->mEmitter->mGlobalPtclSclY * self->mChildShape->mData->mScaleY;
+        work->mGlobalPtclSclX = work->mEmitter->mGlobalPtclSclX * JPAChildShape_getScaleX(self->mChildShape);
+        work->mGlobalPtclSclY = work->mEmitter->mGlobalPtclSclY * JPAChildShape_getScaleY(self->mChildShape);
     }
 
     u32 type = JPAChildShape_getType(self->mChildShape);

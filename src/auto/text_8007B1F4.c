@@ -1,5 +1,8 @@
 /* Functions from 0x8007B1F4 to 0x8007B650, found by decomp-toolkit. */
 #include "common.h"
+
+#pragma readonly_strings on
+
 typedef struct GlobalObject {
     u8 unk_0x0[0x10];
 } GlobalObject;

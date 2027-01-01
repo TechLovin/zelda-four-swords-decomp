@@ -3253,6 +3253,42 @@ extern "C" void fn_800C305C(J3DModel* self) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_800C3150(J3DModel* self) {
+    self->mMtxBuffer->swapDrawMtx();
+    self->mMtxBuffer->swapNrmMtx();
+
+    if (self->getModelData()->mFlags & 0x10) {
+        if (self->getMtxCalcMode() == 2) {
+            fn_800E46C0(lbl_80536C50.mViewMtx, &self->mBaseScale, self->mBaseTransformMtx, self->mInternalView);
+        }
+    } else if (self->isCpuSkinningOn()) {
+        if (self->getMtxCalcMode() == 2) {
+            fn_800E46C0(lbl_80536C50.mViewMtx, &self->mBaseScale, self->mBaseTransformMtx, self->mInternalView);
+        }
+    } else if (self->checkFlag(4)) {
+        fn_800E413C(self->mMtxBuffer, self->getMtxCalcMode(), &self->mBaseScale, &self->mBaseTransformMtx);
+        fn_800C33A0(self);
+        fn_800C33C4(self);
+        fn_80040FEC(self->getDrawMtxPtr(), self->getModelData()->getDrawMtxNum() * sizeof(Mtx));
+        fn_80040F90(self->getNrmMtxPtr(), self->getModelData()->getDrawMtxNum() * sizeof(Mtx33));
+    } else if (self->checkFlag(8)) {
+        fn_800E413C(self->mMtxBuffer, self->getMtxCalcMode(), &self->mBaseScale, &self->mBaseTransformMtx);
+        fn_800C34C4(self);
+        fn_80040F90(self->getDrawMtxPtr(), self->getModelData()->getDrawMtxNum() * sizeof(Mtx));
+    } else {
+        fn_800E413C(self->mMtxBuffer, self->getMtxCalcMode(), &self->mBaseScale, &self->mBaseTransformMtx);
+        fn_800C33A0(self);
+        fn_800C34C4(self);
+        fn_800C33C4(self);
+        fn_80040FEC(self->getDrawMtxPtr(), self->getModelData()->getDrawMtxNum() * sizeof(Mtx));
+        fn_80040F90(self->getNrmMtxPtr(), self->getModelData()->getDrawMtxNum() * sizeof(Mtx33));
+    }
+
+    fn_800C34F8(self);
+}
+#pragma cplusplus reset
+
 /* J3DModel::calcNrmMtx */
 extern "C" void fn_800C33A0(J3DModel* self) {
     fn_800E43B4(self->mMtxBuffer);
@@ -6104,6 +6140,49 @@ extern "C" J3DShape* fn_800CE4EC(J3DShapeFactory* self, s32 shapeNo, u32 flags, 
     shape->mIndex = shapeNo;
     return shape;
 }
+
+#pragma cplusplus on
+extern "C" J3DShapeMtx* fn_800CE6A0(const J3DShapeFactory* self, u32 flags, s32 shapeNo, s32 mtxGroupNo) {
+    J3DShapeMtx* shapeMtx = 0;
+    const J3DShapeInitData& initData = self->mpShapeInitData[self->mpIndexTable[shapeNo]];
+    const J3DShapeMtxInitData* mtxInitData = &self->mpMtxInitData[initData.mMtxInitDataIndex] + mtxGroupNo;
+
+    switch (flags & 0x10) {
+        case 0x10:
+            switch (initData.mShapeMtxType) {
+                case 0:
+                    shapeMtx = new J3DShapeMtxConcatView(mtxInitData->mUseMtxIndex);
+                    break;
+                case 1:
+                    shapeMtx = new J3DShapeMtxBBoardConcatView(mtxInitData->mUseMtxIndex);
+                    break;
+                case 2:
+                    shapeMtx = new J3DShapeMtxYBBoardConcatView(mtxInitData->mUseMtxIndex);
+                    break;
+                case 3:
+                    shapeMtx = new J3DShapeMtxMultiConcatView(mtxInitData->mUseMtxIndex, mtxInitData->mUseMtxNum,
+                                                              &self->mpMtxTable[mtxInitData->mFirstUseMtxIndex]);
+                    break;
+            }
+            break;
+        case 0:
+        default:
+            switch (initData.mShapeMtxType) {
+                case 0:
+                case 1:
+                case 2:
+                    shapeMtx = new J3DShapeMtx(mtxInitData->mUseMtxIndex);
+                    break;
+                case 3:
+                    shapeMtx = new J3DShapeMtxMulti(mtxInitData->mUseMtxIndex, mtxInitData->mUseMtxNum,
+                                                    &self->mpMtxTable[mtxInitData->mFirstUseMtxIndex]);
+                    break;
+            }
+            break;
+    }
+    return shapeMtx;
+}
+#pragma cplusplus reset
 
 extern "C" J3DShapeMtx* fn_800CE8EC(J3DShapeMtx* self, s16 flag) {
     if (self != NULL) {

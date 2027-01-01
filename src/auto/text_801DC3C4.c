@@ -132,6 +132,10 @@ static inline void UnkActor_setRandomVelocity(UnkActor_801DC3C4* self) {
     Vec3f_copy(&self->mVelocity, &velocity);
 }
 
+static inline void UnkActor_setVelocity(UnkActor_801DC3C4* self, const Vec3f& velocity) {
+    Vec3f_copy(&self->mVelocity, &velocity);
+}
+
 static inline s32 spawnActor(s32 type, s32 layer, const Vec3f* pos, s32 params) {
     return fn_801F8544(fn_801F856C(), type, layer, pos, params);
 }

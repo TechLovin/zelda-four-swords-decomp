@@ -5696,7 +5696,7 @@ extern "C" void fn_80078C94(TControl* self) {
     bool isReady = text != 0 && self->mRenderingProcessor != 0;
     if (isReady) {
         TProcessor_setBegin(self->mRenderingProcessor, (TResource*)self->unk_0x10, self->unk_0x14, text);
-        self->mRenderingProcessor->getStack() = *(const TStack_*)&self->unk_0x24;
+        self->mRenderingProcessor->mStack = self->unk_0x24;
         fn_8007891C(self->mRenderingProcessor, (const char*)self->unk_0x1C);
     }
 }

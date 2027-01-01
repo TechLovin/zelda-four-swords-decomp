@@ -210,6 +210,39 @@ static inline void resetActorCounter(s32 id) {
     }
 }
 
+extern u8 lbl_8049FCA0[]; /* vtable */
+extern const f32 lbl_8053D268;
+void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+void* dtor_801F593C(void* self, s16 shouldDelete); /* base class destructor */
+void dtor_80084580(void* ptr);                     /* operator delete */
+void* fn_801537A0(UnkStruct_8015394C* self, s16 shouldDelete) {
+    s32 i;
+
+    if (self != NULL) {
+        self->vtbl = lbl_8049FCA0;
+        if (self->unk_0x108 <= 0 && (self->unk_0x288 == 1 || self->unk_0x288 == 3)) {
+            if (self->unk_0x288 == 1) {
+                fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, (s32)&self->mPos, 0x30004);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x3D9, 0, 1, NULL, NULL, 1, lbl_8053D25C);
+            } else {
+                fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, (s32)&self->mPos, 0x30008);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x3D9, 0, 1, NULL, NULL, 1, lbl_8053D268);
+            }
+        }
+        resetActorCounter(self->unk_0x2A4);
+        for (i = 0; i < 4; i++) {
+            if (lbl_804BF850[i] == UnkStruct_8015394C_getId(self)) {
+                lbl_804BF850[i] = -1;
+            }
+        }
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+
 void fn_8015394C(UnkStruct_8015394C* self) {
     s32 i;
 

@@ -115,14 +115,7 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
     self->bottom = bottom;
 }
 
-static inline void Vec3f_assign(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
-}
-
+/* identifies the actor's entry in the scene: 0x244, room and layer */
 static inline u32 makeEntryId(s32 arg0, s32 roomX, s32 roomY, s32 layer) {
     return (arg0 << 24) | ((roomX & 0xFF) << 16) | ((roomY & 0xFF) << 8) | (layer & 0xFF);
 }

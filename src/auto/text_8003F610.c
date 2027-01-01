@@ -2,6 +2,8 @@
 #include "common.h"
 #include "stdarg.h"
 
+#define offsetof(type, member) ((u32) & (((type*)0)->member))
+
 // Dolphin SDK vec.c
 typedef struct Vec {
     f32 x, y, z;

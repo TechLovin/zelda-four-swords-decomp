@@ -8,21 +8,15 @@
 struct Vec3f {
     Vec3f() {}
     Vec3f(const Vec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
-        f32 otherZ = other.z;
-
-        *(__vec2x32float__*)&x = xy;
-        z = otherZ;
+        z = other.z;
     }
 
     Vec3f& operator+=(const Vec3f& other) {
-        *(__vec2x32float__*)&x = *(__vec2x32float__*)&x + *(const __vec2x32float__*)&other.x;
         z += other.z;
         return *this;
     }
 
     Vec3f& operator-=(const Vec3f& other) {
-        *(__vec2x32float__*)&x = *(__vec2x32float__*)&x - *(const __vec2x32float__*)&other.x;
         z -= other.z;
         return *this;
     }
@@ -154,14 +148,16 @@ static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
 extern "C" void fn_801056E4(UnkActor* self) {
     fn_801F5930(self);
 
-    if (isLayerUnk131DF(self->mLayer)) {
+    s32 currentLayer = self->mLayer;
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), currentLayer)) {
         Rect rect(self->mRect);
 
         rect.move(self->mPos.x, self->mPos.y);
         fn_80239914(&rect, self->mLayer, self->mId);
     }
 
-    if (isSwitchOn(self->mSwitch)) {
+    s32 switchId = self->mSwitch;
+    if (switchId > 0 && fn_802D800C(fn_802D6A9C(), switchId)) {
         self->unk_0x11C = 0;
         return;
     }

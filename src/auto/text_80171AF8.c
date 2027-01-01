@@ -147,3 +147,107 @@ static inline void Vec3f_copy(Vec3f* self, const Vec3f* other) {
     *(__vec2x32float__*)&self->x = *(const __vec2x32float__*)&other->x;
     self->z = other->z;
 }
+
+void fn_80171AF8(UnkActor* self) {
+    self->mType = self->mParams & 0xFF;
+    self->unk_0x270 = (self->mParams >> 8) & 1;
+    UnkBox_set(&self->unk_0x060, lbl_8053DA70, lbl_8053DA70, lbl_8053DA74, lbl_8053DA74);
+    UnkBox_set(&self->unk_0x080, lbl_8053DA70, lbl_8053DA70, lbl_8053DA74, lbl_8053DA74);
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    Vec3f_copy(&self->mBodyPos[0], &self->mPos);
+    Vec3f_copy(&self->mBodyPos[1], &self->mPos);
+    Vec3f_copy(&self->mBodyPos[2], &self->mPos);
+    Vec3f_copy(&self->mBodyPos[3], &self->mPos);
+    Vec3f_copy(&self->mBodyPos[4], &self->mPos);
+    Vec3f_copy(&self->mBodyPos[5], &self->mPos);
+    Vec3f_copy(&self->mBodyPos[6], &self->mPos);
+    Vec3f_copy(&self->mBodyPos[7], &self->mPos);
+    Vec3f_copy(&self->mBodyPos[8], &self->mPos);
+    Vec3f_copy(&self->mBodyPos[9], &self->mPos);
+    Vec3f_copy(&self->mTailPos, &self->mPos);
+    self->unk_0x290.x = self->unk_0x290.y = self->unk_0x290.z = lbl_8053DA10;
+    self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053DA10;
+    self->unk_0x280 = lbl_8053DA34;
+    self->mRotationY = lbl_8053DA10;
+    self->mScale = lbl_8053DA88;
+    self->unk_0x0B0 = 0x0A002204;
+    self->unk_0x0BC = 3;
+    self->unk_0x28C = 0;
+    self->unk_0x264 = 0;
+    if (fn_802DE814() == 1) {
+        self->mHealth = 16;
+    }
+    if (getUnk118(&lbl_80529DEC) == 0 && getUnk11C(&lbl_80529DEC) == 3) {
+        self->mHealth = 24;
+    }
+    self->mMaxHealth = self->mHealth;
+    self->mFrame = 0;
+    self->unk_0x284 = lbl_8053DA10;
+    self->unk_0x288 = lbl_8053DA40;
+    self->unk_0x118 = 0x10;
+    self->mHomePos.x = self->mPos.x;
+    self->mHomePos.y = self->mPos.y;
+    self->mHomePos.z = self->mPos.z;
+    if (getUnk118(&lbl_80529DEC) == 0 && getUnk11C(&lbl_80529DEC) == 3 && fn_802D6A9C()->unk_0x18 == 3 &&
+        fn_802D6A9C()->unk_0x14 == 1) {
+        self->unk_0x244 = 100;
+    }
+    self->unk_0x260 = 0;
+    self->unk_0x25C = 0;
+    self->mDirection = 2;
+    self->unk_0x250 = 1150;
+    self->unk_0x23C = (s32)(lbl_8053DA3C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 100;
+    self->mPalette = 8;
+    self->unk_0x26C = 0;
+    self->unk_0x230 = 0;
+
+    switch (self->mType) {
+        case 0:
+            self->unk_0x250 = 400;
+            break;
+        case 3:
+            self->mPalette = 6;
+            self->unk_0x23C = (s32)(lbl_8053DA48 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 50;
+            self->unk_0x250 = 100;
+            self->mScale = lbl_8053DA14;
+            self->unk_0x288 = lbl_8053DA28;
+            self->unk_0x230 = 2;
+            break;
+        case 1:
+            self->mPalette = 4;
+            self->mScale = lbl_8053DA14;
+            self->unk_0x288 = lbl_8053DA28;
+            self->unk_0x230 = 1;
+            break;
+        case 2:
+            self->mPalette = 2;
+            break;
+        case 4:
+            self->unk_0x23C = 50;
+            self->mPalette = 3;
+            self->unk_0x230 = 3;
+            break;
+        case 5:
+            self->unk_0x114 = 4;
+            self->mHealth = 10000;
+            self->unk_0x1A8 = 0;
+            break;
+    }
+
+    if ((self->mParams >> 27) != 0) {
+        self->unk_0x0B0 = 0;
+    } else if (self->mType != 5) {
+        self->unk_0x26C = fn_801F9484(fn_801F856C(), 'SLR3', self->mLayer, &self->mPos, 5, -1, -1);
+        if (lbl_8053AAF8->unk_0x7F == 1) {
+            fn_80458FF0(lbl_8053AF80, 0x01000021, 0, 0);
+        }
+    }
+}

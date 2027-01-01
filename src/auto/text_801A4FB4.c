@@ -115,13 +115,13 @@ static inline int fpclassifyf(f32 x) {
 }
 
 static inline f32 sqrtf(f32 x) {
-    if (x > lbl_8053E5D4) {
+    if (x > 0.0f) {
         f64 guess = __frsqrte(x);
-        guess = lbl_8053E600 * guess * (lbl_8053E608 - guess * guess * x);
-        guess = lbl_8053E600 * guess * (lbl_8053E608 - guess * guess * x);
-        guess = lbl_8053E600 * guess * (lbl_8053E608 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
         return x * guess;
-    } else if (x < lbl_8053E610) {
+    } else if (x < 0.0) {
         return lbl_80539D38[0];
     } else if (fpclassifyf(x) == FP_NAN) {
         return lbl_80539D38[0];
@@ -157,4 +157,69 @@ static inline void react(UnkActor* self, s32 player) {
         lbl_8053A100 = player;
     }
     self->unkVirtual_0x44();
+}
+
+s32 fn_801A4FB4(UnkActor* self) {
+    s32 reaction = (self->unk_0x0B0 >> 12) & 0xF;
+
+    if (reaction == 0) {
+        return 0;
+    }
+
+    if (self->unk_0x0D4 == 0) {
+        f32 range = lbl_8053E5D4;
+
+        for (s32 i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i) && fn_8023A51C(i) && self->mPos.z == lbl_8053E5D4) {
+                if (fn_8023725C(i) == 1) {
+                    range = lbl_8053E5F8;
+                } else if (fn_8023725C(i) == 2) {
+                    range = lbl_8053E5FC;
+                }
+                if (range > lbl_8053E5D4) {
+                    f32 dx = fn_8023A478(i)->x - self->mPos.x;
+                    f32 dy = fn_8023A478(i)->y - self->mPos.y;
+
+                    if (getLength(dx, dy) < range || lbl_8053E5FC == range) {
+                        self->unk_0x0D4 = 1;
+                        react(self, i);
+                    }
+                }
+            }
+        }
+    }
+
+    f32 speed = lbl_8053E5D4;
+    if (self->unk_0x0D4 == 1) {
+        switch (reaction) {
+        case 1:
+            speed = lbl_8053E618 + getRandomSigned();
+            break;
+        case 2:
+            speed = lbl_8053E5E8 + getRandomSigned();
+            break;
+        case 3:
+            if (self->mHealth - 10 <= 0) {
+                self->mHealth = 0;
+            }
+            self->unk_0x0D4 = 0;
+            break;
+        }
+        self->mVelocity = Vec3f(self->mVelocity.x, self->mVelocity.y, speed);
+        self->unk_0x0D4 = 2;
+    }
+
+    if (self->unk_0x0D4 == 2) {
+        self->mPos = Vec3f(self->mPos.x, self->mPos.y, self->mPos.z + self->mVelocity.z);
+        self->mVelocity = Vec3f(self->mVelocity.x, self->mVelocity.y, self->mVelocity.z - lbl_8053E61C);
+        if (self->mPos.z <= lbl_8053E5D4) {
+            self->mVelocity = Vec3f(self->mVelocity.x, self->mVelocity.y, lbl_8053E5D4);
+            self->mPos = Vec3f(self->mPos.x, self->mPos.y, lbl_8053E5D4);
+            self->unk_0x0D4 = 0;
+            if ((s32)((self->unk_0x0B0 >> 16) & 0xFF) == 1) {
+                fn_801F3780(self, 300);
+            }
+        }
+    }
+    return self->unk_0x0D4;
 }

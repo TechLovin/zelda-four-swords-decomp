@@ -43,24 +43,30 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->z = z;
 }
 
+#pragma gen_fsel on
+
+static inline f32 maxf(f32 a, f32 b) {
+    return a >= b ? a : b;
+}
+
 static inline f32 fastSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053F5FC) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    return x * (lbl_8053F60C * guess * (lbl_8053F610 - x * (guess * guess)));
+    return x * (0.5f * guess * (3.0f - x * (guess * guess)));
 }
 
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053F5FC) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_8053F60C * guess * (lbl_8053F610 - x * (guess * guess));
+    return 0.5f * guess * (3.0f - x * (guess * guess));
 }
 
 // Point of the curve at step / 16 of a segment. The curve's end points count twice.
@@ -103,5 +109,69 @@ static inline void getCurvePoint(UnkActor* self, u8 segment, u8 step, f32* x, f3
             *y = fn_801CD6D8(y0, y1, y2, y3, t);
             *x = fn_801CD6D8(x0, x1, x2, x3, t);
             break;
+    }
+}
+
+void fn_801E9224(UnkActor* self) {
+    u8 finished;
+    u8 segment;
+    u8 step;
+    f32 remaining;
+    f32 x, y;
+    f32 nextX, nextY;
+    f32 curveX, curveY;
+    f32 dx, dy;
+    f32 distanceSq;
+    f32 distance;
+
+    if (self->unk_0x230 & 0x4000) {
+        return;
+    }
+
+    finished = FALSE;
+    remaining = __fsel(lbl_8053F60C, lbl_8053F60C, lbl_8053F5FC);
+    while (remaining > lbl_8053F5FC) {
+        getCurvePoint(self, self->unk_0x3B0, self->unk_0x3B4, &x, &y);
+
+        segment = self->unk_0x3B0;
+        step = (s32)self->unk_0x3B4 + 1;
+        if (step >= 16) {
+            if (segment >= self->unk_0x2AD - 2) {
+                finished = TRUE;
+            } else {
+                segment++;
+                step -= 16;
+            }
+        }
+        getCurvePoint(self, segment, step, &nextX, &nextY);
+
+        curveX = nextX - x;
+        curveY = nextY - y;
+        dx = nextX - self->mPos.x;
+        dy = nextY - self->mPos.y;
+        distanceSq = dx * dx + dy * dy;
+        distance = fastSqrt(distanceSq);
+        if (remaining >= distance) {
+            Vec3f_set(&self->mPos, nextX, nextY, lbl_8053F5FC);
+            if (finished) {
+                self->unk_0x230 |= 0x4000;
+                self->unk_0x3B0 = self->unk_0x2AD - 2;
+                self->unk_0x3B4 = lbl_8053F640;
+                return;
+            }
+            remaining -= distance;
+            self->unk_0x3B4 = step;
+            self->unk_0x3B0 = segment;
+        } else {
+            if (!(distanceSq <= lbl_8053F644 * lbl_80539D44[0])) {
+                f32 scale = invSqrt(distanceSq);
+                dx *= scale;
+                dy *= scale;
+            }
+            self->mPos.x += dx * remaining;
+            self->mPos.y += dy * remaining;
+            self->unk_0x3B4 += remaining * (lbl_8053F600 / fastSqrt(curveX * curveX + curveY * curveY));
+            return;
+        }
     }
 }

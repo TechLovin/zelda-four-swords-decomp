@@ -107,3 +107,64 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_802C1EC4(UnkActor_802C1EC4* self) {
+    if (self->unk_0x27C != 8 && self->unk_0x2B4 && self->mFrame < 16 && self->mState >= 2) {
+        UnkDrawParams params;
+        s32 index;
+        s32 arg6;
+        u8 arg8;
+
+        UnkDrawParams_init(&params);
+        params.mPaletteMap.unk_0x10.rgba.a = self->mAlpha;
+
+        // Blink faster and faster as the timer goes up.
+        if (self->mTimer >= 11220) {
+            if (self->mTimer & 2) {
+                params.mPaletteMap.unk_0x10.rgba.a = 0;
+            }
+        } else if (self->mTimer >= 11040) {
+            if (self->mTimer & 4) {
+                params.mPaletteMap.unk_0x10.rgba.a = 0;
+            }
+        } else if (self->mTimer >= 10920) {
+            if (self->mTimer & 8) {
+                params.mPaletteMap.unk_0x10.rgba.a = 0;
+            }
+        } else if (self->mTimer >= 10800) {
+            if (self->mTimer & 0x10) {
+                params.mPaletteMap.unk_0x10.rgba.a = 0;
+            }
+        }
+
+        if (self->unk_0x0C4) {
+            params.unk_0x20 = 0;
+            params.unk_0x1D = fn_8023CB24(self->unk_0x0C8) + 1;
+            params.unk_0x1C = fn_8023CA88(self->unk_0x0C8);
+        } else {
+            params.unk_0x1C = self->unk_0x2AC;
+        }
+
+        index = self->mFrame;
+        if (self->unk_0x2AC) {
+            index += 10;
+        }
+        params.unk_0x2D = 1;
+
+        arg8 = self->unk_0x0C4;
+        if (self->mState == 7 || self->mState == 10 || (self->unk_0x27C == 2 && !self->unk_0x0C4)) {
+            arg8 = 1;
+            params.unk_0x1D = 7;
+        }
+
+        arg6 = 7;
+        if (self->unk_0x0C4) {
+            arg6 = -1;
+        }
+        fn_801F02BC(self, lbl_8046D580, index + 0x2D, lbl_80540C7C, lbl_80540C7C, &params, arg6, 0, arg8);
+
+        if (self->mState == 7) {
+            self->unk_0x0C4 = 0;
+        }
+    }
+}

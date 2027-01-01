@@ -15,7 +15,7 @@ typedef struct UnkStruct_8039A510 {
     /* 0x03C */ u32 unk_0x03C; /* flags of lines 0-31 */
     /* 0x040 */ u32 unk_0x040; /* flags of lines 32-63 */
     /* 0x044 */ u8 unk_0x044[0x1EE - 0x44];
-    /* 0x1EE */ s8 unk_0x1EE[ICON_MAX]; /* icon lines */
+    /* 0x1EE */ u8 unk_0x1EE[ICON_MAX]; /* icon lines */
     /* 0x1F1 */ u8 unk_0x1F1[0x1FE - 0x1F1];
     /* 0x1FE */ s8 unk_0x1FE[ICON_MAX]; /* icon columns */
     /* 0x201 */ u8 unk_0x201;

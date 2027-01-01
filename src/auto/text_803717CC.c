@@ -114,19 +114,6 @@ u8 fn_8023ED8C(s32 player);
 void fn_803721F4(UnkActor* self);
 }
 
-static inline bool isInBox(const Vec3f& pos, UnkBox box) {
-    return box.contains(pos);
-}
-
-static inline f32 getHalfHeight(UnkBox box) {
-    return box.getHeight() * lbl_80542E04;
-}
-
-static inline f32 getCameraHeight() {
-    UnkBox box = lbl_8053AB10->unk_0x24->unk_0x164;
-    return box.getHeight();
-}
-
 static inline void setCameraRange(UnkStruct_8053AB10_24* camera, f32 x0, f32 y0, f32 x1, f32 y1) {
     if (camera->unk_0x840 == 0) {
         camera->unk_0x840 = 1;

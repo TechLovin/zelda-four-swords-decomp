@@ -39,16 +39,55 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 void fn_803AF1B0(UnkStruct_803AF1B0* self);
 }
 
+/* Most points among the players without a rank yet */
+static inline s32 getMaxPoints(UnkStruct_803AF1B0* self, s32* isRanked, s32* points) {
+    s32 max = -1;
+
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (!isRanked[i] && max < points[i]) {
+            max = points[i];
+        }
+    }
+    return max;
+}
+
+/* Gives the players with max points the bonus of rank, returns how many there are */
+static inline s32 setRankBonus(UnkStruct_803AF1B0* self, s32* isRanked, s32* points, s32 max, s32 rank) {
+    s32 tied = 0;
+
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (!isRanked[i] && max == points[i]) {
+            if (points[i] == 0) {
+                self->mBonus[i] = 0;
+            } else {
+                switch (self->unk_0x450) {
+                    case 0:
+                        self->mBonus[i] = lbl_804763A4[rank];
+                        break;
+                    case 1:
+                        self->mBonus[i] = lbl_804763B4[rank];
+                        break;
+                    case 2:
+                        self->mBonus[i] = lbl_80543380[rank];
+                        break;
+                }
+            }
+            tied++;
+            isRanked[i] = TRUE;
+        }
+    }
+    return tied;
+}
+
 void fn_803AF1B0(UnkStruct_803AF1B0* self) {
     s32 selected = 0;
-    u8 hasPoints = FALSE;
+    bool hasPoints = false;
     s32 best = 0;
     s32 finished = 0;
-    s32 i;
 
-    for (i = 0; i < self->mPlayerCount; i++) {
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
         if (self->mPoints[i] != 0) {
-            hasPoints = TRUE;
+            hasPoints = true;
             break;
         }
     }
@@ -58,23 +97,22 @@ void fn_803AF1B0(UnkStruct_803AF1B0* self) {
         s32 isRanked[4];
         s32 rank = 0;
 
-        for (i = 0; i < self->mPlayerCount; i++) {
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
             isRanked[i] = FALSE;
             points[i] = self->mPoints[i];
         }
 
         do {
             s32 max = -1;
-            s32 tied;
+            s32 tied = 0;
 
-            for (i = 0; i < self->mPlayerCount; i++) {
+            for (s32 i = 0; i < self->mPlayerCount; i++) {
                 if (!isRanked[i] && max < points[i]) {
                     max = points[i];
                 }
             }
 
-            tied = 0;
-            for (i = 0; i < self->mPlayerCount; i++) {
+            for (s32 i = 0; i < self->mPlayerCount; i++) {
                 if (!isRanked[i] && max == points[i]) {
                     if (points[i] == 0) {
                         self->mBonus[i] = 0;
@@ -98,12 +136,12 @@ void fn_803AF1B0(UnkStruct_803AF1B0* self) {
             rank += tied;
         } while (rank < self->mPlayerCount);
     } else {
-        for (i = 0; i < self->mPlayerCount; i++) {
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
             self->mBonus[i] = 0;
         }
     }
 
-    for (i = 0; i < self->mPlayerCount; i++) {
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
         if (self->mShownBonus[i] < self->mBonus[i]) {
             self->mShownBonus[i] += 2;
         }
@@ -114,7 +152,7 @@ void fn_803AF1B0(UnkStruct_803AF1B0* self) {
     }
 
     if (finished >= self->mPlayerCount) {
-        for (i = 0; i < self->mPlayerCount; i++) {
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
             if (best < self->mBonus[i]) {
                 best = self->mBonus[i];
                 self->mLastSelected = 0;
@@ -124,7 +162,7 @@ void fn_803AF1B0(UnkStruct_803AF1B0* self) {
                 self->unk_0x4AC[self->mLastSelected] = i;
             }
         }
-        for (i = 0; i < self->mPlayerCount; i++) {
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
             if (self->mLastSelected != 0xFF && i == self->unk_0x4AC[selected]) {
                 self->unk_0x3C0[i] = 0x3E;
                 if (self->mLastSelected > selected) {

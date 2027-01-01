@@ -136,7 +136,7 @@ typedef struct THPPlayer {
     /* 0x050 */ u32 mNumFrames;
     /* 0x054 */ s32 mFirstFrameSize;
     /* 0x058 */ u32 mMovieDataSize;
-    /* 0x05C */ u8 unk_0x5C[0x4];
+    /* 0x05C */ s32 mCompInfoDataOffsets;
     /* 0x060 */ u32 mOffsetDataOffsets;
     /* 0x064 */ s32 mMovieDataOffset;
     /* 0x068 */ u8 unk_0x68[0x4];

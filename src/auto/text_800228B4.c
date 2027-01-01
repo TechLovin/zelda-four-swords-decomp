@@ -112,7 +112,7 @@ typedef struct JAISeqMgr {
 
 typedef struct JAISeCategoryMgr {
     /* 0x00 */ void* vtbl;
-    /* 0x04 */ u32 unk_0x4;
+    /* 0x04 */ void* unk_0x4; /* audience, the manager's if NULL */
     /* 0x08 */ JAISoundParamsMove mParams;
     /* 0x58 */ JSUPtrList mSeList;
     /* 0x64 */ u32 unk_0x64;

@@ -46,6 +46,8 @@ extern void* fn_80021A6C(JSUPtrList* self, s16 flag);
 
 // This is the static initialiser of the THP player (text_804283D4.c): that file's .bss comes first,
 // its objects are declared there.
+// C++ keeps them in this order (C sorts them by first use).
+#pragma cplusplus on
 u8 lbl_8052A540[0x199C] __attribute__((aligned(32)));
 DestructorChain lbl_8052BEDC;
 DestructorChain lbl_8052BEE8;
@@ -56,6 +58,7 @@ DestructorChain lbl_8052BF18;
 DestructorChain lbl_8052BF24;
 DestructorChain lbl_8052BF30;
 DestructorChain lbl_8052BF3C;
+#pragma cplusplus reset
 
 extern JSUPtrList lbl_804B21AC;
 extern JSUPtrList lbl_804B21BC;

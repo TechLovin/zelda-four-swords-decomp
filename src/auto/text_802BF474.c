@@ -124,8 +124,9 @@ extern "C" void fn_802BF474(UnkActor_802BF7CC* self) {
                     fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, lbl_8046D470[self->unk_0x23C]);
                     break;
                 case 2: {
-                    u8 layerOffset = getLayerOffset(self->mLayer);
-                    u16 attribute = getUpperTileAttribute(self);
+                    s32 layer = self->mLayer;
+                    u8 layerOffset = getLayerOffset(layer);
+                    u16 attribute = getTileAttribute(layer, self);
                     int index = self->mTileIndex;
 
                     if (attribute == 0) {

@@ -21,7 +21,14 @@ struct JAISoundID {
     JAISoundID(u32 id) { mFull = id; }
     JAISoundID(const JAISoundID& other) { mFull = other.mFull; }
 
-    /* 0x0 */ u32 mFull;
+    /* 0x0 */ union {
+        u32 mFull;
+        struct {
+            u8 mSection;
+            u8 mGroup;
+            u16 mWave;
+        } mParts;
+    };
 }; // size 0x4
 
 struct JASSoundParams {
@@ -141,4 +148,77 @@ public:
 private:
     BOOL mLevel;
 };
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8045815C(UnkStruct_8053AF80* self, u8 arg1) {
+    self->unk_0x8B = arg1;
+    if (!self->unk_0x80.isSoundAttached() && !self->unk_0x84.isSoundAttached()) {
+        return;
+    }
+
+    JAISoundID id(0xFFFFFFFF);
+    if (self->unk_0x80.isSoundAttached()) {
+        id = self->unk_0x80->getID();
+    }
+    if (self->unk_0x84.isSoundAttached()) {
+        id = self->unk_0x84->getID();
+    }
+    if (id.mFull == 0x1000002 || id.mFull == 0x1000023 || id.mFull == 0x100002D || id.mFull == 0x1000001) {
+        return;
+    }
+
+    if (self->unk_0x80.isSoundAttached()) {
+        id = self->unk_0x80->getID();
+    }
+    switch ((s32)id.mFull) {
+    case 0x1000004:
+    case 0x100000D:
+        return;
+    }
+
+    if (arg1) {
+        if (self->unk_0x80.isSoundAttached()) {
+            JAITempoMgr* tempoMgr = self->unk_0x80->getTempoMgr();
+            if (tempoMgr) {
+                tempoMgr->moveTempo(lbl_8053A268, lbl_8053A26C);
+            }
+        }
+    } else {
+        if (self->unk_0x80.isSoundAttached()) {
+            JAITempoMgr* tempoMgr = self->unk_0x80->getTempoMgr();
+            if (tempoMgr) {
+                tempoMgr->setTempo(lbl_80543EB4);
+            }
+        }
+    }
+
+    if (arg1) {
+        fn_80026304(&self->unk_0x80->mMove, lbl_80543EC4, 0);
+    } else {
+        fn_80026304(&self->unk_0x80->mMove, lbl_80543EB4, 0);
+    }
+    if (arg1) {
+        fn_8002635C(&self->unk_0x80->mMove, lbl_80543EB4, 0);
+    } else {
+        fn_8002635C(&self->unk_0x80->mMove, lbl_80543EB0, 0);
+    }
+
+    JAISeq* seq;
+    if (self->unk_0x84.isSoundAttached()) {
+        seq = self->unk_0x84->asSeq();
+    } else {
+        seq = self->unk_0x80->asSeq();
+    }
+    if (seq) {
+        JASCriticalSection cs;
+        for (s32 i = 0; i < 16; i++) {
+            JASTrack* track = seq->getChildTrack(i);
+            if (track) {
+                fn_800380C4(track, 0, arg1);
+            }
+        }
+        self->unk_0x8B = arg1;
+    }
+}
 #pragma cplusplus reset

@@ -2805,44 +2805,46 @@ s32 fn_8006E030(__file_handle handle, u8* buffer, u32* count, void* ref_con) {
 
 #pragma auto_inline off
 f64 fn_8006E100(f64 x) {
-    f64 t, w, p, q, c, s;
+    f64 t, w, p, q, c, r, s;
     s32 hx, ix;
 
     hx = *(s32*)&x;
     ix = hx & 0x7fffffff;
     if (ix >= 0x3ff00000) { /* |x| >= 1 */
         if (((ix - 0x3ff00000) | *(1 + (s32*)&x)) == 0) {
-            return lbl_8053B430 * x + lbl_8053B438 * x; /* asin(1) = +-pi/2 */
+            return x * pio2_hi + x * pio2_lo; /* asin(1) = +-pi/2 */
         }
         return lbl_80539D38[0];
     } else if (ix < 0x3fe00000) { /* |x| < 0.5 */
         if (ix < 0x3e400000) {    /* |x| < 2^-27 */
-            if (lbl_8053B440 + x > lbl_8053B448) {
+            if (huge + x > one) {
                 return x;
             }
         } else {
             t = x * x;
         }
-        p = t * (lbl_8053B450 + t * (lbl_8053B458 + t * (lbl_8053B460 + t * (lbl_8053B468 + t * (lbl_8053B470 + lbl_8053B478 * t)))));
-        q = lbl_8053B448 + t * (lbl_8053B480 + t * (lbl_8053B488 + t * (lbl_8053B490 + lbl_8053B498 * t)));
+        p = t * (pS0 + t * (pS1 + t * (pS2 + t * (pS3 + t * (pS4 + t * pS5)))));
+        q = one + t * (qS1 + t * (qS2 + t * (qS3 + t * qS4)));
         w = p / q;
         return x + x * w;
     }
     /* 1 > |x| >= 0.5 */
-    w = lbl_8053B448 - fabs(x);
-    t = lbl_8053B4A0 * w;
-    p = t * (lbl_8053B450 + t * (lbl_8053B458 + t * (lbl_8053B460 + t * (lbl_8053B468 + t * (lbl_8053B470 + lbl_8053B478 * t)))));
-    q = lbl_8053B448 + t * (lbl_8053B480 + t * (lbl_8053B488 + t * (lbl_8053B490 + lbl_8053B498 * t)));
+    w = one - fabs(x);
+    t = w * 0.5;
+    p = t * (pS0 + t * (pS1 + t * (pS2 + t * (pS3 + t * (pS4 + t * pS5)))));
+    q = one + t * (qS1 + t * (qS2 + t * (qS3 + t * qS4)));
     s = fn_800705C0(t);
     if (ix >= 0x3fef3333) { /* |x| > 0.975 */
         w = p / q;
-        t = lbl_8053B430 - (lbl_8053B4A8 * (s + s * w) - lbl_8053B438);
+        t = pio2_hi - (2.0 * (s + s * w) - pio2_lo);
     } else {
         w = s;
         *(1 + (s32*)&w) = 0;
         c = (t - w * w) / (s + w);
-        p = lbl_8053B4A8 * s * (p / q) - (lbl_8053B438 - lbl_8053B4A8 * c);
-        t = lbl_8053B4B0 - (p - (lbl_8053B4B0 - lbl_8053B4A8 * w));
+        r = p / q;
+        p = 2.0 * s * r - (pio2_lo - 2.0 * c);
+        q = pio4_hi - 2.0 * w;
+        t = pio4_hi - (p - q);
     }
     if (hx > 0) {
         return t;

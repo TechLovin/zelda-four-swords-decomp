@@ -93,6 +93,10 @@ static inline u8 getLayerOffset(int layer) {
     return offset;
 }
 
+static inline u16 getUpperTileAttribute(UnkActor_802BF7CC* self, int layer) {
+    return fn_802D7B34(fn_802D6A9C(), layer + 1, self->unk_0x250);
+}
+
 static inline void updateTileAttribute(UnkActor_802BF7CC* self, u32 tile) {
     if (tile < 0xA0) {
         fn_802D7BE8(fn_802D6A9C(), self->mLayer, self->unk_0x250, tile - 0x26);
@@ -114,22 +118,13 @@ extern "C" void fn_802BF474(UnkActor_802BF7CC* self) {
                     fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, lbl_8046D470[self->unk_0x23C]);
                     break;
                 case 2: {
-                    u8 layerOffset;
-                    u16 attribute;
                     int layer = self->mLayer;
-                    int index;
+                    u8 layerOffset = getLayerOffset(layer);
+                    u16 attribute = fn_802D7B34(fn_802D6A9C(), layer + 1, self->unk_0x250);
+                    int index = self->mTileIndex;
 
-                    layerOffset = getLayerOffset(layer);
-                    attribute = fn_802D7B34(fn_802D6A9C(), layer + 1, self->unk_0x250);
-                    index = self->mTileIndex;
                     if (attribute == 0) {
-                        u32 tile = lbl_8046D498[self->unk_0x240];
-
-                        if (tile < 0xA0) {
-                            fn_802D7BE8(fn_802D6A9C(), self->mLayer, self->unk_0x250, tile - 0x26);
-                        } else {
-                            fn_802D7BE8(fn_802D6A9C(), self->mLayer, self->unk_0x250, tile - 0xA6);
-                        }
+                        updateTileAttribute(self, lbl_8046D498[self->unk_0x240]);
                         fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + layerOffset, index,
                                     lbl_8046D498[self->unk_0x240]);
                         if ((index & 0x100) != ((index - 0x10) & 0x100)) {

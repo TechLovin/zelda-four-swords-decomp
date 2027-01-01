@@ -52,8 +52,29 @@ extern const f32 lbl_805409B0;
 extern const f32 lbl_805409B4;
 extern const f32 lbl_805409B8;
 
+/* The original is C++: the colors are JUTColor temporaries passed by value. */
+#pragma cplusplus on
+
+/* Class and member names follow JSystem (inferred) */
+struct JUTColor {
+    JUTColor(u8 red, u8 green, u8 blue, u8 alpha) { set(red, green, blue, alpha); }
+    void set(u8 red, u8 green, u8 blue, u8 alpha) {
+        r = red;
+        g = green;
+        b = blue;
+        a = alpha;
+    }
+
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+};
+
+extern "C" {
 UnkScene* fn_802D6A9C(void);
-void fn_80158B5C(UnkShadow* arg0, s32 arg1, UnkVec* arg2, GXColor arg3, f32 arg4);
+void fn_80158B5C(UnkShadow* arg0, s32 arg1, UnkVec* arg2, JUTColor arg3, f32 arg4);
+}
 
 static inline void Vec3f_set(UnkVec* self, f32 x, f32 y, f32 z) {
     self->x = x;
@@ -61,6 +82,8 @@ static inline void Vec3f_set(UnkVec* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
-static inline void drawShadow(s32 arg0, UnkVec* arg1, GXColor arg2, f32 arg3) {
-    fn_80158B5C(lbl_8053AB10->unk_0x2C, arg0, arg1, arg2, arg3);
+static inline void drawShadow(s32 layer, UnkVec* pos, u8 alpha, f32 size) {
+    fn_80158B5C(lbl_8053AB10->unk_0x2C, layer, pos, JUTColor(0, 0, 0, alpha), size);
 }
+
+#pragma cplusplus reset

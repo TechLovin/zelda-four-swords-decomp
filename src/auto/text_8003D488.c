@@ -236,7 +236,7 @@ void fn_8003EC5C(BitSet256* self, u32 index, u8 value);
 u8 fn_8003ECBC(const BitSet256* self, u32 index);
 }
 
-inline void* operator new(u32 size) { return fn_80084370(size); }
+void* operator new(u32 size); /* fn_80084370 */
 inline void* operator new[](u32 size) { return fn_80084478(size); }
 
 /* std::bitset<255>::test */

@@ -43,7 +43,9 @@ struct TBox2 {
 
 // constructor fn_8030E718, destructor fn_8030E6D0
 struct UnkStruct_8030E718 {
-    bool addPosition(f32 x, f32 y, f32 z) {
+    bool addPosition(const Vec2f& pos, f32 z) {
+        f32 x = pos.x;
+        f32 y = pos.y;
         s32 count = unk_0x7F0;
         bool added = false;
 
@@ -65,6 +67,19 @@ struct UnkStruct_8030E718 {
     /* 0x1F0 */ Vec3f unk_0x1F0[128];
     /* 0x7F0 */ s32 unk_0x7F0; // number of positions in unk_0x1F0
 };
+
+extern "C" u8 fn_8030C058(UnkStruct_8030E718* self, const UnkRect* rect) {
+    BOOL added = FALSE;
+
+    if (self->unk_0x7F0 + 1 < 128) {
+        if (self->unk_0x154.isInside(rect->unk_0x0) && self->unk_0x154.isInside(rect->unk_0x8)) {
+            self->addPosition(rect->unk_0x0, lbl_805416C8);
+            self->addPosition(rect->unk_0x8, lbl_805416C8);
+            added = TRUE;
+        }
+    }
+    return added;
+}
 
 extern "C" u8 fn_8030C210(UnkStruct_8030E718* self, const Vec3f* pos) {
     s32 count = self->unk_0x7F0;

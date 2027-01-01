@@ -89,19 +89,6 @@ static inline s32 getPlayerScrollY(s32 index) {
     return fn_80252F68(lbl_8053AC90->unk_0x4[index]);
 }
 
-static inline UnkBox* getLayerBox(s32 layer) {
-    UnkScene* scene = fn_802D6A9C();
-
-    if (layer < 8) {
-        return &scene->unk_0xCC;
-    }
-    return &scene->unk_0xDC;
-}
-
-/* y in the box, relative to the scroll of player screenIndex */
-static inline s32 getScreenY(s32 screenIndex, Vec3f* height, Vec3f* pos, UnkBox* box) {
-    return (s32)(pos->y - height->z - box->top) - getPlayerScrollY(screenIndex);
-}
 
 #pragma cplusplus on
 extern "C" u16 fn_8023CEAC(s32 playerIndex, s32 screenIndex) {

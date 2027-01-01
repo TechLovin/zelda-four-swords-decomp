@@ -62,7 +62,7 @@ UnkScene* fn_802D6A9C(void);
 #pragma cplusplus on
 /* moves value to target in `remaining` equal steps */
 static inline void approach(f32* value, f32 target, f32 remaining) {
-    if (remaining < lbl_80539D44[0]) {
+    if (remaining < FLT_EPSILON) {
         *value = target;
     } else {
         *value += lbl_8053FBE4 / remaining * (target - *value);

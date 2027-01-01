@@ -85,11 +85,10 @@ void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
 void fn_80458F9C(void* self, u32 fadeCount);
 
-/* spawn parameters of a 'WRTC' actor: group, index in the group, id of the parent */
-static inline u32 makeChildParams(u32 group, s32 index, u32 parentId) {
-    u32 params = (index << 16) + (group << 24);
-    params = (parentId & 0xFFFF) + params;
-    return params;
+/* parameters of a 'WRTC' actor: group << 24, index in the group << 16, id of the parent */
+static inline s32 spawnChild(UnkActor_800FCF80* self, u32 group, s32 index, u32 parentId) {
+    return fn_801F9484(fn_801F856C(), 'WRTC', self->mLayer, &self->mPos,
+                       (parentId & 0xFFFF) + ((index << 16) + (group << 24)), -1, -1);
 }
 
 void fn_800FCF80(UnkActor_800FCF80* self) {
@@ -156,13 +155,13 @@ void fn_800FCF80(UnkActor_800FCF80* self) {
     id = self->mId;
     for (i = 0; i < 24; i++) {
         fn_801F9484(fn_801F856C(), 'WRTC', self->mLayer, &self->mPos,
-                    (id & 0xFFFF) + ((i << 16) + 0x1000000u), -1, -1);
+                    0x1000000u + (i << 16) + (id & 0xFFFF), -1, -1);
         self->mChildCount++;
     }
     if (self->mFlags & 8) {
         for (j = 0; j < 2; j++) {
             self->unk_0x288[j] = fn_801F9484(fn_801F856C(), 'WRTC', self->mLayer, &self->mPos,
-                                             (id & 0xFFFF) + ((j << 16) + 0x2000000u), -1, -1);
+                                             0x2000000u + (j << 16) + (id & 0xFFFF), -1, -1);
         }
     }
 }

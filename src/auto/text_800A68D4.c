@@ -6833,6 +6833,7 @@ extern "C" bool fn_800B70B0(J2DTextBoxEx* self, JUTColor black) {
 /* J2DTextBoxEx::getBlackWhite */
 extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* black, JUTColor* white);
 
+#ifndef J2D_DECLS_AT_TOP
 /* J2DTextBoxEx::setTevOrder */
 static inline void J2DTextBoxEx_setTevOrder(J2DTextBoxEx* self, bool twoStages) {
     /* high byte: texture coordinate and map, low byte: color channel */
@@ -6857,6 +6858,7 @@ static inline void J2DTextBoxEx_setTevOrder(J2DTextBoxEx* self, bool twoStages) 
         }
     }
 }
+#endif
 
 /* J2DTextBoxEx::setWhite */
 extern "C" bool fn_800B7138(J2DTextBoxEx* self, JUTColor white) {

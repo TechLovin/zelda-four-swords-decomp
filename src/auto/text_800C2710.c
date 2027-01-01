@@ -1747,12 +1747,24 @@ extern J3DTransformInfo lbl_804633E8; /* j3dDefaultTransformInfo */
 extern Vec3f lbl_80463570;            /* { 0.0f, 0.0f, 0.0f } */
 extern Vec3f lbl_8046357C;            /* { 0.0f, 0.0f, 0.0f } */
 
+#pragma cplusplus on
 typedef struct J3DMtxCalc {
-    /* 0x0 */ u8 unk_0x0[0x8];
-    /* 0x8 */ void* vtable;
-} J3DMtxCalc;
+    /* 0x08 */ virtual ~J3DMtxCalc();
+    /* 0x0C */ virtual void unk_0x0C();
+    /* 0x10 */ virtual void unk_0x10();
+    /* 0x14 */ virtual void unk_0x14();
+    /* 0x18 */ virtual void unk_0x18();
+    /* 0x1C */ virtual void unk_0x1C();
+    /* 0x20 */ virtual void unk_0x20();
+    /* 0x24 */ virtual void init(const Vec& scale, const Mtx mtx);
+    /* 0x28 */ virtual void calc();
+} J3DMtxCalc; /* size = 0x4 */
+
+typedef int (*J3DJointCallBack)(J3DJoint* joint, int timing);
+#pragma cplusplus reset
 
 extern J3DJoint* lbl_8053A9EC;   /* J3DMtxCalc::mJoint */
+extern J3DMtxCalc* lbl_8053A9F0; /* J3DJoint::mCurrentMtxCalc */
 extern Mtx lbl_80536DF4;         /* J3DSys::mCurrentMtx */
 extern struct Vec lbl_80536E24;  /* J3DSys::mCurrentS */
 extern struct Vec lbl_80536E30;  /* J3DSys::mParentS */

@@ -73,9 +73,9 @@ static inline f32 invSqrt(f32 x) {
 static inline void getCurvePoint(UnkActor* self, u8 segment, u8 step, f32* x, f32* y) {
     f32 t;
     f32 x2, y2;
-    f32 x3, y3;
     f32 x1, y1;
     f32 x0, y0;
+    f32 x3, y3;
 
     switch (step) {
         case 0:
@@ -130,7 +130,7 @@ void fn_801E9224(UnkActor* self) {
     }
 
     finished = FALSE;
-    remaining = maxf(0.5f, 0.0f);
+    remaining = maxf(lbl_8053F60C, 0.0f);
     while (remaining > 0.0f) {
         getCurvePoint(self, self->unk_0x3B0, self->unk_0x3B4, &x, &y);
 

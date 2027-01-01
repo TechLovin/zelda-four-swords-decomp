@@ -129,15 +129,12 @@ void fn_8017A4AC(UnkActor_8017A4AC* self) {
     s32 index;
 
     UnkDrawParams_init(&params);
-    switch (self->unk_0x230) {
-    case 1:
-    case 2:
+    if (self->unk_0x230 == 1 || self->unk_0x230 == 2) {
         if (self->unk_0x240 == 0) {
             return;
         }
         params.unk_0x1D = 1;
         params.unk_0x30 = 0x11;
-        break;
     }
     index = self->unk_0x254 + 0x12D;
     if (self->mLayer < 8) {

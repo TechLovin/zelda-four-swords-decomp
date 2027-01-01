@@ -3521,8 +3521,8 @@ extern "C" bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* 
     *black = JUTColor(0);
     *white = JUTColor(0xFFFFFFFF);
     if (isBlackWhite) {
-        GXColorS10 color0 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(0);
-        GXColorS10 color1 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(1);
+        J2DGXColorS10 color0 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(0);
+        J2DGXColorS10 color1 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(1);
 
         *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
         *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
@@ -3986,7 +3986,7 @@ void fn_800A5468(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const JUTDataFi
                 break;
             case 'TTK1':
                 if (anm->unk_0x0C == 4) {
-                    fn_800A56A8(self, anm, (const J3DAnmTransformKeyData*)block);
+                    fn_800A56A8(self, (void*)anm, (const void*)block);
                 }
                 break;
             case 'TRK1':

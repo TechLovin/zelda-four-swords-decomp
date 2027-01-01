@@ -136,7 +136,7 @@ static inline void UnkActor_spawnPickup(const UnkActor_8032B0A4* self, s32 playe
 
     params = (player << 24) + params;
     params += 0xA00000;
-    fn_801F9484(manager, 'IMUP', self->mLayer, pos, self->mKind + params, -1, -1);
+    fn_801F9484(manager, 'IMUP', self->mLayer, pos, params + self->mKind, -1, -1);
 }
 
 static inline void UnkActor_setPickedUp(UnkActor_8032B0A4* self, s32 player) {

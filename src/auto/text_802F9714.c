@@ -55,7 +55,11 @@ static inline s32 getDataSize(u8* src) {
 }
 
 /* Two 4-bit pixels, in the other order */
-static inline u8 swapPixels(u8 pixels) {
+static inline u8* getBuffer(UnkStruct_802F9714* self, s32 index, s32 offset) {
+    return self->unk_0x88[index] + offset;
+}
+
+static inline u8 swapPixels(u32 pixels) {
     return ((pixels >> 4) & 0xF) | ((pixels & 0xF) << 4);
 }
 
@@ -93,22 +97,23 @@ static inline u8* expandData(UnkStruct_802F9714* self, u8* src) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_802F9714(UnkStruct_802F9714* self, u8* src, s32 offset, u32 index, u32 dstOffset, u32 size) {
+extern "C" void fn_802F9714(UnkStruct_802F9714* self, u8* src, s32 offset, s32 index, s32 dstOffset, u32 size) {
+    u8* dst;
     s32 end;
 
     if (size == 0) {
-        end = getDataSize(src);
-        if (end < 0) {
+        s32 dataSize = getDataSize(src);
+        if (dataSize < 0) {
             end = 0x8000;
+        } else {
+            end = dataSize;
         }
     } else {
         end = size;
     }
 
-    u8* dst = self->unk_0x88[index];
-    dst += dstOffset;
-    u8* data = expandData(self, src);
-    data += offset;
-    copyPixels(dst, data, end);
+    dst = self->unk_0x88[index];
+    dst = dst + dstOffset;
+    copyPixels(dst, expandData(self, src) + offset, end);
 }
 #pragma cplusplus reset

@@ -77,20 +77,18 @@ static inline UnkActor_80208244* getActor(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
-static inline BOOL isChildActive(const UnkChild_80208244* child) {
-    return child->unk_0x04 == 0 && child->unk_0x20 == 0;
-}
-
 /* makes the remaining children move */
-static inline void moveChildren(UnkActor_80208244* self, s32 direction, s32 steps) {
+static inline void moveChildren(UnkActor_80208244* self, s32 direction, u8 steps) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (isChildActive(&self->mChildren[i])) {
-            UnkActor_80208244* child = getActor(self->mChildren[i].mId);
+        UnkChild_80208244* child = &self->mChildren[i];
 
-            if (child != NULL) {
-                fn_80209D20(child, direction, steps);
+        if (child->unk_0x04 == 0 && child->unk_0x20 == 0) {
+            UnkActor_80208244* actor = getActor(child->mId);
+
+            if (actor != NULL) {
+                fn_80209D20(actor, direction, steps);
             }
         }
     }

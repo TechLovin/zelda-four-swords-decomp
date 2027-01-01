@@ -357,7 +357,7 @@ typedef struct J3DColorChanInfo {
 extern const J3DColorChanInfo lbl_8053BBD8; /* j3dDefaultColorChanInfo */
 
 #pragma cplusplus on
-static inline u32 calcColorChanID(u16 enable, u8 matSrc, u8 lightMask, u8 ambSrc, u8 diffuseFn, u8 attnFn) {
+static inline u32 calcColorChanID(u16 enable, u8 matSrc, u8 lightMask, u8 diffuseFn, u8 attnFn, u8 ambSrc) {
     u32 reg = 0;
     reg = (reg & ~0x0002) | (enable << 1);
     reg = (reg & ~0x0001) | matSrc;

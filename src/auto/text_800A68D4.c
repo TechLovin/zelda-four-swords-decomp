@@ -984,7 +984,8 @@ typedef struct J2DIndInitData {
 struct JUTColor : public J2DGXColor {
     JUTColor() { set(0xFFFFFFFF); }
     JUTColor(u32 color) { set(color); }
-    JUTColor(J2DGXColor color) { *(J2DGXColor*)this = color; }
+    JUTColor(const J2DGXColor& color) { set(color); }
+    void set(J2DGXColor color) { *(J2DGXColor*)this = color; }
     JUTColor(u8 cR, u8 cG, u8 cB, u8 cA) { set((u32)((cR << 24) | (cG << 16) | (cB << 8) | cA)); }
 
     JUTColor& operator=(const JUTColor& other) {
@@ -5614,7 +5615,7 @@ extern "C" void fn_800AFC6C(J2DMaterial* self) {
         if (self->mAnmPointer->mAnmColor != NULL && self->mAnmPointer->mColorIndex != 0xFFFF) {
             J2DGXColor color;
             ((J2DAnmColorObj*)self->mAnmPointer->mAnmColor)->getColor(self->mAnmPointer->mColorIndex, &color);
-            ((J2DColorBlock*)&self->mMatColor)->setMatColor(0, JUTColor(color));
+            ((J2DColorBlock*)&self->mMatColor)->setMatColor(0, color);
         }
         if (self->mAnmPointer->mAnmTextureSRTKey != NULL) {
             for (u8 i = 0; i < 8; i++) {
@@ -5623,18 +5624,15 @@ extern "C" void fn_800AFC6C(J2DMaterial* self) {
                     fn_800B8E14(self->mAnmPointer->mAnmTextureSRTKey,
                                 J2DAnmBase_getFrame(&self->mAnmPointer->mAnmTextureSRTKey->base),
                                 self->mAnmPointer->mTextureSRTIndex[i], &srt);
-                    f32 scaleX = srt.mScaleX;
-                    f32 scaleY = srt.mScaleY;
-                    f32 rotation = 360.0f * (u16)srt.mRotation / 65535.0f;
-                    f32 translationX = srt.mTranslationX;
-                    f32 translationY = srt.mTranslationY;
+                    J2DTextureSRTInfo texSRT;
+                    texSRT.mScaleX = srt.mScaleX;
+                    texSRT.mScaleY = srt.mScaleY;
+                    texSRT.mRotationDeg = 360.0f * (u16)srt.mRotation / 65535.0f;
+                    texSRT.mTranslationX = srt.mTranslationX;
+                    texSRT.mTranslationY = srt.mTranslationY;
                     J2DTexMtx texMtx(lbl_80463210);
                     fn_800A70C4((J2DTexGenBlock*)&self->mTexGenNum, i, &texMtx);
-                    texMtx.mTexSRT.mScaleX = scaleX;
-                    texMtx.mTexSRT.mScaleY = scaleY;
-                    texMtx.mTexSRT.mRotationDeg = rotation;
-                    texMtx.mTexSRT.mTranslationX = translationX;
-                    texMtx.mTexSRT.mTranslationY = translationY;
+                    texMtx.setTextureSRT(texSRT);
                     fn_800A6F6C((J2DTexGenBlock*)&self->mTexGenNum, i, texMtx);
                     ((J2DTexGenBlock*)&self->mTexGenNum)->mTexCoord[i].setTexGenMtx(30 + i * 3); /* GX_TEXMTX0 + i * 3 */
                 }
@@ -5669,16 +5667,18 @@ extern "C" void fn_800AFC6C(J2DMaterial* self) {
         }
         if (self->mTevBlock != NULL && self->mAnmPointer->mAnmTevRegKey != NULL) {
             for (u8 i = 0; i < 4; i++) {
-                if (self->mAnmPointer->mCRegIndex[i] != 0xFFFF) {
+                u16 index = self->mAnmPointer->mCRegIndex[i];
+                if (index != 0xFFFF) {
                     GXColorS10 color;
-                    fn_800B9668(self->mAnmPointer->mAnmTevRegKey, self->mAnmPointer->mCRegIndex[i], &color);
+                    fn_800B9668(self->mAnmPointer->mAnmTevRegKey, index, &color);
                     self->mTevBlock->setTevColor(i, J2DGXColorS10(color));
                 }
             }
             for (u8 i = 0; i < 4; i++) {
-                if (self->mAnmPointer->mKRegIndex[i] != 0xFFFF) {
+                u16 index = self->mAnmPointer->mKRegIndex[i];
+                if (index != 0xFFFF) {
                     JUTColor color;
-                    fn_800B9934(self->mAnmPointer->mAnmTevRegKey, self->mAnmPointer->mKRegIndex[i], &color);
+                    fn_800B9934(self->mAnmPointer->mAnmTevRegKey, index, &color);
                     self->mTevBlock->setTevKColor(i, color);
                 }
             }

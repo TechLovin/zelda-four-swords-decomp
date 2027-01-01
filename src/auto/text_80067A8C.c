@@ -5408,7 +5408,6 @@ void UnlockedHandler(s32 chan, OSContext* context) {
     EXIGetID(chan, 0, &id);
 }
 
-void UnlockedHandler(s32 chan, OSContext* context);
 #pragma use_lmw_stmw on
 s32 EXIGetID(s32 chan, u32 dev, u32* id) {
     EXIControl* exi = &Ecb_804B97D8[chan];

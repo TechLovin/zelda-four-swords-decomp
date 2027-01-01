@@ -100,3 +100,58 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_8033FA00(UnkActor_8033FA00* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    Vec3f pos;
+    Vec3f scale;
+    Vec3f rotation;
+
+    fn_801BA670(self);
+    UnkDrawParams_init(&params);
+    params.unk_0x20 = 0;
+    params.unk_0x21 = 1;
+    params.unk_0x1C = 0;
+    fn_80046898(mtx);
+    pos.x = pos.y = pos.z = 0.0f;
+    if (self->unk_0x248 != 0) {
+        switch (self->unk_0x280) {
+            case 0:
+            case 4:
+                params.unk_0x1D = 1;
+                pos.z = 20.0f;
+                break;
+            case 1:
+            case 3:
+            case 5:
+            case 7:
+                params.unk_0x1D = 1;
+                pos.z = 18.5f;
+                break;
+            case 2:
+            case 6:
+                params.unk_0x1D = 1;
+                pos.z = 17.5f;
+                break;
+            case 8:
+                params.unk_0x1D = 0;
+                pos.z = 5.0f;
+                break;
+            default:
+                if (self->unk_0x248 == 2 || self->unk_0x248 == 5) {
+                    params.unk_0x1D = 0;
+                } else {
+                    params.unk_0x1D = -1;
+                }
+                break;
+        }
+    } else {
+        params.unk_0x1D = -1;
+    }
+    Vec3f_set(&rotation, 0.0f, 0.0f, 0.0f);
+    Vec3f_set(&scale, self->unk_0x2B4, self->unk_0x2B4, self->unk_0x2B4);
+    fn_8033FC4C(mtx, &scale, &rotation, &pos);
+    params.mMtx = &mtx;
+    fn_801F06F0(self, lbl_80471EB0, 0x173, 1.0f, 1.0f, &params, -1);
+}

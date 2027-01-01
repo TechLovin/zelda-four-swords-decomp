@@ -42,9 +42,6 @@ typedef struct UnkStruct_8053AB10 {
 } UnkStruct_8053AB10;
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_80542D4C; /* 16.0f */
-extern const f32 lbl_80542D50; /* 25.0f */
-extern const f32 lbl_80542D54; /* 9.0f */
 
 s32 fn_80226BC4(UnkVec2_80226AE0* pos, s32 layer);
 void* fn_802D6A9C(void);              /* scene */

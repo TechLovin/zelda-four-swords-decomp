@@ -104,12 +104,8 @@ static inline void Vec2f_scale(Vec2f* self, f32 scale) {
     self->y *= scale;
 }
 
-static inline void Vec2f_normalize(Vec2f* self) {
-    f32 lengthSq = self->x * self->x + self->y * self->y;
-
-    if (!(lengthSq <= lbl_8053EF2C * lbl_80539D44[0])) {
-        Vec2f_scale(self, invSqrt(lengthSq));
-    }
+static inline f32 lengthSquared(f32 x, f32 y) {
+    return x * x + y * y;
 }
 
 static inline u8 getPlayerMask(s32 player) {
@@ -163,7 +159,7 @@ u8 fn_801CA274(UnkActor* self) {
     u8 result = 0;
 
     if (self->unk_0x564 != 3) {
-        s32 players = getPlayerMask(self->mPlayer);
+        u8 players = getPlayerMask(self->mPlayer);
 
         if (self->unk_0x528.mRect.right - self->unk_0x528.mRect.left > lbl_8053EF20 &&
             self->unk_0x528.mRect.bottom - self->unk_0x528.mRect.top > lbl_8053EF20) {
@@ -181,17 +177,22 @@ u8 fn_801CA274(UnkActor* self) {
                     if (blocked & (1 << i)) {
                         fn_802379E4(i, &self->mPos);
                         if (!pushed) {
+                            f32 scale;
                             Vec2f direction;
 
                             pushed = TRUE;
                             Vec2f_set(&direction, self->mPos.x - fn_8023E724(i)->x, self->mPos.y - fn_8023E724(i)->y);
-                            Vec2f_normalize(&direction);
+                            scale = direction.x * direction.x + direction.y * direction.y;
+                            if (!(scale <= lbl_8053EF2C * lbl_80539D44[0])) {
+                                scale = invSqrt(scale);
+                                Vec2f_scale(&direction, scale);
+                            }
                             Vec2f_scale(&direction, lbl_8053EF34);
                             Vec2f_set(&self->mVelocity, direction.x, direction.y);
                             fn_801C3B7C(self, 0x20);
                             self->mFlags |= 0x80000;
                         }
-                        players = (u8)(players & ~(1 << i));
+                        players &= ~(1 << i);
                     }
                 }
             }

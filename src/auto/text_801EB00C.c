@@ -23,11 +23,6 @@ typedef struct UnkStruct_801EB950 {
 } UnkStruct_801EB950;
 
 extern f32 lbl_80539D44[];      // __float_epsilon
-extern const f32 lbl_8053F678; /* 0.0f */
-extern const f32 lbl_8053F67C; /* 1.0f */
-extern const f32 lbl_8053F680; /* 32.0f */
-extern const f32 lbl_8053F684; /* 0.5f */
-extern const f32 lbl_8053F688; /* 3.0f */
 
 void fn_801EB1F4(UnkStruct_801EB950* self, const Vec3f* pos, Vec3f* offset);
 

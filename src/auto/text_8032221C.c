@@ -67,10 +67,10 @@ static inline void startFalling(UnkActor_8032221C* self, const Vec3f* pos) {
     setHole(self, pos->x, pos->y);
     self->mIsFalling = 1;
     self->unk_0x2AC = 1;
-    self->mPos.z = lbl_80541AE0;
-    self->mVelocity.x = lbl_80541AE0;
-    self->mVelocity.y = lbl_80541AE0;
-    self->mVelocity.z = lbl_80541AE0;
+    self->mPos.z = 0.0f;
+    self->mVelocity.x = 0.0f;
+    self->mVelocity.y = 0.0f;
+    self->mVelocity.z = 0.0f;
 }
 
 BOOL fn_8032221C(UnkActor_8032221C* self, int layer, const Vec3f* pos) {
@@ -87,7 +87,11 @@ BOOL fn_8032221C(UnkActor_8032221C* self, int layer, const Vec3f* pos) {
 
     if (self->mIsFalling == 0 && type == 3) {
         if (self->mPos.z < lbl_80541AD8) {
-            setHole(self, pos->x, pos->y);
+            f32 y = pos->y;
+            f32 x = pos->x;
+
+            self->mHoleX = lbl_80541ADC + ((s32)x & 0xFFF0);
+            self->mHoleY = lbl_80541ADC + ((s32)y & 0xFFF0);
             self->mIsFalling = 1;
             self->mPos.z = lbl_80541AE0;
             self->mVelocity.x = lbl_80541AE0;

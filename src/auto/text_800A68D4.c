@@ -1015,15 +1015,6 @@ static inline void J2DTevStage_setTevSwapModeInfo(J2DTevStage* self, const J2DTe
     self->mData[7] = (self->mData[7] & ~0x03) | info->mRasSel;
 }
 
-static inline u8 J2DCalcTevSwapTable(u8 r, u8 g, u8 b, u8 a) {
-    return (r << 6) + (g << 4) + (b << 2) + a;
-}
-
-/* The same through J2DCalcTevSwapTable, as the TEV blocks' initialize() does */
-static inline void J2DTevSwapModeTable_initialize(J2DTevSwapModeTable* self, const J2DTevSwapModeTableInfo& info) {
-    self->mIndex = J2DCalcTevSwapTable(info.mR, info.mG, info.mB, info.mA);
-}
-
 /* J2DTevSwapModeTable::setTevSwapModeTableInfo */
 static inline void J2DTevSwapModeTable_setTevSwapModeTableInfo(J2DTevSwapModeTable* self,
                                                                const J2DTevSwapModeTableInfo* info) {
@@ -1787,9 +1778,7 @@ extern "C" void fn_800A745C(J2DTevBlock1* self) {
     self->mTevKColorSel[0] = 0xFF;
     self->mTevKAlphaSel[0] = 0xFF;
     for (s32 i = 0; i < 4; i++) {
-        u8 g = lbl_8053BB14.mG;
-        self->mTevSwapModeTable[i].mIndex =
-            (lbl_8053BB14.mR << 6) + (g << 4) + (lbl_8053BB14.mB << 2) + lbl_8053BB14.mA;
+        J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[i], &lbl_8053BB14);
     }
     self->mIndTevStage[0].setIndTevStageInfo(lbl_80463264);
     self->mPalette[0] = 0;

@@ -81,17 +81,17 @@ static inline void Vec3f_scale(Vec3f* self, f32 scale) {
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_805400C4) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_805400C0 * guess * (lbl_805400FC - x * (guess * guess));
+    return 0.5f * guess * (3.0f - x * (guess * guess));
 }
 
 static inline void Vec3f_normalize(Vec3f* self) {
     f32 lengthSq = Vec3f_lengthSq(self);
 
-    if (!(lengthSq <= lbl_805400D8 * lbl_80539D44[0])) {
+    if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
         Vec3f_scale(self, invSqrt(lengthSq));
     }
 }

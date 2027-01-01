@@ -299,6 +299,9 @@ THPVideoInfo lbl_8052BEC0;                           // info of the open movie
 THPAudioInfo lbl_8052BECC;                           // info of the open movie
 #pragma cplusplus reset
 void fn_804299C0(s16* destination, s16* source, u32 sample); // MixAudio
+THPAudioBuffer* fn_8042E314(s32 flags);                      // PopDecodedAudioBuffer
+
+extern u16 lbl_804B14C0[128]; // VolumeTable
 
 /* GXSetTexCoordGen2 */
 void fn_8005B6BC(s32 dstCoord, s32 func, s32 srcParam, u32 mtx, u8 normalize, u32 postMtx);

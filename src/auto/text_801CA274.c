@@ -177,17 +177,19 @@ u8 fn_801CA274(UnkActor* self) {
                     if (blocked & (1 << i)) {
                         fn_802379E4(i, &self->mPos);
                         if (!pushed) {
-                            f32 scale;
                             Vec2f direction;
 
                             pushed = TRUE;
                             Vec2f_set(&direction, self->mPos.x - fn_8023E724(i)->x, self->mPos.y - fn_8023E724(i)->y);
-                            scale = direction.x * direction.x + direction.y * direction.y;
-                            if (!(scale <= lbl_8053EF2C * lbl_80539D44[0])) {
+                            if (!(direction.x * direction.x + direction.y * direction.y <= lbl_8053EF2C * lbl_80539D44[0])) {
+                                f32 scale = lengthSquared(direction.x, direction.y);
+
                                 scale = invSqrt(scale);
-                                Vec2f_scale(&direction, scale);
+                                direction.x *= scale;
+                                direction.y *= scale;
                             }
-                            Vec2f_scale(&direction, lbl_8053EF34);
+                            direction.x *= lbl_8053EF34;
+                            direction.y *= lbl_8053EF34;
                             Vec2f_set(&self->mVelocity, direction.x, direction.y);
                             fn_801C3B7C(self, 0x20);
                             self->mFlags |= 0x80000;

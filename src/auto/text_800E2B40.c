@@ -580,6 +580,82 @@ extern s32 lbl_8053A988;       /* JUTVideo::sVideoInterval */
 #define OS_BUS_CLOCK (*(u32*)0x800000F8)
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 
+#define OSTicksToMicroseconds(ticks) (((ticks) * 8) / (OS_TIMER_CLOCK / 125000))
+
+/* JUTProcBar::CTime */
+typedef struct JUTProcBarTime {
+    /* 0x00 */ u32 mTick;
+    /* 0x04 */ u32 mCost;
+    /* 0x08 */ u32 mMaxCost;
+    /* 0x0C */ u32 unk_0x0C;
+    /* 0x10 */ u8 mR;
+    /* 0x11 */ u8 mG;
+    /* 0x12 */ u8 mB;
+} JUTProcBarTime; // size 0x14
+
+typedef struct JUTProcBar {
+    /* 0x000 */ JUTProcBarTime mIdle;
+    /* 0x014 */ JUTProcBarTime mGp;
+    /* 0x028 */ JUTProcBarTime mCpu;
+    /* 0x03C */ JUTProcBarTime mGpWait;
+    /* 0x050 */ JUTProcBarTime mWholeLoop;
+    /* 0x064 */ JUTProcBarTime mUsers[8];
+    /* 0x104 */ s32 mCostFrame;
+} JUTProcBar; /* the rest is in text_8008E6A4.c */
+
+typedef struct JUTXfb {
+    /* 0x00 */ void* mBuffer[3];
+    /* 0x0C */ u8 mXfbAllocated[3];
+    /* 0x10 */ s32 mBufferNum;
+    /* 0x14 */ s16 mDrawingXfbIndex;
+    /* 0x16 */ s16 mDrawnXfbIndex;
+    /* 0x18 */ s16 mDisplayingXfbIndex;
+    /* 0x1C */ s32 mSDrawingFlag;
+} JUTXfb; // size 0x20
+
+extern JUTProcBar* lbl_8053A968; /* JUTProcBar::sManager */
+extern JUTXfb* lbl_8053A998;     /* JUTXfb::sManager */
+extern u32 lbl_8053AA4C;         /* JFWDisplay::endRender: prevFrame */
+extern s8 lbl_8053AA50;          /* its guard */
+
+u32 OSGetTick(void);
+void fn_8005BA0C(void); /* GXFlush */
+void fn_800E6224(void); /* JFWDrawDoneAlarm */
+
+static inline void JUTProcBarTime_start(JUTProcBarTime* self, u8 r, u8 g, u8 b) {
+    self->mR = r;
+    self->mG = g;
+    self->mB = b;
+    self->mTick = OSGetTick();
+}
+
+static inline void JUTProcBarTime_end(JUTProcBarTime* self) {
+    self->mCost = OSTicksToMicroseconds(OSGetTick() - self->mTick);
+    if (self->mCost == 0) {
+        self->mCost = 1;
+    }
+}
+
+static inline void JUTProcBar_cpuEnd(JUTProcBar* self) {
+    JUTProcBarTime_end(&self->mCpu);
+}
+
+static inline void JUTProcBar_gpWaitStart(JUTProcBar* self) {
+    JUTProcBarTime_start(&self->mGpWait, 255, 129, 30);
+}
+
+static inline void JUTProcBar_gpWaitEnd(JUTProcBar* self) {
+    JUTProcBarTime_end(&self->mGpWait);
+}
+
+static inline void JUTProcBar_gpEnd(JUTProcBar* self) {
+    JUTProcBarTime_end(&self->mGp);
+}
+
+static inline void JUTProcBar_setCostFrame(JUTProcBar* self, s32 frame) {
+    self->mCostFrame = frame;
+}
+
 void fn_8004061C(OSAlarm* alarm); /* OSCancelAlarm */
 void fn_8005BBD4(void);           /* GXAbortFrame */
 void fn_8005BD44(void);           /* GXSetDrawDone */
@@ -768,6 +844,66 @@ extern "C" u32 fn_800E2D30(J3DModelLoader* self, const J3DModelFileData* data) {
     }
     return size;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" u32 fn_800E2DFC(J3DModelLoader* self, const J3DModelFileData* data, u32 flags) {
+    s32 size = 0;
+    const J3DDataBlock* block;
+    u32 i;
+    u32 blockNum = data->mBlockNum;
+
+    size += 0xE4; /* sizeof(J3DModelData) */
+    block = data->mBlocks;
+    for (i = 0; i < blockNum; i++) {
+        switch (block->mBlockType) {
+        case 'INF1':
+            size += fn_800E300C(self, (const J3DModelInfoBlock*)block, flags);
+            break;
+        case 'JNT1':
+            size += fn_800E309C(self, (const J3DJointBlock*)block);
+            break;
+        case 'SHP1':
+            size += fn_800E31D0(self, (const J3DShapeBlock*)block, flags);
+            break;
+        case 'TEX1':
+            size += fn_800E3284(self, (const J3DTextureBlock*)block);
+            break;
+        case 'MDL3':
+            size += fn_800E33FC(self, (const J3DMaterialDLBlock*)block, flags);
+            break;
+        case 'MAT3': {
+            u32 materialFlags = 0x50100000 | (flags & 0x3000000);
+            u32 materialType = flags & 0x3000;
+
+            self->mpMaterialBlock = (void*)block;
+            if (materialType == 0) {
+                self->unk_0x18 = 1;
+                size += self->calcSizeMaterial((const J3DMaterialBlock*)block, materialFlags);
+            } else if (materialType == 0x2000) {
+                self->unk_0x18 = 1;
+                size += fn_800E335C(self, (const J3DMaterialBlock*)block, materialFlags);
+            }
+            break;
+        }
+        case 'EVP1':
+            size += fn_800E30C8(self, (const J3DEnvelopeBlock*)block);
+            break;
+        case 'DRW1':
+            size += fn_800E30D8(self, (const J3DDrawBlock*)block);
+            break;
+        case 'VTX1':
+        case 'MAT2':
+        default:
+            break;
+        }
+        block = (const J3DDataBlock*)((const u8*)block + block->mBlockSize);
+    }
+    return size;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 s32 fn_800E300C(J3DModelLoader* self, const J3DModelInfoBlock* block, u32 flags) {
@@ -1282,6 +1418,31 @@ extern "C" s32 fn_800E3D08(J3DMtxBuffer* self, J3DModelData* modelData, u32 view
     }
     return 0;
 }
+
+#pragma push
+#pragma use_lmw_stmw off
+void fn_800E43B4(J3DMtxBuffer* self) {
+    u16 drawMtxNum = J3DJointTree_getDrawMtxNum(self->mJointTree);
+    u16 i;
+
+    for (i = 0; i < drawMtxNum; i++) {
+        if (J3DJointTree_getDrawMtxFlag(self->mJointTree, i) == 0) {
+            if (self->mpScaleFlagArr[J3DJointTree_getDrawMtxIndex(self->mJointTree, i)] == 1) {
+                Mtx34_copyTo33(*J3DMtxBuffer_getDrawMtx(self, i), *J3DMtxBuffer_getNrmMtx(self, i));
+            } else {
+                fn_800BBA14(*J3DMtxBuffer_getDrawMtx(self, i), *J3DMtxBuffer_getNrmMtx(self, i));
+            }
+        } else {
+            if (self->mpEvlpScaleFlagArr[J3DJointTree_getDrawMtxIndex(self->mJointTree, i)] == 1) {
+                Mtx34_copyTo33(*J3DMtxBuffer_getDrawMtx(self, i), *J3DMtxBuffer_getNrmMtx(self, i));
+            } else {
+                fn_800BBA14(*J3DMtxBuffer_getDrawMtx(self, i), *J3DMtxBuffer_getNrmMtx(self, i));
+            }
+        }
+    }
+}
+#pragma pop
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 /* J3DMtxBuffer::calcBBoardMtx (name inferred from J3D) */

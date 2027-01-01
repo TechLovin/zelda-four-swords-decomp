@@ -47,4 +47,65 @@ JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f& pos, u16 id, s32 arg3, s32 a
 void fn_8011EEEC(Actor* self);
 }
 
+static inline const Vec3f& getSecondEndPos(Actor* self) {
+    switch (self->unk_0x234) {
+        case 1:
+            return Vec3f(self->mPos.x, self->mPos.y - lbl_8053C8F8, self->mPos.z);
+        default:
+            return Vec3f(lbl_8053C8F8 + self->mPos.x, self->mPos.y, self->mPos.z);
+    }
+}
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8011EEEC(Actor* self) {
+    switch (self->unk_0x234) {
+        case 1: {
+            JPABaseEmitter* first = fn_8013CC50(self->mLayer,
+                self->unk_0x234 == 1 ? Vec3f(self->mPos.x, lbl_8053C8F8 + self->mPos.y, self->mPos.z)
+                                     : Vec3f(self->mPos.x - lbl_8053C8F8, self->mPos.y, self->mPos.z),
+                0xCA, 0, 0, NULL, NULL, 1, lbl_8053C910);
+            JPABaseEmitter* second = fn_8013CC50(self->mLayer,
+                self->unk_0x234 == 1 ? Vec3f(self->mPos.x, self->mPos.y - lbl_8053C8F8, self->mPos.z)
+                                     : Vec3f(lbl_8053C8F8 + self->mPos.x, self->mPos.y, self->mPos.z),
+                0xCA, 0, 0, NULL, NULL, 1, lbl_8053C910);
+
+            if (first != NULL) {
+                fn_8013CAA4(first, lbl_8053C914);
+            }
+            if (second != NULL) {
+                fn_8013CAA4(second, lbl_8053C914);
+            }
+            break;
+        }
+        case 0:
+        default:
+            if (self->unk_0x241) {
+                for (s32 i = 0; i < 3; i++) {
+                    fn_8013CC50(self->mLayer,
+                        Vec3f(self->mPos.x, self->mPos.y + lbl_8053C8FC * (i - 1), lbl_8053C900),
+                        0x125, 0, 0, NULL, NULL, 1, lbl_8053C910);
+                }
+                fn_8013CC50(self->mLayer,
+                    self->unk_0x234 == 1 ? Vec3f(self->mPos.x, lbl_8053C8F8 + self->mPos.y, self->mPos.z)
+                                         : Vec3f(self->mPos.x - lbl_8053C8F8, self->mPos.y, self->mPos.z),
+                    0x126, 0, 0, NULL, NULL, 1, lbl_8053C910);
+                fn_8013CC50(self->mLayer,
+                    self->unk_0x234 == 1 ? Vec3f(self->mPos.x, self->mPos.y - lbl_8053C8F8, self->mPos.z)
+                                         : Vec3f(lbl_8053C8F8 + self->mPos.x, self->mPos.y, self->mPos.z),
+                    0x126, 0, 0, NULL, NULL, 1, lbl_8053C910);
+            } else {
+                fn_8013CC50(self->mLayer,
+                    self->unk_0x234 == 1 ? Vec3f(self->mPos.x, lbl_8053C8F8 + self->mPos.y, self->mPos.z)
+                                         : Vec3f(self->mPos.x - lbl_8053C8F8, self->mPos.y, self->mPos.z),
+                    0xCA, 0, 0, NULL, NULL, 1, lbl_8053C910);
+                fn_8013CC50(self->mLayer,
+                    self->unk_0x234 == 1 ? Vec3f(self->mPos.x, self->mPos.y - lbl_8053C8F8, self->mPos.z)
+                                         : Vec3f(lbl_8053C8F8 + self->mPos.x, self->mPos.y, self->mPos.z),
+                    0xCA, 0, 0, NULL, NULL, 1, lbl_8053C910);
+            }
+            break;
+    }
+}
 #pragma cplusplus reset

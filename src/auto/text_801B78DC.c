@@ -37,7 +37,7 @@ extern f32 lbl_80539D40[];     /* __float_max */
 extern const f32 lbl_8053EAF0; /* 1.0f */
 extern const f32 lbl_8053EAF4; /* 0.4f */
 extern const f32 lbl_8053EAFC; /* 0.0f */
-extern const f32 lbl_8053EB04; /* 10.0f */
+extern f32 lbl_8053EB04;       /* 10.0f */
 extern const f32 lbl_8053EB08; /* 100.0f */
 extern const f32 lbl_8053EB0C; /* 14400.0f */
 extern const f32 lbl_8053EB10; /* 1.5f */

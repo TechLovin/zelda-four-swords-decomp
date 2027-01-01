@@ -143,12 +143,6 @@ static inline s32 clamp(s32 value, s32 min, s32 max) {
     return value;
 }
 
-static inline void clampMin(f32* value, f32 min) {
-    if (*value < min) {
-        *value = min;
-    }
-}
-
 static inline void setSwitch(s32 index) {
     if (index != 0) {
         fn_802D8050(fn_802D6A9C(), index, TRUE, 0xFF);

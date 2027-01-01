@@ -84,7 +84,7 @@ const u16 lbl_8046D4B4[15][2] = {
 };
 
 // Distance to the layer that holds the raised part of a tile.
-static inline u8 getLayerOffset(int layer) {
+static inline u8 getLayerOffset(s32 layer) {
     u8 offset = 8;
 
     if (layer < 8) {

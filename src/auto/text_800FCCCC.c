@@ -79,7 +79,7 @@ static inline f32 JMASSin(u16 angle) {
 }
 
 /* adds step to value, up to max */
-static inline void addCalc(f32* value, f32 max, f32 step) {
+static inline void addCalc(f32* value, f32 step, f32 max) {
     *value += step;
     if (*value >= max) {
         *value = max;

@@ -5144,9 +5144,9 @@ static inline f32 acosRadian(f32 value) {
         return 3.1415927f;
     }
     if (value < 0.0f) {
-        return lbl_80535C20[fn_80067334(-value * 1023.5f)] + 1.5707964f;
+        return lbl_80535C20[(u32)(-value * 1023.5f)] + 1.5707964f;
     }
-    return 1.5707964f - lbl_80535C20[fn_80067334(value * 1023.5f)];
+    return 1.5707964f - lbl_80535C20[(u32)(value * 1023.5f)];
 }
 
 /* The angle whose cosine is value, in degrees */

@@ -37,7 +37,16 @@ typedef struct JAISound {
     /* 0x1C */ u8 mPaused : 1;
     /* 0x1D */ u8 unk_0x1D;
     /* 0x1E */ u8 mState;
-    /* 0x1F */ u8 unk_0x1F[0x79];
+    /* 0x1F */ u8 mDead : 1;
+    /* 0x1F */ u8 unk_0x1F_1 : 3;
+    /* 0x1F */ u8 mFadingOut : 1;
+    /* 0x1F */ u8 unk_0x1F_5 : 3;
+    /* 0x20 */ u8 unk_0x20[0x4];
+    /* 0x24 */ f32 mFadeIntensity;
+    /* 0x28 */ f32 mFadeIncrement;
+    /* 0x2C */ f32 mFadeTarget;
+    /* 0x30 */ u32 mFadeRemainingSteps;
+    /* 0x34 */ u8 unk_0x34[0x64];
 } JAISound; // size 0x98
 
 typedef struct JASTrack {

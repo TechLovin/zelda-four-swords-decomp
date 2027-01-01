@@ -121,17 +121,18 @@ static inline void Vec2f_set(UnkVec2* vec, f32 x, f32 y) {
     vec->y = y;
 }
 
-void fn_802BE9E0(UnkActor_802BE9E0* self) {
+#pragma cplusplus on
+extern "C" void fn_802BE9E0(UnkActor* self) {
     UnkRect rect;
     UnkVec2 pos;
     UnkEffect* effect;
 
     if (self->unk_0x248 == 0) {
         effect = self->unk_0x23C;
-        if (effect != NULL) {
+        if (effect != 0) {
             effect->unk_0xF4 |= 1;
             effect->unk_0x24 = 1;
-            self->unk_0x23C = NULL;
+            self->unk_0x23C = 0;
         }
     } else {
         self->unk_0x248--;
@@ -141,26 +142,23 @@ void fn_802BE9E0(UnkActor_802BE9E0* self) {
     rect.top = self->unk_0x060.top;
     rect.right = self->unk_0x060.right;
     rect.bottom = self->unk_0x060.bottom;
-    Vec2f_set(&pos, lbl_80540C1C + self->mPos.x, lbl_80540C1C + self->mPos.y);
-    rect.left += pos.x;
-    rect.top += pos.y;
-    rect.right += pos.x;
-    rect.bottom += pos.y;
+    Vec2f_set(&pos, 8.0f + self->mPos.x, 8.0f + self->mPos.y);
+    UnkRect_move(&rect, pos.x, pos.y);
 
     switch (self->mState) {
         case 0:
             if (self->unk_0x094 != 0 || fn_8023AB94(&rect, self->mLayer, &pos) >= 0 || fn_801F2718(self, 'FIRE') >= 0) {
                 if (fn_80226998(&self->mPos, self->mLayer) == 0x3D || fn_80226998(&self->mPos, self->mLayer) == 0x1DE) {
-                    self->unk_0x234 = fn_8013CC50(self->mLayer, &self->mPos, 0xBD, 0, 0, NULL, NULL, 1, lbl_80540C20);
-                    self->unk_0x238 = fn_8013CC50(self->mLayer, &self->mPos, 0x54A, 0, 0, NULL, NULL, 1, lbl_80540C20);
-                    self->vtable->unk_0x30(self, 0xFF, 1);
+                    self->unk_0x234 = fn_8013CC50(self->mLayer, &self->mPos, 0xBD, 0, 0, 0, 0, 1, lbl_80540C20);
+                    self->unk_0x238 = fn_8013CC50(self->mLayer, &self->mPos, 0x54A, 0, 0, 0, 0, 1, lbl_80540C20);
+                    self->unkVirtual_0x30(0xFF, 1);
                     fn_801F0E34(self, 0x30005, 0);
                     self->unk_0x0B0 = 0xC;
                     effect = self->unk_0x23C;
-                    if (effect != NULL) {
+                    if (effect != 0) {
                         effect->unk_0xF4 |= 1;
                         effect->unk_0x24 = 1;
-                        self->unk_0x23C = NULL;
+                        self->unk_0x23C = 0;
                     }
                     self->mState = 1;
                     self->unk_0x24C = self->unk_0x244;
@@ -173,22 +171,22 @@ void fn_802BE9E0(UnkActor_802BE9E0* self) {
             if (self->unk_0x24C != 0) {
                 self->unk_0x24C--;
             }
-            if (!self->vtable->unk_0x34(self) || (self->unk_0x240 == 1 && self->unk_0x24C == 0)) {
-                self->unk_0x23C = fn_8013CC50(self->mLayer, &self->mPos, 0x57, 1, 0, NULL, NULL, 1, lbl_80540C20);
+            if (!self->unkVirtual_0x34() || (self->unk_0x240 == 1 && self->unk_0x24C == 0)) {
+                self->unk_0x23C = fn_8013CC50(self->mLayer, &self->mPos, 0x57, 1, 0, 0, 0, 1, lbl_80540C20);
                 self->unk_0x248 = 0x28;
                 effect = self->unk_0x234;
-                if (effect != NULL) {
+                if (effect != 0) {
                     effect->unk_0xF4 |= 1;
                     effect->unk_0x24 = 1;
-                    self->unk_0x234 = NULL;
+                    self->unk_0x234 = 0;
                 }
                 effect = self->unk_0x238;
-                if (effect != NULL) {
+                if (effect != 0) {
                     effect->unk_0xF4 |= 1;
                     effect->unk_0x24 = 1;
-                    self->unk_0x238 = NULL;
+                    self->unk_0x238 = 0;
                 }
-                self->vtable->unk_0x30(self, 0xFF, 0);
+                self->unkVirtual_0x30(0xFF, 0);
                 self->unk_0x0B0 = 0xD;
                 self->mState = 0;
                 self->unk_0x250 = 0;
@@ -196,3 +194,4 @@ void fn_802BE9E0(UnkActor_802BE9E0* self) {
             break;
     }
 }
+#pragma cplusplus reset

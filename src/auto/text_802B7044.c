@@ -172,13 +172,16 @@ static inline JPABaseEmitter* createEffect(s32 layer, const Vec3f& pos, u16 id) 
 // Is the spot in front of the player in the box?
 static inline bool isPlayerFacing(const Box2f& box, s32 player) {
     const Vec3f* playerPos = fn_8023E724(player);
-    f32 x = playerPos->x;
-    f32 y = playerPos->y;
+    Vec2f pos;
+
+    pos.x = playerPos->x;
+    pos.y = playerPos->y;
+
     const Vec2f& offset = lbl_8046CAD0[fn_80230CFC(player)];
 
-    x += offset.x;
-    y += offset.y;
-    return box.isInside(x, y);
+    pos.x += offset.x;
+    pos.y += offset.y;
+    return box.isInside(pos.x, pos.y);
 }
 
 void fn_802B7044(UnkActor* self) {

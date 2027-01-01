@@ -199,9 +199,11 @@ extern "C" UnkPrologueScreen* fn_8044C260(UnkPrologueScreen* self) {
 
     f32 height = self->mTextScreen->search('Tp01')->mBounds.getHeight();
     J2DPane* pane = self->mTextScreen->search('Tp01');
-    self->mTextScreen->search('Tp01')->resize(pane->mBounds.getWidth(), lbl_80543DD0 * height);
+    J2DPane* textPane = self->mTextScreen->search('Tp01');
+    height = lbl_80543DD0 * height;
+    textPane->resize(pane->mBounds.x1 - pane->mBounds.x0, height);
     pane = self->mTextScreen->search('Tp02');
-    self->mTextScreen->search('Tp02')->resize(pane->mBounds.getWidth(), lbl_80543DD0 * height);
+    self->mTextScreen->search('Tp02')->resize(pane->mBounds.x1 - pane->mBounds.x0, height);
 
     ((J2DPicture*)self->mTextScreen->search('Pblk01'))->setBlackWhite(JUTColor(0), JUTColor(0));
 

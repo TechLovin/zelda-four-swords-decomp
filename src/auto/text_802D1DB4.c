@@ -129,17 +129,6 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
-static inline s32 getFrame(UnkActor_802D1DB4* self) {
-    s32 frame = self->unk_0x234;
-
-    frame += self->unk_0x238;
-    return frame;
-}
-
-static inline s32 getSpriteIndex(UnkActor_802D1DB4* self, s32 base) {
-    return getFrame(self) + base;
-}
-
 static inline void drawShadow(s32 layer, Vec3f* pos, GXColor color, f32 size) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, layer, pos, color, size);
 }

@@ -33,9 +33,9 @@ static inline void restartAnim(UnkActor* self) {
 
 void fn_800FA6B0(UnkActor* self) {
     if (self->mPrevAnim != self->mAnim) {
+        self->mPrevAnim = self->mAnim;
         self->mAnimTimer = 0;
         self->mAnimIndex = 0;
-        self->mPrevAnim = self->mAnim;
     }
     switch (self->mAnim) {
         case 0:

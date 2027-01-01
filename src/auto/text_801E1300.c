@@ -63,7 +63,7 @@ static inline void searchTarget(UnkActor* self) {
             self->unk_0x2B4 = -1;
         } else {
             self->unk_0x2B4 =
-                fn_801F732C(fn_801F856C(), self->mLayer, &self->mPos, &self->mPos, self->unk_0x2B8, lbl_8053F4B4);
+                fn_801F732C(fn_801F856C(), self->mLayer, &self->mPos, &self->mPos, lbl_8053F4B4, self->unk_0x2B8);
         }
     }
 }

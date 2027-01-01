@@ -54,10 +54,10 @@ extern const f32 lbl_80543194;   /* full alpha */
 extern const f32 lbl_80543198;   /* fade time */
 extern const f32 lbl_805431B4;   /* digit offset */
 
-void fn_80455770(UnkClass_80455770* self, s32 type, TVec3f pos, GXColor color, f32 scale);
+void fn_80455770(UnkClass_80455770* self, s32 type, TVec3f pos, JUTColor color, f32 scale);
 }
 
-static inline void addNumber(s32 type, TVec3f pos, const JUTColor& color, f32 scale) {
+static inline void addNumber(s32 type, TVec3f pos, JUTColor color, f32 scale) {
     fn_80455770(lbl_8053AF50, type, pos, color, scale);
 }
 
@@ -77,3 +77,25 @@ struct UnkActor_80393228 {
     /* 0x238 */ s32 mPlayer;
     /* 0x23C */ s32 mNumber;
 };
+
+extern "C" void fn_80393228(UnkActor_80393228* self) {
+    f32 alpha = self->getAlpha();
+
+    if (self->mNumber < 10) {
+        if (self->mLayer < 8) {
+            addNumber(self->mNumber, self->mPos, self->getColor(alpha), lbl_8054318C);
+        }
+    } else if (self->mNumber < 100) {
+        if (self->mLayer < 8) {
+            addNumber(self->mNumber / 10, TVec3f(self->mPos.x - lbl_805431B4, self->mPos.y, self->mPos.z),
+                      self->getColor(alpha), lbl_8054318C);
+        }
+        alpha = self->getAlpha();
+        if (self->mLayer < 8) {
+            addNumber(self->mNumber % 10, TVec3f(self->mPos.x + lbl_805431B4, self->mPos.y, self->mPos.z),
+                      self->getColor(alpha), lbl_8054318C);
+        }
+    } else if (self->mLayer < 8) {
+        addNumber(10, self->mPos, self->getColor(alpha), lbl_8054318C);
+    }
+}

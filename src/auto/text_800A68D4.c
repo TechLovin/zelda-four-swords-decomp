@@ -3689,6 +3689,44 @@ extern "C" void fn_800AF8DC(J2DMaterial* self, J2DAnmTexPattern* anm) {
         }
     }
 }
+
+#pragma cplusplus on
+#pragma auto_inline off /* J2DPictureEx and J2DTextBoxEx, separate files, call it */
+extern "C" void fn_800AFA70(J2DMaterial* self, J2DAnmTevRegKey* anm) {
+    if (anm != NULL || self->mAnmPointer != NULL) {
+        if (self->mAnmPointer == NULL) {
+            self->mAnmPointer = new J2DMaterialAnmPointer();
+        }
+        self->mAnmPointer->mAnmTevRegKey = anm;
+        for (s32 i = 0; i < 4; i++) {
+            self->mAnmPointer->mCRegIndex[i] = 0xFFFF;
+        }
+        if (anm != NULL) {
+            u16 materialNum = anm->mCRegUpdateMaterialNum;
+            u16 index = self->mIndex;
+            for (u16 i = 0; i < materialNum; i++) {
+                if (index == anm->mCRegUpdateMaterialID[i]) {
+                    self->mAnmPointer->mCRegIndex[anm->mAnmCRegKeyTable[i].mRegID] = i;
+                }
+            }
+        }
+        for (s32 i = 0; i < 4; i++) {
+            self->mAnmPointer->mKRegIndex[i] = 0xFFFF;
+        }
+        if (anm != NULL) {
+            u16 materialNum = anm->mKRegUpdateMaterialNum;
+            u16 index = self->mIndex;
+            for (u16 i = 0; i < materialNum; i++) {
+                if (index == anm->mKRegUpdateMaterialID[i]) {
+                    self->mAnmPointer->mKRegIndex[anm->mAnmKRegKeyTable[i].mRegID] = i;
+                }
+            }
+        }
+    }
+}
+#pragma auto_inline reset
+#pragma cplusplus reset
+
 #pragma auto_inline reset
 #pragma cplusplus reset
 

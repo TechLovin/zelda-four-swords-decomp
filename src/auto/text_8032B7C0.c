@@ -76,10 +76,89 @@ static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
-static inline f32 squaredDistanceXY(const Vec3f* a, const Vec3f* b) {
-    f32 dx = a->x - b->x;
-    f32 dy = a->y - b->y;
+static inline f32 square(f32 x) {
+    return x * x;
+}
 
-    return dx * dx + dy * dy;
+static inline f32 squaredDistanceXY(const Vec3f* a, const Vec3f* b) {
+    return square(a->x - b->x) + square(a->y - b->y);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8032B7C0(UnkActor_8032B0A4* self) {
+    u8 isNear;
+    s32 i;
+
+    if (self->unk_0x094 == 0x23 || self->unk_0x094 == 0x24) {
+        return;
+    }
+
+    isNear = FALSE;
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), self->mLayer) == 0) {
+        if (self->mState == 1 || self->mState == 9) {
+            for (i = 0; i < 4; i++) {
+                if (fn_8023A51C(i) && self->mLayer == fn_8023DE58(i) &&
+                    !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8)) {
+                    isNear = TRUE;
+                    break;
+                }
+            }
+            if (isNear && self->mPos.z <= lbl_80541D98) {
+                self->mVelocity.z = lbl_80541DBC;
+                switch (fn_8023A240()) {
+                    case 0:
+                        self->mVelocity = Vec3f(lbl_80541DB0, lbl_80541D88, self->mVelocity.z);
+                        break;
+                    case 1:
+                        self->mVelocity = Vec3f(lbl_80541DA0, lbl_80541D88, self->mVelocity.z);
+                        break;
+                    case 2:
+                        self->mVelocity = Vec3f(lbl_80541D88, lbl_80541DB0, self->mVelocity.z);
+                        break;
+                    case 3:
+                        self->mVelocity = Vec3f(lbl_80541D88, lbl_80541DA0, self->mVelocity.z);
+                        break;
+                }
+                self->mBounceCount = 1;
+                self->mState = 0;
+            }
+        }
+    } else if (self->mState == 0 || self->mState == 1 || self->mState == 9) {
+        self->unk_0x284.x = self->unk_0x284.y = self->unk_0x284.z = lbl_80541D88;
+        self->unk_0x283 = 1;
+        self->unk_0x27E = fn_801F2618(self, &self->unk_0x284, 0);
+        if (self->unk_0x283 == 1) {
+            self->mPos = self->unk_0x29C;
+        }
+        if (self->mState != 0) {
+            for (i = 0; i < 4; i++) {
+                if (fn_8023A51C(i) && self->mLayer == fn_8023DE58(i) &&
+                    !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8)) {
+                    isNear = TRUE;
+                    break;
+                }
+            }
+            if (isNear && self->unk_0x27E) {
+                self->mVelocity.y = lbl_80541DC0;
+                switch (fn_8023A240()) {
+                    case 0:
+                        self->mVelocity = Vec3f(lbl_80541DA0, self->mVelocity.y, lbl_80541D88);
+                        break;
+                    case 1:
+                        self->mVelocity = Vec3f(lbl_80541DB0, self->mVelocity.y, lbl_80541D88);
+                        break;
+                    case 2:
+                        self->mVelocity = Vec3f(lbl_80541D88, self->mVelocity.y, lbl_80541D88);
+                        break;
+                    case 3:
+                        self->mVelocity = Vec3f(lbl_80541D88, self->mVelocity.y, lbl_80541D88);
+                        break;
+                }
+                self->mBounceCount = 1;
+                self->mState = 0;
+            }
+        }
+    }
 }
 #pragma cplusplus reset

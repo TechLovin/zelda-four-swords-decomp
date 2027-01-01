@@ -1240,6 +1240,12 @@ extern "C" const J2DTexCoordInfo lbl_804631F0[8]; /* j2dDefaultTexCoordInfo */
 
 typedef struct J2DTexCoord {
     /* 0x0 */ u8 unk_0x0[0x4];
+
+    void setTexCoordInfo(J2DTexCoordInfo info) {
+        unk_0x0[0] = info.mTexGenType;
+        unk_0x0[1] = info.mTexGenSrc;
+        unk_0x0[2] = info.mTexGenMtx;
+    }
 } J2DTexCoord; // size 0x4
 
 /* J2DTexCoord::setTexCoordInfo(const J2DTexCoordInfo&) */

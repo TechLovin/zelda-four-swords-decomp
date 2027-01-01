@@ -152,7 +152,7 @@ extern "C" void fn_802278A8(UnkActor* self, Rect rect) {
         if (fn_8022F514(i)) {
             s32 type = self->getType();
 
-            if ((type == 0 || (type >= 1 && type <= 3) || type == 0x17 || type == 0x18) &&
+            if ((type == 0 || type == 1 || type == 2 || type == 3 || type == 0x17 || type == 0x18) &&
                 fn_8023B0F4(i, &rect, self->mLayer, lbl_8053FF70, 0)) {
                 fn_802381B8(i);
             }

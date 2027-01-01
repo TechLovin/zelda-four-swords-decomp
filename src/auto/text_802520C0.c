@@ -120,7 +120,7 @@ public:
         return num + 1;
     }
 
-    bool isActive() const { return lbl_8053AAF8->unk_0x82 & (u8)(1 << mIndex); }
+    bool isActive() const { return (lbl_8053AAF8->unk_0x82 & (u8)(1 << mIndex)) != 0; }
 
     /* the player can't act: not its turn, or it only follows its leader */
     bool isInactive() const {
@@ -201,7 +201,8 @@ extern "C" void fn_802520C0(UnkPlayer* self, const UnkDirection* direction) {
         return;
     }
 
-    if (self->isActive()) {
+    bool active = self->isActive();
+    if (active) {
         if (self->isInactive()) {
             self->mPos.set(*fn_8023E724(fn_8022EA0C(self->mIndex)));
             self->mLayer = fn_8023DE58(fn_8022EA0C(self->mIndex));
@@ -224,13 +225,17 @@ extern "C" void fn_802520C0(UnkPlayer* self, const UnkDirection* direction) {
         self->unk_0x3A4.z = lbl_80540034;
 
         if (direction->x == 1 && direction->y == 0) {
-            self->unk_0x3A4.x = lbl_80540088 + fn_802D6A9C()->unk_0xCC.left;
+            const UnkBox& box = fn_802D6A9C()->unk_0xCC;
+            self->unk_0x3A4.x = lbl_80540088 + box.left;
         } else if (direction->x == -1 && direction->y == 0) {
-            self->unk_0x3A4.x = fn_802D6A9C()->unk_0xCC.right - lbl_80540088;
+            const UnkBox& box = fn_802D6A9C()->unk_0xCC;
+            self->unk_0x3A4.x = box.right - lbl_80540088;
         } else if (direction->x == 0 && direction->y == 1) {
-            self->unk_0x3A4.y = lbl_80540088 + fn_802D6A9C()->unk_0xCC.top;
+            const UnkBox& box = fn_802D6A9C()->unk_0xCC;
+            self->unk_0x3A4.y = lbl_80540088 + box.top;
         } else if (direction->x == 0 && direction->y == -1) {
-            self->unk_0x3A4.y = fn_802D6A9C()->unk_0xCC.bottom - lbl_80540088;
+            const UnkBox& box = fn_802D6A9C()->unk_0xCC;
+            self->unk_0x3A4.y = box.bottom - lbl_80540088;
         }
     }
 }

@@ -395,14 +395,11 @@ void fn_8002DC74(JASSoundParams* __restrict self, const JASSoundParams* __restri
     self->mDolby = a->mDolby + b->mDolby;
 }
 
-void* fn_8002DD34(const void* stream, s32 heap); /* JASWSParser::createBasicWaveBank */
-void* fn_8002DF5C(const void* stream, s32 heap); /* JASWSParser::createSimpleWaveBank */
-
-void* fn_8002DD34(const void* stream, s32 heap); /* JASWSParser::createBasicWaveBank */
-void* fn_8002DF5C(const void* stream, s32 heap); /* JASWSParser::createSimpleWaveBank */
+void* fn_8002DD34(const void* stream, JKRHeap* heap); /* JASWSParser::createBasicWaveBank */
+void* fn_8002DF5C(const void* stream, JKRHeap* heap); /* JASWSParser::createSimpleWaveBank */
 
 #pragma cplusplus on
-extern "C" void* fn_8002DCD0(const void* stream, s32 heap) {
+extern "C" void* fn_8002DCD0(const void* stream, JKRHeap* heap) {
     return ((const THeader*)stream)->mCtrlGroupOffset.ptr(stream)->mGroupCount == 1 ? fn_8002DF5C(stream, heap)
                                                                                       : fn_8002DD34(stream, heap);
 }

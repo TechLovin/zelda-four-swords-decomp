@@ -48,7 +48,59 @@ f32 fn_80093340(const f32* table, f32 y, f32 x);        // atan2, in radians
 f32 fn_801CD6D8(f32 p0, f32 p1, f32 p2, f32 p3, f32 t); // Catmull-Rom spline
 void fn_801E9C00(s16 angle, Vec2f* out);
 
+static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
+    vec->x = x;
+    vec->y = y;
+    vec->z = z;
+}
+
 static inline s16 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_8053F608;
+}
+
+void fn_801E8C74(UnkActor* self, s32 id) {
+    Vec2f offset;
+    f32 x0, y0, x1, y1, x2, y2;
+    f32 x, y;
+    u8 valid;
+    s32 i;
+
+    self->unk_0x3B8 = id;
+    self->unk_0x2AD = 0;
+    valid = TRUE;
+    for (i = 0; i < 32; i++) {
+        if (self->unk_0x2A8 & (1 << i)) {
+            if (valid) {
+                self->unk_0x2AD++;
+            }
+        } else {
+            valid = FALSE;
+        }
+    }
+
+    self->mPos.x = self->unk_0x2B0[0].x;
+    self->mPos.y = self->unk_0x2B0[0].y;
+    self->mPos.z = lbl_8053F5FC;
+
+    x0 = self->unk_0x2B0[0].x;
+    y0 = self->unk_0x2B0[0].y;
+    x1 = self->unk_0x2B0[1].x;
+    y1 = self->unk_0x2B0[1].y;
+    if (self->unk_0x2AD - 2 == 0) {
+        x2 = x1;
+        y2 = y1;
+    } else {
+        x2 = self->unk_0x2B0[2].x;
+        y2 = self->unk_0x2B0[2].y;
+    }
+    y = fn_801CD6D8(y0, y0, y1, y2, lbl_8053F604);
+    x = fn_801CD6D8(x0, x0, x1, x2, lbl_8053F604);
+
+    self->unk_0x3BC = atan2Angle(self->mPos.x - x, self->mPos.y - y);
+    fn_801E9C00(self->unk_0x3BC, &offset);
+    self->unk_0x060.left += offset.x;
+    self->unk_0x060.top += offset.y;
+    self->unk_0x060.right += offset.x;
+    self->unk_0x060.bottom += offset.y;
 }

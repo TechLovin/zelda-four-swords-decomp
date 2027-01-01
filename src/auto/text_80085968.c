@@ -2178,7 +2178,7 @@ void fn_80088684(JUTConsole* self, const char* format, ...) {
 extern "C" void fn_80088710(JUTConsole* self, const char* string) {
     if (self->mOutput & 1) {
         const u8* src = (const u8*)string;
-        u8* dst = &self->mBuffer[(self->mColumns + 2) * self->mCurrentLine] + self->mCurrentColumn + 1;
+        u8* dst = getCharPtr(self, self->mCurrentLine, self->mCurrentColumn);
 
         while (*src != 0) {
             if (self->unk_0x6A && self->mFirstLine == nextIndex(self, self->mCurrentLine)) {
@@ -3247,21 +3247,24 @@ static bool JUTException_searchPartialModule(u32 address, u32* moduleId, u32* se
 }
 
 extern "C" u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) {
-    if (address < 0x80000000 || address > 0x82FFFFFF) {
-        return FALSE;
-    }
-
     u32 nameOffset;
     u32 moduleId;
     u32 sectionId;
     u32 sectionOffset;
     u8 namePart[36];
-    const char* newLine = "\n";
+    const char* newLine;
+    bool result;
+
+    if (address < 0x80000000 || address > 0x82FFFFFF) {
+        return FALSE;
+    }
+
+    newLine = "\n";
     if (beginWithNewline == FALSE) {
         newLine = "";
     }
 
-    bool result = JUTException_searchPartialModule(address, &moduleId, &sectionId, &sectionOffset, &nameOffset);
+    result = JUTException_searchPartialModule(address, &moduleId, &sectionId, &sectionOffset, &nameOffset);
     if (result == true) {
         search_name_part((const u8*)nameOffset, namePart, 32);
         fn_80088684(lbl_8053A914, "%s %s:%x section:%d\n", newLine, namePart, sectionOffset, sectionId);
@@ -3274,7 +3277,7 @@ extern "C" u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) 
         char outLine[256];
         u8 success;
 
-        if (result == TRUE) {
+        if (result == true) {
             success = fn_8008C528((const char*)namePart, sectionOffset, sectionId, &outAddr, &outSize, outLine,
                                   sizeof(outLine), TRUE, beginWithNewline);
         } else {
@@ -3290,15 +3293,18 @@ extern "C" u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) 
 
 /* JUTException::showGPRMap */
 extern "C" void fn_8008B214(JUTException* self, OSContext* context) {
+    bool found;
+    int i;
+    u32 address;
+
     if (lbl_8053A914 == 0) {
         return;
     }
 
-    bool found = false;
+    found = false;
     fn_80088710(lbl_8053A914, "-------------------------------- GPRMAP\n");
-    for (int i = 0; i < 31; i++) {
-        u32 address = context->gpr[i];
-
+    for (i = 0; i < 31; i++) {
+        address = context->gpr[i];
         if (address >= 0x80000000 && address <= 0x82FFFFFF) {
             found = true;
             fn_80088684(lbl_8053A914, "R%02d: %08XH", i, address);

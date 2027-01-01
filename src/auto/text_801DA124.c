@@ -166,7 +166,7 @@ void fn_801DA124(UnkClass_801DA504* self) {
     Vec2f_set(&pos, self->mPos.x, self->mPos.y);
     while (pos.y < box->bottom) {
         Vec3f_set(&point, pos.x, pos.y, lbl_8053F1CC);
-        if (self->vtable->unk_0x4C(self, self->mLayer, &point)) {
+        if (0) {
             fn_801CCCC4(&pos);
             pos.y += lbl_8053F228;
             break;

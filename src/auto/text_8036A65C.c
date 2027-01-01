@@ -38,3 +38,32 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitte
         fn_800EC240(manager, (emitter));                             \
         (emitter) = NULL;                                            \
     }
+
+void fn_8036A65C(UnkActor* self) {
+    s32 i;
+
+    DELETE_EMITTER(self->unk_0x350);
+    DELETE_EMITTER(self->unk_0x354);
+    DELETE_EMITTER(self->unk_0x358);
+    DELETE_EMITTER(self->unk_0x398);
+
+    for (i = 0; i < 7; i++) {
+        DELETE_EMITTER(self->unk_0x35C[i]);
+        if (i < 2) {
+            DELETE_EMITTER(self->unk_0x3B4[i]);
+        }
+        if (i < 3) {
+            DELETE_EMITTER(self->unk_0x378[i]);
+        }
+        if (i < 5) {
+            DELETE_EMITTER(self->unk_0x384[i]);
+            DELETE_EMITTER(self->unk_0x3EC[i]);
+            DELETE_EMITTER(self->unk_0x400[i]);
+        }
+        if (i < 6) {
+            DELETE_EMITTER(self->unk_0x3BC[i]);
+            DELETE_EMITTER(self->unk_0x3D4[i]);
+            DELETE_EMITTER(self->unk_0x39C[i]);
+        }
+    }
+}

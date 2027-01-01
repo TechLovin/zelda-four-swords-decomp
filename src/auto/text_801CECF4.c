@@ -141,7 +141,12 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_8053EFE4 * guess * (lbl_8053EFE8 - x * (guess * guess));
+    x = lbl_8053EFE4 * guess * (lbl_8053EFE8 - x * (guess * guess));
+    return x;
+}
+
+static inline f32 lengthSquared(f32 x, f32 y) {
+    return x * x + y * y;
 }
 
 static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
@@ -190,7 +195,7 @@ u8 fn_801CECF4(UnkActor* self, s32 actorId, f32 speed, f32 range) {
             Vec2f velocity;
 
             Vec2f_set(&velocity, target->x - self->mPos.x, target->y - self->mPos.y);
-            if (Vec2f_squared(&velocity) <= lbl_8053EFE0 * lbl_80539D44[0]) {
+            if (Vec2f_isZero(&velocity)) {
                 Vec2f_set(&velocity, lbl_8053EFC4, speed);
             } else {
                 Vec2f_normalize(&velocity);

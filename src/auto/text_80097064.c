@@ -3735,7 +3735,7 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                        
 void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevColorOp */
 void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevAlphaOp */
 void fn_8005EBC4(s32 reg, GXColor color);                                       /* GXSetTevColor */
-void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white, int) {
+extern "C" void fn_800A1938(J2DWindow* self, JUTTexture* texture, JUTColor black, JUTColor white) {
     if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
         fn_8005EF80(0, 0, 0, 4);
         fn_8005EA6C(0, 0xF, 8, 0xA, 0xF);

@@ -91,10 +91,6 @@ static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
-static inline s32 getFrame(s32 direction, s32 index) {
-    return lbl_8049F2B8[direction * 8 + index];
-}
-
 static inline void UnkActor_80142684_updateFrame(UnkActor_80142684* self) {
     s32 direction = 0;
 

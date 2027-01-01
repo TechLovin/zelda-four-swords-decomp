@@ -712,11 +712,37 @@ extern "C" u16 fn_8007C138(const JKRArcName* self) {
 
 /* JKRArchive::isSameName */
 extern "C" bool fn_8007BD84(const JKRArchive* self, JKRArcName* name, u32 nameOffset, u16 nameHash) {
-    if (name->mHash != nameHash) {
+    u16 hash = fn_8007C138(name);
+
+    if (hash != nameHash) {
         return false;
     }
-    return fn_8006D828(self->mStringTable + nameOffset, name->mString) == 0;
+    return fn_8006D828(self->mStringTable + nameOffset, fn_8007C130(name)) == 0;
 }
+
+extern "C" SDIDirEntry* fn_8007BDD0(JKRArchive* self, const char* path, u32 directoryId) {
+    if (path == 0) {
+        return self->mNodes + directoryId;
+    }
+
+    JKRArcName arcName;
+    fn_8007C0EC(&arcName, &path, '/');
+    SDIDirEntry* dirEntry = self->mNodes + directoryId;
+    SDIFileEntry* fileEntry = self->mFiles + dirEntry->firstFileIndex;
+
+    for (s32 i = 0; i < dirEntry->numEntries; i++) {
+        if (fn_8007BD84(self, &arcName, fileEntry->typeFlagsAndNameOffset & 0xFFFFFF, fileEntry->hash)) {
+            if ((fileEntry->typeFlagsAndNameOffset >> 24) & 2) {
+                return fn_8007BDD0(self, path, fileEntry->dataOffset);
+            }
+            break;
+        }
+        fileEntry++;
+    }
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 /* JKRArchive::findResType */

@@ -110,6 +110,9 @@ struct UnkActor {
 };
 
 struct UnkScene {
+    s32 getUnk14() const { return unk_0x14; }
+    s32 getUnk18() const { return unk_0x18; }
+
     /* 0x00 */ u8 unk_0x00[0x14];
     /* 0x14 */ s32 unk_0x14;
     /* 0x18 */ s32 unk_0x18;
@@ -170,10 +173,12 @@ extern "C" void fn_8029AE58(UnkActor* self) {
     s32 warpId = -1;
     s32 flameId = -1;
     s32 doorId = -1;
-    f32 left = self->mBox.x0 + self->mPos.x;
-    f32 top = self->mBox.y0 + self->mPos.y;
-    f32 right = self->mBox.x1 + self->mPos.x;
-    f32 bottom = self->mBox.y1 + self->mPos.y;
+    TBox2 box;
+    box.x0 = self->mBox.x0;
+    box.y0 = self->mBox.y0;
+    box.x1 = self->mBox.x1;
+    box.y1 = self->mBox.y1;
+    box.move(self->mPos);
 
     while (TRUE) {
         warpId = fn_801F78F4(fn_801F856C(), 'WARP', warpId);
@@ -182,8 +187,8 @@ extern "C" void fn_8029AE58(UnkActor* self) {
         }
 
         UnkWarp* warp = (UnkWarp*)fn_801F666C(fn_801F856C(), warpId);
-        if (warp != NULL && fn_802D6A9C()->unk_0x14 == warp->unk_0x244 &&
-            fn_802D6A9C()->unk_0x18 == warp->unk_0x248) {
+        if (warp != NULL && warp->unk_0x244 == fn_802D6A9C()->unk_0x14 &&
+            warp->unk_0x248 == fn_802D6A9C()->unk_0x18) {
             if (warp->mLayer == self->getDestLayer() && self->mLayer == warp->getDestLayer()) {
                 if (self->mWarpCount < 4) {
                     self->mWarpIds[self->mWarpCount] = warpId;
@@ -243,7 +248,7 @@ extern "C" void fn_8029AE58(UnkActor* self) {
         }
 
         UnkWarp* door = (UnkWarp*)fn_801F666C(fn_801F856C(), doorId);
-        if (door != NULL && isInside(door->mPos, left, top, right, bottom)) {
+        if (door != NULL && box.isInside(door->mPos)) {
             if (self->mDoorCount >= 4) {
                 break;
             }

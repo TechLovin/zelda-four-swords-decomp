@@ -57,7 +57,6 @@ void fn_8005EA6C(s32 stage, s32 a, s32 b, s32 c, s32 d);                        
 void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                                    /* GXSetTevAlphaIn */
 void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg);             /* GXSetTevColorOp */
 void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg);             /* GXSetTevAlphaOp */
-void fn_8005EBC4(s32 reg, GXColor color);                                                   /* GXSetTevColor */
 void fn_8005EDE8(s32 stage, s32 rasSel, s32 texSel);                                        /* GXSetTevSwapMode */
 void fn_8005EE30(s32 table, s32 red, s32 green, s32 blue, s32 alpha);                       /* GXSetTevSwapModeTable */
 void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1);                           /* GXSetAlphaCompare */

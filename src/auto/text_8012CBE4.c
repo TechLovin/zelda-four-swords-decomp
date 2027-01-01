@@ -69,17 +69,17 @@ extern void* fn_80021A6C(GlobalObject* object, s16 flag);
 
 // C++ keeps the .bss in this order (C sorts it by first use).
 #pragma cplusplus on
-Vec3f lbl_804BD790[4]; // positions set up by fn_8012C334
-u8 lbl_804BD7C0[0x30];
-DestructorChain lbl_804BD7F0;
-DestructorChain lbl_804BD7FC;
-DestructorChain lbl_804BD808;
-DestructorChain lbl_804BD814;
-DestructorChain lbl_804BD820;
-DestructorChain lbl_804BD82C;
-DestructorChain lbl_804BD838;
-DestructorChain lbl_804BD844;
-DestructorChain lbl_804BD850;
+static Vec3f lbl_804BD790[4]; // positions set up by fn_8012C334
+static u8 lbl_804BD7C0[0x30];
+static DestructorChain lbl_804BD7F0;
+static DestructorChain lbl_804BD7FC;
+static DestructorChain lbl_804BD808;
+static DestructorChain lbl_804BD814;
+static DestructorChain lbl_804BD820;
+static DestructorChain lbl_804BD82C;
+static DestructorChain lbl_804BD838;
+static DestructorChain lbl_804BD844;
+static DestructorChain lbl_804BD850;
 #pragma cplusplus reset
 
 extern GlobalObject lbl_804B21AC;

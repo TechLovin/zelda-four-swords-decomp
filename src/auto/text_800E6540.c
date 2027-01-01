@@ -4439,7 +4439,7 @@ void fn_800F3398(JPAResourceLoader* self, const JPAResourceFileHeader* __restric
     num = data->mResNum;
     for (i = 0; i < num; i++) {
         const JPAResourceHeader* header = (const JPAResourceHeader*)((const u8*)data + offset);
-        JPAResource* __restrict resource = (JPAResource*)fn_8008440C(sizeof(JPAResource), heap, 0);
+        JPAResource* resource = (JPAResource*)fn_8008440C(sizeof(JPAResource), heap, 0);
         s32 fieldIdx;
         s32 keyIdx;
         s32 j;

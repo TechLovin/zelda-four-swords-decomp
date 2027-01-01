@@ -61,12 +61,8 @@ struct J3DModelData {
 };
 
 extern "C" {
-extern void* lbl_8049AA18[]; /* J3DMaterialAnm vtable */
-extern void* lbl_8049A8B8[]; /* J3DModel vtable */
-extern J3DSys lbl_80536C50;  /* j3dSys */
+extern J3DSys lbl_80536C50; /* j3dSys */
 
-void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
-void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);                   /* operator new */
 void fn_800BB5EC(J3DSys* self, s32 error);                                   /* J3DSys::ErrorReport */
 J3DVertexBuffer* fn_800BB6E0(J3DVertexBuffer* self);                         /* J3DVertexBuffer::J3DVertexBuffer */
 void fn_800C2710(J3DModel* self);                                            /* J3DModel::initialize */

@@ -89,7 +89,7 @@ extern "C" void fn_8021835C(UnkActor* self) {
         fn_801CE010(self, &pos);
 
         Vec3f left(pos);
-        Vec3f right(left);
+        Vec3f right(pos);
 
         if (self->mRight - self->mLeft > lbl_8053FC40) {
             left.addX(self->mLeft);

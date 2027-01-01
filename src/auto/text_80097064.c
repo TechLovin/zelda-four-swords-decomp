@@ -1974,6 +1974,19 @@ struct J2DPrint {
     /* 0x5A */ u8 unk_0x5A;
 };
 
+extern "C" {
+void fn_8005B93C(u8 numTexGens);                                                            /* GXSetNumTexGens */
+void fn_8005B6BC(s32 coord, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx);         /* GXSetTexCoordGen2 */
+void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 height, int hBinding, int vBinding, f32 x, f32 y,
+                 u8 alpha);                                                                 /* J2DPrint::printReturn */
+}
+
+/* J2DPrint::setFontSize */
+static inline void J2DPrint_setFontSize(J2DPrint* self, f32 sizeX, f32 sizeY) {
+    self->mFontSizeX = sizeX > 0.0f ? sizeX : 0.0f;
+    self->mFontSizeY = sizeY > 0.0f ? sizeY : 0.0f;
+}
+
 /* J2DPrint::private_initiate */
 extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
                             JUTColor black, JUTColor white, bool useFontLeading);

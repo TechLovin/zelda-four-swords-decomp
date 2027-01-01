@@ -129,6 +129,47 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
+static inline void drawSprite(UnkActor_802D1DB4* self, s32 index, UnkDrawParams* params, s32 arg6) {
+    fn_801F02BC(self, lbl_8046E100, index, lbl_80540ECC, lbl_80540ECC, params, arg6, 0, 1);
+}
+
 static inline void drawShadow(s32 layer, Vec3f* pos, GXColor color, f32 size) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, layer, pos, color, size);
+}
+
+void fn_802D1DB4(UnkActor_802D1DB4* self) {
+    s32 arg6 = 7;
+    UnkDrawParams params;
+    s32 layer;
+    s32 index;
+
+    UnkDrawParams_init(&params);
+    params.mPaletteMap.unk_0x10.rgba.a = self->mAlpha;
+    if (self->unk_0x0C4) {
+        params.unk_0x20 = 0;
+        arg6 = -1;
+        params.unk_0x1D = fn_8023CB24(self->unk_0x0C8) + 1;
+        params.unk_0x1C = fn_8023CA88(self->unk_0x0C8);
+    }
+
+    layer = self->mLayer;
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
+        index = self->unk_0x234;
+        index += self->unk_0x238;
+        fn_801F02BC(self, lbl_8046E100, index + 0x1BB, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
+    } else {
+        index = self->unk_0x234;
+        index += self->unk_0x238;
+        fn_801F02BC(self, lbl_8046E100, index + 0x21, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
+    }
+
+    if (self->unk_0x234 == 1) {
+        GXColor color;
+
+        color.r = 0;
+        color.g = 0;
+        color.b = 0;
+        color.a = 0x80;
+        drawShadow(self->mLayer, &self->mPos, color, lbl_80540EE0);
+    }
 }

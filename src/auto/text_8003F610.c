@@ -864,6 +864,56 @@ extern volatile u32 NextCommandNumber_8053A4E4;
 extern BOOL fn_80047A94(u32 offset, DVDLowCallback callback); // DVDLowSeek
 extern void fn_8004766C(void* addr, u32 length, u32 offset, DVDLowCallback callback); // Read
 extern void __DVDLowSetWAType(u32 type, u32 location);
+
+typedef struct DVDBuffer {
+    /* 0x0 */ void* addr;
+    /* 0x4 */ u32 length;
+    /* 0x8 */ u32 offset;
+} DVDBuffer; // size 0xC
+
+extern OSAlarm lbl_804B5850;         // AlarmForWA
+extern DVDBuffer lbl_804B58C8;       // Prev
+extern DVDBuffer lbl_804B58D4;       // Curr
+extern volatile s64 lbl_8053A4D0;    // LastReadFinished
+extern BOOL lbl_80539C30;            // FirstRead
+extern DVDDiskID* fn_8004AE90(void); // DVDGetCurrentDiskID
+extern void fn_80047578(void);       // AlarmHandler
+extern void fn_8004777C(void* addr, u32 length, u32 offset, DVDLowCallback callback); // SeekTwiceBeforeRead
+
+static inline BOOL AudioBufferOn(void) {
+    return fn_8004AE90()->streaming ? TRUE : FALSE;
+}
+
+/* Whether the drive has the block of cur in its cache after reading prev */
+static inline BOOL HitCache(DVDBuffer* cur, DVDBuffer* prev) {
+    u32 blockNumOfPrevEnd = (prev->offset + prev->length - 1) >> 15;
+    u32 blockNumOfCurStart = cur->offset >> 15;
+    u32 cacheBlocks = AudioBufferOn() ? 5 : 15;
+
+    if (blockNumOfCurStart > blockNumOfPrevEnd - 2 || blockNumOfCurStart < blockNumOfPrevEnd + cacheBlocks + 3) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static inline void DoJustRead(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
+    CommandList_804B5810[0].cmd = -1;
+    NextCommandNumber_8053A4E4 = 0;
+    fn_8004766C(addr, length, offset, callback);
+}
+
+static inline void WaitBeforeRead(void* addr, u32 length, u32 offset, DVDLowCallback callback, s64 timeout) {
+    CommandList_804B5810[0].cmd = 1;
+    CommandList_804B5810[0].addr = addr;
+    CommandList_804B5810[0].length = length;
+    CommandList_804B5810[0].offset = offset;
+    CommandList_804B5810[0].callback = callback;
+    CommandList_804B5810[1].cmd = -1;
+    NextCommandNumber_8053A4E4 = 0;
+    OSCreateAlarm(&lbl_804B5850);
+    OSSetAlarm(&lbl_804B5850, timeout, (void (*)(OSAlarm*, OSContext*))fn_80047578);
+}
+
 extern void OSInitAlarm(void);
 extern void OSClearContext(OSContext* context);
 extern void OSSetCurrentContext(OSContext* context);

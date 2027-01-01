@@ -150,7 +150,7 @@ inline void UnkActor_80207830::pickRandomBits() {
         s32 value = values[fn_801CD664(remaining)];
 
         unk_0x2A9 |= 1 << value;
-        if (remaining > 0 && removeValue(values, remaining, value)) {
+        if (removeValue(values, remaining, value)) {
             remaining--;
         }
     }
@@ -192,7 +192,7 @@ static inline void pickRandomBits(void* arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80207830(UnkActor_80207830* self, u16 index, s32 arg2, s32 arg3, Vec3f pos, s32 arg5) {
+extern "C" void fn_80207830(UnkActor_80207830* __restrict self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
     if (self->unk_0x2B0[index].unk_0x4 == 0) {
         f32 z;
         f32 y;
@@ -201,9 +201,9 @@ extern "C" void fn_80207830(UnkActor_80207830* self, u16 index, s32 arg2, s32 ar
         u8 isFirst;
         s32 i;
 
-        x = pos.x;
-        y = pos.y;
-        z = pos.z;
+        x = pos->x;
+        y = pos->y;
+        z = pos->z;
         self->unk_0x2B0[index].unk_0x4 = TRUE;
         self->unk_0x2B0[index].unk_0x8 = arg2;
         self->unk_0x2B0[index].unk_0xC = arg3;
@@ -227,7 +227,7 @@ extern "C" void fn_80207830(UnkActor_80207830* self, u16 index, s32 arg2, s32 ar
         if (isFirst) {
             self->unk_0x2AA = lbl_8053F8C8[fn_80138A30(lbl_8053AAF8) - 1];
         } else if (isLast && self->unk_0x2AA != 0) {
-            self->pickRandomBits();
+            pickRandomBits(self);
         }
     }
 }

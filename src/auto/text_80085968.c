@@ -2143,6 +2143,18 @@ void* dtor_80088628(void** self, s16 shouldDelete) {
 
 void fn_80088A10(JUTConsole* self, const char* format, va_list args);
 
+/* JUTConsole::nextIndex */
+static inline s32 nextIndex(const JUTConsole* self, s32 index) {
+    return ++index >= (s32)self->mMaxLines ? 0 : index;
+}
+
+/* JUTConsole::diffIndex */
+static inline s32 diffIndex(const JUTConsole* self, s32 from, s32 to) {
+    s32 diff = to - from;
+
+    return diff >= 0 ? diff : diff + self->mMaxLines;
+}
+
 /* JUTConsole::print_f */
 void fn_80088684(JUTConsole* self, const char* format, ...) {
     va_list args;
@@ -2158,13 +2170,6 @@ void fn_80088A10(JUTConsole* self, const char* format, va_list args) {
 
     fn_8006B4E8(buffer, sizeof(buffer), format, args);
     fn_80088710(self, buffer);
-}
-
-/* JUTConsole::diffIndex */
-static inline s32 diffIndex(const JUTConsole* self, s32 from, s32 to) {
-    s32 diff = to - from;
-
-    return diff >= 0 ? diff : diff + self->mMaxLines;
 }
 
 /* JUTConsole::scroll */

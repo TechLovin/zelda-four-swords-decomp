@@ -120,7 +120,8 @@ static inline u16 convertPalettes(const u8* src, s32 offset, u8* dst, u32 size) 
                 color = 0;
             }
         }
-        writeColor(&dst[i], color);
+        dst[i] = color >> 8;
+        dst[i + 1] = color;
     }
     return firstColor;
 }
@@ -188,7 +189,7 @@ extern "C" void fn_802F9DA8(UnkStruct_802F9DA8* self, u8* src, s32 offset, s32 i
     }
 
     u8* data = expandData(self, src);
-    self->mFirstColors[index] = convertPalettes(offset + data, self->mPalettes[index] + dstOffset, end);
+    self->mFirstColors[index] = convertPalettes(data, offset, self->mPalettes[index] + dstOffset, end);
 
     /* colors 8 to 10 of palette 13 */
     u8* palettes = self->mPalettes[index];

@@ -24,15 +24,30 @@ typedef struct UnkScene {
     /* 0xDC */ UnkBox unk_0xDC; /* layers 8 and up */
 } UnkScene;
 
-typedef struct UnkActor UnkActor;
+/* The original is C++: this is a virtual call, which C function pointers don't reproduce. */
+#pragma cplusplus on
 
-typedef struct UnkActorVtable {
-    /* 0x00 */ u8 unk_0x00[0x4C];
-    /* 0x4C */ u8 (*unk_0x4C)(UnkActor* self, s32 layer, const Vec3f* pos); /* is the position blocked? */
-} UnkActorVtable;
+class UnkActor {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x4C */ virtual u8 unkVirtual_0x4C(s32 layer, const Vec3f* pos); /* is the position blocked? */
 
-struct UnkActor {
-    /* 0x00 */ UnkActorVtable* vtable;
     /* 0x04 */ s32 mLayer;
     /* 0x08 */ u8 unk_0x08[0xC - 0x8];
     /* 0x0C */ Vec3f mPos;
@@ -40,12 +55,14 @@ struct UnkActor {
     /* 0x80 */ UnkBox unk_0x80;
 };
 
+extern "C" {
 extern const f32 lbl_8053EFC4; // 0.0f
 extern const f32 lbl_8053EFDC; // 8.0f
 extern const f32 lbl_8053EFE4; // 0.5f
 extern const f32 lbl_8053EFF8; // 0.125f
 
 UnkScene* fn_802D6A9C(void);
+}
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
     *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;

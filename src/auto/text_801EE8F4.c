@@ -8,11 +8,7 @@
 /* types and helpers as in text_801EE558.c */
 #pragma cplusplus on
 extern "C" {
-extern f32 lbl_80539D44[];     /* __float_epsilon */
-extern const f32 lbl_8053F740; /* 0.0f */
-extern const f32 lbl_8053F748; /* 32.0f */
-extern const f32 lbl_8053F74C; /* 0.5f */
-extern const f32 lbl_8053F750; /* 3.0f */
+extern f32 lbl_80539D44[]; /* __float_epsilon */
 
 u8 fn_8022D534(s32 player);
 u8 fn_8022DCD8(s32 player);

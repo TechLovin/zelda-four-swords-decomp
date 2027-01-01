@@ -1677,6 +1677,7 @@ void fn_80097128(void) {
 }
 
 #pragma cplusplus on
+#pragma auto_inline off /* called, not inlined, by J2DScreen::createPane */
 extern "C" J2DPicture* fn_8009712C(J2DPicture* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive) {
     fn_800948E0(self);
     *(void**)self = lbl_80499628;
@@ -2286,31 +2287,15 @@ extern "C" void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTextu
     bool bindBottom;
 
     if (!rotate90) {
-        if (mirror & 2) {
-            bindLeft = (binding & 4) != 0;
-        } else {
-            bindLeft = (binding & 8) != 0;
-        }
-        if (mirror & 2) {
-            bindRight = (binding & 8) != 0;
-        } else {
-            bindRight = (binding & 4) != 0;
-        }
-        bindTop = (mirror & 1) ? (binding & 1) != 0 : (binding & 2) != 0;
-        bindBottom = (mirror & 1) ? (binding & 2) != 0 : (binding & 1) != 0;
+        bindLeft = (mirror & 2) ? bool(binding & 4) : bool(binding & 8);
+        bindRight = (mirror & 2) ? bool(binding & 8) : bool(binding & 4);
+        bindTop = (mirror & 1) ? bool(binding & 1) : bool(binding & 2);
+        bindBottom = (mirror & 1) ? bool(binding & 2) : bool(binding & 1);
     } else {
-        if (mirror & 2) {
-            bindLeft = (binding & 1) != 0;
-        } else {
-            bindLeft = (binding & 2) != 0;
-        }
-        if (mirror & 2) {
-            bindRight = (binding & 2) != 0;
-        } else {
-            bindRight = (binding & 1) != 0;
-        }
-        bindTop = (mirror & 1) ? (binding & 8) != 0 : (binding & 4) != 0;
-        bindBottom = (mirror & 1) ? (binding & 4) != 0 : (binding & 8) != 0;
+        bindLeft = (mirror & 2) ? bool(binding & 1) : bool(binding & 2);
+        bindRight = (mirror & 2) ? bool(binding & 2) : bool(binding & 1);
+        bindTop = (mirror & 1) ? bool(binding & 8) : bool(binding & 4);
+        bindBottom = (mirror & 1) ? bool(binding & 4) : bool(binding & 8);
     }
 
     f32 width = !rotate90 ? self->mBounds.getWidth() : self->mBounds.getHeight();
@@ -4274,13 +4259,18 @@ extern "C" void fn_800A0EF0(J2DWindow* self, const TBox2& box) {
             }
             fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
             fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
-            GXPosition3f32(box.i.x, box.i.y, 0.0f);
+            f32 x0 = box.i.x;
+            f32 y0 = box.i.y;
+            f32 z = 0.0f;
+            f32 x1 = box.f.x;
+            f32 y1 = box.f.y;
+            GXPosition3f32(x0, y0, z);
             GXColor1u32(color0);
-            GXPosition3f32(box.f.x, box.i.y, 0.0f);
+            GXPosition3f32(x1, y0, z);
             GXColor1u32(color1);
-            GXPosition3f32(box.f.x, box.f.y, 0.0f);
+            GXPosition3f32(x1, y1, z);
             GXColor1u32(color3);
-            GXPosition3f32(box.i.x, box.f.y, 0.0f);
+            GXPosition3f32(x0, y1, z);
             GXColor1u32(color2);
             fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
         } else {
@@ -4363,6 +4353,54 @@ extern "C" void fn_800A13AC(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
     GXTexCoord2s16(s3, t3);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A15D8(J2DWindow* self, f32 x, f32 y, f32 width, f32 height) {
+    f32 x1 = x + width;
+    f32 y1 = y + height;
+    f32 repeatS = width / self->mContentsTexture->getWidth();
+    f32 repeatT = height / self->mContentsTexture->getHeight();
+    f32 s0 = -(repeatS - 1.0f) * 0.5f;
+    f32 t0 = -(repeatT - 1.0f) * 0.5f;
+    f32 s1 = s0 + repeatS;
+    f32 t1 = t0 + repeatT;
+
+    JUTColor color0;
+    JUTColor color1;
+    JUTColor color2;
+    JUTColor color3;
+    color0 = self->mContentsColor[0];
+    color1 = self->mContentsColor[1];
+    color2 = self->mContentsColor[2];
+    color3 = self->mContentsColor[3];
+    if (self->mColorAlpha != 0xFF) {
+        color0.a = color0.a * self->mColorAlpha / 0xFF;
+        color1.a = color1.a * self->mColorAlpha / 0xFF;
+        color2.a = color2.a * self->mColorAlpha / 0xFF;
+        color3.a = color3.a * self->mColorAlpha / 0xFF;
+    }
+
+    fn_80092984(self->mContentsTexture, 0);
+    fn_800A1938(self, self->mContentsTexture, JUTColor(0), JUTColor(0xFFFFFFFF));
+    fn_8005ADB4(0, 13, 1, 4, 0);  /* GX_VA_TEX0, GX_TEX_ST, GX_F32 */
+    fn_8005ADB4(0, 9, 1, 4, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+    fn_8005C24C(0x80, 0, 4);      /* GX_QUADS */
+    GXPosition3f32(x, y, 0.0f);
+    GXColor1u32(color0);
+    GXTexCoord2f32(s0, t0);
+    GXPosition3f32(x1, y, 0.0f);
+    GXColor1u32(color1);
+    GXTexCoord2f32(s1, t0);
+    GXPosition3f32(x1, y1, 0.0f);
+    GXColor1u32(color3);
+    GXTexCoord2f32(s1, t1);
+    GXPosition3f32(x, y1, 0.0f);
+    GXColor1u32(color2);
+    GXTexCoord2f32(s0, t1);
+    fn_8005ADB4(0, 13, 1, 2, 15); /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
+    fn_8005ADB4(0, 9, 1, 3, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+}
+#pragma cplusplus reset
 
 void fn_8005EA6C(s32 stage, s32 a, s32 b, s32 c, s32 d);                        /* GXSetTevColorIn */
 void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                        /* GXSetTevAlphaIn */

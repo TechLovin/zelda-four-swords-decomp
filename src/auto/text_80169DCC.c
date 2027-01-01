@@ -134,11 +134,20 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= 0.0f) {
+    if (x <= lbl_8053D8A8) {
         return x;
     }
     guess = __frsqrte(x);
-    return 0.5f * guess * (3.0f - x * (guess * guess));
+    return lbl_8053D8DC * guess * (lbl_8053D8E0 - x * (guess * guess));
+}
+
+static inline f32 Vec2f_squared(const Vec2f* self) {
+    return self->x * self->x + self->y * self->y;
+}
+
+static inline void Vec2f_scale(Vec2f* self, f32 scale) {
+    self->x *= scale;
+    self->y *= scale;
 }
 
 static inline void Vec2f_normalize(Vec2f* self) {
@@ -195,8 +204,8 @@ void fn_80169DCC(UnkActor* self) {
     fn_8016890C(self, &self->mPos, self->mLayer, &self->unk_0x370);
 
     angle = lbl_804A0718[self->mDirection];
-    Vec2f_set(&dir, lbl_8053D904 * TSinCosTable_sinShort(lbl_8052EBC0, angle),
-              lbl_8053D904 * TSinCosTable_cosShort(lbl_8052EBC0, angle));
+    Vec2f_set(&dir, 1000.0f * TSinCosTable_sinShort(lbl_8052EBC0, angle),
+              1000.0f * TSinCosTable_cosShort(lbl_8052EBC0, angle));
     Vec2f_normalize(&dir);
     if (self->unk_0x25C != 0) {
         self->mVelocity.x = lbl_8053D8E4 * dir.x;

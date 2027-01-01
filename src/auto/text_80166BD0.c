@@ -118,8 +118,8 @@ static inline void Mtx_setRotationScale(Mtx mtx, f32 x, f32 y, f32 z, f32 scale)
     cosX = cosf(x);
     cosY = cosf(y);
     cosZ = cosf(z);
-    sinXsinY = sinX * sinY;
     cosXcosZ = cosX * cosZ;
+    sinXsinY = sinX * sinY;
     cosXsinZ = cosX * sinZ;
 
     mtx[0][0] = scale * (cosY * cosZ);
@@ -166,4 +166,28 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80166BD0(UnkActor_80166BD0* self) {
+    if (self->mState == 3) {
+        UnkDrawParams params;
+        Mtx mtx;
+        s32 index;
+        f32 rotationY;
+        f32 scale;
+
+        UnkDrawParams_init(&params);
+        Mtx_setTranslation(mtx, lbl_8053D7F8, lbl_8053D7F8, lbl_8053D7F8);
+        rotationY = self->mRotationY;
+        scale = self->mScale;
+        Mtx_setRotationScale(mtx, lbl_8053D7F8, rotationY, lbl_8053D7F8, scale);
+        params.mMtx = &mtx;
+        index = self->mFrame + 0x9D;
+        if (self->mLayer < 8) {
+            void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80466320);
+            fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_8053D7FC, lbl_8053D7FC, &params);
+        }
+    } else {
+        fn_801F06F0(self, lbl_80466320, self->mFrame + 0x9D, lbl_8053D7FC, lbl_8053D7FC, 0, 0);
+    }
 }

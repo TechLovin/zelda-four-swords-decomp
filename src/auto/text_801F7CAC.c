@@ -58,8 +58,8 @@ void fn_801F7CAC(UnkActorManager* self);
 
 struct UnkActorManager {
     void updatePlayerActorIds() {
-        s32 i;
         s32 id;
+        s32 i;
 
         for (i = 0; i < 4; i++) {
             fn_802D39B8(fn_802D6A9C(), i, -1);

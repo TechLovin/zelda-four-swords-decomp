@@ -172,6 +172,7 @@ static inline void startPort(UnkStruct_804DB798* self, OSThread* thread, u8* sta
 
 #pragma cplusplus on
 extern "C" void fn_803007D0(void) {
+    UnkStruct_804DB798* port;
     s32 i;
 
     lbl_8053ACC4 = fn_8004AE90();
@@ -184,14 +185,13 @@ extern "C" void fn_803007D0(void) {
     lbl_8053ACBC->unk_0xC8 = lbl_8053ACC8;
     setGameCode(lbl_8053ACBC, lbl_8053ACC4);
 
+    port = lbl_804DB798;
     for (i = 0; i < 4; i++) {
-        u8* stackEnd = lbl_804D7798[0] + (i * 0x1000 + 0x1000); // the stack grows down from its end
-        OSThread* thread = &lbl_804D6B38[i];
-        UnkStruct_804DB798* port = &lbl_804DB798[i];
-
         initPort(port, i, lbl_8053ACBC, lbl_8053ACC0);
-        fn_8004581C(thread, fn_80300E1C, port, stackEnd, 0x1000, 8, 0);
-        fn_80045D44(thread);
+        // the stack grows down from its end
+        fn_8004581C(&lbl_804D6B38[i], fn_80300E1C, port, lbl_804D7798[0] + (i * 0x1000 + 0x1000), 0x1000, 8, 0);
+        fn_80045D44(&lbl_804D6B38[i]);
+        port++;
     }
 }
 #pragma cplusplus reset

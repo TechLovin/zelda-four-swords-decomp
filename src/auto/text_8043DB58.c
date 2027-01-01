@@ -154,6 +154,22 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 extern UnkClass_8053AED0* lbl_8053AED0; /* global instance */
 extern void* lbl_8053AEF0;
 
+void fn_8009D340(struct J2DPane* self, f32 x, f32 y, const void* grafContext); /* J2DScreen::draw */
+void fn_8041F720(void* self);
+void fn_80425F6C(void* self);
+void fn_8043A638(UnkClass_8053AED0* self);
+void fn_8043ACE4(UnkClass_8053AED0* self);
+void fn_8043BB84(UnkClass_8053AED0* self);
+void fn_804435E4(void* self);
+void fn_80445CDC(void* self);
+void fn_80446D68(void* self);
+void fn_80447958(void* self);
+void fn_804482EC(void* self);
+void fn_80449070(void* self);
+void fn_8044A024(void* self);
+void fn_8044AF90(void* self);
+void fn_8044C14C(void* self);
+void fn_804556A4(void* self);
 void fn_8030C5F0(void* self, const Vec3f* pos, u8 arg2, u8 arg3, Vec3f* out);
 void fn_8041FC2C(void* self);
 void fn_804263A8(void* self);

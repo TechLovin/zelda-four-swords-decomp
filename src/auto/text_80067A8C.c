@@ -1248,15 +1248,131 @@ typedef struct __mem_pool_obj {
 #define max_fix_size 0x44
 /* the word before the client's memory: its FixBlock, or a Block with bit 0 set */
 #define Block_tag(ptr) (*(u32*)((char*)(ptr) - 4))
-#define Block_size(ptr) (*(u32*)((char*)(ptr) - 8) & ~7)
+
+#define Block_size(ths) ((ths)->size_ & ~7)
+#define Block_start(ths) (*(SubBlock**)((char*)(ths) + Block_size(ths) - sizeof(u32)))
+
+#define SubBlock_from_pointer(ptr) ((SubBlock*)((char*)(ptr) - 8))
+#define SubBlock_size(ths) ((ths)->size_ & ~7)
+#define SubBlock_block(ths) ((Block*)((u32)(ths)->block_ & ~1))
+#define SubBlock_is_free(ths) (!((ths)->size_ & 2))
 
 extern __mem_pool_obj lbl_804B9488; /* get_malloc_pool's protopool */
 extern u8 lbl_8053A730;             /* get_malloc_pool's init */
 
 void* memset(void* dst, int val, u32 n);
+void fn_80067AF4(void* ptr);                                 /* __sys_free */
 void fn_80067DA8(__mem_pool_obj* pool, void* ptr);           /* __pool_free */
 void fn_80067E00(__mem_pool_obj* pool, void* ptr, u32 size); /* deallocate_from_fixed_pools */
 void fn_80067F58(__mem_pool_obj* pool, void* ptr);           /* deallocate_from_var_pools */
+
+static inline void SubBlock_set_free(SubBlock* ths) {
+    u32 this_size = SubBlock_size(ths);
+
+    ths->size_ &= ~2;
+    *(u32*)((char*)ths + this_size) &= ~4;
+    *(u32*)((char*)ths + this_size - sizeof(u32)) = this_size;
+}
+
+/* a free SubBlock has its size in its last word too */
+#define SubBlock_set_size(ths, sz)                                                                                     \
+    (ths)->size_ &= 7;                                                                                                 \
+    (ths)->size_ |= (sz) & ~7;                                                                                         \
+    if (SubBlock_is_free(ths)) {                                                                                       \
+        *(u32*)((char*)(ths) + (sz) - sizeof(u32)) = (sz);                                                             \
+    }
+
+static inline SubBlock* SubBlock_merge_prev(SubBlock* ths, SubBlock** start) {
+    u32 prevsz;
+    SubBlock* p;
+
+    if (!(ths->size_ & 4)) {
+        prevsz = *(u32*)((char*)ths - sizeof(u32));
+        if (prevsz & 2) {
+            return ths;
+        }
+        p = (SubBlock*)((char*)ths - prevsz);
+        SubBlock_set_size(p, prevsz + SubBlock_size(ths));
+        if (*start == ths) {
+            *start = (*start)->next_;
+        }
+        ths->next_->prev_ = ths->prev_;
+        ths->next_->prev_->next_ = ths->next_;
+        return p;
+    }
+    return ths;
+}
+
+static inline void SubBlock_merge_next(SubBlock* ths, SubBlock** start) {
+    SubBlock* next = (SubBlock*)((char*)ths + SubBlock_size(ths));
+    u32 this_size;
+
+    if (SubBlock_is_free(next)) {
+        this_size = SubBlock_size(ths) + SubBlock_size(next);
+        SubBlock_set_size(ths, this_size);
+        if (SubBlock_is_free(ths)) {
+            *(u32*)((char*)ths + this_size) &= ~4;
+        } else {
+            *(u32*)((char*)ths + this_size) |= 4;
+        }
+        if (*start == next) {
+            *start = (*start)->next_;
+        }
+        if (*start == next) {
+            *start = NULL;
+        }
+        next->next_->prev_ = next->prev_;
+        next->prev_->next_ = next->next_;
+    }
+}
+
+static inline void Block_link(Block* ths, SubBlock* sb) {
+    SubBlock** st;
+
+    SubBlock_set_free(sb);
+    st = &Block_start(ths);
+    if (*st != NULL) {
+        sb->prev_ = (*st)->prev_;
+        sb->prev_->next_ = sb;
+        sb->next_ = *st;
+        (*st)->prev_ = sb;
+        *st = sb;
+        *st = SubBlock_merge_prev(*st, st);
+        SubBlock_merge_next(*st, st);
+    } else {
+        *st = sb;
+        sb->prev_ = sb;
+        sb->next_ = sb;
+    }
+    if (ths->max_size_ < SubBlock_size(*st)) {
+        ths->max_size_ = SubBlock_size(*st);
+    }
+}
+
+/* one free SubBlock fills the whole Block */
+static inline int Block_empty(Block* ths) {
+    SubBlock* sb = (SubBlock*)((char*)ths + sizeof(Block));
+
+    return SubBlock_is_free(sb) && SubBlock_size(sb) == Block_size(ths) - sizeof(Block) - 8;
+}
+
+static inline Block* __unlink(__mem_pool_obj* pool, Block* b) {
+    Block* result = b->next_;
+
+    if (result == b) {
+        result = NULL;
+    }
+    if (pool->start_ == b) {
+        pool->start_ = result;
+    }
+    if (result != NULL) {
+        result->prev_ = b->prev_;
+        result->prev_->next_ = result;
+    }
+    b->next_ = NULL;
+    b->prev_ = NULL;
+    return result;
+}
 
 static inline __mem_pool_obj* get_malloc_pool(void) {
     if (!lbl_8053A730) {
@@ -1272,7 +1388,7 @@ static inline u32 __msize_inline(void* ptr) {
     if ((Block_tag(ptr) & 1) == 0) {
         size = ((FixBlock*)Block_tag(ptr))->client_size_;
     } else {
-        size = Block_size(ptr) - 8;
+        size = SubBlock_size(SubBlock_from_pointer(ptr)) - 8;
     }
     return size;
 }
@@ -4009,6 +4125,35 @@ BOOL fn_80070D54(u32* mail) {
     DBGEXIDeselect();
     return !total;
 }
+
+#pragma use_lmw_stmw on
+BOOL fn_80070E00(void* buffer, s32 bytecounter, u32 write) {
+    u8* p = buffer;
+    u32 data;
+    s32 i;
+
+    if (write) {
+        data = 0;
+        for (i = 0; i < bytecounter; i++) {
+            data |= p[i] << ((3 - i) << 3);
+        }
+        __EXIRegs[14] = data;
+    }
+
+    __EXIRegs[13] = 1 | (write << 2) | ((bytecounter - 1) << 4);
+    while (__EXIRegs[13] & 1) {
+    }
+
+    if (!write) {
+        data = __EXIRegs[14];
+        for (i = 0; i < bytecounter; i++) {
+            *p++ = data >> ((3 - i) << 3);
+        }
+    }
+
+    return TRUE;
+}
+#pragma use_lmw_stmw reset
 
 void fn_80071098(GDLObj* dl, void* start, u32 length) {
     dl->start = start;

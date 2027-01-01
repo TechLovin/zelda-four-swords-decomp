@@ -106,18 +106,6 @@ extern void* lbl_8053AF80;
 
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 
-static inline int countRowFlags(UnkStruct_80405B10* self) {
-    int count = 0;
-    int i;
-
-    for (i = 0; i < 4; i++) {
-        if (self->unk_0x38C & (1 << (self->unk_0x340 * 4 + i))) {
-            count++;
-        }
-    }
-    return count;
-}
-
 static inline void resetChildren(UnkStruct_80405B10* self) {
     if (self->unk_0x65E == 1) {
         self->unk_0x120->unk_0x22 = 0;

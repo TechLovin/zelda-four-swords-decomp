@@ -1964,6 +1964,120 @@ JFWDisplay* fn_800E4DAC(const GXRenderModeObj* mode, void* heap, s32 bufferNum, 
     return lbl_8053AA48;
 }
 
+#define JFWDISPLAY_COPY_HELPERS
+void fn_8004CF18(void);                                          /* VIFlush */
+void fn_8005BE5C(void);                                          /* GXPixModeSync */
+void fn_8005C508(u16 left, u16 top, u16 wd, u16 ht);             /* GXSetDispCopySrc */
+void fn_8005C600(u16 width, u16 height);                         /* GXSetDispCopyDst */
+void fn_8005C788(u32 clamp);                                     /* GXSetCopyClamp */
+u16 fn_8005C7E0(u16 efbHeight, f32 yScale);                      /* GXGetNumXfbLines */
+f32 fn_8005C870(u16 efbHeight, u16 xfbHeight);                   /* GXGetYScaleFactor */
+u32 fn_8005CAA8(f32 vscale);                                     /* GXSetDispCopyYScale */
+void fn_8005CB74(GXColor color, u32 z);                          /* GXSetCopyClear */
+void fn_8005CBEC(u8 aa, const u8 samplePattern[12][2], u8 vf, const u8 vfilter[7]); /* GXSetCopyFilter */
+void fn_8005CDF4(s32 gamma);                                     /* GXSetDispCopyGamma */
+void fn_8005CE08(void* dest, u8 clear);                          /* GXCopyDisp */
+void fn_8005F50C(u8 updateEnable);                               /* GXSetAlphaUpdate */
+void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable); /* GXSetZMode */
+
+static inline u16 getXfbHeight(const JUTVideo* video) {
+    return video->mRenderMode->xfbHeight;
+}
+
+static inline u8 isAntiAliasing(const JUTVideo* video) {
+    return video->mRenderMode->aa;
+}
+
+static inline u8 (*getSamplePattern(const JUTVideo* video))[2] {
+    return video->mRenderMode->sample_pattern;
+}
+
+static inline u8* getVFilter(const JUTVideo* video) {
+    return video->mRenderMode->vfilter;
+}
+
+static inline s32 JUTXfb_getBufferNum(const JUTXfb* self) {
+    return self->mBufferNum;
+}
+
+static inline void* JUTXfb_getXfb(const JUTXfb* self, s32 index) {
+    return self->mBuffer[index];
+}
+
+static inline s16 JUTXfb_getDrawingXfbIndex(const JUTXfb* self) {
+    return self->mDrawingXfbIndex;
+}
+
+static inline void* JUTXfb_getDrawingXfb(const JUTXfb* self) {
+    if (self->mDrawingXfbIndex >= 0) {
+        return self->mBuffer[self->mDrawingXfbIndex];
+    }
+    return NULL;
+}
+
+static inline void JUTXfb_setDrawnXfbIndex(JUTXfb* self, s16 index) {
+    self->mDrawnXfbIndex = index;
+}
+
+static inline void JUTProcBar_cpuStart(JUTProcBar* self) {
+    JUTProcBarTime_start(&self->mCpu, 255, 129, 30);
+}
+
+static inline void JFWDisplay_prepareCopyDisp(JFWDisplay* self) {
+    u16 height = getEfbHeight(lbl_8053A980);
+    u16 width = getFbWidth(lbl_8053A980);
+    f32 yScale = fn_8005C870(height, getXfbHeight(lbl_8053A980));
+    u16 lines = fn_8005C7E0(height, yScale);
+
+    fn_8005CB74(self->mClearColor, self->mZClear);
+    fn_8005C508(0, 0, width, height);
+    fn_8005C600(width, lines);
+    fn_8005CAA8(yScale);
+    fn_8004CF18();
+    fn_8005CBEC(isAntiAliasing(lbl_8053A980), getSamplePattern(lbl_8053A980), 1, getVFilter(lbl_8053A980));
+    fn_8005C788(self->mClamp);
+    fn_8005CDF4(self->mGamma);
+    fn_8005F538(1, 3, 1); /* GX_LEQUAL */
+    if (self->mEnableAlpha) {
+        fn_8005F50C(1);
+    }
+}
+
+typedef struct JUTDbPrint JUTDbPrint;
+typedef struct JUTConsoleManager JUTConsoleManager;
+
+extern u8 lbl_80499520[];               /* J2DOrthoGraph vtable */
+extern u8 lbl_80499548[];               /* J2DGrafContext vtable */
+extern JUTConsoleManager* lbl_8053A8E0; /* JUTConsoleManager::sManager */
+extern JUTDbPrint* lbl_8053A8F0;        /* JUTDbPrint::sDebugPrint */
+
+void fn_80087BAC(void);                          /* JUTAssertion::flushMessage_dbPrint */
+void fn_80088D1C(const JUTConsoleManager* self); /* JUTConsoleManager::draw */
+void fn_8008927C(JUTDbPrint* self);              /* JUTDbPrint::flush */
+void fn_8008CB40(void* self);                    /* JUTFader::control */
+void fn_8008EEA4(JUTProcBar* self);              /* JUTProcBar::draw */
+void* fn_800937B0(void* self, f32 x, f32 y, f32 width, f32 height, f32 far, f32 near); /* J2DOrthoGraph::J2DOrthoGraph */
+void fn_80093894(void* self);                    /* J2DOrthoGraph::setPort */
+void fn_800E6198(JFWDisplay* self);              /* JFWDisplay::calcCombinationRatio */
+
+#pragma cplusplus on
+/* A J2DOrthoGraph on the stack: its constructor and inline destructor, with the vtables by address */
+struct J2DStackOrthoGraph {
+    J2DStackOrthoGraph(f32 x, f32 y, f32 width, f32 height, f32 far, f32 near) {
+        fn_800937B0(this, x, y, width, height, far, near);
+    }
+    ~J2DStackOrthoGraph() {
+        vtable = lbl_80499520;
+        vtable = lbl_80499548;
+    }
+
+    void setPort() { fn_80093894(this); }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0xD0];
+}; // size 0xD4
+#pragma cplusplus reset
+
 void fn_800E5748(JFWDisplay* self) {
     JUTProcBar_cpuEnd(lbl_8053A968);
 

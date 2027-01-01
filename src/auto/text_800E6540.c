@@ -2205,7 +2205,6 @@ void fn_800EA928(JPAEmitterWorkData* work) {
 void fn_800EAA30(JPAEmitterWorkData* work) {
     s16 phi;
     s16 theta;
-    f32 rnd;
     f32 rad;
 
     if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 2) {
@@ -2227,11 +2226,11 @@ void fn_800EAA30(JPAEmitterWorkData* work) {
         phi = JPABaseEmitter_getRandomSS(work->mEmitter) >> 1;
         theta = work->mVolumeSweep * JPABaseEmitter_getRandomSS(work->mEmitter);
     }
-    rnd = JPABaseEmitter_getRandomF(work->mEmitter);
+    rad = JPABaseEmitter_getRandomF(work->mEmitter);
     if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 1) {
-        rnd = 1.0f - rnd * rnd * rnd;
+        rad = 1.0f - rad * (rad * rad);
     }
-    rad = work->mVolumeSize * (work->mVolumeMinRad + rnd * (1.0f - work->mVolumeMinRad));
+    rad = work->mVolumeSize * (work->mVolumeMinRad + rad * (1.0f - work->mVolumeMinRad));
     TVec3f_set(&work->mVolumePos, rad * JMASCos(phi) * JMASSin(theta), -rad * JMASSin(phi),
                rad * JMASCos(phi) * JMASCos(theta));
     TVec3f_mul(&work->mVelOmni, &work->mVolumePos, &work->mPublicScale);
@@ -2388,16 +2387,6 @@ void fn_800EBA08(const JPABaseEmitter* self, TVec3f* dst) {
 s32 fn_800EBA88(const JPABaseEmitter* self) {
     return self->mManager->mWorkData->mCreateNumber;
 }
-
-void* fn_8008440C(u32 size, struct JKRHeap* heap, s32 alignment);            /* operator new */
-void* fn_80084514(u32 size, struct JKRHeap* heap, s32 alignment);            /* operator new[] */
-void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* __construct_new_array */
-JSUPtrList* fn_800EBC94(JSUPtrList* self);
-JKRDecompCommand* fn_800EBCC4(JKRDecompCommand* self, s16 shouldDelete);
-void fn_800EBD00(UnkStruct_8002C54C* self);
-JPABaseEmitter* fn_800EBD10(JPABaseEmitter* self, s16 shouldDelete);
-JPABaseEmitter* fn_800EBD70(JPABaseEmitter* self);
-void* fn_800EBDC8(GlobalObject* object, s16 flag);
 
 JSUPtrList* fn_800EBC94(JSUPtrList* self) {
     fn_80086F44(self);

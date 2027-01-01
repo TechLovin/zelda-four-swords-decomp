@@ -639,7 +639,8 @@ typedef struct J2DPictureEx {
     /* 0x008 */ u32 mKind;
     /* 0x00C */ u8 unk_0x00C[0x20 - 0xC];
     /* 0x020 */ TBox2 mBounds;
-    /* 0x030 */ u8 unk_0x030[0xB0 - 0x30];
+    /* 0x030 */ u8 unk_0x030[0x80 - 0x30];
+    /* 0x080 */ Mtx mGlobalMtx;
     /* 0x0B0 */ bool mVisible;
     /* 0x0B1 */ u8 mCullMode;
     /* 0x0B2 */ u8 mAlpha;

@@ -31,7 +31,6 @@ extern const f32 lbl_8053FF50;
 
 UnkScene* fn_802D6A9C(void);
 s32 fn_802F9908(void* arg0, s32 layer, s32 index);
-u16 fn_8022461C(const UnkVec2_80226AE0* pos, s32 layer);
 }
 
 struct UnkBox {

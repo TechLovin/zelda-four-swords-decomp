@@ -5,11 +5,19 @@
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
-typedef struct Vec3f {
+#pragma cplusplus on
+struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-} Vec3f; // size 0xC
+
+    Vec3f() {}
+    Vec3f(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+}; // size 0xC
 
 typedef struct Rect {
     /* 0x0 */ f32 left;

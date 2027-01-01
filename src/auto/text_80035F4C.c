@@ -243,7 +243,26 @@ JASTrack* fn_800388EC(JASTrack* track); /* JASTrack::getRootTrack */
 
 void fn_80037C8C(JASTrack* track, u16 release);
 
-extern const JASOscillatorData lbl_8045D368;
+/* JASTrack::sAdsTable */
+const JASOscillatorPoint lbl_8045D350[4] = {
+    { 0, 0, 0x7FFF },
+    { 0, 0, 0x7FFF },
+    { 0, 0, 0 },
+    { 14, 0, 0 },
+};
+/* JASTrack::sEnvOsc */
+const JASOscillatorData lbl_8045D368 = { 0, 1.0f, NULL, NULL, 1.0f, 0.0f };
+/* JASTrack::sPitchEnvOsc */
+const JASOscillatorData lbl_8045D380 = { 1, 1.0f, NULL, NULL, 1.0f, 0.0f };
+
+#pragma cplusplus on
+/* JAudio2's JASDefaultBankTable, only its base */
+struct JASDefaultBankTable : public JASBankList {
+    virtual JASBank* getBank(u32 bankNumber) const;
+};
+extern "C" JASDefaultBankTable lbl_8052E330; /* the default bank table's instance */
+#pragma cplusplus reset
+
 extern const u32 lbl_8053B288;
 u16 fn_800399B4(JASTrackPort* port, u32 index);
 void fn_800399FC(JASTrackPort* port, u32 index, u16 value);
@@ -566,6 +585,31 @@ extern "C" void fn_80036848(JASTrack* track) {
 void fn_8003688C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x240) = 1;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800393D8(TChannelMgr* mgr);
+extern "C" void fn_80036898(JASTrack* track) {
+    for (int i = 0; i < 16; i++) {
+        JASTrack* child = track->mChildren[i];
+        if (child != NULL) {
+            fn_80036898(child);
+            if (child->mAutoDelete) {
+                fn_8003626C(child, 1);
+                track->mChildren[i] = 0;
+            }
+        }
+    }
+    for (u32 i = 0; i < track->mChannelMgrCount; i++) {
+        if (track->mChannelMgrs[i] != NULL) {
+            fn_800393D8(track->mChannelMgrs[i]);
+        }
+    }
+    track->mParent = 0;
+    track->unk_0x240 = 2;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 BOOL fn_80036BA8(JASTrack* track, u32 index, JASTrack* child) {
     if (track->mChildren[index] != NULL) {

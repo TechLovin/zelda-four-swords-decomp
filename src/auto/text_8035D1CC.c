@@ -106,7 +106,7 @@ void fn_8035D1CC(UnkClass_8035E394* self) {
             self->mPos.z += lbl_80542968;
             fn_8013CC50(self->mLayer, &self->mPos, lbl_80472754[self->mParams & 7], 0, 0, NULL, NULL, 1, lbl_80542954);
             self->mPos.z += lbl_8054296C;
-            fn_8013CC50(self->mLayer, &self->mPos, lbl_80472718.unk_0x48[self->mParams & 7], 0, 0, NULL, NULL, 1, lbl_80542954);
+            fn_8013CC50(self->mLayer, &self->mPos, lbl_80472760[self->mParams & 7], 0, 0, NULL, NULL, 1, lbl_80542954);
             Vec3f_copy(&self->mPos, &savedPos);
             fn_801F0E34(self, 0x400D9, 0);
         } else if (self->unk_0x234 < 0x100) {

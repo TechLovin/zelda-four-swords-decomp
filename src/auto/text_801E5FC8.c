@@ -75,12 +75,17 @@ extern const f32 lbl_8053F5A4; /* -1.0f */
 extern const f32 lbl_8053F5A8; /* 1.0f */
 extern const f32 lbl_8053F5AC; /* -40.0f */
 
+#pragma cplusplus on
+
+extern "C" {
 u8 fn_801DA904(UnkAnim_801DA7C0* self);
 const char* fn_801DA938(UnkAnim_801DA7C0* self);
 UnkActorRef* fn_801DAC6C(void);
 s32 fn_801DAD2C(const UnkActorRef* ref);
 void fn_801EFD34(UnkActor* self, void* texture, UnkDrawParams* params, s32 arg3, f32 offsetX, f32 offsetY, f32 offsetZ);
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
+void fn_801E5FC8(UnkActor* self);
+}
 
 static inline void UnkColor_addRGB(UnkColor* self, s32 r, s32 g, s32 b) {
     self->rgba.r += r;
@@ -146,12 +151,9 @@ void fn_801E5FC8(UnkActor* self) {
     UnkDrawParams params;
     Mtx mtx;
     s32 shade;
-    u8 r;
-    u8 g;
-    u8 b;
     void* texture = fn_804032E8('ICEB', fn_801DA938(&self->mAnim));
 
-    if (texture != NULL) {
+    if (texture != 0) {
         UnkDrawParams_init(&params);
         if ((self->mFlags & 0x2000) && fn_801DA904(&self->mAnim)) {
             Mtx_clearTranslation(mtx);
@@ -159,12 +161,7 @@ void fn_801E5FC8(UnkActor* self) {
             params.mMtx = &mtx;
         }
         shade = fn_801DAD2C(fn_801DAC6C());
-        r = params.mPaletteMap.unk_0x14.rgba.r;
-        g = params.mPaletteMap.unk_0x14.rgba.g;
-        b = params.mPaletteMap.unk_0x14.rgba.b;
-        params.mPaletteMap.unk_0x14.rgba.r = r + shade;
-        params.mPaletteMap.unk_0x14.rgba.g = g + shade;
-        params.mPaletteMap.unk_0x14.rgba.b = b + shade;
+        UnkColor_addRGB(&params.mPaletteMap.unk_0x14, shade, shade, shade);
         fn_801EFD34(self, texture, &params, -1, 0.0f, self->mState < 8 ? 0.0f : -40.0f, 0.0f);
     }
 }

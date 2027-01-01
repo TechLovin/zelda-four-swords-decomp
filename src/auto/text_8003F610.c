@@ -284,6 +284,14 @@ extern OSErrorHandler __OSErrorTable[];
 #define MSR_FP 0x2000 // floating-point available
 #define FPSCR_EXCEPTION_BITS 0x9FFA0700 // FX, OX, UX, ZX, XX, every VX cause and FI
 
+#define MSR_RI 0x0002 // recoverable exception
+#define SRR1_PROGRAM_FPE 0x00100000 // program exception raised by a floating-point exception
+
+extern volatile s16 __OSLastInterrupt;
+extern volatile u32 __OSLastInterruptSrr0;
+extern volatile s64 __OSLastInterruptTime;
+extern void OSSaveFPUContext(OSContext* context);
+
 extern u32 lbl_80539C10; // __OSFpscrEnableBits
 extern void fn_800419D8(OSContext* context, u32 pc, u32 newsp); // OSInitContext
 extern void fn_80045A04(void* val); // OSExitThread

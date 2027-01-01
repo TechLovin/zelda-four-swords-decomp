@@ -2316,6 +2316,47 @@ void fn_800EAF6C(JPADynamicsBlock* self) {
     }
 }
 
+JPABaseParticle* fn_800EB5A0(JPABaseEmitter* self);
+void fn_800EB008(JPADynamicsBlock* self, JPAEmitterWorkData* work) {
+    if (JPABaseEmitter_checkStatus(work->mEmitter, 0x20)) {
+        s32 createNum;
+
+        if (work->mEmitter->mResource->mDynamicsBlock->mData->mFlags & 2) {
+            createNum = JPADynamicsBlock_getVolumeType(self) == VOL_Sphere
+                            ? 4 * JPADynamicsBlock_getDivNumber(self) * JPADynamicsBlock_getDivNumber(self) + 2
+                            : JPADynamicsBlock_getDivNumber(self);
+            work->mVolumeEmitIdx = 0;
+        } else {
+            f32 emitNum = work->mEmitter->mRate *
+                          (self->mData->mRateRndm * JPABaseEmitter_getRandomRF(work->mEmitter) + 1.0f);
+
+            work->mEmitter->mEmitCount += emitNum;
+            createNum = work->mEmitter->mEmitCount;
+            work->mEmitter->mEmitCount -= createNum;
+            if (JPABaseEmitter_checkStatus(work->mEmitter, 0x10) && 0.0f < emitNum && emitNum < 1.0f) {
+                createNum = 1;
+            }
+        }
+        work->mCreateNumber = createNum;
+        if (JPABaseEmitter_checkStatus(work->mEmitter, 1)) {
+            createNum = 0;
+        }
+        while (createNum > 0) {
+            if (fn_800EB5A0(work->mEmitter) == NULL) {
+                break;
+            }
+            createNum--;
+        }
+    }
+    if (++work->mEmitter->mRateStepTimer >= work->mEmitter->mRateStep + 1) {
+        work->mEmitter->mRateStepTimer -= work->mEmitter->mRateStep + 1;
+        JPABaseEmitter_setStatus(work->mEmitter, 0x20);
+    } else {
+        JPABaseEmitter_clearStatus(work->mEmitter, 0x20);
+    }
+    JPABaseEmitter_clearStatus(work->mEmitter, 0x10);
+}
+
 extern u8 lbl_80498978[];
 void* fn_800EB208(void* self, s16 flag) {
     if (self != NULL) {
@@ -3140,6 +3181,7 @@ void fn_800EF0A4(const Mtx src, Mtx dst) {
 
 void fn_80046898(Mtx mtx); /* PSMTXIdentity */
 #pragma cplusplus on
+/* JPASetRMtxSTVecfromMtx */
 extern "C" void fn_800EF0CC(const f32 (*__restrict src)[4], f32 (*__restrict dst)[4], TVec3f* scale, TVec3f* __restrict trans) {
     TVec3f axis;
 
@@ -3172,6 +3214,7 @@ extern "C" void fn_800EF0CC(const f32 (*__restrict src)[4], f32 (*__restrict dst
     trans->y = src[1][3];
     trans->z = src[2][3];
 }
+#pragma scheduling reset
 #pragma cplusplus reset
 f32 fn_800EF258(f32 time, u16 keyNum, const f32* keyFrames) {
     s32 count;
@@ -3394,7 +3437,7 @@ void fn_800F310C(JPAResource* self, JPAEmitterWorkData* work) {
     work->mEmitterPos.z = emitter->mLocalTrans.z;
     emitter = work->mEmitter;
     *(__vec2x32float__*)&work->mPublicScale.x =
-        ((const __vec2x32float__*)emitter)[0x13] * ((const __vec2x32float__*)emitter)[0];
+        *(const __vec2x32float__*)&emitter->mGlobalScl.x * *(const __vec2x32float__*)&emitter->mLocalScl.x;
     work->mPublicScale.z = emitter->mGlobalScl.z * emitter->mLocalScl.z;
     fn_800EEE60(&work->mEmitter->mLocalDir, work->mDirectionMtx);
     emitter = work->mEmitter;

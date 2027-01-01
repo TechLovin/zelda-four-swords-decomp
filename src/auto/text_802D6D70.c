@@ -287,8 +287,7 @@ u8 fn_802D6D70(void* scene, const Vec2f* pos, const Vec2f* key, u32 params, u32 
     for (i = 0; i < 8; i++) {
         UnkStruct_8053AAF8_04* obj = lbl_8053AAF8->unk_0x04;
 
-        if (Vec2f_equals(&obj->unk_0x0C->unk_0x13148[i], key) &&
-            id == lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13188[i]) {
+        if (Vec2f_isNear(getEntryKey(i), key, lbl_80541120 * lbl_80539D44[0]) && id == obj->unk_0x0C->unk_0x13188[i]) {
             result = TRUE;
             break;
         }
@@ -307,6 +306,7 @@ u8 fn_802D6D70(void* scene, const Vec2f* pos, const Vec2f* key, u32 params, u32 
     return result;
 }
 #pragma exceptions reset
+#pragma cplusplus reset
 
 BOOL fn_802D72BC(void* self, s32 index) {
     if ((1 << (index % 32)) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x12FE8[index / 32]) {

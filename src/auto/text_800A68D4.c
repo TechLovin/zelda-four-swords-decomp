@@ -1083,6 +1083,10 @@ static inline u8 J2DCalcTevSwapTable(u8 r, u8 g, u8 b, u8 a) {
     return (r << 6) + (g << 4) + (b << 2) + a;
 }
 
+static inline void J2DTevSwapModeTable_setInfo(J2DTevSwapModeTable* self, const J2DTevSwapModeTableInfo& info) {
+    self->mIndex = J2DCalcTevSwapTable(info.mR, info.mG, info.mB, info.mA);
+}
+
 extern "C" const J2DIndTexMtxInfo lbl_80463234;    /* j2dDefaultIndTexMtxInfo */
 extern "C" const J2DIndTexCoordScaleInfo lbl_8053BB08; /* j2dDefaultIndTexCoordScaleInfo */
 #pragma cplusplus reset
@@ -2148,10 +2152,10 @@ extern "C" void fn_800A829C(J2DTevBlock2* self) {
     for (int i = 0; i < 2; i++) {
         self->mTevKAlphaSel[i] = 0xFF;
     }
-    J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[0], &lbl_8053BB14);
-    J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[1], &lbl_8053BB14);
-    J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[2], &lbl_8053BB14);
-    J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[3], &lbl_8053BB14);
+    for (int i = 0; i < 4; i++) {
+        self->mTevSwapModeTable[i].mIndex =
+            J2DCalcTevSwapTable(lbl_8053BB14.mR, lbl_8053BB14.mG, lbl_8053BB14.mB, lbl_8053BB14.mA);
+    }
     self->mIndTevStage[0].setIndTevStageInfo(lbl_80463264);
     self->mIndTevStage[1].setIndTevStageInfo(lbl_80463264);
     for (int i = 0; i < 2; i++) {

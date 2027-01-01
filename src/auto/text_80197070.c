@@ -123,3 +123,61 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_80197070(UnkActor* self) {
+    switch (self->mState) {
+    case 0: {
+        UnkDrawParams params;
+        s32 baseIndex;
+        s32 layer;
+
+        UnkDrawParams_init(&params);
+        baseIndex = 0x9B;
+        layer = 7;
+        if (self->unk_0x23C == 0 || (self->unk_0x23C & 2)) {
+            params.unk_0x1F = 0;
+            if (self->unk_0x268 == 1) {
+                baseIndex = 0x274;
+            }
+            if (self->unk_0x230 == 0x15) {
+                layer = -1;
+            }
+            fn_801F06F0(self, "enemy_both2_sob.bin", baseIndex + self->unk_0x254, lbl_8053E370, lbl_8053E370, &params, layer);
+        }
+        break;
+    }
+    case 2:
+        if (self->unk_0x24C == 0) {
+            UnkDrawParams params;
+            s32 index;
+
+            UnkDrawParams_init(&params);
+            params.unk_0x1D = 5;
+            params.unk_0x30 = 0x11;
+            fn_801F02BC(self, "enemy_both2_sob.bin", self->unk_0x254 + sBaseFrames2[self->mDirection], lbl_8053E370, lbl_8053E370,
+                        &params, -1, 0, 0);
+            params.mPaletteMap.unk_0x10.rgba.a = self->mShadowAlpha;
+            index = self->unk_0x254 + sBaseFrames2[self->mDirection];
+            if (self->unk_0x138 == NULL) {
+                fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, "enemy_both2_sob.bin", index, 0);
+            }
+        }
+        break;
+    case 3: {
+        UnkDrawParams params;
+        s32 index;
+
+        UnkDrawParams_init(&params);
+        params.unk_0x1F = 0;
+        params.unk_0x1D = 5;
+        fn_801F06F0(self, "enemy_gc_sob.bin", self->unk_0x254 + sBaseFrames3[self->mDirection], lbl_8053E370, lbl_8053E370, &params,
+                    -1);
+        params.mPaletteMap.unk_0x10.rgba.a = self->mShadowAlpha;
+        index = self->unk_0x254 + sBaseFrames3[self->mDirection];
+        if (self->unk_0x138 == NULL) {
+            fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, "enemy_gc_sob.bin", index, 0);
+        }
+        break;
+    }
+    }
+}

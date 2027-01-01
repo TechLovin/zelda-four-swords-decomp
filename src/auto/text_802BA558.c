@@ -7,14 +7,9 @@
 
 struct Vec3f {
     Vec3f() {}
-    Vec3f(const Vec3f& other) { copy(this, &other); }
-
-    static inline void copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-        f32 z = src->z;
-
-        dst->z = z;
-        *(__vec2x32float__*)&dst->x = xy;
+    Vec3f(const Vec3f& other) {
+        z = other.z;
+        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
     }
 
     /* 0x0 */ f32 x;
@@ -129,8 +124,8 @@ extern "C" u8 fn_802BA558(UnkActor* self, int layer, const Vec3f* pos) {
 
     if (self->unk_0x264 != 3 && self->unk_0x264 != 4) {
         if (self->unk_0x254 == 0) {
-            s32 index = fn_80226AE0(pos, self->mLayer);
-            u32 tileIndex = index;
+            int index = fn_80226AE0(pos, self->mLayer);
+            s32 tileIndex = index;
 
             self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, index);
             if ((u8)fn_801EE3C0(self->mTile) == TRUE) {

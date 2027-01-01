@@ -124,9 +124,8 @@ void fn_801E9224(UnkActor* self) {
     f32 remaining;
     f32 x, y;
     f32 nextX, nextY;
-    f32 curveX, curveY;
     f32 dx, dy;
-    f32 distanceSq;
+    f32 curveX, curveY;
     f32 distance;
 
     if (self->unk_0x230 & 0x4000) {
@@ -154,8 +153,7 @@ void fn_801E9224(UnkActor* self) {
         curveY = nextY - y;
         dx = nextX - self->mPos.x;
         dy = nextY - self->mPos.y;
-        distanceSq = dx * dx + dy * dy;
-        distance = fastSqrt(distanceSq);
+        distance = fastSqrt(dx * dx + dy * dy);
         if (remaining >= distance) {
             Vec3f_set(&self->mPos, nextX, nextY, 0.0f);
             if (finished) {
@@ -168,10 +166,11 @@ void fn_801E9224(UnkActor* self) {
             self->unk_0x3B4 = step;
             self->unk_0x3B0 = segment;
         } else {
-            if (!(distanceSq <= 32.0f * lbl_80539D44[0])) {
-                distanceSq = invSqrt(distanceSq);
-                dx *= distanceSq;
-                dy *= distanceSq;
+            f32 lengthSq = dx * dx + dy * dy;
+            if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
+                f32 scale = invSqrt(lengthSq);
+                dx *= scale;
+                dy *= scale;
             }
             dx *= remaining;
             dy *= remaining;

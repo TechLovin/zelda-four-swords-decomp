@@ -66,6 +66,10 @@ typedef struct UnkRodata_80471438 {
 } UnkRodata_80471438;
 
 extern const UnkRodata_80471438 lbl_80471438;
+
+const s32 sUnkTable_80471438[5] = { 1, 100, 150, 300, 1000 }; // not used here
+// Sprite of each type; the last one is in enemy_gc_sob.bin.
+static const s32 sSpriteIds[5] = { 0x1, 0x11, 0x15, 0x1D, 0x45A };
 extern const f32 lbl_80541798;
 extern const f32 lbl_8054179C;
 
@@ -114,4 +118,29 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80310FC8(UnkActor_80310FC8* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    Vec3f savedPos;
+
+    if (self->unk_0x230 >= 2) {
+        Vec3f_copy(&savedPos, &self->mPos);
+        Vec3f_copy(&self->mPos, &self->mDrawPos);
+        UnkDrawParams_init(&params);
+        params.unk_0x1D = 1;
+        params.unk_0x1C = 1;
+        params.unk_0x1F = 0;
+        if (self->mType == 4) {
+            fn_80046D7C(mtx, lbl_80541798, lbl_80541798, lbl_80541798);
+            params.mMtx = &mtx;
+            fn_801F06F0(self, lbl_80471438.mGcFileName, 0x45A, lbl_8054179C, lbl_8054179C, &params, -1);
+            fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, 0x11, 1, 2, -1, 1, 0, 0);
+        } else {
+            fn_801F06F0(self, lbl_80471438.mBoth2FileName, lbl_80471438.mSpriteIds[self->mType], lbl_8054179C, lbl_8054179C, &params, -1);
+            fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, lbl_80471438.mSpriteIds[self->mType], 0, 2, -1, 1, 0, 0);
+        }
+        Vec3f_copy(&self->mPos, &savedPos);
+    }
 }

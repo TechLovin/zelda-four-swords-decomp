@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 #pragma cplusplus on
 
 /* JSystem's JAudio2 types (names inferred from JSystem). */

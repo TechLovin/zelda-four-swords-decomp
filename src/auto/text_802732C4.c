@@ -98,3 +98,43 @@ static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
     }
     return result;
 }
+
+u8 fn_802732C4(UnkPlayer* player, const UnkBox* box, s32 layer) {
+    if (UnkPlayer_isBusy(player)) {
+        return FALSE;
+    }
+    if (player->unk_0x042C) {
+        return FALSE;
+    }
+    if (layer != player->mLayer) {
+        return FALSE;
+    }
+    if (UnkPlayer_isState33Or34(player)) {
+        return FALSE;
+    }
+    if (fn_802413E8(player)) {
+        return FALSE;
+    }
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), player->mLayer) == 0 && player->mPosY > 0.0f) {
+        return FALSE;
+    }
+    if (player->unk_0x0CEE) {
+        return FALSE;
+    }
+    if (player->unk_0x1216) {
+        return FALSE;
+    }
+    if (player->unk_0x1215) {
+        return FALSE;
+    }
+    if (player->unk_0x0CF0) {
+        return FALSE;
+    }
+    if (player->unk_0x1238 > 0) {
+        return FALSE;
+    }
+    if (!fn_802413F0(player)) {
+        return FALSE;
+    }
+    return UnkBox_intersects(&player->unk_0x04C0, box);
+}

@@ -247,6 +247,16 @@ struct THeader {
     /* 0x10 */ TWaveArchiveBankOffset mArchiveBankOffset;
     /* 0x14 */ TCtrlGroupOffset mCtrlGroupOffset;
 };
+
+/* new (heap, 0) JASSimpleWaveBank() */
+static inline JASSimpleWaveBank* newSimpleWaveBank(JKRHeap* heap) {
+    JASSimpleWaveBank* waveBank = (JASSimpleWaveBank*)fn_8008440C(sizeof(JASSimpleWaveBank), heap, 0);
+
+    if (waveBank != NULL) {
+        waveBank = fn_80030BD0(waveBank);
+    }
+    return waveBank;
+}
 #pragma cplusplus reset
 
 void fn_8002D78C(JASOscillator* self) {
@@ -403,6 +413,61 @@ extern "C" void* fn_8002DCD0(const void* stream, JKRHeap* heap) {
     return ((const THeader*)stream)->mCtrlGroupOffset.ptr(stream)->mGroupCount == 1 ? fn_8002DF5C(stream, heap)
                                                                                       : fn_8002DD34(stream, heap);
 }
+
+#pragma cplusplus on
+extern "C" void* fn_8002DF5C(const void* stream, JKRHeap* heap) {
+    if (heap == NULL) {
+        heap = lbl_8053A2C0;
+    }
+    s32 freeSize = fn_80083A3C(heap);
+    const THeader* header = (const THeader*)stream;
+    const TCtrlGroup* ctrlGroup = header->mCtrlGroupOffset.ptr(header);
+    if (ctrlGroup->mGroupCount != 1) {
+        return NULL;
+    }
+
+    JASSimpleWaveBank* waveBank = (JASSimpleWaveBank*)fn_8008440C(sizeof(JASSimpleWaveBank), heap, 0);
+    if (waveBank != NULL) {
+        waveBank = fn_80030BD0(waveBank);
+    }
+    if (waveBank == NULL) {
+        return NULL;
+    }
+
+    u32 maxWaveId = 0;
+    const TCtrl* ctrl = ctrlGroup->mCtrlSceneOffsets[0].ptr(header)->mCtrlOffset.ptr(header);
+    const TWaveArchive* archive = header->mArchiveBankOffset.ptr(header)->mArchiveOffsets[0].ptr(header);
+    for (u32 i = 0; i < ctrl->mWaveCount; i++) {
+        u32 waveId = (u16)ctrl->mCtrlWaveOffsets[i].ptr(header)->unk_0x0;
+        if (maxWaveId < waveId) {
+            maxWaveId = waveId;
+        }
+    }
+    fn_80030D1C(waveBank, maxWaveId + 1, heap);
+
+    for (u32 i = 0; i < ctrl->mWaveCount; i++) {
+        const TWave* wave = archive->mWaveOffsets[i].ptr(header);
+        JASWaveInfo waveInfo;
+        waveInfo.mFormat = wave->mFormat;
+        waveInfo.mBaseKey = wave->mBaseKey;
+        waveInfo.unk_0x04 = wave->unk_0x04;
+        waveInfo.mOffsetStart = wave->mOffsetStart;
+        waveInfo.unk_0x0C = wave->unk_0x0C;
+        waveInfo.unk_0x10 = wave->unk_0x10;
+        waveInfo.unk_0x14 = wave->unk_0x14;
+        waveInfo.unk_0x18 = wave->unk_0x18;
+        waveInfo.unk_0x1C = wave->unk_0x1C;
+        waveInfo.unk_0x20 = wave->unk_0x20;
+        waveInfo.unk_0x22 = wave->unk_0x22;
+        u32 waveId = (u16)ctrl->mCtrlWaveOffsets[i].ptr(header)->unk_0x0;
+        fn_80030DCC(waveBank, waveId, &waveInfo);
+    }
+    fn_80031358(waveBank->mWaveArc, archive->mFileName);
+    lbl_8053A340 += freeSize - fn_80083A3C(heap);
+    return waveBank;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 u8* fn_8002E170(u8* base, u32 offset) {
     if (offset == 0) {

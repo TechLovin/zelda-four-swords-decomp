@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma cplusplus on
 
 /* types and ring code as in text_800F953C.c */
 typedef struct Vec3f {

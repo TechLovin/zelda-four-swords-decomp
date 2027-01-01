@@ -18,10 +18,25 @@ typedef struct UnkRect {
     /* 0xC */ f32 bottom;
 } UnkRect; // size 0x10
 
-typedef struct UnkScene {
+struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+}; // size 0x8
+
+// JGeometry::TBox2<f32>
+struct UnkBox {
+    bool isInside(const Vec3f& pos) const {
+        return pos.x >= min.x && pos.y >= min.y && pos.x < max.x && pos.y < max.y;
+    }
+
+    /* 0x0 */ Vec2f min;
+    /* 0x8 */ Vec2f max;
+}; // size 0x10
+
+struct UnkScene {
     /* 0x00 */ u8 unk_0x00[0xCC];
-    /* 0xCC */ UnkRect unk_0xCC; // layers 0-7
-} UnkScene;
+    /* 0xCC */ UnkBox unk_0xCC; // layers 0-7
+};
 
 typedef struct UnkPlayer {
     /* 0x0000 */ u8 unk_0x0[0x4];

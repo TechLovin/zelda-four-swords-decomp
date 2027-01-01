@@ -88,6 +88,19 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
+/* two effects in the middle of the screen */
+static inline void createEffects(Actor* self) {
+    Vec3f pos;
+    UnkBox box;
+
+    box = fn_802D6A9C()->unk_0xCC;
+    pos.x = 0.5f * (box.left - box.right) + box.right;
+    pos.y = 0.5f * (box.top - box.bottom) + box.bottom;
+    pos.z = 0.0f;
+    fn_8013CC50(self->mLayer, &pos, 0x33C, 1, 2, 0, 0, 1, 1.0f);
+    fn_8013CC50(self->mLayer, &pos, 0x33D, 1, 2, 0, 0, 1, 1.0f);
+}
+
 #pragma cplusplus on
 struct TVec3f {
     TVec3f(f32 x_, f32 y_, f32 z_) {
@@ -107,3 +120,75 @@ struct TVec3f {
 };
 
 extern "C" u8 fn_8038BD08(s32 player, s32 message, s32 layer, TVec3f pos, s32 arg4);
+
+extern "C" void fn_80128728(Actor* self, s32 state) {
+    switch (state) {
+        case 0:
+            fn_80119998(fn_80119DD0(), 180, 0, 0, 0, 0, 0, 0);
+            setUnk1(fn_80119DD0(), 1);
+            break;
+        case 1:
+            fn_80458FF0(lbl_8053AF80, 0x0100002C, 0, 0);
+            fn_80118454(fn_8011921C());
+            setUnk1(fn_80119DD0(), 0);
+            break;
+        case 2:
+            break;
+        case 3:
+            fn_80119998(fn_80119DD0(), 180, 0, 1, 0, 0, 0, 0);
+            setUnk1(fn_80119DD0(), 0);
+            break;
+        case 4: {
+            Vec3f pos;
+            UnkBox box;
+
+            fn_80458F9C(lbl_8053AF80, 60);
+            setUnk1(fn_80119DD0(), 0);
+            box = fn_802D6A9C()->unk_0xCC;
+            Vec3f_set(&pos, 0.5f * (box.left - box.right) + box.right, 0.5f * (box.top - box.bottom) + box.bottom, 0.0f);
+            fn_8013CC50(self->mLayer, &pos, 0x33C, 1, 2, 0, 0, 1, 1.0f);
+            fn_8013CC50(self->mLayer, &pos, 0x33D, 1, 2, 0, 0, 1, 1.0f);
+            break;
+        }
+        case 5: {
+            TVec3f pos(getFbWidth(lbl_8053A980) / 2.0f, getEfbHeight(lbl_8053A980) / 2.0f - 40.0f, 0.0f);
+            fn_8022FE80(0, self->mLayer, self->mId, 1, 0);
+            if (fn_8038BD08(0, 0x231, self->mLayer, pos, 0x62)) {
+                fn_80118454(fn_8011921C());
+            }
+            break;
+        }
+        case 6:
+            fn_80458FF0(lbl_8053AF80, 0x0100001D, 0, 0);
+            fn_801F9484(fn_801F856C(), 'SEV2', self->mLayer, &self->mPos, 0x2000, -1, -1);
+            break;
+        case 7: {
+            TVec3f pos(getFbWidth(lbl_8053A980) / 2.0f, getEfbHeight(lbl_8053A980) / 2.0f - 40.0f, 0.0f);
+            fn_8022FE80(0, self->mLayer, self->mId, 1, 0);
+            if (fn_8038BD08(0, 0x23C, self->mLayer, pos, 0x62)) {
+                fn_80118454(fn_8011921C());
+            }
+            break;
+        }
+        case 8:
+            fn_80119998(fn_80119DD0(), 270, 0, 2, 0, 0, 60, 0);
+            fn_80458F9C(lbl_8053AF80, 150);
+            break;
+        case 9: {
+            s32 id = fn_801F7A08(fn_801F856C(), 'SEV2');
+            if (id >= 0) {
+                void* actor = fn_801F666C(fn_801F856C(), id);
+                if (actor != 0) {
+                    fn_801F3668(actor);
+                }
+            }
+            break;
+        }
+        case 10:
+            fn_801184F0(fn_8011921C(), FALSE);
+            fn_802D9FF4(fn_802D6A9C(), 2, 4);
+            fn_802DA8DC(fn_802D6A9C());
+            break;
+    }
+    self->mState = state;
+}

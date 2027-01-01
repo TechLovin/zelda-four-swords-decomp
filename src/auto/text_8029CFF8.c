@@ -81,10 +81,25 @@ static inline UnkActor* UnkActorList_getActor(UnkActorList* self, s32 index) {
     return self->mActors[index];
 }
 
-void fn_8029CFF8(UnkActor* self) {
-    s32 others;
-    s32 count;
+static inline void findFgal(UnkActor* self) {
     s32 i;
+    s32 count;
+
+    self->unk_0x254 = NULL;
+    count = fn_801F856C()->mCount;
+    for (i = 0; i < count; i++) {
+        UnkActor* actor = UnkActorList_getActor(fn_801F856C(), i);
+
+        if (actor != NULL && actor->mType == 'FGAL' && actor->unk_0x11C == 1) {
+            self->unk_0x254 = actor;
+        }
+    }
+}
+
+void fn_8029CFF8(UnkActor* self) {
+    s32 i;
+    s32 count;
+    s32 others;
 
     if (fn_8022F514(self->mParams & 3)) {
         self->unk_0x11C = 0;

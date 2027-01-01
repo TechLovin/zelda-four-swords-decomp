@@ -203,7 +203,7 @@ extern JASGenericMemPool lbl_804B220C; /* JAISoundChild's pool */
 extern u8 lbl_80491840[];              /* JAIStream's vtable */
 
 /* JAISoundParams::mixOutAll */
-void fn_800254FC(void* self, JASSoundParams* params, f32 intensity);
+void fn_800254FC(void* self, const JASSoundParams& in, JASSoundParams* out, f32 volume);
 void fn_80025574(JAISound* self);                                                     /* JAISound::JAISound */
 void fn_800255A4(JAISound* self, JAISoundID id, const Vec3f* pos, void* audience);    /* JAISound::start_JAISound_ */
 void fn_800257D4(JAISound* self);                                                     /* JAISound::die_JAISound_ */

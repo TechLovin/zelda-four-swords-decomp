@@ -58,4 +58,3 @@ u32 fn_80309C4C(void* self, u32 mask, s32 playerCount);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
 
-#pragma cplusplus reset

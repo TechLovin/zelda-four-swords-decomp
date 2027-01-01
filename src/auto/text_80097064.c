@@ -3902,7 +3902,7 @@ void fn_800A1EA8(void) {
 
 
 #pragma cplusplus on
-#pragma always_inline on
+/* J2DWindowEx::J2DWindowEx(J2DPane*, JSURandomInputStream*, u32, J2DMaterial*) */
 extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
                                     J2DMaterial* materials) {
     fn_8009F5BC(self);

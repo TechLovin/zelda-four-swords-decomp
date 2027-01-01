@@ -144,8 +144,8 @@ static inline void setDefeatedFlag(UnkActor* self) {
 }
 
 void fn_801F4F28(UnkActor* self) {
-    UnkEffect* effect;
     s32 player;
+    UnkEffect* effect;
 
     if (lbl_8053AAF8->unk_0x7E != 0 && self->unk_0x1A8 == 1 && fn_801F7A6C(fn_801F856C()) == 1) {
         fn_801CB434(self->mLayer, &self->mPos, 0);

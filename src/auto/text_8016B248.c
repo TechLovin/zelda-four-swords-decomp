@@ -97,6 +97,32 @@ static inline void Vec3f_mul(Vec3f* self, const Vec3f* other) {
     self->z = z;
 }
 
+/* texture coordinates of the screen's centre and half its size */
+static inline void getScreenTexCoords(Vec3f* center, Vec3f* half) {
+    Vec3f centerScale;
+    Vec3f halfScale;
+    f32 zoom;
+    f32 scaleY;
+    f32 scaleX;
+
+    scaleX = lbl_8053D938 / lbl_8053AB10->unk_0x20->unk_0x2380;
+    scaleY = lbl_8053D938 / lbl_8053AB10->unk_0x20->unk_0x2384;
+    zoom = lbl_8053D93C / lbl_8053AB10->unk_0x24->unk_0x858;
+    Vec3f_set(half, zoom * (lbl_8053D940 * (scaleX * getFbWidth(lbl_8053A980))),
+              zoom * (lbl_8053D940 * (scaleY * getEfbHeight(lbl_8053A980))), lbl_8053D944);
+    Vec3f_set(center, -lbl_8053AB10->unk_0x24->mViewMtx[0][3] * scaleX,
+              -lbl_8053AB10->unk_0x24->mViewMtx[1][3] * scaleY, lbl_8053D944);
+
+    center->x -= lbl_8053D950;
+    center->y -= lbl_8053D940;
+    Vec3f_set(&centerScale, lbl_8053D940, lbl_8053D940, lbl_8053D93C);
+    Vec3f_mul(center, &centerScale);
+    center->x += lbl_8053D940;
+    center->y += lbl_8053D978;
+    Vec3f_set(&halfScale, lbl_8053D93C, lbl_8053D97C, lbl_8053D93C);
+    Vec3f_mul(half, &halfScale);
+}
+
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
@@ -120,8 +146,6 @@ void fn_8016B248(UnkStruct_8016B248* self) {
         f32 scaleY;
         f32 scaleX;
 
-        width = getFbWidth(lbl_8053A980);
-        height = getEfbHeight(lbl_8053A980);
         scaleX = lbl_8053D938 / lbl_8053AB10->unk_0x20->unk_0x2380;
         scaleY = lbl_8053D938 / lbl_8053AB10->unk_0x20->unk_0x2384;
         zoom = lbl_8053D93C / lbl_8053AB10->unk_0x24->unk_0x858;
@@ -138,6 +162,9 @@ void fn_8016B248(UnkStruct_8016B248* self) {
         center.y += lbl_8053D978;
         Vec3f_set(&halfScale, lbl_8053D93C, lbl_8053D97C, lbl_8053D93C);
         Vec3f_mul(&half, &halfScale);
+
+        width = getFbWidth(lbl_8053A980);
+        height = getEfbHeight(lbl_8053A980);
 
         fn_8013B460(lbl_8053AB10);
         fn_8013B1E8(lbl_8053AB10);

@@ -415,7 +415,6 @@ static inline bool JAISeq_prepareGetSeqData(JAISeq* self) {
 
 /* JAISeq::playSeqData_ (name inferred) */
 static inline void JAISeq_playSeqData(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity) {
-    self->mState = 5;
     fn_800367D8(&self->mTrack, self->mSeqData.mBase, self->mSeqData.mOffset);
     if (self->mAudible != 0) {
         fn_80025BCC(self, &self->mTrack);

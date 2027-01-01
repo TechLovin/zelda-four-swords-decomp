@@ -21,12 +21,6 @@ struct Vec3f {
     }
 }; // size 0xC
 
-static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-}
-
 struct UnkColor {
     /* 0x0 */ u8 r;
     /* 0x1 */ u8 g;

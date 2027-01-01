@@ -89,6 +89,9 @@ struct UnkClass_801DA504 {
     /* 0x2D4 */ Vec2f unk_0x2D4[12]; /* points to move to: 3 rows of 4 */
 };
 
+#pragma cplusplus on
+
+extern "C" {
 extern const f32 lbl_8053F1CC; /* 0.0f */
 extern const f32 lbl_8053F1D8; /* 1.0f */
 extern const f32 lbl_8053F1DC; /* -1.0f */
@@ -108,6 +111,8 @@ void fn_801DAF44(UnkList_801DAEAC* self, s32 value);
 void fn_801E63D8(UnkClass_801DA504* self);
 UnkScene* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
+void fn_801DA124(UnkClass_801DA504* self);
+}
 
 static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->x = x;
@@ -123,4 +128,73 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 static inline const UnkBox* getLayerBox(s32 layer) {
     UnkScene* scene = fn_802D6A9C();
     return layer < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
+}
+
+void fn_801DA124(UnkClass_801DA504* self) {
+    Vec2f pos;
+    Vec3f point;
+    const UnkBox* box;
+    f32 left;
+    f32 y;
+    f32 stepY;
+    int row;
+    int column;
+
+    fn_801D0ED0(self);
+    self->unk_0x60.x = lbl_8053F1D8;
+    self->unk_0x60.y = lbl_8053F1D8;
+    self->unk_0x68.x = lbl_8053F1DC;
+    self->unk_0x68.y = lbl_8053F1DC;
+    self->unk_0x70.x = self->unk_0x60.x;
+    self->unk_0x70.y = self->unk_0x60.y;
+    self->unk_0x78.x = self->unk_0x68.x;
+    self->unk_0x78.y = self->unk_0x68.y;
+    self->unk_0x80.x = lbl_8053F1D8;
+    self->unk_0x80.y = lbl_8053F1D8;
+    self->unk_0x88.x = lbl_8053F1DC;
+    self->unk_0x88.y = lbl_8053F1DC;
+    self->unk_0xB0 = 0x40004;
+    self->unk_0x98 = 2;
+    self->mFlags |= 0x2A0;
+    self->unk_0x108 = 140;
+    self->unk_0x244 = self->unk_0x108;
+    self->unk_0x114 = 0;
+    self->unk_0x196 = 1;
+
+    /* Finds the floor */
+    box = getLayerBox(self->mLayer);
+    Vec2f_set(&pos, self->mPos.x, self->mPos.y);
+    while (pos.y < box->bottom) {
+        Vec3f_set(&point, pos.x, pos.y, lbl_8053F1CC);
+        if (self->vtable->unk_0x4C(self, self->mLayer, &point)) {
+            fn_801CCCC4(&pos);
+            pos.y += lbl_8053F228;
+            break;
+        }
+        pos.y += lbl_8053F1F8;
+    }
+    self->unk_0x2D0 = pos.y;
+
+    left = self->unk_0x24.x - lbl_8053F22C;
+    y = lbl_8053F1E4 + self->unk_0x24.y;
+    stepY = lbl_8053F1E8 * (self->unk_0x2D0 - lbl_8053F230 - y);
+    for (row = 0; row < 3; row++) {
+        f32 x = left;
+
+        for (column = 0; column < 4; column++) {
+            Vec2f_set(&self->unk_0x2D4[row * 4 + column], x, y);
+            x += lbl_8053F1F4;
+        }
+        y += stepY;
+    }
+
+    self->mState = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053F1CC;
+    self->unk_0x258 = lbl_8053F1CC;
+    fn_801DA9E8(&self->mAnim, 0, 2);
+    fn_801E63D8(self);
+    fn_801DAF44(fn_801DAC6C(), self->unk_0x198);
+    fn_802D7440(fn_802D6A9C(), 0);
 }

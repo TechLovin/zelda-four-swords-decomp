@@ -49,6 +49,15 @@ static inline void GXTexCoord2f32(f32 s, f32 t) {
     GXWGFifo = t;
 }
 
+/* one corner of the sprite: offset turned by angle around the centre */
+static inline void drawCorner(f32 centerX, f32 centerY, f32 offsetX, f32 offsetY, f32 z, s16 angle, f32 s, f32 t) {
+    f32 cos = cosShort(angle);
+    f32 sin = sinShort(angle);
+
+    GXPosition3f32(centerX + (offsetX * cos - offsetY * sin), z + (centerY + (offsetX * sin + offsetY * cos)), z);
+    GXTexCoord2f32(s, t);
+}
+
 void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
     f32 x;
     f32 y;
@@ -56,6 +65,7 @@ void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
     f32 right = 1.0f;
     f32 offsetX = 2.0f;
     f32 offsetY = left;
+    s32 rotation;
 
     if (angle < 0) {
         f32 temp = left;
@@ -65,16 +75,17 @@ void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
         right = temp;
         offsetX = -offsetX;
     }
-    x = pos->x + rotateX(offsetX, offsetY, -angle);
-    y = pos->y + rotateY(offsetX, offsetY, -angle);
+    rotation = -angle;
+    x = pos->x + rotateX(offsetX, offsetY, rotation);
+    y = pos->y + rotateY(offsetX, offsetY, rotation);
 
     fn_8005C24C(0x80, 0, 4); /* GX_QUADS */
-    GXPosition3f32(x + rotateX(-4.0f, -4.0f, -angle), z + (y + rotateY(-4.0f, -4.0f, -angle)), z);
+    GXPosition3f32(x + rotateX(-4.0f, -4.0f, rotation), z + (y + rotateY(-4.0f, -4.0f, rotation)), z);
     GXTexCoord2f32(left, 0.0f);
-    GXPosition3f32(x + rotateX(4.0f, -4.0f, -angle), z + (y + rotateY(4.0f, -4.0f, -angle)), z);
+    GXPosition3f32(x + rotateX(4.0f, -4.0f, rotation), z + (y + rotateY(4.0f, -4.0f, rotation)), z);
     GXTexCoord2f32(right, 0.0f);
-    GXPosition3f32(x + rotateX(4.0f, 4.0f, -angle), z + (y + rotateY(4.0f, 4.0f, -angle)), z);
+    GXPosition3f32(x + rotateX(4.0f, 4.0f, rotation), z + (y + rotateY(4.0f, 4.0f, rotation)), z);
     GXTexCoord2f32(right, 1.0f);
-    GXPosition3f32(x + rotateX(-4.0f, 4.0f, -angle), z + (y + rotateY(-4.0f, 4.0f, -angle)), z);
+    GXPosition3f32(x + rotateX(-4.0f, 4.0f, rotation), z + (y + rotateY(-4.0f, 4.0f, rotation)), z);
     GXTexCoord2f32(left, 1.0f);
 }

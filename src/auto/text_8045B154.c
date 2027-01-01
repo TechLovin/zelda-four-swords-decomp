@@ -80,7 +80,8 @@ struct Random {
 };
 
 extern "C" {
-extern f32 lbl_80539D44[]; /* __float_epsilon */
+extern s32 lbl_80539D44[]; /* __float_epsilon */
+#define FLT_EPSILON (*(f32*)lbl_80539D44)
 extern const f32 lbl_80491680[4]; /* pitches */
 extern const f32 lbl_80543EE8; /* 1.0f */
 extern UnkSoundPlayer* lbl_8053AF80;
@@ -114,11 +115,10 @@ static inline f32 Random_getFloatRange(Random* self, f32 max) {
 }
 
 extern "C" JAISoundHandle* fn_8045B154(UnkSoundObject* self, JAISoundID id) {
-    s32 soundID = id;
-    u8 groupID = id.getGroupID();
     JAISeMgr* seMgr = lbl_8053AF80->mSeMgr;
+    u8 groupID = id.getGroupID();
 
-    switch (soundID) {
+    switch (id) {
     case 0x20036:
         break;
     case 0x20037:
@@ -177,7 +177,7 @@ extern "C" JAISoundHandle* fn_8045B154(UnkSoundObject* self, JAISoundID id) {
             if (groupID == 1) {
                 fn_80026304(&(*handle)->mMove, lbl_80491680[index], 0);
             } else if (groupID == 2) {
-                fn_80026304(&(*handle)->mMove, 1.0f + Random_getFloatRange(&lbl_8053AF8C, 0.015f), 0);
+                fn_80026304(&(*handle)->mMove, lbl_80543EE8 + Random_getFloatRange(&lbl_8053AF8C, 0.015f), 0);
             }
         }
     }

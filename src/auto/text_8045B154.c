@@ -107,18 +107,12 @@ static inline f32 Random_getFloatMax(Random* self, f32 max) {
 
 /* about -max to max */
 static inline f32 Random_getFloatRange(Random* self, f32 max) {
-    f32 value;
-    f32 limit;
-
-    limit = 1.0f - FLT_EPSILON;
-    value = Random_getFloatMax(self, 2.0f * max);
-
-    return value - max * limit;
+        return Random_getFloatMax(self, 2.0f * max) - max * (1.0f - FLT_EPSILON);
 }
 
 extern "C" JAISoundHandle* fn_8045B154(UnkSoundObject* self, JAISoundID id) {
-    JAISeMgr* seMgr = lbl_8053AF80->mSeMgr;
     u8 groupID = id.getGroupID();
+    JAISeMgr* seMgr = lbl_8053AF80->mSeMgr;
 
     switch (id) {
     case 0x20036:
@@ -179,7 +173,8 @@ extern "C" JAISoundHandle* fn_8045B154(UnkSoundObject* self, JAISoundID id) {
             if (groupID == 1) {
                 fn_80026304(&(*handle)->mMove, lbl_80491680[index], 0);
             } else if (groupID == 2) {
-                fn_80026304(&(*handle)->mMove, 1.0f + Random_getFloatRange(&lbl_8053AF8C, 0.015f), 0);
+                f32 pitch = 1.0f + Random_getFloatRange(&lbl_8053AF8C, 0.015f);
+                fn_80026304(&(*handle)->mMove, pitch, 0);
             }
         }
     }

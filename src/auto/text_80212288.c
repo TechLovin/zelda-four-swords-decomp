@@ -194,16 +194,16 @@ void fn_80212288(UnkActor_80212288* self) {
     self->mSize = clamp(self->mParams & 7, 0, 2);
     switch (self->mSize) {
         case 0:
-            self->mSmallScale = lbl_8053FB14;
-            self->mLargeScale = lbl_8053FB04;
+            self->mSmallScale = 1.0f;
+            self->mLargeScale = 2.0f;
             break;
         case 1:
-            self->mSmallScale = lbl_8053FB10;
-            self->mLargeScale = lbl_8053FB24;
+            self->mSmallScale = 3.0f;
+            self->mLargeScale = 5.0f;
             break;
         case 2:
-            self->mSmallScale = lbl_8053FB28;
-            self->mLargeScale = lbl_8053FB2C;
+            self->mSmallScale = 6.0f;
+            self->mLargeScale = 8.0f;
             break;
     }
     if ((self->mParams >> 3) & 1) {
@@ -216,16 +216,16 @@ void fn_80212288(UnkActor_80212288* self) {
     self->mType = clamp((self->mParams >> 8) & 0xF, 0, 4);
     switch ((self->mParams >> 12) & 3) {
         case 0:
-            self->unk_0x3A4 = lbl_8053FB30;
-            self->unk_0x3A8 = lbl_8053FB34;
+            self->unk_0x3A4 = 0.75f;
+            self->unk_0x3A8 = 0.4f;
             break;
         case 1:
-            self->unk_0x3A4 = lbl_8053FB38;
-            self->unk_0x3A8 = lbl_8053FB3C;
+            self->unk_0x3A4 = 2.2f;
+            self->unk_0x3A8 = 0.7f;
             break;
         default:
-            self->unk_0x3A4 = lbl_8053FB10;
-            self->unk_0x3A8 = lbl_8053FB14;
+            self->unk_0x3A4 = 3.0f;
+            self->unk_0x3A8 = 1.0f;
             break;
     }
     if ((self->mParams >> 25) & 1) {
@@ -238,9 +238,9 @@ void fn_80212288(UnkActor_80212288* self) {
     self->unk_0x2B4 = (self->mParams >> 20) & 0x1F;
     self->unk_0x2B0 = (self->mParams >> 27) & 0x1F;
 
-    Rect_set(&self->unk_0x60, lbl_8053FB14, lbl_8053FB14, lbl_8053FB40, lbl_8053FB40);
+    Rect_set(&self->unk_0x60, 1.0f, 1.0f, -1.0f, -1.0f);
     Rect_copy(&self->unk_0x70, &self->unk_0x60);
-    Rect_set(&self->unk_0x80, lbl_8053FB14, lbl_8053FB14, lbl_8053FB40, lbl_8053FB40);
+    Rect_set(&self->unk_0x80, 1.0f, 1.0f, -1.0f, -1.0f);
     self->unk_0xB0 = 0;
     self->unk_0x98 = 2;
     self->mFlags |= 0x380;
@@ -257,15 +257,15 @@ void fn_80212288(UnkActor_80212288* self) {
             Vec3f_set(&self->mScale, self->mSmallScale, self->mSmallScale, self->mSmallScale);
         }
         setSwitch(self->mSwitch);
-        self->unk_0x398 = lbl_8053FB14;
+        self->unk_0x398 = 1.0f;
     } else {
         self->mState = 0;
-        Vec3f_set(&self->mScale, lbl_8053FAF8, lbl_8053FAF8, lbl_8053FAF8);
+        Vec3f_set(&self->mScale, 0.0f, 0.0f, 0.0f);
     }
     self->unk_0x24C = 0;
     self->unk_0x250 = -1;
-    self->unk_0x254 = lbl_8053FAF8;
-    self->unk_0x258 = lbl_8053FAF8;
+    self->unk_0x254 = 0.0f;
+    self->unk_0x258 = 0.0f;
 
     if (self->mFlags & 0x2000) {
         void* child;
@@ -286,16 +286,18 @@ void fn_80212288(UnkActor_80212288* self) {
 
     if (self->mType == 4) {
         if (self->mFlags & 0x4000) {
-            self->unk_0x39C = lbl_8053FB00 * self->mLargeScale;
+            self->unk_0x39C = 16.0f * self->mLargeScale;
         } else {
-            self->unk_0x39C = lbl_8053FB00 * self->mSmallScale;
+            self->unk_0x39C = 16.0f * self->mSmallScale;
         }
-        self->unk_0x39C -= lbl_8053FB00;
-        clampMin(&self->unk_0x39C, lbl_8053FB44);
-        self->unk_0x3A0 = lbl_8053FB00 * self->mLargeScale + lbl_8053FB00;
+        self->unk_0x39C -= 16.0f;
+        if (self->unk_0x39C < 0.1f) {
+            self->unk_0x39C = 0.1f;
+        }
+        self->unk_0x3A0 = 16.0f * self->mLargeScale + 16.0f;
     } else {
-        self->unk_0x39C = lbl_8053FB00 * self->mLargeScale;
-        self->unk_0x3A0 = lbl_8053FAF8;
+        self->unk_0x39C = 16.0f * self->mLargeScale;
+        self->unk_0x3A0 = 0.0f;
     }
 
     fn_80212BFC(fn_80212AC0(), self->mId);

@@ -116,3 +116,122 @@ extern const f32 lbl_80543878; /* 0.0f */
 
 void fn_8003B2CC(void); /* empty Vec3 constructor */
 void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+
+UnkStruct_80529DEC* fn_8040384C(UnkStruct_80529DEC* self) {
+    int i;
+
+    self->vtable = lbl_804B0FE0;
+    fn_80066FFC(self->unk_0x1C4, fn_8003B2CC, NULL, sizeof(Vec3f), 4);
+
+    self->unk_0x004 = NULL;
+    self->unk_0x008 = NULL;
+    self->unk_0x00C = NULL;
+    self->unk_0x010 = NULL;
+    self->unk_0x014 = NULL;
+    self->unk_0x018 = NULL;
+    self->unk_0x01C = NULL;
+    self->unk_0x020 = NULL;
+    self->unk_0x024 = NULL;
+    self->unk_0x028 = NULL;
+    self->unk_0x02C = NULL;
+    self->unk_0x030 = NULL;
+    self->unk_0x034 = NULL;
+    self->unk_0x038 = NULL;
+    self->unk_0x03C = NULL;
+    self->unk_0x040 = NULL;
+    self->unk_0x044 = NULL;
+    self->unk_0x048 = NULL;
+    self->unk_0x04C = NULL;
+    self->unk_0x050 = NULL;
+    self->unk_0x054 = NULL;
+    self->unk_0x058 = NULL;
+    self->unk_0x05C = NULL;
+    self->unk_0x060 = NULL;
+    self->unk_0x1B0 = 0;
+    self->unk_0x214 = 0;
+    self->unk_0x215 = 0;
+
+    for (i = 0; i < 32; i++) {
+        self->unk_0x216[i] = 0;
+    }
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x068[i] = 0;
+        self->unk_0x078[i] = 1;
+        self->unk_0x088[i] = 2;
+        self->unk_0x098[i] = 0;
+        self->unk_0x0A8[i] = 1;
+        self->unk_0x0B8[i] = 2;
+        self->unk_0x0E8[i] = 0;
+        self->unk_0x0D8[i] = 4;
+        self->unk_0x0C8[i] = 4;
+        self->unk_0x108[i] = 0x80;
+        self->unk_0x0F8[i] = 0;
+        self->unk_0x130[i] = 0;
+        self->unk_0x140[i] = 0;
+        self->unk_0x150[i] = 0;
+        self->unk_0x160[i] = 0;
+        self->unk_0x170[i] = 0;
+        self->unk_0x180[i] = 0;
+        self->unk_0x190[i] = 0;
+        self->unk_0x1C4[i].x = lbl_80543878;
+        self->unk_0x1C4[i].y = lbl_80543878;
+        self->unk_0x1C4[i].z = lbl_80543878;
+    }
+
+    self->unk_0x064 = -1;
+    self->unk_0x1A8 = -1;
+    self->unk_0x236 = 0;
+    self->unk_0x118 = 0;
+    self->unk_0x11C = 0;
+    self->unk_0x120 = 0;
+    self->unk_0x124 = 0;
+    self->unk_0x128 = 0;
+    self->unk_0x12C = 0;
+    self->unk_0x237 = 0;
+    self->unk_0x238 = 0xFF;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x23A[i] = 0;
+    }
+    self->unk_0x239 = 0;
+    self->unk_0x1A0 = 0;
+    self->unk_0x1A4 = -1;
+    self->unk_0x1AC = 0;
+    self->unk_0x253 = 0;
+    self->unk_0x254 = 0;
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x1B4[i] = 0;
+        self->unk_0x1F4[i] = 0;
+    }
+
+    for (i = 0; i < 6; i++) {
+        self->unk_0x1FC[i].r = 0xFF;
+        self->unk_0x1FC[i].g = 0xFF;
+        self->unk_0x1FC[i].b = 0xFF;
+        self->unk_0x1FC[i].a = 0xFF;
+    }
+
+    self->unk_0x241 = 1;
+    self->unk_0x242 = 0;
+    self->unk_0x243 = 0;
+    self->unk_0x23E = 0;
+    self->unk_0x23F = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x245 = 0;
+    self->unk_0x246 = 1;
+    self->unk_0x247 = 0;
+    self->unk_0x249 = 0;
+    self->unk_0x248 = 0xFF;
+    self->unk_0x24A = 0;
+    self->unk_0x24B = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x24D = 0;
+    self->unk_0x24E = 0;
+    self->unk_0x24F = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x251 = 0;
+    self->unk_0x252 = 0;
+    return self;
+}

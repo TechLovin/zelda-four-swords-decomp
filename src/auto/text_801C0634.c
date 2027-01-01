@@ -4,16 +4,34 @@
 
 #pragma exceptions on
 
-typedef struct Vec2f {
+#pragma cplusplus on
+struct Vec2f {
+    Vec2f() {}
+    Vec2f(const Vec2f& other) {
+        x = other.x;
+        y = other.y;
+    }
+
+    Vec2f& operator+=(const Vec2f& other) {
+        x += other.x;
+        y += other.y;
+        return *this;
+    }
+    Vec2f& operator-=(const Vec2f& other) {
+        x -= other.x;
+        y -= other.y;
+        return *this;
+    }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
-} Vec2f;
+};
 
-typedef struct Vec3f {
+struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-} Vec3f;
+};
 
 typedef struct SinCosEntry {
     /* 0x0 */ f32 sin;
@@ -139,7 +157,8 @@ void fn_801C0634(UnkActor* self) {
 
     Vec2f_set(&diff, self->mTargetPos.x, self->mTargetPos.y);
     Vec2f_subFrom(&diff, &self->mCenter);
-    Vec2f_set(&dir, diff.x, diff.y);
+    dir.x = diff.x;
+    dir.y = diff.y;
     length = lengthSquared(dir.x, dir.y);
     if (!(length <= lbl_8053ED6C * lbl_80539D44[0])) {
         length = invSqrt(length);
@@ -161,7 +180,8 @@ void fn_801C0634(UnkActor* self) {
     fn_801CD8E4(&self->mCenter.y, center.y, lbl_8053ED30, lbl_8053ED34);
 
     Vec2f_set(&pos, self->mCenter.x, self->mCenter.y);
-    Vec2f_addTo(&pos, &dir);
+    pos.x += dir.x;
+    pos.y += dir.y;
     fn_801CD8E4(&self->mTargetPos.x, pos.x, lbl_8053ED78, lbl_8053ED34);
     fn_801CD8E4(&self->mTargetPos.y, pos.y, lbl_8053ED78, lbl_8053ED34);
 
@@ -194,7 +214,8 @@ void fn_801C0634(UnkActor* self) {
     rotated.x = offset.x * cosShort(-turn) - offset.y * sinShort(-turn);
     rotated.y = offset.x * sinShort(-turn) + offset.y * cosShort(-turn);
     Vec2f_set(&newPos, self->mCenter.x, self->mCenter.y);
-    Vec2f_addTo(&newPos, &rotated);
+    newPos.x += rotated.x;
+    newPos.y += rotated.y;
     self->mTargetPos.x = newPos.x;
     self->mTargetPos.y = newPos.y;
 }

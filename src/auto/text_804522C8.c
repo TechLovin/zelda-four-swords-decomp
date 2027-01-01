@@ -320,25 +320,7 @@ extern "C" void fn_80452350(UnkClass_8045270C* self) {
     fn_804310CC(lbl_8053AEC0);
     self->unk_0xF8 = 0;
     self->unk_0xFE = 0;
-
-    for (s32 i = 0; i < 3; i++) {
-        fn_80402E08(self->unk_0x48[i], lbl_80543DF8, lbl_80543DFC);
-        fn_80402E08(self->unk_0x60[i], lbl_80543DF8, lbl_80543DFC);
-        self->unk_0x48[i]->unk_0x20 = 0;
-        self->unk_0x60[i]->unk_0x20 = 0;
-        self->unk_0x48[i]->mPane->setAlpha(0);
-        self->unk_0x48[i]->mAlphaTimer = 0;
-        self->unk_0x54[i]->mPane->setAlpha(0);
-        self->unk_0x54[i]->mAlphaTimer = 0;
-        self->unk_0x60[i]->mPane->setAlpha(0);
-        self->unk_0x60[i]->mAlphaTimer = 0;
-    }
-
-    self->unk_0x04->search('Pcul01')->move(lbl_80543DF8 + self->unk_0x114, self->unk_0x118 + self->unk_0x108[self->unk_0xF8]);
-    self->unk_0x04->search('Pcul01')->setAlpha(0);
-    self->unk_0x132 = 0;
-    self->unk_0xFE = 0;
-    self->unk_0xFA = 2;
+    resetPanes(self);
     self->unk_0xFC = 0;
 
     self->unk_0x08->mPane->setAlpha(0);

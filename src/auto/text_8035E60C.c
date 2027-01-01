@@ -135,3 +135,4 @@ void fn_8035E60C(void) {
         lbl_8053A2B4 = 1;
     }
 }
+__declspec(section ".ctors") extern void (*const fn_8035E60C_reference)(void) = fn_8035E60C;

@@ -356,26 +356,26 @@ typedef struct J3DColorChanInfo {
 
 extern const J3DColorChanInfo lbl_8053BBD8; /* j3dDefaultColorChanInfo */
 
-static inline u32 calcColorChanID(u16 enable, u8 matSrc, u32 lightMask, u8 ambSrc, u32 diffuseFn, u32 attnFn) {
+#pragma cplusplus on
+static inline u32 calcColorChanID(u16 enable, u8 matSrc, u8 lightMask, u8 ambSrc, u8 diffuseFn, u8 attnFn) {
     u32 reg = 0;
     reg = (reg & ~0x0002) | (enable << 1);
     reg = (reg & ~0x0001) | matSrc;
     reg = (reg & ~0x0040) | (ambSrc << 6);
-    reg = (reg & ~0x0004) | ((lightMask & 0x01 ? 1 : 0) << 2);
-    reg = (reg & ~0x0008) | ((lightMask & 0x02 ? 1 : 0) << 3);
-    reg = (reg & ~0x0010) | ((lightMask & 0x04 ? 1 : 0) << 4);
-    reg = (reg & ~0x0020) | ((lightMask & 0x08 ? 1 : 0) << 5);
-    reg = (reg & ~0x0800) | ((lightMask & 0x10 ? 1 : 0) << 11);
-    reg = (reg & ~0x1000) | ((lightMask & 0x20 ? 1 : 0) << 12);
-    reg = (reg & ~0x2000) | ((lightMask & 0x40 ? 1 : 0) << 13);
-    reg = (reg & ~0x4000) | ((lightMask & 0x80 ? 1 : 0) << 14);
+    reg = (reg & ~0x0004) | (bool(lightMask & 0x01) << 2);
+    reg = (reg & ~0x0008) | (bool(lightMask & 0x02) << 3);
+    reg = (reg & ~0x0010) | (bool(lightMask & 0x04) << 4);
+    reg = (reg & ~0x0020) | (bool(lightMask & 0x08) << 5);
+    reg = (reg & ~0x0800) | (bool(lightMask & 0x10) << 11);
+    reg = (reg & ~0x1000) | (bool(lightMask & 0x20) << 12);
+    reg = (reg & ~0x2000) | (bool(lightMask & 0x40) << 13);
+    reg = (reg & ~0x4000) | (bool(lightMask & 0x80) << 14);
     reg = (reg & ~0x0180) | ((attnFn == 0 ? 0 : diffuseFn) << 7);
     reg = (reg & ~0x0200) | ((attnFn != 2) << 9);
     reg = (reg & ~0x0400) | ((attnFn != 0) << 10);
     return reg;
 }
 
-#pragma cplusplus on
 typedef struct J3DColorChan {
     J3DColorChan() {
         /* the original compares the u8 with 0xFFFF here, which is never true */
@@ -1003,6 +1003,38 @@ extern "C" s32 fn_800DFD94(J3DMaterialTable* self, J3DAnmTevRegKey* anm) {
     }
     return result;
 }
+
+extern "C" J3DMaterialFactory_v21* fn_800DFEFC(J3DMaterialFactory_v21* __restrict self, const J3DMaterialBlock_v21* __restrict block) {
+    self->mMaterialNum = block->mMaterialNum;
+    self->mpMaterialInitData = (J3DMaterialInitData_v21*)fn_800E1300((u8*)block, block->mMaterialInitDataOffset);
+    self->mpMaterialID = fn_800A64FC(block, block->mMaterialIDOffset);
+    self->mpCullMode = fn_800B190C(block, block->mCullModeOffset);
+    self->mpMatColor = fn_800B18F4(block, block->mMatColorOffset);
+    self->mpColorChanNum = fn_800A64CC(block, block->mColorChanNumOffset);
+    self->mpColorChanInfo = fn_800CC040(block, block->mColorChanInfoOffset);
+    self->mpTexGenNum = fn_800A64CC(block, block->mTexGenNumOffset);
+    self->mpTexCoordInfo = fn_800CC010(block, block->mTexCoordInfoOffset);
+    self->unk_0x20 = fn_800CBFF8(block, block->unk_0x30);
+    self->mpTexMtxInfo = fn_800CBFE0(block, block->mTexMtxInfoOffset);
+    self->unk_0x28 = fn_800CBFE0(block, block->unk_0x38);
+    self->mpTexNo = fn_800A64FC(block, block->mTexNoOffset);
+    self->mpTevOrderInfo = fn_800CBFC8(block, block->mTevOrderInfoOffset);
+    self->mpTevColor = fn_800B187C(block, block->mTevColorOffset);
+    self->mpTevKColor = fn_800B18F4(block, block->mTevKColorOffset);
+    self->mpTevStageNum = fn_800A64CC(block, block->mTevStageNumOffset);
+    self->mpTevStageInfo = fn_800CBFB0(block, block->mTevStageInfoOffset);
+    self->unk_0x48 = fn_800CBF98(block, block->unk_0x54);
+    self->mpTevSwapModeTableInfo = fn_800CBF80(block, block->mTevSwapModeTableInfoOffset);
+    self->mpFogInfo = fn_800CBF68(block, block->mFogInfoOffset);
+    self->mpAlphaCompInfo = fn_800CBF50(block, block->mAlphaCompInfoOffset);
+    self->mpBlendInfo = fn_800CBF38(block, block->mBlendInfoOffset);
+    self->mpZModeInfo = fn_800CBF20(block, block->mZModeInfoOffset);
+    self->mpZCompLoc = fn_800A64CC(block, block->mZCompLocOffset);
+    self->mpDither = fn_800A64CC(block, block->mDitherOffset);
+    self->mpNBTScaleInfo = fn_800CBF08(block, block->mNBTScaleInfoOffset);
+    return self;
+}
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
@@ -1438,31 +1470,30 @@ extern "C" void fn_800E221C(const J3DShapeMtxMultiConcatView* self) {
 
     if (lbl_8053AA11 == 0) {
         J3DShapeMtxConcatViewLoadFunc func = lbl_8049BB50[lbl_8053AA08];
-        s32 useMtxNum = self->mUseMtxNum;
         const u16* indexTable = self->mUseMtxIndexTable;
+        s32 useMtxNum = self->mUseMtxNum;
 
-        for (s32 i = 0; i < useMtxNum; i++) {
-            if (indexTable[i] != 0xFFFF) {
-                u16 drawMtxIndex =
-                    lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxIndex[indexTable[i]];
+        for (s32 i = 0; i < useMtxNum; i++, indexTable++) {
+            if (*indexTable != 0xFFFF) {
+                u16 drawMtxIndex = lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxIndex[*indexTable];
                 J3DSys_setModelDrawMtx(
                     &lbl_80536C50,
-                    lbl_8053AA18[lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxFlag[indexTable[i]]]);
+                    lbl_8053AA18[lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxFlag[*indexTable]]);
                 (self->*func)(i, drawMtxIndex);
             }
         }
     } else {
         const u16* importantMtxIndex = lbl_80536C50.mModel->mModelData->mJointTree.mWEvlpImportantMtxIdx;
         J3DSys_setModelDrawMtx(&lbl_80536C50, lbl_8053AA18[0]);
-        s32 useMtxNum = self->mUseMtxNum;
         const u16* indexTable = self->mUseMtxIndexTable;
+        s32 useMtxNum = self->mUseMtxNum;
 
-        for (s32 i = 0; i < useMtxNum; i++) {
+        for (s32 i = 0; i < useMtxNum; i++, indexTable++) {
             J3DShapeMtxConcatViewLoadFunc func = lbl_8049BBB0[lbl_8053AA08];
-            if (indexTable[i] != 0xFFFF) {
-                u16 drawMtxIndex = importantMtxIndex[indexTable[i]];
+            if (*indexTable != 0xFFFF) {
+                u16 drawMtxIndex = importantMtxIndex[*indexTable];
                 if (drawMtxIndex != lbl_80539B14[i]) {
-                    if (lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxFlag[indexTable[i]] == 0) {
+                    if (lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxFlag[*indexTable] == 0) {
                         func = lbl_8049BB50[lbl_8053AA08];
                     }
                     (self->*func)(i, drawMtxIndex);

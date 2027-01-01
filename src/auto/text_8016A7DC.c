@@ -78,6 +78,55 @@ static inline void Vec3f_add(Vec3f* __restrict dst, const Vec3f* __restrict src)
 static inline f32 getScrollPos(f32 cameraPos, f32 rate) {
     f32 scroll = cameraPos * rate;
 
-    return (cameraPos - scroll) + (f32)((s32)(scroll * lbl_8053D954) * 512);
+    return (cameraPos - scroll) + (f32)((s32)(scroll / 512.0f) * 512);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8016A7DC(void* self, J3DModel* model, const Vec3f* offset, s32 layer, u8 scrollX, u8 scrollY, f32 rate,
+                            f32 scale) {
+    Mtx mtx;
+    Vec3f pos;
+    UnkCamera* camera;
+    f32 z;
+
+    if (layer == 1 && isActive(lbl_8053AAF8)) {
+        return;
+    }
+
+    camera = lbl_8053AB10->mCamera;
+    z = lbl_8053D950 * (f32)(layer * 1024);
+    if (scrollX) {
+        pos.x = getScrollPos(-camera->mViewMtx[0][3], rate);
+    } else {
+        pos.x = lbl_8053D944;
+    }
+    if (scrollY) {
+        pos.y = getScrollPos(-camera->mViewMtx[1][3], rate);
+    } else {
+        pos.y = lbl_8053D944;
+    }
+    pos.z = z;
+    pos.y += z;
+    Vec3f_add(&pos, offset);
+
+    mtx[0][0] = lbl_8053D93C;
+    mtx[0][1] = lbl_8053D944;
+    mtx[0][2] = lbl_8053D944;
+    mtx[0][3] = pos.x;
+    mtx[1][0] = lbl_8053D944;
+    mtx[1][1] = lbl_8053D944;
+    mtx[1][2] = lbl_8053D93C;
+    mtx[1][3] = pos.y;
+    mtx[2][0] = lbl_8053D944;
+    mtx[2][1] = lbl_8053D93C;
+    mtx[2][2] = lbl_8053D944;
+    mtx[2][3] = pos.z;
+
+    Vec3f_set(&model->mBaseScale, scale, lbl_8053D93C, scale);
+    model->setBaseTRMtx(mtx);
+    model->calc();
+    model->entry();
+    model->viewCalc();
 }
 #pragma cplusplus reset

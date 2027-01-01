@@ -115,6 +115,25 @@ static inline s32 isInTable13(const u16* table, u16 tile) {
     return FALSE;
 }
 
+static inline s32 isInLayerTable(u16 tile, int layer) {
+    s32 i;
+
+    if (isLayerRemapped(layer)) {
+        for (i = 0; i < 5; i++) {
+            if (tile == lbl_8046AB20[i]) {
+                return TRUE;
+            }
+        }
+    } else {
+        for (i = 0; i < 13; i++) {
+            if (tile == lbl_8046AB04[i]) {
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+
 static inline s32 isInTable5(const u16* table, u16 tile) {
     s32 i;
 
@@ -126,4 +145,26 @@ static inline s32 isInTable5(const u16* table, u16 tile) {
     return FALSE;
 }
 
+s32 fn_802252F4(UnkVec2_80226AE0* pos, s32 layer) {
+    u16 tile = getTile(fn_802D6A9C(), *pos, layer);
 
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        if (fn_802D6A9C()->unk_0x4 == 7 && fn_802D6A9C()->unk_0x8 == 0) {
+            return isInTable13(lbl_8046AAE8, tile);
+        }
+        if (fn_802D6A9C()->unk_0x4 == 7 && fn_802D6A9C()->unk_0x8 == 2) {
+            if (isLayerRemapped(layer)) {
+                return isInTable5(lbl_8046AB20, tile);
+            }
+            return isInTable13(lbl_8046AB04, tile);
+        }
+        return FALSE;
+    } else {
+        s32 stage = lbl_80529DEC.unk_0x12C + lbl_80529DEC.unk_0x128 * 4;
+
+        if (stage == 4 || stage == 9) {
+            return isInTable13(lbl_8046AAE8, tile);
+        }
+    }
+    return FALSE;
+}

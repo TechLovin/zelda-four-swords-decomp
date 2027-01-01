@@ -121,12 +121,6 @@ extern const f32 lbl_8053BFF4;     /* 5.0f */
 extern const f32 lbl_8053BFF8;     /* 20.0f */
 extern const f32 lbl_8053BFFC;     /* 10.0f */
 extern const f32 lbl_8053C00C;     /* 0.2f */
-extern const f32 lbl_8053C048;     /* 50.0f */
-extern const f32 lbl_8053C060;     /* -20.0f */
-extern const f32 lbl_8053C064;     /* -2.0f */
-extern const f32 lbl_8053C068;     /* -21.0f */
-extern const f32 lbl_8053C06C;     /* -35.0f */
-extern const f32 lbl_8053C070;     /* 22.0f */
 extern const f32 lbl_8053C074;     /* 0.05f */
 extern const f32 lbl_8053C078;     /* 100.0f */
 extern const f32 lbl_8053C07C;     /* 480.0f */

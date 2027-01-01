@@ -81,23 +81,6 @@ typedef struct SinCosEntry {
     /* 0x4 */ f32 cos;
 } SinCosEntry;
 
-typedef struct UnkFire UnkFire;
-
-typedef struct UnkFireVtable {
-    /* 0x00 */ void* unk_0x00[9];
-    /* 0x24 */ void (*unk_0x24)(UnkFire* self);
-} UnkFireVtable;
-
-/* 'FIRE' actor */
-struct UnkFire {
-    /* 0x000 */ UnkFireVtable* vtable;
-    /* 0x004 */ s32 mLayer;
-    /* 0x008 */ u8 unk_0x008[4];
-    /* 0x00C */ Vec3f mPos;
-    /* 0x018 */ u8 unk_0x018[0x78];
-    /* 0x090 */ u32 mParams;
-};
-
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern f32 lbl_80534C00[];         /* atan table */
 extern const f32 lbl_8053E1B0; /* 32768.0f / 3.1415927f */

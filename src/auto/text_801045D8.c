@@ -5,6 +5,7 @@
 #pragma exceptions on
 
 /* textures of the buildings, their covers and their doors */
+const char lbl_80463C30[] = "bg_tenkuu.bti";
 const char lbl_80463C40[] = "tenkuunotou.bti";
 const char lbl_80463C50[] = "koorinoshinden.bti";
 const char lbl_80463C64[] = "yaminosinden.bti";

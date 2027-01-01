@@ -3214,7 +3214,6 @@ extern "C" void fn_800EF0CC(const f32 (*__restrict src)[4], f32 (*__restrict dst
     trans->y = src[1][3];
     trans->z = src[2][3];
 }
-#pragma scheduling reset
 #pragma cplusplus reset
 f32 fn_800EF258(f32 time, u16 keyNum, const f32* keyFrames) {
     s32 count;

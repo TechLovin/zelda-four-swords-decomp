@@ -132,9 +132,7 @@ static inline void setDirection(UnkActor* self, s32 direction) {
 
 void fn_80122148(UnkActor* self) {
     Vec3f pos;
-    s32 player;
     s32 carrier;
-    s32 nextLayer;
 
     if (getPlayerIndex(self) < 0) {
         return;

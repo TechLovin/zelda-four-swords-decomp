@@ -1127,7 +1127,7 @@ void fn_80091EC4(JUTResFont* self, s32 code, s32 texMapID) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80092044(JUTResFont* self, s32 chr, u16* leadPtr) {
+extern "C" s32 fn_80092044(const JUTResFont* self, s32 chr, u16* leadPtr) {
     s32 hi = JSUHiByte(chr);
     s32 lo = JSULoByte(chr);
     s32 index = lo - 0x40;

@@ -440,6 +440,22 @@ void fn_800D09BC(u32 light, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2);    
 void fn_800D0CD4(u32 light, GXColor color);                                      /* J3DGDSetLightColor */
 void fn_800D0DE4(u32 light, f32 x, f32 y, f32 z);                                /* J3DGDSetLightPos */
 void fn_800D0FD0(u32 light, f32 x, f32 y, f32 z);                                /* J3DGDSetLightDir */
+/* J3DGDSetTexLookupMode */
+void fn_800D1AD0(u32 texMap, u8 wrapS, u8 wrapT, u8 minFilter, u8 magFilter, f32 minLOD, f32 maxLOD, f32 LODBias,
+                 u8 biasClamp, u8 doEdgeLOD, u8 maxAnisotropy);
+void fn_800D1C7C(u32 texMap, u16 width, u16 height, u32 format); /* J3DGDSetTexImgAttr */
+void fn_800D1D24(u32 texMap, void* image);                       /* J3DGDSetTexImgPtr */
+void fn_800D1E88(u32 texMap, u32 tmemAddr, u32 format);          /* J3DGDSetTexTlut */
+void fn_800D1F20(void* tlut, u32 tmemAddr, u32 size);            /* J3DGDLoadTlut */
+
+typedef struct J3DTexCoordScaleInfo {
+    /* 0x0 */ u16 mScaleS;
+    /* 0x2 */ u16 mScaleT;
+    /* 0x4 */ u16 mWrapS;
+    /* 0x6 */ u16 mWrapT;
+} J3DTexCoordScaleInfo; // size 0x8
+
+extern J3DTexCoordScaleInfo lbl_80536E3C[8]; /* J3DSys::sTexCoordScaleTable */
 
 static inline void GDOverflowCheck(u32 size) {
     if (lbl_8053A760->ptr + size > lbl_8053A760->top) {

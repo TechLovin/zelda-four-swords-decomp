@@ -838,26 +838,20 @@ extern "C" JAUSoundNameTable* fn_8003D728(JAUSection* self, const void* bstn, u3
 extern "C" JAIStreamDataMgr* fn_8003D7F4(JAUSection* self, const void* bsft, bool convertPaths) {
     {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
-        JAIStreamDataMgr* dataMgr = 0;
+        StreamDataMgrBase* dataMgr = 0;
         if (convertPaths) {
-            JAUStreamFileTable* fileTable = (JAUStreamFileTable*)fn_80084370(sizeof(JAUStreamFileTable));
-            if (fileTable != NULL) {
-                fileTable = JAUStreamFileTable_ct(fileTable, bsft);
-            }
+            StreamFileTable* fileTable = new StreamFileTable(bsft);
             if (fileTable->isValid()) {
                 dataMgr = fileTable;
             }
         } else {
-            JAUStreamPathMgr* pathMgr = (JAUStreamPathMgr*)fn_80084370(sizeof(JAUStreamPathMgr));
-            if (pathMgr != NULL) {
-                JAUStreamPathMgr_ct(pathMgr);
-            }
+            StreamPathMgr* pathMgr = new StreamPathMgr();
             fn_8003C7A0(&pathMgr->mTable, bsft);
             if (pathMgr->isValid()) {
                 dataMgr = pathMgr;
             }
         }
-        self->mSectionHeap->mStreamDataMgr = dataMgr;
+        self->mSectionHeap->mStreamDataMgr = (JAIStreamDataMgr*)dataMgr;
     }
     return self->mSectionHeap->mStreamDataMgr;
 }
@@ -1183,21 +1177,22 @@ extern "C" s32 fn_8003E9FC(void) {
     return 0;
 }
 
-extern "C" JAUSectionHeap* fn_8003EA04(JAUSectionHeap* self, s16 shouldDelete) {
+extern "C" JAUSection* fn_8003EA04(JAUSection* self, s16 shouldDelete) {
     if (self != NULL) {
-        self->vtable = lbl_80495540;
-        self->seqDataMgrVtable = lbl_80495540 + 0x10;
-        JAUSectionHeapData_dt(&static_cast<JAUSectionHeapData&>(*self));
-        JSUList_dt(&self->mSectionList);
-        fn_80024B98(&self->seqDataMgrVtable, 0);
-        JAUSectionHeapInstance_dt(&static_cast<JAUSectionHeapInstance&>(*self));
+        JAUSectionHeap* sectionHeap = (JAUSectionHeap*)self;
+        sectionHeap->vtable = lbl_80495540;
+        sectionHeap->seqDataMgrVtable = lbl_80495540 + 0x10;
+        JAUSectionHeapData_dt(&static_cast<JAUSectionHeapData&>(*sectionHeap));
+        JSUList_dt(&sectionHeap->mSectionList);
+        fn_80024B98(&sectionHeap->seqDataMgrVtable, 0);
+        JAUSectionHeapInstance_dt(&static_cast<JAUSectionHeapInstance&>(*sectionHeap));
 
         /* JAUSection::~JAUSection */
         if (self != NULL) {
             self->vtable = lbl_804955A4;
-            JAUSectionData_dt(&static_cast<JAUSectionData&>(*(JAUSection*)self));
-            if (&((JAUSection*)self)->mLink != NULL) {
-                fn_80086E44(&((JAUSection*)self)->mLink, 0);
+            JAUSectionData_dt(&static_cast<JAUSectionData&>(*self));
+            if (&self->mLink != NULL) {
+                fn_80086E44(&self->mLink, 0);
             }
             fn_8007E75C(self, 0);
         }

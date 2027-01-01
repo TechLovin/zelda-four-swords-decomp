@@ -66,3 +66,38 @@ static inline u8 UnkBox_intersects(const UnkBox* a, const UnkBox* b) {
     }
     return result;
 }
+
+u8 fn_802570BC(UnkPlayer* player, const UnkBox* box, s32 layer, UnkVec2* outPos) {
+    s32 i;
+
+    if (fn_80249068(player)) {
+        return FALSE;
+    }
+    if (fn_802413E8(player)) {
+        return FALSE;
+    }
+    for (i = 0; i < 3; i++) {
+        if (player->unk_0xB1C[i] >= 0 && player->unk_0xB5C[i] == layer) {
+            if (UnkBox_intersects(&player->unk_0x550[i], box)) {
+                outPos->x = lbl_805400C0 * (player->unk_0x550[i].left - player->unk_0x550[i].right) + player->unk_0x550[i].right;
+                outPos->y = lbl_805400C0 * (player->unk_0x550[i].top - player->unk_0x550[i].bottom) + player->unk_0x550[i].bottom;
+                return TRUE;
+            }
+        }
+    }
+    if (player->unk_0xB28 >= 0 && layer == player->mLayer) {
+        if (UnkBox_intersects(&player->unk_0x580, box)) {
+            outPos->x = lbl_805400C0 * (player->unk_0x580.left - player->unk_0x580.right) + player->unk_0x580.right;
+            outPos->y = lbl_805400C0 * (player->unk_0x580.top - player->unk_0x580.bottom) + player->unk_0x580.bottom;
+            return TRUE;
+        }
+    }
+    if (player->unk_0xB3C >= 0 && player->unk_0xB70 == layer) {
+        if (UnkBox_intersects(&player->unk_0x5A0, box)) {
+            outPos->x = lbl_805400C0 * (player->unk_0x5A0.left - player->unk_0x5A0.right) + player->unk_0x5A0.right;
+            outPos->y = lbl_805400C0 * (player->unk_0x5A0.top - player->unk_0x5A0.bottom) + player->unk_0x5A0.bottom;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}

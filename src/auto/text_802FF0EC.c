@@ -82,7 +82,8 @@ static inline bool drawPlayerScreens(UnkStruct_802FF0EC* self) {
     for (s32 i = 0; i < 4; i++) {
         if (self->unk_0x0148[i] != 0 && lbl_8053AAF8->unk_0x4C != 0xC) {
             if (self->unk_0x0214 != 0 && (i == self->unk_0x0230 || self->unk_0x0230 == -1)) {
-                drawUnkFC(self, self->unk_0x0230 == -1, &self->unk_0x021C);
+                fn_80432750(self->unk_0x00FC, self->unk_0x0230 == -1, self->unk_0x021C.x, self->unk_0x021C.y,
+                            self->unk_0x021C.width, self->unk_0x021C.height);
                 drawn = true;
             }
 

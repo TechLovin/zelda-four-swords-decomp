@@ -1887,6 +1887,9 @@ extern void (*lbl_80539C8C)(s32 chan, PADStatus* status, u32 data[2]); // MakeSt
 #define PAD_SPEC_4 4
 #define PAD_SPEC_5 5
 
+extern u32 lbl_80539C80; // XPatchBits
+
+#define SI_GC_CONTROLLER 0x09000000
 #define SI_GC_WIRELESS 0x80000000
 #define SI_WIRELESS_RECEIVED 0x40000000
 #define SI_GC_NOMOTOR 0x20000000
@@ -4069,6 +4072,7 @@ s64 __OSGetSystemTime(void) {
     return result;
 }
 
+#pragma peephole off
 void fn_80046464(s32 days, OSCalendarTime* td) {
     s32 year;
     s32 n;
@@ -4089,7 +4093,7 @@ void fn_80046464(s32 days, OSCalendarTime* td) {
     td->mon = month;
     td->mday = days - md[month] + 1;
 }
-
+#pragma peephole reset
 extern void (*_ctors[])(void);
 void __init_cpp(void) {
     void (**constructor)(void);
@@ -5627,6 +5631,58 @@ void fn_8004C228(void) {
         fn_8004613C(&lbl_8053A574);
     } while (count == lbl_8053A56C);
     OSRestoreInterrupts(enabled);
+}
+
+void fn_8004C550(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, BOOL black) {
+    VIBss* vi = &lbl_804B5A08;
+    u16 actualPrbOdd;
+    u16 actualPrbEven;
+    u16 actualPsbOdd;
+    u16 actualPsbEven;
+    u16 actualAcv;
+    u16 c;
+    u16 d;
+
+    if (vi->regs[VI_CLOCK_SEL] & 1) {
+        c = 1;
+        d = 2;
+    } else {
+        c = 2;
+        d = 1;
+    }
+
+    if (dispPosY % 2 == 0) {
+        actualPrbOdd = prbOdd + d * dispPosY;
+        actualPsbOdd = psbOdd + d * ((c * acv - dispSizeY) - dispPosY);
+        actualPrbEven = prbEven + d * dispPosY;
+        actualPsbEven = psbEven + d * ((c * acv - dispSizeY) - dispPosY);
+    } else {
+        actualPrbOdd = prbEven + d * dispPosY;
+        actualPsbOdd = psbEven + d * ((c * acv - dispSizeY) - dispPosY);
+        actualPrbEven = prbOdd + d * dispPosY;
+        actualPsbEven = psbOdd + d * ((c * acv - dispSizeY) - dispPosY);
+    }
+
+    actualAcv = dispSizeY / c;
+
+    if (black) {
+        actualPrbOdd += 2 * actualAcv - 2;
+        actualPsbOdd += 2;
+        actualPrbEven += 2 * actualAcv - 2;
+        actualPsbEven += 2;
+        actualAcv = 0;
+    }
+
+    vi->regs[0] = equ | actualAcv << 4;
+    lbl_8053A598 |= VI_BITMASK(0);
+    vi->regs[7] = actualPrbOdd;
+    lbl_8053A598 |= VI_BITMASK(7);
+    vi->regs[6] = actualPsbOdd;
+    lbl_8053A598 |= VI_BITMASK(6);
+    vi->regs[9] = actualPrbEven;
+    lbl_8053A598 |= VI_BITMASK(9);
+    vi->regs[8] = actualPsbEven;
+    lbl_8053A598 |= VI_BITMASK(8);
 }
 
 void fn_8004CF18(void) {
@@ -7976,6 +8032,65 @@ void fn_8005660C(s32 chan, s32 result) {
     fn_800532CC(card, result);
     callback(chan, result);
 }
+
+extern BOOL fn_800726A8(s32 chan, void* extCallback);
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+s32 fn_80056744(s32 chan, void* workArea, CARDCallback detachCallback, CARDCallback attachCallback) {
+    CARDControl* card;
+    BOOL enabled;
+
+    if (chan < 0 || chan >= 2) {
+        return CARD_RESULT_FATAL_ERROR;
+    }
+    if (*(u8*)0x800030E3 & 0x80) {
+        return CARD_RESULT_NOCARD;
+    }
+
+    card = &lbl_804B5BA0[chan];
+    enabled = OSDisableInterrupts();
+    if (card->result == CARD_RESULT_BUSY) {
+        OSRestoreInterrupts(enabled);
+        return CARD_RESULT_BUSY;
+    }
+
+    if (!card->attached && (fn_80073200(chan) & 8)) {
+        OSRestoreInterrupts(enabled);
+        return CARD_RESULT_WRONGDEVICE;
+    }
+
+    card->result = CARD_RESULT_BUSY;
+    card->workArea = workArea;
+    card->extCallback = detachCallback;
+    card->apiCallback = attachCallback ? attachCallback : fn_800522B4;
+    card->exiCallback = NULL;
+
+    if (!card->attached && !fn_800726A8(chan, fn_800522EC)) {
+        card->result = CARD_RESULT_NOCARD;
+        OSRestoreInterrupts(enabled);
+        return CARD_RESULT_NOCARD;
+    }
+
+    card->mountStep = 0;
+    card->attached = TRUE;
+    fn_80072384(chan, NULL);
+    fn_8004061C(&card->alarm);
+
+    card->currentDir = NULL;
+    card->currentFat = NULL;
+    OSRestoreInterrupts(enabled);
+
+    card->unlockCallback = fn_8005660C;
+    if (!EXILock(chan, 0, fn_80052584)) {
+        return CARD_RESULT_READY;
+    }
+
+    card->unlockCallback = NULL;
+    return fn_800561FC(chan);
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 s32 fn_800568E4(s32 chan, void* workArea, CARDCallback detachCallback) {
@@ -10727,6 +10842,8 @@ void fn_8005EF80(s32 stage, s32 coord, u32 map, s32 color) {
     u32* ptref;
     u32 tmap;
     u32 tcoord;
+    u32 chan;
+    u32 enable;
 
     ptref = &__GXData->tref[stage / 2];
     __GXData->texmapId[stage] = map;
@@ -10747,13 +10864,17 @@ void fn_8005EF80(s32 stage, s32 coord, u32 map, s32 color) {
     if (stage & 1) {
         SET_REG_FIELD(*ptref, 3, 12, tmap);
         SET_REG_FIELD(*ptref, 3, 15, tcoord);
-        SET_REG_FIELD(*ptref, 3, 19, color == 0xFF ? 7 : lbl_80497500[color]);
-        SET_REG_FIELD(*ptref, 1, 18, map != 0xFF && !(map & 0x100));
+        chan = color == 0xFF ? 7 : lbl_80497500[color];
+        SET_REG_FIELD(*ptref, 3, 19, chan);
+        enable = map != 0xFF && !(map & 0x100);
+        SET_REG_FIELD(*ptref, 1, 18, enable);
     } else {
         SET_REG_FIELD(*ptref, 3, 0, tmap);
         SET_REG_FIELD(*ptref, 3, 3, tcoord);
-        SET_REG_FIELD(*ptref, 3, 7, color == 0xFF ? 7 : lbl_80497500[color]);
-        SET_REG_FIELD(*ptref, 1, 6, map != 0xFF && !(map & 0x100));
+        chan = color == 0xFF ? 7 : lbl_80497500[color];
+        SET_REG_FIELD(*ptref, 3, 7, chan);
+        enable = map != 0xFF && !(map & 0x100);
+        SET_REG_FIELD(*ptref, 1, 6, enable);
     }
 
     GX_WRITE_BP_REG(*ptref);

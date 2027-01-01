@@ -81,7 +81,7 @@ extern u8 lbl_8053AA80;
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern void* lbl_8053AF80;
 
-s32 fn_800FE3EC(UnkStruct_800FD498* self, s32 id, Vec3f pos, s32 type);
+s32 fn_800FE3EC(UnkStruct_800FD498* self, s32 id, const Vec3f& pos, s32 type);
 JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7,
                             f32 scale);
 void fn_801D1F14(AnimPlayer* anim, f32 value);
@@ -130,6 +130,10 @@ extern "C" s32 fn_801096C8(UnkActor* self, s32 state) {
             self->unk_0x338 = TRUE;
             fn_801D22DC((AnimPlayer*)self->mAnim, 7, 2, 0);
             break;
+        case 2:
+        case 3:
+        case 4:
+            break;
         case 5: {
             s32 index = self->unk_0x16C;
             if (index != -1) {
@@ -141,20 +145,14 @@ extern "C" s32 fn_801096C8(UnkActor* self, s32 state) {
         case 6:
             fn_801D22DC((AnimPlayer*)self->mAnim, 2, 2, 0);
             break;
-        case 7: {
-            Vec3f pos(self->mPos);
-            pos.y += lbl_8053C3E4;
-            fn_8013CC50(self->mLayer, &pos, 0x33A, 0, 0, NULL, NULL, 1, lbl_8053C3E8);
+        case 7:
+            createEffect(self);
             fn_801D22DC((AnimPlayer*)self->mAnim, 9, 0, 0);
             break;
-        }
-        case 8: {
-            Vec3f pos(self->mPos);
-            pos.y += lbl_8053C3E4;
-            fn_8013CC50(self->mLayer, &pos, 0x33A, 0, 0, NULL, NULL, 1, lbl_8053C3E8);
+        case 8:
+            createEffect(self);
             fn_801D22DC((AnimPlayer*)self->mAnim, 2, 2, 0);
             break;
-        }
         case 9:
             fn_801D22DC((AnimPlayer*)self->mAnim, fn_80230CFC(self->mPlayerIndex), 2, 0);
             break;
@@ -172,24 +170,17 @@ extern "C" s32 fn_801096C8(UnkActor* self, s32 state) {
                 fn_80230AD4(i);
             }
             break;
-        case 13: {
+        case 13:
             for (s32 i = 0; i < 4; i++) {
                 fn_80230224(i, 0);
                 if (lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) {
                     fn_8023764C(i, 0);
                 }
             }
-            s32 id = self->unk_0x310;
-            if (id >= 0) {
-                UnkActor* limt = fn_801F666C(fn_801F856C(), id);
-                if (limt != NULL && limt->mType == 'LIMT') {
-                    limt->unk_0x11C = FALSE;
-                }
-            }
+            hideLimt(self->unk_0x310);
             self->unk_0x308 = 0;
             self->unk_0x310 = -1;
             return 1;
-        }
         case 14:
             fn_801D22DC((AnimPlayer*)self->mAnim, 2, 2, 0);
             lbl_8053AA80 = FALSE;
@@ -198,16 +189,13 @@ extern "C" s32 fn_801096C8(UnkActor* self, s32 state) {
             self->unk_0x30C = 0;
             self->unk_0x310 = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, &self->mPos, 0, -1, -1);
             break;
-        case 15: {
+        case 15:
             if (self->mRailId > 0 && self->unk_0x320 == 0) {
                 fn_800FE3EC(&self->mRail, self->mRailId, self->mPos, self->mLayer);
             }
             fn_8023077C();
-            Vec3f pos(self->mPos);
-            pos.y += lbl_8053C3E4;
-            fn_8013CC50(self->mLayer, &pos, 0x33A, 0, 0, NULL, NULL, 1, lbl_8053C3E8);
+            createEffect(self);
             break;
-        }
         case 16:
             fn_80230534(0);
             fn_801D22DC((AnimPlayer*)self->mAnim, 7, 2, 0);
@@ -216,10 +204,6 @@ extern "C" s32 fn_801096C8(UnkActor* self, s32 state) {
             break;
         case 17:
             self->unk_0x338 = TRUE;
-            break;
-        case 2:
-        case 3:
-        case 4:
             break;
         default:
             return 0;

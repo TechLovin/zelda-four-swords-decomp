@@ -91,6 +91,14 @@ static inline Vec3f operator-(const Vec3f& a, const Vec3f& b) {
     return result;
 }
 
+static inline void Vec3f_sub(Vec3f* dst, const Vec3f* a, const Vec3f* b) {
+    Vec3f temp;
+
+    Vec3f_copy(&temp, a);
+    Vec3f_subFrom(&temp, b);
+    Vec3f_copy(dst, &temp);
+}
+
 static inline void Vec3f_scale(Vec3f* self, f32 scale) {
     *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x * scale;
     self->z *= scale;
@@ -116,4 +124,53 @@ static inline void Vec3f_normalize(Vec3f* self) {
     if (!(squared <= lbl_8054035C * lbl_80539D44[0])) {
         Vec3f_scale(self, invSqrt(squared));
     }
+}
+
+extern "C" void fn_8028538C(UnkPlayer* self) {
+    Vec3f goal;
+
+    fn_8027FA08(self, &goal);
+    if (lbl_80540360 == goal.z && lbl_80540360 != self->mPos.z && self->unk_0x0434 == 0) {
+        self->mPos.z = lbl_80540360;
+    }
+    if (fn_80240808(self) && self->unk_0x1215 != 0) {
+        self->mLayer = fn_8023DE58(fn_80240644(self));
+        Vec3f_copy(&self->mPos, fn_8023E724(fn_80240644(self)));
+        return;
+    }
+
+    fn_80275D9C(self);
+    if (fn_802486A0(self) == 5 && self->unk_0x0BF0->unk_0xB4 != 0) {
+        fn_802808E8(self, lbl_80540378);
+    } else if (self->unk_0x122C <= 0) {
+        Vec3f step;
+        Vec3f target;
+
+        fn_8027FA08(self, &target);
+        step = target - self->mPos;
+        step.z = lbl_80540360;
+        if (fn_80047090(&step) >= lbl_8054037C) {
+            Vec3f_normalize(&step);
+            Vec3f_scale(&step, lbl_8054037C);
+            Vec3f_addTo(&self->mPos, &step);
+        } else {
+            self->mPos.x = target.x;
+            self->mPos.y = target.y;
+            self->mPos.z = target.z;
+            if (fn_802486A0(self) != 5) {
+                if (lbl_80540360 != fn_8022C6AC(self->mIndex)) {
+                    fn_80251AEC(self, 2);
+                } else {
+                    fn_80251AEC(self, 0);
+                }
+            } else if (!fn_80240808(self)) {
+                fn_80251AEC(self, 0);
+            }
+        }
+    }
+
+    fn_8027EB04(self);
+    fn_8027EEB4(self);
+    fn_80261480(self);
+    fn_80268B3C(self);
 }

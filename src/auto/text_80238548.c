@@ -120,8 +120,9 @@ extern "C" u8 fn_80238548(s32 index, s32 amount, const Vec2f& hitPos, s32 kind) 
     BOOL result = FALSE;
     for (s32 i = 0; i < 4; i++) {
         if (fn_8022E438(i, index)) {
-            if (fn_802710C8(lbl_8053AC90->unk_0x4[i], index, amount,
-                            Vec2f(getPlayerPos(i)) += hitPos - getPlayerPos(index), kind)) {
+            Vec2f offset = hitPos - getPlayerPos(index);
+
+            if (fn_802710C8(lbl_8053AC90->unk_0x4[i], index, amount, Vec2f(getPlayerPos(i)) += offset, kind)) {
                 fn_80248FF0(lbl_8053AC90->unk_0x4[i]);
                 if (i == index) {
                     result = TRUE;

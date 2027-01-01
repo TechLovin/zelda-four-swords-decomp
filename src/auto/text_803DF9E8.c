@@ -91,3 +91,51 @@ extern const f32 lbl_8054362C;
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 }
 
+extern "C" void fn_803DF9E8(UnkSelectScreen* self) {
+    s32 i;
+
+    self->mMoveFrame = 0;
+    self->mColorFrame = 0;
+    self->unk_0x90 = 0;
+    self->unk_0x9C = 0;
+    self->unk_0x7C = lbl_80543604;
+    self->unk_0x78 = lbl_80543604;
+    self->unk_0x9A = 0;
+    self->unk_0x98 = 60;
+    self->unk_0xA1 = 0;
+
+    for (i = 0; i < 2; i++) {
+        self->unk_0x34[i]->mPane->show();
+        fn_80402E08(self->unk_0x34[i], lbl_80543614, lbl_80543604);
+        self->unk_0x34[i]->unk_0x20 = 0;
+        self->unk_0x44[i]->mPane->show();
+        fn_80402E08(self->unk_0x44[i], lbl_80543614, lbl_80543604);
+        self->unk_0x44[i]->unk_0x20 = 0;
+    }
+
+    self->unk_0x30->mPane->show();
+    fn_80402E08(self->unk_0x30, lbl_80543604, lbl_8054361C);
+    self->unk_0x30->mMoveTimer = 0;
+    fn_80402E08(self->unk_0x5C, lbl_80543604, lbl_8054362C);
+    self->unk_0x5C->mMoveTimer = 0;
+
+    self->unk_0x40->mPane->hide();
+    self->unk_0x14->mPane->hide();
+    self->unk_0x18->mPane->hide();
+    self->unk_0x1C->mPane->hide();
+    self->unk_0x20->mPane->hide();
+    self->unk_0x24->mPane->hide();
+    self->unk_0x28->mPane->hide();
+    self->unk_0x2C->mPane->hide();
+    self->unk_0x50->mPane->hide();
+    self->unk_0x54->mPane->hide();
+    self->unk_0x58->mPane->hide();
+
+    self->unk_0x08->search('Pim01')->setAlpha(0);
+    self->unk_0x08->search('Pim02')->setAlpha(0);
+    self->unk_0x08->search('Pim11')->setAlpha(0);
+    self->unk_0x08->search('Pim12')->setAlpha(0);
+
+    self->unk_0x84 = 0;
+    self->unk_0x68 = 2;
+}

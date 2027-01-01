@@ -107,7 +107,7 @@ static inline f32 Vec3f_LengthSq(const Vec3f* v) {
 static inline void Vec3f_Normalize(Vec3f* v) {
     f32 lengthSq = Vec3f_LengthSq(v);
 
-    if (!(lengthSq <= lbl_8053F680 * lbl_80539D44[0])) {
+    if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
         Vec3f_Scale(v, invSqrt(lengthSq));
     }
 }

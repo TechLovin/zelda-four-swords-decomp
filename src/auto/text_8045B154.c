@@ -17,6 +17,7 @@ public:
     JAISoundID(u32 id) { mId.mFull = id; }
     JAISoundID(const JAISoundID& other) { mId.mFull = other.mId.mFull; }
     operator u32() const { return mId.mFull; }
+    u8 getGroupID() const { return mId.mInfo.mGroupID; }
 
     union {
         /* 0x0 */ u32 mFull;
@@ -111,4 +112,74 @@ static inline f32 Random_getFloatRange(Random* self, f32 max) {
     limit = 1.0f - lbl_80539D44[0];
     value = Random_getFloatMax(self, 2.0f * max);
     return value - max * limit;
+}
+
+extern "C" JAISoundHandle* fn_8045B154(UnkSoundObject* self, JAISoundID id) {
+    u8 groupID = id.mId.mInfo.mGroupID;
+    JAISeMgr* seMgr = lbl_8053AF80->mSeMgr;
+
+    switch (id) {
+    case 0x20036:
+        break;
+    case 0x20037:
+        self->startSound(0x10002);
+        break;
+    case 0x2001F:
+    case 0x20035:
+    case 0x20054:
+    case 0x20055:
+    case 0x20056:
+    case 0x2005F:
+        fn_80023274(seMgr, 0x10003);
+        break;
+    case 0x20029:
+        self->startSound(0x10009);
+        break;
+    case 0x20032:
+        fn_80023274(seMgr, 0x20032);
+        break;
+    case 0x20049:
+        if (fn_80026060(self, id) != 0) {
+            return 0;
+        }
+        break;
+    }
+
+    if (groupID == 1) {
+        for (s32 i = 0; i < self->getNumHandles(); i++) {
+            JAISound* sound = self->getHandle(i)->mSound;
+            if (sound != 0) {
+                JAISoundID playingID = sound->getID();
+                if (playingID.mId.mInfo.mGroupID == 1 && playingID != 0x10009 && playingID != 0x1000D) {
+                    sound->stop(0);
+                    break;
+                }
+            }
+        }
+    }
+
+    JAISoundHandle* handle = fn_80456334(self, id, 0);
+    if (handle == 0) {
+        return 0;
+    }
+    if (!handle->isSoundAttached()) {
+        return handle;
+    }
+
+    if (id != 0x20033 && id != 0x20049) {
+        if (!lbl_8053AF88) {
+            fn_80093338(&lbl_8053AF8C, 0);
+            lbl_8053AF88 = 1;
+        }
+
+        s8 index = self->unk_0x5C;
+        if (index >= 0 && index < 4) {
+            if (groupID == 1) {
+                fn_80026304(&(*handle)->mMove, lbl_80491680[index], 0);
+            } else if (groupID == 2) {
+                fn_80026304(&(*handle)->mMove, 1.0f + Random_getFloatRange(&lbl_8053AF8C, 0.015f), 0);
+            }
+        }
+    }
+    return handle;
 }

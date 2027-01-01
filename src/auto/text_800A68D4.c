@@ -3022,19 +3022,20 @@ extern "C" bool fn_800A9AE0(J2DTevBlock4* self, u32 index, const ResTIMG* img, J
 
     u8 tlutName = 0;
     if (img->indexTexture != 0 && palette == NULL) {
-        JUTTexture* other;
         u8 usedTluts = 0;
         for (int i = 0; i < 3; i++) {
-            other = self->mTexture[i];
-            if (other != NULL && other->getTexInfo() != NULL && other->getTexInfo()->indexTexture != 0) {
-                s32 base = 0;
-                s32 otherTlut = other->mTlutName;
-                if (otherTlut >= 0x10) {
-                    base = 0x10;
-                }
-                u8 tlut = otherTlut - base;
-                if (tlut < 4) {
-                    usedTluts |= 1 << tlut;
+            if (self->mTexture[i] != NULL) {
+                const ResTIMG* otherImg = self->mTexture[i]->getTexInfo();
+                if (otherImg != NULL && otherImg->indexTexture != 0) {
+                    s32 base = 0;
+                    s32 otherTlut = self->mTexture[i]->mTlutName;
+                    if (otherTlut >= 0x10) {
+                        base = 0x10;
+                    }
+                    u8 tlut = otherTlut - base;
+                    if (tlut < 4) {
+                        usedTluts |= 1 << tlut;
+                    }
                 }
             }
         }

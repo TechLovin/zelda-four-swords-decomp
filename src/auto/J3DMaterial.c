@@ -910,6 +910,52 @@ static inline J3DTexGenBlockBasic* J3DTexGenBlockBasic_ct(J3DTexGenBlockBasic* s
     return self;
 }
 
+#pragma cplusplus on
+struct J3DNBTScaleObj {
+    J3DNBTScaleObj(const J3DNBTScale& info) {
+        mInfo.mbHasScale = info.mbHasScale;
+        mInfo.mScale[0] = info.mScale[0];
+        mInfo.mScale[1] = info.mScale[1];
+        mInfo.mScale[2] = info.mScale[2];
+    }
+
+    /* 0x0 */ J3DNBTScale mInfo;
+}; // size 0x10
+
+class J3DTexGenBlockPatchedObj : public J3DTexGenBlock {
+public:
+    J3DTexGenBlockPatchedObj() {
+        fn_80066FFC(mTexCoord, (void*)fn_800BDF28, 0, sizeof(J3DTexCoord), 8);
+        fn_800D3660((J3DTexGenBlockPatched*)this);
+    }
+    /* 0x08 */ virtual void reset(J3DTexGenBlock* block);
+    virtual ~J3DTexGenBlockPatchedObj();
+
+    /* 0x04 */ u32 mTexGenNum;
+    /* 0x08 */ J3DTexCoord mTexCoord[8];
+    /* 0x38 */ J3DTexMtx* mTexMtx[8];
+    /* 0x58 */ u32 unk_0x58;
+}; // size 0x5C
+
+class J3DTexGenBlock4Obj : public J3DTexGenBlockPatchedObj {
+public:
+    J3DTexGenBlock4Obj() : mNBTScale(lbl_8046353C) { fn_800D3690((J3DTexGenBlockBasic*)this); }
+    /* 0x08 */ virtual void reset(J3DTexGenBlock* block);
+    virtual ~J3DTexGenBlock4Obj();
+
+    /* 0x5C */ J3DNBTScaleObj mNBTScale;
+}; // size 0x6C
+
+class J3DTexGenBlockBasicObj : public J3DTexGenBlockPatchedObj {
+public:
+    J3DTexGenBlockBasicObj() : mNBTScale(lbl_8046353C) { fn_800D36B0((J3DTexGenBlockBasic*)this); }
+    /* 0x08 */ virtual void reset(J3DTexGenBlock* block);
+    virtual ~J3DTexGenBlockBasicObj();
+
+    /* 0x5C */ J3DNBTScaleObj mNBTScale;
+}; // size 0x6C
+#pragma cplusplus reset
+
 /* J3DDrawBuffer and the packets it sorts */
 #pragma cplusplus on
 class J3DDrawBuffer;
@@ -1111,12 +1157,16 @@ J3DTevStage* fn_800BE3F0(J3DTevStage* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800BE458(J3DTevStage* __restrict self, const J3DTevStageInfo* __restrict info) {
+void fn_800BE458(J3DTevStage* __restrict self, const J3DTevStageInfo* __restrict info) {
     J3DTevStage_setTevColorOp(self, info->mTevColorOp, info->mTevColorBias, info->mTevColorScale, info->mTevColorClamp,
                               info->mTevColorReg);
     J3DTevStage_setTevColorAB(self, info->mTevColorA, info->mTevColorB);
     J3DTevStage_setTevColorCD(self, info->mTevColorC, info->mTevColorD);
-    J3DTevStage_setAlphaABCD(self, info->mTevAlphaA, info->mTevAlphaB, info->mTevAlphaC, info->mTevAlphaD);
+    self->mTevAlphaAB = (self->mTevAlphaAB & ~0xE0) | (info->mTevAlphaA << 5);
+    self->mTevAlphaAB = (self->mTevAlphaAB & ~0x1C) | (info->mTevAlphaB << 2);
+    self->mTevAlphaAB = (self->mTevAlphaAB & ~0x03) | (info->mTevAlphaC >> 1);
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x80) | (info->mTevAlphaC << 7);
+    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x70) | (info->mTevAlphaD << 4);
     J3DTevStage_setTevAlphaOp(self, info->mTevAlphaOp, info->mTevAlphaBias, info->mTevAlphaScale, info->mTevAlphaClamp,
                               info->mTevAlphaReg);
 }

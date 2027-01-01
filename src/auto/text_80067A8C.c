@@ -1208,7 +1208,19 @@ static inline int __init_uart_console(void) {
 }
 
 /* alloc.c (MSL; names after MSL's) */
-typedef struct Block Block;
+typedef struct Block {
+    /* 0x0 */ struct Block* prev_;
+    /* 0x4 */ struct Block* next_;
+    /* 0x8 */ u32 max_size_;
+    /* 0xC */ u32 size_;
+} Block; /* its SubBlocks follow, the last word is a pointer to the first free one */
+
+typedef struct SubBlock {
+    /* 0x0 */ u32 size_;    /* bit 1: allocated, bit 2: the previous one is allocated */
+    /* 0x4 */ Block* block_; /* bit 0 set */
+    /* 0x8 */ struct SubBlock* prev_;
+    /* 0xC */ struct SubBlock* next_;
+} SubBlock;
 
 typedef struct FixSubBlock {
     /* 0x0 */ struct FixBlock* block_;

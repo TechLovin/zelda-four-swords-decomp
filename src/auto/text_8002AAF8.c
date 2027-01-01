@@ -21,7 +21,11 @@ typedef struct JASOscillator {
 typedef struct GlobalObject GlobalObject;
 
 /* JAudio2's JASDsp::TChannel */
-typedef struct JASDspTChannel JASDspTChannel;
+typedef struct JASDspTChannel {
+    /* 0x000 */ u8 unk_0x0[0x66];
+    /* 0x066 */ u16 unk_0x66;
+    /* 0x068 */ u8 unk_0x68[0x180 - 0x68];
+} JASDspTChannel; // size 0x180
 
 typedef s32 (*JASDSPChannelCallback)(s32 type, JASDspTChannel* channel, void* data);
 

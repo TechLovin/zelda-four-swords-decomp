@@ -42,7 +42,10 @@ struct UnkPaneAnm {
 
 /* same object as in text_803CE370.c */
 struct UnkStruct_803CE370 {
-    UnkPaneAnm* getFilePane() { return unk_0x038[unk_0x0A4]; }
+    void setState(u8 state) {
+        mPrevState = mState;
+        mState = state;
+    }
 
     /* 0x000 */ u8 unk_0x000[0x8];
     /* 0x008 */ J2DPane* mScreen;
@@ -167,8 +170,6 @@ static inline void UnkStruct_803CE370_resetFileAlpha(UnkStruct_803CE370* self, c
 
 #pragma cplusplus on
 extern "C" void fn_803BF004(UnkStruct_803CE370* self) {
-    s32 i;
-
     self->unk_0x020->unk_0x20 = 0;
     self->unk_0x020->unk_0x26 = 0;
 
@@ -178,20 +179,20 @@ extern "C" void fn_803BF004(UnkStruct_803CE370* self) {
     self->unk_0x038[self->unk_0x0A4]->unk_0x26 = 0;
     self->unk_0x038[self->unk_0x0A4]->mPane->setAlpha(self->unk_0x038[self->unk_0x0A4]->mInitAlpha);
 
-    i = self->unk_0x0A4;
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476D50[i]), self->mFilePaneAlpha[0]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476D38[i]), self->mFilePaneAlpha[1]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476D20[i]), self->mFilePaneAlpha[2]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476C98[i]), self->mFilePaneAlpha[3]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476C80[i]), self->mFilePaneAlpha[4]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476C68[i]), self->mFilePaneAlpha[5]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476C50[i]), self->mFilePaneAlpha[6]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476C38[i]), self->mFilePaneAlpha[7]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476C20[i]), self->mFilePaneAlpha[8]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476C08[i]), self->mFilePaneAlpha[9]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476BF0[i]), self->mFilePaneAlpha[10]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476BD8[i]), self->mFilePaneAlpha[11]);
-    fn_804023D0(self->unk_0x038[i], self->mScreen->search(lbl_80476BC0[i]), self->mFilePaneAlpha[12]);
+    s32 i = self->unk_0x0A4;
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476D50, i, 0);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476D38, i, 1);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476D20, i, 2);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476C98, i, 3);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476C80, i, 4);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476C68, i, 5);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476C50, i, 6);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476C38, i, 7);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476C20, i, 8);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476C08, i, 9);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476BF0, i, 10);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476BD8, i, 11);
+    UnkStruct_803CE370_resetFileAlpha(self, lbl_80476BC0, i, 12);
 
     self->unk_0x0D8 = 0;
     self->unk_0x0DA = 0;

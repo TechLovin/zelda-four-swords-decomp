@@ -171,9 +171,6 @@ extern "C" void fn_8012C914(UnkClass_8012B0D8* self) {
     self->unk_0x248 = 130.0f;
     self->unk_0x250 = 0;
     self->unk_0x254 = 0;
-    self->unk_0x238 = self->unk_0x3F8;
-    self->unk_0x23C = 384.0f + self->unk_0x3F4 - 102.0f;
-    self->unk_0x240 = 0.0f;
     self->unk_0x3FC = self->unk_0x400 = 0.0f;
 
     for (i = 0; i < 6; i++) {

@@ -1759,6 +1759,7 @@ typedef struct J3DShape {
     /* 0x64 */ u32 mBumpMtxOffset;
 
     u32 checkFlag(u32 flag) const { return mFlags & flag; }
+    void onFlag(u32 flag) { mFlags |= flag; }
 } J3DShape; /* size = 0x68 */
 #pragma cplusplus reset
 
@@ -5670,6 +5671,73 @@ void fn_800CC6F4(void) {
 void fn_800CC6F8(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" J3DModelData* fn_800CC6FC(J3DModelLoader* self, const JUTDataFileHeader* file, u32 flags) {
+    J3DModelData* modelData = (J3DModelData*)fn_80084370(0xE4); /* sizeof(J3DModelData) */
+    if (modelData != 0) {
+        modelData = fn_800DF718(modelData);
+    }
+    self->mpModelData = modelData;
+    fn_800DF700(self->mpModelData);
+    self->mpModelData->mpRawData = file;
+    self->mpModelData->getJointTree().mModelDataType = 1;
+    self->mpMaterialTable = &self->mpModelData->mMaterialTable;
+
+    u32 blockNum = file->mBlockNum;
+    const JUTDataBlockHeader* block = &file->mFirstBlock;
+    for (u32 i = 0; i < blockNum; i++) {
+        switch (block->mType) {
+            case 'INF1':
+                fn_800CCAEC(self, (const J3DModelInfoBlock*)block, flags);
+                break;
+            case 'VTX1':
+                fn_800CCCB0(self, (const J3DVertexBlock*)block);
+                break;
+            case 'EVP1':
+                fn_800CCEE8(self, (const J3DEnvelopeBlock*)block);
+                break;
+            case 'DRW1':
+                fn_800CCF80(self, (const J3DDrawBlock*)block);
+                break;
+            case 'JNT1':
+                fn_800CD038(self, (const J3DJointBlock*)block);
+                break;
+            case 'SHP1':
+                fn_800CD648(self, (const J3DShapeBlock*)block, flags);
+                break;
+            case 'TEX1':
+                fn_800CD764(self, (const J3DTextureBlock*)block);
+                break;
+            case 'MDL3':
+                fn_800CDCD4(self, (const J3DMaterialDLBlock*)block, flags);
+                fn_800CDE90(self, flags);
+                break;
+            case 'MAT3': {
+                u32 materialFlags = 0x50100000;
+                materialFlags |= flags & 0x3000000;
+                self->mpMaterialBlock = (void*)block;
+                u32 materialType = flags & 0x3000;
+                if (materialType == 0) {
+                    self->readMaterial((const J3DMaterialBlock*)block, materialFlags);
+                } else if (materialType == 0x2000) {
+                    fn_800CDB84(self, (const J3DMaterialBlock*)block, materialFlags);
+                }
+                break;
+            }
+        }
+        block = (const JUTDataBlockHeader*)((const u8*)block + block->mSize);
+    }
+
+    const J3DModelHierarchy* hierarchy = self->mpModelData->getHierarchy();
+    J3DModelData_makeHierarchy(self->mpModelData, 0, &hierarchy);
+    fn_800E47DC(self->mpModelData->getShapeTable());
+    fn_800E36AC(&self->mpModelData->getJointTree());
+    self->setupBBoardInfo();
+    fn_800DF844(self->mpModelData);
+    return self->mpModelData;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800CC9A0(J3DModelLoader* self) {

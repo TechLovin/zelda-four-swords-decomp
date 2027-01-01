@@ -1205,7 +1205,7 @@ u8 fn_80039454(TChannelMgr* mgr, u32 index, u16 directRelease) {
     return TRUE;
 }
 
-void fn_800394DC(TChannelMgr* mgr, u8 value) {
+void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value) {
     s32 i;
 
     for (i = 0; i < TRACK_CHANNEL_MAX; i++) {

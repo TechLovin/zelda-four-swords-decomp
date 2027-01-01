@@ -72,14 +72,6 @@ struct JASDisposer {
 }; // size 0x4
 
 struct JASHeap {
-    JASHeap(void* disposer) : mTree(this) {
-        mDisposer = disposer;
-        mBase = 0;
-        mSize = 0;
-        unk_0x40 = 0;
-        fn_80043530(mMutex);
-    }
-
     /* 0x00 */ JSUTree mTree;
     /* 0x1C */ u8 mMutex[0x18];
     /* 0x34 */ void* mDisposer;

@@ -166,6 +166,10 @@ static inline void clearFlags(u8* flags, u8 mask) {
     *flags &= ~mask;
 }
 
+static inline Vec3f* getUnk1C4(s32 index) {
+    return &lbl_80529DEC.unk_0x1C4[index];
+}
+
 static inline void drawTexture(UnkActor_80437F78* self, const Vec3f* pos, void* texture, UnkDrawParams* params) {
     if (self->mLayer < 8) {
         fn_802F745C(lbl_8053AB10->unk_0x20, pos, texture, params);
@@ -194,14 +198,10 @@ void fn_80437C10(UnkActor_80437F78* self) {
             params.mMtx = &mtx;
             if (self->mDirections[i] == 0) {
                 texture = fn_804030C4('TIMG', lbl_804B16C0[i]);
-                if (self->mLayer < 8) {
-                    fn_802F745C(lbl_8053AB10->unk_0x20, &lbl_80529DEC.unk_0x1C4[i], texture, &params);
-                }
+                drawTexture(self, &lbl_80529DEC.unk_0x1C4[i], texture, &params);
             } else if (self->mDirections[i] == 1) {
                 texture = fn_804030C4('TIMG', lbl_804B16D0[i]);
-                if (self->mLayer < 8) {
-                    fn_802F745C(lbl_8053AB10->unk_0x20, &lbl_80529DEC.unk_0x1C4[i], texture, &params);
-                }
+                drawTexture(self, &lbl_80529DEC.unk_0x1C4[i], texture, &params);
             }
             clearFlags(&lbl_80529DEC.unk_0x236, mask);
         } else {

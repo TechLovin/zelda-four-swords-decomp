@@ -85,8 +85,12 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - 1.0f;
 }
 
-static inline f32 fabsf(f32 x) {
+static inline f64 fabs(f64 x) {
     return __fabs(x);
+}
+
+static inline f32 fabsf(f32 x) {
+    return fabs(x);
 }
 
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
@@ -96,4 +100,117 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
 
 static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
     return layer == fn_8023DE58(player);
+}
+
+void fn_801AEB8C(UnkActor801AEB8C* self) {
+    s32 i;
+    u8 isBlocked;
+    f32 dx;
+    f32 dy;
+    s32 isVertical;
+    Vec3f hitPos;
+    Vec3f hitNormal;
+
+    if (fn_801F3D94(self, 1) != 0) {
+        fn_801F2618(self, NULL, 0);
+        return;
+    }
+
+    fn_801F71A4(&self->mVelocity.x, self->mTargetVelocity.x, 0.3f, 1.0f);
+    fn_801F71A4(&self->mVelocity.y, self->mTargetVelocity.y, 0.3f, 1.0f);
+    fn_801F71A4(&self->unk_0x26C.x, self->unk_0x278.x, 0.5f, 1.0f);
+    fn_801F71A4(&self->unk_0x26C.y, self->unk_0x278.y, 0.5f, 1.0f);
+    Vec3f_add(&self->mPos, &self->mVelocity);
+    fn_801AF1EC(self);
+    isBlocked = fn_801F2618(self, NULL, 0);
+
+    switch (self->mState) {
+    case 0:
+        self->mPlayer = -1;
+        self->mTargetVelocity.x = self->mTargetVelocity.y = self->mTargetVelocity.z = 0.0f;
+        self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = 0.0f;
+        self->mTimers[1] = 0;
+        self->mState = 1;
+        /* fallthrough */
+    case 1:
+        if (isBlocked) {
+            if (self->mPlayer != 0 && self->unk_0x258 != 0 && self->unk_0x258 != 4) {
+                self->mState = 2;
+            }
+            self->mTargetVelocity.x *= -1.0f;
+            self->mTargetVelocity.y *= -1.0f;
+            self->mVelocity.x *= -1.0f;
+            self->mVelocity.y *= -1.0f;
+            break;
+        }
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && isPlayerInLayer(i, self->mLayer) && !fn_80235580(i) && !fn_8022F478(i) &&
+                !fn_80230188(i) && !fn_8022DCD8(i)) {
+                dx = fabsf(self->mPos.x - fn_8023E724(i)->x);
+                dy = fabsf(self->mPos.y - fn_8023E724(i)->y);
+                isVertical = self->mDirection & 2;
+                if (((!isVertical && dy < 16.0f) || (isVertical && dx < 16.0f)) &&
+                    !fn_801F23BC(self, self->mLayer, &self->mPos, fn_8023E724(i), &self->unk_0x070, &hitPos,
+                                 &hitNormal, 0) &&
+                    (self->mPlayer < 0 || self->mPlayer == i)) {
+                    if (self->mTimers[1] == 0) {
+                        self->mPlayer = i;
+                        fn_801F0E34(self, 0x400D3, 0);
+                        if (self->unk_0x250 == 0) {
+                            if (fn_8023E724(i)->x > self->mPos.x) {
+                                self->mTargetVelocity.x = 0.7f;
+                            } else {
+                                self->mTargetVelocity.x = -0.7f;
+                            }
+                        } else {
+                            if (fn_8023E724(i)->y > self->mPos.y) {
+                                self->mTargetVelocity.y = 0.7f;
+                            } else {
+                                self->mTargetVelocity.y = -0.7f;
+                            }
+                        }
+                        if (self->unk_0x250 == 0) {
+                            fn_801AF7D0(self, 1);
+                        } else {
+                            fn_801AF7D0(self, 5);
+                        }
+                        self->mTimers[1] = (s32)(50.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 50;
+                    }
+                    break;
+                }
+            }
+            if (self->mPlayer == i) {
+                if (self->unk_0x258 == 0 || self->unk_0x258 == 4) {
+                    self->mState = 0;
+                } else {
+                    self->mState = 2;
+                }
+                break;
+            }
+        }
+        break;
+    case 2:
+        if (self->unk_0x250 == 0) {
+            fn_801AF7D0(self, 3);
+        } else {
+            fn_801AF7D0(self, 7);
+        }
+        self->mTargetVelocity.x = self->mTargetVelocity.y = self->mTargetVelocity.z = 0.0f;
+        self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = 0.0f;
+        self->mState = 3;
+        /* fallthrough */
+    case 3:
+        if (self->unk_0x25C == 1) {
+            self->mState = 0;
+        }
+        break;
+    }
+
+    fn_801AF678(self);
+
+    for (i = 0; i < 3; i++) {
+        if (self->mTimers[i] > 0) {
+            self->mTimers[i]--;
+        }
+    }
 }

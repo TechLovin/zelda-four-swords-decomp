@@ -631,43 +631,6 @@ void fn_800D3DC0(J3DPEBlockFogOff* self);        /* J3DPEBlockFogOff::initialize
 void fn_800D3DE4(J3DPEBlockFull* self);          /* J3DPEBlockFull::initialize */
 void fn_800E4910(J3DFog* dst, const J3DFog* src); /* J3DFog::operator= */
 
-static inline J3DPEBlockNull* J3DPEBlock_ct(J3DPEBlockNull* self) {
-    self->vtbl = lbl_8049A4D0;
-    return self;
-}
-
-static inline void J3DAlphaComp_ct(J3DAlphaComp* self) {
-    self->mID = lbl_8053BBE2;
-    self->mRef0 = 0;
-    self->mRef1 = 0;
-}
-
-static inline J3DFog* J3DFog_ct(J3DFog* self) {
-    fn_800E4910(self, &lbl_80463510);
-    return self;
-}
-
-static inline J3DPEBlockFogOff* J3DPEBlockFogOff_ct(J3DPEBlockFogOff* self) {
-    J3DPEBlock_ct(&self->base);
-    self->base.vtbl = lbl_8049B054;
-    J3DAlphaComp_ct(&self->mAlphaComp);
-    self->mBlend = lbl_8053BBD4;
-    self->mZMode.mZModeID = lbl_8053BBE4;
-    fn_800D3DC0(self);
-    return self;
-}
-
-static inline J3DPEBlockFull* J3DPEBlockFull_ct(J3DPEBlockFull* self) {
-    J3DPEBlock_ct(&self->base);
-    self->base.vtbl = lbl_8049AFD8;
-    J3DFog_ct(&self->mFog);
-    J3DAlphaComp_ct(&self->mAlphaComp);
-    self->mBlend = lbl_8053BBD4;
-    self->mZMode.mZModeID = lbl_8053BBE4;
-    fn_800D3DE4(self);
-    return self;
-}
-
 #pragma cplusplus on
 void* operator new(u32 size);
 

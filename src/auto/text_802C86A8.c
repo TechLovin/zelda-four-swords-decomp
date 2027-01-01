@@ -40,12 +40,6 @@ void* fn_801F856C(void); /* actor manager */
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
 UnkScene* fn_802D6A9C(void);
 
-static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
-    self->x = x;
-    self->y = y;
-    self->z = z;
-}
-
 void fn_802C86A8(UnkActor* self, u8 playSound) {
     if (!self->unk_0x24C) {
         return;

@@ -30,6 +30,17 @@ static inline u32 JASSeqReader_get24(JASSeqReader* reader, s32 offset) {
     return *(u32*)(reader->mBase + offset - 1) & 0xFFFFFF;
 }
 
+/* counter of the innermost loop */
+static inline u16 JASSeqReader_getLoopCount(const JASSeqReader* reader) {
+    if (reader->mStackDepth == 0) {
+        return 0;
+    }
+    return reader->mLoopTimer[reader->mStackDepth - 1];
+}
+
+extern u32 fn_800331CC(u16* registers, s32 index);
+extern u32 fn_80067334(f64 value); /* __cvt_fp2unsigned */
+
 static inline u8 JASSeqReader_readByte(JASSeqReader* reader) {
     return *reader->mCurPos++;
 }

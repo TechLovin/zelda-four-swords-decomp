@@ -63,6 +63,8 @@ struct UnkClass_801DA504 {
     /* 0x48 */ virtual void unkVirtual_0x48();
     /* 0x4C */ virtual u8 unkVirtual_0x4C(s32 layer, const Vec3f* pos); /* is the position blocked? */
 
+    Vec2f& getPoint(u32 index) { return unk_0x2D4[index]; }
+
     /* 0x000 vtable */
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0xC - 0x8];
@@ -152,8 +154,8 @@ void fn_801DA124(UnkClass_801DA504* self) {
     f32 left;
     f32 y;
     f32 stepY;
-    int row;
-    int column;
+    s32 row;
+    s32 column;
 
     fn_801D0ED0(self);
     self->unk_0x60.x = lbl_8053F1D8;
@@ -181,7 +183,7 @@ void fn_801DA124(UnkClass_801DA504* self) {
     Vec2f_set(&pos, self->mPos.x, self->mPos.y);
     while (pos.y < box->bottom) {
         Vec3f_set(&point, pos.x, pos.y, lbl_8053F1CC);
-        if (0) {
+        if (self->unkVirtual_0x4C(self->mLayer, &point)) {
             fn_801CCCC4(&pos);
             pos.y += lbl_8053F228;
             break;

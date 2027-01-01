@@ -119,10 +119,6 @@ static inline void Vec3f_addTo(Vec3f* self, const Vec3f* other) {
     self->z += other->z;
 }
 
-static inline u8 isState4AOr4B(s32 state) {
-    return state == 0x4A || state == 0x4B;
-}
-
 static inline void UnkPlayer_land(UnkPlayer* self) {
     if (self->unk_0x3FA >= 20 && self->mPos.z <= lbl_8054028C) {
         if (fn_8024189C(self) <= 0) {

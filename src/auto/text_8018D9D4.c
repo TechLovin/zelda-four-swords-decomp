@@ -144,7 +144,8 @@ static inline s32 findFires(s32 layer, UnkFireActor** fires) {
 #pragma cplusplus reset
 
 static inline s32 atan2Angle(f32 y, f32 x) {
-    return fn_80093340(lbl_80534C00, y, x) * (32768.0f / 3.1415927f);
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+    return radians * lbl_8053E1B0;
 }
 
 static inline f32 sins(u16 angle) {
@@ -307,19 +308,27 @@ extern "C" void fn_8018DC70(UnkStruct_8018D9D4* self, s32 mode) {
                                 UnkFireActor* fire = fires[j];
 
                                 if (fire != NULL && ((fire->mParams >> 6) & 3) == 0 &&
-                                    fabsf(fire->mPos.x - self->mPos.x) < 80.0f &&
-                                    self->mPos.y - 16.0f < fire->mPos.y &&
-                                    fabsf(fire->mPos.y - self->mPos.y) < 120.0f) {
-                                    fire->unk_vt24();
+                                    fabsf(fire->mPos.x - self->mPos.x) < 80.0f) {
+                                    f32 fireY;
+                                    f32 selfY = self->mPos.y;
+
+                                    fireY = fire->mPos.y;
+                                    if (selfY - 16.0f < fireY && fabsf(fireY - selfY) < 120.0f) {
+                                        fire->unk_vt24();
+                                    }
                                 }
                             }
                         }
                         if (mode != 1) {
-                            velocity.x -= 0.03f * fabsf(fn_8023E724(i)->x - x);
+                            f32 distX = fn_8023E724(i)->x - x;
+
+                            distX = fabsf(distX);
+                            velocity.x -= 0.03f * distX;
                             if (velocity.x < 0.2f) {
                                 velocity.x = 0.2f;
                             }
-                            velocity.y -= 0.005f * fabsf(fn_8023E724(i)->y - y);
+                            dy = fn_8023E724(i)->y - y;
+                            velocity.y -= 0.005f * fabsf(dy);
                             if (velocity.y < 0.2f) {
                                 velocity.y = 0.2f;
                             }

@@ -132,15 +132,14 @@ u8 fn_802CF598(UnkActor_802CF598* self) {
 
     while (TRUE) {
         UnkActor_802CF598* other;
-        s32 nextId = stepActorId('BLZ2', &id);
 
-        if (nextId < 0) {
+        if (!nextBlz2Id(&id)) {
             return FALSE;
         }
-        if (nextId == self->mId) {
+        if (id == self->mId) {
             continue;
         }
-        other = fn_801F666C(fn_801F856C(), nextId);
+        other = fn_801F666C(fn_801F856C(), id);
         if (other != NULL) {
             UnkRect otherRect;
 

@@ -2140,6 +2140,113 @@ extern "C" void fn_8009A214(J2DPicture* self, const JUTTexture* texture, s32 bin
     fn_8009A250(self, self->mTexCoord, texture, binding, mirror, rotate90);
 }
 
+#pragma cplusplus on
+extern "C" s16 fn_80096890(f32 value, u8 fracBits); /* J2DCast_F32_TO_S16 */
+extern "C" void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTexture* texture, s32 binding, s32 mirror,
+                            bool rotate90) {
+    bool bindLeft;
+    bool bindRight;
+    bool bindTop;
+    bool bindBottom;
+
+    if (!rotate90) {
+        bindLeft = (mirror & 2) ? (binding & 4) != 0 : (binding & 8) != 0;
+        bindRight = (mirror & 2) ? (binding & 8) != 0 : (binding & 4) != 0;
+        bindTop = (mirror & 1) ? (binding & 1) != 0 : (binding & 2) != 0;
+        bindBottom = (mirror & 1) ? (binding & 2) != 0 : (binding & 1) != 0;
+    } else {
+        bindLeft = (mirror & 2) ? (binding & 1) != 0 : (binding & 2) != 0;
+        bindRight = (mirror & 2) ? (binding & 2) != 0 : (binding & 1) != 0;
+        bindTop = (mirror & 1) ? (binding & 8) != 0 : (binding & 4) != 0;
+        bindBottom = (mirror & 1) ? (binding & 4) != 0 : (binding & 8) != 0;
+    }
+
+    f32 width = !rotate90 ? self->mBounds.getWidth() : self->mBounds.getHeight();
+    f32 height = !rotate90 ? self->mBounds.getHeight() : self->mBounds.getWidth();
+    f32 texWidth;
+    f32 texHeight;
+    if (texture == 0) {
+        texWidth = width;
+        texHeight = height;
+    } else {
+        texWidth = texture->getWidth();
+        texHeight = texture->getHeight();
+    }
+
+    f32 left;
+    f32 right;
+    f32 top;
+    f32 bottom;
+    if (bindLeft) {
+        left = 0.0f;
+        if (bindRight) {
+            right = 1.0f;
+        } else {
+            right = width / texWidth;
+        }
+    } else if (bindRight) {
+        left = 1.0f - width / texWidth;
+        right = 1.0f;
+    } else {
+        f32 half = width / texWidth / 2.0f;
+        left = 0.5f - half;
+        right = 0.5f + half;
+    }
+
+    if (bindTop) {
+        top = 0.0f;
+        if (bindBottom) {
+            bottom = 1.0f;
+        } else {
+            bottom = height / texHeight;
+        }
+    } else if (bindBottom) {
+        top = 1.0f - height / texHeight;
+        bottom = 1.0f;
+    } else {
+        f32 half = height / texHeight / 2.0f;
+        top = 0.5f - half;
+        bottom = 0.5f + half;
+    }
+
+    if (mirror & 2) {
+        f32 temp = left;
+        left = right;
+        right = temp;
+    }
+    if (mirror & 1) {
+        f32 temp = top;
+        top = bottom;
+        bottom = temp;
+    }
+
+    s16 s0 = fn_80096890(left, 8);
+    s16 s1 = fn_80096890(right, 8);
+    s16 t0 = fn_80096890(top, 8);
+    s16 t1 = fn_80096890(bottom, 8);
+
+    if (!rotate90) {
+        texCoord[0].x = s0;
+        texCoord[0].y = t0;
+        texCoord[1].x = s1;
+        texCoord[1].y = t0;
+        texCoord[2].x = s0;
+        texCoord[2].y = t1;
+        texCoord[3].x = s1;
+        texCoord[3].y = t1;
+    } else {
+        texCoord[0].x = s0;
+        texCoord[0].y = t1;
+        texCoord[1].x = s0;
+        texCoord[1].y = t0;
+        texCoord[2].x = s1;
+        texCoord[2].y = t1;
+        texCoord[3].x = s1;
+        texCoord[3].y = t0;
+    }
+}
+#pragma cplusplus reset
+
 extern "C" bool fn_8009A568(J2DPicture* self, const ResTIMG* img) {
     for (u8 i = 0; i < self->mTextureNum; i++) {
         if (self->mTexture[i] != NULL && self->mTexture[i]->getTexInfo() == img) {
@@ -2497,6 +2604,7 @@ extern "C" void fn_8009AF54(J2DPrint* self, f32 x, f32 y) {
 
 #pragma cplusplus on
 extern "C" int fn_8006B4E8(char* str, u32 size, const char* format, va_list args); /* vsnprintf */
+extern "C" u32 strlen(const char* str);
 extern "C" void fn_8009C230(J2DPrint* self); /* J2DPrint::initiate */
 extern "C" f32 fn_8009B3AC(J2DPrint* self, const u8* str, u32 length, s32 width, u16* lineOffsets, TVec2* size, u8 alpha, bool draw); /* J2DPrint::parse */
 extern u8 lbl_8053A9AC; /* set when the text didn't fit in mStrBuff */

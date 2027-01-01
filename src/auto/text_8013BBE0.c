@@ -112,7 +112,8 @@ static inline bool isRemapped(void) {
 }
 
 static inline bool isModeBOrPlayersReady(void) {
-    return lbl_8053AAF8->unk_0x4C == UNK_MODE_B || fn_80239D38();
+    bool ready = lbl_8053AAF8->unk_0x4C == UNK_MODE_B || fn_80239D38();
+    return ready;
 }
 
 extern "C" void fn_8013BBE0(UnkStruct_8013BBE0* self) {

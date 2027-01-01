@@ -146,12 +146,6 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - 1.0f;
 }
 
-/* random number in [0, max) */
-static inline f32 UnkStruct_8053AAF8_getRandomMax(UnkStruct_8053AAF8* self, f32 max) {
-    f32 random = UnkStruct_8053AAF8_getRandomF(self);
-    return max * random;
-}
-
 static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }

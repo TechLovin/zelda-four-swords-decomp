@@ -4,6 +4,7 @@
 
 #pragma exceptions on
 #pragma use_lmw_stmw on
+#pragma cplusplus on
 
 typedef struct SinCosEntry {
     /* 0x0 */ f32 sin;

@@ -145,3 +145,80 @@ void fn_802FDDD4(UnkDrawList* self);
 void fn_802FF798(UnkDrawList* self);
 }
 
+void fn_802FF798(UnkDrawList* self) {
+    for (int i = 0; i < 4; i++) {
+        self->unk_0x235C[i] = 0;
+        self->unk_0x2360[i] = 0;
+    }
+    self->unk_0x2364 = 0;
+    self->unk_0x2365 = 1;
+    self->unk_0x2368.x = self->unk_0x2368.y = self->unk_0x2368.z = lbl_805414F8;
+    self->unk_0x2374.x = self->unk_0x2374.y = self->unk_0x2374.z = lbl_805414F8;
+    self->unk_0x2380 = 64;
+    self->unk_0x2384 = 64;
+    for (int i = 0; i < 256; i++) {
+        self->mTimedSprites[i].mTimer = 0;
+    }
+    self->unk_0xBF98 = 0;
+    self->unk_0x2388 = 0;
+    for (int i = 0; i < 16; i++) {
+        self->mWaves[i].mType = 0;
+    }
+
+    for (int y = 0; y < 64; y++) {
+        f32 v = lbl_80541530 * (lbl_80541510 * y + lbl_80541528);
+
+        for (int x = 0; x < 16; x++) {
+            int i = y * 16 + x;
+
+            self->unk_0x110[i].x = lbl_8054152C * (lbl_80541510 * x + lbl_80541528);
+            self->unk_0x110[i].y = v;
+            self->unk_0x110[i + 0x400].x = lbl_80541538 + self->unk_0x110[i].x;
+            self->unk_0x110[i + 0x400].y = self->unk_0x110[i].y;
+            self->unk_0x110[i + 0x800].x = self->unk_0x110[i].x;
+            self->unk_0x110[i + 0x800].y = lbl_8054153C + self->unk_0x110[i].y;
+            self->unk_0x110[i + 0xC00].x = lbl_80541538 + self->unk_0x110[i].x;
+            self->unk_0x110[i + 0xC00].y = lbl_8054153C + self->unk_0x110[i].y;
+        }
+    }
+
+    self->mWaveCount = 0;
+    for (int i = 0; i < 2; i++) {
+        self->unk_0xC220[i].mCount = 0;
+    }
+    fn_802FDDD4(self);
+
+    for (int i = 0; i < 4; i++) {
+        self->unk_0x12C[i] = 0;
+        self->unk_0x138[i] = 0;
+        self->unk_0x148[i] = 0;
+        self->unk_0x14C[i] = 0;
+        self->unk_0x210[i] = 0;
+        self->unk_0x1D0[i].set((i & 1) ? lbl_8053A980->getFbWidth() - 0x60 : 0x18,
+                               (i & 2) ? lbl_8053A980->getEfbHeight() - 0x90 : 0x48, 0x48, 0x48);
+        self->unk_0x217[i] = 0;
+    }
+    self->unk_0x216 = 0;
+    self->unk_0x214 = 0;
+    self->unk_0x215 = 0;
+    self->unk_0x22C = -1;
+    self->unk_0x230 = -1;
+    self->unk_0x234 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0xE450 = 1;
+    self->unk_0xE451 = 1;
+    self->unk_0xE458 = lbl_80541610;
+    self->unk_0xE45C = lbl_80541614;
+    self->unk_0x2390 = 0;
+    self->unk_0x2394 = 0;
+    self->unk_0xE461 = 1;
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 4; j++) {
+            for (int k = 0; k < 16; k++) {
+                fn_8005DCC8(&self->mTlutObjs[i][j][k], self->unk_0xC8[i * 4 + j] + k * 0x20, 2, 16);
+                fn_8005D92C(&self->mTexObjs[i][j][k], self->unk_0x88[j], 256, 256, 8, 0, 0, 0, lbl_8046F940[k]);
+            }
+        }
+    }
+}

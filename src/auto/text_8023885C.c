@@ -65,3 +65,17 @@ static inline s32 countPlayersSameDirection(s32 arg0) {
     }
     return count;
 }
+
+s32 fn_8023885C(s32 arg0) {
+    s32 i;
+
+    if (countPlayersSameDirection(arg0) <= 0) {
+        return -1;
+    }
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && fn_8024FFC8(lbl_8053AC90->unk_0x4[i], arg0)) {
+            return lbl_8053AC90->unk_0x4[i]->unk_0x3DC;
+        }
+    }
+    return -1;
+}

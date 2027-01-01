@@ -95,6 +95,20 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
+// Keeps a view of that half size inside the bounds.
+static inline void clampCenter(Vec2f& center, const Rectf& bounds, f32 halfWidth, f32 halfHeight) {
+    if (center.x + halfWidth >= bounds.right) {
+        center.x = bounds.right - halfWidth;
+    } else if (center.x - halfWidth <= bounds.left) {
+        center.x = bounds.left + halfWidth;
+    }
+    if (center.y + halfHeight >= bounds.bottom) {
+        center.y = bounds.bottom - halfHeight;
+    } else if (center.y - halfHeight <= bounds.top) {
+        center.y = bounds.top + halfHeight;
+    }
+}
+
 static inline f32 square(f32 x) {
     return x * x;
 }
@@ -118,5 +132,71 @@ static inline f32 sinShort(s16 angle) {
 
 static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802E94F4(UnkStruct_802EACC8* self) {
+    f32 targetX;
+    f32 targetY;
+
+    targetY = self->mTargetPos.y;
+    targetX = self->mTargetPos.x;
+    if (self->mIsAtTarget) {
+        self->mCenter.x = targetX;
+        self->mCenter.y = targetY;
+    } else {
+        Vec3f velocity;
+        Vec3f_copy(&velocity, &self->mTarget->mVelocity);
+        f32 distance = fastSqrt(square(self->mCenter.x - targetX) + square(self->mCenter.y - targetY));
+        f32 speed = fn_80047090(&velocity);
+
+        if (distance <= lbl_80541304 * speed) {
+            self->mCenter.x = targetX;
+            self->mCenter.y = targetY;
+            self->mIsAtTarget = TRUE;
+        } else if (distance <= lbl_80541308 * speed) {
+            self->mCenter.x += lbl_805412FC * (self->mTargetPos.x - self->mCenter.x);
+            self->mCenter.y += lbl_805412FC * (self->mTargetPos.y - self->mCenter.y);
+        } else if (lbl_8054130C * distance < lbl_80541310) {
+            self->mCenter.x += lbl_8054130C * (self->mTargetPos.x - self->mCenter.x);
+            self->mCenter.y += lbl_8054130C * (self->mTargetPos.y - self->mCenter.y);
+        } else {
+            s16 angle = atan2Angle(self->mTargetPos.y - self->mCenter.y, self->mTargetPos.x - self->mCenter.x);
+
+            self->mCenter.x += lbl_80541310 * cosShort(angle);
+            self->mCenter.y += lbl_80541310 * sinShort(angle);
+        }
+    }
+
+    Vec2f center = Vec2f(self->mCenter).add(lbl_805412EC, lbl_805412F8);
+    Rectf view = lbl_8053AB10->unk_0x24->unk_0x164;
+    f32 halfHeight;
+    f32 halfWidth;
+
+    halfWidth = (view.right - view.left) / 2.0f;
+    halfHeight = (view.bottom - view.top) / 2.0f;
+    if (center.x + halfWidth >= self->mBounds.right) {
+        center.x = self->mBounds.right - halfWidth;
+    } else if (center.x - halfWidth <= self->mBounds.left) {
+        center.x = self->mBounds.left + halfWidth;
+    }
+    if (center.y + halfHeight >= self->mBounds.bottom) {
+        center.y = self->mBounds.bottom - halfHeight;
+    } else if (center.y - halfHeight <= self->mBounds.top) {
+        center.y = self->mBounds.top + halfHeight;
+    }
+
+    if (self->mViewWidth != self->mTargetViewWidth) {
+        self->mViewWidth += self->mViewWidthStep;
+        if (self->mViewWidthStep < lbl_805412EC) {
+            if (self->mViewWidth < self->mTargetViewWidth) {
+                self->mViewWidth = self->mTargetViewWidth;
+            }
+        } else if (self->mViewWidth > self->mTargetViewWidth) {
+            self->mViewWidth = self->mTargetViewWidth;
+        }
+    }
+    fn_8030C7C4(lbl_8053AB10->unk_0x24, &center, (s32)self->mViewWidth);
 }
 #pragma cplusplus reset

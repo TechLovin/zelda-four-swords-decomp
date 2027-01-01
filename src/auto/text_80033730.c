@@ -1040,5 +1040,36 @@ static inline s32 JASSeqParser_parseRegCommand(JASSeqParser* self, JASTrack* tra
     }
     return JASSeqParser_parseCommand(self, track, JASSeqReader_readByte(&track->mReader), regTypes);
 }
+
+/* JASSeqParser::parse */
+#pragma use_lmw_stmw on
+extern "C" s32 fn_80035184(JASSeqParser* self, JASTrack* track) {
+    u8 cmd = JASSeqReader_readByte(&track->mReader);
+
+    if (!(cmd & 0x80)) {
+        u8 flags = JASSeqReader_readByte(&track->mReader);
+        u8 velocity = JASSeqReader_readByte(&track->mReader);
+
+        if ((flags & 7) == 0) {
+            self->unkVirtual_0x14(track, cmd, velocity, fn_8003611C(track), flags);
+        } else {
+            self->unkVirtual_0x10(track, flags & 7, cmd, velocity);
+        }
+        return 0;
+    }
+
+    switch (cmd & 0xF0) {
+    case 0x80:
+        if ((cmd & 7) != 0) {
+            self->unkVirtual_0x18(track, cmd & 7);
+        }
+        return 0;
+    case 0x90:
+        return JASSeqParser_parseRegCommand(self, track, (cmd & 7) + 1);
+    default:
+        return JASSeqParser_parseCommand(self, track, cmd, 0);
+    }
+}
+#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

@@ -180,6 +180,8 @@ struct TVec2 {
         }
     }
 
+    bool isAbove(const TVec2& other) const { return (x >= other.x) && (y >= other.y) ? true : false; }
+
     /* 0x00 */ f32 x;
     /* 0x04 */ f32 y;
 };

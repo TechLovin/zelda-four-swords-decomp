@@ -1046,14 +1046,10 @@ void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value);
-#pragma push
-#pragma inline_depth(6)
-#pragma inline_max_total_size(20000)
 extern "C" void fn_8003814C(JASTrack* track, JASPauseFlag value) {
     for (u32 i = 0; i < track->mChannelMgrCount; i++) {
-        TChannelMgr* mgr = track->mChannelMgrs[i];
-        if (mgr) {
-            fn_800394DC(mgr, value);
+        if (track->mChannelMgrs[i]) {
+            fn_800394DC(track->mChannelMgrs[i], value);
         }
     }
     for (int i = 0; i < 16; i++) {
@@ -1063,7 +1059,6 @@ extern "C" void fn_8003814C(JASTrack* track, JASPauseFlag value) {
         }
     }
 }
-#pragma pop
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

@@ -434,7 +434,9 @@ struct JAUSectionData {
     /* 0xC4 */ JSUPtrList unk_0xC4;
 }; // size 0x98
 
-struct JAUSection : public JAUSectionBase, public JAUSectionData {}; // size 0xD0
+struct JAUSection : public JAUSectionBase, public JAUSectionData {
+    /* 0xD0 */ s32 mFreeSize;
+}; // size 0xD4
 
 extern "C" {
 extern void* lbl_804955A4[]; /* JAUSection's vtable */

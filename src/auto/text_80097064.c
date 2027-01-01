@@ -764,7 +764,7 @@ class JUTFont {
 public:
     /* 0x08 */ virtual ~JUTFont();
     /* 0x0C */ virtual void setGX();
-    /* 0x10 */ virtual void setGX(const JUTColor& color1, const JUTColor& color2);
+    /* 0x10 */ virtual void setGX(JUTColor color1, JUTColor color2);
     /* 0x14 */ virtual f32 drawChar_scale(f32 x, f32 y, f32 width, f32 height, int chr, bool flag);
     /* 0x18 */ virtual s32 getLeading() const;
     /* 0x1C */ virtual s32 getAscent() const;

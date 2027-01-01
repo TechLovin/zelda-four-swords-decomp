@@ -3452,7 +3452,7 @@ u32 fn_8006DC30(int base, int max_width, int (*readProc)(void*, int, int), void*
         value = 0;
         *chars_scanned = 0;
     } else {
-        *chars_scanned = spaces + count - 1;
+        *chars_scanned = count - 1 + spaces;
     }
 
     unget(c);

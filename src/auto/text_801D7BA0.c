@@ -86,12 +86,6 @@ static inline u8 UnkBox_containsPos(const UnkBox* box, const Vec3f* pos) {
     return result;
 }
 
-static inline u8 isInScene(UnkActor_801D7BA0* self) {
-    s32 layer = self->mLayer;
-
-    return UnkBox_containsPos(UnkScene_getBox(fn_802D6A9C(), layer), &self->mPos);
-}
-
 static inline void hitPlayer(UnkActor_801D7BA0* self, s32 player, s32 type) {
     Vec2f pos;
     f32 y = fn_8023E724(player)->y - fn_8023E724(player)->z - self->mVelocity.y;
@@ -105,31 +99,35 @@ void fn_801D7BA0(UnkActor_801D7BA0* self) {
     u8 players;
     s32 i;
     s32 type;
+    s32 layer;
 
     if (Vec3f_lengthSq(&self->mVelocity) <= lbl_8053F1A0 * lbl_80539D44[0]) {
         fn_801F2B7C(self, self->unk_0x114, -1, 1);
-    } else if (!isInScene(self)) {
-        self->unk_0x11C = 0;
     } else {
-        type = 1;
-        if (!fn_801CD2F8(self->mLayer)) {
-            type = 3;
-        }
-        players = fn_801F2740(self, -1);
-        if (players) {
-            for (i = 0; i < 4; i++) {
-                if (players & (1 << i)) {
-                    hitPlayer(self, i, type);
-                }
-            }
-        }
-        if (players) {
+        layer = self->mLayer;
+        if (!UnkBox_containsPos(UnkScene_getBox(fn_802D6A9C(), layer), &self->mPos)) {
             self->unk_0x11C = 0;
         } else {
-            if (fn_801CD2F8(self->mLayer)) {
-                fn_801D1C18(&self->mAnim);
+            type = 1;
+            if (!fn_801CD2F8(self->mLayer)) {
+                type = 3;
             }
-            Vec3f_add(&self->mPos, &self->mVelocity);
+            players = fn_801F2740(self, -1);
+            if (players) {
+                for (i = 0; i < 4; i++) {
+                    if (players & (1 << i)) {
+                        hitPlayer(self, i, type);
+                    }
+                }
+            }
+            if (players) {
+                self->unk_0x11C = 0;
+            } else {
+                if (fn_801CD2F8(self->mLayer)) {
+                    fn_801D1C18(&self->mAnim);
+                }
+                Vec3f_add(&self->mPos, &self->mVelocity);
+            }
         }
     }
     fn_8013CB44(self->mEmitters[0], &self->mPos, 1, 2, 1);

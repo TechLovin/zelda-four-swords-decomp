@@ -58,10 +58,10 @@ static inline f32 minf(f32 a, f32 b) {
 }
 
 static inline f32 clamp01(f32 x) {
-    if (x > lbl_8053F67C) {
-        x = lbl_8053F67C;
-    } else if (x < lbl_8053F678) {
-        x = lbl_8053F678;
+    if (x > 1.0f) {
+        x = 1.0f;
+    } else if (x < 0.0f) {
+        x = 0.0f;
     }
     return x;
 }

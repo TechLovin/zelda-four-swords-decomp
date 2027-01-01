@@ -129,10 +129,6 @@ static inline void addToCurrentList(s32 id) {
     fn_8020D7D0(&manager->mLists[manager->unk_0x0], id);
 }
 
-static inline void setSceneSwitch(void* scene, s32 index, u8 value) {
-    fn_802D78B4(scene, index, value);
-}
-
 static inline void turnOn(UnkActor* self) {
     self->unkVirtual_0x30(0xFF, 1);
     fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0x35);
@@ -178,8 +174,7 @@ extern "C" void fn_803759C4(UnkActor* self) {
                     self->mIsOn ^= 1;
                     self->mArrowId = id;
                     if (self->mKind >= 3) {
-                        void* scene = fn_802D6A9C();
-                        setSceneSwitch(scene, self->mSwitch, self->mIsOn);
+                        fn_802D78B4(fn_802D6A9C(), self->mSwitch, self->mIsOn);
                     }
                     if (self->mKind == 0 || self->mKind == 4) {
                         turnOn(self);

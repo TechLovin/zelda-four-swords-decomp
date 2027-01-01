@@ -74,10 +74,10 @@ struct Rect {
     f32 getCenterX() const { return right + 0.5f * (left - right); }
     f32 getCenterY() const { return bottom + 0.5f * (top - bottom); }
     void getCenter(Vec3f* center) const {
-        f32 x = right + 0.5f * (left - right);
-        f32 y = bottom + 0.5f * (top - bottom);
+        f32 x = right + lbl_80540460 * (left - right);
+        f32 y = bottom + lbl_80540460 * (top - bottom);
 
-        center->z = 0.0f;
+        center->z = lbl_80540464;
         center->x = x;
         center->y = y;
     }

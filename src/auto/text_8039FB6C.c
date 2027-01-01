@@ -45,10 +45,21 @@ public:
     /* 0x34 */ u32 mSelectRest;
 }; // size 0x38
 
-typedef struct UnkStruct_8053AD78 {
+struct UnkStruct_8053AD78 {
+    s32 getMinutes() const { return unk_0x44 / 3600; }
+
+    /* at least 1 */
+    s32 getSeconds() const {
+        s32 seconds = unk_0x44 / 60 % 60;
+        if (seconds == 0) {
+            return 1;
+        }
+        return seconds;
+    }
+
     /* 0x00 */ u8 unk_0x00[0x44];
     /* 0x44 */ s32 unk_0x44; /* time in frames */
-} UnkStruct_8053AD78;
+};
 
 extern "C" {
 extern UnkStruct_8053AD78* lbl_8053AD78;
@@ -200,7 +211,7 @@ extern "C" void fn_8039FB6C(UnkStruct_8039FB28* self, const void* entry, const c
     self->unk_0x2D8->unk_0x3B3 = 0;
     self->unk_0x2D8->unk_0x3B4 = 0;
     self->unk_0x2D8->unk_0x154 = -1;
-    self->unk_0x2D6 = 1;
+    self->unk_0x2D6 = true;
 
     self->mMeasure.unk_0x38 = self->unk_0x2BC;
     self->mMeasure.setParams(self->unk_0x2D8->unk_0x190, self->unk_0x2D8->unk_0x192, self->unk_0x2D8->unk_0x178,
@@ -208,7 +219,9 @@ extern "C" void fn_8039FB6C(UnkStruct_8039FB28* self, const void* entry, const c
 
     frames = lbl_8053AD78->unk_0x44;
     seconds = frames / 60 % 60;
-    seconds = seconds == 0 ? 1 : seconds;
+    if (seconds == 0) {
+        seconds = 1;
+    }
     self->mMeasure.setTime(frames / 3600, seconds);
     TProcessor_setBegin(&self->mMeasure, self->getResourceCache(), entry, text);
     fn_8007891C(&self->mMeasure, 0);

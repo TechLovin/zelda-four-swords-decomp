@@ -116,8 +116,11 @@ void fn_801D4C70(UnkActor_801D4C70* self) {
     }
     default:
         if (self->unk_0x5D1 != 0) {
-            Vec2f_set(&self->mVelocity, lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].sin,
-                      lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].cos);
+            Vec2f direction;
+
+            Vec2f_set(&direction, getSin(self->unk_0x5D2), getCos(self->unk_0x5D2));
+            self->mVelocity.x = lbl_8053F0E4 * direction.x;
+            self->mVelocity.y = lbl_8053F0E4 * direction.y;
         } else {
             Vec2f velocity;
             Vec2f target;

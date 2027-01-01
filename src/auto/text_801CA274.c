@@ -117,7 +117,7 @@ static inline void Vec2f_normalize(Vec2f* self) {
     }
 }
 
-static inline u8 getPlayerMask(s32 player) {
+static inline s32 getPlayerMask(s32 player) {
     u8 mask = 0xF;
 
     if (player != 4) {
@@ -126,9 +126,46 @@ static inline u8 getPlayerMask(s32 player) {
     return mask;
 }
 
+/* like fn_801DB2C8, for some of the players */
+static inline u8 hitTouchingPlayers(UnkActor* self, u8 players) {
+    u8 touching;
+    s32 i;
+
+    if (!players) {
+        return 0;
+    }
+    touching = fn_801F2740(self, -1);
+    if (touching) {
+        Vec2f center;
+
+        fn_801F3128(self, &center);
+        for (i = 0; i < 4; i++) {
+            if (touching & (1 << i)) {
+                if (players & (1 << i)) {
+                    Vec2f pos;
+
+                    if (fn_801F329C(self, i)) {
+                        Vec3f result;
+                        Vec3f worldPos;
+
+                        Vec3f_set(&worldPos, center.x, center.y, lbl_8053EF20);
+                        fn_801CD0D0(&worldPos, &result);
+                        Vec2f_set(&pos, result.x, result.y);
+                    } else {
+                        Vec2f_set(&pos, center.x, center.y);
+                    }
+                    fn_80238548(i, self->unk_0x114, &pos, 2);
+                } else {
+                    touching &= ~(1 << i);
+                }
+            }
+        }
+    }
+    return touching;
+}
+
 u8 fn_801CA274(UnkActor* self) {
     u8 result = 0;
-    s32 i;
 
     if (self->unk_0x564 != 3) {
         u8 players = getPlayerMask(self->mPlayer);
@@ -144,26 +181,19 @@ u8 fn_801CA274(UnkActor* self) {
 
             if (blocked) {
                 u8 pushed = FALSE;
+                s32 i;
 
                 for (i = 0; i < 4; i++) {
                     if (blocked & (1 << i)) {
                         fn_802379E4(i, &self->mPos);
                         if (!pushed) {
                             Vec2f direction;
-                            f32 scale;
 
                             pushed = TRUE;
                             Vec2f_set(&direction, self->mPos.x - fn_8023E724(i)->x, self->mPos.y - fn_8023E724(i)->y);
-                            scale = lengthSquared(direction.x, direction.y);
-                            if (!(scale <= lbl_8053EF2C * lbl_80539D44[0])) {
-                                scale = invSqrt(scale);
-                                direction.x *= scale;
-                                direction.y *= scale;
-                            }
-                            direction.x *= lbl_8053EF34;
-                            direction.y *= lbl_8053EF34;
-                            self->mVelocity.x = direction.x;
-                            self->mVelocity.y = direction.y;
+                            Vec2f_normalize(&direction);
+                            Vec2f_scale(&direction, lbl_8053EF34);
+                            Vec2f_set(&self->mVelocity, direction.x, direction.y);
                             fn_801C3B7C(self, 0x20);
                             self->mFlags |= 0x80000;
                         }
@@ -182,6 +212,7 @@ u8 fn_801CA274(UnkActor* self) {
                 touching = fn_801F2740(self, -1);
                 if (touching) {
                     Vec2f center;
+                    s32 i;
 
                     fn_801F3128(self, &center);
                     for (i = 0; i < 4; i++) {

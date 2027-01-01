@@ -77,3 +77,92 @@ static inline BOOL isBelowSceneLimit(UnkPlayer* self) {
 
     return self->mLayer < scene->unk_0x54;
 }
+
+extern "C" void fn_8024F0E8(UnkPlayer* self, u32 soundId) {
+    s32 i;
+
+    if ((soundId == 0x20024 || soundId == 0x2002B) && fn_8022B244()) {
+        soundId = 0x20046;
+    }
+
+    if (fn_8030A308(lbl_8053AD30, fn_8030AAF4(self->unk_0x11EC)) &&
+        (lbl_8053AAF8->unk_0x82 & (u8)(1 << self->mIndex)) && fn_8030381C(self->mIndex)) {
+        if (soundId == 0x20034) {
+            fn_803037D4(self->mIndex, 0xC);
+            return;
+        }
+        if (soundId == 0x20011) {
+            fn_803037D4(self->mIndex, 4);
+            return;
+        }
+        if (self->mLayer >= 8) {
+            if (soundId == 0x30009) {
+                for (i = 0; i < 4; i++) {
+                    if ((i == self->mIndex || fn_8022BC38(i, self->mLayer, &self->mPos)) && fn_8030381C(i) &&
+                        (lbl_8053AAF8->unk_0x82 & (u8)(1 << i))) {
+                        fn_803037D4(i, 8);
+                    }
+                }
+                return;
+            }
+            if (soundId == 0x30004) {
+                for (i = 0; i < 4; i++) {
+                    if ((i == self->mIndex || fn_8022BC38(i, self->mLayer, &self->mPos)) && fn_8030381C(i) &&
+                        (lbl_8053AAF8->unk_0x82 & (u8)(1 << i))) {
+                        fn_803037D4(i, 0xB);
+                    }
+                }
+                return;
+            }
+            if (soundId == 0x2003A) {
+                for (i = 0; i < 4; i++) {
+                    if ((i == self->mIndex || fn_8022BC38(i, self->mLayer, &self->mPos)) && fn_8030381C(i) &&
+                        (lbl_8053AAF8->unk_0x82 & (u8)(1 << i))) {
+                        fn_803037D4(i, 7);
+                    }
+                }
+                return;
+            }
+        }
+    }
+
+    if (lbl_8053AAF8->unk_0x4C == 12) {
+        self->unk_0x1254->unk_0x44 = 0;
+        self->unk_0x1254->unk_0x45 = 0;
+        self->unk_0x1254->startSound(soundId);
+    } else if (fn_802D7804(fn_802D6A9C(), self->mLayer, 0x800)) {
+        if (self->mLayer < 8) {
+            self->unk_0x1250->unk_0x44 = 0;
+            self->unk_0x1250->unk_0x45 = 0;
+            self->unk_0x1250->startSound(soundId);
+        } else {
+            self->unk_0x1254->unk_0x44 = 1;
+            self->unk_0x1254->unk_0x45 = 0;
+            self->unk_0x1254->startSound(soundId);
+        }
+    } else if (self->mLayer < 8) {
+        self->unk_0x1250->unk_0x44 = 0;
+        if (fn_802D7948(fn_802D6A9C()) == 1) {
+            self->unk_0x1250->unk_0x45 = 2;
+        } else {
+            self->unk_0x1250->unk_0x45 = 0;
+        }
+        self->unk_0x1250->startSound(soundId);
+    } else if (self->mLayer == 8) {
+        self->unk_0x1250->unk_0x44 = 1;
+        self->unk_0x1250->unk_0x45 = 3;
+        self->unk_0x1250->startSound(soundId);
+    } else if (isBelowSceneLimit(self)) {
+        self->unk_0x1254->unk_0x44 = 1;
+        if (fn_802D7948(fn_802D6A9C()) == 1) {
+            self->unk_0x1254->unk_0x45 = 2;
+        } else {
+            self->unk_0x1254->unk_0x45 = 1;
+        }
+        self->unk_0x1254->startSound(soundId);
+    } else {
+        self->unk_0x1254->unk_0x44 = 1;
+        self->unk_0x1254->unk_0x45 = 2;
+        self->unk_0x1254->startSound(soundId);
+    }
+}

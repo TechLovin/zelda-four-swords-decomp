@@ -2143,8 +2143,8 @@ void fn_800C1108(J3DTexMtx* self, const f32 (*mtx)[4]) {
 }
 
 void fn_800C1128(J3DTexMtx* self, const f32 (*mtx)[4]) {
-    f32 srtMtx[4][4];
     f32 texMtx[4][4];
+    f32 srtMtx[4][4];
     u32 mode = self->mTexMtxInfo.mInfo & 0x3F;
     u32 maya = (self->mTexMtxInfo.mInfo >> 7) & 1;
 

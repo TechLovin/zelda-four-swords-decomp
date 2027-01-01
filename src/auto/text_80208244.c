@@ -130,14 +130,14 @@ static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
     f32 y;
     f32 x;
     s32 count;
-    s32 i;
+    int i;
 
     x = lbl_8053F8E0;
     y = x;
     count = 0;
     for (i = 0; i < 4; i++) {
-        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-            id = self->mChildren[i].mId;
+        if (getChild(self, i)->unk_0x04 == 0 && getChild(self, i)->unk_0x20 == 0) {
+            id = getChild(self, i)->mId;
             if (id >= 0) {
                 UnkActor_80208244* actor = getActor(id);
 

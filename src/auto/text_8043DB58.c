@@ -210,7 +210,7 @@ void fn_80440928(f32 x, f32 y);
 TBox2* fn_80095FB4(struct J2DPane* self); /* J2DPane::getGlbBounds */
 
 static inline f32 fabsf(f32 x) {
-    return (f32)__fabs(x);
+    return __fabsf(x);
 }
 
 static inline f32 maxf(f32 a, f32 b) {
@@ -357,6 +357,33 @@ void fn_8043DF8C(UnkClass_8053AED0* self, f32 x, f32 y) {
     edge.z = 0.0f;
     fn_8030C5F0(lbl_8053AB10->unk_0x24, &edge, 0, 0, &edgeScreen);
     margin = edgeScreen.x - originScreen.x;
+
+    if (!fn_8043DF24(93.0f, 61.5f + UnkClass_8053AED0_getTopOffset(lbl_8053AED0), x, y, margin)) {
+        lbl_8053AED0->unk_0xDC |= 1;
+    }
+    if (!fn_8043DF24(514.0f, 61.5f + UnkClass_8053AED0_getTopOffset(lbl_8053AED0), x, y, margin)) {
+        lbl_8053AED0->unk_0xDC |= 2;
+    }
+    if (!fn_8043DF24(93.0f, 407.5f + UnkClass_8053AED0_getBottomOffset(lbl_8053AED0), x, y, margin)) {
+        lbl_8053AED0->unk_0xDC |= 4;
+    }
+    if (!fn_8043DF24(514.0f, 407.5f + UnkClass_8053AED0_getBottomOffset(lbl_8053AED0), x, y, margin)) {
+        lbl_8053AED0->unk_0xDC |= 8;
+    }
+}
+
+void fn_8043E398(UnkClass_8053AED0* self, const Vec3f* pos1, const Vec3f* pos2) {
+    Vec3f screenPos1;
+    Vec3f screenPos2;
+    f32 margin;
+    f32 x;
+    f32 y;
+
+    fn_8030C5F0(lbl_8053AB10->unk_0x24, pos1, 0, 0, &screenPos1);
+    fn_8030C5F0(lbl_8053AB10->unk_0x24, pos2, 0, 0, &screenPos2);
+    margin = maxf(fabsf(screenPos2.x - screenPos1.x), fabsf(screenPos2.y - screenPos1.y));
+    x = (screenPos1.x + screenPos2.x) * 0.5f;
+    y = (screenPos1.y + screenPos2.y) * 0.5f;
 
     if (!fn_8043DF24(93.0f, 61.5f + UnkClass_8053AED0_getTopOffset(lbl_8053AED0), x, y, margin)) {
         lbl_8053AED0->unk_0xDC |= 1;

@@ -113,8 +113,4 @@ static inline f32 angleToDegrees(s16 angle) {
     return lbl_8053ED0C * angle;
 }
 
-static inline bool UnkActor_isBlockedAt(UnkActor* self, f32 offsetX, f32 offsetY) {
-    Vec3f pos(self->mPos.x + offsetX, self->mPos.y + offsetY, self->mPos.z);
-    return self->vtable->isBlocked(self, self->mLayer, &pos);
-}
 #pragma cplusplus reset

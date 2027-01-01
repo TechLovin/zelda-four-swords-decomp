@@ -104,17 +104,7 @@ static inline void UnkActor_80201D00_updatePoint(UnkActor_80201D00* self, s32 in
     self->unk_0x288[index].y += 6.0f * JMASCos(angle);
 }
 
-/* puts a point 6 units from the actor, in one of 16 directions */
-static inline void UnkActor_80201D00_setPoint(UnkActor_80201D00* self, Vec3f* point, s32 direction) {
-    s32 angle;
 
-    point->x = self->mPos.x;
-    point->y = self->mPos.y;
-    point->z = self->mPos.z;
-    angle = 4000.0f * (direction & 0xF);
-    point->x += 6.0f * JMASSin(angle);
-    point->y += 6.0f * JMASCos(angle);
-}
 
 extern const f32 lbl_8053E1C8; /* 4000.0f */
 extern const f32 lbl_8053E1CC; /* 6.0f */
@@ -179,6 +169,6 @@ void fn_8018FBB8(UnkActor_80201D00* self) {
     self->unk_0x0B0 = 0x12202;
     self->mState = 0;
     UnkActor_80201D00_updateVelocity(self);
-    UnkActor_80201D00_setPoint(self, &self->unk_0x288[3], self->mDirection - 2);
-    UnkActor_80201D00_setPoint(self, &self->unk_0x288[4], self->mDirection + 2);
+    UnkActor_80201D00_updatePoint(self, 3, -2);
+    UnkActor_80201D00_updatePoint(self, 4, 2);
 }

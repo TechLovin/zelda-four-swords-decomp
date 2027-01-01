@@ -55,13 +55,52 @@ struct UnkActor {
 
 extern "C" {
 extern const f32 lbl_804721C8[3]; /* y offset per type: -5.0f, -2.5f, 0.0f */
-extern const f32 lbl_805425A0;    /* -60.0f */
-extern const f32 lbl_805425A4;    /* 120.0f */
-extern const f32 lbl_805425A8;    /* -8.0f */
-extern const f32 lbl_805425AC;    /* 16.0f */
-extern const f32 lbl_805425B0;    /* 255.0f */
 
 Vec* fn_8023E724(s32 player);                /* the player's position */
 f32 fn_80047204(const Vec* a, const Vec* b); /* distance */
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8034E050(UnkActor* self) {
+    Vec playerPos[4];
+    u8 isPlaced[4];
+
+    for (s32 i = 0; i < 4; i++) {
+        isPlaced[i] = FALSE;
+        Vec_copy(&playerPos[i], *fn_8023E724(i));
+    }
+
+    for (s32 column = 0; column < 2; column++) {
+        f32 cornerX = -60.0f + 120.0f * column;
+        f32 targetX = -8.0f + 16.0f * column;
+
+        for (s32 row = 0; row < 2; row++) {
+            Vec3f corner(self->mPos);
+            corner.x += cornerX;
+            corner.y += -60.0f + 120.0f * row;
+
+            s32 nearest = -1;
+            f32 minDistance = 255.0f;
+            for (s32 i = 0; i < 4; i++) {
+                if (!isPlaced[i]) {
+                    f32 distance = fn_80047204(&corner, &playerPos[i]);
+                    if (minDistance > distance) {
+                        minDistance = distance;
+                        nearest = i;
+                    }
+                }
+            }
+
+            Vec3f target(self->mPos);
+            target.x += targetX;
+            target.y += -8.0f + 16.0f * row + lbl_804721C8[self->mType];
+
+            Vec3f diff;
+            diff = target - playerPos[nearest];
+            Vec_copy(&self->mPlayerTargets[nearest], target);
+            isPlaced[nearest] = TRUE;
+        }
+    }
 }
 #pragma cplusplus reset

@@ -52,7 +52,7 @@ static inline Vec2f operator+(const Vec3f& a, const Vec2f& b) {
 }
 
 static inline Vec2f operator-(const Vec2f& a, const Vec3f& b) {
-    return Vec2f(a, b);
+    return Vec2f(a) -= b;
 }
 
 struct UnkPlayer {
@@ -128,7 +128,7 @@ extern "C" u8 fn_80238548(s32 index, s32 amount, const Vec2f& hitPos, s32 kind) 
     for (s32 i = 0; i < 4; i++) {
         if (fn_8022E438(i, index)) {
             if (fn_802710C8(lbl_8053AC90->unk_0x4[i], index, amount,
-                            getPlayerPos(i) + (Vec2f(hitPos) -= getPlayerPos(index)), kind)) {
+                            Vec2f(getPlayerPos(i)) += hitPos - getPlayerPos(index), kind)) {
                 fn_80248FF0(lbl_8053AC90->unk_0x4[i]);
                 if (i == index) {
                     result = TRUE;

@@ -2173,8 +2173,7 @@ void fn_80088684(JUTConsole* self, const char* format, ...) {
 extern "C" void fn_80088710(JUTConsole* self, const char* string) {
     if (self->mOutput & 1) {
         const u8* src = (const u8*)string;
-        s32 lineStart = (self->mColumns + 2) * self->mCurrentLine + 1;
-        u8* dst = &self->mBuffer[lineStart] + self->mCurrentColumn;
+        u8* dst = &self->mBuffer[getLineOffset(self, self->mCurrentLine) + self->mCurrentColumn];
 
         while (*src != 0) {
             if (self->unk_0x6A && self->mFirstLine == nextIndex(self, self->mCurrentLine)) {
@@ -3205,6 +3204,43 @@ static void JUTException_showGPR(JUTException* self, OSContext* context) {
 }
 
 #pragma cplusplus on
+/* JUTException::searchPartialModule */
+static inline bool JUTException_searchPartialModule(u32 address, u32* moduleId, u32* sectionId, u32* sectionOffset,
+                                                    u32* nameOffset) {
+    if (address == 0) {
+        return false;
+    }
+
+    OSModuleInfo* module = OS_MODULE_LIST_HEAD;
+    while (module != 0) {
+        OSSectionInfo* section = (OSSectionInfo*)module->sectionInfoOffset;
+
+        for (u32 i = 0; i < module->numSections; section++, i++) {
+            if (section->size != 0) {
+                u32 start = section->offset & ~1;
+
+                if (start <= address && address < start + section->size) {
+                    if (moduleId != 0) {
+                        *moduleId = module->id;
+                    }
+                    if (sectionId != 0) {
+                        *sectionId = i;
+                    }
+                    if (sectionOffset != 0) {
+                        *sectionOffset = address - start;
+                    }
+                    if (nameOffset != 0) {
+                        *nameOffset = module->nameOffset;
+                    }
+                    return true;
+                }
+            }
+        }
+        module = module->next;
+    }
+    return false;
+}
+
 extern "C" u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) {
     if (address < 0x80000000 || address > 0x82FFFFFF) {
         return FALSE;
@@ -3220,8 +3256,8 @@ extern "C" u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) 
         newLine = "";
     }
 
-    u8 result = searchPartialModule(address, &moduleId, &sectionId, &sectionOffset, &nameOffset);
-    if (result == TRUE) {
+    bool result = JUTException_searchPartialModule(address, &moduleId, &sectionId, &sectionOffset, &nameOffset);
+    if (result == true) {
         search_name_part((const u8*)nameOffset, namePart, 32);
         fn_80088684(lbl_8053A914, "%s %s:%x section:%d\n", newLine, namePart, sectionOffset, sectionId);
         beginWithNewline = FALSE;

@@ -109,18 +109,17 @@ static inline u16 makeColor(u8 r, u8 g, u8 b) {
 }
 
 /* rotate: red, green and blue become green, blue and red */
-static inline u16 packColor(u8 b, u8 g, u8 r, u8 rotate) {
-    if (rotate) {
-        return makeColor(b, r, g);
-    } else {
-        return makeColor(r, g, b);
-    }
-}
-
 static inline u16 tintColor(u16 color, f32 scale, f32 offset, u8 rotate) {
     if (color & 0x8000) {
-        color = packColor(tintComponent(color & 0x1F, scale, offset), tintComponent((color >> 5) & 0x1F, scale, offset),
-                          tintComponent((color >> 10) & 0x1F, scale, offset), rotate);
+        u8 r = tintComponent((color >> 10) & 0x1F, scale, offset);
+        u8 g = tintComponent((color >> 5) & 0x1F, scale, offset);
+        u8 b = tintComponent(color & 0x1F, scale, offset);
+
+        if (rotate) {
+            color = makeColor(b, r, g);
+        } else {
+            color = makeColor(r, g, b);
+        }
     }
     return color;
 }

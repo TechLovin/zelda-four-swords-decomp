@@ -106,6 +106,13 @@ s32 fn_803075AC(s32 arg0, s32 arg1, Vec3f* pos, s32 arg3, u8 arg4, s32 arg5, s32
 void fn_8036AC58(UnkActor_8036AC58* self, s32 index);
 }
 
+static inline void UnkColor_set(UnkColor* self, u8 r, u8 g, u8 b, u8 a) {
+    self->rgba.r = r;
+    self->rgba.g = g;
+    self->rgba.b = b;
+    self->rgba.a = a;
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -160,4 +167,45 @@ static inline void drawSob(s32 layer, Vec3f* pos, const char* sobName, s32 index
     }
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_8036AC58(UnkActor_8036AC58* self, s32 index) {
+    if (self->unk_0x270 == 1 && self->unk_0x274 < 0x80) {
+        return;
+    }
+
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    if (self->mState != 5 || self->unk_0x240 < 0x1E || self->unk_0x240 >= 0x21) {
+        if (isAnimated(self)) {
+            drawShadow(self, self->mFrame + 0x1B3, &params);
+        } else {
+            drawShadow(self, index + self->unk_0x328, &params);
+        }
+    } else {
+        if (self->mFade < 0xC0) {
+            drawShadow(self, index + self->unk_0x328, &params);
+        }
+        params.mPaletteMap.mColor.rgba.r = 255;
+        params.mPaletteMap.mColor.rgba.g = 255;
+        params.mPaletteMap.mColor.rgba.b = 255;
+        params.mPaletteMap.mColor.rgba.a = 255 - self->mFade;
+    }
+
+    if (isAnimated(self)) {
+        s32 layer = self->mLayer;
+        Vec3f* pos = &self->mPos;
+        s32 sprite = self->mFrame + 0x1B3;
+        drawSob(layer, pos, lbl_80474E48, sprite, &params);
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mFrame + 0x1B3, 0, 1, -1, 0, 0, 0);
+    } else {
+        s32 layer = self->mLayer;
+        Vec3f* pos = &self->mPos;
+        s32 sprite = index + self->unk_0x328;
+        drawSob(layer, pos, lbl_80474E48, sprite, &params);
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, index + self->unk_0x328, 0, 1, -1, 0, 0, 0);
+    }
+}
 #pragma cplusplus reset

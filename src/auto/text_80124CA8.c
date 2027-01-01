@@ -48,3 +48,68 @@ void* fn_801F856C(void);       /* actor manager */
 s32 fn_80230CFC(s32 index);    /* the player's direction */
 void* fn_802D6A9C(void);
 void fn_802D8050(void* self, s32 index, u8 set, u8 value);
+
+void fn_80124CA8(UnkActor* self, s32 state) {
+    self->unk_0x330 = FALSE;
+    self->unk_0x335 = FALSE;
+    self->unk_0x378 = 0;
+
+    switch (state) {
+        case 0:
+            self->unk_0x330 = TRUE;
+            fn_801D22DC((AnimPlayer*)self->anim, 7, 2, 0);
+            break;
+        case 4:
+            self->unk_0x11E = TRUE;
+            fn_801F3604(self);
+            break;
+        case 5:
+            fn_8012202C(self);
+            break;
+        case 6:
+            fn_80121FA8(self);
+            fn_801D22DC((AnimPlayer*)self->anim, 2, 2, 0);
+            break;
+        case 7:
+            fn_801D22DC((AnimPlayer*)self->anim, fn_80230CFC(fn_8012285C(self)), 2, 0);
+            self->unk_0x333 = FALSE;
+            self->unk_0x354 = 0;
+            break;
+        case 8:
+            fn_801D22DC((AnimPlayer*)self->anim, fn_80230CFC(fn_8012285C(self)), 2, 0);
+            break;
+        case 9:
+            fn_801D22DC((AnimPlayer*)self->anim, self->unk_0x098 + 10, 0, 0);
+            self->unk_0x333 = TRUE;
+            fn_801F0E34(self, 0x40071, 0);
+            self->unk_0x3C8 = 0;
+            fn_80121F34(self);
+            break;
+        case 10:
+            fn_801D22DC((AnimPlayer*)self->anim, 4, 0, 0);
+            fn_801F0E34(self, 0x40072, 0);
+            break;
+        case 11:
+            fn_801F6884(fn_801F856C());
+            fn_80121764(self);
+            break;
+        case 12:
+            fn_801D22DC((AnimPlayer*)self->anim, 2, 2, 0);
+            fn_80121764(self);
+            fn_80121ABC(self);
+            self->unk_0x333 = TRUE;
+            break;
+        case 14:
+            fn_80121D68(self);
+            fn_801220C4(self);
+            break;
+        case 13:
+            self->unk_0x331 = FALSE;
+            break;
+        case 17:
+            fn_802D8050(fn_802D6A9C(), self->unk_0x3CC, TRUE, 0xFF);
+            self->unk_0x11C = FALSE;
+            break;
+    }
+    fn_80123E80(self, state);
+}

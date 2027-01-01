@@ -118,13 +118,11 @@ void fn_801A6690(UnkActor_801A6690* self) {
                 fn_801F06F0(self, lbl_80468500, self->unk_0x254 + 0x303, 1.0f, 1.0f, &params, -1);
             }
             if (self->unk_0x258 >= 0) {
-                s32 time;
+                f32 frames;
 
                 UnkFishingScreen_setCount(lbl_8053AF20, self->unk_0x25C);
-                time = self->unk_0x258;
-                lbl_8053AF20->unk_0x11 = time / 60;
-                lbl_8053AF20->unk_0x12 = 100.0f * (time % 60) / 60.0f;
-                lbl_8053AF20->unk_0x13 |= 2;
+                frames = self->unk_0x258 % 60;
+                UnkFishingScreen_setTime(self->unk_0x258 / 60, 100.0f * frames / 60.0f);
             }
             break;
         }

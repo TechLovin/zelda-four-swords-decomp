@@ -39,22 +39,26 @@ extern const f32 lbl_80542604;     /* 3.0f */
 extern const f32 lbl_80542628;     /* 32768.0f / 3.1415927f */
 extern const f32 lbl_8054262C;     /* -2.0f */
 
-f32 fn_80093340(const f32* table, f32 y, f32 x); /* atan2, in radians */
-void fn_8022DF48(s32 player);
-void fn_8022E088(s32 player, s32 index, Vec3f* pos);
-s32 fn_8023DE58(s32 player); /* the player's layer */
-
-static inline s32 UnkActor_getLayer(UnkActor* self) {
-    return self->mLayer;
-}
+#pragma cplusplus on
+extern "C" f32 fn_80093340(const f32* table, f32 y, f32 x); /* atan2, in radians */
+extern "C" void fn_8022DF48(s32 player);
+extern "C" void fn_8022E088(s32 player, s32 index, Vec3f* pos);
+extern "C" s32 fn_8023DE58(s32 player); /* the player's layer */
 
 static inline s16 atan2s(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
-    return radians * (32768.0f / 3.1415927f);
+
+    return radians * lbl_80542628;
+}
+
+static inline bool isPlayerLayer(s32 layer, s32 player) {
+    s32 playerLayer = fn_8023DE58(player);
+
+    return playerLayer == layer;
 }
 
 static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
-    return fn_8023DE58(player) == layer;
+    return isPlayerLayer(layer, player);
 }
 
 static inline f32 sins(s16 angle) {
@@ -111,10 +115,9 @@ static inline u8 Rect_contains(const Rect* rect, f32 x, f32 y, f32 margin) {
 }
 
 BOOL fn_80351020(UnkActor* self, s32 player) {
-    s32 layer = self->mLayer;
     s32 i;
 
-    if (fn_8023DE58(player) != layer) {
+    if (!isPlayerInLayer(player, self->mLayer)) {
         return FALSE;
     }
     for (i = 0; i < 8; i++) {

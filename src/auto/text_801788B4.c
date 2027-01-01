@@ -121,3 +121,137 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053DBB0;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801788B4(UnkActor_801788B4* self) {
+    self->unk_0x2C8 = (self->mParams >> 22) & 0x1F;
+    self->mType = self->mParams & 0xFF;
+    self->unk_0x060 = lbl_8053DBE8;
+    self->unk_0x064 = lbl_8053DBE8;
+    self->unk_0x068 = lbl_8053DBEC;
+    self->unk_0x06C = lbl_8053DBEC;
+    self->unk_0x080 = lbl_8053DBE8;
+    self->unk_0x084 = lbl_8053DBE8;
+    self->unk_0x088 = lbl_8053DBEC;
+    self->unk_0x08C = lbl_8053DBEC;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x270[0] = -1;
+    self->unk_0x270[1] = -1;
+    self->unk_0x270[2] = -1;
+    self->unk_0x270[3] = -1;
+    self->unk_0x270[4] = -1;
+    self->unk_0x270[5] = -1;
+    self->unk_0x270[6] = -1;
+    self->unk_0x270[7] = -1;
+    self->unk_0x270[8] = -1;
+    self->unk_0x270[9] = -1;
+    self->unk_0x270[10] = -1;
+    self->unk_0x270[11] = -1;
+    self->unk_0x270[12] = -1;
+    self->unk_0x270[13] = -1;
+    self->unk_0x270[14] = -1;
+    self->unk_0x270[15] = -1;
+    self->unk_0x270[16] = -1;
+    self->unk_0x270[17] = -1;
+    self->unk_0x270[18] = -1;
+    self->unk_0x270[19] = -1;
+    self->unk_0x300 = NULL;
+    self->unk_0x304 = NULL;
+    self->unk_0x308 = NULL;
+    self->unk_0x260 = 0;
+    self->unk_0x2E4 = 0;
+    self->mAlpha = lbl_8053DBB4;
+    self->unk_0x2D4 = lbl_8053DBB4;
+    self->unk_0x2D8 = lbl_8053DBC4;
+    self->mTargetId = -1;
+    self->unk_0x26C = -1;
+    self->unk_0x2E0 = lbl_8053DBB4;
+    self->unk_0x2CC = 0;
+    self->unk_0x264 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x2C0 = 0;
+    self->unk_0x2C4 = 200;
+    self->mScale = lbl_8053DBB0;
+    self->unk_0x2E8.x = self->unk_0x2E8.y = self->unk_0x2E8.z = lbl_8053DBB4;
+    self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053DBB4;
+    self->unk_0x2F4.x = self->mPos.x;
+    self->unk_0x2F4.y = self->mPos.y;
+    self->unk_0x2F4.z = self->mPos.z;
+    self->unk_0x2E5 = 0;
+    switch (self->mType) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    default:
+        self->unk_0x250 = lbl_8053DC10 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+        self->unk_0x250 &= 3;
+        if ((self->mParams >> 27) != 0 && !self->unk_vt34()) {
+            self->unk_0x1A8 = 0;
+            self->unk_0x2E5 = 1;
+        }
+        self->mState = 0;
+        break;
+    case 10:
+    case 11:
+        self->unk_0x1A8 = 0;
+        self->unk_0x060 = lbl_8053DC14;
+        self->unk_0x064 = lbl_8053DC14;
+        self->unk_0x068 = lbl_8053DC18;
+        self->unk_0x06C = lbl_8053DC18;
+        self->unk_0x080 = lbl_8053DBDC;
+        self->unk_0x084 = lbl_8053DBDC;
+        self->unk_0x088 = lbl_8053DBB8;
+        self->unk_0x08C = lbl_8053DBB8;
+        self->unk_0x108 = 10000;
+        self->unk_0x238 = 10;
+        self->unk_0x23C = 10;
+        self->unk_0x240 = 200;
+        self->mPos.z = lbl_8053DBEC;
+        self->mState = 12;
+        break;
+    case 20:
+        self->mScale = lbl_8053DBF4;
+    case 21:
+        self->unk_0x300 = fn_8013CC50(self->mLayer, &self->mPos, 0x506, 0, 1, NULL, NULL, 1, self->mScale);
+        self->unk_0x304 = fn_8013CC50(self->mLayer, &self->mPos, 0x507, 0, 1, NULL, NULL, 1, self->mScale);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x508, 0, 1, NULL, NULL, 1, lbl_8053DBB0);
+        self->unk_0x1A8 = 0;
+        self->unk_0x238 = 10;
+        self->unk_0x108 = 10000;
+        self->mState = 13;
+        break;
+    case 22:
+    case 31:
+        self->mScale = lbl_8053DBF4;
+    case 23:
+        self->unk_0x300 = fn_8013CC50(self->mLayer, &self->mPos, 0x506, 0, 1, NULL, NULL, 1, self->mScale);
+        self->unk_0x304 = fn_8013CC50(self->mLayer, &self->mPos, 0x507, 0, 1, NULL, NULL, 1, self->mScale);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x508, 0, 1, NULL, NULL, 1, lbl_8053DBB0);
+        self->unk_0x1A8 = 0;
+        self->unk_0x238 = 30;
+        self->unk_0x108 = 10000;
+        self->mState = 15;
+        break;
+    case 30:
+        self->unk_0x300 = fn_8013CC50(self->mLayer, &self->mPos, 0x50D, 1, 1, NULL, NULL, 1, self->mScale);
+        self->unk_0x304 = fn_8013CC50(self->mLayer, &self->mPos, 0x50E, 1, 1, NULL, NULL, 1, self->mScale);
+        self->unk_0x1A8 = 0;
+        self->unk_0x23C = 40;
+        self->unk_0x108 = 10000;
+        self->mState = 16;
+        break;
+    }
+}
+#pragma cplusplus reset

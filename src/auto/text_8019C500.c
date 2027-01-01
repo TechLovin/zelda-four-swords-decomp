@@ -138,6 +138,13 @@ u8 fn_8023F264(s32 index);
 void* fn_802D6A9C(void);
 void fn_802D7440(void* self, s32 arg1);
 
+#define FN_8019CD9C_DEFINED
+#pragma defer_codegen on
+void fn_8019CD9C(s32 arg0) {
+    fn_8013670C(lbl_8053AAF8, arg0);
+}
+#pragma defer_codegen reset
+
 static inline s32 UnkStruct_8019C500_GetUnk4(UnkStruct_8019C500* self) {
     return self->unk_0x004;
 }

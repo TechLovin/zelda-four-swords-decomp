@@ -160,20 +160,6 @@ extern "C" void fn_8012C914(UnkClass_8012B0D8* self) {
 
     fn_8037AE00(lbl_8053AD70);
 
-    self->unk_0x3F4 = 384.0f * (s32)(self->mPos.y / 384.0f);
-    self->unk_0x3F8 = 512.0f * (s32)(self->mPos.x / 512.0f) + 256.0f;
-    self->mPos.x = self->unk_0x3F8;
-    self->mPos.y = 250.0f + self->unk_0x3F4;
-    self->mState = 0;
-    self->unk_0x234 = 0;
-    self->unk_0x248 = 130.0f;
-    self->unk_0x250 = 0;
-    self->unk_0x254 = 0;
-    self->unk_0x238.set(self->unk_0x3F8, 384.0f + self->unk_0x3F4 - 102.0f, 0.0f);
-    self->unk_0x3FC = self->unk_0x400 = 0.0f;
-
-    for (i = 0; i < 6; i++) {
-    }
     self->unk_0x2BC = 0;
     self->unk_0x2C0 = 8;
     self->unk_0x2C4 = 0;

@@ -108,3 +108,36 @@ static inline void UnkStruct_801902C0_showModel(UnkStruct_801902C0* self, const 
         model->unk_0x58 = 2;
     }
 }
+
+void fn_8036AA60(UnkActor_8036AA60* self) {
+    Mtx mtx;
+    Mtx rotMtx;
+    Vec3f axisX;
+    Vec3f axisZ;
+
+    fn_80046CFC(mtx, self->mPos.x, self->mPos.y, self->mPos.z);
+    axisX.x = lbl_80542C58;
+    axisX.z = axisX.y = lbl_80542C6C;
+    fn_8010F668(mtx, &axisX, lbl_80542CC4);
+    Mtx_zero(rotMtx);
+    Vec3f_set(&axisZ, lbl_80542C6C, lbl_80542C6C, lbl_80542C58);
+    fn_8010F668(rotMtx, &axisZ, self->mAngle);
+    fn_800468F8(mtx, rotMtx, mtx);
+    if (self->mIsAnimating) {
+        self->mFrame++;
+    }
+    switch (self->mAnim) {
+        case 0:
+        case 2:
+            if (self->mFrame >= sAnimEndFrames[self->mAnim]) {
+                self->mFrame = sAnimStartFrames[self->mAnim];
+            }
+            break;
+        case 1:
+            if (self->mFrame >= sAnimEndFrames[self->mAnim]) {
+                self->mAnim = 2;
+            }
+            break;
+    }
+    UnkStruct_801902C0_showModel(fn_801902C0(), mtx, lbl_80542CA4, sModelIndices[self->mType], self->mFrame);
+}

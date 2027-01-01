@@ -43,7 +43,7 @@ static inline u16 atan2Angle(f32 y, f32 x) {
 s32 fn_80370200(UnkActor* self) {
     s32 i;
     s32 player = self->mPlayer;
-    u8 facing[4] = { FALSE };
+    TargetFlags facing = lbl_80543F68;
     f32 minDistance = lbl_80542DE0;
     s32 nearest = -1;
     u8 found = FALSE;
@@ -69,7 +69,7 @@ s32 fn_80370200(UnkActor* self) {
         }
 
         if (fn_80230CFC(player) == lbl_80474F4C[self->mTargetDirection[i]]) {
-            facing[i] = TRUE;
+            facing.mFlags[i] = TRUE;
             found = TRUE;
         }
     }
@@ -79,7 +79,7 @@ s32 fn_80370200(UnkActor* self) {
     }
 
     for (i = 0; i < 4; i++) {
-        if (facing[i] == TRUE) {
+        if (facing.mFlags[i] == TRUE) {
             f32 distance = fn_80047204(&self->mPlayerPos[player], &self->mTargetPos[i]);
 
             if (distance < minDistance) {

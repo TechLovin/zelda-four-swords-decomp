@@ -69,6 +69,10 @@ static inline void UnkEffect_stop(UnkEffect* effect) {
     effect->unk_0x24 = 1;
 }
 
+static inline s32 UnkActor_getHeight(const UnkActor_802A7D40* self, const UnkScene* scene) {
+    return self->mPos.y - scene->unk_0xD0;
+}
+
 static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->x = x;
     v->y = y;
@@ -88,6 +92,8 @@ extern "C" void fn_802A7D40(UnkActor_802A7D40* self) {
                 switch ((u8)self->unk_0x090) {
                     case 1: {
                         s32 height = self->mPos.y - scene->unk_0xD0;
+                        if (height < 0) {
+                        }
                         break;
                     }
                 }
@@ -126,8 +132,7 @@ extern "C" void fn_802A7D40(UnkActor_802A7D40* self) {
         case 4:
         default:
             if (self->mEffect != 0) {
-                self->mEffect->mFlags |= 1;
-                self->mEffect->unk_0x24 = 1;
+                UnkEffect_stop(self->mEffect);
                 self->mEffect = 0;
             }
             fn_801F3668(self);

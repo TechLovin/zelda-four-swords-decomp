@@ -118,6 +118,10 @@ static inline bool isInBox(const Vec3f& pos, UnkBox box) {
     return box.contains(pos);
 }
 
+static inline f32 getHalfHeight(UnkBox box) {
+    return box.getHeight() * lbl_80542E04;
+}
+
 static inline f32 getCameraHeight() {
     UnkBox box = lbl_8053AB10->unk_0x24->unk_0x164;
     return box.getHeight();
@@ -163,9 +167,7 @@ extern "C" void fn_803717CC(UnkActor* self) {
         self->unk_0x244.z = lbl_80542DC4;
         self->unk_0x250.x = (lbl_80542DF4 - self->unk_0x244.x) / lbl_80542E34;
         self->unk_0x250.y = (lbl_80542DF8 - self->unk_0x244.y) / lbl_80542E34;
-
-        UnkBox box = lbl_8053AB10->unk_0x24->unk_0x164;
-        self->unk_0x25C = box.getHeight() * lbl_80542E04;
+        self->unk_0x25C = getCameraHeight() * lbl_80542E04;
         self->unk_0x260 = lbl_80542DFC - self->unk_0x25C;
 
         f32 y = self->unk_0x244.y;

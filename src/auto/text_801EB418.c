@@ -97,21 +97,6 @@ static inline void deleteEffect(JPABaseEmitter** effect) {
     *effect = 0;
 }
 
-static inline void moveEffect(JPABaseEmitter** effect, const Vec3f* pos, s32 layer, s32 priority, bool isFinished, u8 alpha) {
-    if (*effect != 0) {
-        if (isFinished) {
-            deleteEffect(effect);
-        } else {
-            fn_8013CB44(*effect, pos, layer, priority, 1);
-            (*effect)->mAlpha = alpha;
-        }
-    }
-}
-
-static inline JPABaseEmitter*& getEffect(UnkStruct_801EB950* self, s32 index) {
-    return self->mEffects[index];
-}
-
 static inline u8 isFadedOut(const UnkStruct_801EB950* self) {
     u8 result = FALSE;
 
@@ -121,7 +106,7 @@ static inline u8 isFadedOut(const UnkStruct_801EB950* self) {
     return result;
 }
 
-extern "C" void fn_801EB418(UnkStruct_801EB950* __restrict self, const Vec3f* __restrict pos) {
+extern "C" void fn_801EB418(UnkStruct_801EB950* self, const Vec3f* pos) {
     bool isFinished;
     u8 alpha;
     s32 i;
@@ -160,12 +145,12 @@ extern "C" void fn_801EB418(UnkStruct_801EB950* __restrict self, const Vec3f* __
         effectPos.y = y + rotatedY;
         effectPos.x = x + rotatedX;
 
-        if (getEffect(self, i) != 0) {
+        if (self->mEffects[i] != 0) {
             if (isFinished) {
-                deleteEffect(&getEffect(self, i));
+                deleteEffect(&self->mEffects[i]);
             } else {
-                updateEffect(&getEffect(self, i), &effectPos, self->unk_0x0C, self->unk_0x10);
-                getEffect(self, i)->mAlpha = alpha;
+                updateEffect(&self->mEffects[i], &effectPos, self->unk_0x0C, self->unk_0x10);
+                self->mEffects[i]->mAlpha = alpha;
             }
         }
         if (i == 0 && self->mCenterEffect != 0) {

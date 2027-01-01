@@ -12,6 +12,8 @@ typedef struct Vec3f {
 } Vec3f; // size 0xC
 
 typedef struct UnkRect {
+    bool isInside(const Vec3f& pos) const { return pos.x >= left && pos.y >= top && pos.x < right && pos.y < bottom; }
+
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
     /* 0x8 */ f32 right;

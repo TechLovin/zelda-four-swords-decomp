@@ -38,6 +38,9 @@ typedef struct UnkActor_80208520 {
     /* 0x2B0 */ UnkChild_80208520 mChildren[4];
 } UnkActor_80208520;
 
+#pragma cplusplus on
+
+extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const f32 lbl_8053F8E0; /* 0.0f */
 extern const f32 lbl_8053F8E4; /* 16.0f */
@@ -52,6 +55,8 @@ s32 fn_801D0020(UnkActor_80208520* self, const Vec2f* pos, s32 player, u8 useSho
 s32 fn_801D05F8(UnkActor_80208520* self, const Vec2f* pos, f32 range); /* closest player, negative = none */
 void* fn_801F856C(void); /* actor manager */
 void* fn_801F666C(void* manager, s32 id);
+void fn_80208520(UnkActor_80208520* self, Vec2f* pos, Vec2f* step);
+}
 
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;

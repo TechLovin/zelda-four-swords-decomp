@@ -258,17 +258,6 @@ public:
 };
 
 typedef struct J3DShape {
-    void onFlag(u32 flag) { mFlags |= flag; }
-    void offFlag(u32 flag) { mFlags &= ~flag; }
-    bool checkFlag(u32 flag) const { return (mFlags & flag) != 0; }
-    J3DMaterial* getMaterial() const { return mMaterial; }
-    u8 getNBTFlag() const { return mHasNBT; }
-    u32 getBumpMtxOffset() const { return mBumpMtxOffset; }
-    void setCurrentViewNoPtr(u32* viewNo) { mCurrentViewNo = viewNo; }
-    void setScaleFlagArray(u8* scaleFlagArray) { mScaleFlagArray = scaleFlagArray; }
-    void setDrawMtx(void** drawMtx) { mDrawMtx = drawMtx; }
-    void setNrmMtx(void** nrmMtx) { mNrmMtx = nrmMtx; }
-
     /* 0x00 vtable */
     /* 0x08 */ virtual void draw() const;
     /* 0x0C */ virtual void drawFast() const;

@@ -153,6 +153,10 @@ static inline s32 clampS32(s32 value, s32 min, s32 max) {
     return value;
 }
 
+static inline s32 getLayer(const UnkActor* self) {
+    return self->mLayer;
+}
+
 static inline s32 isState9(UnkActor* self) {
     s32 result = FALSE;
     switch (self->mState) {
@@ -181,4 +185,91 @@ static inline void JPABaseEmitter_setGlobalPrmColor(JPABaseEmitter* emitter, u8 
     emitter->mGlobalPrmColor[0] = r;
     emitter->mGlobalPrmColor[1] = g;
     emitter->mGlobalPrmColor[2] = b;
+}
+
+void fn_8021E8D0(UnkActor* self) {
+    fn_801D0ED0(self);
+    self->mMessage = (self->mParams & 0xFFFF) + 0x12B;
+    self->mColor = clampS32((self->mParams >> 16) & 7, 0, 5);
+    if (!((self->mParams >> 19) & 1)) {
+        self->mFlags |= 0x10000;
+    }
+    self->mRange = (self->mParams >> 20) & 0x3F;
+    if (self->mRange < 1) {
+        self->mRange = 1;
+    }
+    self->mSwitchId = (self->mParams >> 26) & 0x1F;
+
+    if (getUnk118(&lbl_80529DEC) == 6 && getUnk11C(&lbl_80529DEC) == 0 && (self->mParams >> 31) != 0) {
+        self->mFlags |= 0x4000;
+        if (self->mColor == 0) {
+            self->mFlags |= 0x2000;
+        }
+    } else if (getUnk118(&lbl_80529DEC) == 6 && getUnk11C(&lbl_80529DEC) == 1 && (self->mParams >> 31) != 0) {
+        self->mFlags |= 0xA000;
+        self->mFlags &= ~0x10000;
+    } else {
+        self->mFlags |= 0x2000;
+    }
+
+    if ((self->mParams >> 31) != 0 && getUnk11C(&lbl_80529DEC) == 0) {
+        switch (getUnk118(&lbl_80529DEC)) {
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+                self->mFlags |= 0x20000;
+                self->mFlags &= ~0x10000;
+                break;
+        }
+    }
+
+    UnkBox_set(&self->unk_0x060, lbl_8053FD5C, lbl_8053FD5C, lbl_8053FDC8, lbl_8053FDC8);
+    UnkBox_copy(&self->unk_0x070, &self->unk_0x060);
+    UnkBox_set(&self->unk_0x080, lbl_8053FD5C, lbl_8053FD5C, lbl_8053FDC8, lbl_8053FDC8);
+    self->unk_0x0B0 = 0;
+    self->mDirection = 2;
+    self->mFlags |= 0x380;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    self->unk_0x194 = 1;
+    if (self->mFlags & 0x20000) {
+        self->mPos.z = lbl_8053FDA0;
+    }
+    self->mCenter.x = self->mPos.x;
+    self->mCenter.y = self->mPos.y;
+    if (self->mFlags & 0x20000) {
+        self->mState = 0;
+    } else {
+        self->mState = 3;
+    }
+    self->mTimer = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053FD58;
+    self->unk_0x258 = lbl_8053FD58;
+    fn_801D2608(&self->mAnim, lbl_8053A188, 1);
+    fn_801D22DC(&self->mAnim, 0, 2, 0);
+    fn_801D1D60(&self->mAnim);
+    if (self->mFlags & 0x4000) {
+        fn_8021F25C(fn_8021F064(), self->mId);
+    }
+
+    if (fn_802D6A9C()->unk_0x131F9 == 2) {
+        fn_801F3668(self);
+    } else if (self->mFlags & 0x20000) {
+        if (isStageBitSet(getUnk118(&lbl_80529DEC), getUnk11C(&lbl_80529DEC))) {
+            fn_801F3668(self);
+        } else {
+            self->unk_0x2D0 =
+                fn_8013CC50(self->mLayer, &self->mPos, 0x32C, 0, -1, NULL, NULL, isState9(self), lbl_8053FD5C);
+            self->unk_0x2D4 =
+                fn_8013CC50(self->mLayer, &self->mPos, 0x184, 0, -1, NULL, NULL, isState9(self), lbl_8053FD5C);
+            if (self->unk_0x2D0 != NULL) {
+                JPABaseEmitter_setGlobalPrmColor(self->unk_0x2D0, lbl_8046A7AC[self->mColor][0],
+                                                 lbl_8046A7AC[self->mColor][1], lbl_8046A7AC[self->mColor][2]);
+            }
+        }
+    }
 }

@@ -88,13 +88,8 @@ public:
                                            f32 ratio6, f32 ratio7);
 };
 
-extern "C" const f32 lbl_805438C8; /* 0.5f */
-
 /* a pane of the screen with its original size */
 struct UnkPane_80409014 {
-    f32 getCenterX() const { return mWidth * lbl_805438C8; }
-    f32 getCenterY() const { return mHeight * lbl_805438C8; }
-
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ J2DPicture* mPicture;
     /* 0x08 */ u8 unk_0x08[0x18 - 0x8];

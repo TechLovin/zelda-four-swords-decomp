@@ -253,8 +253,20 @@ typedef u16 OSError;
 typedef void (*OSErrorHandler)(OSError error, OSContext* context, ...);
 
 #define OS_ERROR_PROTECTION 15
+#define OS_ERROR_FPE 16
 
 extern OSErrorHandler __OSErrorTable[];
+
+// Dolphin SDK OSThread.c (OSCreateThread)
+#define OS_CONTEXT_STATE_FPSAVED 1
+#define MSR_FE0 0x0800
+#define MSR_FE1 0x0100
+#define FPSCR_ENABLE_BITS 0xF8
+#define FPSCR_NI 0x04
+
+extern u32 lbl_80539C10; // __OSFpscrEnableBits
+extern void fn_800419D8(OSContext* context, u32 pc, u32 newsp); // OSInitContext
+extern void fn_80045A04(void* val); // OSExitThread
 extern void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsisr, u32 dar);
 
 // Dolphin SDK OSReboot.c
@@ -3813,6 +3825,74 @@ s32 fn_8004533C(OSThread* thread) {
     }
     return priority;
 }
+
+#pragma auto_inline off
+OSThread* fn_80045378(OSThread* thread, s32 priority) {
+    switch (thread->state) {
+    case OS_THREAD_STATE_READY:
+        fn_800452D4(thread);
+        thread->priority = priority;
+        SetRun(thread);
+        break;
+    case OS_THREAD_STATE_WAITING: {
+        OSThread* next;
+        OSThread* prev;
+
+        // remove the thread from its queue
+        next = thread->link.next;
+        prev = thread->link.prev;
+        if (next == NULL) {
+            thread->queue->tail = prev;
+        } else {
+            next->link.prev = prev;
+        }
+        if (prev == NULL) {
+            thread->queue->head = next;
+        } else {
+            prev->link.next = next;
+        }
+
+        thread->priority = priority;
+
+        // put it back in priority order
+        for (next = thread->queue->head; next != NULL && next->priority <= thread->priority;
+             next = next->link.next) {
+        }
+        if (next == NULL) {
+            prev = thread->queue->tail;
+            if (prev == NULL) {
+                thread->queue->head = thread;
+            } else {
+                prev->link.next = thread;
+            }
+            thread->link.prev = prev;
+            thread->link.next = NULL;
+            thread->queue->tail = thread;
+        } else {
+            thread->link.next = next;
+            prev = next->link.prev;
+            next->link.prev = thread;
+            thread->link.prev = prev;
+            if (prev == NULL) {
+                thread->queue->head = thread;
+            } else {
+                prev->link.next = thread;
+            }
+        }
+
+        if (thread->mutex != NULL) {
+            return thread->mutex->thread;
+        }
+        break;
+    }
+    case OS_THREAD_STATE_RUNNING:
+        RunQueueHint_8053A48C = TRUE;
+        thread->priority = priority;
+        break;
+    }
+    return NULL;
+}
+#pragma auto_inline reset
 
 void fn_80045538(OSThread* thread, s32 priority) {
     do {

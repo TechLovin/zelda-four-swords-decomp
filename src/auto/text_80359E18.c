@@ -173,15 +173,11 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scaleX
     cosXcosZ = cosX * cosZ;
     cosXsinZ = cosX * sinZ;
 
-    mtx[0][0] = scaleX * (cosY * cosZ);
-    mtx[1][0] = scaleX * (cosY * sinZ);
-    mtx[2][0] = scaleX * -sinY;
-    mtx[0][1] = scaleY * (sinXsinY * cosZ - cosXsinZ);
-    mtx[1][1] = scaleY * (sinXsinY * sinZ + cosXcosZ);
-    mtx[2][1] = scaleY * (sinX * cosY);
-    mtx[0][2] = scaleZ * (cosXcosZ * sinY + sinX * sinZ);
-    mtx[1][2] = scaleZ * (cosXsinZ * sinY - sinX * cosZ);
-    mtx[2][2] = scaleZ * (cosX * cosY);
+    Mtx_setColumn(mtx, 0, scaleX * (cosY * cosZ), scaleX * (cosY * sinZ), scaleX * -sinY);
+    Mtx_setColumn(mtx, 1, scaleY * (sinXsinY * cosZ - cosXsinZ), scaleY * (sinXsinY * sinZ + cosXcosZ),
+                  scaleY * (sinX * cosY));
+    Mtx_setColumn(mtx, 2, scaleZ * (cosXcosZ * sinY + sinX * sinZ), scaleZ * (cosXsinZ * sinY - sinX * cosZ),
+                  scaleZ * (cosX * cosY));
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {

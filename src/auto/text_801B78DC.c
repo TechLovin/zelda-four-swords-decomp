@@ -108,7 +108,7 @@ static inline void chasePlayer(UnkActor* self) {
                                 f32 dx = fabsf(self->mPos.x - fn_8023E724(i)->x);
                 f32 dy = fabsf(self->mPos.y - fn_8023E724(i)->y);
 
-                if (dx <= lbl_8053EB04) {
+                if (dx <= 10.0f) {
                     distance = fn_801D0DA0(self, i, &self->mPos);
 
                     if (lbl_8053EB08 < distance && distance < lbl_8053EB0C && distance < minDistance) {

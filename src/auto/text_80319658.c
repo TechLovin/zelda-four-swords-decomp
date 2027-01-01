@@ -96,8 +96,8 @@ static inline void setPartnerState(s32 id, s32 state) {
     if (id >= 0) {
         UnkActor* partner = (UnkActor*)fn_801F666C(fn_801F856C(), id);
         if (partner != NULL && partner->mType == 'SNPC') {
-            u32 kind = partner->unk_0x238;
-            if (isKind(kind, 6) || isKind(kind, 7) || isKind(kind, 0) || isKind(kind, 8)) {
+            if (partner->unk_0x238 == 6 || partner->unk_0x238 == 7 || partner->unk_0x238 == 0 ||
+                partner->unk_0x238 == 8) {
                 partner->unk_0x264 = state;
             }
         }

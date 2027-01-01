@@ -41,6 +41,8 @@ struct UnkStruct_8053AB10 {
 };
 
 struct UnkStruct_8050DB0C {
+    s16 getInterval() const { return unk_0x4C; }
+
     /* 0x00 */ u8 unk_0x00[0x3C];
     /* 0x3C */ f32 unk_0x3C; /* y offset of the text */
     /* 0x40 */ u8 unk_0x40[0x4C - 0x40];

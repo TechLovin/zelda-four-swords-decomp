@@ -1927,6 +1927,36 @@ void fn_800E8C14(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     }
 }
 
+void fn_800E8CB0(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    TVec3f start;
+    TVec3f end;
+    f32 squared;
+    f32 length;
+
+    if (!(ptcl->mStatus & 8)) {
+        *(__vec2x32float__*)&start.x = *(const __vec2x32float__*)&ptcl->mPosition.x;
+        start.z = ptcl->mPosition.z;
+        TVec3f_set(&end, ptcl->mVelocity.x, ptcl->mVelocity.y, ptcl->mVelocity.z);
+        if (!(TVec3f_squared(&end) <= 32.0f * lbl_80539D44[0])) {
+            length = work->mGlobalPtclSclY * (25.0f * ptcl->mParticleScaleY);
+            squared = TVec3f_squared(&end);
+            if (!(squared <= 32.0f * lbl_80539D44[0])) {
+                TVec3f_scale(&end, &end, TUtil_invSqrt(squared) * length);
+            }
+            TVec3f_subTo(&end, &start, &end);
+            fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
+            fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
+            fn_8005C24C(0xA8, 1, 2); /* GX_LINES, GX_VTXFMT1 */
+            GXPosition3f32(start.x, start.y, start.z);
+            GXTexCoord2f32(0.0f, 0.0f);
+            GXPosition3f32(end.x, end.y, end.z);
+            GXTexCoord2f32(0.0f, 1.0f);
+            fn_8005A464(9, 2);  /* GX_INDEX8 */
+            fn_8005A464(13, 2);
+        }
+    }
+}
+
 s32 fn_800E8E58(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
@@ -2930,6 +2960,25 @@ void fn_800EF008(s16 x, s16 y, s16 z, Mtx dst) {
     dst[0][2] = cosXcosZ * sinY + sinXsinZ;
     dst[1][1] = sinXsinZ * sinY + cosXcosZ;
     dst[0][3] = dst[1][3] = dst[2][3] = 0.0f;
+}
+
+/* JGeometry's TRotation3::setXDir, setYDir and setZDir */
+static inline void Mtx_setXDir(Mtx mtx, f32 x, f32 y, f32 z) {
+    mtx[0][0] = x;
+    mtx[1][0] = y;
+    mtx[2][0] = z;
+}
+
+static inline void Mtx_setYDir(Mtx mtx, f32 x, f32 y, f32 z) {
+    mtx[0][1] = x;
+    mtx[1][1] = y;
+    mtx[2][1] = z;
+}
+
+static inline void Mtx_setZDir(Mtx mtx, f32 x, f32 y, f32 z) {
+    mtx[0][2] = x;
+    mtx[1][2] = y;
+    mtx[2][2] = z;
 }
 
 void fn_800EF0A4(const Mtx src, Mtx dst) {

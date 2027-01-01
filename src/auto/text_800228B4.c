@@ -455,6 +455,14 @@ static inline bool JAISeCategoryMgr_isAcceptable(const JAISeCategoryMgr* self, u
     return false;
 }
 
+static inline void JSUPtrList_append(JSUPtrList* self, JSUPtrLink* link) {
+    fn_80086F58(self, link);
+}
+
+static inline void JAISound_attachHandle(JAISound* self, JAISoundHandle* handle) {
+    fn_80025490(self, handle);
+}
+
 /* new JAISe(self, strategyMgr, priority) */
 static inline JAISe* JAISe_new(JAISeMgr* self, u32 priority) {
     JAISe* se = (JAISe*)fn_80028A8C(&lbl_804B222C, sizeof(JAISe));

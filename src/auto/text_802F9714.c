@@ -55,10 +55,6 @@ static inline s32 getDataSize(u8* src) {
 }
 
 /* Two 4-bit pixels, in the other order */
-static inline u8* getBuffer(UnkStruct_802F9714* self, s32 index, s32 offset) {
-    return self->unk_0x88[index] + offset;
-}
-
 static inline u8 swapPixels(u8 pixels) {
     return ((pixels >> 4) & 0xF) | ((pixels & 0xF) << 4);
 }

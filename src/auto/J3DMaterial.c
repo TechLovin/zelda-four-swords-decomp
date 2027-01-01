@@ -1362,6 +1362,27 @@ void fn_800BECFC(void) {
 }
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800BEFF8(J3DMaterial* self) {
+    J3DDisplayListObj* dlObj = self->mSharedDLObj;
+
+    fn_800BC308(dlObj);
+    self->mTevBlock->load();
+    self->mIndBlock->load();
+    self->mPEBlock->load();
+    fn_800D06F0(self->mTexGenBlock->getTexGenNum(), self->mColorBlock->getColorChanNum(),
+                self->mTevBlock->getTevStageNum(), self->mIndBlock->getIndTexStageNum(),
+                self->mColorBlock->getCullMode());
+    self->mTexGenBlock->load();
+    self->mColorBlock->load();
+    J3DGDSetNumChans(self->mColorBlock->getColorChanNum());
+    J3DGDSetNumTexGens(self->mTexGenBlock->getTexGenNum());
+    fn_800BC368(dlObj);
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800BF2CC(J3DMaterial* self) {
     lbl_80536C50.mMaterialMode = self->mMaterialMode;
     if (lbl_80536C50.mFlags & 2) {

@@ -63,6 +63,8 @@ bool fn_8025F448(UnkPlayer* player);
 UnkScene* fn_802D6A9C(void);
 }
 
+static inline bool hasFlag(u32 flags, u32 mask) { return (flags & mask) != 0; }
+
 class UnkPlayer {
 public:
     s32 getIndex() const { return mIndex; }

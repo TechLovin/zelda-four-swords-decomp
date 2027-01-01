@@ -66,6 +66,13 @@ struct Box2f {
         maxY += y;
     }
 
+    void moveBy(f32 x, f32 y) {
+        minX += x;
+        minY += y;
+        maxX += x;
+        maxY += y;
+    }
+
     /* 0x0 */ f32 minX;
     /* 0x4 */ f32 minY;
     /* 0x8 */ f32 maxX;
@@ -120,5 +127,94 @@ s32 fn_80239470(const Box2f* box, s32 layer, s32 id);
 void fn_80239914(Box2f* box, s32 layer, s32 id);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 void fn_80373198(UnkActor_80373198* self);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803734B4(UnkActor_80373198* self) {
+    self->mVelocity.x = 0.0f;
+    self->mVelocity.y = 0.0f;
+    self->mVelocity.z = 0.0f;
+    if (self->mTimer > 0) {
+        self->mTimer--;
+    }
+    fn_80373198(self);
+
+    s32 count = 0;
+    Box2f box(-32.0f, -8.0f, 32.0f, 8.0f);
+
+    box.move(self->mPos.x, self->mPos.y);
+    if (fn_80239470(&box, self->mLayer, self->mId) >= 0) {
+        count = fn_80238A68(self->mId);
+        if (count > 4) {
+            count = 4;
+        }
+    }
+
+    if (self->mDepth >= 3.0f) {
+        box = self->unk_0x060;
+    } else {
+        box = self->unk_0x070;
+    }
+    box.move(self->mPos.x, self->mPos.y);
+    box.move(0.0f, lbl_80474F98[self->unk_0x23C]);
+
+    if (count == 4) {
+        fn_80239914(&box, self->mLayer, self->mId);
+        if (self->mPressed) {
+            self->mDepth = 14.0f;
+        } else if (self->mDepth >= 11.0f) {
+            self->mDepth += 0.05f;
+            if (self->mDepth >= 14.0f) {
+                self->mDepth = 14.0f;
+                if (!self->mStarted) {
+                    self->mPressed = TRUE;
+                    fn_801F0E34(self, 0x3004B, 0);
+                    self->mStarted = TRUE;
+                    if (fn_8023077C()) {
+                        self->mTimer = 50;
+                        self->mState = 4;
+                        self->mFrame = 0;
+                        for (s32 i = 0; i < 4; i++) {
+                            Vec3f pos(*fn_8023E724(i));
+
+                            fn_80230498(i, pos + Vec3f(0.0f, 7.0f, 0.0f), 0x2E2, 0xFF, -0x80, -0x80, 1);
+                        }
+                    } else {
+                        self->mState = 0;
+                    }
+                }
+            }
+        } else {
+            if (self->mDepth <= 0.0f) {
+                self->unk_0x230 = self->mPos;
+                self->unk_0x230.y += 16.0f;
+            }
+            if (self->mDepth < 3.0f) {
+                self->mDepth += 0.05f;
+            } else {
+                self->mDepth += 0.125f;
+            }
+        }
+    } else if (self->mPressed) {
+        self->mDepth = 14.0f;
+    } else {
+        self->mDepth -= 0.25f;
+        if (self->mDepth < 0.0f) {
+            self->mDepth = 0.0f;
+        }
+    }
+
+    if (self->mDepth < 3.0f) {
+        self->unk_0x23C = 0;
+    } else if (self->mDepth < 8.0f) {
+        self->unk_0x23C = 1;
+    } else if (self->mDepth < 11.0f) {
+        self->unk_0x23C = 2;
+    } else if (self->mDepth < 14.0f) {
+        self->unk_0x23C = 3;
+    } else {
+        self->unk_0x23C = 4;
+    }
 }
 #pragma cplusplus reset

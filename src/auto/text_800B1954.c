@@ -1746,6 +1746,23 @@ static inline void GXTexCoord2s16(const s16 s, const s16 t) {
     GXWGFifo.s16 = t;
 }
 
+static inline void GXTexCoord2f32(const f32 s, const f32 t) {
+    GXWGFifo.f32 = s;
+    GXWGFifo.f32 = t;
+}
+
+static inline void getCornerColors(const J2DPictureEx* self, JUTColor* colors) {
+    colors[0] = *(const JUTColor*)&self->mCornerColor[0];
+    colors[1] = *(const JUTColor*)&self->mCornerColor[1];
+    colors[2] = *(const JUTColor*)&self->mCornerColor[2];
+    colors[3] = *(const JUTColor*)&self->mCornerColor[3];
+}
+
+extern "C" {
+void fn_8005E9E0(s32 tevStage, s32 mode);                      /* GXSetTevOp */
+void fn_8005EF80(s32 tevStage, s32 coord, u32 map, s32 color); /* GXSetTevOrder */
+}
+
 /* The preset TEV stage settings a J2DPictureEx can use (index into setStage's tables) */
 typedef enum J2DPictureExStage {
     J2DPICTUREEX_STAGE_TEXTURE,               // texture * vertex color

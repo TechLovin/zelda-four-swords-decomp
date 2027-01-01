@@ -112,17 +112,16 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     return result;
 }
 
-/* steps id to the next actor with that name and returns it, -1 if there is none */
-static inline s32 stepActorId(u32 name, s32* id) {
-    *id = fn_801F78F4(fn_801F856C(), name, *id);
-    return *id;
-}
-
 /* steps id to the next actor with that name, FALSE if there is none */
 static inline BOOL nextActorId(u32 name, s32* id) {
     s32 nextId = fn_801F78F4(fn_801F856C(), name, *id);
     *id = nextId;
     return nextId >= 0;
+}
+
+/* steps id to the next actor of this kind, FALSE if there is none */
+static inline BOOL nextBlz2Id(s32* id) {
+    return nextActorId('BLZ2', id);
 }
 
 u8 fn_802CF598(UnkActor_802CF598* self) {
@@ -133,9 +132,8 @@ u8 fn_802CF598(UnkActor_802CF598* self) {
 
     while (TRUE) {
         UnkActor_802CF598* other;
-        s32 nextId = fn_801F78F4(fn_801F856C(), 'BLZ2', id);
+        s32 nextId = stepActorId('BLZ2', &id);
 
-        id = nextId;
         if (nextId < 0) {
             return FALSE;
         }

@@ -4137,7 +4137,7 @@ u32 OSGetResetCode(void) {
     return resetCode;
 }
 
-extern BOOL bootThisDol_8053A460;
+extern u32 bootThisDol_8053A460;
 extern __OSInterruptHandler* InterruptHandlerTable_8053A430;
 extern void ExternalInterruptHandler(__OSException exception, OSContext* context);
 BOOL fn_800440D8(BOOL boot) {

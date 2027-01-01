@@ -2835,6 +2835,9 @@ typedef struct J3DDeformData {
     /* 0x4 */ void* unk_0x4;
     /* 0x8 */ J3DCluster* mClusterPointer;
     /* 0xC */ J3DClusterKey* mClusterKeyPointer;
+    /* 0x10 */ u8 unk_0x10[0x8];
+    /* 0x18 */ f32* mVtxPos;
+    /* 0x1C */ f32* mVtxNrm;
 } J3DDeformData; /* the rest isn't known yet */
 
 static inline J3DClusterKey* J3DDeformData_getClusterKeyPointer(J3DDeformData* self, u16 idx) {
@@ -5780,17 +5783,17 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800CD3EC(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
+extern "C" void fn_800CD3EC(J3DModelLoader* self, const J3DMaterialBlock& block, u32 flags) {
     J3DMaterialFactory_v21 factory;
     JUTNameTab* nameTab;
 
-    fn_800DFEFC(&factory, block);
-    self->mpMaterialTable->mMaterialNum = block->mMaterialNum;
+    fn_800DFEFC(&factory, &block);
+    self->mpMaterialTable->mMaterialNum = block.mMaterialNum;
     self->mpMaterialTable->mUniqueMatNum = fn_800E00DC(&factory);
-    if (block->mpNameTable != 0) {
+    if (block.mpNameTable != 0) {
         nameTab = (JUTNameTab*)fn_80084370(sizeof(JUTNameTab));
         if (nameTab != 0) {
-            nameTab = fn_8008E97C(nameTab, fn_800A64E4(block, (u32)block->mpNameTable));
+            nameTab = fn_8008E97C(nameTab, fn_800A64E4(&block, (u32)block.mpNameTable));
         }
         self->mpMaterialTable->mMaterialName = nameTab;
     } else {

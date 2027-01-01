@@ -68,3 +68,39 @@ static inline bool isSmallHeapStage() {
     return result;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_801F9078* fn_801F9078(UnkStruct_801F9078* self, JKRHeap* heap) {
+    self->vtable = lbl_804A5800;
+
+    u32 unitSize = isSmallHeapStage() ? 0x200 : 0x400;
+    self->mHeap = fn_80085A10(unitSize, unitSize * 0x400 + 0x1A8, 0x20, heap, false);
+
+    for (u32 i = 0; i < 0x400; i++) {
+        self->mActors[i] = 0;
+    }
+
+    lbl_804CABD8.x = lbl_8053F828;
+    lbl_804CABD8.y = lbl_8053F828;
+    lbl_804CABD8.z = lbl_8053F828;
+    for (u32 i = 0; i < 0x400; i++) {
+        UnkSoundObject_804578F4* sound =
+            (UnkSoundObject_804578F4*)fn_8008440C(sizeof(UnkSoundObject_804578F4), heap, 0);
+        if (sound != 0) {
+            sound = (UnkSoundObject_804578F4*)fn_804578F4(sound, &lbl_804CABD8, 0, 8);
+        }
+        self->unk_0x100C[i] = sound;
+        fn_80456120(self->unk_0x100C[i]);
+    }
+
+    UnkSoundObject_804578F4* sound =
+        (UnkSoundObject_804578F4*)fn_8008440C(sizeof(UnkSoundObject_804578F4), heap, 0);
+    if (sound != 0) {
+        sound = (UnkSoundObject_804578F4*)fn_804578F4(sound, 0, 0, 0x18);
+    }
+    self->unk_0x200C = sound;
+
+    fn_801F62AC(self, heap);
+    return self;
+}
+#pragma cplusplus reset

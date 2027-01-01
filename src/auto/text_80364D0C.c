@@ -60,49 +60,6 @@ static inline s16 atan2Angle(f32 y, f32 x) {
     return radians * lbl_80542B50;
 }
 
-static inline void findOwl(UnkActor_80364D0C* self) {
-    s32 count = getCount(fn_801F856C());
-    s32 i;
-
-    for (i = 0; i < count; i++) {
-        UnkActor_80364D0C* actor = fn_801F856C()->mActors[i];
-
-        if (actor != NULL && actor->mName == 'EOWL') {
-            self->mOwlIndex = i;
-            break;
-        }
-    }
-}
-
-static inline void updateDirection(UnkActor_80364D0C* self, s32 index) {
-    s32 oldDirection = self->mDirection;
-    UnkActor_80364D0C* owl = getActor(fn_801F856C(), index);
-
-    if (owl == NULL) {
-        self->mOwlIndex = -1;
-    } else if (fn_80047204(&self->mPos, &owl->mPos) >= lbl_80542B58) {
-        self->mDirection = 0;
-    } else {
-        u16 angle;
-
-        self->mAngle = atan2Angle(owl->mPos.y - self->mPos.y, owl->mPos.x - self->mPos.x);
-        angle = self->mAngle;
-        if (angle >= 0x2000 && angle < 0x6000) {
-            self->mDirection = 0;
-        } else if (angle >= 0x6000 && angle < 0xA000) {
-            self->mDirection = 2;
-        } else if (angle >= 0xA000 && angle < 0xE000) {
-            self->mDirection = 1;
-        } else {
-            self->mDirection = 3;
-        }
-    }
-    if (self->mDirection != oldDirection) {
-        self->unk_0x26C = lbl_80474320[self->unk_0x238][self->mDirection];
-        self->unk_0x25C = lbl_80474450[self->unk_0x238][0];
-    }
-}
-
 void fn_80364D0C(UnkActor_80364D0C* self) {
     s32 index = self->mOwlIndex;
 

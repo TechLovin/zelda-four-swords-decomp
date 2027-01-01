@@ -148,8 +148,8 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-static inline void drawSob(s32 layer, Vec3f* pos, s32 index, UnkDrawParams* params) {
-    if (layer < 8) {
+static inline void drawSob(UnkActor_802D06BC* self, Vec3f* pos, s32 index, UnkDrawParams* params) {
+    if (self->mLayer < 8) {
         void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_8046E040);
         fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, lbl_80540E80, lbl_80540E80, params);
     }
@@ -157,5 +157,35 @@ static inline void drawSob(s32 layer, Vec3f* pos, s32 index, UnkDrawParams* para
 
 static inline void drawShadow(s32 layer, Vec3f* pos, GXColor color, f32 size) {
     fn_80158B5C(lbl_8053AB10->unk_0x2C, layer, pos, color, size);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_802CFE2C(UnkActor_802D06BC* self) {
+    if (self->unk_0x26C == 1) {
+        UnkDrawParams params;
+        s32 index;
+
+        UnkDrawParams_init(&params);
+        params.unk_0x1D = -1;
+
+        params.mPaletteMap.unk_0x10.color.a = lbl_80540E70 - self->unk_0x270;
+        index = self->unk_0x264 + 0x175;
+        Vec3f pos(lbl_80540E7C + self->mPos.x, lbl_80540E78 + self->mPos.y, self->mPos.z);
+        drawSob(self, &pos, index, &params);
+
+        params.mPaletteMap.unk_0x10.color.a = self->unk_0x270;
+        index = lbl_8046DFD0[self->unk_0x264] + 0x175;
+        Vec3f nextPos(lbl_80540E7C + self->mPos.x, lbl_80540E78 + self->mPos.y, self->mPos.z);
+        drawSob(self, &nextPos, index, &params);
+
+        Vec3f shadowPos(lbl_80540E7C + self->mPos.x, lbl_80540E78 + self->mPos.y, self->mPos.z);
+        GXColor color;
+        color.r = 0;
+        color.g = 0;
+        color.b = 0;
+        color.a = 0x80;
+        drawShadow(self->mLayer, &shadowPos, color, lbl_80540E84);
+    }
 }
 #pragma cplusplus reset

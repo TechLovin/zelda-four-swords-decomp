@@ -291,7 +291,7 @@ typedef struct JPAExTexShapeData {
     /* 0x00 */ u8 unk_0x0[0x8];
     /* 0x08 */ u32 mFlags; // 0x1: indirect texture, 0x100: second texture
     /* 0x0C */ f32 mIndTexMtx[2][3];
-    /* 0x24 */ s8 mIndTexMtxExp;
+    /* 0x24 */ u8 mIndTexMtxExp;
     /* 0x25 */ u8 mIndTexIdx;
     /* 0x26 */ u8 mSecondTexIdx;
 } JPAExTexShapeData;
@@ -3614,6 +3614,53 @@ void fn_800F2388(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* em
             fn_800F27AC(self, work);
         }
     }
+}
+
+void fn_800F2A9C(JPAResource* self) {
+    s32 texCoord = 1; /* GX_TEXCOORD1 */
+    u8 tevStages = 1;
+    u8 texGens = 1;
+    u8 indStages = 0;
+    u8 hasPlane = JPABaseShape_getType(self->mBaseShape) == 3 || JPABaseShape_getType(self->mBaseShape) == 7;
+    u32 plane = hasPlane ? JPABaseShape_getBasePlaneType(self->mBaseShape) : 0;
+    u32 center = self->mExtraShape != NULL
+                     ? (JPAExtraShape_getScaleCenterX(self->mExtraShape) + JPAExtraShape_getScaleCenterY(self->mExtraShape) * 3) * 0xC
+                     : 0x30;
+    u32 posOffset = center + plane * 0x6C;
+    u32 crdOffset = (JPABaseShape_getTilingS(self->mBaseShape) + JPABaseShape_getTilingT(self->mBaseShape) * 2) * 8;
+
+    fn_8005B620(9, &lbl_8049C1A0[posOffset], 3);  /* GX_VA_POS */
+    fn_8005B620(13, &lbl_8049C300[crdOffset], 2); /* GX_VA_TEX0 */
+    fn_8005EF80(0, 0, 0, 0xFF);                   /* GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL */
+    if (self->mExTexShape != NULL) {
+        if (JPAExTexShape_isUseIndirect(self->mExTexShape)) {
+            fn_8005E7CC(0, 1, 2); /* GX_INDTEXSTAGE0, GX_TEXCOORD1, GX_TEXMAP2 */
+            fn_8005E688(0, 0, 0); /* GX_INDTEXSTAGE0, GX_ITS_1, GX_ITS_1 */
+            fn_8005E510(1, self->mExTexShape->mData->mIndTexMtx, self->mExTexShape->mData->mIndTexMtxExp); /* GX_ITM_0 */
+            fn_8005E4A4(0, 0, 0, 7, 1, 0, 0, 0, 0, 0); /* GX_ITB_STU, GX_ITM_0, GX_ITW_OFF, GX_ITBA_OFF */
+            texCoord = 2; /* GX_TEXCOORD2 */
+            indStages = 1;
+            texGens = 2;
+        }
+        if (JPAExTexShape_isUseSecondTex(self->mExTexShape)) {
+            fn_8005EF80(1, texCoord, 3, 0xFF); /* GX_TEVSTAGE1, GX_TEXMAP3, GX_COLOR_NULL */
+            fn_8005EA6C(1, 15, 8, 0, 15);      /* GX_CC_ZERO, GX_CC_TEXC, GX_CC_CPREV, GX_CC_ZERO */
+            fn_8005EAB0(1, 7, 4, 0, 7);        /* GX_CA_ZERO, GX_CA_TEXA, GX_CA_APREV, GX_CA_ZERO */
+            fn_8005EAF4(1, 0, 0, 0, 1, 0);
+            fn_8005EB5C(1, 0, 0, 0, 1, 0);
+            tevStages = 2;
+            texGens++;
+        }
+    }
+    fn_8005F11C(tevStages);
+    fn_8005E8B8(indStages);
+    if (JPABaseShape_isClipOn(self->mBaseShape)) {
+        GXSetMisc(1, 8); /* GX_MT_XF_FLUSH */
+        fn_800601C0(0);  /* GX_CLIP_ENABLE */
+    } else {
+        fn_800601C0(1); /* GX_CLIP_DISABLE */
+    }
+    fn_8005B93C(texGens);
 }
 
 void fn_800F2D14(JPAResource* self, JPAEmitterWorkData* work) {

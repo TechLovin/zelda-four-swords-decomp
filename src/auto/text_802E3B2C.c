@@ -53,7 +53,6 @@ typedef struct UnkActor {
     /* 0x2F4 */ u8 unk_0x2F4;
 } UnkActor; // size unknown here
 
-extern const UnkTable_8046EA10 lbl_8046EA10;
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern void* lbl_8053AF80;
 extern const f32 lbl_805411C8; /* 1.0f */
@@ -71,4 +70,7 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
     self->z = z;
+}
+
+void fn_802E3B2C(UnkActor* self) {
 }

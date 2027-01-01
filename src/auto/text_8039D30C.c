@@ -73,6 +73,16 @@ static inline BOOL isFirstLine(u8 line, s32 pageLine) {
     return line - pageLine - 1 == 0;
 }
 
+static inline s32 getNextIconColumn(UnkStruct_8039D0DC* self, s32 offset) {
+    return offset + self->unk_0x038.unk_0x1FE[self->unk_0x2D4];
+}
+
+/* code of the next icon's line in its page */
+static inline s32 getNextIconLineCode(UnkStruct_8039D0DC* self, s32 base) {
+    return self->unk_0x038.unk_0x1EE[self->unk_0x2D4] + base -
+           self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
+}
+
 /* appends the position of the next icon: each icon has its own range of codes */
 static inline void addIconPos(UnkStruct_8039D0DC* self, s32 offset, s32 base) {
     s32 column;
@@ -104,11 +114,34 @@ extern "C" void fn_8039D30C(UnkStruct_8039D0DC* self, u8 arg1) {
 
     switch (self->unk_0x2D4) {
         case 0:
-            addIconPos(self, offset, 0);
+            self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
+            self->unk_0x2C0[self->unk_0x2D0++] = offset + self->unk_0x038.unk_0x1FE[self->unk_0x2D4];
+            self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
+            if (self->unk_0x2D8->unk_0x1A1 &&
+                self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1 == 0) {
+                self->unk_0x2C0[self->unk_0x2D0++] = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] + 0x20;
+            } else {
+                self->unk_0x2C0[self->unk_0x2D0++] = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] - self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] - 1 + 0x20;
+            }
             break;
-        case 1:
-            addIconPos(self, offset, 0x40);
+        case 1: {
+            s32 column = offset;
+            column += self->unk_0x038.unk_0x1FE[self->unk_0x2D4];
+            self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
+            self->unk_0x2C0[self->unk_0x2D0++] = column + 0x40;
+            self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
+            if (self->unk_0x2D8->unk_0x1A1 &&
+                isFirstLine((u8)(s32)self->unk_0x038.unk_0x1EE[self->unk_0x2D4], self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C])) {
+                s32 code = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] + 0x60;
+                code -= self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
+                self->unk_0x2C0[self->unk_0x2D0++] = code;
+            } else {
+                s32 code = self->unk_0x038.unk_0x1EE[self->unk_0x2D4] + 0x5F;
+                code -= self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
+                self->unk_0x2C0[self->unk_0x2D0++] = code;
+            }
             break;
+        }
         case 2:
             addIconPos(self, offset, 0x80);
             break;

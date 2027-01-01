@@ -4039,33 +4039,6 @@ s64 __OSGetSystemTime(void) {
     return result;
 }
 
-typedef struct OSCalendarTime {
-    /* 0x00 */ s32 sec;
-    /* 0x04 */ s32 min;
-    /* 0x08 */ s32 hour;
-    /* 0x0C */ s32 mday;
-    /* 0x10 */ s32 mon;
-    /* 0x14 */ s32 year;
-    /* 0x18 */ s32 wday;
-    /* 0x1C */ s32 yday;
-    /* 0x20 */ s32 msec;
-    /* 0x24 */ s32 usec;
-} OSCalendarTime;
-
-extern s32 lbl_80495FE8[12]; // YearDays
-extern s32 lbl_80496018[12]; // LeapYearDays
-
-static inline BOOL IsLeapYear(s32 year) {
-    return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
-}
-
-static inline s32 GetLeapDays(s32 year) {
-    if (year < 1) {
-        return 0;
-    }
-    return (year + 3) / 4 - (year - 1) / 100 + (year - 1) / 400;
-}
-
 extern void (*_ctors[])(void);
 void __init_cpp(void) {
     void (**constructor)(void);
@@ -10635,6 +10608,42 @@ void fn_8005EEF4(s32 op, s32 fmt, u32 bias) {
     gx->bpSent = 0;
 }
 
+void fn_8005EF80(s32 stage, s32 coord, u32 map, s32 color) {
+    u32* ptref;
+    u32 tmap;
+    u32 tcoord;
+
+    ptref = &__GXData->tref[stage / 2];
+    __GXData->texmapId[stage] = map;
+
+    tmap = map & ~0x100;
+    tmap = tmap >= 8 ? 0 : tmap;
+
+    if (coord >= 8) {
+        tcoord = 0;
+        __GXData->tevTcEnab &= ~(1 << stage);
+    } else {
+        tcoord = coord;
+        __GXData->tevTcEnab |= 1 << stage;
+    }
+
+    if (stage & 1) {
+        SET_REG_FIELD(*ptref, 3, 12, tmap);
+        SET_REG_FIELD(*ptref, 3, 15, tcoord);
+        SET_REG_FIELD(*ptref, 3, 19, color == 0xFF ? 7 : lbl_80497500[color]);
+        SET_REG_FIELD(*ptref, 1, 18, map != 0xFF && !(map & 0x100));
+    } else {
+        SET_REG_FIELD(*ptref, 3, 0, tmap);
+        SET_REG_FIELD(*ptref, 3, 3, tcoord);
+        SET_REG_FIELD(*ptref, 3, 7, color == 0xFF ? 7 : lbl_80497500[color]);
+        SET_REG_FIELD(*ptref, 1, 6, map != 0xFF && !(map & 0x100));
+    }
+
+    GX_WRITE_BP_REG(*ptref);
+    __GXData->bpSent = 0;
+    __GXData->dirtyState |= 1;
+}
+
 void fn_8005F11C(u8 nStages) {
     SET_REG_FIELD(__GXData->genMode, 4, 10, nStages - 1);
     __GXData->dirtyState |= 4;
@@ -11675,6 +11684,105 @@ s32 fn_800620EC(TRKBuffer* buffer) {
         return TRKTargetContinue();
     }
 }
+
+#pragma dont_inline on
+s32 fn_8006219C(TRKBuffer* buffer) {
+    s32 error;
+    s32 replyError;
+    u32 length;
+    u8 options = buffer->data[0x8];
+    u16 firstRegister = *(u16*)&buffer->data[0xC];
+    u16 lastRegister = *(u16*)&buffer->data[0x10];
+
+    fn_80061684(buffer, 0);
+
+    if (firstRegister > lastRegister) {
+        CommandReply reply;
+
+        memset(&reply, 0, sizeof(CommandReply));
+        reply.commandID = DSMSG_ReplyACK;
+        reply.length = sizeof(CommandReply);
+        reply.replyError = DSREPLY_InvalidRegisterRange;
+        fn_80065DC8(&reply, sizeof(CommandReply));
+        return 0;
+    }
+
+    fn_80061684(buffer, sizeof(CommandReply));
+
+    switch (options) {
+    case DSREG_Default:
+        error = fn_80064CFC(firstRegister, lastRegister, buffer, &length, FALSE);
+        break;
+    case DSREG_FP:
+        error = fn_800647F0(firstRegister, lastRegister, buffer, &length, FALSE);
+        break;
+    case DSREG_Extended1:
+        error = fn_80064680(firstRegister, lastRegister, buffer, &length, FALSE);
+        break;
+    case DSREG_Extended2:
+        error = fn_80064248(firstRegister, lastRegister, buffer, &length, FALSE);
+        break;
+    default:
+        error = DS_UnsupportedError;
+        break;
+    }
+
+    fn_800616B4(buffer, FALSE);
+
+    if (error == 0) {
+        CommandReply reply;
+
+        memset(&reply, 0, sizeof(CommandReply));
+        reply.length = sizeof(CommandReply);
+        reply.commandID = DSMSG_ReplyACK;
+        reply.replyError = error;
+        error = fn_800615E0(buffer, &reply, sizeof(CommandReply));
+    }
+
+    if (error != 0) {
+        CommandReply reply;
+
+        switch (error) {
+        case DS_UnsupportedError:
+            replyError = DSREPLY_UnsupportedOptionError;
+            break;
+        case DS_InvalidRegister:
+            replyError = DSREPLY_InvalidRegisterRange;
+            break;
+        case DSERR_MessageBufferReadError:
+            replyError = DSREPLY_PacketSizeError;
+            break;
+        case DS_CWDSException:
+            replyError = DSREPLY_CWDSException;
+            break;
+        case DS_InvalidProcessID:
+            replyError = DSREPLY_InvalidProcessID;
+            break;
+        case DS_InvalidThreadID:
+            replyError = DSREPLY_InvalidThreadID;
+            break;
+        case DS_OsError:
+            replyError = DSREPLY_OsError;
+            break;
+        default:
+            replyError = DSREPLY_CWDSError;
+            break;
+        }
+
+        memset(&reply, 0, sizeof(CommandReply));
+        reply.commandID = DSMSG_ReplyACK;
+        reply.length = sizeof(CommandReply);
+        reply.replyError = replyError;
+        fn_80065DC8(&reply, sizeof(CommandReply));
+        return 0;
+    }
+
+    MWTRACE(1, "SendACK : Calling MessageSend\n");
+    error = fn_80061040(buffer);
+    MWTRACE(1, "MessageSend err : %ld\n", error);
+    return error;
+}
+#pragma dont_inline reset
 
 s32 fn_80062B8C(TRKBuffer* buffer) {
     return 0;

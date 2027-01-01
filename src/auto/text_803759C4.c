@@ -98,6 +98,8 @@ struct UnkActor {
     /* 0x248 */ s32 mSwitch;
     /* 0x24C */ s32 mOnTime;
     /* 0x250 */ s32 mArrowId; /* the arrow that hit it last */
+
+    u8 isOn() const { return mIsOn; }
 };
 
 extern "C" {

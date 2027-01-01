@@ -1031,8 +1031,14 @@ extern void fn_800531DC(DVDDiskID* id);  // __CARDSetDiskID
 #define CARD_ATTR_GLOBAL 0x20
 
 typedef struct CARDID {
-    /* 0x00 */ u8 serial[32];
-} CARDID;
+    /* 0x000 */ u8 serial[32];
+    /* 0x020 */ u16 deviceID;
+    /* 0x022 */ u16 size;
+    /* 0x024 */ u16 encode;
+    /* 0x026 */ u8 padding[0x1D6];
+    /* 0x1FC */ u16 checkSum;
+    /* 0x1FE */ u16 checkSumInv;
+} CARDID; // size 0x200
 
 extern s32 fn_800572CC(CARDControl* card, CARDDir* ent); // __CARDAccess
 extern char* fn_8006D97C(char* dst, const char* src, u32 n); // strncpy
@@ -2784,6 +2790,69 @@ void InquiryCallback(s32 result, DVDCommandBlock* block) {
         break;
     }
 }
+
+extern __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler);
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+void OSExceptionInit(void) {
+    __OSException exception;
+    void* destAddr;
+    u32* opCodeAddr;
+    u32 oldOpCode;
+    u8* handlerStart;
+    u32 handlerSize;
+
+    opCodeAddr = (u32*)__OSEVSetNumber;
+    oldOpCode = *opCodeAddr;
+    handlerStart = (u8*)__OSEVStart;
+    handlerSize = (u32)((u8*)__OSEVEnd - (u8*)__OSEVStart);
+
+    destAddr = OSPhysicalToCached(OS_DBINTEGRATOR_PADDR);
+    if (*(u32*)destAddr == 0) {
+        DBPrintf("Installing OSDBIntegrator\n");
+        memcpy(destAddr, (void*)__OSDBINTSTART, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
+        DCFlushRangeNoSync(destAddr, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
+        __sync();
+        ICInvalidateRange(destAddr, (u32)__OSDBINTEND - (u32)__OSDBINTSTART);
+    }
+
+    for (exception = 0; exception < OS_EXCEPTION_MAX; exception++) {
+        if (BI2DebugFlag_8053A3D4 != NULL && *BI2DebugFlag_8053A3D4 >= 2 && __DBIsExceptionMarked(exception)) {
+            DBPrintf(">>> OSINIT: exception %d commandeered by TRK\n", exception);
+            continue;
+        }
+
+        *opCodeAddr = oldOpCode | exception;
+
+        if (__DBIsExceptionMarked(exception)) {
+            DBPrintf(">>> OSINIT: exception %d vectored to debugger\n", exception);
+            memcpy((void*)__DBVECTOR, (void*)__OSDBINTEND, (u32)__OSDBJUMPEND - (u32)__OSDBINTEND);
+        } else {
+            u32* ops = (u32*)__DBVECTOR;
+            u32 cb;
+
+            for (cb = 0; cb < (u32)__OSDBJUMPEND - (u32)__OSDBINTEND; cb += sizeof(u32)) {
+                *ops++ = PPC_NOP;
+            }
+        }
+
+        destAddr = OSPhysicalToCached(__OSExceptionLocations[exception]);
+        memcpy(destAddr, handlerStart, handlerSize);
+        DCFlushRangeNoSync(destAddr, handlerSize);
+        __sync();
+        ICInvalidateRange(destAddr, handlerSize);
+    }
+
+    OSExceptionTable_8053A3F4 = OSPhysicalToCached(OS_EXCEPTIONTABLE_PADDR);
+    for (exception = 0; exception < OS_EXCEPTION_MAX; exception++) {
+        __OSSetExceptionHandler(exception, OSDefaultExceptionHandler);
+    }
+
+    *opCodeAddr = oldOpCode;
+    DBPrintf("Exceptions initialized...\n");
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
     __OSExceptionHandler* entry = &OSExceptionTable_8053A3F4[exception];
@@ -6619,6 +6688,76 @@ void __fstLoad(void) {
     OSReport("\n");
     OSSetArenaHi((s32)bb2_8053A55C->FSTAddress);
 }
+
+#pragma use_lmw_stmw on
+void fn_8004B7DC(s16 interrupt, OSContext* context) {
+    OSContext exceptionContext;
+    u32 reg;
+    u32 inter = 0;
+    s16 x;
+    s16 y;
+
+    reg = __VIRegs[24];
+    if (reg & 0x8000) {
+        __VIRegs[24] = reg & ~0x8000;
+        inter |= 1;
+    }
+
+    reg = __VIRegs[26];
+    if (reg & 0x8000) {
+        __VIRegs[26] = reg & ~0x8000;
+        inter |= 2;
+    }
+
+    reg = __VIRegs[28];
+    if (reg & 0x8000) {
+        __VIRegs[28] = reg & ~0x8000;
+        inter |= 4;
+    }
+
+    reg = __VIRegs[30];
+    if (reg & 0x8000) {
+        __VIRegs[30] = reg & ~0x8000;
+        inter |= 8;
+    }
+
+    if ((inter & 4) || (inter & 8)) {
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        if (lbl_8053A584) {
+            fn_8004D5E0(&x, &y);
+            (*lbl_8053A584)(x, y);
+        }
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
+        return;
+    }
+
+    lbl_8053A56C++;
+
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
+    if (lbl_8053A57C) {
+        (*lbl_8053A57C)(lbl_8053A56C);
+    }
+
+    if (lbl_8053A570) {
+        if (VISetRegs()) {
+            lbl_8053A570 = 0;
+            fn_80075508();
+        }
+    }
+
+    if (lbl_8053A580) {
+        OSClearContext(&exceptionContext);
+        (*lbl_8053A580)(lbl_8053A56C);
+    }
+
+    fn_80046228(&lbl_8053A574);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
+}
+#pragma use_lmw_stmw reset
 
 extern void DVDLowReset(void);
 extern volatile BOOL ResetRequired_8053A540;
@@ -11098,17 +11237,7 @@ void fn_8005B32C(s32 fmt, s32 attr, s32* cnt, s32* type, u8* frac) {
             *cnt = 2;
         }
         *type = GET_REG_FIELD(*va, 3, 10);
-        switch (*type) {
-        case 1:
-            *frac = 6;
-            break;
-        case 3:
-            *frac = 14;
-            break;
-        default:
-            *frac = 0;
-            break;
-        }
+        *frac = GetFracForNrm(*type);
         return;
     case GX_VA_CLR0:
         *cnt = GET_REG_FIELD(*va, 1, 13);
@@ -11204,6 +11333,140 @@ void fn_8005B620(s32 attr, const void* base, u8 stride) {
 
 void fn_8005B6AC(void) {
     GXWGFifo.u8 = 0x48;
+}
+
+void fn_8005B6BC(s32 dst, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx) {
+    u32 reg = 0;
+    u32 row = 5;
+    u32 form = 0;
+
+    switch (src) {
+    case 0: /* GX_TG_POS */
+        row = 0;
+        form = 1;
+        break;
+    case 1: /* GX_TG_NRM */
+        row = 1;
+        form = 1;
+        break;
+    case 2: /* GX_TG_BINRM */
+        row = 3;
+        form = 1;
+        break;
+    case 3: /* GX_TG_TANGENT */
+        row = 4;
+        form = 1;
+        break;
+    case 19: /* GX_TG_COLOR0 */
+        row = 2;
+        break;
+    case 20: /* GX_TG_COLOR1 */
+        row = 2;
+        break;
+    case 4: /* GX_TG_TEX0 */
+        row = 5;
+        break;
+    case 5: /* GX_TG_TEX1 */
+        row = 6;
+        break;
+    case 6: /* GX_TG_TEX2 */
+        row = 7;
+        break;
+    case 7: /* GX_TG_TEX3 */
+        row = 8;
+        break;
+    case 8: /* GX_TG_TEX4 */
+        row = 9;
+        break;
+    case 9: /* GX_TG_TEX5 */
+        row = 10;
+        break;
+    case 10: /* GX_TG_TEX6 */
+        row = 11;
+        break;
+    case 11: /* GX_TG_TEX7 */
+        row = 12;
+        break;
+    default:
+        break;
+    }
+
+    switch (func) {
+    case 1: /* GX_TG_MTX2x4 */
+        SET_REG_FIELD(reg, 1, 1, 0);
+        SET_REG_FIELD(reg, 1, 2, form);
+        SET_REG_FIELD(reg, 3, 4, 0);
+        SET_REG_FIELD(reg, 5, 7, row);
+        break;
+    case 0: /* GX_TG_MTX3x4 */
+        SET_REG_FIELD(reg, 1, 1, 1);
+        SET_REG_FIELD(reg, 1, 2, form);
+        SET_REG_FIELD(reg, 3, 4, 0);
+        SET_REG_FIELD(reg, 5, 7, row);
+        break;
+    case 2: /* GX_TG_BUMP0 to GX_TG_BUMP7 */
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        SET_REG_FIELD(reg, 1, 1, 0);
+        SET_REG_FIELD(reg, 1, 2, form);
+        SET_REG_FIELD(reg, 3, 4, 1);
+        SET_REG_FIELD(reg, 5, 7, row);
+        SET_REG_FIELD(reg, 3, 12, src - 12);
+        SET_REG_FIELD(reg, 3, 15, func - 2);
+        break;
+    case 10: /* GX_TG_SRTG */
+        SET_REG_FIELD(reg, 1, 1, 0);
+        SET_REG_FIELD(reg, 1, 2, form);
+        if (src == 19) {
+            SET_REG_FIELD(reg, 3, 4, 2);
+        } else {
+            SET_REG_FIELD(reg, 3, 4, 3);
+        }
+        SET_REG_FIELD(reg, 5, 7, 2);
+        break;
+    default:
+        break;
+    }
+
+    GX_WRITE_XF_REG(dst + 0x40, reg);
+
+    reg = 0;
+    SET_REG_FIELD(reg, 6, 0, postMtx - 64);
+    SET_REG_FIELD(reg, 1, 8, normalize);
+    GX_WRITE_XF_REG(dst + 0x50, reg);
+
+    switch (dst) {
+    case 0:
+        SET_REG_FIELD(__GXData->matIdxA, 6, 6, mtx);
+        break;
+    case 1:
+        SET_REG_FIELD(__GXData->matIdxA, 6, 12, mtx);
+        break;
+    case 2:
+        SET_REG_FIELD(__GXData->matIdxA, 6, 18, mtx);
+        break;
+    case 3:
+        SET_REG_FIELD(__GXData->matIdxA, 6, 24, mtx);
+        break;
+    case 4:
+        SET_REG_FIELD(__GXData->matIdxB, 6, 0, mtx);
+        break;
+    case 5:
+        SET_REG_FIELD(__GXData->matIdxB, 6, 6, mtx);
+        break;
+    case 6:
+        SET_REG_FIELD(__GXData->matIdxB, 6, 12, mtx);
+        break;
+    default:
+        SET_REG_FIELD(__GXData->matIdxB, 6, 18, mtx);
+        break;
+    }
+    fn_800601E8(dst + 1);
 }
 
 void fn_8005B93C(u8 nTexGens) {

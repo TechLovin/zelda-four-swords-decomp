@@ -79,8 +79,8 @@ extern "C" void fn_8037100C(UnkActor* self) {
     fn_803721F4(self);
     fn_80370020(self);
 
-    UnkBox box(lbl_80542E18, lbl_80542DEC, lbl_80542E1C, lbl_80542E20);
-    if (!box.contains(self->mPlayerPos[self->unk_0x39C])) {
+    if (!isInBox(self->mPlayerPos[self->unk_0x39C],
+                 UnkBox(lbl_80542E18, lbl_80542DEC, lbl_80542E1C, lbl_80542E20))) {
         return;
     }
 

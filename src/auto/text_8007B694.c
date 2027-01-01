@@ -1422,7 +1422,6 @@ extern "C" u32 fn_8007DE70(const JKRCompArchive* self, const void* resource) {
     return expandSize;
 }
 #pragma cplusplus reset
-#pragma auto_inline reset
 #pragma dont_inline reset
 
 #pragma dont_inline reset

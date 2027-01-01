@@ -109,3 +109,10 @@ public:
     /* 0x1228 */ u8 unk_0x1228[0x1240 - 0x1228];
     /* 0x1240 */ s32 unk_0x1240;
 };
+
+extern "C" bool fn_80250D30(UnkPlayer* self) {
+    if (self->isUnk80250ACC() || fn_80250090(self) || self->unk_0x1240 == 0xE || fn_80250FD4(self)) {
+        return true;
+    }
+    return false;
+}

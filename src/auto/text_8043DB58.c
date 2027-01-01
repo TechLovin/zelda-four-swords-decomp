@@ -233,8 +233,8 @@ static inline f32 UnkClass_8053AED0_getBottomOffset(UnkClass_8053AED0* self) {
     f32 offset = 0.0f;
 
     if (self->unk_0x10B && self->unk_0x10C == 0) {
-        TBox2* bounds = fn_80095FB4(self->unk_0x40->mPane);
-        offset = -66.0f * (100.0f - (bounds->y0 - self->unk_0x40->mInitPosY)) / 100.0f;
+        f32 moved = UnkMenuPane_getPosY(self->unk_0x40) - UnkMenuPane_getInitPosY(self->unk_0x40);
+        offset = -66.0f * (100.0f - moved) / 100.0f;
     }
     return offset;
 }

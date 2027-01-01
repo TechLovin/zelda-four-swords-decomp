@@ -274,7 +274,7 @@ static inline u8 JSUHiByte(u16 value) {
 }
 
 static inline u8 JSULoByte(u16 value) {
-    return value;
+    return value & 0xFF;
 }
 
 static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
@@ -848,46 +848,46 @@ extern "C" bool fn_80082734(JKRExpHeap* self) {
 
     fn_80043568(self->mMutex);
     totalSize = 0;
-    ok = TRUE;
-    for (block = self->mHeadUsedList; block != NULL; block = block->mNext) {
+    ok = true;
+    for (block = self->mHeadUsedList; block != 0; block = block->mNext) {
         if (block->mMagic != 'HM') {
-            ok = FALSE;
-            fn_800890B0(lbl_8045E37C, block, block->mMagic >> 8, JSULoByte(block->mMagic));
+            ok = false;
+            fn_800890B0(lbl_8045E37C, block, (block->mMagic >> 8) & 0xFF, JSULoByte(block->mMagic));
         }
-        if (block->mNext != NULL) {
+        if (block->mNext != 0) {
             if (block->mNext->mMagic != 'HM') {
-                ok = FALSE;
+                ok = false;
                 fn_800890B0(lbl_8045E3A8, block, block->mNext);
                 break;
             }
             if (block->mNext->mPrev != block) {
-                ok = FALSE;
+                ok = false;
                 fn_800890B0(lbl_8045E3D8, block->mNext, block->mNext->mPrev);
             }
         } else if (self->mTailUsedList != block) {
-            ok = FALSE;
+            ok = false;
             fn_800890B0(lbl_8045E404, block, self->mTailUsedList);
         }
         totalSize += block->mSize + sizeof(CMemBlock) + (block->mFlags & 0x7F);
     }
-    for (block = self->mHead; block != NULL; block = block->mNext) {
+    for (block = self->mHead; block != 0; block = block->mNext) {
         totalSize += block->mSize + sizeof(CMemBlock);
-        if (block->mNext != NULL) {
+        if (block->mNext != 0) {
             if (block->mNext->mPrev != block) {
-                ok = FALSE;
+                ok = false;
                 fn_800890B0(lbl_8045E3D8, block->mNext, block->mNext->mPrev);
             }
             if ((u32)block + block->mSize + sizeof(CMemBlock) > (u32)block->mNext) {
-                ok = FALSE;
+                ok = false;
                 fn_800890B0(lbl_8045E430, block, block->mSize);
             }
         } else if (self->mTail != block) {
-            ok = FALSE;
+            ok = false;
             fn_800890B0(lbl_8045E404, block, self->mTail);
         }
     }
     if (totalSize != self->mSize) {
-        ok = FALSE;
+        ok = false;
         fn_800890B0(lbl_8045E458, self->mSize, totalSize);
     }
     if (!ok) {

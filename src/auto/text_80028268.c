@@ -5,16 +5,9 @@
 typedef struct JKRHeap JKRHeap;
 
 #pragma cplusplus on
-struct JSUPtrLink;
 struct JSUPtrList;
 
-extern "C" void fn_80086E2C(JSUPtrLink* self, void* object); /* JSUPtrLink::JSUPtrLink */
-extern "C" void fn_80086F44(JSUPtrList* self);               /* JSUPtrList::initiate */
-extern "C" void fn_80043530(void* mutex);                    /* OSInitMutex */
-
 struct JSUPtrLink {
-    JSUPtrLink(void* object) { fn_80086E2C(this, object); }
-
     /* 0x00 */ void* mObject;
     /* 0x04 */ JSUPtrList* mList;
     /* 0x08 */ JSUPtrLink* mPrev;
@@ -22,8 +15,6 @@ struct JSUPtrLink {
 }; // size 0x10
 
 struct JSUPtrList {
-    JSUPtrList() { fn_80086F44(this); }
-
     /* 0x00 */ JSUPtrLink* mHead;
     /* 0x04 */ JSUPtrLink* mTail;
     /* 0x08 */ u32 mLength;

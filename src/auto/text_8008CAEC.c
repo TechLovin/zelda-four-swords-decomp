@@ -575,6 +575,68 @@ void fn_8008D94C(CButton* self, const PADStatus* status, u32 stickButton) {
     self->mAnalogR = (s32)self->mTriggerRight / 150.0f;
 }
 
+#define FP_NAN 1
+#define FP_INFINITE 2
+#define FP_ZERO 3
+#define FP_NORMAL 4
+#define FP_SUBNORMAL 5
+
+/* JUTGamePad::EStickMode */
+typedef enum EStickMode {
+    STICK_MODE_0,
+    STICK_MODE_1 /* keep the position inside the unit circle */
+} EStickMode;
+
+/* JUTGamePad::EWhichStick */
+typedef enum EWhichStick {
+    WHICH_MAIN_STICK,
+    WHICH_SUB_STICK
+} EWhichStick;
+
+extern f32 lbl_80539D38[]; /* __float_nan */
+extern s32 lbl_80539D9C;   /* JUTGamePad::sClampMode */
+
+f64 fn_80070334(f64 y, f64 x); /* atan2 */
+
+static inline int fpclassifyf(f32 x) {
+    switch (*(s32*)&x & 0x7F800000) {
+        case 0x7F800000:
+            if (*(s32*)&x & 0x007FFFFF) {
+                return FP_NAN;
+            } else {
+                return FP_INFINITE;
+            }
+            break;
+        case 0:
+            if (*(s32*)&x & 0x007FFFFF) {
+                return FP_SUBNORMAL;
+            } else {
+                return FP_ZERO;
+            }
+            break;
+    }
+    return FP_NORMAL;
+}
+
+static inline f32 sqrtf(f32 x) {
+    if (x > 0.0f) {
+        f64 guess = __frsqrte(x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        return x * guess;
+    } else if (x < 0.0) {
+        return lbl_80539D38[0];
+    } else if (fpclassifyf(x) == FP_NAN) {
+        return lbl_80539D38[0];
+    }
+    return x;
+}
+
+static inline f32 atan2f(f32 y, f32 x) {
+    return fn_80070334(y, x);
+}
+
 void fn_8008DADC(CStick* self) {
     self->mPosX = lbl_8053B8A0;
     self->mPosY = lbl_8053B8A0;

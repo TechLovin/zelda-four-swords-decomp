@@ -66,42 +66,13 @@ void fn_8029E9EC(UnkClass_8029E888* self, const UnkVec2_80226AE0* pos, u32 layer
     if (isFixed == 0) {
         if ((tile >= 0x21 && tile <= 0x25) || tile == 0x26 || tile == 0x27 || tile == 0x36 || tile == 0x37) {
             UnkVec2_80226AE0 nextPos;
-            UnkVec2_80226AE0 setPos;
-            UnkClass_8029E888* controller;
-            u16 newTile;
-            s32 index;
-            s32 slot;
 
             Vec2_set(&nextPos, pos->x + lbl_8046C508[direction].x, pos->y + lbl_8046C508[direction].y);
             self->mTileIndex = fn_80226BC4(&nextPos, layer);
             self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, layer, self->mTileIndex);
-
-            newTile = self->mTile;
-            controller = lbl_8053AC98;
-            Vec2_set(&setPos, pos->x, pos->y);
-            controller->mTileIndex = fn_80226BC4(&setPos, layer & 0xFE);
-            index = controller->mTileIndex;
-            fn_802D782C(fn_802D6A9C(), 1);
-            fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, newTile);
-            slot = fn_802D4C10(fn_802D6A9C(), layer, controller->mTileIndex);
-            if (slot != -1) {
-                fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
-            }
+            setTile(lbl_8053AC98, pos, layer, self->mTile);
         } else {
-            UnkVec2_80226AE0 setPos;
-            UnkClass_8029E888* controller = lbl_8053AC98;
-            s32 index;
-            s32 slot;
-
-            Vec2_set(&setPos, pos->x, pos->y);
-            controller->mTileIndex = fn_80226BC4(&setPos, layer & 0xFE);
-            index = controller->mTileIndex;
-            fn_802D782C(fn_802D6A9C(), 1);
-            fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
-            slot = fn_802D4C10(fn_802D6A9C(), layer, controller->mTileIndex);
-            if (slot != -1) {
-                fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
-            }
+            setTile(lbl_8053AC98, pos, layer, tile);
         }
     } else {
         setTile(lbl_8053AC98, pos, layer, tile);

@@ -94,22 +94,22 @@ static inline f32 lengthSquared(f32 x, f32 y) {
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053FD58) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    x = lbl_8053FDA8 * guess * (lbl_8053FDAC - x * (guess * guess));
+    x = 0.5f * guess * (3.0f - x * (guess * guess));
     return x;
 }
 
 static inline f32 sqrtf(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053FD58) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    return x * (lbl_8053FDA8 * guess * (lbl_8053FDAC - x * (guess * guess)));
+    return x * (0.5f * guess * (3.0f - x * (guess * guess)));
 }
 
 /* moves value so that it reaches target in the given number of frames */

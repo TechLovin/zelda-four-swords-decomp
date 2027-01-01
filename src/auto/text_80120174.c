@@ -118,11 +118,12 @@ static inline f32 square(f32 x) {
 static inline f32 fastSqrt(f32 x) {
     f32 guess;
 
-    if (x <= 0.0f) {
+    if (x <= lbl_8053C964) {
         return x;
     }
     guess = __frsqrte(x);
-    return x * (0.5f * guess * (3.0f - x * (guess * guess)));
+    x *= lbl_8053C974 * guess * (lbl_8053C978 - x * (guess * guess));
+    return x;
 }
 
 static inline f32 getDistanceXY(const Vec3f* a, const Vec3f* b) {
@@ -209,7 +210,9 @@ extern "C" void fn_80120174(UnkActor* self, s32 state) {
                 id = fn_801F78F4(fn_801F856C(), 'RAIL', id);
             }
 
-            if (getDistanceXY(&self->mPos, &railPos) > getDistanceXY(&self->mPos, &otherRailPos)) {
+            f32 distance = getDistanceXY(&self->mPos, &railPos);
+            f32 otherDistance = getDistanceXY(&self->mPos, &otherRailPos);
+            if (distance > otherDistance) {
                 if (self->unk_0x3C4) {
                     fn_80127ED8(fn_801283E8(), &otherRailPos);
                 } else {
@@ -239,7 +242,7 @@ extern "C" void fn_80120174(UnkActor* self, s32 state) {
             fn_80131EE4(fn_80131F0C());
             break;
     }
-    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C964);
+    fn_801D1F14((AnimPlayer*)self->anim, 0.0f);
     fn_80123E80(self, state);
 }
 #pragma cplusplus reset

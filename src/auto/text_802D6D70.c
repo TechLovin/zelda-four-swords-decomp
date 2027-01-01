@@ -316,11 +316,11 @@ static inline void clearAllMapFlags(void) {
 
     for (y = 0; y < 10; y++) {
         for (x = 0; x < 10; x++) {
-            u32 word;
+            int word = 0;
             int i;
 
-            for (word = 0; word < 32; word++) {
-                clearMapFlags(y, x, word);
+            while (word < 32) {
+                clearMapFlags(y, x, word++);
             }
             for (i = 0; i < 256; i++) {
                 lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x9968[y][x][i] = 0;
@@ -764,6 +764,7 @@ void fn_801F7B18(void* self);
 void fn_802D3D48(UnkStruct_802D7544* self);
 void fn_802D92F0(UnkStruct_802D7544* self);
 #pragma exceptions on
+extern const f32 lbl_8054111C; /* 0.0f */
 void fn_802D9CD8(UnkStruct_802D7544* self) {
     UnkStruct_8053AB10_24* obj;
     Vec3f pos;
@@ -781,7 +782,7 @@ void fn_802D9CD8(UnkStruct_802D7544* self) {
     obj->unk_0x154[1] = self->unk_0xCC[1];
     obj->unk_0x154[2] = self->unk_0xCC[2];
     obj->unk_0x154[3] = self->unk_0xCC[3];
-    Vec3f_init(&pos, self->unk_0xCC[0], self->unk_0xCC[1], 0.0f);
+    Vec3f_init(&pos, self->unk_0xCC[0], self->unk_0xCC[1], lbl_8054111C);
     Vec3f_copy(&lbl_8053AB10->unk_0x20->unk_0x2368, &pos);
 }
 #pragma exceptions reset

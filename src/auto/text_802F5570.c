@@ -94,10 +94,12 @@ struct UnkStruct_8053AB10_20 {
 };
 
 extern "C" {
+extern const f32 lbl_80541510; // 8.0f
+extern const f32 lbl_80541514; // 0.125f
+extern const f32 lbl_80541518; // 1.0f
+
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab); /* PSMTXConcat */
 bool fn_802F58A8(UnkStruct_8053AB10_20* self, const Vec3f* pos, Mtx* mtx);
-void fn_802F5570(UnkStruct_8053AB10_20* self, const Vec3f* pos, UnkDrawParams* params, Vec3f* outPos, UnkDrawParams** outParams,
-                 Mtx* mtx, UnkDrawParams* paramsBuffer);
 }
 
 // Same as fn_802F5E9C.
@@ -135,12 +137,12 @@ void fn_802F5570(UnkStruct_8053AB10_20* self, const Vec3f* pos, UnkDrawParams* p
         } else {
             *outParams = params;
         }
-        outPos->set(pos->x, pos->y, pos->z);
+        Vec3f_copy(outPos, pos);
     } else if (params->unk_0x38 == 1) {
         outPos->set(pos->x, pos->y, pos->z + self->getHeight(*pos));
         *outParams = params;
     } else {
-        outPos->set(pos->x, pos->y, pos->z);
+        Vec3f_copy(outPos, pos);
         *outParams = params;
     }
 }

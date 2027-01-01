@@ -116,6 +116,12 @@ static inline s32 getSymbolLine(UnkStruct_8039A510* self, u8 index, s32 page) {
     return line - pageLine - 1;
 }
 
+static inline s32 getNextSymbolLine(UnkStruct_8039D0DC* self) {
+    s32 line = self->unk_0x038.unk_0x1F1[self->unk_0x2D5];
+    s32 pageLine = self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
+    return line - pageLine - 1;
+}
+
 /* first line of a page */
 static inline s32 getPageLine(UnkStruct_8039A510* self, s32 page) {
     return self->unk_0x202[page];

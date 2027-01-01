@@ -354,6 +354,21 @@ static inline JASThreadCallStack* JASThread_allocCallStack(JASThreadCallback cal
     return command;
 }
 
+static JASThreadCallStack* JASThread_allocCallStack(JASThread* self, JASThreadCallback callback, const void* msg,
+                                                    u32 size) {
+    JASThreadCallStack* command;
+    u32 commandSize = size + 8;
+
+    command = (JASThreadCallStack*)fn_80028C14()->alloc(commandSize);
+    if (command == 0) {
+        return 0;
+    }
+    command->mHasBuffer = TRUE;
+    fn_80027844(msg, command->mBuffer, size);
+    command->mCallback = callback;
+    return command;
+}
+
 /* JASTaskThread::allocCallStack, with a pointer */
 static inline JASThreadCallStack* JASThread_allocCallStack(void (*callback)(void*), void* arg) {
     JASThreadCallStack* command = (JASThreadCallStack*)fn_80028C14()->alloc(sizeof(JASThreadCallStack));
@@ -527,9 +542,8 @@ extern "C" JASThread* fn_800291DC(JASThread* self, s16 shouldDelete) {
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80029300(JASThread* self, JASThreadCallback callback, const void* msg, u32 size) {
     JASThreadCallStack* command = JASThread_allocCallStack(callback, msg, size);
-
     if (command == 0) {
-        return FALSE;
+        return 0;
     }
     s32 sent = fn_80042F1C(&self->mMessageQueue, command, 0);
     if (!sent) {

@@ -18,11 +18,6 @@ typedef struct UnkActor UnkActor;
 
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern f32 lbl_80539D44[];         // __float_epsilon
-extern const f32 lbl_8053EFC4;     // 0.0f
-extern const f32 lbl_8053EFE0;     // 32.0f
-extern const f32 lbl_8053EFE4;     // 0.5f
-extern const f32 lbl_8053EFE8;     // 3.0f
-extern const f32 lbl_8053EFF4;
 
 u8 fn_801CFA70(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer);
 

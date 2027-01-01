@@ -45,3 +45,47 @@ void fn_803B3358(UnkStruct_803B2FB0* self, s32 state) {
         break;
     }
 }
+
+void fn_803B35F8(UnkStruct_803B2FB0* self, s32 state) {
+    s32 i;
+
+    switch (state) {
+    case 0:
+        for (i = 0; i < self->mPlayerCount; i++) {
+        }
+        break;
+    case 1:
+        for (i = 0; i < self->mPlayerCount; i++) {
+        }
+        break;
+    case 2:
+        for (i = 0; i < self->mPlayerCount; i++) {
+        }
+        break;
+    case 3:
+        for (i = 0; i < self->mPlayerCount; i++) {
+        }
+        break;
+    case 4:
+        for (i = 0; i < self->mPlayerCount; i++) {
+        }
+        break;
+    case 5:
+        for (i = 0; i < self->mPlayerCount; i++) {
+        }
+        break;
+    case 6:
+        for (i = 0; i < self->mPlayerCount; i++) {
+        }
+        break;
+    case 7:
+        for (i = 0; i < self->mPlayerCount; i++) {
+        }
+        break;
+    case 8:
+        for (i = 0; i < self->mPlayerCount; i++) {
+        }
+        break;
+    }
+}
+

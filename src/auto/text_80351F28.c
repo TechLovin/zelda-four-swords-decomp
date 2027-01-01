@@ -88,7 +88,7 @@ extern const f32 lbl_80542680; /* 8.0f */
 void* fn_801F666C(void* manager, s32 id);
 s32 fn_801F78F4(void* manager, u32 name, s32 prevId); /* next actor id with that name, -1 if none */
 void* fn_801F856C(void); /* actor manager */
-u8* fn_80204638(void);
+SlotTable* fn_80204638(void);
 void* fn_802D6A9C(void);
 u8 fn_802D800C(void* self, s32 bit);
 void fn_8030C058(void* camera, UnkRect_80351F28* area);

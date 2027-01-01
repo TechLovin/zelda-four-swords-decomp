@@ -68,8 +68,8 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
 
-    dst->z = z;
     *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline void UnkActor_setRandomVelocity(UnkActor* self) {
@@ -79,4 +79,68 @@ static inline void UnkActor_setRandomVelocity(UnkActor* self) {
     velocity.y = lbl_8053BF34 - UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
     velocity.x = lbl_8053BF34 - UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
     Vec3f_copy(&self->mVelocity, &velocity);
+}
+
+void fn_800F6820(UnkActor* self) {
+    u32 layer = self->mLayer;
+    s32 type;
+    s32 id;
+    Vec3f pos;
+    BOOL isBig;
+
+    if (fn_8022DCD8(self->unk_0x238)) {
+        fn_8022DD74(self->unk_0x238);
+    }
+
+    if (self->mParams & 0x1000) {
+        isBig = TRUE;
+        fn_801CD150(&self->mPos, &pos);
+        layer = 8;
+    } else {
+        isBig = FALSE;
+        pos.x = self->mPos.x;
+        pos.y = self->mPos.y;
+        pos.z = self->mPos.z;
+    }
+
+    while (self->mRupees > 0) {
+        if (!isBig) {
+            if (self->mRupees >= 200) {
+                type = 3;
+                self->mRupees -= 50;
+            } else if (self->mRupees >= 80) {
+                type = 2;
+                self->mRupees -= 20;
+            } else if (self->mRupees >= 20) {
+                type = 1;
+                self->mRupees -= 5;
+            } else {
+                type = 0;
+                self->mRupees -= 1;
+            }
+        } else {
+            if (self->mRupees >= 200) {
+                type = 4;
+                self->mRupees -= 100;
+            } else if (self->mRupees >= 50) {
+                type = 3;
+                self->mRupees -= 50;
+            } else {
+                type = 2;
+                self->mRupees -= 20;
+            }
+        }
+
+        id = fn_801F8544(fn_801F856C(), 'RUPY', layer, &pos, type);
+        if (id >= 0) {
+            UnkActor* rupee = fn_801F666C(fn_801F856C(), id);
+            if (rupee != NULL) {
+                UnkActor_setRandomVelocity(rupee);
+            }
+        }
+    }
+
+    fn_8013CC50(self->mLayer, &self->mPos, lbl_80539E70[self->unk_0x234], 0, 0, NULL, NULL, 1, lbl_8053BF30);
+    self->unk_0x18C = 0;
+    fn_801F4F28(self);
 }

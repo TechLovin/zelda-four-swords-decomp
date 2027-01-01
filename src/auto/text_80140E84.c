@@ -54,21 +54,21 @@ void fn_801F02BC(UnkActor_80140E84* self, const char* fileName, s32 index, f32 s
                  s32 arg7, s32 arg8);
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = 0.0f;
-    mtx[1][3] = 0.0f;
-    mtx[2][3] = 0.0f;
+    mtx[0][3] = lbl_8053CEA0;
+    mtx[1][3] = lbl_8053CEA0;
+    mtx[2][3] = lbl_8053CEA0;
 }
 
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = 0.0f;
-    mtx[0][2] = 0.0f;
-    mtx[1][0] = 0.0f;
+    mtx[0][1] = lbl_8053CEA0;
+    mtx[0][2] = lbl_8053CEA0;
+    mtx[1][0] = lbl_8053CEA0;
     mtx[1][1] = y;
-    mtx[1][2] = 0.0f;
-    mtx[2][0] = 0.0f;
-    mtx[2][1] = 0.0f;
+    mtx[1][2] = lbl_8053CEA0;
+    mtx[2][0] = lbl_8053CEA0;
+    mtx[2][1] = lbl_8053CEA0;
     mtx[2][2] = z;
 }
 
@@ -107,18 +107,16 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-void fn_80140E84(UnkActor_80140E84* self) {
+#pragma cplusplus on
+extern "C" void fn_80140E84(UnkActor_80140E84* self) {
     UnkDrawParams params;
     Mtx mtx;
-    f32 scale;
-    s32 flags;
-    s32 arg7;
 
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
-    scale = lbl_8053CEA4;
-    flags = 0;
-    arg7 = 0;
+    f32 scale = 1.0f;
+    s32 flags = 0;
+    s32 arg7 = 0;
     params.unk_0x20 = 0;
     if (self->unk_0x31C != 0) {
         arg7 = 1;
@@ -127,8 +125,9 @@ void fn_80140E84(UnkActor_80140E84* self) {
     Mtx_setScale(mtx, scale, scale, scale);
     params.mMtx = &mtx;
     if (self->unk_0x94 == 3 || self->unk_0x94 == 4 || self->unk_0x94 == 5 || self->unk_0x94 == 7) {
-        fn_801F02BC(self, lbl_80465AC8, self->unk_0x318 + 0x444, lbl_8053CEA4, lbl_8053CEA4, &params, 3, arg7, 0);
+        fn_801F02BC(self, lbl_80465AC8, self->unk_0x318 + 0x444, 1.0f, 1.0f, &params, 3, arg7, 0);
     } else {
-        fn_801F02BC(self, lbl_80465ADC, self->unk_0x318 + 0x152, lbl_8053CEA4, lbl_8053CEA4, &params, flags, arg7, 0);
+        fn_801F02BC(self, lbl_80465ADC, self->unk_0x318 + 0x152, 1.0f, 1.0f, &params, flags, arg7, 0);
     }
 }
+#pragma cplusplus reset

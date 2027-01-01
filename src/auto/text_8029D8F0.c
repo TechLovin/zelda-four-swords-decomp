@@ -70,11 +70,12 @@ static inline void setTileBlock(s32 layer, s32 index, const u16 (*tiles)[4]) {
     }
 }
 
-void fn_8029D8F0(void* self, UnkVec2_80226AE0* pos, s32 layer, s32 layerOffset, s32 type) {
+void fn_8029D8F0(void* self, UnkVec2_80226AE0* pos, u32 layer, s32 layerOffset, s32 type) {
     UnkStruct_802D6A9C* scene = fn_802D6A9C();
-    UnkRect_80226AE0 rect = (layer & 0xFE) < 8 ? scene->unk_0xCC : scene->unk_0xDC;
+    UnkRect_80226AE0 rect = (s32)(layer & 0xFE) < 8 ? scene->unk_0xCC : scene->unk_0xDC;
     s32 x = pos->x - rect.left;
     s32 y = pos->y - rect.top;
+    s32 i;
     s32 start;
     s32 index;
     s32 tileIndex;
@@ -93,9 +94,9 @@ void fn_8029D8F0(void* self, UnkVec2_80226AE0* pos, s32 layer, s32 layerOffset, 
     }
     x -= 0x10;
     y -= 0x30;
-    start = ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
+    index = ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
+    start = index;
 
-    index = start;
     for (row = 0; row < 4; row++) {
         tileIndex = index;
         for (column = 0; column < 4; column++) {
@@ -109,10 +110,10 @@ void fn_8029D8F0(void* self, UnkVec2_80226AE0* pos, s32 layer, s32 layerOffset, 
     }
 
     index = getBelowIndex(start);
-    for (row = 0; row < 4; row++) {
+    for (i = 0; i < 4; i++) {
         tileIndex = index;
         for (column = 0; column < 4; column++) {
-            setTile(layer, tileIndex, lbl_8046C528[type][row][column]);
+            setTile(layer, tileIndex, lbl_8046C528[type][i][column]);
             tileIndex++;
             if ((tileIndex & 0xF) == 0) {
                 tileIndex += 0xF0;

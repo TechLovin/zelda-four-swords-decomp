@@ -14,8 +14,10 @@ typedef struct Vec2f {
 typedef struct Vec3f {
     Vec3f() {}
     Vec3f(const Vec3f& other) {
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
+
         z = other.z;
-        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+        *(__vec2x32float__*)&x = xy;
     }
 
     /* 0x0 */ f32 x;
@@ -174,17 +176,17 @@ void fn_801C7F98(UnkActor* self) {
     UnkRoute_getNeighbours(&self->route, &prev, &next);
     if (self->flags & 0x2000000) {
         if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), prev)) {
-            fn_80214244(&self->route)->reversed = TRUE;
+            RingIndex_setReversed(fn_80214244(&self->route), TRUE);
         } else if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), next)) {
-            fn_80214244(&self->route)->reversed = FALSE;
+            RingIndex_setReversed(fn_80214244(&self->route), FALSE);
         } else {
-            fn_80214244(&self->route)->reversed = FALSE;
+            RingIndex_setReversed(fn_80214244(&self->route), FALSE);
         }
     } else if (fn_800FD5E8(fn_80214244(&self->route), fn_80214244(&self->route)->index)) {
         if (next == UnkActor_pickNeighbour(self)) {
-            fn_80214244(&self->route)->reversed = TRUE;
+            RingIndex_setReversed(fn_80214244(&self->route), TRUE);
         } else {
-            fn_80214244(&self->route)->reversed = FALSE;
+            RingIndex_setReversed(fn_80214244(&self->route), FALSE);
         }
     } else {
         Vec3f nextPos(fn_800FE294(fn_80214244(&self->route), next));
@@ -198,14 +200,14 @@ void fn_801C7F98(UnkActor* self) {
 
         if (lbl_8053EEE0 * nextTurn < lbl_8053EEE0 * prevTurn) {
             if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), prev)) {
-                fn_80214244(&self->route)->reversed = TRUE;
+                RingIndex_setReversed(fn_80214244(&self->route), TRUE);
             } else {
-                fn_80214244(&self->route)->reversed = FALSE;
+                RingIndex_setReversed(fn_80214244(&self->route), FALSE);
             }
         } else if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), next)) {
-            fn_80214244(&self->route)->reversed = FALSE;
+            RingIndex_setReversed(fn_80214244(&self->route), FALSE);
         } else {
-            fn_80214244(&self->route)->reversed = TRUE;
+            RingIndex_setReversed(fn_80214244(&self->route), TRUE);
         }
     }
 }

@@ -91,6 +91,9 @@ struct JAUSoundNameTable {
 }; // size 0x8
 
 struct JSUPtrLink {
+    JSUPtrLink() {}
+    JSUPtrLink(void* object); /* fn_80086E2C */
+
     /* 0x0 */ void* mObject;
     /* 0x4 */ struct JSUPtrList* mList;
     /* 0x8 */ JSUPtrLink* mPrev;

@@ -131,7 +131,10 @@ void fn_802A6600(UnkActor* self) {
     self->unk_0x314 = 0;
     self->unk_0x318 = 0;
     self->unk_0x31C = 1;
-    while (total >= 1000) {
+    while (TRUE) {
+        if (total < 1000) {
+            break;
+        }
         total -= 1000;
         self->unk_0x314++;
     }

@@ -280,6 +280,18 @@ static inline u32 JPAChildShape_getType(const JPAChildShape* self) {
     return self->mData->mFlags & 0xF;
 }
 
+static inline u32 JPAChildShape_getDirType(const JPAChildShape* self) {
+    return (self->mData->mFlags >> 4) & 7;
+}
+
+static inline u32 JPAChildShape_getRotType(const JPAChildShape* self) {
+    return (self->mData->mFlags >> 7) & 7;
+}
+
+static inline BOOL JPAChildShape_isInheritedScale(const JPAChildShape* self) {
+    return self->mData->mFlags & 0x10000;
+}
+
 static inline u32 JPAChildShape_getBasePlaneType(const JPAChildShape* self) {
     return (self->mData->mFlags >> 10) & 1;
 }

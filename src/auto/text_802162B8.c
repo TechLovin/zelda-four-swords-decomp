@@ -13,9 +13,9 @@ struct Vec3f {
 
     Vec3f() {}
     Vec3f(const Vec3f& other) {
-        x = other.x;
-        y = other.y;
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other;
         z = other.z;
+        *(__vec2x32float__*)this = xy;
     }
 }; // size 0xC
 typedef struct Vec3f Vec3f;

@@ -2334,6 +2334,31 @@ void fn_800C6334(const J3DAnmTevRegKey* self, u16 idx, GXColorS10* color);
 void fn_800C6600(const J3DAnmTevRegKey* self, u16 idx, GXColor* color);
 }
 
+/* The classes behind J3DMaterialValueAnm, for their calc functions */
+struct J3DMatColorAnm {
+    void calc(GXColor* color) const { mAnmColor->getColor(mAnmIndex, color); }
+
+    /* 0x0 */ u16 mAnmIndex;
+    /* 0x2 */ u16 mAnmFlag;
+    /* 0x4 */ const J3DAnmColorVirtual* mAnmColor;
+}; /* size = 0x8 */
+
+struct J3DTevColorAnm {
+    void calc(GXColorS10* color) const { fn_800C6334(mAnmTevReg, mAnmIndex, color); }
+
+    /* 0x0 */ u16 mAnmIndex;
+    /* 0x2 */ u16 mAnmFlag;
+    /* 0x4 */ const J3DAnmTevRegKey* mAnmTevReg;
+}; /* size = 0x8 */
+
+struct J3DTevKColorAnm {
+    void calc(GXColor* color) const { fn_800C6600(mAnmTevReg, mAnmIndex, color); }
+
+    /* 0x0 */ u16 mAnmIndex;
+    /* 0x2 */ u16 mAnmFlag;
+    /* 0x4 */ const J3DAnmTevRegKey* mAnmTevReg;
+}; /* size = 0x8 */
+
 /* J3DMatColorAnm::calc */
 static inline void J3DMatColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColor* color) {
     ((const J3DAnmColorVirtual*)anm->mAnmData)->getColor(anm->mAnmIndex, color);

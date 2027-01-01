@@ -989,6 +989,18 @@ static inline void WaitBeforeRead(void* addr, u32 length, u32 offset, DVDLowCall
     OSSetAlarm(&lbl_804B5850, timeout, (void (*)(OSAlarm*, OSContext*))fn_80047578);
 }
 
+// dvdlow.c's .bss, addressed from its first symbol
+typedef struct DVDLowBss {
+    /* 0x00 */ DVDLowCommand CommandList[3];
+    /* 0x40 */ OSAlarm AlarmForWA;
+    /* 0x68 */ OSAlarm AlarmForTimeout;
+    /* 0x90 */ OSAlarm AlarmForReset;
+    /* 0xB8 */ DVDBuffer Prev;
+    /* 0xC4 */ DVDBuffer Curr;
+} DVDLowBss; // size 0xD0
+
+#define DVDLOW_BSS ((DVDLowBss*)CommandList_804B5810)
+
 extern DVDLowCallback lbl_8053A4AC; // ResetCoverCallback
 
 /* Starts the next queued command, if there is one */
@@ -3830,6 +3842,160 @@ void __OSInterruptInit(void) {
     __OSMaskInterrupts(0xFFFFFFE0);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
+
+#pragma peephole off
+u32 fn_80042728(u32 mask, u32 current) {
+    u32 reg;
+
+    switch (__cntlzw(mask)) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        reg = 0;
+        if (!(current & OS_INTERRUPTMASK_MEM_0)) {
+            reg |= 0x1;
+        }
+        if (!(current & OS_INTERRUPTMASK_MEM_1)) {
+            reg |= 0x2;
+        }
+        if (!(current & OS_INTERRUPTMASK_MEM_2)) {
+            reg |= 0x4;
+        }
+        if (!(current & OS_INTERRUPTMASK_MEM_3)) {
+            reg |= 0x8;
+        }
+        if (!(current & OS_INTERRUPTMASK_MEM_ADDRESS)) {
+            reg |= 0x10;
+        }
+        __MEMRegs[14] = (u16)reg;
+        mask &= ~OS_INTERRUPTMASK_MEM;
+        break;
+    case 5:
+    case 6:
+    case 7:
+        reg = __DSPRegs[5];
+        reg &= ~0x1F8;
+        if (!(current & OS_INTERRUPTMASK_DSP_AI)) {
+            reg |= 0x10;
+        }
+        if (!(current & OS_INTERRUPTMASK_DSP_ARAM)) {
+            reg |= 0x40;
+        }
+        if (!(current & OS_INTERRUPTMASK_DSP_DSP)) {
+            reg |= 0x100;
+        }
+        __DSPRegs[5] = (u16)reg;
+        mask &= ~OS_INTERRUPTMASK_DSP;
+        break;
+    case 8:
+        reg = __AIRegs[0];
+        reg &= ~0x2C;
+        if (!(current & OS_INTERRUPTMASK_AI_AI)) {
+            reg |= 0x4;
+        }
+        __AIRegs[0] = reg;
+        mask &= ~OS_INTERRUPTMASK_AI;
+        break;
+    case 9:
+    case 10:
+    case 11:
+        reg = __EXIRegs[0];
+        reg &= ~0x2C0F;
+        if (!(current & OS_INTERRUPTMASK_EXI_0_EXI)) {
+            reg |= 0x1;
+        }
+        if (!(current & OS_INTERRUPTMASK_EXI_0_TC)) {
+            reg |= 0x4;
+        }
+        if (!(current & OS_INTERRUPTMASK_EXI_0_EXT)) {
+            reg |= 0x400;
+        }
+        __EXIRegs[0] = reg;
+        mask &= ~OS_INTERRUPTMASK_EXI_0;
+        break;
+    case 12:
+    case 13:
+    case 14:
+        reg = __EXIRegs[5];
+        reg &= ~0xC0F;
+        if (!(current & OS_INTERRUPTMASK_EXI_1_EXI)) {
+            reg |= 0x1;
+        }
+        if (!(current & OS_INTERRUPTMASK_EXI_1_TC)) {
+            reg |= 0x4;
+        }
+        if (!(current & OS_INTERRUPTMASK_EXI_1_EXT)) {
+            reg |= 0x400;
+        }
+        __EXIRegs[5] = reg;
+        mask &= ~OS_INTERRUPTMASK_EXI_1;
+        break;
+    case 15:
+    case 16:
+        reg = __EXIRegs[10];
+        reg &= ~0xF;
+        if (!(current & OS_INTERRUPTMASK_EXI_2_EXI)) {
+            reg |= 0x1;
+        }
+        if (!(current & OS_INTERRUPTMASK_EXI_2_TC)) {
+            reg |= 0x4;
+        }
+        __EXIRegs[10] = reg;
+        mask &= ~OS_INTERRUPTMASK_EXI_2;
+        break;
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+        reg = 0xF0;
+        if (!(current & OS_INTERRUPTMASK_PI_CP)) {
+            reg |= 0x800;
+        }
+        if (!(current & OS_INTERRUPTMASK_PI_SI)) {
+            reg |= 0x8;
+        }
+        if (!(current & OS_INTERRUPTMASK_PI_DI)) {
+            reg |= 0x4;
+        }
+        if (!(current & OS_INTERRUPTMASK_PI_RSW)) {
+            reg |= 0x2;
+        }
+        if (!(current & OS_INTERRUPTMASK_PI_ERROR)) {
+            reg |= 0x1;
+        }
+        if (!(current & OS_INTERRUPTMASK_PI_VI)) {
+            reg |= 0x100;
+        }
+        if (!(current & OS_INTERRUPTMASK_PI_DEBUG)) {
+            reg |= 0x1000;
+        }
+        if (!(current & OS_INTERRUPTMASK_PI_PE_TOKEN)) {
+            reg |= 0x200;
+        }
+        if (!(current & OS_INTERRUPTMASK_PI_PE_FINISH)) {
+            reg |= 0x400;
+        }
+        if (!(current & OS_INTERRUPTMASK_PI_HSP)) {
+            reg |= 0x2000;
+        }
+        __PIRegs[1] = reg;
+        mask &= ~OS_INTERRUPTMASK_PI;
+        break;
+    default:
+        break;
+    }
+    return mask;
+}
+#pragma peephole reset
+
 #pragma dont_inline reset
 u32 __OSMaskInterrupts(u32 global) {
     BOOL enabled;

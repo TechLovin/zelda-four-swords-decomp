@@ -2988,23 +2988,6 @@ extern "C" void fn_800AA7CC(J2DTevBlock4* self, u8 index, bool insert) {
 }
 
 #pragma cplusplus on
-static inline u8 J2DTevStage_probeCOp(const J2DTevStage& stage) {
-    if ((stage.mData[1] & 0x03) != 3) {
-        return (stage.mData[1] & 0x04) >> 2;
-    }
-    return ((stage.mData[1] & 0x04) >> 2) + 8 + ((stage.mData[1] & 0x30) >> 3);
-}
-static inline u8 J2DTevStage_probeCClamp(const J2DTevStage& stage) { return (stage.mData[1] & 0x08) >> 3; }
-static inline u8 J2DTevStage_probeCReg(const J2DTevStage& stage) { return (stage.mData[1] & 0xC0) >> 6; }
-
-static inline u8 J2DTevStage_probeAOp(const J2DTevStage& stage) {
-    u8 op = (stage.mData[5] & 0x04) >> 2;
-    if ((stage.mData[5] & 0x03) == 3) {
-        op = op + 8 + ((stage.mData[5] & 0x30) >> 3);
-    }
-    return op;
-}
-
 extern "C" void fn_800AA854(J2DTevBlock4* self) {
     for (int i = 0; i < 4; i++) {
         self->loadTexture(i, i);

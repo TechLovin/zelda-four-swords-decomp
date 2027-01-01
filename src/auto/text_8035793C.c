@@ -94,13 +94,17 @@ static inline f32 square(f32 x) {
 }
 
 static inline f32 distanceToCenter(const Vec3f* pos, const UnkActor* actor) {
-    f32 left = actor->mRect.left;
-    f32 top = actor->mRect.top;
-    f32 right = actor->mRect.right;
-    f32 bottom = actor->mRect.bottom;
     f32 dx;
     f32 dy;
+    f32 bottom;
+    f32 right;
+    f32 top;
+    f32 left;
 
+    left = actor->mRect.left;
+    top = actor->mRect.top;
+    right = actor->mRect.right;
+    bottom = actor->mRect.bottom;
     left += actor->mPos.x;
     top += actor->mPos.y;
     right += actor->mPos.x;

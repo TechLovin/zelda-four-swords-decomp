@@ -218,6 +218,16 @@ extern s32 Reschedule_8053A490;
 extern void OSClearContext(OSContext* context);
 extern void OSSetCurrentContext(OSContext* context);
 extern u32 fn_80041854(OSContext* context);    // OSSaveContext
+
+// OSClearContext, as inlined in OSContext.c
+static inline void ClearContext(OSContext* context) {
+    context->mode = 0;
+    context->state = 0;
+    if (context == __OSFPUContext) {
+        __OSFPUContext = NULL;
+    }
+}
+
 extern void OSLoadContext(OSContext* context);
 extern void OSInitThreadQueue(OSThreadQueue* queue);
 extern void OSClearStack(u8 val);

@@ -1494,16 +1494,18 @@ void fn_80068304(const decform* form, f64 x, decimal* dec) {
 
 #pragma use_lmw_stmw on
 void fn_80069FE0(decimal* result, const decimal* x, const decimal* y) {
+    int yLength = y->sig.length;
+    int xLength = x->sig.length;
     u32 accumulator = 0;
     u8 mantissa[36 * 2];
-    int i = x->sig.length + y->sig.length - 1;
+    int i = xLength + yLength - 1;
     u8* ip = mantissa + i + 1;
     u8* ep = ip;
 
     result->sign = 0;
 
     for (; i > 0; i--) {
-        int k = y->sig.length - 1;
+        int k = yLength - 1;
         int j = i - k - 1;
         int l;
         int t;
@@ -1518,7 +1520,7 @@ void fn_80069FE0(decimal* result, const decimal* x, const decimal* y) {
         jp = x->sig.text + j;
         kp = y->sig.text + k;
         l = k + 1;
-        t = x->sig.length - j;
+        t = xLength - j;
 
         if (l > t) {
             l = t;
@@ -2258,8 +2260,10 @@ void fn_8006C628(decimal* dec, int new_length) {
 char* long2str_8006CDA0(s32 num, char* buff, print_format format) {
     u32 unsigned_num, base;
     char* p;
+    u8 conversion_char;
     int n, digits;
     int minus = 0;
+    int precision;
 
     unsigned_num = num;
     p = buff;
@@ -2294,6 +2298,7 @@ char* long2str_8006CDA0(s32 num, char* buff, print_format format) {
         break;
     }
 
+    conversion_char = format.conversion_char;
     do {
         n = unsigned_num % base;
         unsigned_num /= base;
@@ -2301,7 +2306,7 @@ char* long2str_8006CDA0(s32 num, char* buff, print_format format) {
             n += '0';
         } else {
             n -= 10;
-            if (format.conversion_char == 'x') {
+            if (conversion_char == 'x') {
                 n += 'a';
             } else {
                 n += 'A';
@@ -2326,11 +2331,12 @@ char* long2str_8006CDA0(s32 num, char* buff, print_format format) {
         }
     }
 
-    if (buff - p + format.precision > CONVERSION_BUFF_SIZE - 3) {
+    precision = format.precision;
+    if (buff - p + precision > CONVERSION_BUFF_SIZE - 3) {
         return NULL;
     }
 
-    while (digits < format.precision) {
+    while (digits < precision) {
         *--p = '0';
         ++digits;
     }
@@ -2747,6 +2753,23 @@ static inline f64 fabs(f64 x) {
 
 extern f64 fn_800705C0(f64 x); /* sqrt */
 
+/* e_asin.c */
+static const f64 one = 1.00000000000000000000e+00;
+static const f64 huge = 1.000e+300;
+static const f64 pio2_hi = 1.57079632679489655800e+00;
+static const f64 pio2_lo = 6.12323399573676603587e-17;
+static const f64 pio4_hi = 7.85398163397448278999e-01;
+static const f64 pS0 = 1.66666666666666657415e-01;
+static const f64 pS1 = -3.25565818622400915405e-01;
+static const f64 pS2 = 2.01212532134862925881e-01;
+static const f64 pS3 = -4.00555345006794114027e-02;
+static const f64 pS4 = 7.91534994289814532176e-04;
+static const f64 pS5 = 3.47933107596021167570e-05;
+static const f64 qS1 = -2.40339491173441421878e+00;
+static const f64 qS2 = 2.02094576023350569471e+00;
+static const f64 qS3 = -6.88283971605453293030e-01;
+static const f64 qS4 = 7.70381505559019352791e-02;
+
 extern const f64 lbl_8053B430; /* pio2_hi */
 extern const f64 lbl_8053B438; /* pio2_lo */
 extern const f64 lbl_8053B440; /* 1e300 */
@@ -2782,14 +2805,14 @@ s32 fn_8006E030(__file_handle handle, u8* buffer, u32* count, void* ref_con) {
 
 #pragma auto_inline off
 f64 fn_8006E100(f64 x) {
-    f64 t, w, p, q, c, r, s;
+    f64 t, w, p, q, c, s;
     s32 hx, ix;
 
     hx = *(s32*)&x;
     ix = hx & 0x7fffffff;
     if (ix >= 0x3ff00000) { /* |x| >= 1 */
         if (((ix - 0x3ff00000) | *(1 + (s32*)&x)) == 0) {
-            return x * lbl_8053B430 + x * lbl_8053B438; /* asin(1) = +-pi/2 */
+            return lbl_8053B430 * x + lbl_8053B438 * x; /* asin(1) = +-pi/2 */
         }
         return lbl_80539D38[0];
     } else if (ix < 0x3fe00000) { /* |x| < 0.5 */
@@ -2818,10 +2841,8 @@ f64 fn_8006E100(f64 x) {
         w = s;
         *(1 + (s32*)&w) = 0;
         c = (t - w * w) / (s + w);
-        r = p / q;
-        p = lbl_8053B4A8 * s * r - (lbl_8053B438 - lbl_8053B4A8 * c);
-        q = lbl_8053B4B0 - lbl_8053B4A8 * w;
-        t = lbl_8053B4B0 - (p - q);
+        p = lbl_8053B4A8 * s * (p / q) - (lbl_8053B438 - lbl_8053B4A8 * c);
+        t = lbl_8053B4B0 - (p - (lbl_8053B4B0 - lbl_8053B4A8 * w));
     }
     if (hx > 0) {
         return t;

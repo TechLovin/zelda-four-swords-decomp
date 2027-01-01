@@ -82,3 +82,7 @@ static inline s32 isInTable(const u16* table, u16 tile) {
     }
     return FALSE;
 }
+
+s32 fn_80225EF4(UnkVec2_80226AE0* pos, s32 layer) {
+    return isInTable(lbl_8046AAB0, getTile(fn_802D6A9C(), *pos, layer));
+}

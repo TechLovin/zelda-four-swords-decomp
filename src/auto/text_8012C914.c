@@ -169,11 +169,13 @@ extern "C" void fn_8012C914(UnkClass_8012B0D8* self) {
     self->unk_0x248 = 130.0f;
     self->unk_0x250 = 0;
     self->unk_0x254 = 0;
+    self->unk_0x238.set(self->unk_0x3F8, 384.0f + self->unk_0x3F4 - 102.0f, 0.0f);
     self->unk_0x3FC = self->unk_0x400 = 0.0f;
 
     for (i = 0; i < 6; i++) {
-        self->unk_0x25C[i] =
-            self->mPos + Vec3f(55.0f * cosShort(lbl_804650D4[i]), 35.0f * sinShort(lbl_804650D4[i]), 0.0f);
+        s16 angle = lbl_804650D4[i];
+
+        self->unk_0x25C[i].set(55.0f * cosShort(angle), 35.0f * sinShort(angle), 0.0f);
         self->unk_0x2A4[i] = lbl_804650B0[i];
     }
     self->unk_0x2BC = 0;
@@ -200,5 +202,7 @@ extern "C" void fn_8012C914(UnkClass_8012B0D8* self) {
     self->unk_0x250 = 60;
 
     lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+    setCameraRange(lbl_8053AB10->unk_0x24, self->unk_0x238.x, self->unk_0x238.y - self->unk_0x248,
+                   self->unk_0x238.x, self->unk_0x238.y + self->unk_0x248);
 }
 #pragma cplusplus reset

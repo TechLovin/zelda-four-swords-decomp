@@ -138,6 +138,18 @@ struct UnkData_804AD900 {
 extern "C" {
 extern const UnkRodata_80472848 lbl_80472848;
 extern UnkData_804AD900 lbl_804AD900;
+// DIAGNOSTIC BEGIN, to be removed: placeholder tables to check the pooled bases
+extern const u8 diagRodata0[0x1790] = { 0 };
+extern const u8 diagRodata1790[0x30] = { 0 };
+extern const s32 diagRodata17C0[6] = { 0 };
+extern const u8 diagRodata17D8[0x270] = { 0 };
+extern const u8 diagRodata1A48[22] = { 0 };
+extern const u8 diagRodata1A60[0x38] = { 0 };
+extern const u8 diagRodata1A98[6][3] = { 0 };
+const void* diagData0[22] = { diagRodata0 };
+const void* diagData58[22] = { diagRodata0 };
+const void* diagDataB0[22] = { diagRodata0 };
+// DIAGNOSTIC END
 extern s8 lbl_8053AD48;        /* lbl_8050BEF8 is initialised */
 extern Vec3f lbl_8050BEF8[4];  /* offsets of the 'EETC' actors */
 extern const f32 lbl_80542A00; /* 0.0f */

@@ -142,16 +142,6 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
-/* Sets a row of 4 points, from left to right */
-static inline void setPointRow(UnkClass_801DA504* self, s32 first, f32 x, f32 y) {
-    s32 column;
-
-    for (column = 0; column < 4; column++) {
-        Vec2f_set(&self->getPoint(first + column), x, y);
-        x += lbl_8053F1F4;
-    }
-}
-
 static inline const UnkBox* getLayerBox(s32 layer) {
     UnkScene* scene = fn_802D6A9C();
     return layer < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
@@ -164,6 +154,8 @@ void fn_801DA124(UnkClass_801DA504* self) {
     f32 left;
     f32 y;
     f32 stepY;
+    s32 index;
+    s32 row;
 
     fn_801D0ED0(self);
     self->unk_0x60.x = lbl_8053F1D8;
@@ -203,11 +195,20 @@ void fn_801DA124(UnkClass_801DA504* self) {
     left = self->unk_0x24.x - lbl_8053F22C;
     y = lbl_8053F1E4 + self->unk_0x24.y;
     stepY = lbl_8053F1E8 * (self->unk_0x2D0 - lbl_8053F230 - y);
-    setPointRow(self, 0, left, y);
-    y += stepY;
-    setPointRow(self, 4, left, y);
-    y += stepY;
-    setPointRow(self, 8, left, y);
+    index = 0;
+    for (row = 0; row < 3; row++) {
+        f32 x = left;
+
+        Vec2f_set(&self->getPoint(index), x, y);
+        x += lbl_8053F1F4;
+        Vec2f_set(&self->getPoint(index + 1), x, y);
+        x += lbl_8053F1F4;
+        Vec2f_set(&self->getPoint(index + 2), x, y);
+        x += lbl_8053F1F4;
+        Vec2f_set(&self->getPoint(index + 3), x, y);
+        index += 4;
+        y += stepY;
+    }
 
     self->mState = 0;
     self->unk_0x24C = 0;

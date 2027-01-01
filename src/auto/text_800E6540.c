@@ -2242,7 +2242,7 @@ void fn_800EAA30(JPAEmitterWorkData* work) {
         rad = 1.0f - rad * rad * rad;
     }
     rad = work->mVolumeSize * (work->mVolumeMinRad + rad * (1.0f - work->mVolumeMinRad));
-    TVec3f_set(&work->mVolumePos, rad * JMASCos(phi) * JMASSin(theta), rad * -JMASSin(phi),
+    TVec3f_set(&work->mVolumePos, rad * JMASCos(phi) * JMASSin(theta), -rad * JMASSin(phi),
                rad * JMASCos(phi) * JMASCos(theta));
     TVec3f_mul(&work->mVelOmni, &work->mVolumePos, &work->mPublicScale);
     TVec3f_set(&work->mVelAxis, work->mVolumePos.x, 0.0f, work->mVolumePos.z);

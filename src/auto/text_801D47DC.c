@@ -101,8 +101,6 @@ u8 fn_8030C210(void* self, const Vec3f& pos);
 void fn_801D47DC(UnkActor* self);
 }
 
-static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) { self->set(x, y, z); }
-static inline u8 fn_8030C210(void* self, Vec3f* pos) { return fn_8030C210(self, *pos); }
 
 #pragma gen_fsel on
 

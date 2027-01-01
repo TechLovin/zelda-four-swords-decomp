@@ -49,8 +49,11 @@ u8 fn_8022BA58(s32 layer, const Vec3f* pos);
 u8 fn_8030C2A8(void* self, const Vec3f* pos);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline void Vec3f_addX(Vec3f* self, const f32* x) {
@@ -72,8 +75,8 @@ void fn_8021835C(UnkActor* self) {
         Vec3f_copy(&left, &pos);
         Vec3f_copy(&right, &pos);
         if (self->mRight - self->mLeft > lbl_8053FC40) {
-            left.x += self->mLeft;
-            right.x += self->mRight;
+            Vec3f_addX(&left, &self->mLeft);
+            Vec3f_addX(&right, &self->mRight);
         }
         if (fn_801CD2F8(self->mLayer)) {
             if (fn_8022BA58(self->mLayer, &left) && fn_8022BA58(self->mLayer, &right)) {

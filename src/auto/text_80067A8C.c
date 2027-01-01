@@ -5069,6 +5069,22 @@ HandlerTable* dtor_800788C0(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
+#pragma push
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+/* TRenderingProcessor: process */
+extern "C" const char* fn_8007891C(TProcessor* self, const char* end) {
+    do {
+        if (self->mCurrent == end) {
+            self->unkVirtual_0x3C();
+            self->unkVirtual_0x14();
+            return 0;
+        }
+    } while (self->processCharacter());
+    return 0;
+}
+#pragma pop
+
 void fn_80078AA4(void) {
 
 }

@@ -39,6 +39,39 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}
+
+void fn_802D2B28(UnkActor* self) {
+    s32 type = fn_8022461C(&self->mPos, self->mLayer);
+
+    if (type == 0xD || type == 0x3B || type == 0x39) {
+        self->mPos.z = lbl_80540F18;
+        Vec3f_set(&self->mVelocity, lbl_80540F18, lbl_80540F18, lbl_80540F18);
+        fn_801F0E34(self, 0x30047, 0);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4F3, -1, 1, NULL, NULL, 1, lbl_80540F1C);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4F4, 0, 0, NULL, NULL, 1, lbl_80540F1C);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4F5, 0, 0, NULL, NULL, 1, lbl_80540F1C);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4F6, 0, 0, NULL, NULL, 1, lbl_80540F1C);
+        self->unk_0x11C = 0;
+    } else {
+        if (self->mTimer < 0x50) {
+            if (self->mLayer >= 8) {
+                Vec3f pos;
+
+                Vec3f_copy(&pos, &self->mPos);
+                pos.z = lbl_80540F18;
+                fn_801F9484(fn_801F856C(), 'KMRI', self->mLayer, &pos, 0, -1, -1);
+            } else {
+                fn_8013CC50(self->mLayer, &self->mPos, 0x8A, 1, 0, NULL, NULL, 1, lbl_80540F1C);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x8B, 1, 0, NULL, NULL, 1, lbl_80540F1C);
+            }
+        }
+        fn_801F0E34(self, 0x30003, 0);
+        self->unk_0x11C = 0;
+    }
 }

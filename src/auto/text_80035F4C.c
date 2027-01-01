@@ -493,17 +493,14 @@ JASTrack* fn_80036188(JASTrack* track) {
 extern "C" JASTrack* fn_8003626C(JASTrack* track, s16 shouldDelete) {
     if (track != NULL) {
         for (int i = 1; i < 4; i++) {
-            freeChannelMgr(track->mChannelMgrs[i]);
+            fn_800398E8(track->mChannelMgrs[i], sizeof(TChannelMgr));
         }
         if (shouldDelete > 0) {
-            freeTrack(track);
+            fn_80039890(track, sizeof(JASTrack));
         }
     }
     return track;
 }
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
 extern "C" void fn_80036310(JASTrack* track, u32 count) {
     track->mChannelMgrCount = 1;
     for (u32 i = 1; i < count; i++) {

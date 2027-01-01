@@ -72,7 +72,7 @@ static inline f32 Vec3f_lengthSq(const Vec3f* v) {
 }
 
 static inline BOOL Vec3f_isZero(const Vec3f* v) {
-    return Vec3f_lengthSq(v) <= lbl_8054017C * FLT_EPSILON;
+    return Vec3f_lengthSq(v) <= 32.0f * FLT_EPSILON;
 }
 
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
@@ -81,8 +81,9 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
 }
 
 void fn_8026152C(UnkStruct_8026152C* self, u8 isSlow) {
-    if (Vec3f_isNear(&self->mPos, &self->mPrevPos, lbl_8054017C * FLT_EPSILON) &&
-        Vec3f_lengthSq(&self->unk_0x368) <= lbl_8054017C * FLT_EPSILON) {
+    const UnkStruct_8046B7B0* entry;
+
+    if (Vec3f_isNear(&self->mPos, &self->mPrevPos, lbl_8054017C * FLT_EPSILON) && Vec3f_isZero(&self->unk_0x368)) {
         self->mFrameTimer = 0;
     } else {
         self->mFrameTimer++;
@@ -103,8 +104,10 @@ void fn_8026152C(UnkStruct_8026152C* self, u8 isSlow) {
         self->mFrame = lbl_8046B790[self->unk_0x3DC][self->mFrameTimer / 3];
     }
 
-    Vec3f_set(&self->unk_0x2F4, lbl_8046B7B0[self->mFrame].offset.x, lbl_8046B7B0[self->mFrame].offset.y,
-              lbl_8046B7B0[self->mFrame].offset.z);
+    entry = &lbl_8046B7B0[self->mFrame];
+    self->unk_0x2F4.x = entry->offset.x;
+    self->unk_0x2F4.y = entry->offset.y;
+    self->unk_0x2F4.z = entry->offset.z;
     Vec3f_add(&self->unk_0x2F4, &self->mPos);
 }
 

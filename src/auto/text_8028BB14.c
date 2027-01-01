@@ -29,7 +29,6 @@ struct UnkScene {
 };
 
 struct UnkStruct_8053AAF8 {
-    /* random number in [0, 1) */
     u32 getRandom() {
         mRandomSeed = mRandomSeed * 0x19660D + 0x3C6EF35F;
         return mRandomSeed;

@@ -41,7 +41,6 @@ typedef struct UnkStruct_801D6E20 {
 
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern f32 lbl_80539D44[];         /* __float_epsilon */
-extern const f32 lbl_8053F150;     /* 0.0f */
 
 u8 fn_801CD2F8(s32 layer);
 s32 fn_801CD930(s16* value, s32 target, s32 step);
@@ -142,13 +141,20 @@ extern "C" void fn_801D6E20(UnkStruct_801D6E20* __restrict self, const Vec3f* __
 
                 if (actor != 0) {
                     Vec3f actorPos;
+                    Vec2f offset;
+                    Vec2f rotated;
                     s16 angle = self->mAngle + i * 0xFFF;
+
+                    offset.x = 0.0f;
+                    offset.y = self->mRadius;
+
                     f32 sin = sinS(-angle);
                     f32 cos = cosS(-angle);
-                    f32 x = lbl_8053F150 * cos - self->mRadius * sin;
-                    f32 y = lbl_8053F150 * sin + self->mRadius * cos;
 
-                    Vec3f_Set(&actorPos, self->mPos.x + x, self->mPos.y + y, self->mPos.z);
+                    rotated.x = offset.x * cos - offset.y * sin;
+                    rotated.y = offset.x * sin + offset.y * cos;
+
+                    Vec3f_Set(&actorPos, self->mPos.x + rotated.x, self->mPos.y + rotated.y, self->mPos.z);
                     Vec3f_copy(&actor->mPos, &actorPos);
                     if (self->mState == 2) {
                         fn_801D7DB4(actor, self->mScale);

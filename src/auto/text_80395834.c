@@ -55,7 +55,59 @@ extern const f32 lbl_8054321C;    /* 1.0f */
 extern const f32 lbl_80543230;    /* 10.0f */
 }
 
-static inline f32 calcRatio(int time, int duration) {
-    return ((f32)time * (f32)time) / ((f32)duration * (f32)duration);
+static inline f32 calcRatio(f32 time, f32 duration) {
+    return (time * time) / (duration * duration);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80395834(UnkStruct_80395834* self, J2DPane* pane) {
+    s16 delay = lbl_8050DB0C.unk_0x286;
+    int end0 = delay + lbl_8050DB0C.unk_0x288;
+    int end1 = end0 + lbl_8050DB0C.unk_0x28A;
+    int end2 = end1 + lbl_8050DB0C.unk_0x28C;
+    int end3 = end2 + lbl_8050DB0C.unk_0x28E;
+    f32 scaleX;
+    f32 scaleY;
+
+    self->mTimer++;
+    if (pane->getAlpha() < self->mAlpha) {
+        if (self->mTimer == 10) {
+            self->mTimer = 0;
+            pane->setAlpha(self->mAlpha);
+        } else {
+            pane->setAlpha(self->mAlpha * (self->mTimer / lbl_80543230));
+        }
+        return;
+    }
+
+    if (self->mTimer <= delay) {
+        scaleX = scaleY = lbl_8054321C;
+    } else if (self->mTimer <= end0) {
+        f32 ratio = calcRatio(self->mTimer - delay, end0 - delay);
+        scaleX = ratio * (lbl_80475D78[1] - lbl_80475D78[0]) + lbl_80475D78[0];
+        scaleY = ratio * (lbl_80475D8C[1] - lbl_80475D8C[0]) + lbl_80475D8C[0];
+    } else if (self->mTimer <= end1) {
+        f32 ratio = calcRatio(self->mTimer - end0, end1 - end0);
+        scaleX = ratio * (lbl_80475D78[2] - lbl_80475D78[1]) + lbl_80475D78[1];
+        scaleY = ratio * (lbl_80475D8C[2] - lbl_80475D8C[1]) + lbl_80475D8C[1];
+    } else if (self->mTimer <= end2) {
+        f32 ratio = calcRatio(self->mTimer - end1, end2 - end1);
+        scaleX = ratio * (lbl_80475D78[3] - lbl_80475D78[2]) + lbl_80475D78[2];
+        scaleY = ratio * (lbl_80475D8C[3] - lbl_80475D8C[2]) + lbl_80475D8C[2];
+    } else if (self->mTimer <= end3) {
+        f32 ratio = calcRatio(self->mTimer - end2, end3 - end2);
+        scaleX = ratio * (lbl_80475D78[4] - lbl_80475D78[3]) + lbl_80475D78[3];
+        scaleY = ratio * (lbl_80475D8C[4] - lbl_80475D8C[3]) + lbl_80475D8C[3];
+    } else {
+        scaleX = scaleY = lbl_8054321C;
+        self->mTimer = 0;
+    }
+
+    f32 width = scaleX * self->mWidth;
+    f32 height = scaleY * self->mHeight;
+    pane->resize(width, height);
+    pane->move(self->mPosX + self->mWidth * lbl_805431E4 - width * lbl_805431E4,
+               self->mPosY + self->mHeight - height);
 }
 #pragma cplusplus reset

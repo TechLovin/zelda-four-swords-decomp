@@ -76,8 +76,8 @@ typedef struct JAITransition {
 typedef struct JAISoundParamsMove {
     /* 0x00 */ JASSoundParams mParams;
     /* 0x14 */ JAITransition mVolume;
-    /* 0x20 */ JAITransition mFxMix;
-    /* 0x2C */ JAITransition mPitch;
+    /* 0x20 */ JAITransition mPitch;
+    /* 0x2C */ JAITransition mFxMix;
     /* 0x38 */ JAITransition mPan;
     /* 0x44 */ JAITransition mDolby;
 } JAISoundParamsMove; // size 0x50
@@ -118,8 +118,8 @@ static inline void JAITransition_init(JAITransition* transition) {
 static inline void JAISoundParamsMove_init(JAISoundParamsMove* move) {
     JASSoundParams_init(&move->mParams);
     JAITransition_init(&move->mVolume);
-    JAITransition_init(&move->mFxMix);
     JAITransition_init(&move->mPitch);
+    JAITransition_init(&move->mFxMix);
     JAITransition_init(&move->mPan);
     JAITransition_init(&move->mDolby);
 }

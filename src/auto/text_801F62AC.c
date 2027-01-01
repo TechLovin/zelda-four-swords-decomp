@@ -61,15 +61,36 @@ static inline s32 getEnemyParamSize() {
 static inline u32 makeKey(const u8* text) {
     return (text[0] << 24) | (text[1] << 16) | (text[2] << 8) | text[3];
 }
+
+/* The first two columns are the key and the name */
+static inline void setValue(UnkStruct_801F62AC* self, s32 row, s32 column, u32 value) {
+    self->values[column + (row - 1) * self->columnCount - 2] = value;
+}
+
+/* Reads the digits of text[start..end) as a number, skipping anything else */
+static inline s32 parseNumber(const char* text, s32 start, s32 end) {
+    s32 value = 0;
+    for (s32 i = start; i < end; i++) {
+        char c = text[i];
+        if (c >= '0' && c <= '9') {
+            value = value * 10 + c - '0';
+        }
+    }
+    return value;
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_801F62AC(UnkStruct_801F62AC* self, JKRHeap* heap) {
-    char* text = (char*)lbl_8053AAF8->unk_0xA4->getResource('ENM ', lbl_8046A048);
-    s32 size = lbl_8053AAF8->unk_0xA4->getResSize(lbl_8053AAF8->unk_0xA4->getResource('ENM ', lbl_8046A048));
+    s32 i;
+    s32 column;
+    s32 start;
+    s32 row;
+    char* text = getEnemyParam();
+    s32 size = getEnemyParamSize();
 
     self->columnCount = 0;
-    for (s32 i = 0;; i++) {
+    for (i = 0;; i++) {
         if (text[i] == ',') {
             self->columnCount++;
         } else if (text[i] == '\n') {
@@ -79,7 +100,7 @@ extern "C" void fn_801F62AC(UnkStruct_801F62AC* self, JKRHeap* heap) {
     self->columnCount--;
 
     self->rowCount = 0;
-    for (s32 i = 0; i <= size; i++) {
+    for (i = 0; i <= size; i++) {
         if (text[i] == '\n') {
             self->rowCount++;
         }
@@ -91,29 +112,27 @@ extern "C" void fn_801F62AC(UnkStruct_801F62AC* self, JKRHeap* heap) {
     self->columnKeys = (u32*)fn_80084514(ROUND_UP_32(self->columnCount) * sizeof(u32), heap, 0);
     self->values = (u32*)fn_80084514(ROUND_UP_32(self->rowCount * self->columnCount) * sizeof(u32), heap, 0);
 
-    {
-        s32 column = 0;
-        s32 start = 0;
-        for (s32 i = 0;; i++) {
-            char c = text[i];
-            if (c == ',' || c == '\n') {
-                if (column > 1) {
-                    self->columnKeys[column - 2] = makeKey((u8*)&text[start]);
-                }
-                if (c == ',') {
-                    column++;
-                    start = i + 1;
-                } else {
-                    break;
-                }
+    column = 0;
+    start = 0;
+    for (i = 0;; i++) {
+        char c = text[i];
+        if (c == ',' || c == '\n') {
+            if (column > 1) {
+                self->columnKeys[column - 2] = makeKey((u8*)&text[start]);
+            }
+            if (c == ',') {
+                column++;
+                start = i + 1;
+            } else {
+                break;
             }
         }
     }
 
-    s32 column = 0;
-    s32 start = 0;
-    s32 row = 0;
-    for (s32 i = 0; i <= size; i++) {
+    column = 0;
+    start = 0;
+    row = 0;
+    for (i = 0; i <= size; i++) {
         char c = text[i];
         if (c == ',' || c == '\n' || c == '\0') {
             if (row > 0 && (c != '\0' || column >= 2)) {

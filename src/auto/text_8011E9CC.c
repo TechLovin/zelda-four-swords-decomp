@@ -58,8 +58,8 @@ static inline u8 isOnPlayerLayer(UnkActor_8011E9CC* self) {
 
 /* Sets the next flag and clears the others. */
 static inline void changeFlag(UnkActor_8011E9CC* self) {
-    s32 i;
     s32 index = fn_801CD664(4);
+    s32 i;
 
     if (self->mInOrder == 1) {
         index = self->mNext;
@@ -82,9 +82,6 @@ static inline void changeFlag(UnkActor_8011E9CC* self) {
 
 #pragma cplusplus on
 extern "C" void fn_8011E9CC(UnkActor_8011E9CC* self) {
-    s32 i;
-    s32 index;
-
     switch (self->mState) {
     case 2:
         break;
@@ -95,21 +92,7 @@ extern "C" void fn_8011E9CC(UnkActor_8011E9CC* self) {
         }
         self->mTimer++;
         if (self->mTimer >= self->mInterval) {
-            index = fn_801CD664(4);
-            if (self->mInOrder == 1) {
-                index = self->mNext++;
-                if (self->mNext >= 4) {
-                    self->mNext = 0;
-                }
-            }
-            if (self->mFlags[index] != 0) {
-                for (i = 0; i < 4; i++) {
-                    if (i != index && self->mFlags[i] != self->mFlags[index]) {
-                        fn_802D8050(fn_802D6A9C(), self->mFlags[i], FALSE, 0xFF);
-                    }
-                }
-                fn_802D8050(fn_802D6A9C(), self->mFlags[index], TRUE, 0xFF);
-            }
+            changeFlag(self);
             self->mTimer = 0;
         }
         if (self->mInterval == 0) {

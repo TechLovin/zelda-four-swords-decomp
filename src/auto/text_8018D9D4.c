@@ -75,6 +75,10 @@ u8 fn_8023061C(s32 index, s32 arg1);
 s32 fn_8023DE58(s32 player);
 u8 fn_8023F264(s32 player);
 u8 fn_802D800C(void* self, s32 bit);
+static inline BOOL isPlayerLayer(s32 layer, s32 player) {
+    return layer == fn_8023DE58(player);
+}
+
 void dtor_80084580(void* ptr); /* operator delete */
 void dtor_801F593C(void* self, s16 shouldDelete);
 void fn_801EE434(void* arg0);
@@ -99,6 +103,50 @@ UnkStruct_8018D9D4* fn_8018D9D4(UnkStruct_8018D9D4* self, s16 shouldDelete) {
         }
     }
     return self;
+}
+
+s32 fn_8018DA6C(UnkStruct_8018D9D4* self) {
+    s32 i;
+
+    if (self->unk_0x27B == 1) {
+        return 0;
+    }
+    if (fn_802D800C(fn_802D6A9C(), self->mSwitch0) && fn_802D800C(fn_802D6A9C(), self->mSwitch1) &&
+        fn_802D800C(fn_802D6A9C(), self->mSwitch2) && fn_802D800C(fn_802D6A9C(), self->mSwitch3)) {
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i) && !fn_8022F478(i) && fn_80230188(i) &&
+                self->unk_0x29C == 1) {
+                fn_8023061C(i, 0);
+                self->unk_0x29C = 0;
+            }
+        }
+        if (lbl_8053E0F8 != self->unk_0x284) {
+            self->unk_0x284 = lbl_8053E0F8;
+            self->unk_0x244 = 300;
+            fn_801F0E34(self, 0x4001F, 0);
+        }
+        if (self->unk_0x280 > lbl_8053E1B4) {
+            self->unk_0x27C = -1;
+            if (self->unk_0x328 != NULL) {
+                becomeInvalidEmitter(self->unk_0x328);
+                self->unk_0x328 = NULL;
+            }
+            if (self->unk_0x32C != NULL) {
+                becomeInvalidEmitter(self->unk_0x32C);
+                self->unk_0x32C = NULL;
+            }
+            if (self->unk_0x330 != NULL) {
+                becomeInvalidEmitter(self->unk_0x330);
+                self->unk_0x330 = NULL;
+            }
+            self->unk_0x294 = lbl_8053E130;
+            self->unk_0x230 = 6;
+            return 1;
+        }
+    } else {
+        self->unk_0x284 = lbl_8053E140;
+    }
+    return 0;
 }
 
 void fn_8018E890(void) {

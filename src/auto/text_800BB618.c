@@ -217,37 +217,50 @@ typedef struct J3DVertexData {
     /* 0x58 */ s32 mVtxNrmType; /* GXCompType */
 } J3DVertexData; // size 0x5C
 
+typedef enum GXAttr {
+    GX_VA_PNMTXIDX = 0,
+    GX_VA_POS = 9,
+    GX_VA_NRM = 10,
+    GX_VA_CLR0 = 11,
+    GX_VA_CLR1 = 12,
+    GX_VA_TEX0 = 13,
+    GX_VA_TEX1 = 14,
+    GX_VA_TEX2 = 15,
+    GX_VA_TEX3 = 16,
+    GX_VA_TEX4 = 17,
+    GX_VA_TEX5 = 18,
+    GX_VA_TEX6 = 19,
+    GX_VA_TEX7 = 20,
+    GX_VA_NBT = 25,
+    GX_VA_NULL = 0xFF
+} GXAttr;
+
+typedef enum GXAttrType {
+    GX_NONE = 0,
+    GX_DIRECT = 1,
+    GX_INDEX8 = 2,
+    GX_INDEX16 = 3
+} GXAttrType;
+
+typedef enum GXCompType {
+    GX_U8 = 0,
+    GX_S8 = 1,
+    GX_U16 = 2,
+    GX_S16 = 3,
+    GX_F32 = 4
+} GXCompType;
+
 typedef struct GXVtxDescList {
-    /* 0x00 */ s32 attr;
-    /* 0x04 */ s32 type;
+    /* 0x00 */ GXAttr attr;
+    /* 0x04 */ GXAttrType type;
 } GXVtxDescList; // size 0x8
 
 typedef struct GXVtxAttrFmtList {
-    /* 0x00 */ s32 attr;
-    /* 0x04 */ s32 cnt;
-    /* 0x08 */ s32 type;
+    /* 0x00 */ GXAttr attr;
+    /* 0x04 */ s32 cnt; /* GXCompCnt */
+    /* 0x08 */ GXCompType type;
     /* 0x0C */ u8 frac;
 } GXVtxAttrFmtList; // size 0x10
-
-/* GXAttr */
-#define GX_VA_PNMTXIDX 0
-#define GX_VA_POS 9
-#define GX_VA_NRM 10
-#define GX_VA_CLR0 11
-#define GX_VA_CLR1 12
-#define GX_VA_TEX0 13
-#define GX_VA_TEX1 14
-#define GX_VA_TEX2 15
-#define GX_VA_TEX3 16
-#define GX_VA_TEX4 17
-#define GX_VA_TEX5 18
-#define GX_VA_TEX6 19
-#define GX_VA_TEX7 20
-#define GX_VA_NBT 25
-#define GX_VA_NULL 0xFF
-
-#define GX_NONE 0 /* GXAttrType */
-#define GX_F32 4  /* GXCompType */
 
 void fn_80071800(s32 attr, void* base_ptr, u8 stride); /* GDSetArray */
 void fn_80071A0C(s32 attr, u32 base, u8 stride);       /* GDSetArrayRaw */
@@ -1284,6 +1297,84 @@ extern "C" BOOL fn_800BCEE4(J3DShape* self, J3DShape* other) {
         }
     }
     return TRUE;
+}
+
+extern "C" void fn_800BCFD0(J3DShape* self) {
+    u8 stride[12];
+    void* array[12];
+    GXVtxAttrFmtList* vtxAttr = (GXVtxAttrFmtList*)self->mVertexData->mVtxAttrFmtList;
+
+    for (u32 i = 0; i < 12; i++) {
+        stride[i] = 0;
+        array[i] = 0;
+    }
+
+    for (; vtxAttr->attr != GX_VA_NULL; vtxAttr++) {
+        switch (vtxAttr->attr) {
+        case GX_VA_POS:
+            if (vtxAttr->type == GX_F32) {
+                stride[vtxAttr->attr - GX_VA_POS] = 12;
+            } else {
+                stride[vtxAttr->attr - GX_VA_POS] = 6;
+            }
+            array[vtxAttr->attr - GX_VA_POS] = self->mVertexData->mVtxPosArray;
+            self->mVertexData->mVtxPosFrac = vtxAttr->frac;
+            self->mVertexData->mVtxPosType = vtxAttr->type;
+            break;
+        case GX_VA_NRM:
+            if (vtxAttr->type == GX_F32) {
+                stride[vtxAttr->attr - GX_VA_POS] = 12;
+            } else {
+                stride[vtxAttr->attr - GX_VA_POS] = 6;
+            }
+            array[vtxAttr->attr - GX_VA_POS] = self->mVertexData->mVtxNrmArray;
+            self->mVertexData->mVtxNrmFrac = vtxAttr->frac;
+            self->mVertexData->mVtxNrmType = vtxAttr->type;
+            break;
+        case GX_VA_CLR0:
+        case GX_VA_CLR1:
+            stride[vtxAttr->attr - GX_VA_POS] = 4;
+            array[vtxAttr->attr - GX_VA_POS] =
+                J3DVertexData_getVtxColorArray(self->mVertexData, vtxAttr->attr - GX_VA_CLR0);
+            break;
+        case GX_VA_TEX0:
+        case GX_VA_TEX1:
+        case GX_VA_TEX2:
+        case GX_VA_TEX3:
+        case GX_VA_TEX4:
+        case GX_VA_TEX5:
+        case GX_VA_TEX6:
+        case GX_VA_TEX7:
+            if (vtxAttr->type == GX_F32) {
+                stride[vtxAttr->attr - GX_VA_POS] = 8;
+            } else {
+                stride[vtxAttr->attr - GX_VA_POS] = 4;
+            }
+            array[vtxAttr->attr - GX_VA_POS] =
+                J3DVertexData_getVtxTexCoordArray(self->mVertexData, vtxAttr->attr - GX_VA_TEX0);
+            break;
+        }
+    }
+
+    GXVtxDescList* vtxDesc = (GXVtxDescList*)self->mVtxDesc;
+    self->mHasPNMTXIdx = FALSE;
+    for (; vtxDesc->attr != GX_VA_NULL; vtxDesc++) {
+        if (vtxDesc->attr == GX_VA_NBT && vtxDesc->type != GX_NONE) {
+            self->mHasNBT = TRUE;
+            stride[GX_VA_NRM - GX_VA_POS] *= 3;
+            array[GX_VA_NRM - GX_VA_POS] = self->mVertexData->mVtxNBTArray;
+        } else if (vtxDesc->attr == GX_VA_PNMTXIDX && vtxDesc->type != GX_NONE) {
+            self->mHasPNMTXIdx = TRUE;
+        }
+    }
+
+    for (u32 i = 0; i < 12; i++) {
+        if (array[i] != 0) {
+            fn_80071800(i + GX_VA_POS, array[i], stride[i]);
+        } else {
+            fn_80071A0C(i + GX_VA_POS, 0, stride[i]);
+        }
+    }
 }
 
 extern "C" void fn_800BD2CC(J3DShape* self) {

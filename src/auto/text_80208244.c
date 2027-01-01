@@ -77,25 +77,65 @@ static inline UnkActor_80208244* getActor(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
-/* average position of the remaining children */
-static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
-    f32 x = lbl_8053F8E0;
-    f32 y = x;
-    s32 count = 0;
+static inline UnkActor_80208244* findActor(s32 id) {
+    if (id < 0) {
+        return NULL;
+    }
+    return getActor(id);
+}
+
+/* makes the remaining children move */
+static inline void moveChildren(UnkActor_80208244* self, s32 direction, u8 steps) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
         if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-            s32 id = self->mChildren[i].mId;
+            UnkActor_80208244* child = getActor(self->mChildren[i].mId);
 
-            if (id >= 0) {
-                UnkActor_80208244* child = getActor(id);
+            if (child != NULL) {
+                fn_80209D20(child, direction, steps);
+            }
+        }
+    }
+}
 
-                if (child != NULL) {
-                    x += child->mPos.x;
-                    y += child->mPos.y;
-                    count++;
-                }
+/* sends the remaining children to their places in a new row */
+static inline void placeChildren(UnkActor_80208244* self) {
+    Vec2f pos;
+    Vec2f step;
+    s32 i;
+
+    fn_80208520(self, &pos, &step);
+    for (i = 0; i < 4; i++) {
+        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
+            UnkActor_80208244* child = getActor(self->mChildren[i].mId);
+
+            if (child != NULL) {
+                fn_80209CF4(child, &pos);
+            }
+        }
+        pos.x += step.x;
+        pos.y += step.y;
+    }
+}
+
+/* average position of the remaining children */
+static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
+    f32 y;
+    f32 x;
+    s32 count = 0;
+    s32 i;
+
+    x = lbl_8053F8E0;
+    y = x;
+    for (i = 0; i < 4; i++) {
+        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
+            UnkActor_80208244* child = findActor(self->mChildren[i].mId);
+
+            if (child != NULL) {
+                x += child->mPos.x;
+                y += child->mPos.y;
+                count++;
             }
         }
     }
@@ -126,4 +166,55 @@ static inline s32 chooseDirection(UnkActor_80208244* self) {
         useShortAxis = TRUE;
     }
     return fn_801D0020(self, &center, player, useShortAxis);
+}
+
+void fn_80208244(UnkActor_80208244* self, s32 state) {
+    s32 i;
+    s32 direction;
+    u8 steps;
+    Vec2f pos;
+    Vec2f step;
+
+    switch (state) {
+    case 1:
+        break;
+    case 2:
+        self->unk_0x250 = fn_801CD664(121) + 60;
+        break;
+    case 3:
+        direction = chooseDirection(self);
+        steps = fn_801CD664(3) + 1;
+        self->unk_0x34A += steps;
+        for (i = 0; i < 4; i++) {
+            if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
+                UnkActor_80208244* child = getActor(self->mChildren[i].mId);
+
+                if (child != NULL) {
+                    fn_80209D20(child, direction, steps);
+                }
+            }
+        }
+        break;
+    case 4:
+        fn_80208520(self, &pos, &step);
+        for (i = 0; i < 4; i++) {
+            if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
+                UnkActor_80208244* child = getActor(self->mChildren[i].mId);
+
+                if (child != NULL) {
+                    fn_80209CF4(child, &pos);
+                }
+            }
+            pos.x += step.x;
+            pos.y += step.y;
+        }
+        self->unk_0x230 |= 0x2000;
+        break;
+    case 5:
+    case 6:
+    case 7:
+        break;
+    }
+    self->unk_0x24C = 0;
+    self->unk_0x248 = state;
 }

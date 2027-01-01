@@ -53,6 +53,14 @@ void fn_80432638(void* self);
 void fn_80432750(void* self, bool arg1, f32 x, f32 y, f32 width, f32 height);
 }
 
+static inline u32 getFadeTimer(s32 player) {
+    return lbl_8053ACF0[player];
+}
+
+static inline u8 getUnk210(UnkStruct_802FF0EC* self, s32 player) {
+    return self->unk_0x0210[player];
+}
+
 /* draws every player's screen; returns whether fn_80432750 was called */
 static inline bool drawPlayerScreens(UnkStruct_802FF0EC* self) {
     bool drawn = false;

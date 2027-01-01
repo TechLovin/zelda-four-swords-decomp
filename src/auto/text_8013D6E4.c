@@ -92,3 +92,29 @@ static inline void initMtxPair(UnkMtxPair* pair) {
     fn_80046898(pair->mViewMtx.m);
     fn_80046898(pair->mProjMtx.m);
 }
+
+void fn_8013D6E4(UnkStruct_8013D6E4* self) {
+    if (!fn_80134CC8(lbl_8053AAF8)) {
+        UnkCamera* camera = lbl_8053AB10->unk_0x24;
+        UnkMtxPair cameraMtx;
+        UnkMtxPair mtx;
+        UnkMtxPair unused;
+
+        cameraMtx.mViewMtx = camera->unk_0xE4.mViewMtx;
+        cameraMtx.mProjMtx = camera->unk_0xE4.mProjMtx;
+        initMtxPair(&mtx);
+        fn_8013B438(lbl_8053AB10);
+        fn_800EBF88(self->unk_0x0C, &cameraMtx, 0);
+        fn_800EBF88(self->unk_0x0C, &cameraMtx, 3);
+        fn_800929D4(lbl_8053AB10->unk_0x34, 0, 0, lbl_8053AB10->unk_0x34->mTexInfo->format, 0, 0);
+        fn_8013B490(lbl_8053AB10);
+        initMtxPair(&unused);
+        fn_800468C4(lbl_8053AB10->unk_0x10->unk_0x80, mtx.mViewMtx.m);
+        fn_80046DFC(mtx.mProjMtx.m, lbl_8053CE00, getEfbHeight(lbl_8053A980), lbl_8053CE00, getFbWidth(lbl_8053A980),
+                    lbl_8053CE10, lbl_8053CE10, lbl_8053CE10, lbl_8053CE10);
+        fn_800EBF88(self->unk_0x0C, &mtx, 5);
+        fn_8013B438(lbl_8053AB10);
+        fn_8005F50C(0);
+        fn_800EBF88(self->unk_0x0C, &cameraMtx, 1);
+    }
+}

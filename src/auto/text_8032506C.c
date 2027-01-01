@@ -53,8 +53,7 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
 }
 
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
-    *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x + *(const __vec2x32float__*)&other->x;
-    self->z += other->z;
+    self->z = other->x;
 }
 
 static inline void UnkActor_move(UnkActor* self, f32 x, f32 y, f32 z) {
@@ -79,6 +78,111 @@ static inline void UnkActor_bounce(UnkActor* self) {
             self->mGravity = -self->mGravity;
         } else {
             self->mVelocity.x = -self->mVelocity.x;
+        }
+    }
+}
+
+void fn_8032506C(UnkActor* self) {
+    Vec3f normal;
+    s32 layer = self->mLayer;
+
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 0) {
+        Vec3f_add(&self->mPos, &self->mVelocity);
+        if (fn_801F2618(self, &normal, 0) == TRUE) {
+            if (lbl_80541BC8 != normal.x) {
+                if (self->unk_0x275) {
+                    self->mVelocity.x = self->mVelocity.x * lbl_80541BD8;
+                    self->mVelocity.y = -self->mVelocity.x;
+                    self->unk_0x275 = 0;
+                } else {
+                    self->mVelocity.x = -self->mVelocity.x;
+                }
+            } else {
+                if (self->unk_0x275) {
+                    self->mVelocity.y = self->mVelocity.y * lbl_80541BD8;
+                    self->mVelocity.x = self->mVelocity.y;
+                    self->unk_0x275 = 0;
+                } else {
+                    self->mVelocity.y = -self->mVelocity.y;
+                }
+            }
+        }
+    } else if (self->unk_0x276 == 1) {
+        if (self->unk_0x260 == 1) {
+            UnkActor_move(self, self->mVelocity.x, lbl_80541BC8, lbl_80541BC8);
+            if (fn_801F2618(self, NULL, 0)) {
+                UnkActor_bounce(self);
+                self->mVelocity.y = lbl_80541BC8;
+                self->unk_0x276 = 0;
+            }
+            if (self->unk_0x276 == 1) {
+                self->mVelocity.y += self->mGravity;
+                UnkActor_move(self, lbl_80541BC8, self->mVelocity.y, lbl_80541BC8);
+                if (fn_801F2618(self, NULL, 0)) {
+                    self->mVelocity.y = lbl_80541BC8;
+                    self->unk_0x277 = 0;
+                } else if (self->unk_0x24C <= 0 && self->unk_0x277 == 0) {
+                    if (self->mVelocity.x < lbl_80541BC8) {
+                        if (self->mGravity > lbl_80541BC8) {
+                            self->mVelocity.x = -self->mVelocity.x;
+                        }
+                        self->mVelocity.y = lbl_80541BE0;
+                        if (self->unk_0x270 == 1) {
+                            self->mGravity = lbl_80541BE4;
+                        } else {
+                            self->mGravity = lbl_80541BE8;
+                        }
+                    } else {
+                        if (self->mGravity < lbl_80541BC8) {
+                            self->mVelocity.x = -self->mVelocity.x;
+                        }
+                        self->mVelocity.y = lbl_80541BC8;
+                        if (self->unk_0x270 == 1) {
+                            self->mGravity = lbl_80541BEC;
+                        } else {
+                            self->mGravity = lbl_80541BF0;
+                        }
+                    }
+                    self->unk_0x276 = 0;
+                }
+            }
+        }
+    } else if (self->unk_0x260 == 1) {
+        UnkActor_move(self, lbl_80541BC8, self->mVelocity.x, lbl_80541BC8);
+        if (fn_801F2618(self, NULL, 0)) {
+            UnkActor_bounce(self);
+            self->mVelocity.y = lbl_80541BC8;
+            self->unk_0x276 = 1;
+        }
+        if (self->unk_0x276 == 0) {
+            self->mVelocity.y += self->mGravity;
+            UnkActor_move(self, self->mVelocity.y, lbl_80541BC8, lbl_80541BC8);
+            if (fn_801F2618(self, NULL, 0)) {
+                self->mVelocity.y = lbl_80541BC8;
+            } else {
+                if (self->mVelocity.x < lbl_80541BC8) {
+                    if (self->mGravity > lbl_80541BC8) {
+                        self->mVelocity.x = -self->mVelocity.x;
+                    }
+                    self->mVelocity.y = lbl_80541BC8;
+                    if (self->unk_0x270 == 1) {
+                        self->mGravity = lbl_80541BE4;
+                    } else {
+                        self->mGravity = lbl_80541BE8;
+                    }
+                } else {
+                    if (self->mGravity < lbl_80541BC8) {
+                        self->mVelocity.x = -self->mVelocity.x;
+                    }
+                    self->mVelocity.y = lbl_80541BC8;
+                    if (self->unk_0x270 == 1) {
+                        self->mGravity = lbl_80541BEC;
+                    } else {
+                        self->mGravity = lbl_80541BF0;
+                    }
+                }
+                self->unk_0x276 = 1;
+            }
         }
     }
 }

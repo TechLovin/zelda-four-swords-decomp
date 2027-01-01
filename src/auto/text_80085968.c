@@ -2168,8 +2168,7 @@ void fn_80088684(JUTConsole* self, const char* format, ...) {
 extern "C" void fn_80088710(JUTConsole* self, const char* string) {
     if (self->mOutput & 1) {
         const u8* src = (const u8*)string;
-        s32 lineStart = (self->mColumns + 2) * self->mCurrentLine + 1;
-        u8* dst = &self->mBuffer[lineStart + self->mCurrentColumn];
+        u8* dst = &self->mBuffer[(self->mColumns + 2) * self->mCurrentLine + 1] + self->mCurrentColumn;
 
         while (*src != 0) {
             if (self->unk_0x6A && self->mFirstLine == nextIndex(self, self->mCurrentLine)) {
@@ -3241,22 +3240,20 @@ extern "C" u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) 
     }
     return FALSE;
 }
-#pragma cplusplus reset
-void fn_8008B214(JUTException* self, OSContext* context) {
-    u8 found;
-    int i;
 
-    if (lbl_8053A914 == NULL) {
+/* JUTException::showGPRMap */
+extern "C" void fn_8008B214(JUTException* self, OSContext* context) {
+    if (lbl_8053A914 == 0) {
         return;
     }
 
-    found = FALSE;
+    bool found = false;
     fn_80088710(lbl_8053A914, "-------------------------------- GPRMAP\n");
-    for (i = 0; i < 31; i++) {
+    for (int i = 0; i < 31; i++) {
         u32 address = context->gpr[i];
 
         if (address >= 0x80000000 && address <= 0x82FFFFFF) {
-            found = TRUE;
+            found = true;
             fn_80088684(lbl_8053A914, "R%02d: %08XH", i, address);
             if (!fn_8008AFBC(self, address, TRUE)) {
                 fn_80088710(lbl_8053A914, "  no information\n");
@@ -3269,6 +3266,7 @@ void fn_8008B214(JUTException* self, OSContext* context) {
         fn_80088710(lbl_8053A914, "  no register which seem to address.\n");
     }
 }
+#pragma cplusplus reset
 
 /* JUTException::waitTime */
 void fn_8008C308(s32 timeout) {

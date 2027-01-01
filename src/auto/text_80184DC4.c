@@ -66,11 +66,12 @@ extern const f32 lbl_8053DF40; // 1.0f
 void fn_801F06F0(UnkActor_80184DC4* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)src;
-    f32 z = src->z;
+    const PairedVec3f* from = (const PairedVec3f*)src;
+    PairedVec3f* to = (PairedVec3f*)dst;
+    f32 z = from->z;
 
-    *(__vec2x32float__*)dst = xy;
-    dst->z = z;
+    to->xy = from->xy;
+    to->z = z;
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {

@@ -76,6 +76,13 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
     self->z += other->z;
 }
 
+static inline s32 getActorCount(void) {
+    UnkActorManager* manager = fn_801F856C();
+    s32 count = manager->mCount;
+
+    return count;
+}
+
 static inline UnkActor* getActor(s32 index) {
     UnkActorManager* manager = fn_801F856C();
 
@@ -85,8 +92,8 @@ static inline UnkActor* getActor(s32 index) {
 void fn_803645B4(UnkWalker* self) {
     Vec3f pos;
     UnkActor* actor;
-    s32 count;
     s32 i;
+    s32 count;
     u16 angle;
 
     if (self->mTimer != 0 && self->mIsWalking == 0) {
@@ -103,9 +110,9 @@ void fn_803645B4(UnkWalker* self) {
 
         count = fn_801F856C()->mCount;
         for (i = 0; i < count; i++) {
-            actor = fn_801F856C()->mActors[i];
-            if (actor != NULL && actor->mName == 'RUPY') {
-                Vec3f_copy(&pos, &actor->mPos);
+            UnkActor* rupee = getActor(i);
+            if (rupee != NULL && rupee->mName == 'RUPY') {
+                Vec3f_copy(&pos, &rupee->mPos);
                 pos.y += lbl_80542BBC;
                 if (lbl_80542B0C == pos.z && fn_80047204(&self->mPos, &pos) < lbl_80542B58 &&
                     fn_80047204(&self->mPos, &pos) > lbl_80542BC0) {

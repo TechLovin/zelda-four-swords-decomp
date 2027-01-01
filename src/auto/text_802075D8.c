@@ -136,30 +136,6 @@ s32 fn_8023DE58(s32 player); /* the player's layer */
 const Vec3f* fn_8023E724(s32 player); /* the player's position */
 }
 
-static inline UnkTarget_802075D8* getActor(s32 id) {
-    return fn_801F666C(fn_801F856C(), id);
-}
-
-static inline BOOL isLayerOfPlayer(s32 layer, s32 player) {
-    return layer == fn_8023DE58(player);
-}
-
-static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
-    return layer == fn_8023DE58(player);
-}
-
-static inline void UnkTarget_setVelocity(UnkTarget_802075D8* self, const Vec3f& velocity) {
-    Vec3f_copy(&self->mVelocity, &velocity);
-}
-
-/* Keeps the vertical velocity */
-static inline void UnkTarget_setVelocityXY(UnkTarget_802075D8* self, f32 x, f32 y) {
-    Vec3f velocity;
-
-    Vec3f_set(&velocity, x, y, self->mVelocity.z);
-    Vec3f_copy(&self->mVelocity, &velocity);
-}
-
 #pragma cplusplus reset
 
 #pragma cplusplus on

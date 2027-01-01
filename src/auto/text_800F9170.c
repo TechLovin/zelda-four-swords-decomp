@@ -63,12 +63,14 @@ extern const f32 lbl_8053C014;     /* 32.0f */
 extern const f32 lbl_8053C01C;     /* 40.0f */
 extern const f32 lbl_8053C020;     /* 25.0f */
 
+extern "C" {
 f32 fn_80047090(const Vec3f* v); /* PSVECMag */
 void fn_801F0E34(UnkActor_800F953C* actor, u32 soundId, s32 arg2);
 u8 fn_801F305C(UnkActor_800F953C* self);
 s32 fn_801F3D94(UnkActor_800F953C* self, s32 arg1);
 UnkActor_800F953C* fn_801F666C(void* manager, s32 id);
 void* fn_801F856C(void); /* actor manager */
+}
 
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;

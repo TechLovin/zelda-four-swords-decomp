@@ -1729,7 +1729,7 @@ typedef union PPCWGPipe {
     f32 f32;
 } PPCWGPipe;
 
-#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
 static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
     GXWGFifo.f32 = x;
@@ -2372,6 +2372,68 @@ extern "C" void fn_800B332C(J2DPictureEx* self, f32 x, f32 y, f32 width, f32 hei
         if (texture != NULL) {
             self->drawOut(TBox2(x, y, x + width, y + height),
                           TBox2(s, t, s + texture->getWidth(), t + texture->getHeight()));
+        }
+    }
+}
+
+extern "C" void fn_800B3494(J2DPictureEx* self, const TBox2& box, const TBox2& texBox) {
+    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0 && self->mVisible) {
+        fn_800AF174(self->mMaterial);
+        fn_8005AD7C();
+        fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
+        fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
+        fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
+        if (self->mMaterial->mVisible) {
+            self->mColorAlpha = self->mAlpha;
+
+            JUTColor color[4];
+            getCornerColors(self, color);
+            if (self->mMaterial->getMaterialAlphaCalc() == 1) {
+                color[0].a = self->mColorAlpha * color[0].a / 0xFF;
+                color[1].a = self->mColorAlpha * color[1].a / 0xFF;
+                color[2].a = self->mColorAlpha * color[2].a / 0xFF;
+                color[3].a = self->mColorAlpha * color[3].a / 0xFF;
+            }
+
+            f32 width = texBox.getWidth();
+            f32 height = texBox.getHeight();
+            f32 s0 = (box.i.x - texBox.i.x) / width;
+            f32 s1 = 1.0f + (box.f.x - texBox.f.x) / width;
+            f32 t0 = (box.i.y - texBox.i.y) / height;
+            f32 t1 = 1.0f + (box.f.y - texBox.f.y) / height;
+            f32 z = 0.0f;
+
+            fn_8005ADB4(0, 13, 1, 4, 0);  /* GX_VA_TEX0, GX_TEX_ST, GX_F32 */
+            fn_8005ADB4(0, 9, 1, 4, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+            fn_8005C24C(0x80, 0, 4);      /* GX_QUADS */
+            GXPosition3f32(box.i.x, box.i.y, z);
+            GXColor1u32(color[0].toUInt32());
+            GXTexCoord2f32(s0, t0);
+            GXPosition3f32(box.f.x, box.i.y, z);
+            GXColor1u32(color[1].toUInt32());
+            GXTexCoord2f32(s1, t0);
+            GXPosition3f32(box.f.x, box.f.y, z);
+            GXColor1u32(color[3].toUInt32());
+            GXTexCoord2f32(s1, t1);
+            GXPosition3f32(box.i.x, box.f.y, z);
+            GXColor1u32(color[2].toUInt32());
+            GXTexCoord2f32(s0, t1);
+            fn_8005ADB4(0, 9, 1, 3, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+            fn_8005ADB4(0, 13, 1, 2, 15); /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
+
+            fn_8005B93C(0);
+            fn_8005F11C(1);
+            fn_8005E9E0(0, 4);             /* GX_TEVSTAGE0, GX_PASSCLR */
+            fn_8005EF80(0, 0xFF, 0xFF, 4); /* GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0 */
+            for (int i = 0; i < 4; i++) {
+                fn_8005EE30(i, 0, 1, 2, 3);
+            }
+            fn_8005E8B8(0);
+            for (int i = 0; i < 16; i++) {
+                fn_8005E8DC(i);
+            }
+            fn_8005D404(4, 0, 0, 1, 0, 0, 2); /* GX_COLOR0A0, GX_SRC_REG, GX_SRC_VTX, GX_DF_NONE, GX_AF_NONE */
+            fn_8005A464(13, 0);               /* GX_VA_TEX0, GX_NONE */
         }
     }
 }

@@ -956,6 +956,127 @@ public:
 }; // size 0x6C
 #pragma cplusplus reset
 
+typedef struct J3DGXColorS10 {
+    /* 0x0 */ s16 r;
+    /* 0x2 */ s16 g;
+    /* 0x4 */ s16 b;
+    /* 0x6 */ s16 a;
+} J3DGXColorS10; // size 0x8
+
+typedef struct J3DTevSwapModeTable {
+    /* 0x0 */ u8 mIdx;
+} J3DTevSwapModeTable; // size 0x1
+
+void fn_800BE2FC(u8* self);                        /* J3DTevSwapModeTable::J3DTevSwapModeTable */
+void fn_800BE308(void);                            /* J3DGXColorS10's default constructor */
+J3DIndTevStage* fn_800BE30C(J3DIndTevStage* self); /* J3DIndTevStage::J3DIndTevStage */
+J3DTevStage* fn_800BE3F0(J3DTevStage* self);       /* J3DTevStage::J3DTevStage */
+J3DTevOrder* fn_800BE630(J3DTevOrder* self);       /* J3DTevOrder::J3DTevOrder */
+void fn_800D3898(void* self);                      /* J3DTevBlock1::initialize */
+void fn_800D38C0(void* self);                      /* J3DTevBlock2::initialize */
+void fn_800D39E0(void* self);                      /* J3DTevBlock4::initialize */
+void fn_800D3B40(void* self);                      /* J3DTevBlock16::initialize */
+
+#pragma cplusplus on
+class J3DTevBlock1Obj : public J3DTevBlock {
+public:
+    J3DTevBlock1Obj() {
+        fn_80066FFC(mTevOrder, (void*)fn_800BE630, 0, sizeof(J3DTevOrder), 1);
+        fn_80066FFC(mTevStage, (void*)fn_800BE3F0, 0, sizeof(J3DTevStage), 1);
+        fn_80066FFC(mIndTevStage, (void*)fn_800BE30C, 0, sizeof(J3DIndTevStage), 1);
+        fn_800D3898(this);
+    }
+    /* 0x08 */ virtual void reset(J3DTevBlock* block);
+
+    /* 0x04 */ u32 mTexNoOffset;
+    /* 0x08 */ u16 mTexNo[1];
+    /* 0x0A */ J3DTevOrder mTevOrder[1];
+    /* 0x0E */ J3DTevStage mTevStage[1];
+    /* 0x18 */ J3DIndTevStage mIndTevStage[1];
+}; // size 0x1C
+
+class J3DTevBlock2Obj : public J3DTevBlock {
+public:
+    J3DTevBlock2Obj() {
+        fn_80066FFC(mTevOrder, (void*)fn_800BE630, 0, sizeof(J3DTevOrder), 2);
+        fn_80066FFC(mTevColor, (void*)fn_800BE308, 0, sizeof(J3DGXColorS10), 4);
+        fn_80066FFC(mTevStage, (void*)fn_800BE3F0, 0, sizeof(J3DTevStage), 2);
+        fn_80066FFC(mTevKColor, (void*)fn_800BDD1C, 0, sizeof(GXColor), 4);
+        fn_80066FFC(mTevSwapModeTable, (void*)fn_800BE2FC, 0, sizeof(J3DTevSwapModeTable), 4);
+        fn_80066FFC(mIndTevStage, (void*)fn_800BE30C, 0, sizeof(J3DIndTevStage), 2);
+        fn_800D38C0(this);
+    }
+    /* 0x08 */ virtual void reset(J3DTevBlock* block);
+
+    /* 0x04 */ u32 mTexNoOffset;
+    /* 0x08 */ u16 mTexNo[2];
+    /* 0x0C */ J3DTevOrder mTevOrder[2];
+    /* 0x14 */ J3DGXColorS10 mTevColor[4];
+    /* 0x34 */ u8 mTevStageNum;
+    /* 0x35 */ J3DTevStage mTevStage[2];
+    /* 0x45 */ GXColor mTevKColor[4];
+    /* 0x55 */ u8 mTevKColorSel[2];
+    /* 0x57 */ u8 mTevKAlphaSel[2];
+    /* 0x59 */ J3DTevSwapModeTable mTevSwapModeTable[4];
+    /* 0x60 */ J3DIndTevStage mIndTevStage[2];
+    /* 0x68 */ u32 mTevRegOffset;
+}; // size 0x6C
+
+class J3DTevBlock4Obj : public J3DTevBlock {
+public:
+    J3DTevBlock4Obj() {
+        fn_80066FFC(mTevOrder, (void*)fn_800BE630, 0, sizeof(J3DTevOrder), 4);
+        fn_80066FFC(mTevStage, (void*)fn_800BE3F0, 0, sizeof(J3DTevStage), 4);
+        fn_80066FFC(mTevColor, (void*)fn_800BE308, 0, sizeof(J3DGXColorS10), 4);
+        fn_80066FFC(mTevKColor, (void*)fn_800BDD1C, 0, sizeof(GXColor), 4);
+        fn_80066FFC(mTevSwapModeTable, (void*)fn_800BE2FC, 0, sizeof(J3DTevSwapModeTable), 4);
+        fn_80066FFC(mIndTevStage, (void*)fn_800BE30C, 0, sizeof(J3DIndTevStage), 4);
+        fn_800D39E0(this);
+    }
+    /* 0x08 */ virtual void reset(J3DTevBlock* block);
+
+    /* 0x04 */ u32 mTexNoOffset;
+    /* 0x08 */ u16 mTexNo[4];
+    /* 0x10 */ J3DTevOrder mTevOrder[4];
+    /* 0x20 */ u8 mTevStageNum;
+    /* 0x21 */ J3DTevStage mTevStage[4];
+    /* 0x42 */ J3DGXColorS10 mTevColor[4];
+    /* 0x62 */ GXColor mTevKColor[4];
+    /* 0x72 */ u8 mTevKColorSel[4];
+    /* 0x76 */ u8 mTevKAlphaSel[4];
+    /* 0x7A */ J3DTevSwapModeTable mTevSwapModeTable[4];
+    /* 0x80 */ J3DIndTevStage mIndTevStage[4];
+    /* 0x90 */ u32 mTevRegOffset;
+}; // size 0x94
+
+class J3DTevBlock16Obj : public J3DTevBlock {
+public:
+    J3DTevBlock16Obj() {
+        fn_80066FFC(mTevOrder, (void*)fn_800BE630, 0, sizeof(J3DTevOrder), 16);
+        fn_80066FFC(mTevStage, (void*)fn_800BE3F0, 0, sizeof(J3DTevStage), 16);
+        fn_80066FFC(mTevColor, (void*)fn_800BE308, 0, sizeof(J3DGXColorS10), 4);
+        fn_80066FFC(mTevKColor, (void*)fn_800BDD1C, 0, sizeof(GXColor), 4);
+        fn_80066FFC(mTevSwapModeTable, (void*)fn_800BE2FC, 0, sizeof(J3DTevSwapModeTable), 4);
+        fn_80066FFC(mIndTevStage, (void*)fn_800BE30C, 0, sizeof(J3DIndTevStage), 16);
+        fn_800D3B40(this);
+    }
+    /* 0x08 */ virtual void reset(J3DTevBlock* block);
+
+    /* 0x004 */ u32 mTexNoOffset;
+    /* 0x008 */ u16 mTexNo[8];
+    /* 0x018 */ J3DTevOrder mTevOrder[16];
+    /* 0x058 */ u8 mTevStageNum;
+    /* 0x059 */ J3DTevStage mTevStage[16];
+    /* 0x0DA */ J3DGXColorS10 mTevColor[4];
+    /* 0x0FA */ GXColor mTevKColor[4];
+    /* 0x10A */ u8 mTevKColorSel[16];
+    /* 0x11A */ u8 mTevKAlphaSel[16];
+    /* 0x12A */ J3DTevSwapModeTable mTevSwapModeTable[4];
+    /* 0x130 */ J3DIndTevStage mIndTevStage[16];
+    /* 0x170 */ u32 mTevRegOffset;
+}; // size 0x174
+#pragma cplusplus reset
+
 /* J3DDrawBuffer and the packets it sorts */
 #pragma cplusplus on
 class J3DDrawBuffer;

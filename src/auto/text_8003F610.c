@@ -2688,6 +2688,73 @@ void OSSetArenaLo(s32 newLo) {
     __OSArenaLo_80539C08 = newLo;
 }
 
+extern u8 DSPInitCode_80495800[128];
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+void __OSInitAudioSystem(void) {
+    u16 reg;
+    u32 start;
+
+    memcpy((u8*)OSGetArenaHi() - 128, (void*)0x81000000, 128);
+    memcpy((void*)0x81000000, DSPInitCode_80495800, 128);
+    DCFlushRange((void*)0x81000000, 128);
+
+    __DSPRegs[9] = 0x43;
+    __DSPRegs[5] = 0x8AC;
+    __DSPRegs[5] |= 1;
+    while (__DSPRegs[5] & 1) {
+    }
+
+    __DSPRegs[0] = 0;
+    while (((__DSPRegs[2] << 16) | __DSPRegs[3]) & 0x80000000) {
+    }
+
+    *(volatile u32*)&__DSPRegs[16] = 0x1000000;
+    *(volatile u32*)&__DSPRegs[18] = 0;
+    *(volatile u32*)&__DSPRegs[20] = 32;
+
+    reg = __DSPRegs[5];
+    while (!(reg & 0x20)) {
+        reg = __DSPRegs[5];
+    }
+    __DSPRegs[5] = reg;
+
+    start = OSGetTick();
+    while ((s32)(OSGetTick() - start) < 2194) {
+    }
+
+    *(volatile u32*)&__DSPRegs[16] = 0x1000000;
+    *(volatile u32*)&__DSPRegs[18] = 0;
+    *(volatile u32*)&__DSPRegs[20] = 32;
+
+    reg = __DSPRegs[5];
+    while (!(reg & 0x20)) {
+        reg = __DSPRegs[5];
+    }
+    __DSPRegs[5] = reg;
+
+    __DSPRegs[5] &= ~0x800;
+    while (__DSPRegs[5] & 0x400) {
+    }
+    __DSPRegs[5] &= ~4;
+
+    reg = __DSPRegs[2];
+    while (!(reg & 0x8000)) {
+        reg = __DSPRegs[2];
+    }
+    (void)__DSPRegs[3];
+
+    __DSPRegs[5] |= 4;
+    __DSPRegs[5] = 0x8AC;
+    __DSPRegs[5] |= 1;
+    while (__DSPRegs[5] & 1) {
+    }
+
+    memcpy((void*)0x81000000, (u8*)OSGetArenaHi() - 128, 128);
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+
 extern s32 OSGetTick(void);
 void __OSStopAudioSystem(void) {
     u16 reg;
@@ -5843,6 +5910,55 @@ VITiming* fn_8004BAD8(VITVMode mode) {
     return NULL;
 }
 
+#pragma dont_inline on
+void fn_8004BB78(VITVMode mode) {
+    VITiming* tm;
+    u32 nonInter;
+    u32 tv;
+    volatile u32 a;
+
+    nonInter = mode & 2;
+    tv = (u32)mode >> 2;
+
+    *(u32*)OSPhysicalToCached(0xCC) = tv;
+
+    tm = fn_8004BAD8(mode);
+
+    // reset the video interface and wait
+    __VIRegs[1] = 2;
+    for (a = 0; a < 1000; a += 8) {
+    }
+    __VIRegs[1] = 0;
+
+    __VIRegs[3] = tm->hlw;
+    __VIRegs[2] = tm->hce | (tm->hcs << 8);
+    __VIRegs[5] = tm->hsy | (tm->hbe640 << 7);
+    __VIRegs[4] = tm->hbs640 << 1;
+    __VIRegs[0] = tm->equ;
+    __VIRegs[7] = tm->prbOdd + tm->acv * 2 - 2;
+    __VIRegs[6] = tm->psbOdd + 2;
+    __VIRegs[9] = tm->prbEven + tm->acv * 2 - 2;
+    __VIRegs[8] = tm->psbEven + 2;
+    __VIRegs[11] = tm->bs1 | (tm->be1 << 5);
+    __VIRegs[10] = tm->bs3 | (tm->be3 << 5);
+    __VIRegs[13] = tm->bs2 | (tm->be2 << 5);
+    __VIRegs[12] = tm->bs4 | (tm->be4 << 5);
+    __VIRegs[36] = 0x2828;
+    __VIRegs[27] = 1;
+    __VIRegs[26] = 0x1001;
+    __VIRegs[25] = tm->hlw + 1;
+    __VIRegs[24] = (tm->nhlines / 2 + 1) | 0x1000;
+
+    if (mode != VI_TVMODE_NTSC_PROG && mode != VI_TVMODE_NTSC_3D && mode != VI_TVMODE_GCA_PROG) {
+        __VIRegs[1] = (nonInter << 2) | 1 | (tv << 8);
+        __VIRegs[VI_CLOCK_SEL] = 0;
+    } else {
+        __VIRegs[1] = (tv << 8) | 5;
+        __VIRegs[VI_CLOCK_SEL] = 1;
+    }
+}
+#pragma dont_inline reset
+
 static inline s32 cntlzd(u64 bit) {
     u32 hi = (u32)(bit >> 32);
     u32 lo = (u32)(bit & 0xFFFFFFFF);
@@ -6795,8 +6911,10 @@ void fn_8004FAF0(s16 interrupt, OSContext* context) {
     OSSetCurrentContext(context);
 }
 
+#pragma dont_inline reset
+
+// __AI_SRC_INIT
 #pragma use_lmw_stmw on
-#pragma peephole off
 void fn_8004FBF4(void) {
     s64 rising_32khz = 0;
     s64 rising_48khz = 0;
@@ -6842,7 +6960,6 @@ void fn_8004FBF4(void) {
     while (rising_48khz + temp > OSGetTime()) {
     }
 }
-#pragma peephole reset
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
@@ -13451,6 +13568,77 @@ s32 fn_80064F88(u32 address, u32 length, s32 accessType) {
     }
     return error;
 }
+
+#pragma use_lmw_stmw on
+void fn_800656EC(u32 data, u32 start, u32* length) {
+    u8 buffer[32] __attribute__((aligned(32)));
+    u32 end = start;
+    u16 interruptStatus;
+    u32 alignedStart;
+    u32 size;
+    u32 readBlock;
+    u32 offset;
+    u32 i;
+    u32 alignedEnd;
+
+    if (start < 0x4000 || start + *length > 0x08000000) {
+        return;
+    }
+
+    alignedStart = start & ~0x1F;
+    size = *length + (start & 0x1F);
+    size = (size + 0x1F) & ~0x1F;
+
+    for (i = 0; i < size; i += 0x20) {
+        __dcbf((void*)i, data);
+    }
+
+    while (fn_8004FE1C() != 0) {
+    }
+
+    interruptStatus = fn_80050114();
+    readBlock = 0x08000000;
+
+    // Keep the ARAM bytes that share the first block with the data
+    offset = start & 0x1F;
+    if (offset != 0) {
+        readBlock = alignedStart;
+        __dcbi(buffer, 0);
+        fn_800500F4();
+        fn_8004FE58(1, (u32)buffer, alignedStart, sizeof(buffer));
+        while (fn_80050114() == 0) {
+        }
+        fn_80003488((void*)data, buffer, offset);
+        __dcbf((void*)data, 0);
+    }
+
+    // Same for the last block
+    end += *length;
+    offset = end & 0x1F;
+    if (offset != 0) {
+        alignedEnd = end & ~0x1F;
+        if (alignedEnd != readBlock) {
+            __dcbi(buffer, 0);
+            fn_800500F4();
+            fn_8004FE58(1, (u32)buffer, alignedEnd, sizeof(buffer));
+            while (fn_80050114() == 0) {
+            }
+        }
+        fn_80003488((void*)(data + end), buffer + offset, sizeof(buffer) - offset);
+        __dcbf((void*)(data + end), 0);
+    }
+
+    __sync();
+    fn_800500F4();
+    fn_8004FE58(0, data, alignedStart, size);
+
+    if (interruptStatus == 0) {
+        while (fn_80050114() == 0) {
+        }
+        fn_800500F4();
+    }
+}
+#pragma use_lmw_stmw reset
 
 void fn_800658D8(u32 data, u32 start, u32* length) {
     u16 interruptStatus;

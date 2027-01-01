@@ -519,6 +519,18 @@ extern "C" JASThread* fn_800291DC(JASThread* self, s16 shouldDelete) {
     return self;
 }
 
+extern "C" s32 fn_80029558(JASThread* self, void (*callback)(void*), void* arg) {
+    JASThreadCallStack* command = JASThread_allocCallStack(callback, arg);
+    if (command == 0) {
+        return 0;
+    }
+    s32 sent = fn_80042F1C(&self->mMessageQueue, command, 0);
+    if (!sent) {
+        fn_80028C14()->free(command);
+    }
+    return sent;
+}
+
 #pragma cplusplus on
 extern "C" void* fn_80029784(JASThread* self) {
     while (true) {

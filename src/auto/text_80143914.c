@@ -69,7 +69,7 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
 }
 
 static inline f32 fabsf(f32 x) {
-    return __fabsf(x);
+    return __fabs(x);
 }
 
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
@@ -85,4 +85,92 @@ static inline void Vec3f_scale(Vec3f* self, f32 scale) {
 
 static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
     return layer == fn_8023DE58(player);
+}
+
+void fn_80143914(UnkActor* self) {
+    s32 i;
+    u8 isBlocked;
+    Vec3f hitPos;
+    Vec3f hitNormal;
+
+    if (fn_801F3D94(self, 1) != 0 || fn_801F305C(self)) {
+        fn_801F2618(self, NULL, 0);
+        self->mTimers[2] = 0;
+        if (self->mState != 0) {
+            self->mTimers[1] = 10;
+            self->mState = 0;
+        }
+        return;
+    }
+
+    for (i = 0; i < 3; i++) {
+        if (self->mTimers[i] > 0) {
+            self->mTimers[i]--;
+        }
+    }
+
+    if (self->mTimers[2] != 0) {
+        return;
+    }
+
+    Vec3f_add(&self->mPos, &self->mVelocity);
+    fn_801F2B7C(self, -100, -1, 1);
+    isBlocked = fn_801F2618(self, NULL, 0);
+
+    switch (self->mState) {
+    case 0:
+        self->mTimers[0] = 2;
+        Vec3f_scale(&self->mVelocity, 0.0f);
+        if (self->mTimers[1] == 0) {
+            self->mDirection++;
+            self->mDirection &= 1;
+            switch (self->mDirection) {
+            case 0:
+                self->mVelocity.x = 1.0f;
+                break;
+            case 1:
+                self->mVelocity.x = -1.0f;
+                break;
+            }
+            self->mTimers[1] = (s32)(100.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 20;
+            self->mState = 1;
+        }
+        break;
+    case 1:
+        if (isBlocked || self->mTimers[1] == 0) {
+            self->mTimers[1] = (s32)(50.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 20;
+            self->mState = 0;
+        }
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && isPlayerInLayer(i, self->mLayer) && !fn_80230188(i) && !fn_8022DCD8(i) &&
+                fabsf(fn_8023E724(i)->x - self->mPos.x) < 200.0f && fabsf(fn_8023E724(i)->y - self->mPos.y) < 40.0f &&
+                !fn_801F23BC(self, self->mLayer, &self->mPos, fn_8023E724(i), &self->unk_0x080, &hitPos, &hitNormal,
+                             0)) {
+                self->mTimers[0] = 0;
+                self->mVelocity.x = 2.0f;
+                if (fn_8023E724(i)->x < self->mPos.x) {
+                    self->mVelocity.x = -2.0f;
+                }
+                self->mTimers[1] = (s32)(100.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 50;
+                self->mState = 2;
+                break;
+            }
+        }
+        break;
+    case 2:
+        if (isBlocked || self->mTimers[1] == 0) {
+            self->mTimers[1] = 50.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+            self->mState = 0;
+        }
+        break;
+    }
+
+    if (self->mTimers[0] <= 0) {
+        self->mTimers[0] = 8;
+        if (self->mState == 2) {
+            self->mTimers[0] = 2;
+        }
+        self->mFrame++;
+        self->mFrame &= 1;
+    }
 }

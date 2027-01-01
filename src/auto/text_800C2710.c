@@ -2028,6 +2028,7 @@ typedef struct J3DModelData {
     u16 getShapeNum() const { return mShapeTable.mShapeNum; }
     struct J3DShape* getShapeNodePointer(u16 idx) const { return mShapeTable.getShapeNodePointer(idx); }
     bool checkBumpFlag() const { return mbHasBumpArray == 1; }
+    u32 getModelDataType() const { return mJointTree.mModelDataType; }
 
     /* 0x00 */ u8 unk_0x00[0x8];
     /* 0x08 */ u32 mFlags;

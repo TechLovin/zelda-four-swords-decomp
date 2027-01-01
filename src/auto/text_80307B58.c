@@ -57,11 +57,15 @@ static inline u32 swapBytes(u32 value) {
 }
 
 #pragma cplusplus on
+static inline s32 getDataPosition(int index) {
+    return lbl_8053AD0C[index];
+}
+
 /* Receives the next halfwords of a player's data and puts them in the player's packet */
 static inline void sendData(s32 index) {
-    s32 i;
-    s32 start = lbl_8053AD0C[index];
     s32 count = (lbl_80541618[lbl_8053AD08] - 2) * 2;
+    s32 start = getDataPosition(index);
+    s32 i;
 
     for (i = 0; i < count; i++) {
         lbl_805071E8[index][start + i] = fn_8037F0CC(index);
@@ -107,42 +111,6 @@ extern "C" void fn_80307B58(void* self, s32 index, u8 arg2) {
         lbl_80506DE8[index].mType = 0xB;
     }
     fn_803085A4(self, index);
-
-    s32 start = lbl_8053AD0C[index];
-    s32 count = (lbl_80541618[lbl_8053AD08] - 2) * 2;
-    s32 i;
-    for (i = 0; i < count; i++) {
-        lbl_805071E8[index][start + i] = fn_8037F0CC(index);
-        if (fn_8037F1E4(index) != 3) {
-            lbl_8053AD24[index] = 1;
-            lbl_8053AD1C[index] = 0;
-            lbl_80506DE8[index].mType = 0xC;
-            i++;
-            break;
-        }
-    }
-    lbl_8053AD0C[index] += i;
-    for (; i < count; i++) {
-        lbl_805071E8[index][start + i] = 0;
-    }
-
-    UnkPacket_802F53F4* packet = &lbl_80506DE8[index];
-    s32 wordCount = lbl_80541618[lbl_8053AD08] - 2;
-    for (s32 j = 0; j < wordCount; j++) {
-        packet->mData[j] =
-            swapBytes((lbl_805071E8[index][start + j * 2 + 1] << 16) | lbl_805071E8[index][start + j * 2]);
-    }
-
-    s32 sum = 0;
-    if (lbl_804FBC18[index][lbl_80504A18[index]].unk_0x118 == 0) {
-        for (s32 j = 8; j < lbl_80541618[lbl_8053AD08] * 4; j++) {
-            sum += ((u8*)packet)[j];
-        }
-    } else {
-        for (s32 j = 8; j < lbl_80541618[lbl_8053AD08] * 4; j++) {
-            sum += ((u8*)packet)[j];
-        }
-    }
-    packet->mChecksum = sum;
+    sendData(index);
 }
 #pragma cplusplus reset

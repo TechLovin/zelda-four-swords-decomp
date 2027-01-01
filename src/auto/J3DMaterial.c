@@ -694,7 +694,7 @@ public:
 
 class J3DPEBlockFullObj : public J3DPEBlock {
 public:
-    J3DPEBlockFullObj() { fn_800D3DE4((J3DPEBlockFull*)this); }
+    J3DPEBlockFullObj() { fn_800D3DE4(this); }
     /* 0x08 */ virtual void reset(J3DPEBlock* block);
     virtual ~J3DPEBlockFullObj();
 

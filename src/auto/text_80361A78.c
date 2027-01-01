@@ -117,3 +117,60 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+/* draws the sprite with a half transparent shadow */
+static inline void UnkActor_drawDefault(UnkActor* self) {
+    UnkDrawParams params;
+    s32 index;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x1F = 0;
+    fn_801F06F0(self, lbl_804742F4, self->unk_0x23C + 0x25C, lbl_80542A40, lbl_80542A40, &params, -1);
+    params.mPaletteMap.unk_0x10.rgba.a = 200;
+    index = self->unk_0x23C + 0x25C;
+    if (self->unk_0x138 == NULL) {
+        fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_804742F4, index, 0);
+    }
+}
+
+void fn_80361A78(UnkActor* self) {
+    s32 index;
+
+    if (!self->mIsVisible) {
+        return;
+    }
+
+    if (self->unk_0x270 == 0) {
+        if (self->unk_0x278 == 1) {
+            fn_803616FC(self);
+        } else if (self->unk_0x278 == 0) {
+            fn_80361424(self);
+        } else {
+            UnkDrawParams params;
+
+            UnkDrawParams_init(&params);
+            params.unk_0x1F = 0;
+            fn_801F06F0(self, lbl_804742F4, self->unk_0x23C + 0x25C, lbl_80542A40, lbl_80542A40, &params, -1);
+            params.mPaletteMap.unk_0x10.rgba.a = 200;
+            index = self->unk_0x23C + 0x25C;
+            if (self->unk_0x138 == NULL) {
+                fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_804742F4, index, 0);
+            }
+        }
+    } else {
+        UnkDrawParams params;
+
+        UnkDrawParams_init(&params);
+        params.unk_0x1F = 0;
+        params.unk_0x1C = self->unk_0x24C;
+        params.unk_0x1D = self->unk_0x24D;
+        fn_801F06F0(self, lbl_80474308, self->unk_0x238 + self->unk_0x23C, lbl_80542A40, lbl_80542A40, &params, -1);
+        if (self->unk_0x24C < 0) {
+            params.unk_0x1C = 0;
+        }
+        index = self->unk_0x238 + self->unk_0x23C;
+        if (self->unk_0x138 == NULL) {
+            fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_80474308, index, 0);
+        }
+    }
+}

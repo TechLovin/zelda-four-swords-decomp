@@ -112,3 +112,70 @@ static inline void JPABaseEmitter_setGlobalPrmColor(JPABaseEmitter* emitter, u8 
     emitter->mGlobalPrmClr.g = g;
     emitter->mGlobalPrmClr.b = b;
 }
+
+void fn_80213774(UnkActor* self, s32 state) {
+    JPABaseEmitter* emitter;
+    UnkColor color;
+
+    switch (state) {
+        case 0:
+        case 1:
+            if (state == 0) {
+                self->unk_0x230 &= ~0x4000;
+            }
+            UnkRect_set(&self->mRect, 1.0f, 1.0f, -1.0f, -1.0f);
+            break;
+        case 2:
+            UnkRect_set(&self->mRect, 1.0f, 1.0f, -1.0f, -1.0f);
+            if (self->mState == 0 || self->mState == 1) {
+                self->unk_0x250 = fn_801CD664(21) + 10;
+            } else {
+                self->unk_0x250 = fn_801CD664(121) + 60;
+            }
+            break;
+        case 3:
+            UnkRect_set(&self->mRect, 1.0f, 1.0f, -1.0f, -1.0f);
+            fn_801D22DC(&self->mAnim, 0, 0, 0);
+            emitter = fn_8013CC50(self->mLayer, &self->mPos, 0x1DA, 0, 0, NULL, NULL, 1, 1.0f);
+            if (emitter != NULL) {
+                JPABaseEmitter_setGlobalScale(emitter, &self->mScale);
+                color = lbl_8053AB10->unk_0x2C->unk_0x4;
+                JPABaseEmitter_setGlobalPrmColor(emitter, color.r, color.g, color.b);
+            }
+            fn_801F0E34(self, 0x50033, 0);
+            break;
+        case 4:
+            UnkRect_set(&self->mRect, -8.0f * self->mScale.x, -8.0f * self->mScale.y, 8.0f * self->mScale.x,
+                        8.0f * self->mScale.y);
+            self->unk_0x250 = fn_801CD664(61) + 30;
+            fn_801D22A0(&self->mAnim, 1, 2);
+            fn_801F0E34(self, 0x50035, 0);
+            break;
+        case 5:
+            UnkRect_set(&self->mRect, -8.0f * self->mScale.x, -8.0f * self->mScale.y, 8.0f * self->mScale.x,
+                        8.0f * self->mScale.y);
+            fn_801D22DC(&self->mAnim, 2, 0, 0);
+            break;
+        case 6:
+            UnkRect_set(&self->mRect, -8.0f * self->mScale.x, -8.0f * self->mScale.y, 8.0f * self->mScale.x,
+                        8.0f * self->mScale.y);
+            fn_801D22DC(&self->mAnim, 3, 0, 0);
+            break;
+    }
+
+    self->mTimer = 0;
+    self->mState = state;
+    if (self->mState == 0) {
+        self->unk_0xB0 = 0;
+    } else if (self->mRect.right - self->mRect.left > 0.0f && self->mRect.bottom - self->mRect.top > 0.0f) {
+        if (self->unk_0x230 & 0x2000) {
+            self->unk_0xB0 = 0x40004;
+        } else {
+            self->unk_0xB0 = 0x11101;
+        }
+    } else if (self->unk_0x230 & 0x2000) {
+        self->unk_0xB0 = 0;
+    } else {
+        self->unk_0xB0 = 0x1000;
+    }
+}

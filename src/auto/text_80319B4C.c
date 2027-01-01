@@ -19,16 +19,14 @@ struct Vec3f {
 // JGeometry::TBox2<f32>
 struct TBox2 {
     void set(f32 left, f32 top, f32 right, f32 bottom) {
-        x0 = left;
-        y0 = top;
-        x1 = right;
-        y1 = bottom;
+        min.x = left;
+        min.y = top;
+        max.x = right;
+        max.y = bottom;
     }
 
-    /* 0x0 */ f32 x0;
-    /* 0x4 */ f32 y0;
-    /* 0x8 */ f32 x1;
-    /* 0xC */ f32 y1;
+    /* 0x0 */ Vec2f min;
+    /* 0x8 */ Vec2f max;
 };
 
 class UnkActor_80319B4C {

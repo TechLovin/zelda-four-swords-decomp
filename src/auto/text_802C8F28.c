@@ -80,6 +80,8 @@ static inline void Vec2_set(UnkVec2_80226AE0* self, f32 x, f32 y) {
 
 #pragma cplusplus on
 extern "C" void fn_802C8F28(UnkActor_802C8E60* self) {
+    u64 mask;
+    u64 nibbles;
     UnkVec2_80226AE0 tilePos;
     u8 players = fn_80138A30(lbl_8053AAF8);
     BOOL active = FALSE;
@@ -125,9 +127,6 @@ extern "C" void fn_802C8F28(UnkActor_802C8E60* self) {
         self->unk_0x230 = 0;
 
         if (self->mNewTile == 0x30) {
-            u64 nibbles;
-            u64 mask;
-
             self->unk_0x240 = 2;
             fn_802D4874(fn_802D6A9C(), self->mLayer, self->mTileIndex, &mask, &nibbles);
             if (fn_802D4ADC(fn_802D6A9C(), self->mLayer, self->mTileIndex) == TRUE) {

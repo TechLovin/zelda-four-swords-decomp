@@ -73,19 +73,15 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
-static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value) {
-    if (camera->unk_0x7F5 == 0) {
-        camera->unk_0x7F4 = 1;
-        camera->unk_0x7F8 = value;
-        camera->unk_0x7F6 = 0;
-    }
-}
+
 
 void fn_803D6730(UnkActor* self) {
+    s32 player;
     s32 i;
 
-    self->mTimer--;
-    requestCameraPlayer(self->mPlayer);
+    self->mTimer = self->mTimer - 1;
+    player = self->mPlayer;
+    requestCameraPlayer(player);
     if (self->mTimer <= 0) {
         self->mFrame++;
         self->mTimer = 2;

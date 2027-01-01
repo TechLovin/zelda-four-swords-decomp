@@ -162,6 +162,19 @@ int fn_8002C360(s32 (*callback)(void*), void* arg);               /* removes a J
 s32 fn_800323A0(void* arg);                                       /* JASAramStream::channelProcCallback */
 s32 DVDGetDriveStatus(void);
 
+typedef void (*JASChannelCallback)(u32 type, struct JASChannel* channel, void* dspChannel, void* data);
+
+extern struct JASGenericMemPool lbl_804B21CC; /* JASChannel's pool */
+extern const u8 lbl_8045D1DC[];               /* JASAramStream's oscillator data */
+extern const u32 lbl_8053B218;                /* 1 */
+
+void* fn_80028A8C(struct JASGenericMemPool* self, u32 size);                                       /* JASGenericMemPool::alloc */
+f32 fn_8002A1F0(void);                                                                             /* JASDriver::getDacRate */
+struct JASChannel* fn_8002AAF8(struct JASChannel* self, JASChannelCallback callback, void* data);  /* JASChannel::JASChannel */
+s32 fn_8002ACD8(struct JASChannel* self);                                                          /* JASChannel::playForce */
+void fn_8002AE34(struct JASChannel* self, u32 index, const void* data);                            /* JASChannel::setOscInit */
+void fn_8002AE68(struct JASChannel* self, u32 index, u16 mixConfig);                               /* JASChannel::setMixConfig */
+
 /* JASAramStream::updateChannel */
 void fn_80032458(JASAramStream* self, u32 type, struct JASChannel* channel, void* dspChannel);
 

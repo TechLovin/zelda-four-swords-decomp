@@ -114,30 +114,6 @@ static inline void* findTarget(UnkActor* self) {
     return actor;
 }
 
-// Where the rupee appears and its parameters; FALSE if there is nothing to spawn.
-static inline u8 getSpawnInfo(UnkActor* self, u8 arg1, Vec3f& pos, s32& params) {
-    u8 spawn = FALSE;
-
-    if (arg1) {
-        pos.set(self->mPos);
-        params = 2;
-        spawn = TRUE;
-    } else {
-        UnkActor* target = (UnkActor*)findTarget(self);
-
-        pos.set(target->mPos);
-        params = target->mParams;
-        if (target->unk_0x230 == 0 || target->unk_0x230 == 15 || target->unk_0x230 == 16 || target->unk_0x230 == 1 ||
-            target->unk_0x230 == 2 || target->unk_0x230 == 9 || target->unk_0x230 == 13) {
-            fn_801F3668(target);
-        }
-        if (!target->unk_0x11C) {
-            spawn = TRUE;
-        }
-    }
-    return spawn;
-}
-
 void fn_801E1AB4(UnkActor* self, u8 arg1) {
     Vec3f pos;
     s32 params;
@@ -165,10 +141,21 @@ void fn_801E1AB4(UnkActor* self, u8 arg1) {
         self->unk_0x230 &= ~0x8000;
         self->mChildId = fn_801F9484(fn_801F856C(), 'RUPY', self->mLayer, &pos, (params & 0xFFFF) | 0x10000, -1, -1);
         if (self->mChildId >= 0) {
+            UnkActor* child;
+
             if (!arg1 && self->unk_0x2B0 >= 0) {
                 self->unk_0x230 |= 0x8000;
             }
-            initChild(self, (UnkActor*)fn_801F666C(fn_801F856C(), self->mChildId), arg1);
+            child = (UnkActor*)fn_801F666C(fn_801F856C(), self->mChildId);
+            if (child != 0) {
+                child->unk_0x194 = 1;
+                self->unk_0x2C0 = fn_8032D564(child, (u8)child->mParams);
+                if (arg1) {
+                    fn_8021FDB8(self);
+                    child->unk_0x060 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
+                    child->unk_0x070 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
+                }
+            }
         }
         self->unk_0x2AC = -1;
         self->unk_0x2B0 = -1;

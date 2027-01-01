@@ -53,10 +53,14 @@ UnkScene* fn_802D6A9C(void);
 u8 fn_802DE9A0(void);
 u8 fn_802DEB58(void);
 
-/* the center of the tile at a position */
+/* the center of the tile at a coordinate */
+static inline f32 getTileCenter(f32 value) {
+    return lbl_80541ADC + ((s32)value & 0xFFF0);
+}
+
 static inline void setHole(UnkActor_8032221C* self, f32 x, f32 y) {
-    self->mHoleX = 8.0f + ((s32)x & 0xFFF0);
-    self->mHoleY = 8.0f + ((s32)y & 0xFFF0);
+    self->mHoleX = getTileCenter(x);
+    self->mHoleY = getTileCenter(y);
 }
 
 static inline void startFalling(UnkActor_8032221C* self, const Vec3f* pos) {

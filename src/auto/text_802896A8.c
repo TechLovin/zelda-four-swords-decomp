@@ -182,17 +182,22 @@ static inline void Mtx_setRotationScaleXYZ(Mtx mtx, s16 x, s16 y, s16 z, f32 sca
 
 /* same, the x and z scales given together */
 static inline void Mtx_setRotationScaleXZ(Mtx mtx, s16 x, s16 y, s16 z, const UnkVec2& scaleXZ, f32 scaleY) {
-    f32 sinX = sinShort(x);
-    f32 cosX = cosShort(x);
-    f32 sinY = sinShort(y);
-    f32 cosY = cosShort(y);
-    f32 sinZ = sinShort(z);
-    f32 cosZ = cosShort(z);
-    f32 scaleX = scaleXZ.x;
-    f32 scaleZ = scaleXZ.y;
-    f32 cosXcosZ = cosX * cosZ;
-    f32 sinXsinY = sinX * sinY;
-    f32 cosXsinZ = cosX * sinZ;
+    f32 scaleX, scaleZ;
+    f32 cosXcosZ, sinXsinY, cosXsinZ;
+    f32 cosX, cosY, cosZ;
+    f32 sinX, sinY, sinZ;
+
+    sinX = sinShort(x);
+    cosX = cosShort(x);
+    sinY = sinShort(y);
+    cosY = cosShort(y);
+    sinZ = sinShort(z);
+    cosZ = cosShort(z);
+    scaleX = scaleXZ.x;
+    scaleZ = scaleXZ.y;
+    sinXsinY = sinX * sinY;
+    cosXcosZ = cosX * cosZ;
+    cosXsinZ = cosX * sinZ;
 
     mtx[0][0] = scaleX * (cosY * cosZ);
     mtx[1][0] = scaleX * (cosY * sinZ);
@@ -269,9 +274,7 @@ extern "C" void fn_802896A8(UnkStruct_80289F6C* self) {
         Mtx_clearTranslation(mtx);
         break;
     }
-    f32 scaleX = self->unk_0x230.x;
-    f32 scaleZ = self->unk_0x230.y;
-    Mtx_setRotationScaleXYZ(mtx, 0, 0, 0, scaleX, 1.0f, scaleZ);
+    Mtx_setRotationScaleXZ(mtx, 0, 0, 0, self->unk_0x230, 1.0f);
     params.mMtx = &mtx;
     params.unk_0x21 = 1;
     params.unk_0x1D = -2;

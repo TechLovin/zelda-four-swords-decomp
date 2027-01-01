@@ -249,6 +249,10 @@ static inline void setTiles(UnkActor* self) {
 
 #pragma cplusplus on
 extern "C" void fn_80299AD0(UnkActor* self) {
+    s32 direction;
+    u8 canMove;
+    s32 i;
+
     if (isZero(self->unk_0x250)) {
         if (self->unk_0x2C0 == 1) {
             self->unk_0x2C0 = 0;
@@ -256,8 +260,7 @@ extern "C" void fn_80299AD0(UnkActor* self) {
         }
 
         if (self->unk_0x2B4) {
-            s32 direction = -1;
-
+            direction = -1;
             if (!self->unk_0x2B9) {
                 direction = getPullDirection(self);
                 if (direction == -1) {
@@ -265,16 +268,43 @@ extern "C" void fn_80299AD0(UnkActor* self) {
                 }
             }
 
-            if (direction == 0 && canMoveRight(self) == TRUE) {
-                if (direction == 0) {
-                    fn_80238E08(self->mId);
-                    self->mVelocity.x = lbl_805406F0;
-                    self->unk_0x2B8 = TRUE;
+            if (direction == 0) {
+                canMove = TRUE;
+                TBox2 layerBox = fn_802D6A9C()->getLayerBox(self->mLayer);
+                layerBox.expand(lbl_80540670);
+
+                Vec3f pos(self->mPos);
+                pos.x += self->mBox.x1;
+                pos.x += lbl_80540678;
+                pos.y += self->mBox.y0;
+                pos.y += lbl_80540678;
+                pos.z = lbl_80540674;
+                for (i = 0; i < 6; i++) {
+                    if (!fn_802A1554(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
+                        canMove = FALSE;
+                        break;
+                    }
+                    if (!layerBox.isInside(pos)) {
+                        canMove = FALSE;
+                        break;
+                    }
+                    pos.y += lbl_8054067C;
                 }
-                fn_801F0E34(self, 0x30004, 0);
-                self->unk_0x250.x = lbl_8054067C;
-                self->unk_0x248 = 0;
-                setTiles(self);
+                if (!fn_802957CC(self, 0)) {
+                    canMove = FALSE;
+                }
+
+                if (canMove == TRUE) {
+                    if (direction == 0) {
+                        fn_80238E08(self->mId);
+                        self->mVelocity.x = lbl_805406F0;
+                        self->unk_0x2B8 = TRUE;
+                    }
+                    fn_801F0E34(self, 0x30004, 0);
+                    self->unk_0x250.x = lbl_8054067C;
+                    self->unk_0x248 = 0;
+                    setTiles(self);
+                }
             }
         }
     }

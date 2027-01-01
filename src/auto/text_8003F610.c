@@ -3828,8 +3828,8 @@ OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler) {
 #pragma use_lmw_stmw on
 void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsisr, u32 dar) {
     s64 now;
-    u32 msr;
     u32 fpscr;
+    u32 msr;
 
     now = OSGetTime();
 
@@ -8535,6 +8535,103 @@ BOOL fn_8004E5D4(void) {
     OSRegisterResetFunction(&lbl_80496800);
     return fn_8004E3B0(PAD_CHAN0_BIT | PAD_CHAN1_BIT | PAD_CHAN2_BIT | PAD_CHAN3_BIT);
 }
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+
+#pragma use_lmw_stmw on
+u32 fn_8004E724(PADStatus* status) {
+    BOOL enabled;
+    s32 chan;
+    u32 data[2];
+    u32 chanBit;
+    u32 motor;
+
+    enabled = OSDisableInterrupts();
+
+    motor = 0;
+    for (chan = 0; chan < PAD_MAX_CONTROLLERS; chan++, status++) {
+        chanBit = PAD_CHAN0_BIT >> chan;
+
+        if (lbl_8053A5E0 & chanBit) {
+            fn_8004E3B0(0);
+            status->err = PAD_ERR_NOT_READY;
+            memset(status, 0, offsetof(PADStatus, err));
+            continue;
+        }
+
+        if ((lbl_8053A5D0 & chanBit) || lbl_80539C7C == chan) {
+            status->err = PAD_ERR_NOT_READY;
+            memset(status, 0, offsetof(PADStatus, err));
+            continue;
+        }
+
+        if (!(lbl_8053A5CC & chanBit)) {
+            status->err = PAD_ERR_NO_CONTROLLER;
+            memset(status, 0, offsetof(PADStatus, err));
+            continue;
+        }
+
+        if (fn_80073BE4(chan)) {
+            status->err = PAD_ERR_TRANSFER;
+            memset(status, 0, offsetof(PADStatus, err));
+            continue;
+        }
+
+        if (fn_80074778(chan) & SI_ERROR_NO_RESPONSE) {
+            fn_80074A60(chan, data);
+
+            if (lbl_8053A5D8 & chanBit) {
+                status->err = PAD_ERR_NONE;
+                memset(status, 0, offsetof(PADStatus, err));
+
+                if (!(lbl_8053A5DC & chanBit)) {
+                    lbl_8053A5DC |= chanBit;
+                    fn_80075178(chan, fn_8004E270);
+                }
+                continue;
+            }
+
+            PADDisable(chan);
+
+            status->err = PAD_ERR_NO_CONTROLLER;
+            memset(status, 0, offsetof(PADStatus, err));
+            continue;
+        }
+
+        if (!(SIGetType(chan) & SI_GC_NOMOTOR)) {
+            motor |= chanBit;
+        }
+
+        if (!fn_80074A60(chan, data)) {
+            status->err = PAD_ERR_TRANSFER;
+            memset(status, 0, offsetof(PADStatus, err));
+            continue;
+        }
+
+        if (data[0] & 0x80000000) {
+            status->err = PAD_ERR_TRANSFER;
+            memset(status, 0, offsetof(PADStatus, err));
+            continue;
+        }
+
+        lbl_80539C8C(chan, status, data);
+
+        if (status->button & PAD_ORIGIN) {
+            status->err = PAD_ERR_TRANSFER;
+            memset(status, 0, offsetof(PADStatus, err));
+            SITransfer(chan, &lbl_80539C90, 1, &lbl_804B5B60[chan], 10, fn_8004DDA0, 0);
+            continue;
+        }
+
+        status->err = PAD_ERR_NONE;
+        status->button &= ~PAD_USE_ORIGIN;
+    }
+
+    OSRestoreInterrupts(enabled);
+    return motor;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 

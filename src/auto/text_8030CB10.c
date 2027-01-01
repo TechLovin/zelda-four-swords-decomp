@@ -46,6 +46,13 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
+static inline void Rect_set(Rect* self, f32 left, f32 top, f32 right, f32 bottom) {
+    self->left = left;
+    self->top = top;
+    self->right = right;
+    self->bottom = bottom;
+}
+
 static inline void Vec3f_negate(Vec3f* self) {
     self->x = -self->x;
     self->y = -self->y;
@@ -112,4 +119,28 @@ static inline void Mtx44_copy(const Mtx44 src, Mtx44 dst) {
     to[5] = f;
     to[6] = g;
     to[7] = h;
+}
+
+void fn_8030CB10(UnkCamera_8030CB10* self, const Rect* rect, f32 z) {
+    Vec3f center;
+    f32 halfWidth;
+    f32 halfHeight;
+
+    Mtx_set(self->mViewMtx, lbl_805416D8, lbl_805416C8, lbl_805416C8, lbl_805416C8, lbl_805416C8, lbl_805416D8,
+            lbl_805416EC, lbl_805416C8, lbl_805416C8, lbl_805416D8, lbl_805416C8, lbl_805416C8);
+
+    Vec3f_set(&center, lbl_805416E8 * (rect->left + rect->right), lbl_805416E8 * (rect->top + rect->bottom), z);
+    halfWidth = lbl_805416E8 * (rect->right - rect->left);
+    halfHeight = lbl_805416E8 * (rect->bottom - rect->top);
+    Vec3f_negate(&center);
+    Mtx_setTranslation(self->mViewMtx, &center);
+
+    fn_80046FB4(self->mProjMtx, -halfHeight, halfHeight, -halfWidth, halfWidth, lbl_805416C8, lbl_805416F0);
+    fn_800468C4(self->mViewMtx, self->mTexViewMtx);
+    fn_80046DFC(self->mTexProjMtx, halfHeight, -halfHeight, -halfWidth, halfWidth, lbl_805416E8, lbl_805416E8,
+                lbl_805416E8, lbl_805416E8);
+
+    Mtx_copy(self->mViewMtx, self->mSavedViewMtx);
+    Mtx44_copy(self->mProjMtx, self->mSavedProjMtx);
+    self->mRect = *rect;
 }

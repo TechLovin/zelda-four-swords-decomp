@@ -59,11 +59,6 @@ typedef struct UnkDrawParams {
 
 extern const char lbl_80463710[]; /* "enemy_both2_sob.bin" */
 extern const char lbl_80463724[]; /* "enemy_gc_sob.bin" */
-extern const f32 lbl_8053BF30;    // 1.0f
-extern const f32 lbl_8053BF3C;    // 0.3f
-extern const f32 lbl_8053BF40;    // 600.0f
-extern const f32 lbl_8053BF44;    // 1.3f
-extern const f32 lbl_8053BF48;    // 0.0f
 
 // first animation frames (lbl_8049C518)
 static s32 sBaseFrames0[4] = { 0x11, 0x15, 0x19, 0x1D };

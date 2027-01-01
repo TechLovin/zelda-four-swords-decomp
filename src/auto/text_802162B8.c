@@ -66,6 +66,7 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
+#pragma cplusplus on
 /* moves value to target in `remaining` equal steps */
 static inline void approach(f32* value, f32 target, f32 remaining) {
     if (remaining < lbl_80539D44[0]) {

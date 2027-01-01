@@ -11,7 +11,9 @@ typedef struct UnkAnim {
     /* 0x14 */ u32 mFlags;
 } UnkAnim; // size: 0x18
 
-void fn_800FE8C0(UnkAnim* self) {
+#pragma cplusplus on
+
+extern "C" void fn_800FE8C0(UnkAnim* self) {
     // First frame of each animation by direction, and how long each step lasts.
     // A duration list ends with 0xFF (start again) or 0xFE (stay on the last step).
     static const s32 lbl_80463AA0[4] = { 0x3C, 0x3D, 0x3E, 0x3F };

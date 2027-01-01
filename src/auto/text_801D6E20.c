@@ -5,6 +5,11 @@
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f;
+
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
@@ -138,16 +143,12 @@ extern "C" void fn_801D6E20(UnkStruct_801D6E20* __restrict self, const Vec3f* __
                 if (actor != 0) {
                     Vec3f actorPos;
                     s16 angle = self->mAngle + i * 0xFFF;
-                    f32 cos = cosS(-angle);
                     f32 sin = sinS(-angle);
+                    f32 cos = cosS(-angle);
                     f32 x = lbl_8053F150 * cos - self->mRadius * sin;
                     f32 y = lbl_8053F150 * sin + self->mRadius * cos;
-                    f32 actorY = self->mPos.y + y;
-                    f32 actorX = self->mPos.x + x;
 
-                    actorPos.x = actorX;
-                    actorPos.y = actorY;
-                    actorPos.z = self->mPos.z;
+                    Vec3f_Set(&actorPos, self->mPos.x + x, self->mPos.y + y, self->mPos.z);
                     Vec3f_copy(&actor->mPos, &actorPos);
                     if (self->mState == 2) {
                         fn_801D7DB4(actor, self->mScale);

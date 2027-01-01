@@ -1697,7 +1697,27 @@ struct J2DPictureExInfo {
     /* 0x20 */ u32 mCornerColor[4];
 }; // size 0x30
 
+/* A J2DTextBoxEx's data in a screen resource, after its pane block; the string follows */
+struct J2DTextBoxExInfo {
+    /* 0x00 */ u16 unk_0x00;
+    /* 0x02 */ u16 mAnmVisibilityIndex;
+    /* 0x04 */ u16 mMaterialIndex;
+    /* 0x06 */ s16 mCharSpacing;
+    /* 0x08 */ s16 mLineSpacing;
+    /* 0x0A */ u16 mFontSizeX;
+    /* 0x0C */ u16 mFontSizeY;
+    /* 0x0E */ u8 mHBinding;
+    /* 0x0F */ u8 mVBinding;
+    /* 0x10 */ u32 mCharColor;
+    /* 0x14 */ u32 mGradientColor;
+    /* 0x18 */ u8 mConnectParent;
+    /* 0x19 */ u8 unk_0x19[0x1C - 0x19];
+    /* 0x1C */ u16 mBufferSize; // 0xFFFF: just enough for the string
+    /* 0x1E */ u16 mStringLength;
+}; // size 0x20
+
 extern "C" {
+void fn_8009DFA0(J2DTextBoxEx* self); /* J2DTextBox::J2DTextBox() */
 void fn_80097064(J2DPictureEx* self); /* J2DPicture::J2DPicture() */
 void fn_80097128(void);               /* JGeometry::TVec2<s16>::TVec2 */
 s32 fn_80086CC0(JSURandomInputStream* self, void* buffer, s32 length); /* JSURandomInputStream::peek */

@@ -20,8 +20,11 @@ struct Vec2f {
 struct Vec3f {
     Vec3f() {}
     Vec3f(const Vec3f& other) {
-        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
-        z = other.z;
+        __vec2x32float__ otherXY = *(const __vec2x32float__*)&other.x;
+        f32 otherZ = other.z;
+
+        *(__vec2x32float__*)&x = otherXY;
+        z = otherZ;
     }
 
     f32 squared() const { return x * x + y * y + z * z; }
@@ -129,7 +132,7 @@ extern "C" void fn_80298978(UnkActor* self) {
         BOOL blocked = FALSE;
 
         if (warp != NULL) {
-            if (self->unk_0x250.squared() <= lbl_805406A8 * lbl_80539D44[0]) {
+            if (self->unk_0x250.isZero() == false) {
                 blocked = TRUE;
             } else {
                 for (s32 corner = 0; corner < 4; corner++) {

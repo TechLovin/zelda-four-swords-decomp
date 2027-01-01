@@ -42,6 +42,8 @@ public:
 
 /* A layout pane and its movement (see fn_80402E08). */
 struct UnkPaneAnm {
+    f32 getInitPosY() { return mInitPosY; }
+
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ J2DPane* mPane;
     /* 0x08 */ f32 mInitPosX;
@@ -120,5 +122,54 @@ bool fn_804446A4(UnkClass_804446A4* self);
 
 static inline void setEntryBit(u8 bit) {
     lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x66 |= bit;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8040B93C(UnkStruct_8040B388* self) {
+    int i;
+
+    if (fn_804446A4(self->unk_0x004)) {
+        if (self->unk_0x004->unk_0x4C == 0) {
+            self->unk_0x380 = 0;
+            self->unk_0x428 = 0;
+            self->unk_0x208[self->mIndex]->mPane->mVisible = 1;
+            self->unk_0x208[self->mIndex]->mPane->setAlpha(self->unk_0x208[self->mIndex]->mInitAlpha);
+            self->unk_0x3B8 = self->unk_0x208[self->mIndex]->mInitPosY - 400.0f;
+            f32 offset = self->unk_0x3B8 - self->unk_0x208[self->mIndex]->mInitPosY;
+            fn_80402E08(self->unk_0x208[self->mIndex], 0.0f, offset);
+
+            self->unk_0x3AC = self->unk_0x208[self->mIndex]->mPane->mGlobalBounds.x0 +
+                              self->unk_0x208[self->mIndex]->mPane->getWidth() / 2.0f;
+            J2DPane* pane = self->unk_0x208[self->mIndex]->mPane;
+            self->unk_0x3B0 = offset + (self->unk_0x3B8 + fn_80095FB4(self->mScreen->search(lbl_8048C4F8[self->mIndex]))->y0 +
+                                        pane->getHeight() / 2.0f);
+
+            if (self->unk_0x662 == 0) {
+                self->unk_0x350 = 0x11;
+            } else {
+                fn_80402E08(self->unk_0x208[self->mIndex], 0.0f, 0.0f);
+                setEntryBit(1 << self->mIndex);
+                if (self->mIndex == 7) {
+                    self->unk_0x38C |= 1 << (self->mIndex * 4 + 1);
+                } else {
+                    self->unk_0x38C |= 1 << (self->mIndex * 4 + 2);
+                }
+                fn_8042EDAC(lbl_8053AEC4, 0x24F, 0);
+                self->unk_0x350 = 0x12;
+            }
+        } else if (self->unk_0x658 != 0) {
+            self->unk_0x658 = 0;
+            self->unk_0x350 = 0x15;
+        } else {
+            if (self->unk_0x65D == 0) {
+                for (i = 0; i < 15; i++) {
+                    self->unk_0x278[i]->unk_0x26 = 0;
+                    self->unk_0x65D = 1;
+                }
+            }
+            self->unk_0x350 = 0xF;
+        }
+    }
 }
 #pragma cplusplus reset

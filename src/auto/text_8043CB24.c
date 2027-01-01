@@ -29,16 +29,6 @@ extern const f32 lbl_80543CC0;
 
 BOOL fn_8043CB24(UnkClass_8053AED0* self, s32 value, f32 x, f32 y, f32 scale, u8 alpha, u8 color, u8 digits, u8 showZeros);
 
-static inline s32 powerOfTen(s32 exponent) {
-    s32 result = 1;
-    s32 i;
-
-    for (i = 0; i < exponent; i++) {
-        result *= 10;
-    }
-    return result;
-}
-
 BOOL fn_8043CB24(UnkClass_8053AED0* self, s32 value, f32 x, f32 y, f32 scale, u8 alpha, u8 color, u8 digits, u8 showZeros) {
     if (self->mNumberCount < NUMBER_MAX) {
         s32 i;

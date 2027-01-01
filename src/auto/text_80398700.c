@@ -67,15 +67,15 @@ extern const f32 lbl_805431E8; /* 3.0f */
 
 extern const char lbl_80475768[]; /* string pool of the original file */
 extern const char lbl_80543244[7]; /* " cocco" */
-extern const char lbl_8054324C[];
-extern const char lbl_80543254[];
-extern const char lbl_8054325C[];
-extern const char lbl_80543264[];
-extern const char lbl_8054326C[];
-extern const char lbl_80543274[];
-extern const char lbl_8054327C[];
-extern const char lbl_80543284[];
-extern const char lbl_8054328C[];
+extern const char lbl_8054324C[8]; /* " coccos" */
+extern const char lbl_80543254[7]; /* " baddy" */
+extern const char lbl_8054325C[6]; /* " time" */
+extern const char lbl_80543264[7]; /* " times" */
+extern const char lbl_8054326C[8]; /* " system" */
+extern const char lbl_80543274[7]; /* " thief" */
+extern const char lbl_8054327C[6]; /* " mole" */
+extern const char lbl_80543284[7]; /* " moles" */
+extern const char lbl_8054328C[8]; /* " return" */
 
 char* fn_8006D950(char* dst, const char* src); /* strcat */
 }

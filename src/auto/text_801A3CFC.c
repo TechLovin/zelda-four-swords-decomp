@@ -138,7 +138,7 @@ extern "C" void fn_801A3CFC(UnkActor* self) {
         params.mMtx = &lbl_804C6640;
         self->mDrawParams = params;
     } else if (self->unk_0xA4 != 0) {
-        fn_80046CFC(lbl_804C6640, lbl_8053E5D4, lbl_8053E5D4, lbl_8053E5D4);
+        fn_80046CFC(lbl_804C6640, 0.0f, 0.0f, 0.0f);
         if (self->unk_0xA4 < 100) {
             if (!(self->unk_0xA4 & 2)) {
                 Mtx_setOffset(lbl_804C6640, 1.0f, 0.0f, 0.0f);

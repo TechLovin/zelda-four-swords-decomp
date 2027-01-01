@@ -27,8 +27,8 @@ extern void fn_8043CF40(void);
 extern void fn_8043CEA0(void);
 extern void fn_8043CDA0(void);
 
-// C++ puts the names in .rodata (C puts them in .data, before the tables).
-#pragma cplusplus on
+#pragma readonly_strings on
+
 // Texture names.
 const char* lbl_804B1810[4] = {
     "kk_mainRank_01.bti",

@@ -1355,6 +1355,7 @@ J2DPrint* fn_8009AB8C(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSp
 void* fn_8009AC20(void* self, s16 flag);                                           /* J2DPrint::~J2DPrint */
 f32 fn_8009AF70(J2DPrint* self, f32 x, f32 y, u8 alpha, const char* format, ...);  /* J2DPrint::print */
 void fn_80046898(Mtx mtx);                                                         /* PSMTXIdentity */
+void fn_8005E8B8(u8 num);                                                          /* GXSetNumIndStages */
 void fn_8005E8DC(s32 tevStage);                                                    /* GXSetTevDirect */
 void fn_8005EE30(s32 table, s32 red, s32 green, s32 blue, s32 alpha);              /* GXSetTevSwapModeTable */
 void fn_8005FDF4(const Mtx mtx, u32 id);                                           /* GXLoadPosMtxImm */

@@ -121,6 +121,13 @@ static inline f32 clamp01(f32 value) {
     return value;
 }
 
+/* 0 at start, 1 at end */
+static inline f32 getRatio(f32 value, f32 start, f32 end) {
+    value -= start;
+    value *= 1.0f / (end - start);
+    return clamp01(value);
+}
+
 /* opacity of the sprite: fades out with the height above the ground */
 static inline u8 UnkActor_getAlpha(UnkActor_801BB618* self) {
     f32 height;

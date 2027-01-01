@@ -65,6 +65,10 @@ static inline void advanceDataPosition(int index, s32 count) {
     lbl_8053AD0C[index] += count;
 }
 
+static inline s32 getDataPosition(int index) {
+    return lbl_8053AD0C[index];
+}
+
 /* Receives the next halfwords of a player's data and puts them in the player's packet */
 static inline void fillPacket(void* self, s32 index, u8 arg2) {
     s32 count;

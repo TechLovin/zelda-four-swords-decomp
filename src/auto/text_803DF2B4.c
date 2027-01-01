@@ -61,6 +61,26 @@ struct UnkRodata_804774C8 {
 
 extern "C" {
 extern const UnkRodata_804774C8 lbl_804774C8;
+extern const u64 lbl_80477548[8] = {
+    'Wgbco01', 'Pogb02', 'Pogb01', 'Tagb02', 'Tagb01', 'Wnop01', 'Tnop02', 'Tnop01',
+};
+extern const u64 lbl_80477588[26] = {
+    'Pexpb09', 'Pexpb08', 'Pexpb07', 'Pexpb06', 'Pexpb05', 'Pexpb04', 'Pexpb03', 'Pexpb02', 'Pexpb01',
+    'Texp01',  'Wnop02',  'Pcon04',  'Pcon03',  'Pgba04',  'Pgba03',  'Psls04',  'Psls03',  'Tnop04',
+    'Tnop03',  'Wgbco02', 'Pogb03',  'Pogb04',  'Tagb03',  'Tagb04',  'Tnop05',  'Tnop06',
+};
+extern const u64 lbl_80477658[6] = {
+    'Pmopb04', 'Pmopb03', 'Pmopb02', 'Pmopb01', 'Pmop02', 'Pmop01',
+};
+extern const u64 lbl_80477688[17] = {
+    'Pmadbb07', 'Pmadbb06', 'Pmadbb05', 'Pmadbb04', 'Pmadbb03', 'Pmadbb02', 'Pmadbb01', 'Pmadb05', 'Pmadb04',
+    'Pmadb03',  'Pmadb02',  'Pmadb01',  'Pmad02',   'Pmad01',   'Phy03',    'Phy02',    'Phy01',
+};
+extern const u64 lbl_80477710[20] = {
+    'Pmbabb07', 'Pmbabb06', 'Pmbabb05', 'Pmbabb04', 'Pmbabb03', 'Pmbabb02', 'Pmbabb01',
+    'Pmbab05',  'Pmbab04',  'Pmbab03',  'Pmbab02',  'Pmbab01',  'Pmbam02',  'Pmbam01',
+    'Pmbalk02', 'Pmbal02',  'Pmbalk01', 'Pmbal01',  'Pmba02',   'Pmba01',
+};
 extern UnkClass_80440C6C* lbl_8053AED8; /* the current instance */
 extern const f32 lbl_80543604; /* 0.0f */
 extern const f32 lbl_80543614;
@@ -78,3 +98,69 @@ void fn_80440E0C(UnkClass_80440C6C* self, f32 rate);
 
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_803DF2B4(UnkStruct_803DF2B4* self) {
+    const UnkRodata_804774C8* tags = &lbl_804774C8;
+    u8 arrived0 = FALSE;
+    u8 arrived1 = FALSE;
+    u8 arrived2 = FALSE;
+
+    self->mTimer++;
+
+    for (s32 i = 0; i < 2; i++) {
+        if (self->mTimer > i * 3) {
+            arrived0 = fn_80402B10(self->unk_0x34[i], 20, 0, lbl_80543614, lbl_80543604);
+            fn_80402B10(self->unk_0x44[i], 20, 0, lbl_80543614, lbl_80543604);
+
+            s32 frame = self->mTimer - i * 3;
+            if (frame > 20) {
+                frame = 20;
+            }
+            f32 ratio = (f32)(frame * frame) / lbl_80543618;
+
+            switch (i) {
+            case 0:
+                for (s32 j = 0; j < 17; j++) {
+                    self->mScreen->search(tags->unk_0x1C0[j])->setAlpha(ratio * self->unk_0xDB[j]);
+                }
+                break;
+            case 1:
+                for (s32 j = 0; j < 20; j++) {
+                    self->mScreen->search(tags->unk_0x248[j])->setAlpha(ratio * self->unk_0xEC[j]);
+                }
+                break;
+            }
+        }
+    }
+
+    if (self->mTimer > 15) {
+        arrived1 = fn_80402940(self->unk_0x30, 15, 0, lbl_8054361C, lbl_80543604);
+
+        s32 frame = self->mTimer - 15;
+        if (frame > 15) {
+            frame = 15;
+        }
+        f32 ratio = (f32)(frame * frame) / lbl_80543624;
+
+        for (s32 i = 0; i < 6; i++) {
+            self->mScreen->search(tags->unk_0x190[i])->setAlpha(ratio * self->unk_0xD5[i]);
+        }
+    }
+
+    if (self->mTimer > 20) {
+        arrived2 = fn_80402940(self->unk_0x5C, 25, 0, lbl_8054362C, lbl_80543604);
+
+        s32 frame = self->mTimer - 20;
+        if (frame > 25) {
+            frame = 25;
+        }
+        fn_80440E0C(lbl_8053AED8, (f32)(frame * frame) / lbl_80543630);
+    }
+
+    if (arrived0 && arrived1 && arrived2) {
+        self->unk_0x8C = 0;
+        self->unk_0x84 = 1;
+        self->unk_0x90 = 1;
+    }
+}
+#pragma cplusplus reset

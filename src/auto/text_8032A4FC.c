@@ -58,7 +58,7 @@ static inline f32 bitsToFloat(u32 bits) {
 
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
-    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541D18;
+    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - 1.0f;
 }
 
 static inline f32 sinShort(s32 angle) {
@@ -75,4 +75,44 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+
+void fn_8032A4FC(s32 id, s32 angle, u8 useAngle) {
+    UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+    if (actor != NULL) {
+        Vec3f pos;
+        u32 type;
+        s32 rupeeId;
+
+        Vec3f_copy(&pos, &actor->mPos);
+        pos.x += lbl_80541D14;
+        pos.y += lbl_80541D44;
+        pos.z = lbl_80541D10;
+
+        type = fn_80067334(lbl_80541D68 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+        rupeeId = fn_801F8544(fn_801F856C(), 'RUPY', actor->mLayer, &pos, type);
+        if (rupeeId >= 0) {
+            UnkActor* rupee = fn_801F666C(fn_801F856C(), rupeeId);
+
+            if (rupee != NULL) {
+                if (useAngle) {
+                    Vec3f velocity;
+
+                    angle += (s32)(lbl_80541D70 - lbl_80541D74 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+                    velocity.z = lbl_80541D3C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_80541D3C;
+                    velocity.x = lbl_80541D20 * sinShort(angle);
+                    velocity.y = lbl_80541D20 * cosShort(angle);
+                    Vec3f_copy(&rupee->mVelocity, &velocity);
+                } else {
+                    Vec3f velocity;
+
+                    velocity.z = lbl_80541D3C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_80541D3C;
+                    velocity.y = lbl_80541D20 - lbl_80541D78 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+                    velocity.x = lbl_80541D20 - lbl_80541D78 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+                    Vec3f_copy(&rupee->mVelocity, &velocity);
+                }
+            }
+        }
+    }
 }

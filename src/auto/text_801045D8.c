@@ -97,7 +97,6 @@ extern "C" {
 extern void* lbl_8053AAF8;
 extern void* lbl_8053AF80; /* sound manager */
 extern UnkStruct_8049C3B8 lbl_8049C3B8;
-extern const UnkStruct_80463C30 lbl_80463C30;
 extern const f32 lbl_8053C1F8; /* 0.0f */
 extern const f32 lbl_8053C1FC;
 extern const f32 lbl_8053C210;

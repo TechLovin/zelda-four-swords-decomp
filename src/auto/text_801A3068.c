@@ -98,4 +98,119 @@ void fn_801A3068(UnkActor* self);
 }
 
 void fn_801A3068(UnkActor* self) {
+    s32 i;
+
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2C8[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2C8[i + 4] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2C8[i + 8] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2C8[i + 12] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2C8[i + 16] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x28C[i] = 0;
+        self->unk_0x27C[i] = -1;
+        self->unk_0x29C[i] = 0;
+        self->unk_0x2AC[i] = 0;
+        self->unk_0x2BC[i] = 0;
+        self->unk_0x344[i] = 0;
+    }
+    self->unk_0x31C = 0;
+    self->unk_0x2C4 = -1;
+    self->unk_0x318 = 0;
+    self->unk_0x264 = 0;
+    self->unk_0x268 = 0;
+    self->unk_0x33C = lbl_8053E4F0;
+    self->unk_0x324 = lbl_8053E4FC;
+    self->unk_0x328 = lbl_8053E4FC;
+    self->unk_0x32C = lbl_8053E4FC;
+    self->unk_0x330 = lbl_8053E4FC;
+    self->unk_0x334 = lbl_8053E4FC;
+    self->unk_0x338 = lbl_8053E4FC;
+    self->unk_0x340 = lbl_8053E594;
+    self->unk_0x278 = -1;
+    self->unk_0x2C0 = 0;
+    self->unk_0x320 = -1;
+    self->unk_0x26C = 0;
+    self->unk_0x270 = 0;
+    self->mType = self->mParams & 0xF;
+
+    switch (self->mType) {
+        case 0:
+            if (self->unk_0x238 == 0) {
+                s32 index = self->mDirection * 4;
+
+                self->unk_0x264 = lbl_804A2B90[index + self->unk_0x248];
+                if ((self->unk_0x248 & 1) == 0) {
+                    self->unk_0x238 = 12;
+                } else {
+                    self->unk_0x238 = 10;
+                }
+                self->unk_0x248++;
+                self->unk_0x248 &= 3;
+            }
+            self->unk_0x0B0 = 0x0A040004;
+            self->unk_0x060[0] = lbl_8053E598;
+            self->unk_0x060[1] = lbl_8053E59C;
+            self->unk_0x060[2] = lbl_8053E5A0;
+            self->unk_0x060[3] = lbl_8053E5A4;
+            self->unk_0x070[0] = lbl_8053E5A8;
+            self->unk_0x070[1] = lbl_8053E554;
+            self->unk_0x070[2] = lbl_8053E5AC;
+            self->unk_0x070[3] = lbl_8053E53C;
+            self->mDirection = 2;
+            lbl_8053ABC0 = 0;
+            lbl_8053ABC5 = 0;
+            lbl_8053ABC4 = 0;
+            lbl_8053A0F8 = lbl_8053E4F8;
+            if (self->unkVirtual_0x34()) {
+                self->mState = 11;
+            } else {
+                self->mState = 0;
+            }
+            break;
+        case 1:
+            self->unk_0x108 = 10000;
+            self->unk_0x060[0] = lbl_8053E554;
+            self->unk_0x060[1] = lbl_8053E554;
+            self->unk_0x060[2] = lbl_8053E53C;
+            self->unk_0x060[3] = lbl_8053E53C;
+            self->unk_0x080[0] = lbl_8053E504;
+            self->unk_0x080[1] = lbl_8053E504;
+            self->unk_0x080[2] = lbl_8053E4F8;
+            self->unk_0x080[3] = lbl_8053E4F8;
+            self->mState = 14;
+            break;
+        case 2:
+            self->unk_0x108 = 10000;
+            self->unk_0x060[0] = lbl_8053E554;
+            self->unk_0x060[1] = lbl_8053E554;
+            self->unk_0x060[2] = lbl_8053E53C;
+            self->unk_0x060[3] = lbl_8053E53C;
+            self->unk_0x080[0] = lbl_8053E504;
+            self->unk_0x080[1] = lbl_8053E504;
+            self->unk_0x080[2] = lbl_8053E4F8;
+            self->unk_0x080[3] = lbl_8053E4F8;
+            self->mState = 18;
+            break;
+    }
 }

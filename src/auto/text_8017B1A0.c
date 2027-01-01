@@ -155,14 +155,14 @@ void fn_8017B1A0(UnkActor_8017B1A0* self) {
     isLarge = FALSE;
     Mtx_clearTranslation(mtx);
     if (self->unk_0x258 == 1) {
-        Mtx_setScale(mtx, lbl_8053DCA4, lbl_8053DCA4, lbl_8053DCA4);
+        Mtx_setScale(mtx, 2.0f, 2.0f, 2.0f);
         params.mMtx = &mtx;
         isLarge = TRUE;
     }
     index = self->unk_0x250 + 0x143;
     if (self->mLayer < 8) {
         void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_804668A8);
-        fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_8053DCA8, lbl_8053DCA8, &params);
+        fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, 1.0f, 1.0f, &params);
     }
     fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x250 + 0x143, isLarge, 2, -1, 0, 0, 0);
 }

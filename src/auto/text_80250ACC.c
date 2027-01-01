@@ -85,3 +85,20 @@ public:
     /* 0x1210 */ u8 unk_0x1210[0x1224 - 0x1210];
     /* 0x1224 */ s32 mTurn;
 };
+
+extern "C" BOOL fn_80250ACC(UnkPlayer* self) {
+    if (self->getMode() == 4 && self->getTurn() != self->getOrder()) {
+        return FALSE;
+    }
+    if (self->getMode() == 5 && self->mLeader >= 0) {
+        return FALSE;
+    }
+    if (self->mLeader >= 0) {
+        if (self->unk_0xBF0->unk_0xA0 >= 0x12) {
+            return TRUE;
+        }
+    } else if (self->unk_0xBF0->unk_0xA0 >= 0x14) {
+        return TRUE;
+    }
+    return FALSE;
+}

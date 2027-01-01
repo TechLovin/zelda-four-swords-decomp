@@ -192,3 +192,42 @@ s32 fn_80083A68(JKRHeap* heap);                                              /* 
 void* fn_804030C4(u32 type, const char* name);                               /* gets a resource from the archive */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_8053ADA8* fn_803B8414(UnkStruct_8053ADA8* self) {
+    self->vtable = lbl_804AFAB0;
+    fn_80066FFC(self->unk_0xF8, (void*)fn_8003B2CC, 0, sizeof(Vec3f), 10);
+    self->unk_0x28C = -1;
+    self->unk_0x290 = -1;
+    fn_80083A68(lbl_80529DEC.unk_0x008);
+    lbl_8053ADA8 = self;
+    lbl_8053AAF8->unk_0xA8->getResource('????', lbl_80476520);
+
+    for (int i = 0; i < 50; i++) {
+        self->mEmitters[i] = 0;
+    }
+
+    const ResTIMG* img = (const ResTIMG*)fn_804030C4('TIMG', lbl_80476534);
+    self->mPicture = new J2DPicture(img);
+    self->mPicture->setBlackWhite(JUTColor(0x000000FF), JUTColor(0));
+
+    self->unk_0xEC.x = lbl_80543440;
+    self->unk_0xEC.y = lbl_80543440;
+    self->unk_0xEC.z = lbl_80543440;
+    self->unk_0x1C = new UnkStruct_8045B46C(0, 0, 0, 8);
+    self->unk_0x20 = new UnkSoundObject_804578F4(&self->unk_0xEC, 0, 8);
+
+    for (int i = 0; i < 10; i++) {
+        self->unk_0xF8[i].x = lbl_80543440;
+        self->unk_0xF8[i].y = lbl_80543440;
+        self->unk_0xF8[i].z = lbl_80543440;
+        self->unk_0x170[i] = -1;
+    }
+
+    if (lbl_80529DEC.unk_0x118 == 9 && lbl_80529DEC.unk_0x11C == 3) {
+        lbl_80529DEC.unk_0x118 = 7;
+        lbl_80529DEC.unk_0x11C = 3;
+    }
+    return self;
+}
+#pragma cplusplus reset

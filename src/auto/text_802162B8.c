@@ -111,9 +111,9 @@ static inline void UnkStruct_802162B8_draw(UnkStruct_802162B8* self, s32 player,
                 f32 remaining = self->mTimer;
                 f32 x = lbl_8053FBE0 + scene->mLeft;
 
-                approach(&pos.x, x, remaining);
-                approach(&pos.y, y, remaining);
-                approach(&pos.z, lbl_8053FBE8, remaining);
+                pos.x = step(pos.x, x, remaining);
+                pos.y = step(pos.y, y, remaining);
+                pos.z = step(pos.z, lbl_8053FBE8, remaining);
                 fn_80230498(i, &pos, self->mAnim.mFrame + 0x33A, 0xFF, -0x80, -0x80, 1);
             }
         }

@@ -127,7 +127,7 @@ static inline void UnkPlayer_land(UnkPlayer* self) {
     if (self->unk_0x3FA >= 20 && self->mPos.z <= lbl_8054028C) {
         if (fn_8024189C(self) <= 0) {
             fn_80251AEC(self, 0x33);
-        } else if (isState4AOr4B(self->unk_0x1248)) {
+        } else if (self->unk_0x1248 == 0x4A || self->unk_0x1248 == 0x4B) {
             fn_80251AEC(self, self->unk_0x1248);
         } else {
             fn_80251AEC(self, 0);

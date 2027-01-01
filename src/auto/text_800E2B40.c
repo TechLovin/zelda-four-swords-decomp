@@ -702,6 +702,139 @@ void fn_80093108(void);
 void fn_800E5904(JFWDisplay* self, s32 count);          /* JFWDisplay::waitBlanking */
 void fn_800E5954(u32 tickRate, u16 frameRate);          /* waitForTick */
 
+/* What JFWSystem uses; the names are inferred from JSystem */
+#pragma cplusplus on
+struct JKRHeap;
+struct JKRAram;
+struct JUTDbPrint;
+struct JUTDirectPrint;
+struct JUTException;
+struct JUTConsoleManager;
+
+struct JKRThread {
+    /* 0x00 */ u8 unk_0x00[0x7C];
+}; // size 0x7C
+
+struct JUTGraphFifo {
+    /* 0x00 */ u8 unk_0x00[0x1C];
+}; // size 0x1C
+
+struct JUTFont {
+    /* 0x08 */ virtual ~JUTFont();
+    /* 0x0C */ virtual void setGX();
+    /* 0x10 */ virtual void setGX(const void* color1, const void* color2);
+    /* 0x14 */ virtual f32 drawChar_scale(f32 x, f32 y, f32 width, f32 height, int chr, bool flag);
+    /* 0x18 */ virtual int getLeading() const;
+    /* 0x1C */ virtual int getAscent() const;
+    /* 0x20 */ virtual int getDescent() const;
+    /* 0x24 */ virtual int getHeight() const;
+    /* 0x28 */ virtual int getWidth() const;
+
+    /* 0x04 */ u8 unk_0x04[0x6C];
+}; // size 0x70 as JUTResFont; the rest of the virtuals isn't needed here
+
+struct JUTConsole {
+    void setFontSize(f32 x, f32 y) {
+        mFontSizeX = x;
+        mFontSizeY = y;
+    }
+    void setFont(JUTFont* font) {
+        mFont = font;
+        setFontSize(font->getWidth(), font->getHeight());
+    }
+    void setPosition(s32 x, s32 y) {
+        mPositionX = x;
+        mPositionY = y;
+    }
+    void setHeight(u32 height) {
+        mHeight = height;
+        if (mHeight > mMaxLines) {
+            mHeight = mMaxLines;
+        }
+    }
+    void setVisible(bool visible) { mVisible = visible; }
+    void setOutput(u32 output) { mOutput = output; }
+
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ u32 mMaxLines;
+    /* 0x28 */ u8 unk_0x28[0x18];
+    /* 0x40 */ s32 mPositionX;
+    /* 0x44 */ s32 mPositionY;
+    /* 0x48 */ u32 mHeight;
+    /* 0x4C */ JUTFont* mFont;
+    /* 0x50 */ f32 mFontSizeX;
+    /* 0x54 */ f32 mFontSizeY;
+    /* 0x58 */ u32 mOutput;
+    /* 0x5C */ u8 unk_0x5C[0xC];
+    /* 0x68 */ bool mVisible;
+}; // size 0x6C
+
+extern "C" {
+/* JFWSystem::CSetUpParam */
+extern s32 lbl_80539E30;                    /* maxStdHeaps */
+extern u32 lbl_80539E34;                    /* sysHeapSize */
+extern u32 lbl_80539E38;                    /* fifoBufSize */
+extern u32 lbl_80539E3C;                    /* aramAudioBufSize */
+extern u32 lbl_80539E40;                    /* aramGraphBufSize */
+extern s32 lbl_80539E44;                    /* streamPriority */
+extern s32 lbl_80539E48;                    /* decompPriority */
+extern s32 lbl_80539E4C;                    /* aPiecePriority */
+extern const void* lbl_80539E50;            /* systemFontRes */
+extern const GXRenderModeObj* lbl_80539E54; /* renderMode */
+extern u32 lbl_80539E58;                    /* exConsoleBufferSize */
+
+/* JFWSystem */
+extern JKRHeap* lbl_8053AA28;           /* rootHeap */
+extern JKRHeap* lbl_8053AA2C;           /* systemHeap */
+extern JKRThread* lbl_8053AA30;         /* mainThread */
+extern JUTDbPrint* lbl_8053AA34;        /* debugPrint */
+extern JUTFont* lbl_8053AA38;           /* systemFont */
+extern JUTConsoleManager* lbl_8053AA3C; /* systemConsoleManager */
+extern JUTConsole* lbl_8053AA40;        /* systemConsole */
+extern bool lbl_8053AA44;               /* sInitCalled */
+
+void OSInit(void);
+void DVDInit(void);
+void* fn_80084370(u32 size);                                                     /* operator new */
+JKRHeap* fn_80081454(int maxHeaps, bool errorFlag);                              /* JKRExpHeap::createRoot */
+JKRHeap* fn_800814D4(u32 size, JKRHeap* parent, bool errorFlag);                 /* JKRExpHeap::create */
+void* fn_800838C8(JKRHeap* heap, u32 size, int alignment);                       /* JKRHeap::alloc */
+JKRThread* fn_800855CC(JKRThread* self, OSThread* threadRecord, s32 messageCount); /* JKRThread::JKRThread */
+/* JKRAram::create */
+JKRAram* fn_800790A8(u32 audioSize, u32 graphSize, s32 streamPriority, s32 decompPriority, s32 aramPriority);
+JUTVideo* fn_80092A98(const GXRenderModeObj* mode);                              /* JUTVideo::createManager */
+JUTGraphFifo* fn_8008E7A4(JUTGraphFifo* self, u32 size);                         /* JUTGraphFifo::JUTGraphFifo */
+BOOL fn_8008D110(void);                                                          /* JUTGamePad::init */
+JUTDirectPrint* fn_800898B0(void);                                               /* JUTDirectPrint::start */
+void fn_80087ABC(void);                                                          /* JUTAssertion::create */
+JUTException* fn_80089FF0(JUTDirectPrint* directPrint);                          /* JUTException::create */
+void fn_8008C944(void* buffer, u32 bufferSize);                                  /* JUTException::createConsole */
+JUTFont* fn_80090DF0(JUTFont* self, const void* resFont, JKRHeap* heap);         /* JUTResFont::JUTResFont */
+JUTDbPrint* fn_800891B8(JUTFont* font, JKRHeap* heap);                           /* JUTDbPrint::start */
+JUTFont* fn_80089264(JUTDbPrint* self, JUTFont* font);                           /* JUTDbPrint::changeFont */
+JUTConsoleManager* fn_80088B7C(JKRHeap* heap);                                   /* JUTConsoleManager::createManager */
+JUTConsole* fn_80087DC0(u32 columns, u32 maxLines, JKRHeap* heap);               /* JUTConsole::create */
+void fn_80088F88(JUTConsole* console);                                           /* JUTSetReportConsole */
+void fn_80088F98(JUTConsole* console);                                           /* JUTSetWarningConsole */
+}
+
+static inline void JUTCreateFifo(u32 size) {
+    JUTGraphFifo* fifo = (JUTGraphFifo*)fn_80084370(sizeof(JUTGraphFifo));
+
+    if (fifo != NULL) {
+        fn_8008E7A4(fifo, size);
+    }
+}
+
+/* JFWSystem::firstInit */
+static inline void JFWSystem_firstInit() {
+    OSInit();
+    DVDInit();
+    lbl_8053AA28 = fn_80081454(lbl_80539E30, false);
+    lbl_8053AA2C = fn_800814D4(lbl_80539E34, lbl_8053AA28, false);
+}
+#pragma cplusplus reset
+
 typedef struct J3DVertexData J3DVertexData;
 
 #pragma cplusplus on

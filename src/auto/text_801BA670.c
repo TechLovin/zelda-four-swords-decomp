@@ -60,11 +60,9 @@ static inline f32 Vec3f_LengthSq(const Vec3f* v) {
     return v->x * v->x + v->y * v->y + v->z * v->z;
 }
 
-#pragma cplusplus on
-static inline bool Vec3f_isZero(const Vec3f* v) {
+static inline BOOL Vec3f_isZero(const Vec3f* v) {
     return Vec3f_LengthSq(v) <= 32.0f * lbl_80539D44[0];
 }
-#pragma cplusplus reset
 
 static inline void Mtx_setTranslation(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][3] = x;

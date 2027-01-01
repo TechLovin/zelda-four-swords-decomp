@@ -109,7 +109,6 @@ void fn_801BA8F8(UnkActor* self) {
             if (self->mActorId == 'LTZR') {
                 UnkActor_setHitBox(self, lbl_8053EBB4, lbl_8053EBB8);
             }
-            self->vtable->unk_0xA8(self);
             if (lbl_8053EBC0 != self->mScale.x) {
                 fn_801CD950(&self->mScale.x, lbl_8053EBC0, lbl_8053EBC4);
                 self->mScale.y = self->mScale.x;

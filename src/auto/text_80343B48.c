@@ -72,7 +72,7 @@ struct UnkDrawParams {
     /* 0x00 */ UnkPaletteMap mPaletteMap;
     /* 0x18 */ Mtx* mMtx;
     /* 0x1C */ u8 unk_0x1C;
-    /* 0x1D */ u8 unk_0x1D;
+    /* 0x1D */ s8 unk_0x1D;
     /* 0x1E */ u8 unk_0x1E;
     /* 0x1F */ u8 unk_0x1F;
     /* 0x20 */ u8 unk_0x20;
@@ -133,5 +133,34 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80343B48(UnkActor_80343B48* self) {
+    UnkDrawParams params;
+    s32 i;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x1D = -1;
+    params.unk_0x1C = 1;
+    if (self->unk_0x274 == 2) {
+        params.unk_0x20 = 0;
+    }
+    if (self->unk_0x230 != 0) {
+        for (i = 0; i < 7; i++) {
+            if (i > 0) {
+                self->mPos = self->unk_0x2A4[i] + self->unk_0x2A4[0];
+            }
+            if (self->mPos.z <= lbl_80542350) {
+                self->mPos.z = lbl_80542354;
+            }
+            fn_801F06F0(self, lbl_80471FE0, self->unk_0x240 + self->unk_0x254[0] + 0x1CC, lbl_80542358, lbl_80542358, &params, 1);
+        }
+        self->mPos = self->unk_0x2A4[0];
+        if (self->unk_0x274 == 2 && self->mPos.z <= lbl_80542350) {
+            self->mPos.z = lbl_80542354;
+        }
+    }
 }
 #pragma cplusplus reset

@@ -16,6 +16,12 @@ struct Vec3f {
         z = otherZ;
     }
 
+    void set(f32 newX, f32 newY, f32 newZ) {
+        x = newX;
+        y = newY;
+        z = newZ;
+    }
+
     Vec3f& operator+=(const Vec3f& other) {
         *(__vec2x32float__*)&x = *(__vec2x32float__*)&x + *(const __vec2x32float__*)&other.x;
         z += other.z;
@@ -135,6 +141,70 @@ static inline void UnkClass_800F8210_start(UnkClass_800F8210* self, s32 layer, V
     }
     if (layer < 8) {
         fn_802F601C(lbl_8053AB10->unk_0x20, &self->mPos, 2, 0, strength, lbl_8053BFCC);
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_800FBA14(UnkActor* self) {
+    f32 distance;
+    s32 direction;
+    s32 player;
+    u16 angle;
+
+    if (fn_801F3D94(self, 1) == 1) {
+        self->mVelocity.x = lbl_8053BFAC;
+        self->mVelocity.y = lbl_8053BFAC;
+        self->mVelocity.z = lbl_8053BFFC;
+        return;
+    }
+    if (self->unk_0x268 != 0) {
+        self->unk_0x268 += 0x800;
+        if (self->unk_0x268 < 0x8000) {
+            return;
+        }
+        if (self->unk_0x268 > 0x10000) {
+            self->unk_0x268 = 0;
+        }
+    }
+
+    angle = 0;
+    distance = lbl_8053BFAC;
+    direction = 0;
+    player = 0;
+    fn_801EEC98(self, self->mId, &angle, &direction, &distance, &player, 0, 0);
+    if (self->mVelocity.z > lbl_8053C008) {
+        if (player >= 0) {
+            self->mPos.x += JMASSin(angle);
+            self->mPos.y += JMASCos(angle);
+        }
+    } else {
+        self->mFlags &= ~1;
+        self->mFlags |= 0x10;
+    }
+
+    self->mVelocity.z -= lbl_8053BFE0;
+    self->mPos += self->mVelocity;
+    if (self->mPos.z <= lbl_8053BFAC) {
+        if (self->mFlags & 8) {
+            self->unk_0x257 = 0;
+            fn_800FB6E0(self, 0);
+        } else {
+            self->mVelocity.x = self->unk_0x257;
+            self->mVelocity.y = lbl_8053C018 * self->unk_0x257;
+            self->mVelocity.z = lbl_8053BFAC;
+            self->mPos.z = lbl_8053BFAC;
+            self->mState = 5;
+            self->unk_0x234 = 25;
+        }
+        UnkClass_800F8210_start(&self->unk_0x290, self->mLayer, self->mPos, 1);
+        fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_8053BFA8, lbl_8053BFAC);
+        fn_801F0E34(self, 0x4002C, 0);
+        fn_80134DE4(lbl_8053AAF8, 2, 0);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4E6, 0, 0, 0, 0, 1, lbl_8053BFCC);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4E7, 0, 0, 0, 0, 1, lbl_8053BFCC);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4E8, 0, 0, 0, 0, 1, lbl_8053BFCC);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x4E9, 0, 0, 0, 0, 1, lbl_8053BFCC);
     }
 }
 #pragma cplusplus reset

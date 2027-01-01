@@ -414,6 +414,11 @@ static inline bool JAISeq_prepareGetSeqData(JAISeq* self) {
     return false;
 }
 
+/* __restrict: the state doesn't overlap the activity passed by value to the caller */
+static inline void JAISeq_setState(JAISeq* __restrict self, u8 state) {
+    self->mState = state;
+}
+
 /* JAISeq::playSeqData_ (name inferred) */
 static inline void JAISeq_playSeqData(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity) {
     fn_800367D8(&self->mTrack, self->mSeqData.mBase, self->mSeqData.mOffset);
@@ -427,7 +432,7 @@ static inline void JAISeq_playSeqData(JAISeq* self, const JASSoundParams& params
     fn_800367F8(&self->mTrack);
 }
 
-extern "C" bool fn_80023E8C(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity) {
+extern "C" bool fn_80023E8C(JAISeq* __restrict self, const JASSoundParams& params, JAISoundActivity activity) {
     switch (self->mState) {
         case 2:
             self->unk_0x1F_4 = 0;

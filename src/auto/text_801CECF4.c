@@ -144,6 +144,11 @@ static inline f32 invSqrt(f32 x) {
     return lbl_8053EFE4 * guess * (lbl_8053EFE8 - x * (guess * guess));
 }
 
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
 static inline f32 Vec2f_squared(const Vec2f* self) {
     return square(self->x) + square(self->y);
 }
@@ -159,4 +164,39 @@ static inline void Vec2f_normalize(Vec2f* self) {
     if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
         Vec2f_scale(self, invSqrt(length));
     }
+}
+
+u8 fn_801CECF4(UnkActor* self, s32 actorId, f32 speed, f32 range) {
+    s32 player = getClosestPlayer(self, &self->mPos, range);
+    u8 result;
+    s32 id;
+
+    if (player < 0) {
+        return FALSE;
+    }
+
+    result = FALSE;
+    id = fn_801F9484(fn_801F856C(), actorId, self->mLayer, &self->mPos, 0, -1, -1);
+    if (id >= 0) {
+        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+        if (actor != NULL) {
+            const Vec3f* target = &self->mPlayerPos[player];
+            Vec2f velocity;
+
+            velocity.y = target->y - self->mPos.y;
+            velocity.x = target->x - self->mPos.x;
+            if (Vec2f_squared(&velocity) <= lbl_8053EFE0 * lbl_80539D44[0]) {
+                velocity.x = lbl_8053EFC4;
+                velocity.y = speed;
+            } else {
+                Vec2f_normalize(&velocity);
+                Vec2f_scale(&velocity, speed);
+            }
+            fn_801D2CF0(actor, &velocity);
+            result = TRUE;
+        }
+    }
+
+    return result;
 }

@@ -153,10 +153,7 @@ s32 fn_802252F4(UnkVec2_80226AE0* pos, s32 layer) {
             return isInTable13(lbl_8046AAE8, tile);
         }
         if (fn_802D6A9C()->unk_0x4 == 7 && fn_802D6A9C()->unk_0x8 == 2) {
-            if (isLayerRemapped(layer)) {
-                return isInTable5(lbl_8046AB20, tile);
-            }
-            return isInTable13(lbl_8046AB04, tile);
+            return isInLayerTable(tile, layer);
         }
         return FALSE;
     } else {

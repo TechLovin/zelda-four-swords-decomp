@@ -31,9 +31,61 @@ s32 fn_802486A0(UnkPlayer* player);
 s32 fn_80247BD4(UnkPlayer* player);
 
 static inline u8 isState33Or34(UnkPlayer* player) {
-    return player->unk_0x1244 == 0x33 || player->unk_0x1240 == 0x33 || player->unk_0x1240 == 0x34;
+    if (player->unk_0x1244 == 0x33 || player->unk_0x1240 == 0x33 || player->unk_0x1240 == 0x34) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
 static inline u8 isState34(UnkPlayer* player) {
-    return player->unk_0xD2D != 0 || player->unk_0x1244 == 0x34 || player->unk_0x1240 == 0x34;
+    if (player->unk_0xD2D != 0 || player->unk_0x1244 == 0x34 || player->unk_0x1240 == 0x34) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u8 fn_80270ABC(UnkPlayer* player) {
+    if (player->unk_0xCE8 == TRUE) {
+        return TRUE;
+    }
+    if (player->unk_0xCEE == TRUE) {
+        return TRUE;
+    }
+    if (player->unk_0x1216 != 0) {
+        return TRUE;
+    }
+    if (player->unk_0x1215 != 0) {
+        return TRUE;
+    }
+    if (player->unk_0xCF0 == TRUE) {
+        return TRUE;
+    }
+    if (fn_802412CC(player) == TRUE) {
+        return TRUE;
+    }
+    if (fn_802411D8(player) == TRUE) {
+        return TRUE;
+    }
+    if (isState33Or34(player)) {
+        return TRUE;
+    }
+    if (isState34(player)) {
+        return TRUE;
+    }
+    if (fn_80240808(player) && fn_802486A0(player) == 5) {
+        return TRUE;
+    }
+    if (player->unk_0x1240 == 1) {
+        return TRUE;
+    }
+    if (player->unk_0x1240 == 0x19 || player->unk_0x1244 == 0x19) {
+        return TRUE;
+    }
+    if (fn_80247BD4(player) > 0) {
+        return TRUE;
+    }
+    if (player->unk_0x468 > 0) {
+        return TRUE;
+    }
+    return player->unk_0x464 > 0;
 }

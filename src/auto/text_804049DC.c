@@ -89,6 +89,18 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 #pragma cplusplus on
 extern "C" void fn_804049DC(UnkStruct_8040B388* self) {
     if (self->unk_0x38C & 0x10) {
+        for (int i = 0; i < 3; i++) {
+            self->unk_0x0C8[i]->setUnk20(0);
+            self->unk_0x0C8[i]->setUnk22(0);
+            self->unk_0x0C8[i]->setUnk24(0);
+            self->unk_0x0C8[i]->setUnk26(0);
+        }
+        for (int i = 0; i < 18; i++) {
+            self->unk_0x0D4[i]->setUnk20(0);
+            self->unk_0x0D4[i]->setUnk22(0);
+            self->unk_0x0D4[i]->setUnk24(0);
+            self->unk_0x0D4[i]->setUnk26(0);
+        }
         for (int i = 0; i < 6; i++) {
             self->unk_0x228[i]->unk_0x22 = 0;
         }

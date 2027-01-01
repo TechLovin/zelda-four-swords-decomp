@@ -60,11 +60,7 @@ static inline void setHole(UnkActor_8032221C* self, f32 x, f32 y) {
 }
 
 static inline void startFalling(UnkActor_8032221C* self, const Vec3f* pos) {
-    f32 x = pos->x;
-    f32 y = pos->y;
-
-    self->mHoleX = lbl_80541ADC + ((s32)x & 0xFFF0);
-    self->mHoleY = lbl_80541ADC + ((s32)y & 0xFFF0);
+    setHole(self, pos->x, pos->y);
     self->mIsFalling = 1;
     self->unk_0x2AC = 1;
     self->mPos.z = lbl_80541AE0;

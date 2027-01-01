@@ -155,6 +155,93 @@ void* fn_80033730(void* self, s16 flag) {
     return self;
 }
 
+void fn_80033778(void* unused, JASTrack* track, u32 index, u32 value) {
+    fn_80033098(track->mRegisters, 3, value);
+    if (index < 0x40) {
+        fn_80033098(track->mRegisters, index, value);
+        return;
+    }
+
+    switch (index) {
+    case 0x40:
+    case 0x41:
+    case 0x42:
+    case 0x43:
+    case 0x44:
+    case 0x45:
+    case 0x46:
+    case 0x47:
+    case 0x48:
+    case 0x49:
+    case 0x4A:
+    case 0x4B:
+    case 0x4C:
+    case 0x4D:
+    case 0x4E:
+    case 0x4F:
+        track->mPort.mValues[index - 0x40] = value;
+        break;
+    case 0x62:
+        fn_8003875C(track, value);
+        break;
+    case 0x63:
+        track->unk_0x22A = value;
+        break;
+    case 0x64:
+        track->unk_0x230 = value;
+        break;
+    case 0x65:
+        track->mGateRate = value;
+        break;
+    case 0x66:
+        track->mSkipSamples = value;
+        break;
+    case 0x67:
+        track->unk_0x22C = (u8)value;
+        break;
+    case 0x68:
+        track->unk_0x22E = (u8)value;
+        break;
+    case 0x69:
+        track->unk_0x218 = value / 32767.0f;
+        break;
+    case 0x6A:
+        track->mReleasePrio = (value >> 8) & 0xFF;
+        track->mNoteOnPrio = value;
+        break;
+    case 0x6B:
+        track->mNoteOnPrio = value;
+        break;
+    case 0x6C:
+        track->mReleasePrio = value;
+        break;
+    case 0x6D:
+        track->mDirectRelease = value;
+        break;
+    case 0x6E:
+        track->mVibDepth = value / 1524.0f;
+        break;
+    case 0x6F:
+        track->mVibDepth = value / 12192.0f;
+        break;
+    case 0x70:
+        track->mTremDepth = value / 256.0f;
+        break;
+    case 0x71:
+        track->mVibPitch = value / 64.0f;
+        break;
+    case 0x72:
+        track->mTremPitch = value / 64.0f;
+        break;
+    case 0x73:
+        track->mVibDelay = value;
+        break;
+    case 0x74:
+        track->mTremDelay = value;
+        break;
+    }
+}
+
 /* JASSeqParser::conditionCheck: tests register 3 for the conditional commands */
 #pragma cplusplus on
 static inline bool JASSeqParser_conditionCheck(void* self, JASTrack* track, s32 condition) {

@@ -98,3 +98,61 @@ static inline void releaseEmitters(UnkStruct_8021F924* self) {
     self->mTimer = 0;
     self->mState = 0;
 }
+
+BOOL fn_8021F4B0(UnkStruct_8021F924* self) {
+    BOOL result = FALSE;
+
+    self->mTimer++;
+    if (self->mTimer < 0) {
+        self->mTimer = 0;
+    }
+    switch (self->mState) {
+        case 1:
+            if (self->mTimer >= 240) {
+                self->mTimer = 0;
+                self->mState = 2;
+            } else {
+                f32 steps = 240 - self->mTimer;
+                stepToward(&self->mPos.x, self->unk_0x14.x, steps);
+                stepToward(&self->mPos.y, self->unk_0x14.y, steps);
+                stepToward(&self->mPos.z, self->unk_0x14.z, steps);
+                placeEmitters(self);
+            }
+            break;
+        case 2:
+            if (self->mTimer >= 60) {
+                self->mTimer = 0;
+                self->mState = 3;
+            }
+            break;
+        case 3:
+            if (self->mTimer >= 120) {
+                self->mTimer = 0;
+                self->mState = 4;
+                result = TRUE;
+            } else {
+                f32 steps = 120 - self->mTimer;
+                stepToward(&self->mPos.x, self->unk_0x20.x, steps);
+                stepToward(&self->mPos.y, self->unk_0x20.y, steps);
+                stepToward(&self->mPos.z, self->unk_0x20.z, steps);
+                placeEmitters(self);
+            }
+            break;
+        case 4:
+            result = TRUE;
+            break;
+        case 5:
+            result = TRUE;
+            if (self->mTimer >= 60) {
+                releaseEmitters(self);
+            } else {
+                f32 steps = 60 - self->mTimer;
+                stepToward(&self->mPos.z, self->unk_0x2C, steps);
+                stepToward(&self->mScale, lbl_8053FDDC, steps);
+                placeEmitters(self);
+                scaleEmitters(self, self->mScale);
+            }
+            break;
+    }
+    return result;
+}

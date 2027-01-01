@@ -92,7 +92,7 @@ static inline u8 isPlayerOn(const UnkActor_8010645C* self, s32 player) {
     f32 right;
     f32 bottom;
 
-    if (fn_8023DE58(player) != layer) {
+    if (layer != fn_8023DE58(player)) {
         return FALSE;
     }
     Vec3f_copy(&pos, fn_8023E724(player));
@@ -114,7 +114,7 @@ void fn_8010645C(UnkActor_8010645C* self) {
 
     fn_801F5930(self);
     switch (self->mState) {
-        default:
+        case 3:
             break;
         case 0:
             for (i = 0; i < 4; i++) {

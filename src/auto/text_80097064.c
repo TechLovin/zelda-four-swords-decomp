@@ -3700,7 +3700,7 @@ extern "C" void fn_800A13AC(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
 
     if (load) {
         fn_80092984(texture, 0);
-        fn_800A1938(self, texture, JUTColor(self->mBlack), JUTColor(self->mWhite));
+        fn_800A1938(self, texture, self->mBlack, self->mWhite);
     }
 
     JUTColor color(self->mColorAlpha | 0xFFFFFFFFFFFFFF00ULL);

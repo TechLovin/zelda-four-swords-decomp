@@ -148,12 +148,6 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-// Steps drawn with the animated sprites that start at 0x1B3
-static inline bool isAnimated(const UnkActor_8036AC58* self) {
-    return self->unk_0x240 == 0x1C || self->unk_0x240 == 0x1D || self->unk_0x240 == 0x1E || self->unk_0x240 == 0x21 ||
-           self->unk_0x240 == 0x22 || self->unk_0x240 == 0x23;
-}
-
 static inline void drawShadow(UnkActor_8036AC58* self, s32 index, UnkDrawParams* params) {
     if (self->unk_0x138 == NULL) {
         fn_801EF830(self->mLayer, &self->mPos, params, 7, lbl_80474E48, index, 0);

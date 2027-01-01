@@ -213,11 +213,11 @@ typedef union JASMixConfig {
 
 /* JAudio2's JASCalc::clamp01 */
 static inline f32 JASCalc_clamp01(f32 value) {
-    if (value <= lbl_8053B0C4) {
-        return lbl_8053B0C4;
+    if (value <= 0.0f) {
+        return 0.0f;
     }
-    if (value >= lbl_8053B0C0) {
-        return lbl_8053B0C0;
+    if (value >= 1.0f) {
+        return 1.0f;
     }
     return value;
 }
@@ -373,6 +373,56 @@ extern "C" void fn_8002AE78(JASChannel* self, s32 keySweep, u32 count) {
     }
     self->mKeySweepCount = count;
 }
+
+#pragma cplusplus on
+extern "C" void fn_8002AEDC(JASChannel* self, JASDspTChannel* dspChannel, u16* mixerVolume, const JASEffectParams* params) {
+    JASPanVector panVector;
+    JASPanVector fxmixVector;
+    JASPanVector dolbyVector;
+
+    panVector.mSound = self->mSoundParams.mPan;
+    panVector.mChannel = self->mParams.mPan;
+    panVector.mEffect = params->mPan;
+    fxmixVector.mSound = self->mSoundParams.unk_0x04;
+    fxmixVector.mChannel = self->mParams.unk_0x10;
+    fxmixVector.mEffect = params->mFxmix;
+    dolbyVector.mSound = self->mSoundParams.unk_0x10;
+    dolbyVector.mChannel = self->mParams.unk_0x14;
+    dolbyVector.mEffect = params->mDolby;
+
+    f32 pan = 0.5f;
+    f32 dolby = 0.0f;
+    switch (fn_8002C358()) {
+    case 0:
+        break;
+    case 1:
+        pan = JASChannel_calcPan(&panVector);
+        break;
+    case 2:
+        pan = JASChannel_calcPan(&panVector);
+        dolby = JASChannel_calcEffect(&dolbyVector);
+        break;
+    }
+    f32 fxmix = JASChannel_calcEffect(&fxmixVector);
+
+    f32 volume = self->mVelocity / 127.0f;
+    volume *= volume;
+    volume *= self->mParams.mVolume * (self->mSoundParams.mVolume * params->mVolume) *
+              (params->mTremolo * fn_8002D634(&self->mTremolo) + 1.0f);
+    if (volume < 0.0f) {
+        volume = 0.0f;
+    }
+
+    pan = JASCalc_clamp01(pan);
+    fxmix = JASCalc_clamp01(fxmix);
+    dolby = JASCalc_clamp01(dolby);
+    if (self->mMixConfig[0] == 0xFFFF) {
+        fn_8002BC40(self, dspChannel, volume, pan, fxmix, dolby);
+    } else {
+        fn_8002BD78(self, mixerVolume, volume, pan, fxmix, dolby);
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 fn_8002B18C(s32 type, JASDspTChannel* dspChannel, void* data) {

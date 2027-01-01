@@ -981,6 +981,8 @@ typedef struct J2DMaterialFactory {
 } J2DMaterialFactory;
 
 extern "C" {
+extern const GXColorS10 lbl_8053BB00;             /* j2dDefaultTevColor */
+extern const J2DGXColor lbl_8053BB0C;             /* j2dDefaultTevKColor */
 extern J2DTevSwapModeInfo lbl_8053BB10;            /* j2dDefaultTevSwapMode */
 extern const J2DTevSwapModeTableInfo lbl_8053BB14; /* default swap table: r, g, b, a */
 

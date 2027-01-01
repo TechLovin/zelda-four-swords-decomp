@@ -122,3 +122,32 @@ static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801A3CFC(UnkActor* self) {
+    UnkDrawParams params;
+
+    if (!lbl_8053ABC8) {
+        lbl_8053ABC8 = 1;
+    }
+
+    self->mDrawParams = params;
+    if (self->unk_0xA0 >= 0 && lbl_8053E5D0 != self->unk_0x48) {
+        params.unk_0x30 = 8;
+        Mtx_setScale(lbl_804C6640, self->unk_0x48, self->unk_0x4C, self->unk_0x4C);
+        params.mMtx = &lbl_804C6640;
+        self->mDrawParams = params;
+    } else if (self->unk_0xA4 != 0) {
+        fn_80046CFC(lbl_804C6640, lbl_8053E5D4, lbl_8053E5D4, lbl_8053E5D4);
+        if (self->unk_0xA4 < 100) {
+            if (!(self->unk_0xA4 & 2)) {
+                Mtx_setOffset(lbl_804C6640, 1.0f, 0.0f, 0.0f);
+            } else {
+                Mtx_setOffset(lbl_804C6640, -1.0f, 0.0f, 0.0f);
+            }
+        }
+        params.mMtx = &lbl_804C6640;
+        self->mDrawParams = params;
+    }
+}
+#pragma cplusplus reset

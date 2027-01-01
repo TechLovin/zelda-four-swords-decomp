@@ -207,6 +207,36 @@ static inline void JAISeCategoryMgr_stopSoundID(JAISeCategoryMgr* self, u32 id) 
     }
 }
 
+void fn_80021FF0(JAISe* self, u8 active, const JASSoundParams* params, JAISoundActivity activity); /* JAISe::mixOut_ */
+void fn_8002DC74(JASSoundParams* self, const JASSoundParams* a, const JASSoundParams* b); /* JASSoundParams::combine */
+
+/* Mixes the category's sounds: only the first mMaxActiveSe ones are active, if there's a limit */
+static inline void JAISeCategoryMgr_mixOut(JAISeCategoryMgr* self, const JASSoundParams* params, JAISoundActivity activity) {
+    s32 count = self->unk_0x68;
+    JSUPtrLink* link = self->mSeList.mHead;
+
+    if (count > 0) {
+        while (link != NULL && count > 0 && ((JAISe*)link->mObject)->mPriority != 0xFFFFFFFF) {
+            fn_80021FF0(link->mObject, TRUE, params, activity);
+            link = link->mNext;
+            count--;
+        }
+        while (link != NULL) {
+            fn_80021FF0(link->mObject, FALSE, params, activity);
+            link = link->mNext;
+        }
+    } else {
+        while (link != NULL && ((JAISe*)link->mObject)->mPriority != 0xFFFFFFFF) {
+            fn_80021FF0(link->mObject, TRUE, params, activity);
+            link = link->mNext;
+        }
+        while (link != NULL) {
+            fn_80021FF0(link->mObject, FALSE, params, activity);
+            link = link->mNext;
+        }
+    }
+}
+
 struct UnkStruct_800232F8;
 
 #pragma cplusplus on

@@ -72,11 +72,11 @@ static inline f32 coss(s16 angle) {
 static inline f32 fastSqrt(f32 x) {
     f32 guess;
 
-    if (x <= 0.0f) {
+    if (x <= lbl_805425D8) {
         return x;
     }
     guess = __frsqrte(x);
-    return x * (0.5f * guess * (3.0f - x * (guess * guess)));
+    return x * (lbl_80542600 * guess * (lbl_80542604 - x * (guess * guess)));
 }
 
 static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {

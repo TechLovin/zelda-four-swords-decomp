@@ -104,6 +104,12 @@ static inline s32 clampAmount(s32 amount) {
     return amount;
 }
 
+static inline void setLimtAmount(UnkActor* self, UnkLimt* limt, s32 amount) {
+    limt->unk_0x250 = self->mId;
+    limt->unk_0x254 = -28.0f;
+    limt->unk_0x24C = amount;
+}
+
 static inline void UnkLimt_set(UnkLimt* limt, s32 amount, s32 id, f32 offset) {
     limt->unk_0x250 = id;
     limt->unk_0x254 = offset;

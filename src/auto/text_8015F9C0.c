@@ -111,26 +111,22 @@ void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color); /* J2DFillB
 void fn_8013B460(UnkStruct_8053AB10* self);
 extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_8053D628; /* 0.0f */
-extern const f32 lbl_8053D63C; /* 1.0f */
-extern const f32 lbl_8053D640; /* 1.0f / 30.0f */
-extern const f32 lbl_8053D644; /* 2.0f */
-extern const f32 lbl_8053D648; /* 159.0f */
-extern const f32 lbl_8053D64C; /* 20.0f */
-extern const f32 lbl_8053D650; /* 15.0f */
-extern const f32 lbl_8053D654; /* 6.0f */
-extern const f32 lbl_8053D658; /* -256.0f */
-extern const f32 lbl_8053D65C; /* 256.0f */
-extern const f32 lbl_8053D660; /* 80.0f */
-extern const f32 lbl_8053D664; /* 4.0f */
-extern const f32 lbl_8053D668; /* 255.0f */
-extern const f32 lbl_8053D66C; /* 48.0f */
 
-void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color); /* J2DFillBox */
-void fn_8013B460(UnkStruct_8053AB10* self);
 void fn_8015F454(JUTTexture* texture, const TBox2& dst, const TBox2& src, TColor color, const void* arg4,
                  JUTTexture* mask, u8 arg6, u8 arg7);
 void fn_8030C5F0(UnkCamera* self, const Vec3f& pos, u8 useScissor, u8 normalized, Vec3f* out);
+}
+
+// Black bars at the top and bottom of the screen.
+inline void drawBars(f32 ratio) {
+    TColor color(0, 0, 0, 255.0f * ratio);
+    f32 barHeight;
+
+    fn_8013B460(lbl_8053AB10);
+    barHeight = 48.0f * ratio;
+    fn_80093BD0(0.0f, 0.0f, lbl_8053A980->getFbWidth(), barHeight, color);
+    fn_80093BD0(0.0f, lbl_8053A980->getEfbHeight() - barHeight, lbl_8053A980->getFbWidth(),
+                lbl_8053A980->getEfbHeight(), color);
 }
 #pragma cplusplus reset
 

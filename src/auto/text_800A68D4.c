@@ -5436,6 +5436,7 @@ extern "C" void* fn_800B193C(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
+#ifndef J2DPICTUREEX_STREAM_DECLS
 struct JSURandomInputStream : public JSUInputStream {
     /* 0x18 */ virtual s32 getLength() const;
     /* 0x1C */ virtual s32 getPosition() const;
@@ -5467,6 +5468,7 @@ s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURan
 /* J2DPane::makePaneExStream */
 void fn_80096684(struct J2DPane* self, struct J2DPane* parent, JSURandomInputStream* stream);
 }
+#endif
 
 extern "C" bool fn_800B1954(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
     return self->append(img, 0, blend);

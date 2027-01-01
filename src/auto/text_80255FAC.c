@@ -95,9 +95,9 @@ void fn_802F745C(void* arg0, const Vec3f* pos, void* texture, UnkDrawParams* par
 }
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_805400A0;
-    mtx[1][3] = lbl_805400A0;
-    mtx[2][3] = lbl_805400A0;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a rotation around x, y, then z, scaled */

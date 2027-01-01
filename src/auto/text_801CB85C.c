@@ -77,8 +77,7 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    x = lbl_8053EF8C * guess * (lbl_8053EF90 - x * (guess * guess));
-    return x;
+    return lbl_8053EF8C * guess * (lbl_8053EF90 - x * (guess * guess));
 }
 
 u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radius, f32 speed) {
@@ -116,15 +115,15 @@ u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radiu
         pushed = TRUE;
         angle = atan2Angle(velocity->x, velocity->y);
         awayAngle = atan2Angle(dx, dy);
-        if (angleDistance(angle, awayAngle) > lbl_8053EF8C) {
+        if (lbl_8053EF88 * fabsf((s16)(angle - awayAngle)) > lbl_8053EF8C) {
             f32 leftDistance;
             f32 rightDistance;
 
             left = angle + 0x4000;
             right = angle - 0x4000;
-            leftDistance = angleDistance(awayAngle, left);
-            rightDistance = angleDistance(awayAngle, right);
-            if (leftDistance < rightDistance) {
+            rightDistance = fabsf((s16)(awayAngle - right));
+            leftDistance = fabsf((s16)(awayAngle - left));
+            if (lbl_8053EF88 * leftDistance < lbl_8053EF88 * rightDistance) {
                 dx = sinShort(left);
                 dy = cosShort(left);
             } else {

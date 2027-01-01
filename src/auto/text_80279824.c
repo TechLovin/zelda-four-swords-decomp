@@ -13,18 +13,21 @@ struct Vec3f {
     /* 0x8 */ f32 z;
 }; // size 0xC
 
+struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+}; // size 0x8
+
 struct UnkBox {
+    // the bottom stays as it is
     void grow(f32 amount) {
-        left -= amount;
-        top -= amount;
-        right += amount;
-        bottom += amount;
+        min.x -= amount;
+        min.y -= amount;
+        max.x += amount;
     }
 
-    /* 0x0 */ f32 left;
-    /* 0x4 */ f32 top;
-    /* 0x8 */ f32 right;
-    /* 0xC */ f32 bottom;
+    /* 0x0 */ Vec2f min;
+    /* 0x8 */ Vec2f max;
 }; // size 0x10
 
 struct UnkScene {
@@ -129,5 +132,106 @@ static inline void UnkPlayer_land(UnkPlayer* self) {
         } else {
             fn_80251AEC(self, 0);
         }
+    }
+}
+
+extern "C" void fn_80279824(UnkPlayer* self) {
+    Vec3f_addTo(&self->mPos, &self->unk_0x350);
+    if (self->mPos.z < 0.0f) {
+        self->mPos.z = 0.0f;
+    }
+    if (self->unk_0x350.z >= -4.0f) {
+        self->unk_0x350.z -= 0.25f;
+        if (self->unk_0x350.z < -4.0f) {
+            self->unk_0x350.z = -4.0f;
+        }
+    }
+
+    self->unk_0x3FA++;
+    if (self->unk_0x3FA < 10) {
+        if (self->unk_0x488 > 0) {
+            self->unk_0x3FD = 0;
+        } else {
+            self->unk_0x3FD = 1;
+        }
+    } else if (self->unk_0x3FA < 14) {
+        self->unk_0x3FD = 2;
+    } else {
+        self->unk_0x3FD = 3;
+    }
+
+    if (self->unk_0x11E4 == 3) {
+        self->unk_0x11E9 = 1;
+
+        int layer = self->mLayer;
+        UnkBox box = fn_802D6A9C()->getLayerBox(layer);
+        box.grow(-16.0f);
+        UnkPlayer_land(self);
+    } else {
+        if (self->mPos.z <= lbl_8054028C) {
+            fn_802808E8(self, lbl_805402A4);
+        }
+        UnkPlayer_land(self);
+    }
+
+    if (self->unk_0x135C != 0) {
+        switch (self->mDirection) {
+            case 0:
+            case 1:
+            case 3:
+                fn_8013CB44(self->unk_0x135C, &self->mPos, 0, 0, 1);
+                break;
+            case 2:
+                fn_8013CB44(self->unk_0x135C, &self->mPos, 0, -1, 1);
+                break;
+        }
+        fn_800EF008(0, lbl_8046BC98[self->mDirection], 0, self->unk_0x135C->mGlobalRot);
+    }
+
+    if (self->unk_0x132C != 0) {
+        self->unk_0x1344.x = self->mPos.x;
+        self->unk_0x1344.y = self->mPos.y;
+        self->unk_0x1344.z = self->mPos.z;
+        if (self->mDirection == 2) {
+            self->unk_0x1344.y -= lbl_805402A0;
+        } else if (self->mDirection == 3) {
+            self->unk_0x1344.y += lbl_805402A0;
+        }
+        self->unk_0x1330.mPos.x = self->unk_0x1344.x;
+        self->unk_0x1330.mPos.y = self->unk_0x1344.y;
+        self->unk_0x1330.mPos.z = self->unk_0x1344.z;
+        fn_800EF008(0, lbl_8046BC98[self->mDirection], 0, self->unk_0x132C->mGlobalRot);
+    }
+
+    if (self->mPos.z <= lbl_8054028C) {
+        if (fn_8022461C(&self->mPos, self->mLayer) == 0x39) {
+            if (self->unk_0x1370 == 0) {
+                self->unk_0x1370 =
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x3D4, 0, -1, &self->unk_0x13A8, 0, 1, lbl_80540288);
+            } else {
+                fn_8013CB44(self->unk_0x1370, &self->mPos, 0, -1, 1);
+            }
+            if (self->unk_0x136C != 0) {
+                self->unk_0x136C->becomeInvalidEmitter();
+                self->unk_0x136C = 0;
+            }
+        } else {
+            if (self->unk_0x136C == 0) {
+                self->unk_0x136C =
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x3D3, 0, -1, &self->unk_0x1398, 0, 1, lbl_80540288);
+            } else {
+                fn_8013CB44(self->unk_0x136C, &self->mPos, 0, -1, 1);
+            }
+            if (self->unk_0x1370 != 0) {
+                self->unk_0x1370->becomeInvalidEmitter();
+                self->unk_0x1370 = 0;
+            }
+        }
+    }
+
+    if (self->unk_0x11E4 == 0x17 || self->unk_0x11E4 == 0x19) {
+        fn_802685D4(self);
+    } else {
+        fn_80268B3C(self);
     }
 }

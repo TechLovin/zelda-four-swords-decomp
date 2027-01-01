@@ -17,11 +17,8 @@ struct Vec3f {
         z = z_;
     }
     Vec3f& operator=(const Vec3f& other) {
-        f32 otherZ = other.z;
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
-
-        z = otherZ;
-        *(__vec2x32float__*)&x = xy;
+        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+        z = other.z;
         return *this;
     }
 }; // size 0xC
@@ -197,10 +194,10 @@ s32 fn_801A4FB4(UnkActor* self) {
     if (self->unk_0x0D4 == 1) {
         switch (reaction) {
         case 1:
-            speed = lbl_8053E618 + getRandomSigned();
+            speed = 5.0f + getRandomSigned();
             break;
         case 2:
-            speed = lbl_8053E5E8 + getRandomSigned();
+            speed = 2.0f + getRandomSigned();
             break;
         case 3:
             if (self->mHealth - 10 <= 0) {

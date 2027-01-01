@@ -68,12 +68,10 @@ static inline f32 clamp01(f32 x) {
 
 /* where x lies between from (0) and to (1) */
 static inline f32 getRatio(f32 x, f32 from, f32 to) {
-    f32 ratio = lbl_8053F678;
-
-    if (from != to) {
-        ratio = (x - from) * (lbl_8053F67C / (to - from));
+    if (from == to) {
+        return 0.0f;
     }
-    return ratio;
+    return (x - from) * (1.0f / (to - from));
 }
 
 static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
@@ -110,4 +108,28 @@ static inline void Vec3f_Normalize(Vec3f* v) {
     if (!(lengthSq <= lbl_8053F680 * lbl_80539D44[0])) {
         Vec3f_Scale(v, invSqrt(lengthSq));
     }
+}
+
+void fn_801EB00C(UnkStruct_801EB950* self, const Vec3f* pos, Vec3f* offset) {
+    Vec3f pull;
+    Vec3f push;
+
+    Vec3f_Set(&pull, lbl_8053F678, lbl_8053F678, lbl_8053F678);
+    if (pos->z <= self->mMaxHeight) {
+        f32 distance = fastSqrt(square(pos->x - self->mPos.x) + square(pos->y - self->mPos.y));
+
+        if (distance <= self->mInnerRadius) {
+            f32 ratio = clamp01(getRatio(distance, self->mInnerRadius, self->mOuterRadius));
+            f32 strength = ratio * (self->mOuterPull - self->mInnerPull) + self->mInnerPull;
+
+            Vec3f_Sub(&pull, &self->mPos, pos);
+            pull.z = lbl_8053F678;
+            Vec3f_Normalize(&pull);
+            Vec3f_Scale(&pull, minf(distance, strength));
+        }
+    }
+
+    fn_801EB1F4(self, pos, &push);
+    Vec3f_Set(offset, pull.x, pull.y, pull.z);
+    Vec3f_Add(offset, &push);
 }

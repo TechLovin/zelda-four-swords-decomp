@@ -160,7 +160,7 @@ typedef struct JASChannelParams {
 /* JSystem's JASChannel, only the start */
 typedef struct JASChannel {
     /* 0x00 */ s32 mStatus;
-    /* 0x04 */ u8 unk_0x4;
+    /* 0x04 */ JASPauseFlag unk_0x4;
     /* 0x08 */ u8 unk_0x08[0xC];
     /* 0x14 */ s32 mUpdateTimer;
     /* 0x18 */ u8 unk_0x18[0x1A];

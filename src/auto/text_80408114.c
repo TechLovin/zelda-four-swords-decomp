@@ -42,3 +42,64 @@ extern "C" {
 extern const u64 lbl_8048C2B8[8]; /* pane tags 'Pwarea01' - 'Pwarea08' */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80408114(UnkScreen_80408114* self) {
+    if (self->mState == 11 || self->mState == 12 || self->mState == 13) {
+        for (s32 i = 0; i < 8; i++) {
+            f32 alpha;
+
+            if (i == self->unk_0x340) {
+                self->mAreaTimers[i]++;
+                if (self->mAreaTimers[i] < 15) {
+                    alpha = 155.0f * (self->mAreaTimers[i] / 15.0f);
+                    if (alpha > 150.0f) {
+                        alpha = 150.0f;
+                    } else if (alpha < 0.0f) {
+                        alpha = 0.0f;
+                    }
+                } else {
+                    f32 ratio;
+
+                    if (self->mAreaTimers[i] >= 115) {
+                        self->mAreaTimers[i] = 15;
+                    }
+                    if (self->mAreaTimers[i] < 65) {
+                        ratio = (self->mAreaTimers[i] - 15) / 50.0f;
+                    } else {
+                        ratio = (100 - (self->mAreaTimers[i] - 15)) / 50.0f;
+                    }
+                    alpha = 105.0f * ratio + 150.0f;
+                    if (alpha > 255.0f) {
+                        alpha = 255.0f;
+                    } else if (alpha < 150.0f) {
+                        alpha = 150.0f;
+                    }
+                }
+            } else if (i == self->unk_0x344) {
+                if (self->mAreaTimers[i] >= 15) {
+                    self->mAreaTimers[i] = 15;
+                }
+                if (self->mAreaTimers[i] > 0) {
+                    self->mAreaTimers[i]--;
+                }
+                alpha = 155.0f * (self->mAreaTimers[i] / 15.0f);
+                if (alpha > 150.0f) {
+                    alpha = 150.0f;
+                } else if (alpha < 0.0f) {
+                    alpha = 0.0f;
+                }
+            } else {
+                alpha = 0.0f;
+                self->mAreaTimers[i] = 0;
+            }
+            self->mScreen->search(lbl_8048C2B8[i])->setAlpha(alpha);
+        }
+    } else {
+        for (s32 i = 0; i < 8; i++) {
+            self->mAreaTimers[i] = 0;
+            self->mScreen->search(lbl_8048C2B8[i])->setAlpha(0);
+        }
+    }
+}
+#pragma cplusplus reset

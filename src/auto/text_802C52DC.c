@@ -118,6 +118,10 @@ static inline void UnkRect_set(UnkRect* rect, f32 x1, f32 y1, f32 x2, f32 y2) {
     rect->y2 = y2;
 }
 
+static inline u32 makeParams(s32 arg0, u8 arg1, s32 type, u16 room, u8 layer) {
+    return (arg0 << 30) | (arg1 << 29) | ((type & 0x1F) << 24) | (room << 8) | layer;
+}
+
 static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, u32 id) {
     Vec2f entryPos;
     Vec2f entryKey;
@@ -125,4 +129,144 @@ static inline void addEntryCopy(const Vec2f* pos, const Vec2f* key, u32 params, 
     entryKey = *key;
     entryPos = *pos;
     fn_802D6D70(fn_802D6A9C(), &entryPos, &entryKey, params, id);
+}
+
+void fn_802C52DC(UnkKeyActor* self) {
+    s32 row;
+    s32 column;
+    u32 params;
+    u32 flag;
+
+    self->unk_0x280 = self->mParams & 0x1F;
+    self->unk_0x27C = (self->mParams >> 7) & 0xF;
+    self->unk_0x278 = (self->mParams >> 12) & 0x1F;
+    self->unk_0x270 = (self->mParams >> 22) & 0x1F;
+    self->unk_0x274 = (self->mParams >> 17) & 0x1F;
+    flag = (self->mParams >> 5) & 1;
+    self->unk_0x26C = self->mLayer;
+    self->unk_0x290 = -1;
+    self->unk_0x28C = -1;
+    if (self->unk_0x27C != 1) {
+        self->unk_0x0B0 = 0x20000;
+    }
+    self->unk_0x284 = 2;
+    self->unk_0x2B1 = 0;
+    self->unk_0x2B5 = 0;
+
+    if (!(self->mParams & 0x800)) {
+        Vec2f_set(&self->unk_0x230, self->mPos.x, self->mPos.y);
+        row = fn_802D6A9C()->unk_0x18;
+        column = fn_802D6A9C()->unk_0x14;
+        self->unk_0x238 =
+            ((self->unk_0x280 & 0x1F) << 24) | ((column & 0xFF) << 16) | ((row & 0xFF) << 8) | (self->mLayer & 0xFF);
+        self->unk_0x23C = 0;
+    } else if (flag) {
+        self->unk_0x2B5 = 1;
+    }
+
+    switch (self->unk_0x27C) {
+        case 0:
+            if (fn_802D7544(fn_802D6A9C(), self->unk_0x16C)) {
+                self->unk_0x11C = 0;
+            } else {
+                fn_802D7584(fn_802D6A9C(), self->unk_0x16C, 1);
+                self->unk_0x240 = 2;
+            }
+            break;
+        case 2:
+            if (fn_8022F9E4(self->unk_0x278, self->mId, 0, 0)) {
+                self->unk_0x240 = 4;
+            } else {
+                self->unk_0x240 = 8;
+                self->unk_0x23C = self->unk_0x278;
+            }
+            break;
+        case 1:
+            if (!fn_802D800C(fn_802D6A9C(), self->unk_0x270)) {
+                self->unk_0x240 = 0;
+            } else {
+                self->unk_0x11C = 0;
+            }
+            break;
+        case 4:
+            self->unk_0x240 = 6;
+            break;
+        case 5:
+            if (!fn_802D800C(fn_802D6A9C(), self->unk_0x270)) {
+                self->unk_0x240 = 1;
+            } else {
+                self->unk_0x11C = 0;
+            }
+            break;
+        case 6: {
+            Vec2f key;
+            Vec2f pos;
+            u32 id;
+
+            self->unk_0x240 = 4;
+            self->unk_0x2B1 = 1;
+            params = (self->unk_0x23C << 30) | (self->unk_0x2B5 << 29) | ((self->unk_0x280 & 0x1F) << 24) |
+                     (self->mLayer & 0xFF);
+            if (!fn_802DCD0C(fn_802D6A9C())) {
+                row = fn_802D6A9C()->unk_0x18;
+                column = fn_802D6A9C()->unk_0x14;
+                params |= ((column & 0xFF) << 16) | ((row & 0xFF) << 8);
+            } else {
+                params = self->unk_0x2AA << 8;
+            }
+            id = self->unk_0x238;
+            key.x = self->unk_0x230.x;
+            key.y = self->unk_0x230.y;
+            pos.x = self->mPos.x;
+            pos.y = self->mPos.y;
+            addEntryCopy(&pos, &key, params, id);
+            break;
+        }
+        case 7:
+        case 8:
+            if (fn_802D7544(fn_802D6A9C(), self->unk_0x16C)) {
+                self->unk_0x11C = 0;
+            } else {
+                self->unk_0x240 = 2;
+                self->unk_0x0B0 = 0;
+                self->unk_0x240 = 9;
+            }
+            break;
+        case 3:
+        default:
+            self->unk_0x240 = 2;
+            break;
+    }
+
+    self->unk_0x2AD = 0xFF;
+    self->unk_0x2B4 = 1;
+    Vec3f_copy(&self->unk_0x260, &self->mPos);
+    self->unk_0x26C = self->mLayer;
+
+    if (self->unk_0x280 == 0) {
+        UnkRect_set(&self->unk_0x060, lbl_80540CA0, lbl_80540CA4, lbl_80540C80, lbl_80540C84);
+    } else if (self->unk_0x280 == 1 || self->unk_0x280 >= 6) {
+        UnkRect_set(&self->unk_0x060, lbl_80540CA4, lbl_80540CA4, lbl_80540C84, lbl_80540C84);
+    } else {
+        UnkRect_set(&self->unk_0x060, lbl_80540CA8, lbl_80540CA8, lbl_80540C88, lbl_80540C88);
+    }
+    UnkRect_set(&self->unk_0x080, lbl_80540CA4, lbl_80540CA4, lbl_80540C84, lbl_80540C84);
+
+    self->unk_0x288 = 0;
+    self->unk_0x2B2 = 0;
+    self->unk_0x2B3 = 0;
+    self->unk_0x2AF = 0;
+    self->unk_0x294 = 0;
+    self->unk_0x2AE = 0;
+    self->unk_0x2B0 = 0;
+    self->unk_0x2A8 = 0xFFFF;
+    self->unk_0x298 = -1;
+    self->unk_0x29C = -1;
+    row = fn_802D6A9C()->unk_0x18;
+    column = fn_802D6A9C()->unk_0x14;
+    self->unk_0x2AA = ((column << 8) & 0xFF00) | (row & 0xFF);
+    self->unk_0x2A0 = -1;
+    if (!flag) {
+        self->unk_0x2A4 = -1;
+    }
 }

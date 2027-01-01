@@ -109,8 +109,6 @@ void fn_8035FD6C(UnkClass_8035FD6C* self) {
         self->mVelocity.y = self->mSpeed * sinShort(self->mAngle);
         updateDirection(self);
         self->mSequence = lbl_80474020[self->mDirection];
-        self->mStepTimer = 0;
-        self->mStepIndex = 0;
-        updateSequence(self, self->mSequence);
+        startSequence(self, self->mSequence);
     }
 }

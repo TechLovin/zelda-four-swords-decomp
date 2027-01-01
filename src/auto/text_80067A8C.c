@@ -5303,7 +5303,28 @@ s32 fn_800739A8(void* buffer, u32 count) {
     return error;
 }
 #pragma use_lmw_stmw reset
-extern u32 lbl_804B9A78[4];
+extern u32 lbl_804B9A78[4]; /* InputBufferVcount */
+extern void fn_8004061C(OSAlarm* alarm); /* OSCancelAlarm */
+
+static inline void SITransferNext(s32 chan) {
+    int i;
+    SIPacket* packet;
+
+    for (i = 0; i < 4; i++) {
+        ++chan;
+        chan %= 4;
+        packet = &Packet_804B9898[chan];
+        if (packet->chan != -1 && packet->fire <= __OSGetSystemTime()) {
+            if (fn_8007456C(packet->chan, packet->output, packet->outputBytes, packet->input, packet->inputBytes,
+                            packet->callback)) {
+                fn_8004061C(&lbl_804B9918[chan]);
+                packet->chan = -1;
+            }
+            break;
+        }
+    }
+}
+
 BOOL fn_80073BC4(void) {
     return Si_80498424.chan != -1 ? TRUE : FALSE;
 }

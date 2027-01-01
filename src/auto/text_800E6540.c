@@ -4418,6 +4418,143 @@ JPAResourceLoader* fn_800F3358(JPAResourceLoader* self, const JPAResourceFileHea
     return self;
 }
 
+#pragma push
+#pragma dont_inline on
+void fn_800F3398(JPAResourceLoader* self, const JPAResourceFileHeader* __restrict data, JPAResourceManager* __restrict resMgr) {
+    struct JKRHeap* heap = (struct JKRHeap*)resMgr->mHeap;
+    s32 offset;
+    s32 i;
+    s32 num;
+    s32 texNum;
+    const JPABlockHeader* texBlock;
+    s32 texOffset;
+    s32 texIdx;
+
+    resMgr->mResMaxNum = data->mResNum;
+    resMgr->mTexMaxNum = data->mTexNum;
+    resMgr->mResources = (JPAResource**)fn_80084514(resMgr->mResMaxNum * sizeof(JPAResource*), heap, 0);
+    resMgr->mTextures = (JPATexture**)fn_80084514(resMgr->mTexMaxNum * sizeof(JPATexture*), heap, 0);
+
+    offset = sizeof(JPAResourceFileHeader);
+    num = data->mResNum;
+    for (i = 0; i < num; i++) {
+        const JPAResourceHeader* header = (const JPAResourceHeader*)((const u8*)data + offset);
+        JPAResource* __restrict resource = (JPAResource*)fn_8008440C(sizeof(JPAResource), heap, 0);
+        s32 fieldIdx;
+        s32 keyIdx;
+        s32 j;
+
+        if (resource != NULL) {
+            resource = fn_800F087C(resource);
+        }
+
+        resource->mFieldNum = header->mFieldNum;
+        resource->mFieldBlocks = resource->mFieldNum != 0
+            ? (JPAFieldBlock**)fn_80084514(resource->mFieldNum * sizeof(JPAFieldBlock*), heap, 0) : NULL;
+        resource->mKeyNum = header->mKeyNum;
+        resource->mKeyBlocks = resource->mKeyNum != 0
+            ? (JPAKeyBlock**)fn_80084514(resource->mKeyNum * sizeof(JPAKeyBlock*), heap, 0) : NULL;
+        resource->mTexNum = header->mTexNum;
+        resource->mTexIdxTbl = NULL;
+        resource->mUsrIdx = header->mUsrIdx;
+        offset += sizeof(JPAResourceHeader);
+
+        fieldIdx = 0;
+        keyIdx = 0;
+        for (j = 0; j < header->mBlockNum; j++) {
+            const JPABlockHeader* block = (const JPABlockHeader*)((const u8*)data + offset);
+            s32 magic = block->mMagic;
+            s32 size = block->mSize;
+
+            switch (magic) {
+            case 'FLD1': {
+                JPAFieldBlock* field = (JPAFieldBlock*)fn_8008440C(sizeof(JPAFieldBlock), heap, 0);
+                if (field != NULL) {
+                    field = fn_800EE710(field, (const JPAFieldBlockData*)block, heap);
+                }
+                resource->mFieldBlocks[fieldIdx] = field;
+                fieldIdx++;
+                break;
+            }
+            case 'KFA1': {
+                JPAKeyBlock* key = (JPAKeyBlock*)fn_8008440C(sizeof(JPAKeyBlock), heap, 0);
+                if (key != NULL) {
+                    key = fn_800EEDBC(key, (const JPAKeyBlockData*)block);
+                }
+                resource->mKeyBlocks[keyIdx] = key;
+                keyIdx++;
+                break;
+            }
+            case 'BEM1': {
+                JPADynamicsBlock* dynamics = (JPADynamicsBlock*)fn_8008440C(sizeof(JPADynamicsBlock), heap, 0);
+                if (dynamics != NULL) {
+                    dynamics = fn_800EAF38(dynamics, (const JPADynamicsBlockData*)block);
+                }
+                resource->mDynamicsBlock = dynamics;
+                break;
+            }
+            case 'BSP1': {
+                JPABaseShape* baseShape = (JPABaseShape*)fn_8008440C(0x14, heap, 0);
+                if (baseShape != NULL) {
+                    baseShape = fn_800EA1AC(baseShape, (const u8*)block, heap);
+                }
+                resource->mBaseShape = baseShape;
+                break;
+            }
+            case 'ESP1': {
+                JPAExtraShape* extraShape = (JPAExtraShape*)fn_8008440C(sizeof(JPAExtraShape), heap, 0);
+                if (extraShape != NULL) {
+                    extraShape = fn_800EC9E8(extraShape, (const JPAExtraShapeData*)block);
+                }
+                resource->mExtraShape = extraShape;
+                break;
+            }
+            case 'SSP1': {
+                JPAChildShape* childShape = (JPAChildShape*)fn_8008440C(sizeof(JPAChildShape), heap, 0);
+                if (childShape != NULL) {
+                    childShape = fn_800EA584(childShape, (const JPAChildShapeData*)block);
+                }
+                resource->mChildShape = childShape;
+                break;
+            }
+            case 'ETX1': {
+                JPAExTexShape* exTexShape = (JPAExTexShape*)fn_8008440C(sizeof(JPAExTexShape), heap, 0);
+                if (exTexShape != NULL) {
+                    exTexShape = fn_800EC5A4(exTexShape, (const JPAExTexShapeData*)block);
+                }
+                resource->mExTexShape = exTexShape;
+                break;
+            }
+            case 'TDB1':
+                resource->mTexIdxTbl = (const u16*)(block + 1);
+                break;
+            }
+
+            offset += size;
+        }
+
+        fn_800F08EC(resource, heap);
+        fn_800F3884(resMgr, resource);
+    }
+
+    texOffset = data->mTexOffset;
+    texNum = data->mTexNum;
+    for (texIdx = 0; texIdx < texNum; texIdx++) {
+        s32 size;
+        JPATexture* texture;
+
+        texBlock = (const JPABlockHeader*)((const u8*)data + texOffset);
+        size = texBlock->mSize;
+        texture = (JPATexture*)fn_8008440C(sizeof(JPATexture), heap, 0);
+        if (texture != NULL) {
+            texture = fn_800F3920(texture, (const JPATextureData*)texBlock);
+        }
+        fn_800F38A4(resMgr, texture);
+        texOffset += size;
+    }
+}
+#pragma pop
+
 /* fn_800F3358 is in another file in the original (JPAResourceLoader): drop dont_inline once this file is split. */
 #pragma dont_inline on
 JPAResourceManager* fn_800F3750(JPAResourceManager* self, const void* data, void* heap) {

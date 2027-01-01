@@ -142,7 +142,7 @@ static inline const Box2f* UnkScene_getLayerBox(const UnkScene* self, s32 layer)
 }
 
 static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
-    return fn_8023DE58(player) == layer;
+    return layer == fn_8023DE58(player);
 }
 
 // whether another actor is at the position
@@ -252,6 +252,35 @@ static inline void setTiles(UnkActor* self) {
                 tilePos.y += lbl_8054067C;
             }
             tilePos.x += lbl_8054067C;
+        }
+    }
+}
+
+void fn_8029A494(UnkActor* self) {
+    s32 direction;
+
+    if (Vec3f_isZero(&self->unk_0x250)) {
+        if (self->unk_0x2C0 == 1) {
+            self->unk_0x2C0 = 0;
+        } else if (self->unk_0x2B4) {
+            direction = -1;
+            if (!self->unk_0x2B9) {
+                direction = getPullDirection(self);
+                if (direction == -1) {
+                    direction = getPushDirection(self);
+                }
+            }
+            if (direction == 2 && canMoveDown(self) == TRUE) {
+                if (direction == 2) {
+                    fn_80238E08(self->mId);
+                    self->mVelocity.y = lbl_805406F0;
+                    self->unk_0x2B8 = TRUE;
+                }
+                fn_801F0E34(self, 0x30004, 0);
+                self->unk_0x250.y = lbl_8054067C;
+                self->unk_0x248 = 0;
+                setTiles(self);
+            }
         }
     }
 }

@@ -475,7 +475,7 @@ void fn_8002D1C0(JASDspTChannel* self) {
     self->mForcedStop = 1;
 }
 
-BOOL fn_8002D1CC(JASDspTChannel* self) {
+u8 fn_8002D1CC(JASDspTChannel* self) {
     return self->mIsFinished != 0;
 }
 

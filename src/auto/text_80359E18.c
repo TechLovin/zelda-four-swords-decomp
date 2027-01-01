@@ -224,9 +224,9 @@ extern "C" void fn_80359E18(UnkActor_80359E18* self) {
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
     if (self->getSubtype() == 4 && self->unk_0x230 == 0) {
-        Mtx_setRotationScale(mtx, self->unk_0x23C, 0, 0, 1.0f, 1.0f, 1.0f);
+        Mtx_setRotationScale(mtx, self->unk_0x23C, 0, 0, 1.0f);
     } else {
-        Mtx_setRotationScale(mtx, self->unk_0x230, 0, 0, 1.0f, 1.0f, 1.0f);
+        Mtx_setRotationScale(mtx, self->unk_0x230, 0, 0, 1.0f);
     }
     params.mMtx = &mtx;
     params.unk_0x21 = 1;

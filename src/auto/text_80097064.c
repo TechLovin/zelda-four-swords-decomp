@@ -4839,6 +4839,78 @@ extern "C" void fn_800A2470(J2DWindowEx* self, f32 x, f32 y, Mtx* mtx) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_800A2C00(J2DWindowEx* self, const TBox2& box) {
+    if (!box.isValid()) {
+        return;
+    }
+    if (self->mContentsMaterial == 0) {
+        return;
+    }
+    if (self->mContentsMaterial->mVisible) {
+        fn_800AF174(self->mContentsMaterial);
+        fn_8005AD7C();
+        fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
+        fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
+
+        JUTColor color0(self->mContentsColor[0].toUInt32());
+        JUTColor color2(self->mContentsColor[2].toUInt32());
+        JUTColor color1(self->mContentsColor[1].toUInt32());
+        JUTColor color3(self->mContentsColor[3].toUInt32());
+        if (self->mContentsMaterial->getColorBlock()->getMatSrc(1) == 1) {
+            if (self->mContentsMaterial->getMaterialAlphaCalc() == 1) {
+                color0.a = color0.a * self->mColorAlpha / 0xFF;
+                color2.a = color2.a * self->mColorAlpha / 0xFF;
+                color1.a = color1.a * self->mColorAlpha / 0xFF;
+                color3.a = color3.a * self->mColorAlpha / 0xFF;
+            }
+        } else if (self->mInfluencedAlpha) {
+            fn_8005D2D8(2, JUTColor(self->mColorAlpha)); /* GX_ALPHA0 */
+        }
+
+        f32 s0, t0, s1, t1;
+        bool hasTexture = false;
+        if (self->mContentsMaterial->getTevBlock() != 0 &&
+            self->mContentsMaterial->getTevBlock()->getTexture(0) != 0) {
+            hasTexture = true;
+            fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
+            f32 width = ((JUTTexture*)self->mContentsMaterial->getTevBlock()->getTexture(0))->getWidth();
+            f32 height = ((JUTTexture*)self->mContentsMaterial->getTevBlock()->getTexture(0))->getHeight();
+            s0 = -(box.getWidth() / width - 1.0f) / 2.0f;
+            t0 = -(box.getHeight() / height - 1.0f) / 2.0f;
+            s1 = s0 + box.getWidth() / width;
+            t1 = t0 + box.getHeight() / height;
+        }
+
+        fn_8005ADB4(0, 9, 1, 4, 0);  /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+        fn_8005ADB4(0, 13, 1, 4, 0); /* GX_VA_TEX0, GX_TEX_ST, GX_F32 */
+        fn_8005C24C(0x80, 0, 4);     /* GX_QUADS */
+        GXPosition3f32(box.i.x, box.i.y, 0.0f);
+        GXColor1u32(color0);
+        if (hasTexture) {
+            GXTexCoord2f32(s0, t0);
+        }
+        GXPosition3f32(box.f.x, box.i.y, 0.0f);
+        GXColor1u32(color1);
+        if (hasTexture) {
+            GXTexCoord2f32(s1, t0);
+        }
+        GXPosition3f32(box.f.x, box.f.y, 0.0f);
+        GXColor1u32(color3);
+        if (hasTexture) {
+            GXTexCoord2f32(s1, t1);
+        }
+        GXPosition3f32(box.i.x, box.f.y, 0.0f);
+        GXColor1u32(color2);
+        if (hasTexture) {
+            GXTexCoord2f32(s0, t1);
+        }
+        fn_8005ADB4(0, 13, 1, 2, 15); /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
+        fn_8005ADB4(0, 9, 1, 3, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_800A302C(J2DWindowEx* self, f32 x, f32 y, f32 width, f32 height, u16 s1, u16 t1, u16 s0, u16 t0,
                             J2DMaterial* material, bool load) {
     if (material != 0 && material->mVisible) {

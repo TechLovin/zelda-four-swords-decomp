@@ -145,6 +145,34 @@ static inline s16 getTurnSpeed(f32 distance, f32 radius, s16 turn) {
     return turn;
 }
 
+static inline void rotate(f32* outX, f32* outY, f32 x, f32 y, s16 angle) {
+    f32 sin = sinShort(angle);
+    f32 cos = cosShort(angle);
+    f32 rotatedX = x * cos - y * sin;
+    f32 rotatedY = x * sin + y * cos;
+
+    *outX = rotatedX;
+    *outY = rotatedY;
+}
+
+/* angle per frame on the circle: slower the further away, never more than turn; state 7 turns the other way */
+static inline s16 calcTurnSpeed(UnkActor* self, f32 distance, s16 turn) {
+    if (distance > 0.001f) {
+        s16 speed = 1.0f / distance * (turn * self->mRadius);
+
+        if (speed > turn) {
+            speed = turn;
+        } else if (speed < 0x200) {
+            speed = 0x200;
+        }
+        turn = speed;
+    }
+    if (self->mState == 7) {
+        turn = -turn;
+    }
+    return turn;
+}
+
 static inline u8 isFollowingPlayer(UnkActor* self) {
     u8 result = FALSE;
 
@@ -199,18 +227,14 @@ extern "C" void fn_8021E4F8(UnkActor* self) {
     f32 distance = lengthSquared(offset.y, offset.x);
     distance = sqrtf(distance);
 
-    s16 turn = 0x622;
-    if (distance > 0.001f) {
-        turn = clampShort(1.0f / distance * (turn * self->mRadius), 0x200, turn);
-    }
+    s16 turn = getTurnSpeed(distance, self->mRadius, 0x622);
     if (self->mState == 7) {
         turn = -turn;
     }
 
-    f32 offsetX = offset.x;
     Vec2f rotated;
-    rotated.x = offsetX * cosShort(-turn) - offsetY * sinShort(-turn);
-    rotated.y = offsetX * sinShort(-turn) + offsetY * cosShort(-turn);
+    rotated.x = offset.x * cosShort(-turn) - offsetY * sinShort(-turn);
+    rotated.y = offset.x * sinShort(-turn) + offsetY * cosShort(-turn);
     Vec2f newPos = Vec2f(self->mCenter) += rotated;
     self->mTargetPos.x = newPos.x;
     self->mTargetPos.y = newPos.y;

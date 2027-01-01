@@ -73,13 +73,6 @@ static inline BOOL isBelowSceneLimit(UnkActor* self) {
     return self->mLayer < scene->unk_0x54;
 }
 
-static inline BOOL isOutOfRange(UnkActor* self) {
-    return self->mLayer >= 8 && !fn_8022BB48(self->mLayer, &self->mPos);
-}
-
-static inline s32 getLayer(const UnkActor* self) {
-    return self->mLayer;
-}
 
 static inline UnkSoundObject* getSoundObject(UnkActor* self) {
     return fn_801F6644(lbl_8053AAF8->unk_0x04->unk_0x08, self->unk_0x19C);

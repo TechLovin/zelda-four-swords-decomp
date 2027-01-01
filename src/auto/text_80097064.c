@@ -2950,11 +2950,10 @@ extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 f
             const char* nameTable =
                 (const char*)buffer + ((buffer[0x14] << 24) | (buffer[0x15] << 16) | (buffer[0x16] << 8) | buffer[0x17]);
             const ResNTAB* ntab = (const ResNTAB*)nameTable;
-            u32 end = ntab->mEntries[ntab->mEntryNum - 1].mOffs;
-            while (nameTable[(u16)end] != '\0') {
-                end++;
+            u16 size = ntab->mEntries[ntab->mEntryNum - 1].mOffs;
+            while (nameTable[size] != '\0') {
+                size++;
             }
-            u16 size = end;
             size++;
             char* nameTableCopy = (char*)fn_80084478(size);
             if (nameTableCopy == 0) {
@@ -3971,11 +3970,13 @@ inline J2DWindowExCtor::J2DWindowExCtor(J2DPane* parent, JSURandomInputStream* s
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma always_inline on
 extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
                                     J2DMaterial* materials) {
     ((J2DWindowExCtor*)self)->__ct(parent, stream, materials);
     return self;
 }
+#pragma always_inline reset
 #pragma cplusplus reset
 
 s32 fn_800A2194(void) {

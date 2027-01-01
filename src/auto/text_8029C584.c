@@ -30,11 +30,14 @@ struct Vec3f {
     }
 }; // size 0xC
 
+struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+}; // size 0x8
+
 struct UnkBox {
-    /* 0x0 */ f32 left;
-    /* 0x4 */ f32 top;
-    /* 0x8 */ f32 right;
-    /* 0xC */ f32 bottom;
+    /* 0x0 */ Vec2f min;
+    /* 0x8 */ Vec2f max;
 }; // size 0x10
 
 struct UnkCamera {
@@ -167,4 +170,12 @@ static inline void drawSob(s32 layer, Vec3f* pos, const char* sobName, s32 index
         void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', sobName);
         fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, lbl_80540758, lbl_80540758, params);
     }
+}
+
+void fn_8029C584(UnkActor_8029C584* self) {
+    Vec3f pos(self->mPos);
+    UnkBox box;
+
+    fn_8022B8EC(self->unk_0x248, &box);
+    fn_80307AC8(self->mId, self->mLayer, &pos, self->mSprite, 1, 0, -1);
 }

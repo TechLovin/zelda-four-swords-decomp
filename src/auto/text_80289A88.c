@@ -67,6 +67,14 @@ struct Rect {
 
     f32 getCenterX() const { return right + 0.5f * (left - right); }
     f32 getCenterY() const { return bottom + 0.5f * (top - bottom); }
+    void getCenter(Vec3f* center) const {
+        f32 x = right + 0.5f * (left - right);
+        f32 y = bottom + 0.5f * (top - bottom);
+
+        center->x = x;
+        center->y = y;
+        center->z = 0.0f;
+    }
     Vec3f getCenter() const {
         f32 x = right + 0.5f * (left - right);
         f32 y = bottom + 0.5f * (top - bottom);
@@ -199,7 +207,7 @@ extern "C" void fn_80289A88(UnkStruct_80289F6C* self) {
         }
     }
 
-    Vec3f prevCenter(self->mRect.getCenterX(), self->mRect.getCenterY(), 0.0f);
+    Vec3f prevCenter = self->mRect.getCenter();
 
     switch (self->getDirection()) {
     case 0:
@@ -218,7 +226,7 @@ extern "C" void fn_80289A88(UnkStruct_80289F6C* self) {
 
     self->unk_0x230.set(self->unk_0x238.x / self->unk_0x240->width, self->unk_0x238.y / self->unk_0x240->height);
 
-    Vec3f center(self->mRect.getCenterX(), self->mRect.getCenterY(), 0.0f);
+    Vec3f center = self->mRect.getCenter();
 
     for (s32 i = 0; i < 4; i++) {
         if (isPlayerOn(self, i) && !isZero(center - prevCenter)) {

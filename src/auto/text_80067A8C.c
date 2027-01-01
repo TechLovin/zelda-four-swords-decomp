@@ -100,6 +100,106 @@ static inline void __rounddec(decimal* dec, int digits) {
     }
 }
 
+#define FP_NAN 1
+#define FP_INFINITE 2
+#define FP_ZERO 3
+#define FP_NORMAL 4
+#define FP_SUBNORMAL 5
+
+static inline int __fpclassify(f64 x) {
+    switch (*(s32*)&x & 0x7ff00000) {
+        case 0x7ff00000:
+            if ((*(s32*)&x & 0x000fffff) || (*(1 + (s32*)&x) & 0xffffffff)) {
+                return FP_NAN;
+            } else {
+                return FP_INFINITE;
+            }
+            break;
+        case 0:
+            if ((*(s32*)&x & 0x000fffff) || (*(1 + (s32*)&x) & 0xffffffff)) {
+                return FP_SUBNORMAL;
+            } else {
+                return FP_ZERO;
+            }
+            break;
+    }
+    return FP_NORMAL;
+}
+
+#define fpclassify(x) __fpclassify(x)
+#define signbit(x) (*(s32*)&(x) & 0x80000000)
+
+f64 fn_8006FEF0(f64 x, s32* eptr); /* frexp */
+f64 fn_8006FF7C(f64 x, s32 n);     /* ldexp */
+f64 fn_80070140(f64 x, f64* iptr); /* modf */
+s64 fn_80067944(f64 x);            /* __cvt_dbl_usll */
+
+void fn_8006885C(decimal* result, s32 exp);                              /* __two_exp */
+void fn_80069FE0(decimal* result, const decimal* x, const decimal* y); /* __timesdec */
+
+static inline int __count_trailing_zerol(u32 x) {
+    int result = 0;
+    int bits_not_checked = sizeof(u32) * 8;
+    int n = bits_not_checked / 2;
+    int mask_size = n;
+    u32 mask = ~0UL >> (bits_not_checked - n);
+
+    while (bits_not_checked) {
+        if (!(x & mask)) {
+            result += mask_size;
+            x >>= mask_size;
+            bits_not_checked -= mask_size;
+        } else if (mask == 1) {
+            break;
+        }
+        if (n > 1) {
+            n /= 2;
+        }
+        if (mask > 1) {
+            mask >>= n;
+            mask_size -= n;
+        }
+    }
+    return result;
+}
+
+static inline int __count_trailing_zero(f64 n) {
+    u32* l = (u32*)&n;
+
+    if (l[1] != 0) {
+        return __count_trailing_zerol(l[1]);
+    }
+    return 32 + __count_trailing_zerol(l[0] | 0x100000);
+}
+
+static inline void __ull2dec(decimal* result, u64 val) {
+    result->sign = 0;
+    if (val == 0) {
+        result->exponent = 0;
+        result->sig.length = 1;
+        result->sig.text[0] = 0;
+        return;
+    }
+    result->sig.length = 0;
+    for (; val != 0; val /= 10) {
+        result->sig.text[result->sig.length++] = val % 10;
+    }
+    {
+        u8* i = result->sig.text;
+        u8* j = i + result->sig.length;
+
+        for (; i < --j; ++i) {
+            u8 t = *i;
+
+            *i = *j;
+            *j = t;
+        }
+    }
+    result->exponent = result->sig.length - 1;
+}
+
+extern const f64 lbl_8053B418; /* 0.0 */
+
 extern void (*__stdio_exit)(void);
 void __close_all(void);
 

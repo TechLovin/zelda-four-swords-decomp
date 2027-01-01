@@ -489,7 +489,17 @@ extern s32 lbl_8053A300;
 typedef void (*JASMixFunc)(s16* buffer, u32 count, JASMixCallback callback);
 typedef void (*JASDacCallback)(s16* buffer, u32 count);
 
-extern const JASMixFunc lbl_8045CAD0[4]; // sMixFuncs
+void fn_8002A218(s16* buffer, u32 count, JASMixCallback callback); // JASDriver::mixMonoTrack
+void fn_8002A2D8(s16* buffer, u32 count, JASMixCallback callback); // JASDriver::mixMonoTrackWide
+void fn_8002A398(s16* buffer, u32 count, JASMixCallback callback); // JASDriver::mixExtraTrack
+void fn_8002A478(s16* buffer, u32 count, JASMixCallback callback); // JASDriver::mixInterleaveTrack
+
+#pragma readonly_strings on
+
+/* sMixFuncs */
+extern const JASMixFunc lbl_8045CAD0[4];
+const JASMixFunc lbl_8045CAD0[4] = { fn_8002A218, fn_8002A2D8, fn_8002A398, fn_8002A478 };
+
 extern s16* lbl_804B2518[3];             // sDmaDacBuffer
 extern s32 lbl_8053A2EC;                 // sDspStatus
 extern s16* lbl_8053A2F4;                // the buffer the next DMA plays

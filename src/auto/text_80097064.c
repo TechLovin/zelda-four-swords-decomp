@@ -764,7 +764,7 @@ class JUTFont {
 public:
     /* 0x08 */ virtual ~JUTFont();
     /* 0x0C */ virtual void setGX();
-    /* 0x10 */ virtual void setGX(JUTColor color1, JUTColor color2);
+    /* 0x10 */ virtual void setGX(const JUTColor& color1, const JUTColor& color2);
     /* 0x14 */ virtual f32 drawChar_scale(f32 x, f32 y, f32 width, f32 height, int chr, bool flag);
     /* 0x18 */ virtual s32 getLeading() const;
     /* 0x1C */ virtual s32 getAscent() const;
@@ -2223,8 +2223,8 @@ extern "C" char* fn_8009AE50(u32 size);                    /* J2DPrint::setBuffe
 extern "C" void fn_8009AEBC(J2DPrint* self);               /* J2DPrint::setFontSize */
 extern "C" void fn_8009AF54(J2DPrint* self, f32 x, f32 y); /* J2DPrint::locate */
 extern "C" void fn_8009C230(J2DPrint* self);               /* J2DPrint::initiate */
-extern "C" void fn_8009AC68(J2DPrint* __restrict self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor,
-                            JUTColor gradColor, JUTColor black, JUTColor white, bool useFontLeading) {
+extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
+                            JUTColor black, JUTColor white, bool useFontLeading) {
     if (lbl_8053A9A0 == 0) {
         fn_8009AE50(0x400);
     }
@@ -2236,20 +2236,18 @@ extern "C" void fn_8009AC68(J2DPrint* __restrict self, JUTFont* font, f32 charSp
     }
     self->unk_0x5A = true;
     fn_8009AF54(self, 0.0f, 0.0f);
-    self->mCharColor = *(J2DPrint::Color*)&charColor;
-    self->mGradColor = *(J2DPrint::Color*)&gradColor;
-    self->mBlack = *(J2DPrint::Color*)&black;
-    self->mWhite = *(J2DPrint::Color*)&white;
+    *(JUTColor*)&self->mCharColor = charColor;
+    *(JUTColor*)&self->mGradColor = gradColor;
+    *(JUTColor*)&self->mBlack = black;
+    *(JUTColor*)&self->mWhite = white;
     if (self->mFont == 0) {
         self->mTabWidth = 80;
     } else {
         self->mTabWidth = self->mFont->getWidth() * 4;
     }
     if (self->mFont != 0) {
-        J2DPrint* print = self;
-
         fn_8009AEBC(self);
-        self->mFont->setGX(*(JUTColor*)&print->mBlack, *(JUTColor*)&print->mWhite);
+        self->mFont->setGX(*(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
     }
     fn_8009C230(self);
 }

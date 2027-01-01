@@ -546,8 +546,8 @@ extern void* lbl_8053AA24;                  /* J3DDifferedTexMtx::sTexMtxObj */
 #define J3DPktFlag_Hidden 0x10
 
 #pragma cplusplus on
-static inline u32 J3DShape_checkFlag(const J3DShape* self, u32 flag) {
-    return (self->mFlags & flag) != 0;
+static inline bool J3DShape_checkFlag(const J3DShape* self, u32 flag) {
+    return (self->mFlags & flag) ? true : false;
 }
 
 /* J3DShapePacket::prepareDraw */

@@ -1884,6 +1884,64 @@ extern "C" bool fn_800A8998(J2DTevBlock2* self, u32 index, JUTTexture* texture) 
 
 #pragma push
 #pragma use_lmw_stmw on
+extern "C" bool fn_800A8B00(J2DTevBlock2* self, u32 index, const ResTIMG* img) {
+    if (index >= 2) {
+        return false;
+    }
+
+    u8 tlutName = 0;
+    if (img != NULL && img->indexTexture != 0) {
+        JUTTexture* other = self->mTexture[index == 0];
+        if (other != NULL && other->mTexInfo != NULL && other->mTexInfo->indexTexture != 0) {
+            s32 base = 0;
+            s32 otherTlut = other->mTlutName;
+            if (otherTlut >= 0x10) {
+                base = 0x10;
+            }
+            u8 tlut = otherTlut - base;
+            if (tlut == 0) {
+                tlutName = 1;
+            }
+        }
+    }
+
+    if (self->mTexture[index] == NULL) {
+        if (img != NULL) {
+            self->mTexture[index] = new JUTTexture(img, tlutName);
+            if (self->mTexture[index] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag |= 1 << index;
+        } else {
+            self->mUndeleteFlag &= ~(1 << index);
+        }
+    } else if (self->mUndeleteFlag & (1 << index)) {
+        if (img != NULL) {
+            fn_800923D8(self->mTexture[index], img, tlutName);
+        } else {
+            dtor_80092364(self->mTexture[index], 1);
+            self->mTexture[index] = 0;
+            self->mUndeleteFlag &= ~(1 << index);
+        }
+    } else {
+        self->mTexture[index] = 0;
+        if (img != NULL) {
+            self->mTexture[index] = new JUTTexture(img, 0);
+            if (self->mTexture[index] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag |= 1 << index;
+        }
+    }
+    dtor_80084580(self->mPalette[index]);
+    self->mPalette[index] = 0;
+    self->mTexNo[index] = 0xFFFF;
+    return true;
+}
+#pragma pop
+
+#pragma push
+#pragma use_lmw_stmw on
 extern "C" bool fn_800A8D1C(J2DTevBlock2* self, u32 index, JUTTexture* texture) {
     if (index >= 2) {
         return false;
@@ -3909,6 +3967,53 @@ HandlerTable* fn_800B00F0(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
+void* fn_800A64CC(const void* base, u32 offset);
+u16* fn_800A64FC(const void* base, u32 offset);
+void* fn_800B1804(const void* base, u32 offset);
+void* fn_800B181C(const void* base, u32 offset);
+void* fn_800B1834(const void* base, u32 offset);
+void* fn_800B184C(const void* base, u32 offset);
+void* fn_800B1864(const void* base, u32 offset);
+void* fn_800B187C(const void* base, u32 offset);
+void* fn_800B1894(const void* base, u32 offset);
+void* fn_800B18AC(const void* base, u32 offset);
+void* fn_800B18C4(const void* base, u32 offset);
+void* fn_800B18DC(const void* base, u32 offset);
+void* fn_800B18F4(const void* base, u32 offset);
+void* fn_800B190C(const void* base, u32 offset);
+void* fn_800B1924(const void* base, u32 offset);
+void* fn_800B193C(const void* base, u32 offset);
+J2DMaterialFactory* fn_800B014C(J2DMaterialFactory* self, const J2DMaterialBlock* block) {
+    self->mMaterialNum = block->mMaterialNum;
+    self->mpMaterialInitData = fn_800B193C(block, block->mMaterialInitDataOffset);
+    self->mpMaterialID = fn_800A64FC(block, block->mMaterialIDOffset);
+    if (block->mIndInitDataOffset != 0 && block->mIndInitDataOffset - block->mNameTableOffset > 4) {
+        self->mpIndInitData = fn_800B1924(block, block->mIndInitDataOffset);
+    } else {
+        self->mpIndInitData = NULL;
+    }
+    self->mpCullMode = fn_800B190C(block, block->mCullModeOffset);
+    self->mpMatColor = fn_800B18F4(block, block->mMatColorOffset);
+    self->mpColorChanNum = fn_800A64CC(block, block->mColorChanNumOffset);
+    self->mpColorChanInfo = fn_800B18DC(block, block->mColorChanInfoOffset);
+    self->mpTexGenNum = fn_800A64CC(block, block->mTexGenNumOffset);
+    self->mpTexCoordInfo = fn_800B18C4(block, block->mTexCoordInfoOffset);
+    self->mpTexMtxInfo = fn_800B18AC(block, block->mTexMtxInfoOffset);
+    self->mpTexNo = fn_800A64FC(block, block->mTexNoOffset);
+    self->mpFontNo = fn_800A64FC(block, block->mFontNoOffset);
+    self->mpTevOrderInfo = fn_800B1894(block, block->mTevOrderInfoOffset);
+    self->mpTevColor = fn_800B187C(block, block->mTevColorOffset);
+    self->mpTevKColor = fn_800B18F4(block, block->mTevKColorOffset);
+    self->mpTevStageNum = fn_800A64CC(block, block->mTevStageNumOffset);
+    self->mpTevStageInfo = fn_800B1864(block, block->mTevStageInfoOffset);
+    self->mpTevSwapModeInfo = fn_800B184C(block, block->mTevSwapModeInfoOffset);
+    self->mpTevSwapModeTableInfo = fn_800B1834(block, block->mTevSwapModeTableInfoOffset);
+    self->mpAlphaCompInfo = fn_800B181C(block, block->mAlphaCompInfoOffset);
+    self->mpBlendInfo = fn_800B1804(block, block->mBlendInfoOffset);
+    self->mpDither = fn_800A64CC(block, block->mDitherOffset);
+    return self;
+}
+
 #pragma cplusplus on
 extern "C" JUTColor fn_800B0CD8(J2DMaterialFactory* factory, s32 idx, s32 no) {
     J2DGXColor white = {0xFF, 0xFF, 0xFF, 0xFF};
@@ -4399,6 +4504,26 @@ s32 fn_800B283C(void *arg0, u8 arg1) {
         return 0;
     }
     return 1;
+}
+
+extern "C" bool fn_800B2934(J2DPictureEx* self, u8 index) {
+    if (!fn_800B2C0C(self, index)) {
+        return false;
+    }
+    u8 texGenNum = self->mMaterial->mTexGenNum;
+    bool hasBlackWhite = self->mMaterial->mTevBlock->getTevStageNum() != texGenNum + 1;
+    fn_800B4680(self, index, 0.0f, true, false);
+    fn_800B4680(self, index, 0.0f, false, false);
+    self->mMaterial->mTexGenNum = (u8)(texGenNum - 1);
+    self->mMaterial->mTevBlock->removeTexture(index);
+    u8 stageNum = (u8)(texGenNum - 1) != 1 ? (u8)(texGenNum - 1) + (hasBlackWhite ? 2 : 1) : (hasBlackWhite ? 2 : 1);
+    self->mMaterial->mTevBlock->setTevStageNum(stageNum);
+    fn_800B38C4(self, texGenNum - 1, stageNum, hasBlackWhite);
+    fn_800B3AC0(self, texGenNum - 1, stageNum, hasBlackWhite);
+    fn_800B407C(self, texGenNum - 1);
+    fn_800B4520(self, texGenNum - 1);
+    fn_800B45D0(self, texGenNum - 1);
+    return true;
 }
 
 extern "C" bool fn_800B2AE0(J2DPictureEx* self) {

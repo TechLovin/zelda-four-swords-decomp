@@ -2513,6 +2513,130 @@ extern "C" void fn_800B7984(J2DTextBoxEx* self, J2DAnmBase* anm) {
     fn_80096A94((J2DPane*)self, anm);
 }
 
+extern "C" void fn_800B7F10(const J2DAnmTransformKey* self, f32 frame, u16 index, J3DTransformInfo* info) {
+    u16 track = index * 3;
+    J3DAnmTransformKeyTable* xTable = &self->mAnmTable[track];
+    J3DAnmTransformKeyTable* yTable = &self->mAnmTable[track + 1];
+    J3DAnmTransformKeyTable* zTable = &self->mAnmTable[track + 2];
+
+    switch (xTable->mScaleInfo.mMaxFrame) {
+    case 0:
+        info->mScaleX = 1.0f;
+        break;
+    case 1:
+        info->mScaleX = self->mScaleData[xTable->mScaleInfo.mOffset];
+        break;
+    default:
+        info->mScaleX = fn_800BA3C8(&xTable->mScaleInfo, &self->mScaleData[xTable->mScaleInfo.mOffset], frame);
+        break;
+    }
+
+    switch (yTable->mScaleInfo.mMaxFrame) {
+    case 0:
+        info->mScaleY = 1.0f;
+        break;
+    case 1:
+        info->mScaleY = self->mScaleData[yTable->mScaleInfo.mOffset];
+        break;
+    default:
+        info->mScaleY = fn_800BA3C8(&yTable->mScaleInfo, &self->mScaleData[yTable->mScaleInfo.mOffset], frame);
+        break;
+    }
+
+    switch (zTable->mScaleInfo.mMaxFrame) {
+    case 0:
+        info->mScaleZ = 1.0f;
+        break;
+    case 1:
+        info->mScaleZ = self->mScaleData[zTable->mScaleInfo.mOffset];
+        break;
+    default:
+        info->mScaleZ = fn_800BA3C8(&zTable->mScaleInfo, &self->mScaleData[zTable->mScaleInfo.mOffset], frame);
+        break;
+    }
+
+    switch (xTable->mRotationInfo.mMaxFrame) {
+    case 0:
+        info->mRotationX = 0;
+        break;
+    case 1:
+        info->mRotationX = self->mRotationData[xTable->mRotationInfo.mOffset] << self->mDecShift;
+        break;
+    default:
+        info->mRotationX =
+            (s32)fn_800BA194(&xTable->mRotationInfo, &self->mRotationData[xTable->mRotationInfo.mOffset], frame)
+            << self->mDecShift;
+        break;
+    }
+
+    switch (yTable->mRotationInfo.mMaxFrame) {
+    case 0:
+        info->mRotationY = 0;
+        break;
+    case 1:
+        info->mRotationY = self->mRotationData[yTable->mRotationInfo.mOffset] << self->mDecShift;
+        break;
+    default:
+        info->mRotationY =
+            (s32)fn_800BA194(&yTable->mRotationInfo, &self->mRotationData[yTable->mRotationInfo.mOffset], frame)
+            << self->mDecShift;
+        break;
+    }
+
+    switch (zTable->mRotationInfo.mMaxFrame) {
+    case 0:
+        info->mRotationZ = 0;
+        break;
+    case 1:
+        info->mRotationZ = self->mRotationData[zTable->mRotationInfo.mOffset] << self->mDecShift;
+        break;
+    default:
+        info->mRotationZ =
+            (s32)fn_800BA194(&zTable->mRotationInfo, &self->mRotationData[zTable->mRotationInfo.mOffset], frame)
+            << self->mDecShift;
+        break;
+    }
+
+    switch (xTable->mTranslateInfo.mMaxFrame) {
+    case 0:
+        info->mTranslateX = 0.0f;
+        break;
+    case 1:
+        info->mTranslateX = self->mTranslateData[xTable->mTranslateInfo.mOffset];
+        break;
+    default:
+        info->mTranslateX =
+            fn_800BA3C8(&xTable->mTranslateInfo, &self->mTranslateData[xTable->mTranslateInfo.mOffset], frame);
+        break;
+    }
+
+    switch (yTable->mTranslateInfo.mMaxFrame) {
+    case 0:
+        info->mTranslateY = 0.0f;
+        break;
+    case 1:
+        info->mTranslateY = self->mTranslateData[yTable->mTranslateInfo.mOffset];
+        break;
+    default:
+        info->mTranslateY =
+            fn_800BA3C8(&yTable->mTranslateInfo, &self->mTranslateData[yTable->mTranslateInfo.mOffset], frame);
+        break;
+    }
+
+    switch (zTable->mTranslateInfo.mMaxFrame) {
+    case 0:
+        info->mTranslateZ = 0.0f;
+        break;
+    case 1:
+        info->mTranslateZ = self->mTranslateData[zTable->mTranslateInfo.mOffset];
+        break;
+    default:
+        info->mTranslateZ =
+            fn_800BA3C8(&zTable->mTranslateInfo, &self->mTranslateData[zTable->mTranslateInfo.mOffset], frame);
+        break;
+    }
+}
+
 extern "C" void fn_800B8330(J2DAnmColor* self, J2DScreen* screen) {
     if (screen != NULL && screen->mNameTable != NULL) {
         u16 i;

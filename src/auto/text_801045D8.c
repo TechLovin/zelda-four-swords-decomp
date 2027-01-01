@@ -91,8 +91,6 @@ struct UnkStruct_8049C3B8 {
     /* 0x6 */ u8 unk_0x6[0x28 - 0x6];
 }; // size 0x28
 
-struct UnkStruct_80463C30;
-
 extern "C" {
 extern void* lbl_8053AAF8;
 extern void* lbl_8053AF80; /* sound manager */

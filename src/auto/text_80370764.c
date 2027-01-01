@@ -108,7 +108,8 @@ static inline Vec3f operator-(const Vec3f& a, const Vec3f& b) {
 static inline void movePlayer(void) {
     for (s32 i = 0; i < 4; i++) {
         if (fn_8023E854(i)) {
-            Vec3f delta(Vec3f(lbl_80542DE8, lbl_80542DEC, lbl_80542DC4) - *fn_8023E724(0));
+            Vec3f delta;
+            fn_8023E724(0);
 
             if (fn_80047090(&delta) > lbl_80542DF0) {
                 fn_8023DFF4(0, &delta);
@@ -118,6 +119,53 @@ static inline void movePlayer(void) {
     }
     if (fn_8022CAF8(0) == 4) {
         fn_8022CA6C(0, 5, 0);
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80370764(UnkActor* self) {
+    fn_803703C8(self);
+
+    for (s32 i = 0; i < 4; i++) {
+        if (fn_8023ED8C(i)) {
+            fn_80230C6C(i);
+        }
+    }
+
+    movePlayer();
+
+    self->mTimer++;
+    fn_803721F4(self);
+
+    Vec3f pos(Vec3f(lbl_80542DE8, lbl_80542DEC, lbl_80542DC4) - *fn_8023E724(0));
+    if (fn_80047090(&pos) > lbl_80542DF0) {
+        fn_8023DFF4(0, &pos);
+    }
+
+    if (!fn_802341D0(0)) {
+        self->unk_0x240 = 2;
+        return;
+    }
+
+    if (self->unk_0x398 && self->unk_0x240 == 0 && lbl_80474F30[self->mMessage] == fn_8022CAF8(0) && fn_802300EC(0)) {
+        s32 message;
+
+        pos.set(getFbWidth(lbl_8053A980) * lbl_80542E04, getEfbHeight(lbl_8053A980) * lbl_80542E04, lbl_80542DC4);
+        fn_8022FE80(0, self->mLayer, self->mId, 1, 0);
+        if (self->mMessage < 3) {
+            message = lbl_80474F40[self->mMessage++];
+        } else if (self->mTimer < 360) {
+            message = 0x509;
+            self->mMessage = 4;
+        } else {
+            message = 0x50A;
+            self->mMessage = 5;
+        }
+        if (fn_8038BD08(0, message, self->mLayer, pos, 0x22)) {
+            fn_8023077C();
+            self->unk_0x230 = 8;
+        }
     }
 }
 #pragma cplusplus reset

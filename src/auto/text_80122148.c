@@ -170,9 +170,7 @@ void fn_80122148(UnkActor* self) {
             break;
     }
     self->unk_0x37C = lbl_8053C9C4;
-    player = getPlayerIndex(self);
-    nextLayer = fn_8023E10C(getPlayerIndex(self));
-    if (fn_8023DE58(player) == nextLayer) {
+    if (fn_8023DE58(getPlayerIndex(self)) == fn_8023E10C(getPlayerIndex(self))) {
         self->mPos.x = pos.x;
         self->mPos.y = pos.y;
         self->mPos.z = pos.z;

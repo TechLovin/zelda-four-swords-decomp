@@ -107,6 +107,10 @@ typedef struct JKRDisposer {
     /* 0x08 */ JSUPtrLink mLink;
 } JKRDisposer; // size 0x18
 
+#pragma cplusplus on
+struct JUTGamePadRecordBase;
+#pragma cplusplus reset
+
 typedef struct JUTGamePad {
     /* 0x00 */ JKRDisposer mDisposer;
     /* 0x18 */ CButton mButton;

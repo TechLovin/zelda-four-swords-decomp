@@ -1052,50 +1052,28 @@ J3DIndBlock* fn_800BE834(J3DIndBlock* self, s16 shouldDelete) {
     return self;
 }
 
-void* fn_800BE87C(u32 peFlag, u32 materialMode) {
-    void* block = NULL;
+#pragma cplusplus on
+extern "C" J3DPEBlock* fn_800BE87C(u32 peFlag, u32 materialMode) {
+    J3DPEBlock* block = 0;
 
     if (peFlag == 0) {
         if (materialMode & 1) {
-            J3DPEBlockNull* opa = fn_80084370(sizeof(J3DPEBlockNull));
-            if (opa != NULL) {
-                J3DPEBlock_ct(opa);
-                opa->vtbl = lbl_8049B868;
-            }
-            return opa;
+            return new J3DPEBlockOpaObj;
         } else if (materialMode & 2) {
-            J3DPEBlockNull* texEdge = fn_80084370(sizeof(J3DPEBlockNull));
-            if (texEdge != NULL) {
-                J3DPEBlock_ct(texEdge);
-                texEdge->vtbl = lbl_8049B7EC;
-            }
-            return texEdge;
+            return new J3DPEBlockTexEdgeObj;
         } else if (materialMode & 4) {
-            J3DPEBlockNull* xlu = fn_80084370(sizeof(J3DPEBlockNull));
-            if (xlu != NULL) {
-                J3DPEBlock_ct(xlu);
-                xlu->vtbl = lbl_8049B770;
-            }
-            return xlu;
+            return new J3DPEBlockXluObj;
         }
     }
 
     if (peFlag == 0x10000000) {
-        J3DPEBlockFull* full = fn_80084370(sizeof(J3DPEBlockFull));
-        if (full != NULL) {
-            J3DPEBlockFull_ct(full);
-        }
-        block = full;
+        block = new J3DPEBlockFullObj;
     } else if (peFlag == 0x20000000) {
-        J3DPEBlockFogOff* fogOff = fn_80084370(sizeof(J3DPEBlockFogOff));
-        if (fogOff != NULL) {
-            J3DPEBlockFogOff_ct(fogOff);
-        }
-        block = fogOff;
+        block = new J3DPEBlockFogOffObj;
     }
     return block;
 }
-
+#pragma cplusplus reset
 extern u8 lbl_8049A4D0[];
 void* fn_800BEA24(void* self, s16 flag) {
     if (self != NULL) {

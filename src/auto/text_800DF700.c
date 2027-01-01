@@ -676,9 +676,9 @@ typedef struct J3DAnmTevRegKey {
 #pragma cplusplus on
 typedef struct J3DAnmTextureSRTKey {
     u16 getUpdateMaterialNum() const { return mTrackNum / 3; }
-    u16 getUpdateMaterialID(u16 idx) const { return mUpdateMaterialID[idx]; }
-    u8 getUpdateTexMtxID(u16 idx) const { return mUpdateTexMtxID[idx]; }
-    Vec& getSRTCenter(u16 idx) { return mSRTCenter[idx]; }
+    u16 getUpdateMaterialID(int idx) const { return mUpdateMaterialID[idx]; }
+    u8 getUpdateTexMtxID(int idx) const { return mUpdateTexMtxID[idx]; }
+    Vec& getSRTCenter(int idx) { return mSRTCenter[idx]; }
     u32 getTexMtxCalcType() const { return mTexMtxCalcType; }
 
     /* 0x00 */ u8 unk_0x00[0x14];
@@ -1056,31 +1056,9 @@ inline s32 J3DMaterialTable::createTexMtxForAnimator(J3DAnmTextureSRTKey* anm) {
 
 /* J3DMaterialTable::entryTexMtxAnimator */
 extern "C" s32 fn_800DFB04(J3DMaterialTable* self, J3DAnmTextureSRTKey* anm) {
-    s32 createResult = 0;
     u16 updateNum = anm->getUpdateMaterialNum();
+    s32 result = self->createTexMtxForAnimator(anm);
 
-    if (self->isLocked()) {
-        createResult = 2;
-    } else {
-        for (u16 i = 0; i < updateNum; i++) {
-            u16 materialID = anm->getUpdateMaterialID(i);
-            if (materialID != 0xFFFF) {
-                J3DMaterial* material = self->getMaterialNodePointer(materialID);
-                u8 texMtxID = anm->getUpdateTexMtxID(i);
-                if (material->getMaterialAnm() == 0) {
-                    createResult = 1;
-                } else if (texMtxID != 0xFF) {
-                    if (material->getTexMtx(texMtxID) == 0) {
-                        J3DTexMtx* texMtx = new J3DTexMtx(lbl_80463470);
-                        createResult = 4;
-                        material->setTexMtx(texMtxID, texMtx);
-                    }
-                }
-            }
-        }
-    }
-
-    s32 result = createResult;
     if (result != 0) {
         return result;
     }
@@ -1102,9 +1080,9 @@ extern "C" s32 fn_800DFB04(J3DMaterialTable* self, J3DAnmTextureSRTKey* anm) {
                 }
                 J3DTexMtx* texMtx = material->getTexMtx(texMtxID);
                 texMtx->mInfo = (texMtx->mInfo & 0x3F) | (anm->getTexMtxCalcType() << 7);
-                texMtx->mCenter[0] = anm->getSRTCenter(i).x;
-                texMtx->mCenter[1] = anm->getSRTCenter(i).y;
-                texMtx->mCenter[2] = anm->getSRTCenter(i).z;
+                texMtx->mCenter[0] = anm->mSRTCenter[i].x;
+                texMtx->mCenter[1] = anm->mSRTCenter[i].y;
+                texMtx->mCenter[2] = anm->mSRTCenter[i].z;
                 J3DMaterialValueAnm texMtxAnm(i, anm);
                 fn_800C768C(materialAnm, texMtxID, &texMtxAnm);
             }

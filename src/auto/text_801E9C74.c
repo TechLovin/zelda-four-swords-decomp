@@ -1,3 +1,75 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+#pragma use_lmw_stmw on
+
+#pragma cplusplus on
+struct UnkActor;
+struct UnkStruct_8053AB10;
+
+struct GXTexObj {
+    u32 dummy[8];
+};
+
+struct GXTlutObj {
+    u32 dummy[3];
+};
+
+struct UnkEntry_801EA75C {
+    /* 0x0 */ UnkActor* actor;
+    /* 0x4 */ u8 type;
+    /* 0x8 */ s32 unk_0x8;
+}; /* size 0xC */
+
+struct UnkList_801EA75C {
+    /* 0x00 */ UnkEntry_801EA75C entries[8];
+    /* 0x60 */ s32 count;
+    /* 0x64 */ s32 mActorIds[4]; /* actors registered without a slot id */
+    /* 0x74 */ s32 mActorIdCount;
+}; /* size 0x78 */
+
+/* Same object as in text_801EA384.c */
+struct UnkStruct_804CA358 {
+    /* 0x000 */ UnkList_801EA75C mLists[2];
+    /* 0x0F0 */ u8 mCurrent;
+    /* 0x0F4 */ GXTexObj mTexObjs[3];
+    /* 0x154 */ GXTlutObj mTlutObjs[3];
+    /* 0x178 */ f32 mAspects[3]; /* height / width of each texture */
+};
+
+extern "C" {
+extern UnkStruct_8053AB10* lbl_8053AB10;
+
+void fn_8005A464(s32 attr, s32 type);                                               /* GXSetVtxDesc */
+void fn_8005AD7C(void);                                                             /* GXClearVtxDesc */
+void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac);                  /* GXSetVtxAttrFmt */
+void fn_8005B6BC(s32 coord, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); /* GXSetTexCoordGen2 */
+void fn_8005B93C(u8 numTexGens);                                                    /* GXSetNumTexGens */
+void fn_8005C46C(s32 cullMode);                                                     /* GXSetCullMode */
+void fn_8005D3C8(u8 numChans);                                                      /* GXSetNumChans */
+void fn_8005DC74(GXTexObj* obj, s32 id);                                            /* GXLoadTexObj */
+void fn_8005DD00(GXTlutObj* obj, u32 index);                                        /* GXLoadTlut */
+void fn_8005E8B8(u8 numIndStages);                                                  /* GXSetNumIndStages */
+void fn_8005E9E0(s32 stage, s32 mode);                                              /* GXSetTevOp */
+void fn_8005EDE8(s32 stage, s32 rasSel, s32 texSel);                                /* GXSetTevSwapMode */
+void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1);                   /* GXSetAlphaCompare */
+void fn_8005EF80(s32 stage, s32 coord, u32 map, s32 color);                         /* GXSetTevOrder */
+void fn_8005F11C(u8 numTevStages);                                                  /* GXSetNumTevStages */
+void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op);                   /* GXSetBlendMode */
+void fn_8005F4E0(u8 updateEnable);                                                  /* GXSetColorUpdate */
+void fn_8005F50C(u8 updateEnable);                                                  /* GXSetAlphaUpdate */
+void fn_8005F538(u8 compareEnable, s32 func, u8 updateEnable);                      /* GXSetZMode */
+void fn_8005F56C(u8 beforeTex);                                                     /* GXSetZCompLoc */
+
+void fn_8013B438(UnkStruct_8053AB10* self);
+void fn_801E6DE8(UnkActor* self);
+void fn_801E801C(UnkActor* self);
+void fn_801E8080(UnkActor* self);
+UnkActor* fn_801F666C(void* manager, s32 id);
+void* fn_801F856C(void); /* actor manager */
+void* fn_802D6A9C(void);
+u8 fn_802DCD0C(void* scene);
+}
+#pragma cplusplus reset

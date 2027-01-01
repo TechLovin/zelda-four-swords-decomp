@@ -79,6 +79,107 @@ void fn_8007B248(JKRAMCommand* command) {
     fn_8007B418(command);
 }
 
+typedef struct JSUPtrList {
+    /* 0x00 */ JSUPtrLink* mHead;
+    /* 0x04 */ JSUPtrLink* mTail;
+    /* 0x08 */ u32 mLength;
+} JSUPtrList; // size 0xC
+
+typedef struct OSMutex {
+    /* 0x00 */ u8 unk_0x0[0x18];
+} OSMutex; // size 0x18
+
+/* message to JKRAram's thread */
+typedef struct JKRAramCommand {
+    /* 0x00 */ s32 mType;
+    /* 0x04 */ JKRAMCommand* mCommand;
+} JKRAramCommand; // size 0x8
+
+extern OSMessageQueue lbl_80498B60; // JKRAram::sMessageQueue
+extern JSUPtrList lbl_8052E7E4;     // JKRAramPiece::sAramPieceCommandList
+extern OSMutex lbl_8052E808;        // JKRAramPiece::mMutex
+extern JKRHeap* lbl_8053A8A8;       // JKRHeap::sSystemHeap
+
+void OSReport(const char* msg, ...);
+s32 fn_80042FE4(OSMessageQueue* queue, OSMessage* message, s32 flags);  // OSReceiveMessage
+void fn_80043568(OSMutex* mutex);                                       // OSLockMutex
+void fn_80043644(OSMutex* mutex);                                       // OSUnlockMutex
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);              // operator new
+BOOL fn_80086F58(JSUPtrList* list, JSUPtrLink* link);                   // JSUPtrList::append
+BOOL fn_80087298(JSUPtrList* list, JSUPtrLink* link);                   // JSUPtrList::remove
+void fn_8008A324(const char* file, int line, const char* format, ...);  // JUTException::panic_f
+
+JKRAMCommand* fn_8007B538(JKRAMCommand* self);                   // JKRAMCommand's constructor
+JKRAMCommand* fn_8007B5A8(JKRAMCommand* self, s16 shouldDelete); // JKRAMCommand's destructor
+
+static inline void JKRAramPiece_lock(void) {
+    fn_80043568(&lbl_8052E808);
+}
+
+static inline void JKRAramPiece_unlock(void) {
+    fn_80043644(&lbl_8052E808);
+}
+
+static inline JKRAMCommand* JKRAramPiece_prepareCommand(s32 direction, u32 source, u32 destination, u32 length,
+                                                        void* block, void (*callback)(JKRAMCommand* command)) {
+    JKRAMCommand* command = fn_8008440C(sizeof(JKRAMCommand), lbl_8053A8A8, -4);
+
+    if (command != NULL) {
+        command = fn_8007B538(command);
+    }
+    command->mTransferDirection = direction;
+    command->mSrc = source;
+    command->mDst = destination;
+    command->mAramBlock = block;
+    command->mDataLength = length;
+    command->mCallback = callback;
+    return command;
+}
+
+static inline JKRAMCommand* JKRAramPiece_orderAsync(s32 direction, u32 source, u32 destination, u32 length,
+                                                    void* block, void (*callback)(JKRAMCommand* command)) {
+    JKRAramCommand* message;
+    JKRAMCommand* command;
+
+    JKRAramPiece_lock();
+    if ((source & 0x1F) != 0 || (destination & 0x1F) != 0) {
+        OSReport("direction = %x\n", direction);
+        OSReport("source = %x\n", source);
+        OSReport("destination = %x\n", destination);
+        OSReport("length = %x\n", length);
+        fn_8008A324("JKRAramPiece.cpp", 108, "%s", "illegal address. abort.");
+    }
+    message = fn_8008440C(sizeof(JKRAramCommand), lbl_8053A8A8, -4);
+    command = JKRAramPiece_prepareCommand(direction, source, destination, length, block, callback);
+    message->mType = 1;
+    message->mCommand = command;
+    fn_80042F1C(&lbl_80498B60, message, 1);
+    if (command->mCallback != NULL) {
+        fn_80086F58(&lbl_8052E7E4, &command->mPieceLink);
+    }
+    JKRAramPiece_unlock();
+    return command;
+}
+
+static inline BOOL JKRAramPiece_sync(JKRAMCommand* command, BOOL isNonBlocking) {
+    OSMessage message;
+
+    JKRAramPiece_lock();
+    if (!isNonBlocking) {
+        fn_80042FE4(&command->mMessageQueue, &message, 1);
+        fn_80087298(&lbl_8052E7E4, &command->mPieceLink);
+        JKRAramPiece_unlock();
+        return TRUE;
+    }
+    if (!fn_80042FE4(&command->mMessageQueue, &message, 0)) {
+        JKRAramPiece_unlock();
+        return FALSE;
+    }
+    fn_80087298(&lbl_8052E7E4, &command->mPieceLink);
+    JKRAramPiece_unlock();
+    return TRUE;
+}
+
 void fn_8007B418(JKRAMCommand* command) {
     if (command->mTransferDirection == 1) {
         DCInvalidateRange((void*)command->mDst, command->mDataLength);

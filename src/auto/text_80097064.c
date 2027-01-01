@@ -420,7 +420,11 @@ typedef struct J2DTextBox {
     /* 0x100 */ void* mFont;
     /* 0x104 */ u32 mCharColor;     // JUtility::TColor
     /* 0x108 */ u32 mGradientColor; // JUtility::TColor
-    /* 0x10C */ f32 unk_0x10C[6];
+    /* 0x10C */ f32 unk_0x10C[2];
+    /* 0x114 */ f32 mCharSpacing;
+    /* 0x118 */ f32 mLineSpacing;
+    /* 0x11C */ f32 mFontSizeX;
+    /* 0x120 */ f32 mFontSizeY;
     /* 0x124 */ char* mStringPtr;
     /* 0x128 */ u32 mWhite; // JUtility::TColor
     /* 0x12C */ u32 mBlack; // JUtility::TColor

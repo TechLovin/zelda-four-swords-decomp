@@ -673,7 +673,7 @@ extern "C" void fn_800393D8(TChannelMgr* mgr);
 extern "C" void fn_80036898(JASTrack* track) {
     for (int i = 0; i < 16; i++) {
         JASTrack* child = track->mChildren[i];
-        if (child != NULL) {
+        if (child) {
             fn_80036898(child);
             if (child->mAutoDelete) {
                 fn_8003626C(child, 1);

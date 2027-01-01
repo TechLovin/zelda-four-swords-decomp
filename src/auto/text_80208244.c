@@ -126,20 +126,18 @@ static inline u8 getRandomSteps(void) {
 
 /* average position of the remaining children */
 static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
-    s32 id;
     f32 y;
     f32 x;
     s32 count;
-    int i;
+    s32 i;
 
     x = lbl_8053F8E0;
     y = x;
     count = 0;
     for (i = 0; i < 4; i++) {
-        if (getChild(self, i)->unk_0x04 == 0 && getChild(self, i)->unk_0x20 == 0) {
-            id = getChild(self, i)->mId;
-            if (id >= 0) {
-                UnkActor_80208244* actor = getActor(id);
+        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
+            if (self->mChildren[i].mId >= 0) {
+                UnkActor_80208244* actor = getActor(self->mChildren[i].mId);
 
                 if (actor != NULL) {
                     x += actor->mPos.x;
@@ -181,7 +179,7 @@ static inline s32 chooseDirection(UnkActor_80208244* self) {
 void fn_80208244(UnkActor_80208244* self, s32 state) {
     Vec2f pos;
     Vec2f step;
-    s32 i;
+    int i;
     u8 steps;
     s32 direction;
 
@@ -194,10 +192,10 @@ void fn_80208244(UnkActor_80208244* self, s32 state) {
     case 3:
         direction = chooseDirection(self);
         steps = getRandomSteps();
-        self->unk_0x34A += steps;
+        addSteps(self, steps);
         for (i = 0; i < 4; i++) {
-            if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-                UnkActor_80208244* child = getActor(self->mChildren[i].mId);
+            if (getChild(self, i)->unk_0x04 == 0 && getChild(self, i)->unk_0x20 == 0) {
+                UnkActor_80208244* child = getActor(getChild(self, i)->mId);
 
                 if (child != NULL) {
                     fn_80209D20(child, direction, steps);
@@ -208,8 +206,8 @@ void fn_80208244(UnkActor_80208244* self, s32 state) {
     case 4:
         fn_80208520(self, &pos, &step);
         for (i = 0; i < 4; i++) {
-            if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-                UnkActor_80208244* child = getActor(self->mChildren[i].mId);
+            if (getChild(self, i)->unk_0x04 == 0 && getChild(self, i)->unk_0x20 == 0) {
+                UnkActor_80208244* child = getActor(getChild(self, i)->mId);
 
                 if (child != NULL) {
                     fn_80209CF4(child, &pos);

@@ -140,12 +140,6 @@ public:
     /* 0x000 */ u8 unk_0x000[0x118];
 }; /* size 0x118, a J2DPane too */
 
-class J2DAnmBase {
-public:
-    /* 0x08 */ virtual ~J2DAnmBase();
-    /* 0x0C */ virtual void searchUpdateMaterialID(J2DPane* screen);
-};
-/* No base class here: an implicit destructor would be generated for a derived one */
 class J2DAnmTextureSRTKey {
 public:
     /* 0x08 */ virtual ~J2DAnmTextureSRTKey();

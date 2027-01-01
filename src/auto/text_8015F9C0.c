@@ -106,16 +106,18 @@ void fn_8015F454(JUTTexture* texture, const TBox2& dst, const TBox2& src, TColor
 void fn_8030C5F0(UnkCamera* self, const Vec3f& pos, u8 useScissor, u8 normalized, Vec3f* out);
 }
 
-// Black bars at the top and bottom of the screen.
-inline void drawBars(f32 ratio) {
-    TColor color(0, 0, 0, 255.0f * ratio);
-    f32 barHeight;
-
-    fn_8013B460(lbl_8053AB10);
-    barHeight = 48.0f * ratio;
+inline void fillBars(f32 barHeight, const TColor& color) {
     fn_80093BD0(0.0f, 0.0f, lbl_8053A980->getFbWidth(), barHeight, color);
     fn_80093BD0(0.0f, lbl_8053A980->getEfbHeight() - barHeight, lbl_8053A980->getFbWidth(),
                 lbl_8053A980->getEfbHeight(), color);
+}
+
+// Black bars at the top and bottom of the screen.
+inline void drawBars(f32 ratio) {
+    TColor color(0, 0, 0, 255.0f * ratio);
+
+    fn_8013B460(lbl_8053AB10);
+    fillBars(48.0f * ratio, color);
 }
 #pragma cplusplus reset
 
@@ -202,16 +204,7 @@ extern "C" void fn_8015F9C0(UnkStruct_80160278* self) {
     }
 
     if (self->unk_0x288 > 0.0f) {
-        f32 ratio = self->unk_0x288 * self->unk_0x288;
-        TColor color(0, 0, 0, 255.0f * ratio);
-        TColor pad(0);
-        f32 barHeight;
-
-        fn_8013B460(lbl_8053AB10);
-        barHeight = 48.0f * ratio;
-        fn_80093BD0(0.0f, 0.0f, lbl_8053A980->getFbWidth(), barHeight, color);
-        fn_80093BD0(0.0f, lbl_8053A980->getEfbHeight() - barHeight, lbl_8053A980->getFbWidth(),
-                    lbl_8053A980->getEfbHeight(), color);
+        drawBars(self->unk_0x288 * self->unk_0x288);
     }
 }
 #pragma cplusplus reset

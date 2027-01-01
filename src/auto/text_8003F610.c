@@ -10732,7 +10732,9 @@ void fn_8005EF80(s32 stage, s32 coord, u32 map, s32 color) {
     __GXData->texmapId[stage] = map;
 
     tmap = map & ~0x100;
-    tmap = tmap >= 8 ? 0 : tmap;
+    if (tmap >= 8) {
+        tmap = 0;
+    }
 
     if (coord >= 8) {
         tcoord = 0;
@@ -11802,6 +11804,7 @@ s32 fn_800620EC(TRKBuffer* buffer) {
 
 #pragma dont_inline on
 s32 fn_8006219C(TRKBuffer* buffer) {
+    CommandReply reply;
     s32 error;
     s32 replyError;
     u32 length;
@@ -11812,13 +11815,13 @@ s32 fn_8006219C(TRKBuffer* buffer) {
     fn_80061684(buffer, 0);
 
     if (firstRegister > lastRegister) {
-        CommandReply reply;
+        CommandReply errorReply;
 
-        memset(&reply, 0, sizeof(CommandReply));
-        reply.commandID = DSMSG_ReplyACK;
-        reply.length = sizeof(CommandReply);
-        reply.replyError = DSREPLY_InvalidRegisterRange;
-        fn_80065DC8(&reply, sizeof(CommandReply));
+        memset(&errorReply, 0, sizeof(CommandReply));
+        errorReply.commandID = DSMSG_ReplyACK;
+        errorReply.length = sizeof(CommandReply);
+        errorReply.replyError = DSREPLY_InvalidRegisterRange;
+        fn_80065DC8(&errorReply, sizeof(CommandReply));
         return 0;
     }
 
@@ -11845,8 +11848,6 @@ s32 fn_8006219C(TRKBuffer* buffer) {
     fn_800616B4(buffer, FALSE);
 
     if (error == 0) {
-        CommandReply reply;
-
         memset(&reply, 0, sizeof(CommandReply));
         reply.length = sizeof(CommandReply);
         reply.commandID = DSMSG_ReplyACK;
@@ -11855,7 +11856,7 @@ s32 fn_8006219C(TRKBuffer* buffer) {
     }
 
     if (error != 0) {
-        CommandReply reply;
+        CommandReply errorReply;
 
         switch (error) {
         case DS_UnsupportedError:
@@ -11884,11 +11885,11 @@ s32 fn_8006219C(TRKBuffer* buffer) {
             break;
         }
 
-        memset(&reply, 0, sizeof(CommandReply));
-        reply.commandID = DSMSG_ReplyACK;
-        reply.length = sizeof(CommandReply);
-        reply.replyError = replyError;
-        fn_80065DC8(&reply, sizeof(CommandReply));
+        memset(&errorReply, 0, sizeof(CommandReply));
+        errorReply.commandID = DSMSG_ReplyACK;
+        errorReply.length = sizeof(CommandReply);
+        errorReply.replyError = replyError;
+        fn_80065DC8(&errorReply, sizeof(CommandReply));
         return 0;
     }
 

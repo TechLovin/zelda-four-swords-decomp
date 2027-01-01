@@ -106,6 +106,13 @@ static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
+/* scene flag of the actor's layer: it moves in y instead of z there */
+static inline u8 UnkActor_getSceneUnk131DF(const UnkActor* self) {
+    s32 layer = self->mLayer;
+
+    return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+}
+
 static inline void UnkActor_hitPlayer(UnkActor* self, s32 player) {
     if (fn_802375B0(player) == 0x180) {
         fn_80230EB8(player, 0x12);
@@ -116,4 +123,106 @@ static inline void UnkActor_hitPlayer(UnkActor* self, s32 player) {
         fn_80237524(player, 0x30);
     }
     self->unk_0x11C = 0;
+}
+
+void fn_8037D8F4(UnkActor* self) {
+    Box2f box;
+    Vec3f probe;
+    Vec3f shadowPos;
+    Vec2f oldPos;
+    s32 touched;
+    s32 swept;
+
+    Vec2f_set(&oldPos, self->mPos.x, self->mPos.y);
+    Vec3f_add(&self->mPos, &self->mVelocity);
+
+    self->mTimer--;
+    if (self->mTimer <= 0) {
+        self->unk_0x11C = 0;
+        return;
+    }
+
+    switch (self->mState) {
+        default:
+            break;
+        case 0: {
+            s32 layer = self->mLayer;
+
+            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
+                self->mVelocity.y += lbl_80543098;
+                if (self->mVelocity.y > lbl_80543090) {
+                    self->mState = 1;
+                }
+            } else {
+                self->mVelocity.z -= lbl_80543098;
+                if (self->mVelocity.z < lbl_80543090) {
+                    self->mState = 1;
+                }
+            }
+            break;
+        }
+        case 1: {
+            s32 layer = self->mLayer;
+
+            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
+                self->mVelocity.y += lbl_80543098;
+                Vec3f_set(&probe, self->mPos.x, self->mPos.y + (self->mParams == 0 ? lbl_8054309C : lbl_805430A0),
+                          self->mPos.z);
+                if (self->vtable->unk_0x4C(self, self->mLayer, &probe) == TRUE) {
+                    self->mBounces--;
+                    if (self->mBounces <= 0) {
+                        self->mVelocity.y = lbl_80543090;
+                        self->mState = 2;
+                    } else {
+                        self->mVelocity.y = lbl_805430A4 * self->mBounces;
+                        self->mState = 0;
+                    }
+                }
+            } else {
+                self->mVelocity.z -= lbl_80543098;
+                if (self->mPos.z <= lbl_80543090) {
+                    self->mBounces--;
+                    self->mPos.z = lbl_80543090;
+                    if (self->mBounces <= 0) {
+                        self->mVelocity.z = lbl_80543090;
+                        self->mState = 2;
+                    } else {
+                        self->mVelocity.z = lbl_805430A8 * self->mBounces;
+                        self->mState = 0;
+                    }
+                }
+            }
+            break;
+        }
+    }
+
+    box.min.x = self->mHitBox.min.x;
+    box.min.y = self->mHitBox.min.y;
+    box.max.x = self->mHitBox.max.x;
+    box.max.y = self->mHitBox.max.y;
+    Box2f_move(&box, &oldPos);
+
+    swept = fn_8023B8E4(&box, self->mLayer, &oldPos, 1);
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        touched = fn_8023AF14(&box, self->mLayer, lbl_80543090, 0);
+        if (touched >= 0 && fn_80236B50(touched)) {
+            touched = -1;
+        }
+        if (swept >= 0 && fn_80236B50(swept)) {
+            swept = -1;
+        }
+    } else {
+        touched = fn_8023AF14(&box, self->mLayer, lbl_80543090, 1);
+    }
+
+    if (touched >= 0) {
+        UnkActor_hitPlayer(self, touched);
+    } else if (swept >= 0) {
+        UnkActor_hitPlayer(self, swept);
+    }
+
+    if (self->mLayer < 8) {
+        Vec3f_set(&shadowPos, self->mPos.x, self->mPos.y - self->mPos.z, lbl_80543090);
+        fn_8030C210(lbl_8053AB10->unk_0x24, &shadowPos);
+    }
 }

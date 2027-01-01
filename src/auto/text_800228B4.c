@@ -91,9 +91,13 @@ typedef struct JAISeCategoryMgr {
     /* 0x68 */ u32 unk_0x68;
 } JAISeCategoryMgr; // size 0x6C
 
+typedef struct JAISoundActivity {
+    /* 0x0 */ u8 mFlags; /* 0x80: mute, 0x40: pause */
+} JAISoundActivity; // size 0x1
+
 typedef struct JAISeMgr {
     /* 0x000 */ void* vtbl;
-    /* 0x004 */ u8 unk_0x4;
+    /* 0x004 */ JAISoundActivity unk_0x4;
     /* 0x008 */ void* unk_0x8;
     /* 0x00C */ void* unk_0xC;
     /* 0x010 */ void* unk_0x10;

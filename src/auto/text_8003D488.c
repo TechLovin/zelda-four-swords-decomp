@@ -351,7 +351,7 @@ typedef struct JAUSectionHeap {
     /* 0x4F0 */ JAISeqDataUser* mSeqDataUser;
     /* 0x4F4 */ JAUDynamicSeqDataMgr mSeqDataMgr;
     /* 0x51C */ struct JAUSeqDataMgr_SeqCollection* mSeqCollection;
-    /* 0x520 */ u8 unk_0x520[0x4];
+    /* 0x520 */ JAIStreamDataMgr* mStreamDataMgr;
     /* 0x524 */ JAUSoundTable* mSoundTable;
     /* 0x528 */ JAUSoundNameTable* mSoundNameTable;
 } JAUSectionHeap; // size 0x52C

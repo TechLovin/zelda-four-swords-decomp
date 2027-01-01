@@ -860,11 +860,34 @@ typedef struct J3DColorChan {
                                        info.mAmbSrc == 0xFFFF ? 0 : info.mAmbSrc);
     }
 
+    u8 getEnable() const { return (mColorChanID >> 1) & 1; }
+    u8 getMatSrc() const { return mColorChanID & 1; }
+    u8 getAmbSrc() const { return (mColorChanID >> 6) & 1; }
+    u8 getLightMask() const { return ((mColorChanID >> 2) & 0x0F) | (((mColorChanID >> 11) & 0x0F) << 4); }
+    u8 getDiffuseFn() const { return (mColorChanID >> 7) & 3; }
+    u8 getAttnFn() const {
+        u8 attnFnTable[] = {2, 0, 2, 1};
+        return attnFnTable[(mColorChanID >> 9) & 3];
+    }
+
+    /* The channel control register; attnFn: 0 = specular, 1 = spot, 2 = none */
+    static u32 calcChanCtrl(u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffuseFn, s32 attnFn) {
+        return matSrc << 0 | enable << 1 | (lightMask & 0x0F) << 2 | ambSrc << 6 |
+               (attnFn == 0 ? 0 : diffuseFn) << 7 | (attnFn != 2) << 9 | (attnFn != 0) << 10 |
+               ((lightMask >> 4) & 0x0F) << 11;
+    }
+
+    void load() const {
+        GDWrite_u32(calcChanCtrl(getEnable(), getAmbSrc(), getMatSrc(), getLightMask(), getDiffuseFn(), getAttnFn()));
+    }
+
     /* 0x0 */ u16 mColorChanID;
 } J3DColorChan; /* size = 0x2 */
 #pragma cplusplus reset
 
 struct J3DLightObj;
+extern u32 lbl_80539E18;                                       /* the size of the channel controls' display list */
+void fn_800BFF38(const struct J3DLightObj* self, u32 lightNo); /* J3DLightObj::load */
 
 /* The base class, for its virtual functions */
 #pragma cplusplus on
@@ -9074,7 +9097,11 @@ extern "C" void fn_800D5E14(J3DColorBlockLightOff* self) {
 
 extern "C" void fn_800D5F90(J3DColorBlockLightOff* self) {
     GDOverflowCheck(lbl_80539E18);
-    loadColorChans(self->mColorChan);
+    GDWriteXFCmdHdr(0x100E, 4);
+    loadColorChan(&self->mColorChan[0]);
+    loadColorChan(&self->mColorChan[2]);
+    loadColorChan(&self->mColorChan[1]);
+    loadColorChan(&self->mColorChan[3]);
 }
 
 /* J3DColorBlock::diff, also when any of the light flags is set */

@@ -83,6 +83,16 @@ const u16 lbl_8046D4B4[15][2] = {
     { 0xA0, 0xB0 }, { 0xA1, 0xB1 }, { 0xA2, 0xB2 }, { 0xA3, 0xB3 }, { 0xFFF, 0x100F },
 };
 
+// Distance to the layer that holds the raised part of a tile.
+static inline u8 getLayerOffset(int layer) {
+    u8 offset = 8;
+
+    if (layer < 8) {
+        offset = 1;
+    }
+    return offset;
+}
+
 static inline void setTile(int layer, int index, u16 tile) {
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
 }

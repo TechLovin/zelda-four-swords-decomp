@@ -91,9 +91,8 @@ static inline void UnkStruct_802162B8_draw(UnkStruct_802162B8* self, s32 player,
 
     for (i = 0; i < 4; i++) {
         if (fn_8022E438(i, player)) {
-            Vec3f pos;
+            Vec3f pos(*fn_8023E724(player));
 
-            Vec3f_copy(&pos, fn_8023E724(player));
             if (row < 0) {
                 fn_80230498(i, &pos, sprite, 0xFF, -0x80, -0x80, 1);
             } else if (self->mTimer == 30) {

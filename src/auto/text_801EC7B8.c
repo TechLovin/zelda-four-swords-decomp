@@ -148,7 +148,12 @@ void fn_801EC7B8(UnkActor* self) {
                     minTime = times[i];
                 }
             }
-            finishPlayer(self, crossed, times, first, place);
+            fn_80215FB8(&self->mResults, first, place, times[first]);
+            fn_80215D8C(&self->mResults, first);
+            if (place == 0 && fn_80215C6C(&self->mResults, first)) {
+                self->unk_0x230 |= 0x2000;
+            }
+            crossed[first] = FALSE;
             count--;
             place++;
         }

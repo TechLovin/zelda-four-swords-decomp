@@ -81,3 +81,19 @@ static inline void setState(s32 index, u8 state) {
     lbl_8053AD78->unk_0x114[remapIndex(index)]->unk_0x24 = state;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" bool fn_80389BF0(s32 player, s32 id) {
+    s32 index = remapIndex(player);
+
+    if (getState(index) == 0 && !fn_80303750(index)) {
+        fn_80390E40(lbl_8053AD78->unk_0x114[index], id, 0);
+        setState(index, 1);
+        lbl_8053AD78->unk_0x114[index]->unk_0x28 |= 0x1000;
+        lbl_8053AD78->unk_0x114[index]->unk_0x28 |= 0x80;
+        lbl_8053AD78->unk_0x114[index]->unk_0x28 |= 0x20;
+        return true;
+    }
+    return false;
+}
+#pragma cplusplus reset

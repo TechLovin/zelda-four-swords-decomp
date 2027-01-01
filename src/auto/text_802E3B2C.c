@@ -88,4 +88,66 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 void fn_802E3B2C(UnkActor* self) {
+    s32 i;
+
+    self->mType = self->mParams & 0x1F;
+    self->mSwitch = (self->mParams >> 22) & 0x1F;
+    self->unk_0x244 = (self->mParams >> 7) & 1;
+    self->mPlayerNum = fn_80138A30(lbl_8053AAF8);
+    for (i = 0; i < 4; i++) {
+        self->unk_0x2C8[i] = NULL;
+        self->unk_0x2D8[i] = NULL;
+    }
+    self->unk_0x2E8 = NULL;
+    self->unk_0x2EC = NULL;
+    self->unk_0x2F4 = 0xFF;
+
+    if (!fn_802D800C(fn_802D6A9C(), self->mSwitch)) {
+        for (i = 0; i < 4; i++) {
+            self->mPartPos[i].x = self->mPos.x + lbl_8046EA10[self->mType][i];
+            self->mPartPos[i].y = self->mPos.y + lbl_8046EA70[self->mType][i];
+            self->mPartPos[i].z = lbl_805411DC;
+            self->unk_0x298[i] = 0;
+            self->unk_0x2A8[i] = 0;
+            self->unk_0x288[i] = 1;
+            self->unk_0x2C8[i] =
+                fn_8013CC50(self->mLayer, &self->mPartPos[i], 0x10A, 0, 0, NULL, NULL, 1, lbl_805411C8);
+        }
+        if (self->mType != 5) {
+            for (i = 0; i < 4; i++) {
+                self->mEffectId[i] = lbl_8046EB90[self->mType][i];
+                if (lbl_8046EB90[self->mType][i] != 0) {
+                    Vec3f pos;
+                    Vec3f_set(&pos, self->mPartPos[i].x + lbl_8046EAD0[self->mType][i],
+                              self->mPartPos[i].y + lbl_8046EB30[self->mType][i], self->mPartPos[i].z);
+                    self->unk_0x2D8[i] = fn_8013CC50(self->mLayer, &pos, lbl_8046EB90[self->mType][i], 1, 1, NULL,
+                                                     NULL, 1, lbl_805411C8);
+                }
+            }
+        }
+        self->unk_0x230 = 0;
+        self->unk_0x234 = 0;
+        self->unk_0x24C.x = self->mPos.x;
+        self->unk_0x24C.y = self->mPos.y;
+        self->unk_0x24C.z = self->mPos.z;
+    } else {
+        self->unk_0x24C.x = self->mPos.x;
+        self->unk_0x24C.y = self->mPos.y;
+        self->unk_0x24C.z = self->mPos.z;
+        self->unk_0x230 = 5;
+    }
+
+    if (self->mType == 5) {
+        Vec3f pos1;
+        Vec3f pos2;
+
+        Vec3f_set(&pos1, lbl_805411D0 + self->mPos.x, lbl_805411CC + self->mPos.y, self->mPos.z);
+        self->unk_0x2E8 = fn_8013CC50(self->mLayer, &pos1, 0xC6, 0, 0, NULL, NULL, 1, lbl_805411C8);
+        Vec3f_set(&pos2, lbl_805411D0 + self->mPos.x, lbl_805411CC + self->mPos.y, self->mPos.z);
+        self->unk_0x2EC = fn_8013CC50(self->mLayer, &pos2, 0xC7, 0, 0, NULL, NULL, 1, lbl_805411C8);
+    }
+    self->unk_0x248 = 0;
+    if (self->mType != 5) {
+        fn_80457E54(lbl_8053AF80, 1);
+    }
 }

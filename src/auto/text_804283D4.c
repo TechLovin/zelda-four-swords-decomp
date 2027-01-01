@@ -387,6 +387,19 @@ extern const u8 lbl_8048F270[80];   // __THPJpegNaturalOrder
 
 s32 fn_8042BF54(THPFileInfo* info, THPHuffmanTab* h); // __THPHuffDecodeTab
 
+extern u8* lbl_8053AE44;  // Gbase
+extern u32 lbl_8053AE60;  // Gwid
+extern f32* lbl_8053AE64; // Gq
+
+u32 fn_800411EC(void* destAddr, void* srcAddr, u32 nBytes); // LCStoreData
+void fn_80041298(u32 len);                                  // LCQueueWait
+
+void fn_8042B430(s16* in, u32 xPos);                // __THPInverseDCTY8
+void fn_8042B8DC(s16* in, u32 xPos);                // __THPInverseDCTNoYPos
+void fn_8042BD84(THPFileInfo* info, s16* block);    // __THPHuffDecodeDCTCompV
+void fn_8042C1CC(THPFileInfo* info, s16* block);    // __THPHuffDecodeDCTCompU
+void fn_8042C39C(THPFileInfo* info, s16* block);    // __THPHuffDecodeDCTCompY
+
 void fn_8042B1DC(void); // __THPDecompressiMCURowNxN
 void fn_8042C79C(void); // __THPDecompressiMCURow640x480
 void fn_8042C9F8(void); // __THPDecompressiMCURow512x448
@@ -1784,6 +1797,50 @@ void fn_8042CC50(u8* tileY, u8* tileU, u8* tileV) {
     }
 
     fn_8042CD24();
+}
+
+void fn_8042CD64(void) {
+    u32* ptr;
+    u32 offset, i, j, k;
+
+    ptr = (u32*)((u32)lbl_8053AE74->file & 0xFFFFFFFC);
+    offset = (u32)lbl_8053AE74->file & 3;
+
+    if (lbl_8053AE74->cnt != 33) {
+        lbl_8053AE74->cnt -= (3 - offset) * 8;
+    } else {
+        lbl_8053AE74->cnt = (offset * 8) + 1;
+    }
+
+    lbl_8053AE74->file = (u8*)ptr;
+    lbl_8053AE74->currByte = *ptr;
+
+    for (i = 0; i < 4; i++) {
+        if (lbl_8053AE74->validHuffmanTabs & (1 << i)) {
+            for (j = 0; j < 32; j++) {
+                lbl_8053AE74->huffmanTabs[i].quick[j] = 0xFF;
+
+                for (k = 0; k < 5; k++) {
+                    s32 code = (s32)(j >> (4 - k));
+
+                    if (code <= lbl_8053AE74->huffmanTabs[i].maxCode[k + 1]) {
+                        lbl_8053AE74->huffmanTabs[i].quick[j] =
+                            lbl_8053AE74->huffmanTabs[i].Vij[code + lbl_8053AE74->huffmanTabs[i].valPtr[k + 1]];
+                        lbl_8053AE74->huffmanTabs[i].increment[j] = (u8)(k + 1);
+                        k = 99;
+                    }
+                }
+            }
+        }
+    }
+
+    lbl_8053AE20 = &lbl_8053AE74->huffmanTabs[lbl_8053AE74->components[0].DCTableSelector << 1];
+    lbl_8053AE24 = &lbl_8053AE74->huffmanTabs[lbl_8053AE74->components[1].DCTableSelector << 1];
+    lbl_8053AE28 = &lbl_8053AE74->huffmanTabs[lbl_8053AE74->components[2].DCTableSelector << 1];
+
+    lbl_8053AE2C = &lbl_8053AE74->huffmanTabs[(lbl_8053AE74->components[0].ACTableSelector << 1) + 1];
+    lbl_8053AE30 = &lbl_8053AE74->huffmanTabs[(lbl_8053AE74->components[1].ACTableSelector << 1) + 1];
+    lbl_8053AE34 = &lbl_8053AE74->huffmanTabs[(lbl_8053AE74->components[2].ACTableSelector << 1) + 1];
 }
 
 void fn_8042CF9C(void) {

@@ -77,6 +77,10 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
+static inline u8 getLayerFlag(s32 layer) {
+    return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+}
+
 static inline BOOL isFlag(const UnkActor* self, u32 flag) {
     return self->mFlags & flag;
 }
@@ -96,4 +100,47 @@ static inline void releaseChild(UnkActor* self) {
         self->unk_0x2C0 = 0;
         self->mFlags &= ~0x8000;
     }
+}
+
+s32 fn_801E284C(UnkActor* self) {
+    s32 result = FALSE;
+    s32 id = fn_801F82CC(fn_801F856C(), self, self->unk_0x195, lbl_8053F4E4);
+
+    if (id >= 0 && id != self->mId) {
+        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+        if (actor != NULL) {
+            s32 layer = self->mLayer;
+            u8 isHit;
+
+            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 0 && self->mPos.z > lbl_8053F4E8 && fn_801CC8E4(actor)) {
+                isHit = FALSE;
+            } else if (!fn_801E1CF8(self)) {
+                isHit = TRUE;
+            } else {
+                Vec3f pos;
+
+                Vec3f_copy(&pos, &self->mPos);
+                Vec3f_subFrom(&pos, &actor->unk_0x03C);
+                isHit = fn_801F37AC(self, actor->unk_0x118, &pos, 0, actor->unk_0x168, -1);
+                if (isHit) {
+                    result = TRUE;
+                }
+            }
+            if (isHit) {
+                actor->unk_0x164 = 1;
+                if (self->mState == 12 && self->mStateTimer >= 6 && !fn_801E1DE8(self)) {
+                    fn_801E1594(self, 13);
+                } else if (fn_801E1CF8(self) && !isFlag(self, 0x10000)) {
+                    self->mFlags |= 0x10000;
+                    fn_801F0E34(self, 0x4003D, 0);
+                    if (++lbl_8053AC30 >= 5) {
+                        lbl_8053AC30 = 0;
+                    }
+                    releaseChild(self);
+                }
+            }
+        }
+    }
+    return result;
 }

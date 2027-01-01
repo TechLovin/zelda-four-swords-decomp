@@ -34,7 +34,7 @@ static inline s32 getPrevAnim(UnkActor* self) {
 }
 
 void fn_800FA6B0(UnkActor* self) {
-    if (self->mPrevAnim != self->mAnim) {
+    if (getPrevAnim(self) != getAnim(self)) {
         self->mPrevAnim = self->mAnim;
         self->mAnimTimer = 0;
         self->mAnimIndex = 0;

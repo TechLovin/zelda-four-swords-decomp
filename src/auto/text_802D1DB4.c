@@ -129,8 +129,15 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
-static inline void drawSprite(UnkActor_802D1DB4* self, s32 index, UnkDrawParams* params, s32 arg6) {
-    fn_801F02BC(self, lbl_8046E100, index, lbl_80540ECC, lbl_80540ECC, params, arg6, 0, 1);
+static inline s32 getFrame(UnkActor_802D1DB4* self) {
+    s32 frame = self->unk_0x234;
+
+    frame += self->unk_0x238;
+    return frame;
+}
+
+static inline s32 getSpriteIndex(UnkActor_802D1DB4* self, s32 base) {
+    return getFrame(self) + base;
 }
 
 static inline void drawShadow(s32 layer, Vec3f* pos, GXColor color, f32 size) {
@@ -156,11 +163,13 @@ void fn_802D1DB4(UnkActor_802D1DB4* self) {
     if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
         index = self->unk_0x234;
         index += self->unk_0x238;
-        fn_801F02BC(self, lbl_8046E100, index + 0x1BB, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
+        index += 0x1BB;
+        fn_801F02BC(self, lbl_8046E100, index, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
     } else {
         index = self->unk_0x234;
         index += self->unk_0x238;
-        fn_801F02BC(self, lbl_8046E100, index + 0x21, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
+        index += 0x21;
+        fn_801F02BC(self, lbl_8046E100, index, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
     }
 
     if (self->unk_0x234 == 1) {

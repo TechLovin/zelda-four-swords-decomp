@@ -73,7 +73,10 @@ static inline bool Vec3f_isZero(const Vec3f* v) {
 }
 
 static inline bool isStill(const UnkActorMRTA* actor) {
-    return actor->unk_0x230 == 0 && Vec3f_isZero(&actor->unk_0x2D4) == true;
+    if (actor->unk_0x230 == 0 && Vec3f_isZero(&actor->unk_0x2D4) == true) {
+        return true;
+    }
+    return false;
 }
 
 static inline f32 sqrtFast(f32 x) {
@@ -95,4 +98,18 @@ static inline f32 distanceToCenter(const Vec3f* pos, const UnkActor* actor) {
     f32 dy = pos->y - (lbl_80542824 * (top - bottom) + bottom);
 
     return sqrtFast(dx * dx + dy * dy);
+}
+
+void fn_8035793C(UnkActor* self) {
+    UnkActorMRTA* actor;
+    s32 id = fn_801F2718(self, 'MRTA');
+
+    if (id >= 0 && (actor = (UnkActorMRTA*)fn_801F666C(fn_801F856C(), id)) != NULL && isStill(actor) == true &&
+        distanceToCenter(&self->mPos, actor) < lbl_80542830) {
+        if (!self->unkVirtual_0x34()) {
+            self->unkVirtual_0x30(0xFF, true);
+        }
+    } else if (self->unkVirtual_0x34() == true) {
+        self->unkVirtual_0x30(0xFF, false);
+    }
 }

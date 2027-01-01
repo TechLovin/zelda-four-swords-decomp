@@ -3652,10 +3652,6 @@ BOOL fn_800735F0(s32 chan, u32 dev, u32* revision) {
 #pragma dont_inline reset
 
 extern u32 fn_8003F938(void);
-extern s32 lbl_8053A770;
-extern s32 lbl_8053A774;
-extern u32 lbl_8053A778;
-extern u32 lbl_8053A77C;
 s32 fn_80073938(u32 baudRate) {
     if (lbl_8053A77C == 0xA5FF005A) {
         return 0;

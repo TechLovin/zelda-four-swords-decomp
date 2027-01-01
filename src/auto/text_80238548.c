@@ -52,10 +52,7 @@ static inline Vec2f operator+(const Vec3f& a, const Vec2f& b) {
 }
 
 static inline Vec2f operator-(const Vec2f& a, const Vec3f& b) {
-    Vec2f difference(a);
-
-    difference -= b;
-    return difference;
+    return Vec2f(a, b);
 }
 
 struct UnkPlayer {

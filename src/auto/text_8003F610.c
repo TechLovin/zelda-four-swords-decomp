@@ -4165,6 +4165,56 @@ void __OSResetSWInterruptHandler(s16 interrupt, OSContext* context) {
     __PIRegs[0] = 2;
 }
 
+BOOL fn_800441DC(void) {
+    BOOL enabled;
+    BOOL state;
+    u32 reg;
+    s64 now;
+    s64 fire;
+
+    enabled = OSDisableInterrupts();
+    now = __OSGetSystemTime();
+    reg = __PIRegs[0];
+
+    if (!(reg & 0x10000)) {
+        if (!lbl_8053A46C) {
+            lbl_8053A46C = TRUE;
+            state = lbl_8053A478 ? TRUE : FALSE;
+            lbl_8053A480 = now;
+        } else {
+            state = (lbl_8053A478 || OSMicrosecondsToTicks(100) < now - lbl_8053A480) ? TRUE : FALSE;
+        }
+    } else if (lbl_8053A46C) {
+        lbl_8053A46C = FALSE;
+        state = lbl_8053A470;
+        if (state) {
+            lbl_8053A478 = now;
+        } else {
+            lbl_8053A478 = 0;
+        }
+    } else if (lbl_8053A478 && now - lbl_8053A478 < OSMillisecondsToTicks(40)) {
+        state = TRUE;
+    } else {
+        state = FALSE;
+        lbl_8053A478 = 0;
+    }
+
+    lbl_8053A470 = state;
+
+    if (*(u8*)0x800030E3 & 0x1F) {
+        fire = (*(u8*)0x800030E3 & 0x1F) * 60;
+        fire = __OSStartTime + OSSecondsToTicks(fire);
+        if (fire < now) {
+            now -= fire;
+            now = now / OS_TIMER_CLOCK / 2;
+            state = (now & 1) == 0 ? TRUE : FALSE;
+        }
+    }
+
+    OSRestoreInterrupts(enabled);
+    return state;
+}
+
 void fn_80044494(s32 chan, OSContext* context) {
     Scb_804B4DC0.sync = fn_800444F4(Scb_804B4DC0.sram + Scb_804B4DC0.offset, Scb_804B4DC0.offset, 0x40 - Scb_804B4DC0.offset);
     if (Scb_804B4DC0.sync) {
@@ -4482,8 +4532,6 @@ void fn_800452D4(OSThread* thread) {
     thread->queue = NULL;
 }
 
-#pragma push
-#pragma auto_inline on /* OSResumeThread inlines this */
 s32 fn_8004533C(OSThread* thread) {
     s32 priority;
     OSThread* blocked;
@@ -4498,7 +4546,6 @@ s32 fn_8004533C(OSThread* thread) {
     }
     return priority;
 }
-#pragma pop
 
 #pragma auto_inline off
 OSThread* fn_80045378(OSThread* thread, s32 priority) {
@@ -4870,7 +4917,7 @@ void fn_80045CA4(OSThread* thread) {
     OSRestoreInterrupts(enabled);
 }
 
-#pragma auto_inline off
+#pragma inline_depth(1)
 s32 fn_80045D44(OSThread* thread) {
     BOOL enabled;
     s32 suspendCount;
@@ -4943,7 +4990,7 @@ s32 fn_80045D44(OSThread* thread) {
     OSRestoreInterrupts(enabled);
     return suspendCount;
 }
-#pragma auto_inline reset
+#pragma inline_depth(smart)
 
 #pragma auto_inline off
 s32 fn_80045FCC(OSThread* thread) {
@@ -5372,6 +5419,40 @@ void fn_8004777C(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
     fn_80047A94(newOffset, callback);
 }
 
+#pragma use_lmw_stmw on
+BOOL fn_800477FC(void* addr, u32 length, u32 offset, DVDLowCallback callback) {
+    s64 diff;
+    u32 prev;
+
+    __DIRegs[6] = length;
+    lbl_804B58D4.addr = addr;
+    lbl_804B58D4.length = length;
+    lbl_804B58D4.offset = offset;
+
+    if (WorkAroundType_8053A4C4 == 0) {
+        DoJustRead(addr, length, offset, callback);
+    } else if (WorkAroundType_8053A4C4 == 1) {
+        if (lbl_80539C30) {
+            fn_8004777C(addr, length, offset, callback);
+        } else if (!HitCache(&lbl_804B58D4, &lbl_804B58C8)) {
+            DoJustRead(addr, length, offset, callback);
+        } else {
+            prev = (lbl_804B58C8.offset + lbl_804B58C8.length - 1) >> 15;
+            if (prev == lbl_804B58D4.offset >> 15 || prev + 1 == lbl_804B58D4.offset >> 15) {
+                diff = __OSGetSystemTime() - lbl_8053A4D0;
+                if (OSMillisecondsToTicks(5) < diff) {
+                    DoJustRead(addr, length, offset, callback);
+                } else {
+                    WaitBeforeRead(addr, length, offset, callback, OSMillisecondsToTicks(5) - diff + OSMicrosecondsToTicks(500));
+                }
+            } else {
+                fn_8004777C(addr, length, offset, callback);
+            }
+        }
+    }
+    return TRUE;
+}
+#pragma use_lmw_stmw reset
 BOOL fn_80047A94(u32 offset, DVDLowCallback callback) {
     volatile u32* regs = (volatile u32*)0xCC006000;
 
@@ -5850,6 +5931,83 @@ u32 fn_80048CA8(u32 error) {
         } else {
             return 3;
         }
+    }
+}
+
+void fn_80048D5C(u32 intType) {
+    u32 status;
+    u32 statusError;
+    u32 errorCategory;
+    u32 resume;
+
+    if (intType == 16) {
+        executing_8053A508->state = -1;
+        fn_80048C4C();
+        return;
+    }
+
+    if (intType & 2) {
+        executing_8053A508->state = -1;
+        __DVDStoreErrorCode(0x1234567);
+        DVDLowStopMotor(cbForStateError);
+        return;
+    }
+
+    status = ((volatile u32*)0xCC006000)[8];
+    statusError = status & 0xFF000000;
+    errorCategory = fn_80048CA8(status);
+
+    if (errorCategory == 1) {
+        executing_8053A508->state = -1;
+        __DVDStoreErrorCode(status);
+        DVDLowStopMotor(cbForStateError);
+        return;
+    }
+
+    if (errorCategory == 2 || errorCategory == 3) {
+        resume = 0;
+    } else if (statusError == 0x01000000) {
+        resume = 4;
+    } else if (statusError == 0x02000000) {
+        resume = 6;
+    } else if (statusError == 0x03000000) {
+        resume = 3;
+    } else {
+        resume = 5;
+    }
+
+    if (CheckCancel(resume)) {
+        return;
+    }
+
+    if (errorCategory == 2) {
+        __DVDStoreErrorCode(status);
+        fn_800490F0();
+        return;
+    }
+
+    if (errorCategory == 3) {
+        if ((status & 0xFFFFFF) == 0x31100) {
+            fn_80047A94(executing_8053A508->offset, fn_80048FF0);
+        } else {
+            lbl_8053A54C(executing_8053A508);
+        }
+        return;
+    }
+
+    if (statusError == 0x01000000) {
+        executing_8053A508->state = 5;
+        fn_80049908();
+    } else if (statusError == 0x02000000) {
+        executing_8053A508->state = 3;
+        fn_8004979C();
+    } else if (statusError == 0x03000000) {
+        executing_8053A508->state = 4;
+        fn_80049908();
+    } else {
+        executing_8053A508->state = -1;
+        __DVDStoreErrorCode(0x1234567);
+        DVDLowStopMotor(cbForStateError);
     }
 }
 

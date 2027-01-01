@@ -120,3 +120,118 @@ static inline void UnkActor_setRandomVelocity(UnkActor* self) {
     velocity.x = lbl_8053F5E0 * UnkStruct_8053AAF8_getRandomSignedF(lbl_8053AAF8);
     Vec3f_copy(&self->mVelocity, &velocity);
 }
+
+static inline void UnkActor_dropRupees(UnkActor* self) {
+    s32 count;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        count = lbl_80469C40[i].mCount;
+        for (j = 0; j < count; j++) {
+            s32 id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, lbl_80469C40[i].mType);
+
+            if (id >= 0) {
+                UnkActor* rupee = fn_801F666C(fn_801F856C(), id);
+
+                if (rupee != NULL) {
+                    UnkActor_setRandomVelocity(rupee);
+                }
+            }
+        }
+    }
+}
+
+void fn_801E728C(UnkActor* self, s32 state) {
+    switch (state) {
+    case 1:
+        if ((self->unk_0x230 & 0x4000) && !(self->unk_0x230 & 0x10000)) {
+            fn_801F9484(fn_801F856C(), 'IBBM', self->mLayer, &self->mPos, self->mParams, self->unk_0x16C, -1);
+            self->unk_0x11C = 0;
+        } else {
+            f32 left = self->unk_0x060.left;
+            f32 top = self->unk_0x060.top;
+            f32 right = self->unk_0x060.right;
+            f32 bottom = self->unk_0x060.bottom;
+            Vec2f tilePos;
+            Vec2f center;
+            s32 i;
+            s32 j;
+            s32 flag;
+
+            fn_80210A30(self, &self->unk_0x060);
+            self->unk_0x060.left *= lbl_8053F5CC;
+            self->unk_0x060.top *= lbl_8053F5CC;
+            self->unk_0x060.right *= lbl_8053F5CC;
+            self->unk_0x060.bottom *= lbl_8053F5CC;
+            fn_801F2B7C(self, 4, -1, 0x16);
+
+            /* burn the tiles around */
+            fn_801F3128(self, &center);
+            tilePos.y = center.y - lbl_8053F5D0;
+            for (i = 0; i < 3; i++) {
+                tilePos.x = center.x - lbl_8053F5D0;
+                for (j = 0; j < 3; j++) {
+                    if ((u8)fn_801EE3C0(fn_80226998(&tilePos, self->mLayer))) {
+                        Vec3f pos;
+
+                        pos.x = tilePos.x;
+                        pos.y = tilePos.y;
+                        pos.z = lbl_8053F5C4;
+                        fn_801F9484(fn_801F856C(), 'BLZE', self->mLayer, &pos, 0xF, -1, -1);
+                    }
+                    tilePos.x += lbl_8053F5D0;
+                }
+                tilePos.y += lbl_8053F5D0;
+            }
+
+            self->unk_0x060.left = left;
+            self->unk_0x060.top = top;
+            self->unk_0x060.right = right;
+            self->unk_0x060.bottom = bottom;
+
+            fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_8053F5D4, lbl_8053F5C4);
+            fn_80134DE4(lbl_8053AAF8, 2, 0);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x59, 0, 0, NULL, NULL, 1, lbl_8053F5D8);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x5A, 0, 0, NULL, NULL, 1, lbl_8053F5D8);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x5B, 0, 0, NULL, NULL, 1, lbl_8053F5D8);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x5C, 0, 0, NULL, NULL, 1, lbl_8053F5DC);
+
+            if (self->unk_0x230 & 0x2000) {
+                const UnkRupeeDrop* drop;
+
+                fn_8013CC50(self->mLayer, &self->mPos, 0x262, 0, 0, NULL, NULL, 1, lbl_8053F5DC);
+                drop = lbl_80469C40;
+                for (i = 0; i < 4; i++, drop++) {
+                    s32 count = drop->mCount;
+
+                    for (j = 0; j < count; j++) {
+                        s32 id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, drop->mType);
+
+                        if (id >= 0) {
+                            UnkActor* rupee = fn_801F666C(fn_801F856C(), id);
+
+                            if (rupee != NULL) {
+                                UnkActor_setRandomVelocity(rupee);
+                            }
+                        }
+                    }
+                }
+            } else {
+                fn_8013CC50(self->mLayer, &self->mPos, 0x261, 0, 0, NULL, NULL, 1, lbl_8053F5DC);
+            }
+
+            flag = self->unk_0x2B4;
+            if (flag != 0) {
+                fn_802D8050(fn_802D6A9C(), flag, 1, 0xFF);
+            }
+            fn_801F0E34(self, 0x30001, 0);
+            fn_801F3668(self);
+        }
+        break;
+    case 2:
+        break;
+    }
+    self->unk_0x24C = 0;
+    self->mState = state;
+}

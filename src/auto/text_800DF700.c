@@ -377,15 +377,16 @@ static inline u32 calcColorChanID(u16 enable, u8 matSrc, u8 lightMask, u8 diffus
 }
 
 typedef struct J3DColorChan {
-    J3DColorChan() {
-        /* the original compares the u8 with 0xFFFF here, which is never true */
-        u32 ambSrc = lbl_8053BBD8.mAmbSrc == 0xFFFF ? 0 : lbl_8053BBD8.mAmbSrc;
-        mColorChanID = calcColorChanID(lbl_8053BBD8.mEnable, lbl_8053BBD8.mMatSrc, lbl_8053BBD8.mLightMask, ambSrc,
-                                       lbl_8053BBD8.mDiffuseFn, lbl_8053BBD8.mAttnFn);
-    }
+    J3DColorChan() { setColorChanInfo(lbl_8053BBD8); }
     J3DColorChan(const J3DColorChanInfo& info) {
-        mColorChanID = calcColorChanID(info.mEnable, info.mMatSrc, info.mLightMask,
-                                       info.mAmbSrc == 0xFF ? 0 : info.mAmbSrc, info.mDiffuseFn, info.mAttnFn);
+        mColorChanID = calcColorChanID(info.mEnable, info.mMatSrc, info.mLightMask, info.mDiffuseFn, info.mAttnFn,
+                                       info.mAmbSrc == 0xFF ? 0 : info.mAmbSrc);
+    }
+
+    void setColorChanInfo(const J3DColorChanInfo& info) {
+        /* the original compares the u8 with 0xFFFF here, which is never true */
+        mColorChanID = calcColorChanID(info.mEnable, info.mMatSrc, info.mLightMask, info.mDiffuseFn, info.mAttnFn,
+                                       info.mAmbSrc == 0xFFFF ? 0 : info.mAmbSrc);
     }
 
     /* 0x0 */ u16 mColorChanID;

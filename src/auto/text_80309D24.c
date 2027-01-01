@@ -65,7 +65,7 @@ u32 fn_80309D6C(UnkStruct_8030ABFC* self, s32 port, u32 mask) {
     return self->unk_0x24[port] & mask;
 }
 
-f32 fn_80309F20(UnkStruct_8030ABFC* self, s32 port) {
+static inline f32 getAxisY(UnkStruct_8030ABFC* self, s32 port) {
     f32 value;
 
     if (port == PORT_NONE) {
@@ -79,7 +79,7 @@ f32 fn_80309F20(UnkStruct_8030ABFC* self, s32 port) {
     return value;
 }
 
-f32 fn_80309FCC(UnkStruct_8030ABFC* self, s32 port) {
+static inline f32 getAxisX(UnkStruct_8030ABFC* self, s32 port) {
     f32 value;
 
     if (port == PORT_NONE) {
@@ -91,6 +91,24 @@ f32 fn_80309FCC(UnkStruct_8030ABFC* self, s32 port) {
         value *= lbl_8054167C;
     }
     return value;
+}
+
+static inline f32 calcSqrt(f32 x) {
+    f32 guess;
+
+    if (x <= lbl_80541670) {
+        return x;
+    }
+    guess = __frsqrte(x);
+    return x * (lbl_80541680 * guess * (lbl_80541684 - x * (guess * guess)));
+}
+
+f32 fn_80309F20(UnkStruct_8030ABFC* self, s32 port) {
+    return getAxisY(self, port);
+}
+
+f32 fn_80309FCC(UnkStruct_8030ABFC* self, s32 port) {
+    return getAxisX(self, port);
 }
 
 u8 fn_8030A258(UnkStruct_8030ABFC* self, s32 port) {

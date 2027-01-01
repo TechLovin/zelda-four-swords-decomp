@@ -155,4 +155,122 @@ void fn_801EE434(void* emitter);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 u16 fn_8022461C(const Vec3f* pos, s32 layer); /* the tile type at a position */
 }
+
+/* Moves the actor to a random tile of type 13 around its home position */
+static inline void UnkActor_moveToRandomTile(UnkActor* self) {
+    Vec3f pos(self->mHomePos);
+    u32 range = self->mRange;
+
+    if (range != 0) {
+        TileOffset tiles[31 * 31];
+        s32 count = 0;
+
+        fn_80066FFC(tiles, (void*)fn_801BB1A8, 0, sizeof(TileOffset), 31 * 31);
+        for (s32 x = -(s32)range; x <= (s32)range; x++) {
+            f32 offsetX = lbl_8053EBE0 * x;
+
+            for (s32 y = -(s32)range; y <= (s32)range; y++) {
+                Vec3f tilePos;
+
+                tilePos.set(self->mHomePos.x, self->mHomePos.y, self->mHomePos.z);
+                tilePos.x += offsetX;
+                tilePos.y += lbl_8053EBE0 * y;
+                if (fn_8022461C(&tilePos, self->mLayer) == 13) {
+                    tiles[count].x = x;
+                    tiles[count].y = y;
+                    count++;
+                }
+            }
+        }
+        if (count > 0) {
+            s32 index = fn_801CD664(count);
+
+            pos.x += lbl_8053EBE0 * tiles[index].x;
+            pos.y += lbl_8053EBE0 * tiles[index].y;
+        }
+    }
+    self->mPos = pos;
+    self->unk_0x018 = pos;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801BACE8(UnkActor* self, s32 state) {
+    switch (state) {
+        case 0:
+            self->unk_0x250 = fn_801CD664(121) + 60;
+            self->mScale.set(lbl_8053EBAC, lbl_8053EBAC, lbl_8053EBAC);
+            break;
+        case 1:
+            self->unk_0x250 = fn_801CD664(121) + 60;
+            fn_801D22DC(&self->mAnim, 0, 2, 0);
+            if (self->mActorId == 'ZORA') {
+                Vec3f pos(self->mHomePos);
+                u32 range = self->mRange;
+
+                if (range != 0) {
+                    TileOffset tiles[31 * 31];
+                    s32 count = 0;
+
+                    fn_80066FFC(tiles, (void*)fn_801BB1A8, 0, sizeof(TileOffset), 31 * 31);
+                    for (s32 x = -(s32)range; x <= (s32)range; x++) {
+                        for (s32 y = -(s32)range; y <= (s32)range; y++) {
+                            Vec3f tilePos;
+
+                            tilePos.set(self->mHomePos.x, self->mHomePos.y, self->mHomePos.z);
+                            tilePos.x += lbl_8053EBE0 * x;
+                            tilePos.y += lbl_8053EBE0 * y;
+                            if (fn_8022461C(&tilePos, self->mLayer) == 13) {
+                                tiles[count].x = x;
+                                tiles[count].y = y;
+                                count++;
+                            }
+                        }
+                    }
+                    if (count > 0) {
+                        s32 index = fn_801CD664(count);
+
+                        pos.x += lbl_8053EBE0 * tiles[index].x;
+                        pos.y += lbl_8053EBE0 * tiles[index].y;
+                    }
+                }
+                self->mPos = pos;
+                self->unk_0x018 = pos;
+            }
+            self->mScale.set(lbl_8053EBAC, lbl_8053EBAC, lbl_8053EBAC);
+            self->mEmitter = fn_8013CC50(self->mLayer, &self->mPos, 0x555, -1, 0, 0, 0, 1, lbl_8053EBB0);
+            break;
+        case 2:
+            self->unk_0x250 = -1;
+            fn_801D22DC(&self->mAnim, 1, 0, 0);
+            fn_801EE434(self->mEmitter);
+            self->mEmitter = 0;
+            fn_8013CC50(self->mLayer, &self->mPos, 0x15B, 0, 1, 0, 0, 1, lbl_8053EBB0);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x15C, -1, 0, 0, 0, 1, lbl_8053EBB0);
+            fn_801F0E34(self, 0x40050, 0);
+            break;
+        case 3:
+            self->setHitBox(lbl_8053EBCC, lbl_8053EBCC, lbl_8053EBD0, lbl_8053EBD0);
+            self->unk_0x230 &= ~0x100;
+            self->unk_0x250 = fn_801CD664(41) + 40;
+            fn_801D22A0(&self->mAnim, 2, 2);
+            break;
+        case 4:
+            self->unk_0x250 = -1;
+            fn_801D22DC(&self->mAnim, 3, 0, 0);
+            break;
+        case 5:
+            self->unk_vfunc_0xA4();
+            self->setHitBox(lbl_8053EBB0, lbl_8053EBB0, lbl_8053EBC8, lbl_8053EBC8);
+            self->unk_0x230 |= 0x100;
+            self->unk_0x250 = -1;
+            fn_801D22DC(&self->mAnim, 4, 0, 0);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x15B, 0, 1, 0, 0, 1, lbl_8053EBB0);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x15C, -1, 0, 0, 0, 1, lbl_8053EBB0);
+            fn_801F0E34(self, 0x50032, 0);
+            break;
+    }
+    self->mTimer = 0;
+    self->mState = state;
+}
 #pragma cplusplus reset

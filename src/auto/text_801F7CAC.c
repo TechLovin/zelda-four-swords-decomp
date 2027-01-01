@@ -80,17 +80,11 @@ static inline void updatePlayerActorIds() {
 static inline void UnkActorManager_deactivateOffScreenActors(UnkActorManager* self) {
     UnkScene* scene = fn_802D6A9C();
     s32 i;
+    s32 count;
 
-    for (i = 0; i < 4; i++) {
-        fn_802D39B8(fn_802D6A9C(), i, -1);
-        if (fn_8023EBB8(i)) {
-            s32 id = fn_8023EF50(i);
+    updatePlayerActorIds();
 
-            fn_802D39B8(fn_802D6A9C(), i, id);
-        }
-    }
-
-    s32 count = self->mCount;
+    count = self->mCount;
     for (i = 0; i < count; i++) {
         if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mLayer == 0 &&
             self->mActors[i]->mType != 'TZOK' && self->mActors[i]->mType != 'FAZR' &&
@@ -114,30 +108,6 @@ static inline void UnkActorManager_deactivateOffScreenActors(UnkActorManager* se
 }
 
 void fn_801F7CAC(UnkActorManager* self) {
-    UnkScene* scene = fn_802D6A9C();
-
-    updatePlayerActorIds();
-
-    s32 count = self->mCount;
-    for (s32 i = 0; i < count; i++) {
-        if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mLayer == 0 &&
-            self->mActors[i]->mType != 'TZOK' && self->mActors[i]->mType != 'FAZR' &&
-            self->mActors[i]->mType != 'DMGA' && !scene->unk_0xCC.contains(self->mActors[i]->mPos)) {
-            s32 id = self->mActors[i]->mId;
-
-            if (id != fn_802D6A9C()->unk_0x131A8[0] && id != fn_802D6A9C()->unk_0x131A8[1] &&
-                id != fn_802D6A9C()->unk_0x131A8[2] && id != fn_802D6A9C()->unk_0x131A8[3]) {
-                if (self->mActors[i]->mType != 'RANK' && self->mActors[i]->mType != 'GBAO') {
-                    if (self->mActors[i]->mType == 'RASN') {
-                        if (self->mActors[i]->unk_0x230 == 0) {
-                            self->mActors[i]->unk_0x11C = FALSE;
-                        }
-                    } else {
-                        self->mActors[i]->unk_0x11C = FALSE;
-                    }
-                }
-            }
-        }
-    }
+    UnkActorManager_deactivateOffScreenActors(self);
     fn_802048F4(fn_80204638());
 }

@@ -72,7 +72,8 @@ void* fn_80080774(const char* path, u8* dst, s32 expandSwitch, u32 dstLength, JK
                   u32 offset, s32* compression, u32* returnSize);
 void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap, s32 allocDirection,
                   u32 offset, s32* compression, u32* returnSize);
-u8* fn_800811D4(void); // firstSrcData
+u8* fn_800811D4(void);    // firstSrcData
+u8* fn_800812A8(u8* src); // nextSrcData
 
 BOOL OSDisableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);

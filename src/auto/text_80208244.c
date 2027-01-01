@@ -125,7 +125,7 @@ static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
     y = x;
     count = 0;
     for (i = 0; i < 4; i++) {
-        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
+        if (isChildActive(&self->mChildren[i])) {
             id = self->mChildren[i].mId;
             if (id >= 0) {
                 UnkActor_80208244* child = getActor(id);

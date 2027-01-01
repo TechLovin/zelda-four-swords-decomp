@@ -112,6 +112,18 @@ struct UnkActor_8036CBBC {
 };
 
 extern "C" {
+extern const f32 lbl_80542CD8; /* 0.0f */
+extern const f32 lbl_80542CDC; /* 7.0f */
+extern const f32 lbl_80542CE0; /* 8.0f */
+extern const f32 lbl_80542CE4; /* 1.0f */
+extern const f32 lbl_80542CE8; /* 2.0f */
+extern const f32 lbl_80542CEC; /* 4.0f */
+extern const f32 lbl_80542CF0; /* 0.1f */
+extern const f32 lbl_80542CF4; /* 16.0f */
+extern const f32 lbl_80542CF8; /* 0.25f */
+extern const f32 lbl_80542CFC; /* -0.25f */
+extern const f32 lbl_80542D00; /* 3.0f */
+
 void fn_801F0E34(UnkActor_8036CBBC* actor, u32 soundId, s32 arg2);
 void* fn_801F666C(void* manager, s32 id);
 void* fn_801F856C(void);
@@ -144,5 +156,86 @@ static inline bool pressAll(UnkActor_8036CBBC* self) {
         getActor(self->mOtherIds[i])->mPressed = TRUE;
     }
     return true;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8036CF1C(UnkActor_8036CBBC* self) {
+    Box2f box(self->mBox);
+
+    box.move(self->mPos.x, self->mPos.y);
+    self->mVelocity.set(0.0f, 0.0f, 0.0f);
+    if (self->mTimer > 0) {
+        self->mTimer--;
+    }
+    fn_8036CBBC(self);
+
+    s32 player = fn_80239470(&box, self->mLayer, self->mId);
+
+    if (player >= 0) {
+        fn_80239914(&box, self->mLayer, self->mId);
+
+        f32 dx = self->mPos.x - fn_8023E724(player)->x;
+
+        if (__fabsf(dx) >= 2.0f) {
+            fn_8023DFF4(player, Vec3f(dx, 0.0f, 0.0f));
+        }
+        if (self->mPressed) {
+            self->mHeight = 8.0f;
+            self->mPos.y = self->mHomePos.y + self->mHeight;
+        } else if (self->mHeight >= 4.0f) {
+            self->mHeight += 0.1f;
+            if (self->mHeight >= 8.0f) {
+                self->mHeight = 8.0f;
+                if (pressAll(self) == true) {
+                    self->mPressed = TRUE;
+                    fn_801F0E34(self, 0x3004B, 0);
+                    self->mPos.y = self->mHomePos.y + self->mHeight;
+                    self->mVelocity.set(0.0f, 4.0f, 0.0f);
+                    if (fn_8023077C()) {
+                        self->mTimer = 50;
+                        self->mState = 4;
+                        self->mFrame = 0;
+                    } else {
+                        self->mState = 0;
+                    }
+                }
+            } else {
+                self->mPos.y = 4.0f + self->mHomePos.y;
+            }
+        } else {
+            if (self->mHeight <= 0.0f) {
+                self->unk_0x240 = self->mPos;
+                self->unk_0x240.y += 16.0f;
+
+                Vec3f playerPos(*fn_8023E724(player));
+
+                fn_8023DFF4(player, self->unk_0x240 - playerPos);
+            }
+            self->mHeight += 0.25f;
+            self->mVelocity.set(0.0f, 0.25f, 0.0f);
+            self->mPos.y = self->mHomePos.y + self->mHeight;
+        }
+    } else if (self->mPressed) {
+        self->mHeight = 8.0f;
+        self->mPos.y = self->mHomePos.y + self->mHeight;
+    } else {
+        self->mHeight -= 0.25f;
+        if (self->mHeight < 0.0f) {
+            self->mHeight = 0.0f;
+        }
+        self->mVelocity.set(0.0f, -0.25f, 0.0f);
+        self->mPos.y = self->mHomePos.y + self->mHeight;
+    }
+
+    if (self->mHeight < 1.0f) {
+        self->unk_0x24C = 0;
+    } else if (self->mHeight < 3.0f) {
+        self->unk_0x24C = 1;
+    } else if (self->mHeight < 8.0f) {
+        self->unk_0x24C = 2;
+    } else {
+        self->unk_0x24C = 4;
+    }
 }
 #pragma cplusplus reset

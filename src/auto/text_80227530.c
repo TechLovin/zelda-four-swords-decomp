@@ -28,6 +28,14 @@ struct Vec3f {
 }; // size 0xC
 
 struct Rect {
+    Rect() {}
+    Rect(const Rect& other) {
+        left = other.left;
+        top = other.top;
+        right = other.right;
+        bottom = other.bottom;
+    }
+
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
     /* 0x8 */ f32 right;
@@ -139,19 +147,33 @@ static inline s32 getParamsLayer(const UnkActor* self) {
 #pragma cplusplus on
 extern "C" void fn_80227530(UnkActor* self, Rect rect) {
     for (s32 i = 0; i < 4; i++) {
+        f32 bottom;
+        f32 right;
+        f32 top;
+        f32 left;
+        f32 x;
+        f32 y;
+
         fn_80226FC8(self, i);
 
-        f32 left = self->mRect.left;
+        left = self->mRect.left;
         rect.left = left;
-        f32 top = self->mRect.top;
+        top = self->mRect.top;
         rect.top = top;
-        f32 right = self->mRect.right;
+        right = self->mRect.right;
         rect.right = right;
-        f32 bottom = self->mRect.bottom;
+        bottom = self->mRect.bottom;
         rect.bottom = bottom;
-        f32 y = self->mPos.y;
-        f32 x = self->mPos.x;
-        Rect_Set(&rect, left + x, top + y, right + x, bottom + y);
+        y = self->mPos.y;
+        x = self->mPos.x;
+        top += y;
+        left += x;
+        right += x;
+        bottom += y;
+        rect.left = left;
+        rect.top = top;
+        rect.right = right;
+        rect.bottom = bottom;
         if (lbl_8053AAF8->unk_0x7E != 0 && !fn_8022C8EC(i)) {
             s32 layer = getParamsLayer(self);
             s32 playerLayer = fn_8023DE58(i);
@@ -160,7 +182,7 @@ extern "C" void fn_80227530(UnkActor* self, Rect rect) {
                 continue;
             }
         }
-        if (fn_8023B0F4(i, &rect, self->mLayer, lbl_8053FF70, 0)) {
+        if (fn_8023B0F4(i, &rect, self->mLayer, 8.0f, 0)) {
             if (self->unk_0x234[i] == 1) {
                 continue;
             }
@@ -178,22 +200,18 @@ extern "C" void fn_80227530(UnkActor* self, Rect rect) {
             u32 params = self->mParams;
             s32 type = params & 0x7F;
             if (fn_802317F0(i, toLayer(params), &self->mPos, &self->unk_0x238, type) && self->unk_0x254 == 1) {
-                fn_802A3948(lbl_8053AC98, Vec3f(self->mPos.x - lbl_8053FF70, self->mPos.y - lbl_8053FF70), i,
-                            self->mLayer, 0xC);
-                fn_802A3948(lbl_8053AC98, Vec3f(lbl_8053FF70 + self->mPos.x, self->mPos.y - lbl_8053FF70), i,
-                            self->mLayer, 0xC);
-                fn_802A3948(lbl_8053AC98, Vec3f(self->mPos.x - lbl_8053FF70, lbl_8053FF70 + self->mPos.y), i,
-                            self->mLayer, 0xC);
-                fn_802A3948(lbl_8053AC98, Vec3f(lbl_8053FF70 + self->mPos.x, lbl_8053FF70 + self->mPos.y), i,
-                            self->mLayer, 0xC);
+                setTile(Vec3f(self->mPos.x - 8.0f, self->mPos.y - 8.0f, 0.0f), i, self->mLayer, 0xC);
+                setTile(Vec3f(8.0f + self->mPos.x, self->mPos.y - 8.0f, 0.0f), i, self->mLayer, 0xC);
+                setTile(Vec3f(self->mPos.x - 8.0f, 8.0f + self->mPos.y, 0.0f), i, self->mLayer, 0xC);
+                setTile(Vec3f(8.0f + self->mPos.x, 8.0f + self->mPos.y, 0.0f), i, self->mLayer, 0xC);
                 if (self->unk_0x255 == 0) {
-                    fn_8013CC50(self->mLayer, &self->mPos, 0x3E3, 0, -2, 0, 0, 1, lbl_8053FF78);
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x3E3, 0, -2, 0, 0, 1, 1.0f);
                     self->unk_0x255 = 1;
                 }
             }
         } else {
-            Rect_Expand(&rect, lbl_8053FF78);
-            if (!fn_8023B0F4(i, &rect, self->mLayer, lbl_8053FF74, 0)) {
+            Rect_Expand(&rect, 1.0f);
+            if (!fn_8023B0F4(i, &rect, self->mLayer, 0.0f, 0)) {
                 self->unk_0x234[i] = 0;
             }
         }

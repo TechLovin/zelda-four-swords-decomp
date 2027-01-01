@@ -117,9 +117,10 @@ extern "C" s32 fn_80168C38(UnkActor* self) {
     Box2f box;
     Vec3f offset;
     s32 i;
-    s32 found = -1;
+    s32 found;
 
-    Vec2(*fn_8023E724(self->mPlayer)).sub(self->mPos.x, self->mPos.y);
+    Vec2(*fn_8023E724(self->mPlayer)) -= self->mPos;
+    found = -1;
     Box2f_setMoved(&box, &self->mBox, self->mPos.x, self->mPos.y);
     Box2f_expand(&box, lbl_8053D8C0);
 

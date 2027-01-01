@@ -460,6 +460,42 @@ static inline void JAUSectionData_dt(JAUSectionData* self) {
     }
 }
 
+/* JAUSection::~JAUSection, as a base class */
+static inline void JAUSection_dt(JAUSection* self) {
+    if (self != NULL) {
+        self->vtable = lbl_804955A4;
+        JAUSectionData_dt(&static_cast<JAUSectionData&>(*self));
+        if (&self->mLink != NULL) {
+            fn_80086E44(&self->mLink, 0);
+        }
+        fn_8007E75C(self, 0);
+    }
+}
+
+extern "C" {
+extern u8 lbl_80495540[];            /* JAUSectionHeap's vtables */
+extern JAUSectionHeap* lbl_8053A280; /* JASGlobalInstance<JAUSectionHeap>::sInstance */
+
+void* fn_80024B98(void* self, s16 flag); /* JAISeqDataMgr::~JAISeqDataMgr */
+}
+
+/* JASGlobalInstance<JAUSectionHeap>::~JASGlobalInstance, self is the base at 0xD4 */
+static inline void JAUSectionHeapInstance_dt(void** self) {
+    if (self != NULL) {
+        JAUSectionHeap* sectionHeap = self != NULL ? (JAUSectionHeap*)((u8*)self - 0xD4) : 0;
+        if (lbl_8053A280 == sectionHeap) {
+            lbl_8053A280 = 0;
+        }
+    }
+}
+
+/* JAUSectionHeap::TSectionHeapData::~TSectionHeapData */
+static inline void JAUSectionHeapData_dt(JAUSectionHeap* self) {
+    if (&self->mWaveBanks != NULL) {
+        JAUDynamicSeqDataMgr_dt(&self->mSeqDataMgr);
+    }
+}
+
 extern "C" {
 extern JKRHeap* lbl_8053A2C0; /* JASDram */
 

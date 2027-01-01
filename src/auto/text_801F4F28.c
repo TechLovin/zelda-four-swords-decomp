@@ -158,8 +158,8 @@ void fn_801F4F28(UnkActor* self) {
         fn_801F52A4(self);
     }
 
-    effect = spawnEffect(self, 0x172);
-    spawnEffect(self, 0x173);
+    effect = fn_8013CC50(self->mLayer, &self->mPos, 0x172, 1, 1, NULL, NULL, 1, getEffectScale(self));
+    fn_8013CC50(self->mLayer, &self->mPos, 0x173, 1, 1, NULL, NULL, 1, getEffectScale(self));
 
     player = self->mPlayer;
     if (player >= 0 && player < 4) {

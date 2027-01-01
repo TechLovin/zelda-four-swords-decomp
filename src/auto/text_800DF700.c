@@ -517,6 +517,31 @@ typedef struct J3DSys {
     /* 0x118 */ struct Vec* mNBTScale;
 } J3DSys; /* the rest isn't known yet */
 
+#pragma cplusplus on
+/* The base class, for its virtual functions, as in text_800C2710.c */
+struct J3DTexGenBlock {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void diff(u32 flags);
+    /* 0x28 */ virtual void diffTexMtx();
+    /* 0x2C */ virtual void diffTexGen();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual u32 getTexGenNum();
+    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x48 */ virtual J3DTexCoord* getTexCoord(u32 idx);
+    /* 0x4C */ virtual void setTexMtx(u32 idx, J3DTexMtx* texMtx);
+    /* 0x50 */ virtual J3DTexMtx* getTexMtx(u32 idx);
+};
+#pragma cplusplus reset
+
 extern struct J3DTexGenBlock* lbl_8053AA20; /* J3DDifferedTexMtx::sTexGenBlock */
 
 void fn_800468F8(const f32 (*a)[4], const f32 (*b)[4], f32 (*ab)[4]); /* PSMTXConcat */

@@ -2950,11 +2950,12 @@ extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 f
             const char* nameTable =
                 (const char*)buffer + ((buffer[0x14] << 24) | (buffer[0x15] << 16) | (buffer[0x16] << 8) | buffer[0x17]);
             const ResNTAB* ntab = (const ResNTAB*)nameTable;
-            u16 size = ntab->mEntries[ntab->mEntryNum - 1].mOffs;
-            while (nameTable[size] != '\0') {
-                size++;
+            u32 end = ntab->mEntries[ntab->mEntryNum - 1].mOffs;
+            while (nameTable[(u16)end] != '\0') {
+                end++;
             }
-            size = size + 1;
+            u16 size = end;
+            size++;
             char* nameTableCopy = (char*)fn_80084478(size);
             if (nameTableCopy == 0) {
                 goto failed;
@@ -3910,6 +3911,62 @@ extern "C" bool fn_800A1E88(J2DWindow* self, const ResFONT* font) {
 void fn_800A1EA8(void) {
 
 }
+
+#pragma cplusplus on
+inline J2DWindowExCtor::J2DWindowExCtor(J2DPane* parent, JSURandomInputStream* stream, J2DMaterial* materials) {
+    fn_8009F5BC(window());
+    *(void***)this = lbl_80499A18;
+    window()->unk_0x174 = 0;
+    window()->mAnmVtxColor = 0;
+
+    s32 position = stream->getPosition();
+    J2DScrnBlockHeader header;
+    fn_80086AF8(stream, &header, sizeof(header));
+    window()->mKind = header.mTag;
+
+    s32 panePosition = stream->getPosition();
+    J2DScrnBlockHeader paneHeader;
+    fn_80086CC0(stream, &paneHeader, sizeof(paneHeader));
+    fn_80096684(window(), parent, stream);
+    fn_80086D7C(stream, panePosition + paneHeader.mSize, 0);
+
+    J2DWindowExInfo info;
+    fn_80086AF8(stream, &info, sizeof(info));
+    JUTColor* contentsColor[4] = { &window()->mContentsColor[0], &window()->mContentsColor[1],
+                                   &window()->mContentsColor[2], &window()->mContentsColor[3] };
+    for (int i = 0; i < 4; i++) {
+        window()->mFrameMaterialIndex[i] = info.mFrameMaterialIndex[i];
+        window()->mFrameMaterial[i] = 0;
+        if (window()->mFrameMaterialIndex[i] != 0xFFFF) {
+            window()->mFrameMaterial[i] = &materials[window()->mFrameMaterialIndex[i]];
+            materials[window()->mFrameMaterialIndex[i]].mPane = window();
+        }
+        window()->mVtxColorIndex[i] = info.mVtxColorIndex[i];
+        *contentsColor[i] = JUTColor(info.mContentsColor[i]);
+    }
+    window()->unk_0x144 = info.unk_0x18;
+    window()->mContentsBounds.set(info.mContentsX, info.mContentsY, info.mContentsX + info.mContentsWidth,
+                                  info.mContentsY + info.mContentsHeight);
+    window()->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
+    window()->mContentsMaterialIndex = info.mContentsMaterialIndex;
+    window()->mContentsMaterial = 0;
+    if (window()->mContentsMaterialIndex != 0xFFFF) {
+        window()->mContentsMaterial = &materials[window()->mContentsMaterialIndex];
+        materials[window()->mContentsMaterialIndex].mPane = window();
+    }
+    fn_80086D7C(stream, position + header.mSize, 0);
+
+    window()->rewriteAlpha();
+    window()->mFrameTexture[0] = 0;
+    window()->mFrameTexture[1] = 0;
+    window()->mFrameTexture[2] = 0;
+    window()->mFrameTexture[3] = 0;
+    window()->mPalette = 0;
+    window()->mContentsTexture = 0;
+    window()->unk_0x170 = 0;
+    fn_800A21B4(window());
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,

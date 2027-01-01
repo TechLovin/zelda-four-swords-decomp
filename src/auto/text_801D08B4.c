@@ -84,14 +84,29 @@ static inline u8 canTargetPlayer(UnkActor* self, s32 player) {
     return result;
 }
 
-static inline u8 isInRange(const Vec3f* a, const Vec3f* b, f32 range) {
-    u8 result = FALSE;
-    f32 dx = a->x - b->x;
-    f32 dy = a->y - b->y;
+static inline f32 square(f32 x) {
+    return x * x;
+}
 
-    if (dx * dx + dy * dy <= range * range) {
+/* same code as fn_801D0D50 */
+static inline u8 isPlayerInRange(UnkActor* self, s32 player, const Vec3f* pos, f32 range) {
+    const Vec3f* target = &self->mPlayerPos[player];
+    u8 result = FALSE;
+
+    if (square(target->x - pos->x) + square(target->y - pos->y) <= square(range)) {
         result = TRUE;
     }
     return result;
 }
 
+u8 fn_801D08B4(UnkActor* self, s32 player, const Vec3f* pos, f32 range) {
+    u8 result = FALSE;
+
+    if (player >= 0 && player < 4) {
+        if (canTargetPlayer(self, player) && isInRange(&self->mPlayerPos[player], pos, range)) {
+            result = TRUE;
+        }
+    }
+
+    return result;
+}

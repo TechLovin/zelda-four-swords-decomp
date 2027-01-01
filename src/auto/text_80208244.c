@@ -112,6 +112,23 @@ static inline void placeChildren(UnkActor_80208244* self) {
     }
 }
 
+/* sends the remaining children to their places in a new row */
+static inline void arrangeChildren(UnkActor_80208244* self, Vec2f* pos, const Vec2f* step) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
+            UnkActor_80208244* child = getActor(self->mChildren[i].mId);
+
+            if (child != NULL) {
+                fn_80209CF4(child, pos);
+            }
+        }
+        pos->x += step->x;
+        pos->y += step->y;
+    }
+}
+
 /* average position of the remaining children */
 static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
     s32 id;

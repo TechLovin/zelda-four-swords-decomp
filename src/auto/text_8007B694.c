@@ -466,6 +466,93 @@ s32 fn_8007B824(JKRAramStreamCommand* command) {
     return 1;
 }
 
+/* JKRHeap's virtual functions, for calls through the vtable. */
+#pragma cplusplus on
+class JKRHeapBase {
+public:
+    /* 0x08 */ virtual ~JKRHeapBase();
+    /* 0x0C */ virtual void callAllDisposer();
+    /* 0x10 */ virtual u32 getHeapType();
+    /* 0x14 */ virtual bool check();
+    /* 0x18 */ virtual bool dump_sort();
+    /* 0x1C */ virtual bool dump();
+};
+
+extern "C" {
+extern const char lbl_8045E190[]; // "JKRAramStream.cpp"
+extern const char lbl_8045E1A4[]; // ":::Cannot alloc memory\n"
+extern const char lbl_8053B6E0[3]; // "%s"
+
+void* fn_80083868(u32 size, int alignment, JKRHeap* heap);                              // JKRHeap::alloc
+void* fn_800838C8(JKRHeap* heap, u32 size, int alignment);                              // JKRHeap::alloc
+BOOL fn_8007B268(s32 direction, u32 source, u32 destination, u32 length, void* block); // JKRAramPiece::orderSync
+s32 fn_80086AF8(JSURandomInputStream* self, void* buffer, s32 length);                  // JSUInputStream::read
+s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);                    // JSURandomInputStream::seek
+}
+
+/* JKRAramStream::writeToAram */
+extern "C" s32 fn_8007B82C(JKRAramStreamCommand* command) {
+    u32 size = command->mSize;
+    u32 offset = command->mOffset;
+    u32 writtenLength = 0;
+    u32 destination = command->mAramAddress;
+    u8* buffer = command->mTransferBuffer;
+    u32 bufferSize = command->mTransferBufferSize;
+    JKRHeap* heap = command->mHeap;
+
+    if (buffer != 0) {
+        bufferSize = bufferSize != 0 ? bufferSize : 0x8000;
+        command->mTransferBufferSize = bufferSize;
+        command->mAllocatedTransferBuffer = false;
+    } else {
+        bufferSize = bufferSize != 0 ? bufferSize : 0x8000;
+        if (heap != 0) {
+            buffer = (u8*)fn_80083868(bufferSize, -0x20, heap);
+            command->mTransferBuffer = buffer;
+        } else {
+            buffer = (u8*)fn_800838C8(lbl_8053A8A8, bufferSize, -0x20);
+            command->mTransferBuffer = buffer;
+        }
+        command->mTransferBufferSize = bufferSize;
+        command->mAllocatedTransferBuffer = true;
+    }
+
+    if (buffer == 0) {
+        if (heap == 0) {
+            ((JKRHeapBase*)lbl_8053A8AC)->dump();
+        } else {
+            ((JKRHeapBase*)heap)->dump();
+        }
+        fn_8008A324(lbl_8045E190, 172, lbl_8053B6E0, lbl_8045E1A4);
+    }
+
+    if (buffer != 0) {
+        fn_80086D7C((JSURandomInputStream*)command->mStream, offset, 0);
+        while (size != 0) {
+            u32 length = size > bufferSize ? bufferSize : size;
+
+            if (fn_80086AF8((JSURandomInputStream*)command->mStream, buffer, length) == 0) {
+                writtenLength = 0;
+                break;
+            }
+            fn_8007B268(0, (u32)buffer, destination, length, 0);
+            size -= length;
+            writtenLength += length;
+            destination += length;
+            if (command->mReturnSize != 0) {
+                *command->mReturnSize += length;
+            }
+        }
+        if (command->mAllocatedTransferBuffer) {
+            fn_800838F4(buffer, 0);
+            command->mAllocatedTransferBuffer = false;
+        }
+    }
+    fn_80042F1C(&command->mMessageQueue, (OSMessage)writtenLength, 0);
+    return writtenLength;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus on
 extern "C" s32 fn_8007BA18(const JSURandomInputStream* self) {
     return self->getLength() - self->getPosition();

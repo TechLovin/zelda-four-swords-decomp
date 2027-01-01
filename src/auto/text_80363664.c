@@ -83,3 +83,23 @@ static inline void updateFrame(UnkActor* self) {
         self->mFrame = self->mFrames[self->mFrameIndex];
     }
 }
+
+/* Alternates between standing and walking in a random direction. */
+void fn_80363664(UnkActor* self) {
+    if (self->mMoveTimer == 0) {
+        if (Vec3f_isZero(&self->mVelocity)) {
+            startWalking(self);
+        } else {
+            stopWalking(self);
+        }
+    }
+
+    if (!Vec3f_isZero(&self->mVelocity)) {
+        if (fn_801F2618(self, NULL, 0)) {
+            stopWalking(self);
+        } else {
+            Vec3f_add(&self->mPos, &self->mVelocity);
+            updateFrame(self);
+        }
+    }
+}

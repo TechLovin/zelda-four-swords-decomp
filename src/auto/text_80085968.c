@@ -3270,6 +3270,59 @@ extern "C" void fn_8008B214(JUTException* self, OSContext* context) {
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+/* JUTException::showSRR0Map, inlined in printDebugInfo */
+static void JUTException_showSRR0Map(JUTException* self, OSContext* context) {
+    if (lbl_8053A914 == 0) {
+        return;
+    }
+
+    fn_80088710(lbl_8053A914, "-------------------------------- SRR0MAP\n");
+    u32 address = context->srr0;
+    if (address >= 0x80000000 && address <= 0x82FFFFFF) {
+        fn_80088684(lbl_8053A914, "SRR0: %08XH", address);
+        if (!fn_8008AFBC(self, address, true)) {
+            fn_80088710(lbl_8053A914, "  no information\n");
+        }
+        fn_80088DE8(lbl_8053A8E0, true);
+    }
+}
+
+/* JUTException::EInfoPage */
+enum JUTExceptionInfoPage {
+    EINFO_PAGE_GPR = 1,
+    EINFO_PAGE_FLOAT,
+    EINFO_PAGE_STACK,
+    EINFO_PAGE_GPR_MAP,
+    EINFO_PAGE_SRR0_MAP
+};
+
+/* JUTException::printDebugInfo */
+extern "C" void fn_8008B508(JUTException* self, JUTExceptionInfoPage page, u16 error, OSContext* context, u32 dsisr,
+                            u32 dar) {
+    switch (page) {
+        case EINFO_PAGE_GPR:
+            JUTException_showGPR(self, context);
+            break;
+        case EINFO_PAGE_FLOAT:
+            fn_8008A50C(self, context);
+            if (lbl_8053A914 != 0) {
+                fn_80088684(lbl_8053A914, " MSR:%08XH\t FPSCR:%08XH\n", lbl_8053A918, lbl_8053A91C);
+            }
+            break;
+        case EINFO_PAGE_STACK:
+            fn_8008AC7C(self, context);
+            break;
+        case EINFO_PAGE_GPR_MAP:
+            fn_8008B214(self, context);
+            break;
+        case EINFO_PAGE_SRR0_MAP:
+            JUTException_showSRR0Map(self, context);
+            break;
+    }
+}
+#pragma cplusplus reset
+
 /* JUTException::waitTime */
 void fn_8008C308(s32 timeout) {
     if (timeout != 0) {

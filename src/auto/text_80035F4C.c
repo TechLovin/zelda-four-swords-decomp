@@ -734,6 +734,58 @@ extern "C" void fn_80036BD4(JASTrack* track, u32 index) {
         }
     }
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" JASTrack* fn_80036CA8(JASTrack* track, u32 index) {
+    JASTrack* child = track->mChildren[index];
+    if (child != NULL) {
+        switch (child->unk_0x240) {
+            case 0:
+                break;
+            case 1:
+                fn_800378A0(fn_800388EC(track), 0, 1.0f);
+                fn_80036898(child);
+                /* fallthrough */
+            case 2: {
+                u8 autoDelete = child->mAutoDelete;
+                fn_80036420(child);
+                child->mAutoDelete = autoDelete;
+                track->mChildren[index] = 0;
+                fn_80036BA8(track, index, child);
+                break;
+            }
+        }
+    } else {
+        child = newTrack();
+        if (child == NULL) {
+            return 0;
+        }
+        child->mAutoDelete = 1;
+        fn_80036BA8(track, index, child);
+    }
+    fn_80036310(child, track->mChannelMgrCount);
+    child->unk_0x244_2 = track->unk_0x244_2;
+    child->mBankNumber = track->mBankNumber;
+    child->mProgNumber = track->mProgNumber;
+    child->mNoteOnPrio = track->mNoteOnPrio;
+    child->mReleasePrio = track->mReleasePrio;
+    child->mSkipSamples = track->mSkipSamples;
+    for (int i = 0; i < 8; i++) {
+        child->unk_0x1F4[i] = track->unk_0x1F4[i];
+    }
+    for (int i = 0; i < 8; i++) {
+        child->unk_0x204[i] = track->unk_0x204[i];
+    }
+    child->unk_0x214 = track->unk_0x214;
+    for (int i = 0; i < 6; i++) {
+        child->unk_0x234[i] = track->unk_0x234[i];
+    }
+    return child;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

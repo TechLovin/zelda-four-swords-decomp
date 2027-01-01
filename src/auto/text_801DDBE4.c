@@ -131,7 +131,7 @@ static inline u8 UnkActor_isHurtBy(UnkActor* self, UnkActor* other) {
             case 11:
             case 13:
             case 14:
-                if (other->mVelocity.y < lbl_8053F38C) {
+                if (other->mVelocity.y < 0.0f) {
                     result = TRUE;
                 } else if (self->mFlags & 0x2000) {
                     if (other->mVelocity.x < lbl_8053F3D0) {

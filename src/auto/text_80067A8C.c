@@ -1561,6 +1561,17 @@ void fn_80067E00(__mem_pool_obj* pool, void* ptr, u32 size) {
     }
 }
 
+void fn_80067F58(__mem_pool_obj* pool, void* ptr) {
+    SubBlock* sb = SubBlock_from_pointer(ptr);
+    Block* b = SubBlock_block(sb);
+
+    Block_link(b, sb);
+    if (Block_empty(b)) {
+        __unlink(pool, b);
+        fn_80067AF4(b);
+    }
+}
+
 #pragma auto_inline off
 int fn_800681EC(void) {
     int result = 0;
@@ -5241,6 +5252,24 @@ void fn_80074B24(OSAlarm* alarm, OSContext* context) {
 
 extern s64 __OSGetSystemTime(void);
 extern void OSSetAlarm(OSAlarm* alarm, s64 tick, void (*handler)(OSAlarm* alarm, OSContext* context));
+extern s64 TypeTime_804B99B8[4];
+extern u32 lbl_8053A788;                   /* __PADFixBits */
+extern u16 fn_80044DCC(s32 chan);          /* OSGetWirelessID */
+extern void fn_80044E50(s32 chan, u16 id); /* OSSetWirelessID */
+
+static inline void CallTypeAndStatusCallback(s32 chan, u32 type) {
+    SITypeAndStatusCallback callback;
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        callback = lbl_804B99F8[chan][i];
+        if (callback != NULL) {
+            lbl_804B99F8[chan][i] = NULL;
+            callback(chan, type);
+        }
+    }
+}
+
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 BOOL SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes,

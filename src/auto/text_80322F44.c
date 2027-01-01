@@ -60,3 +60,70 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541AEC;
 }
+
+void fn_80322F44(UnkActor_80322F44* self) {
+    s32 max;
+    s32 min;
+    s32 own;
+    s32 i;
+
+    if (self->unk_0x284 == 0) {
+        if (lbl_8053AAF8->unk_0x7E == 0) {
+            self->unk_0x288 = 0;
+        } else if (lbl_8053AAF8->unk_0x7F == 1) {
+            own = max = min = fn_80236228(self->mPlayer);
+            for (i = 0; i < 4; i++) {
+                if (!fn_8022F514(i)) {
+                    if (max < fn_80236228(i)) {
+                        max = fn_80236228(i);
+                    }
+                    if (min > fn_80236228(i)) {
+                        min = fn_80236228(i);
+                    }
+                }
+            }
+            if (max == own) {
+                self->unk_0x288 = 1;
+            } else if (min == own) {
+                self->unk_0x288 = 3;
+                if (max - own >= 500) {
+                    self->unk_0x2AD = 1;
+                }
+            } else {
+                self->unk_0x288 = 2;
+                if (max - own >= 500) {
+                    self->unk_0x2AD = 1;
+                }
+            }
+        } else {
+            self->unk_0x288 = 4;
+        }
+    } else if (self->unk_0x284 == 1) {
+        self->unk_0x288 = 5;
+    } else {
+        self->unk_0x288 = 5;
+    }
+
+    self->mState = 2;
+    if (self->unk_0x284 == 0) {
+        self->mTargetStep = (s32)(lbl_80541B38 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) % 7;
+    } else if (self->unk_0x284 == 1) {
+        self->mTargetStep = (s32)(lbl_80541B38 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) % 7;
+    } else {
+        self->mTargetStep = self->unk_0x284;
+    }
+    self->unk_0x294 = lbl_80471784[self->unk_0x288][self->mTargetStep];
+
+    if (lbl_8053AAF8->unk_0x7F == 0) {
+        self->mStartDelay = 20;
+    } else {
+        self->mStepsLeft = (s32)(lbl_80541B38 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 40;
+        self->mStep = self->mTargetStep - self->mStepsLeft % 7;
+        if (self->mStep < 0) {
+            self->mStep += 7;
+        }
+        self->mFrame = lbl_80471784[self->unk_0x288][self->mStep];
+        self->mFrameTimer = 5;
+        self->mIsStarting = 0;
+    }
+}

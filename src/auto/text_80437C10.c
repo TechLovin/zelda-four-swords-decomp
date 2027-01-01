@@ -166,6 +166,12 @@ static inline void clearFlags(u8* flags, u8 mask) {
     *flags &= ~mask;
 }
 
+static inline void drawTexture(UnkActor_80437F78* self, const Vec3f* pos, void* texture, UnkDrawParams* params) {
+    if (self->mLayer < 8) {
+        fn_802F745C(lbl_8053AB10->unk_0x20, pos, texture, params);
+    }
+}
+
 void fn_80437C10(UnkActor_80437F78* self) {
     s32 i;
 
@@ -176,12 +182,14 @@ void fn_80437C10(UnkActor_80437F78* self) {
             UnkDrawParams params;
             Mtx mtx;
             void* texture;
+            f32 scale;
 
             UnkDrawParams_init(&params);
             params.unk_0x1D = 2;
             params.unk_0x1C = 2;
             params.unk_0x2D = 1;
-            Mtx_setRotationScale(mtx, lbl_80543C08, lbl_80543C08, lbl_80543C08, lbl_8050DB0C.unk_0x30);
+            scale = lbl_8050DB0C.unk_0x30;
+            Mtx_setRotationScale(mtx, lbl_80543C08, lbl_80543C08, lbl_80543C08, scale);
             Mtx_setTranslation(mtx, lbl_80543C08, lbl_80543C08, lbl_80543C08);
             params.mMtx = &mtx;
             if (self->mDirections[i] == 0) {

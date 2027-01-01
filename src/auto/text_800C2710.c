@@ -1804,7 +1804,7 @@ typedef struct J3DShapeFactory {
     /* 0x08 */ void* mpVtxDescList;
     /* 0x0C */ u16* mpMtxTable;
     /* 0x10 */ u8* mpDisplayListData;
-    /* 0x14 */ void* mpMtxInitData;
+    /* 0x14 */ J3DShapeMtxInitData* mpMtxInitData;
     /* 0x18 */ J3DShapeDrawInitData* mpDrawInitData;
     /* 0x1C */ u8* mpVcdVatCmdBuffer;
 } J3DShapeFactory; /* size = 0x20 */

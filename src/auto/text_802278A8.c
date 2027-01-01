@@ -134,12 +134,12 @@ extern "C" void fn_802278A8(UnkActor* self, Rect rect) {
         rect.bottom = bottom;
         y = self->mPos.y;
         x = self->mPos.x;
-        left += x;
         top += y;
+        left += x;
         right += x;
         bottom += y;
-        rect.left = left;
         rect.top = top;
+        rect.left = left;
         rect.right = right;
         rect.bottom = bottom;
 

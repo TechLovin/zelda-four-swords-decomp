@@ -87,7 +87,7 @@ static inline u8 UnkBox_containsBox(const UnkBox* box, f32 left, f32 top, f32 ri
     return result;
 }
 
-u8 fn_801CFD68(UnkActor* self, s32 direction, f32 distance) {
+extern "C" u8 fn_801CFD68(UnkActor* self, s32 direction, f32 distance) {
     Vec3f pos;
     Vec3f point;
     f32 left;
@@ -97,11 +97,11 @@ u8 fn_801CFD68(UnkActor* self, s32 direction, f32 distance) {
     f32 width;
     f32 height;
     f32 y;
-    s32 layer;
-    s32 columns;
     s32 rows;
+    s32 columns;
     s32 i;
     s32 j;
+    s32 layer;
 
     Vec3f_copy(&pos, &self->mPos);
     distance = lbl_8053EFE4 * distance;
@@ -166,9 +166,14 @@ u8 fn_801CFD68(UnkActor* self, s32 direction, f32 distance) {
             if (j == columns - 1) {
                 point.x = right;
             }
+            if (self->unkVirtual_0x4C(layer, &point)) {
+                return TRUE;
+            }
             point.x += lbl_8053EFDC;
         }
         point.y += lbl_8053EFDC;
     }
     return FALSE;
 }
+
+#pragma cplusplus reset

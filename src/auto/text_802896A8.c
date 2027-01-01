@@ -180,6 +180,31 @@ static inline void Mtx_setRotationScaleXYZ(Mtx mtx, s16 x, s16 y, s16 z, f32 sca
     mtx[2][2] = scaleZ * (cosX * cosY);
 }
 
+/* same, the x and z scales given together */
+static inline void Mtx_setRotationScaleXZ(Mtx mtx, s16 x, s16 y, s16 z, const UnkVec2& scaleXZ, f32 scaleY) {
+    f32 sinX = sinShort(x);
+    f32 cosX = cosShort(x);
+    f32 sinY = sinShort(y);
+    f32 cosY = cosShort(y);
+    f32 sinZ = sinShort(z);
+    f32 cosZ = cosShort(z);
+    f32 scaleX = scaleXZ.x;
+    f32 scaleZ = scaleXZ.y;
+    f32 cosXcosZ = cosX * cosZ;
+    f32 sinXsinY = sinX * sinY;
+    f32 cosXsinZ = cosX * sinZ;
+
+    mtx[0][0] = scaleX * (cosY * cosZ);
+    mtx[1][0] = scaleX * (cosY * sinZ);
+    mtx[2][0] = scaleX * -sinY;
+    mtx[0][1] = scaleY * (sinXsinY * cosZ - cosXsinZ);
+    mtx[1][1] = scaleY * (sinXsinY * sinZ + cosXcosZ);
+    mtx[2][1] = scaleY * (sinX * cosY);
+    mtx[0][2] = scaleZ * (cosXcosZ * sinY + sinX * sinZ);
+    mtx[1][2] = scaleZ * (cosXsinZ * sinY - sinX * cosZ);
+    mtx[2][2] = scaleZ * (cosX * cosY);
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -220,8 +245,6 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 extern "C" void fn_802896A8(UnkStruct_80289F6C* self) {
     UnkDrawParams params;
     Mtx mtx;
-    f32 scaleZ;
-    f32 scaleX;
 
     UnkDrawParams_init(&params);
     params.unk_0x1D = -1;
@@ -246,9 +269,9 @@ extern "C" void fn_802896A8(UnkStruct_80289F6C* self) {
         Mtx_clearTranslation(mtx);
         break;
     }
-    scaleX = self->unk_0x230.x;
-    scaleZ = self->unk_0x230.y;
-    Mtx_setRotationScale(mtx, 0, 0, 0, scaleX, 1.0f, scaleZ);
+    f32 scaleX = self->unk_0x230.x;
+    f32 scaleZ = self->unk_0x230.y;
+    Mtx_setRotationScaleXYZ(mtx, 0, 0, 0, scaleX, 1.0f, scaleZ);
     params.mMtx = &mtx;
     params.unk_0x21 = 1;
     params.unk_0x1D = -2;

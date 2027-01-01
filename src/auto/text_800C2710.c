@@ -1596,7 +1596,7 @@ typedef struct JUTDataFileHeader {
     /* 0x00 */ u32 mMagic;
     /* 0x04 */ u32 mType;
     /* 0x08 */ u32 mFileSize;
-    /* 0x0C */ const u32 mBlockNum;
+    /* 0x0C */ u32 mBlockNum;
     /* 0x10 */ u8 unk_0x10[0x10];
     /* 0x20 */ JUTDataBlockHeader mFirstBlock;
 } JUTDataFileHeader;

@@ -1617,15 +1617,6 @@ int fn_8006A850(FILE* file) {
     return (flush_result || close_result) ? -1 : 0;
 }
 
-int fseek(FILE* file, s32 offset, int whence) {
-    int ret;
-
-    __begin_critical_region(2);
-    ret = fn_8006AA78(file, offset, whence);
-    __end_critical_region(2);
-    return ret;
-}
-
 static inline s32 _ftell(FILE* file) {
     s32 undoCount = 0;
     s32 position;
@@ -1654,6 +1645,15 @@ static inline s32 _ftell(FILE* file) {
         }
     }
     return position;
+}
+
+int fseek(FILE* file, s32 offset, int whence) {
+    int ret;
+
+    __begin_critical_region(2);
+    ret = fn_8006AA78(file, offset, whence);
+    __end_critical_region(2);
+    return ret;
 }
 
 static int unicode_to_UTF8(char* s, u16 wchar) {
@@ -3781,6 +3781,45 @@ void SetExiInterruptMask(s32 chan, EXIControl* exi) {
     }
 }
 
+#pragma use_lmw_stmw on
+BOOL EXIImm(s32 chan, void* buf, s32 len, u32 type, EXICallback callback) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    BOOL enabled;
+    u32 data;
+    s32 i;
+
+    enabled = OSDisableInterrupts();
+    if ((exi->state & EXI_STATE_BUSY) || !(exi->state & EXI_STATE_SELECTED)) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+
+    exi->tcCallback = callback;
+    if (exi->tcCallback) {
+        EXIClearInterrupts(chan, FALSE, TRUE, FALSE);
+        __OSUnmaskInterrupts(0x200000u >> (3 * chan));
+    }
+
+    exi->state |= EXI_STATE_IMM;
+
+    if (type != 0) { /* EXI_READ */
+        data = 0;
+        for (i = 0; i < len; i++) {
+            data |= ((u8*)buf)[i] << ((3 - i) * 8);
+        }
+        __EXIRegs[chan * 5 + 4] = data;
+    }
+
+    exi->immBuf = buf;
+    exi->immLen = (type != 1) ? len : 0; /* EXI_WRITE */
+
+    __EXIRegs[chan * 5 + 3] = (type << 2) | 1 | ((len - 1) << 4);
+
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+#pragma use_lmw_stmw reset
+
 /* EXIImmEx */
 s32 fn_80071F64(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 EXIImm(s32, s32, s32, s32, M2C_UNK);
@@ -3836,6 +3875,32 @@ BOOL EXIDma(s32 chan, void* buf, s32 len, u32 type, EXICallback callback) {
     OSRestoreInterrupts(enabled);
     return TRUE;
 }
+
+BOOL EXISync(s32 chan) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    BOOL rc = FALSE;
+    BOOL enabled;
+
+    while (exi->state & EXI_STATE_SELECTED) {
+        if (!(__EXIRegs[chan * 5 + 3] & 1)) {
+            enabled = OSDisableInterrupts();
+            if (exi->state & EXI_STATE_SELECTED) {
+                CompleteTransfer(chan);
+                if (fn_800402BC() != 0xFF || (fn_8003F938() & 0xF0000000) == 0x20000000 || exi->immLen != 4
+                    || (__EXIRegs[chan * 5] & 0x70)
+                    || (__EXIRegs[chan * 5 + 4] != 0x01010000 && __EXIRegs[chan * 5 + 4] != 0x05070000
+                        && __EXIRegs[chan * 5 + 4] != 0x04220001)
+                    || __OSDeviceCode == 0x8200) {
+                    rc = TRUE;
+                }
+            }
+            OSRestoreInterrupts(enabled);
+            break;
+        }
+    }
+    return rc;
+}
+
 #pragma dont_inline reset
 
 BOOL __EXIProbe(s32 chan);

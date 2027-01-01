@@ -56,22 +56,16 @@ static inline void drawCorner(f32 centerX, f32 centerY, f32 offsetX, f32 offsetY
     GXTexCoord2f32(s, t);
 }
 
-static inline void drawQuad(f32 centerX, f32 centerY, f32 x0, f32 y0, f32 x1, f32 y1, f32 z, s16 angle, f32 s0, f32 t0, f32 s1, f32 t1) {
-    fn_8005C24C(0x80, 0, 4); /* GX_QUADS */
-    drawCorner(centerX, centerY, x0, y0, z, angle, s0, t0);
-    drawCorner(centerX, centerY, x1, y0, z, angle, s1, t0);
-    drawCorner(centerX, centerY, x1, y1, z, angle, s1, t1);
-    drawCorner(centerX, centerY, x0, y1, z, angle, s0, t1);
-}
-
 void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
+    s32 rotation;
     f32 x;
     f32 y;
     f32 left = 0.0f;
     f32 right = 1.0f;
     f32 offsetX = 2.0f;
     f32 offsetY = left;
-    s32 rotation;
+    f32 rotatedX;
+    f32 rotatedY;
 
     if (angle < 0) {
         f32 temp = left;
@@ -82,12 +76,10 @@ void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
         offsetX = -offsetX;
     }
     rotation = -angle;
-    x = pos->x + rotateX(offsetX, offsetY, rotation);
-    y = pos->y + rotateY(offsetX, offsetY, rotation);
+    rotatedX = rotateX(offsetX, offsetY, rotation);
+    rotatedY = rotateY(offsetX, offsetY, rotation);
+    x = pos->x + rotatedX;
+    y = pos->y + rotatedY;
 
-    fn_8005C24C(0x80, 0, 4); /* GX_QUADS */
-    drawCorner(x, y, -4.0f, -4.0f, z, rotation, left, 0.0f);
-    drawCorner(x, y, 4.0f, -4.0f, z, rotation, right, 0.0f);
-    drawCorner(x, y, 4.0f, 4.0f, z, rotation, right, 1.0f);
-    drawCorner(x, y, -4.0f, 4.0f, z, rotation, left, 1.0f);
+    drawQuad(x, y, -4.0f, -4.0f, 4.0f, 4.0f, z, rotation, left, 0.0f, right, 1.0f);
 }

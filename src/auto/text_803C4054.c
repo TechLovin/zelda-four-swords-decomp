@@ -68,3 +68,61 @@ void fn_80402E08(UnkPaneAnm* self, f32 x, f32 y);
 void fn_80458880(void* self, s32 id, s32 arg2);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803C4054(UnkStruct_803CE370* self) {
+    if (fn_80309C4C(lbl_8053AD30, 1, 1) != 0) {
+        if (self->mCursor != 0) {
+            self->mCursor--;
+            self->unk_0x0DA = 1;
+            self->unk_0x034->unk_0x26 = 30;
+            fn_80458880(lbl_8053AF80, 0x26, -1);
+        }
+    } else if (fn_80309C4C(lbl_8053AD30, 2, 1) != 0) {
+        if (self->mCursor < 1) {
+            self->mCursor++;
+            self->unk_0x0DA = 1;
+            self->unk_0x034->unk_0x26 = 30;
+            fn_80458880(lbl_8053AF80, 0x26, -1);
+        }
+    } else if (fn_80309C4C(lbl_8053AD30, 0x100, 1) != 0) {
+        if (self->mCursor == 0) {
+            fn_803BF3BC(self);
+            fn_80458880(lbl_8053AF80, 0xB, -1);
+        } else {
+            self->unk_0x080 = 0;
+            fn_803BF698(self);
+            fn_80458880(lbl_8053AF80, 0xC, -1);
+        }
+    }
+
+    if (self->mState == 37) {
+        f32 offset = 0.0f;
+        s32 i;
+
+        if (self->unk_0x0DA != 0) {
+            if (self->unk_0x0DA < 5) {
+                offset = 5.0f * (f32)(self->unk_0x0DA * self->unk_0x0DA) / 25.0f;
+                self->unk_0x0DA++;
+            } else if (self->unk_0x0DA < 10) {
+                offset = 5.0f * (f32)((10 - self->unk_0x0DA) * (10 - self->unk_0x0DA)) / 25.0f;
+                self->unk_0x0DA++;
+            } else {
+                self->unk_0x0DA = 0;
+            }
+        }
+
+        for (i = 0; i < 2; i++) {
+            if (0.0f != offset && i == self->mCursor) {
+                fn_80402E08(self->unk_0x024[i], 0.0f, offset);
+            } else {
+                fn_80402E08(self->unk_0x024[i], 0.0f, 0.0f);
+            }
+        }
+
+        fn_80402E08(self->unk_0x034, self->unk_0x024[self->mCursor]->unk_0x08 - self->unk_0x024[0]->unk_0x08, offset);
+        fn_8040245C(self->unk_0x034, 60, 0, self->unk_0x034->mInitAlpha, 1);
+        fn_804023D0(self->unk_0x034, self->mScreen->search('Paccur01'), self->unk_0x034->mInitAlpha);
+    }
+}
+#pragma cplusplus reset

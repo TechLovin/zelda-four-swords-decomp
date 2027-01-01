@@ -2,11 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
-#pragma cplusplus on
 #pragma exceptions on
-
-extern "C" void fn_800FA6B0(struct UnkActor* self);
-extern "C" void fn_801F0E34(struct UnkActor* actor, u32 soundId, s32 arg2);
 
 typedef struct UnkActor {
     /* 0x000 */ u8 unk_0x000[0x278];

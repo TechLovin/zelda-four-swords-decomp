@@ -304,7 +304,12 @@ struct UnkPooledAudible : public UnkAudibleChannels {
 struct JAUVec3 {
     JAUVec3() {}
     void set(const Vec3f& other) {
-        *this = (const JAUVec3&)other;
+        f32 otherX = other.x;
+        f32 otherY = other.y;
+        f32 otherZ = other.z;
+        x = otherX;
+        y = otherY;
+        z = otherZ;
     }
     void set(f32 x_, f32 y_, f32 z_) {
         x = x_;

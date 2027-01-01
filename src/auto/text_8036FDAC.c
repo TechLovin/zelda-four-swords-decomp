@@ -117,7 +117,7 @@ void fn_8036FDAC(UnkActor_8036FDAC* self);
 }
 
 inline void Vec3f::zero() {
-    x = y = z = 0.0f;
+    x = y = z = lbl_80542DC4;
 }
 
 static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 bottom) {
@@ -136,10 +136,10 @@ void fn_8036FDAC(UnkActor_8036FDAC* self) {
 
     self->unk_0x238 = 0x50;
     if (!lbl_8053AD63) {
-        lbl_8050C8D0[0] = Vec3f(lbl_80542DC4, lbl_80542DC4, lbl_80542DC4);
-        lbl_8050C8D0[1] = Vec3f(lbl_80542DC8, lbl_80542DC4, lbl_80542DC4);
-        lbl_8050C8D0[2] = Vec3f(lbl_80542DCC, lbl_80542DC4, lbl_80542DC4);
-        lbl_8050C8D0[3] = Vec3f(lbl_80542DC0, lbl_80542DC4, lbl_80542DC4);
+        lbl_8050C8D0[0] = Vec3f(0.0f, 0.0f, 0.0f);
+        lbl_8050C8D0[1] = Vec3f(16.0f, 0.0f, 0.0f);
+        lbl_8050C8D0[2] = Vec3f(32.0f, 0.0f, 0.0f);
+        lbl_8050C8D0[3] = Vec3f(48.0f, 0.0f, 0.0f);
         lbl_8053AD63 = 1;
     }
     self->mState = 11;
@@ -162,15 +162,15 @@ void fn_8036FDAC(UnkActor_8036FDAC* self) {
     self->unk_0x394 = 0;
     self->unk_0x398 = 1;
     self->unk_0x399 = 0;
-    UnkRect_set(&self->mRect, lbl_80542DD0, lbl_80542DD0, lbl_80542DD4, lbl_80542DD4);
+    UnkRect_set(&self->mRect, -8.0f, -8.0f, 8.0f, 8.0f);
     self->unk_0x3A0 = -1;
     self->unk_0x3A4 = 0;
     self->unk_0x3A8 = 0;
     self->unk_0x3AC = 0;
     self->unk_0x244.zero();
     self->unk_0x250.zero();
-    self->unk_0x25C = lbl_80542DC4;
-    self->unk_0x260 = lbl_80542DC4;
+    self->unk_0x25C = 0.0f;
+    self->unk_0x260 = 0.0f;
     for (i = 0; i < 4; i++) {
         self->unk_0x374[i] = 0;
         self->unk_0x384[i] = 0;

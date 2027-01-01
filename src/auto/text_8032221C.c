@@ -55,8 +55,8 @@ u8 fn_802DEB58(void);
 
 /* the center of the tile at a position */
 static inline void setHole(UnkActor_8032221C* self, f32 x, f32 y) {
-    self->mHoleX = lbl_80541ADC + ((s32)x & 0xFFF0);
-    self->mHoleY = lbl_80541ADC + ((s32)y & 0xFFF0);
+    self->mHoleX = 8.0f + ((s32)x & 0xFFF0);
+    self->mHoleY = 8.0f + ((s32)y & 0xFFF0);
 }
 
 static inline void startFalling(UnkActor_8032221C* self, const Vec3f* pos) {
@@ -83,11 +83,7 @@ BOOL fn_8032221C(UnkActor_8032221C* self, int layer, const Vec3f* pos) {
 
     if (self->mIsFalling == 0 && type == 3) {
         if (self->mPos.z < lbl_80541AD8) {
-            u16 x = pos->x;
-            u16 y = pos->y;
-
-            self->mHoleX = lbl_80541ADC + (x & ~0xF);
-            self->mHoleY = lbl_80541ADC + (y & ~0xF);
+            setHole(self, pos->x, pos->y);
             self->mIsFalling = 1;
             self->mPos.z = lbl_80541AE0;
             self->mVelocity.x = lbl_80541AE0;

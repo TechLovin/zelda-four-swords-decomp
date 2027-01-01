@@ -53,7 +53,6 @@ u8 fn_8023EBB8(s32 index);
 s32 fn_8023EF50(s32 index);
 SlotTable* fn_80204638(void);
 void fn_802048F4(SlotTable* self);
-void fn_801F7CAC(UnkActorManager* self);
 }
 
 struct UnkActorManager {
@@ -85,20 +84,22 @@ void fn_801F7CAC(UnkActorManager* self) {
 
     count = self->mCount;
     for (i = 0; i < count; i++) {
-        if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mLayer == 0 &&
-            self->mActors[i]->mType != 'TZOK' && self->mActors[i]->mType != 'FAZR' &&
-            self->mActors[i]->mType != 'DMGA' && !scene->unk_0xCC.contains(self->mActors[i]->mPos)) {
-            s32 id = self->mActors[i]->mId;
+        UnkActor* actor = self->mActors[i];
+
+        if (actor != NULL && actor->unk_0x11C && actor->mLayer == 0 && actor->mType != 'TZOK' &&
+            actor->mType != 'FAZR' && actor->mType != 'DMGA' && !scene->unk_0xCC.contains(actor->mPos)) {
+            s32 id = actor->mId;
 
             if (id != fn_802D6A9C()->unk_0x131A8[0] && id != fn_802D6A9C()->unk_0x131A8[1] &&
                 id != fn_802D6A9C()->unk_0x131A8[2] && id != fn_802D6A9C()->unk_0x131A8[3]) {
-                if (self->mActors[i]->mType != 'RANK' && self->mActors[i]->mType != 'GBAO') {
-                    if (self->mActors[i]->mType == 'RASN') {
-                        if (self->mActors[i]->unk_0x230 == 0) {
-                            self->mActors[i]->unk_0x11C = FALSE;
+                actor = self->mActors[i];
+                if (actor->mType != 'RANK' && actor->mType != 'GBAO') {
+                    if (actor->mType == 'RASN') {
+                        if (actor->unk_0x230 == 0) {
+                            actor->unk_0x11C = FALSE;
                         }
                     } else {
-                        self->mActors[i]->unk_0x11C = FALSE;
+                        actor->unk_0x11C = FALSE;
                     }
                 }
             }

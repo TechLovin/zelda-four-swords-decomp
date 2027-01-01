@@ -279,6 +279,61 @@ JAISeq* fn_80021F24(JAISeq* self, JAISeqMgr* seqMgr, JAISeqStrategyMgr* strategy
     return self;
 }
 
+#pragma use_lmw_stmw on
+void fn_80021FF0(JAISeq* self, bool active, const JASSoundParams& params, JAISoundActivity activity) {
+    fn_80038744(&self->mTrack, self->mTempo.mTempo);
+
+    JASSoundParams mix;
+    mix.init();
+    fn_800254FC(&self->mSound.mSoundParams, params, &mix, self->mSound.mFader.getIntensity());
+    if (self->mStrategy != 0) {
+        self->mStrategy->mixOut(self, mix);
+    }
+
+    if (self->mSound.mAudible != 0) {
+        s32 channelCount = self->mSound.mAudience->getMaxChannels();
+        for (s32 i = 0; i < channelCount; i++) {
+            self->mSound.mAudience->mixChannelOut(mix, self->mSound.mAudible, i);
+        }
+    } else {
+        self->mParams.set(mix);
+    }
+
+    if (self->mSound.isStopping()) {
+        JAISeq_stopTrack(self);
+    } else if (active) {
+        if (self->mSound.mStatus.mState == 5) {
+            if (self->mPlaying) {
+                switch (self->mTrack.mTrackStatus) {
+                case 2:
+                    if (self->mSound.mStatus.unk_0x1_0) {
+                        JAISeq_startTrack(self, params);
+                    } else {
+                        self->mSound.mStatus.die();
+                    }
+                    break;
+                case 1:
+                    fn_800383D4(&self->mTrack, self->mSound.mStatus.mPaused || activity.mPaused);
+                    fn_80037F1C(&self->mTrack, self->mSound.mStatus.mMute || activity.mMute);
+                    break;
+                }
+            } else {
+                JAISeq_startTrack(self, params);
+            }
+        }
+    } else if (self->mSound.mStatus.unk_0x1_0) {
+        if (self->mSound.mStatus.unk_0x1_2) {
+            fn_800383D4(&self->mTrack, true);
+        } else {
+            JAISeq_stopTrack(self);
+        }
+    } else {
+        JAISeq_stopTrack(self);
+        self->mSound.mStatus.die();
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_800223BC(JAISeq* self) {
     fn_800225DC(self);
 

@@ -1523,9 +1523,8 @@ extern "C" void fn_800E413C(J3DMtxBuffer* self, s32 mode, const Vec* scale, cons
 
             fullWgtMtxNum = self->mJointTree->mDrawMtxData.mDrawFullWgtMtxNum;
             for (u16 i = 0; i < fullWgtMtxNum; i++) {
-                Mtx* weightMtx = &self->mpWeightEvlpMtx[i];
-                Mtx* drawMtx = J3DMtxBuffer_getDrawMtx(self, i + self->mJointTree->mDrawMtxData.mDrawFullWgtMtxNum);
-                fn_800468C4(*weightMtx, *drawMtx);
+                fn_800468C4(*J3DMtxBuffer_getWeightAnmMtx(self, i),
+                            *J3DMtxBuffer_getDrawMtx(self, i + self->mJointTree->mDrawMtxData.mDrawFullWgtMtxNum));
             }
             break;
         }

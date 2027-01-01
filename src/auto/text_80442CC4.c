@@ -74,25 +74,23 @@ static inline u32 isPressed(s32 player, u32 mask) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80442CC4(void* actor) {
-    UnkActor_80442CC4* self = (UnkActor_80442CC4*)actor;
+extern "C" void fn_80442CC4(UnkActor_80442CC4* self) {
     s32 player = self->getPlayer();
 
     switch (self->mState) {
         case 0:
-            if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x400) != 0 &&
-                fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 0x100) != 0) {
+            if (isHeld(player, 0x400) && isPressed(player, 0x100)) {
                 lbl_8053AED0->unk_0x1F0[player] = 2;
                 fn_8023061C(player, 0);
                 self->unk_0x11C = 0;
                 break;
             }
 
-            if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x100) != 0) {
-                if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x200) != 0) {
-                    if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 2) != 0) {
+            if (isHeld(player, 0x100)) {
+                if (isHeld(player, 0x200)) {
+                    if (isPressed(player, 2)) {
                         self->mMessage += 100;
-                    } else if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 1) != 0) {
+                    } else if (isPressed(player, 1)) {
                         if (self->mMessage > 100) {
                             self->mMessage -= 100;
                         } else {
@@ -100,9 +98,9 @@ extern "C" void fn_80442CC4(void* actor) {
                         }
                     }
                 } else {
-                    if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 2) != 0) {
+                    if (isPressed(player, 2)) {
                         self->mMessage += 10;
-                    } else if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 1) != 0) {
+                    } else if (isPressed(player, 1)) {
                         if (self->mMessage > 10) {
                             self->mMessage -= 10;
                         } else {
@@ -111,9 +109,9 @@ extern "C" void fn_80442CC4(void* actor) {
                     }
                 }
             } else {
-                if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 2) != 0) {
+                if (isPressed(player, 2)) {
                     self->mMessage += 1;
-                } else if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 1) != 0) {
+                } else if (isPressed(player, 1)) {
                     if (self->mMessage > 1) {
                         self->mMessage -= 1;
                     } else {
@@ -122,16 +120,14 @@ extern "C" void fn_80442CC4(void* actor) {
                 }
             }
 
-            if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x20) != 0 &&
-                fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x20) != 0 &&
-                fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 0x100) != 0) {
+            if (isHeld(player, 0x20) && isHeld(player, 0x20) && isPressed(player, 0x100)) {
                 self->mState = 1;
                 fn_8023061C(player, 0);
             }
             break;
         case 1:
             fn_8022FE80(player, self->mLayer, self->mId, 0, 0);
-            if (fn_8022FD8C(self->mId) == player) {
+            if (fn_8022FD8C(self->mId) == (s32)player) {
                 if (fn_8038C678(player, self->mMessage, self->mId, self->mLayer, self->mPos, 0x10)) {
                     self->mState = 2;
                 } else {

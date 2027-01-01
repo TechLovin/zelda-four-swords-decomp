@@ -161,6 +161,10 @@ inline void Vec3f::zero() {
     x = y = z = lbl_80542A00;
 }
 
+static inline void createEetc(UnkActor* self, const Vec3f& pos, s32 params) {
+    fn_801F9484(fn_801F856C(), 'EETC', self->mLayer, &pos, params, -1, -1);
+}
+
 static inline s32 getCount(const UnkActorManager* self) { return self->mCount; }
 static inline UnkActor* getActor(const UnkActorManager* self, s32 index) { return self->mActors[index]; }
 
@@ -175,6 +179,92 @@ static inline void findEndm(UnkActor* self) {
             self->mEndm = actor;
             break;
         }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80361ECC(UnkActor* self) {
+    self->mVelocity.zero();
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = self->unk_0x248 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = self->unk_0x25C = lbl_80542A00;
+    self->unk_0x260 = self->unk_0x264 = 0;
+    self->unk_0x268 = lbl_80542A00;
+    self->unk_0x26C = lbl_80542A00;
+    self->unk_0x270 = self->mParams & 7;
+    self->mDirection = 0;
+    self->unk_0x250 = (self->mParams >> 3) & 0x1F;
+    self->mIsVisible = TRUE;
+    self->unk_0x280 = 0;
+    self->unk_0x288.zero();
+    self->unk_0x294 = 0;
+    self->mEmitter1 = 0;
+    self->mEmitter2 = 0;
+    self->mEndm = 0;
+
+    if (!(self->mParams & 0x100)) {
+        if (lbl_80472848.unk_0x1A48[self->unk_0x250] == 1) {
+            self->mIsVisible = FALSE;
+            fn_801F9484(fn_801F856C(), 'EOWL', self->mLayer, &self->mPos, self->mParams | 0x100, -1, -1);
+            self->unk_0x298 = lbl_804AD900.unk_0x0B0[self->unk_0x250];
+            self->unk_0x284 = lbl_804AD900.unk_0x058[self->unk_0x250];
+        } else {
+            self->unk_0x298 = lbl_804AD900.unk_0x0B0[self->unk_0x250];
+            self->unk_0x284 = lbl_804AD900.unk_0x058[self->unk_0x250];
+        }
+    } else {
+        self->unk_0x298 = lbl_80472848.unk_0x1790;
+        self->unk_0x284 = lbl_804AD900.unk_0x000[self->unk_0x250];
+    }
+
+    self->unk_0x24C = 1;
+    self->mPriority = 1;
+    if (self->unk_0x270 == 0) {
+        fn_80360914(self);
+    } else {
+        self->unk_0x238 = lbl_80472848.unk_0x17C0[self->unk_0x270 - 1];
+        fn_80360914(self);
+        if (self->mParams & 0x100) {
+            self->mEmitter1 = fn_8013CC50(self->mLayer, &self->mPos, 0x32C, self->unk_0x24C, self->mPriority, NULL, NULL, 1,
+                                          lbl_80542A40);
+            self->mEmitter2 = fn_8013CC50(self->mLayer, &self->mPos, 0x171, self->unk_0x24C, self->mPriority, NULL, NULL, 1,
+                                          lbl_80542A40);
+            if (self->mEmitter1 != NULL) {
+                self->mEmitter1->setGlobalEnvColor(lbl_80472848.unk_0x1A98[self->unk_0x270 - 1][0],
+                                                   lbl_80472848.unk_0x1A98[self->unk_0x270 - 1][1],
+                                                   lbl_80472848.unk_0x1A98[self->unk_0x270 - 1][2]);
+            }
+        }
+    }
+
+    if (!(self->mParams & 0x100)) {
+        if (self->unk_0x250 == 18) {
+            fn_801F9484(fn_801F856C(), 'ELK2', self->mLayer, &self->mPos, 0, -1, -1);
+            if (!lbl_8053AD48) {
+                lbl_8050BEF8[0] = Vec3f(lbl_80542A60, lbl_80542A64, lbl_80542A00);
+                lbl_8050BEF8[1] = Vec3f(lbl_80542A68, lbl_80542A64, lbl_80542A00);
+                lbl_8050BEF8[2] = Vec3f(lbl_80542A6C, lbl_80542A70, lbl_80542A00);
+                lbl_8050BEF8[3] = Vec3f(lbl_80542A74, lbl_80542A70, lbl_80542A00);
+                lbl_8053AD48 = 1;
+            }
+            for (s32 i = 0; i < 4; i++) {
+                Vec3f pos = self->mPos + lbl_8050BEF8[i];
+
+                fn_801F9484(fn_801F856C(), 'EETC', self->mLayer, &pos, ((i + 0x26) << 5) | 4 | 0x80000000, -1, -1);
+            }
+        } else if (self->unk_0x250 == 19) {
+            fn_801F9484(fn_801F856C(), 'EETC', self->mLayer, &self->mPos, 0x10, -1, -1);
+            self->unk_0x230 = 1;
+            fn_80230498(0, Vec3f(lbl_80542A00, lbl_80542A00, lbl_80542A00), self->unk_0x238 + self->unk_0x23C, 0xFF, -0x80,
+                        -0x80, 1);
+        }
+        findEndm(self);
     }
 }
 #pragma cplusplus reset

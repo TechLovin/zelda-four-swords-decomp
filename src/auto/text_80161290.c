@@ -114,6 +114,14 @@ void fn_801F0E34(UnkActor_80160650* actor, u32 soundId, s32 arg2);
 s32 fn_8043D67C(UnkClass_8053AED0* self, u32 arg1, s32 arg2, s32 arg3);
 }
 
+static inline UnkEntry_8050EC80* getCurrentSlot() {
+    return &lbl_8050EC80.mEntries[lbl_8050EC80.mIndex];
+}
+
+static inline u8 getSlotFlags() {
+    return lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x73;
+}
+
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
     return self->mRandomSeed;
@@ -126,5 +134,85 @@ static inline f32 bitsToFloat(u32 bits) {
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053D670;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80161290(UnkActor_80160650* self) {
+    self->unk_0x060 = lbl_8053D6A4;
+    self->unk_0x064 = lbl_8053D6A4;
+    self->unk_0x068 = lbl_8053D6A8;
+    self->unk_0x06C = lbl_8053D6A8;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x26C = lbl_8053D68C;
+    self->unk_0x278.x = lbl_8053D68C;
+    self->unk_0x278.y = lbl_8053D68C;
+    self->unk_0x278.z = lbl_8053D68C;
+    self->unk_0x234 = 0x400;
+    self->unk_0x278.z = lbl_8053D6AC;
+    self->unk_0x23C = 10;
+    self->unk_0x240 = (s32)(lbl_8053D688 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 30;
+    self->unk_0x260 = (self->mParams >> 22) & 0x1F;
+    self->mState = (self->mParams >> 4) & 0xF;
+    self->unk_0x25C = self->mParams & 0xF;
+    self->unk_0x264 = 0;
+    self->unk_0x268 = 0;
+    self->mAlpha = lbl_8053D6B0;
+    if (self->unk_0x25C > 0) {
+        self->unk_0x25C--;
+    } else {
+        self->unk_0x25C = -1;
+    }
+    self->unk_0x248 = lbl_8053D690 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->unk_0x230 = 0;
+    self->unk_0x0B0 = 0x20000;
+    self->unk_0x254 = -1;
+    if (self->mState == 2) {
+        self->unk_0x11F = 1;
+    }
+    self->unk_0x290 = NULL;
+    self->unk_0x294 = NULL;
+    self->unk_0x284.x = self->mPos.x;
+    self->unk_0x284.y = self->mPos.y;
+    self->unk_0x284.z = self->mPos.z;
+    if (self->mState == 2) {
+        self->unk_0x234 = 0;
+        self->unk_0x238 = 0;
+        self->unk_0x248 = 0;
+        self->unk_0x230 = 4;
+    }
+    if (self->mState == 3) {
+        self->unk_0x234 = 10000;
+        self->unk_0x278.z = lbl_8053D6B4;
+        if (lbl_80529DEC.unk_0x24F < 99) {
+            lbl_80529DEC.unk_0x24F++;
+        } else {
+            lbl_80529DEC.unk_0x24F = 99;
+        }
+        self->unk_0x23C = 30;
+        fn_801F0E34(self, 0x400E5, 0);
+        self->unk_0x230 = 5;
+    }
+    if ((self->mParams >> 27) != 0 && !self->unk_vt34()) {
+        self->unk_0x0B0 = 0;
+        return;
+    }
+    self->unk_0x290 = fn_8013CC50(self->mLayer, &self->mPos, 0x183, 0, 0, NULL, NULL, 1, lbl_8053D670);
+    self->unk_0x294 = fn_8013CC50(self->mLayer, &self->mPos, 0x184, 0, 0, NULL, NULL, 1, lbl_8053D670);
+    if ((self->unk_0x230 == 0 || self->unk_0x230 == 5) && lbl_8053AAF8->unk_0x7F == 1) {
+        u8 flags = lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x73;
+
+        if (!(flags & 1)) {
+            lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x73 = flags | 1;
+            fn_8043D67C(lbl_8053AED0, 0x339, 0, lbl_80529DEC.unk_0x24F);
+        }
+    }
 }
 #pragma cplusplus reset

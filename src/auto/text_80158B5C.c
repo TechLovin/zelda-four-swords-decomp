@@ -69,16 +69,6 @@ void fn_8005F50C(u8 updateEnable);                                              
 void fn_8005F538(u8 compareEnable, s32 func, u8 updateEnable);                              /* GXSetZMode */
 void fn_8005F56C(u8 beforeTex);                                                             /* GXSetZCompLoc */
 
-static inline void setTevColorAlpha(const GXColor* color, u8 alpha) {
-    GXColor tint;
-
-    tint.r = color->r;
-    tint.g = color->g;
-    tint.b = color->b;
-    tint.a = color->a * alpha / 255;
-    fn_8005EBC4(1, tint);
-}
-
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;

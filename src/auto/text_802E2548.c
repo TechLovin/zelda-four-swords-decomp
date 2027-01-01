@@ -37,10 +37,11 @@ UnkScene* fn_802D6A9C(void);
 const char* fn_802D9C7C(UnkScene* self, s32 arg1, s32 arg2);
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
 
-static inline s32 UnkScene_getMapNumber(UnkScene* self, s32 x, s32 y) {
-    s32 number = self->mMapNumbers[x + y * 10];
-
-    return number == 0xFF ? 0 : number;
+static inline s32 getValidMapNumber(s32 number) {
+    if (number == 0xFF) {
+        return 0;
+    }
+    return number;
 }
 
 void fn_802E2548(UnkActor_802E2548* self) {
@@ -48,19 +49,24 @@ void fn_802E2548(UnkActor_802E2548* self) {
     const char* name;
     s32 number;
     u32 type;
+    s32 area;
     s32 i;
     s32 j;
 
-    for (i = 0; i < 8; i++) {
-        for (j = 0; j < 10; j++) {
+    for (i = 0; i < 16; i++) {
+        for (j = 0; j < 5; j++) {
             lbl_804D4768[i][j] = -1;
         }
     }
     lbl_8053ACB0 = 0;
     self->mMapX = (self->mParams >> 23) & 0xF;
     self->mMapY = (self->mParams >> 19) & 0xF;
-    name = fn_802D9C7C(fn_802D6A9C(), fn_802D6A9C()->unk_0x04, fn_802D6A9C()->unk_0x08);
-    number = UnkScene_getMapNumber(fn_802D6A9C(), self->mMapX, self->mMapY);
+    area = fn_802D6A9C()->unk_0x04;
+    name = fn_802D9C7C(fn_802D6A9C(), area, fn_802D6A9C()->unk_0x08);
+    number = fn_802D6A9C()->mMapNumbers[self->mMapX + self->mMapY * 10];
+    if (number == 0xFF) {
+        number = 0;
+    }
     type = 'B   ';
     fn_8006B334(path, lbl_8046E9F8, name, number / 10, number % 10);
     type += ((name[0] - ' ') << 16) + ((name[1] - ' ') << 8) + (name[2] - ' ');

@@ -59,7 +59,8 @@ static inline void UnkRect_move(UnkRect* rect, f32 x, f32 y) {
     rect->y2 += y;
 }
 
-static inline void UnkRect_toScreen(UnkRect* rect, const UnkRect* sceneRect) {
+static inline void UnkRect_toScreen(UnkRect* rect, s32 layer) {
+    const UnkRect* sceneRect = UnkScene_getRect(fn_802D6A9C(), layer);
     Vec2f offset;
 
     offset.x = -sceneRect->x1;
@@ -76,11 +77,8 @@ static inline void UnkActor_getRect(const UnkActor_802CF598* self, UnkRect* rect
 }
 
 static inline void UnkActor_getScreenRect(const UnkActor_802CF598* self, UnkRect* rect) {
-    s32 layer;
-
     UnkActor_getRect(self, rect);
-    layer = self->mLayer;
-    UnkRect_toScreen(rect, UnkScene_getRect(fn_802D6A9C(), layer));
+    UnkRect_toScreen(rect, self->mLayer);
 }
 
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
@@ -122,13 +120,10 @@ static inline BOOL nextActorId(u32 name, s32* id) {
 }
 
 u8 fn_802CF598(UnkActor_802CF598* self) {
-    s32 id = -1;
-    s32 layer;
     UnkRect rect;
+    s32 id = -1;
 
-    UnkActor_getRect(self, &rect);
-    layer = self->mLayer;
-    UnkRect_toScreen(&rect, UnkScene_getRect(fn_802D6A9C(), layer));
+    UnkActor_getScreenRect(self, &rect);
 
     while (TRUE) {
         UnkActor_802CF598* other;
@@ -142,11 +137,8 @@ u8 fn_802CF598(UnkActor_802CF598* self) {
         other = fn_801F666C(fn_801F856C(), id);
         if (other != NULL) {
             UnkRect otherRect;
-            s32 otherLayer;
 
-            UnkActor_getRect(other, &otherRect);
-            otherLayer = other->mLayer;
-            UnkRect_toScreen(&otherRect, UnkScene_getRect(fn_802D6A9C(), otherLayer));
+            UnkActor_getScreenRect(other, &otherRect);
             if (UnkRect_intersects(&otherRect, &rect)) {
                 fn_801F0E34(self, 0x3002F, 0);
                 fn_8013CC50(self->mLayer, &self->mPos, 0x1A2, 1, 0, NULL, NULL, 1, lbl_80540E58);

@@ -53,7 +53,7 @@ public:
     /* 0x90 */ virtual void unkVirtual_0x90(s32 arg0);
     /* 0x94 */ virtual void unkVirtual_0x94();
     /* 0x98 */ virtual void unkVirtual_0x98();
-    /* 0x9C */ virtual void unkVirtual_0x9C(u8 arg0);
+    /* 0x9C */ virtual void unkVirtual_0x9C(s32 arg0);
     /* 0xA0 */ virtual void unkVirtual_0xA0();
 
     bool isBusy() const { return (mFlags & 7) != 0; }

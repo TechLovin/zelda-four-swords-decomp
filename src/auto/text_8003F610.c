@@ -10584,6 +10584,10 @@ static inline void GXXfVtxSpecs(void) {
     __GXData->bpSent = 1;
 }
 
+static inline void SetVcdAttr(s32 attr, s32 type) {
+    SET_VCD_ATTR(attr, type);
+}
+
 OSThread* fn_8005A44C(void) {
     return lbl_8053A6D0;
 }

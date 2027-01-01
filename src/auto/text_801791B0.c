@@ -119,9 +119,7 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-static inline void UnkActor_drawCone(UnkActor_801791B0* self, f32 radius, u32 rgba) {
-    JUTColor color(rgba);
-
+static inline void UnkActor_drawCone(UnkActor_801791B0* self, f32 radius, const JUTColor& color) {
     fn_80158624(lbl_8053AB10->unk_0x2C, &self->unk_0x34C, &self->mPosition, radius, color);
 }
 
@@ -134,7 +132,7 @@ extern "C" void fn_801791B0(UnkActor_801791B0* self) {
         fn_801F06F0(self, lbl_80466868, 0x431, lbl_8053DC20, lbl_8053DC20, &params, -1);
         fn_801F02BC(self, lbl_80466868, 0x431, lbl_8053DC20, lbl_8053DC20, &params, -1, 0, 0);
     } else {
-        fn_80158624(lbl_8053AB10->unk_0x2C, &self->unk_0x34C, &self->mPosition, lbl_8053DC24 * self->unk_0x344, JUTColor(0x3F3F1F7F));
-        fn_80158624(lbl_8053AB10->unk_0x2C, &self->unk_0x34C, &self->mPosition, self->unk_0x344, JUTColor(0x3F3F1F3F));
+        UnkActor_drawCone(self, lbl_8053DC24 * self->unk_0x344, 0x3F3F1F7F);
+        UnkActor_drawCone(self, self->unk_0x344, 0x3F3F1F3F);
     }
 }

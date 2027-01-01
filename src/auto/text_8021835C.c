@@ -9,8 +9,11 @@
 struct Vec3f {
     Vec3f() {}
     Vec3f(const Vec3f& other) {
-        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
-        z = other.z;
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
+        f32 otherZ = other.z;
+
+        *(__vec2x32float__*)&x = xy;
+        z = otherZ;
     }
 
     void addX(const f32& offset) { x += offset; }
@@ -91,7 +94,7 @@ extern "C" void fn_8021835C(UnkActor* self) {
         Vec3f left(pos);
         Vec3f right(pos);
 
-        if (self->mRight - self->mLeft > lbl_8053FC40) {
+        if (isWiderThan(self, lbl_8053FC40)) {
             left.addX(self->mLeft);
             right.addX(self->mRight);
         }

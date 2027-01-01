@@ -2231,6 +2231,7 @@ extern "C" bool fn_800A86CC(J2DTevBlock2* self, u32 index, const ResTIMG* img, J
         return false;
     }
 
+    JUTTexture* texture;
     u8 tlutName = 0;
     if (img->indexTexture != 0 && palette == NULL) {
         JUTTexture* other = self->mTexture[0];
@@ -2242,7 +2243,7 @@ extern "C" bool fn_800A86CC(J2DTevBlock2* self, u32 index, const ResTIMG* img, J
         }
     }
 
-    JUTTexture* texture = self->mTexture[textureNum];
+    texture = self->mTexture[textureNum];
     if (texture == NULL) {
         JUTTexture* newTexture = new JUTTexture(img, tlutName);
         if (newTexture == NULL) {
@@ -6516,6 +6517,87 @@ extern "C" void fn_800B83DC(const J2DAnmColorFull* self, u16 index, J2DGXColor* 
         color->a = self->mAValues[info->mAOffset + (maxFrame - 1)];
     } else {
         color->a = self->mAValues[info->mAOffset + (s32)J2DAnmBase_getFrame(&self->base.base)];
+    }
+}
+
+extern "C" void fn_800B8614(const J2DAnmColorKey* self, u16 index, J2DGXColor* color) {
+    J2DAnmColorKeyTable* info = &self->mAnmTable[index];
+    f32 value;
+
+    switch (info->mRInfo.mMaxFrame) {
+    case 0:
+        color->r = 0;
+        break;
+    case 1:
+        color->r = self->mRValues[info->mRInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mRInfo, &self->mRValues[info->mRInfo.mOffset], J2DAnmBase_getFrame(&self->base.base));
+        if (value < 0.0f) {
+            color->r = 0;
+        } else if (value > 255.0f) {
+            color->r = 255;
+        } else {
+            color->r = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mGInfo.mMaxFrame) {
+    case 0:
+        color->g = 0;
+        break;
+    case 1:
+        color->g = self->mGValues[info->mGInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mGInfo, &self->mGValues[info->mGInfo.mOffset], J2DAnmBase_getFrame(&self->base.base));
+        if (value < 0.0f) {
+            color->g = 0;
+        } else if (value > 255.0f) {
+            color->g = 255;
+        } else {
+            color->g = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mBInfo.mMaxFrame) {
+    case 0:
+        color->b = 0;
+        break;
+    case 1:
+        color->b = self->mBValues[info->mBInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mBInfo, &self->mBValues[info->mBInfo.mOffset], J2DAnmBase_getFrame(&self->base.base));
+        if (value < 0.0f) {
+            color->b = 0;
+        } else if (value > 255.0f) {
+            color->b = 255;
+        } else {
+            color->b = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mAInfo.mMaxFrame) {
+    case 0:
+        color->a = 0;
+        break;
+    case 1:
+        color->a = self->mAValues[info->mAInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mAInfo, &self->mAValues[info->mAInfo.mOffset], J2DAnmBase_getFrame(&self->base.base));
+        if (value < 0.0f) {
+            color->a = 0;
+        } else if (value > 255.0f) {
+            color->a = 255;
+        } else {
+            color->a = (u8)value;
+        }
+        break;
     }
 }
 

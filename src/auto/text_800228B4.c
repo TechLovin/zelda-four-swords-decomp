@@ -582,6 +582,17 @@ extern "C" void fn_8002334C(UnkStruct_800232F8* self) {
 }
 
 #pragma use_lmw_stmw on
+/* JAISeMgr::calc */
+extern "C" void fn_8002339C(JAISeMgr* self) {
+    JAISoundParamsMove_calc(&self->mParams);
+    for (s32 i = 0; i < 16; i++) {
+        fn_80022A10((JAISeqMgr*)&self->mCategories[i]);
+    }
+    for (s32 i = 0; i < 16; i++) {
+        JAISeCategoryMgr_freeDeadSe(&self->mCategories[i]);
+    }
+}
+
 extern "C" void fn_800235B0(JAISeMgr* self) {
     for (s32 i = 0; i < 16; i++) {
         JASSoundParams params;

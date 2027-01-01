@@ -575,14 +575,14 @@ extern "C" void fn_80029A94(void) {
 #pragma cplusplus reset
 
 #pragma push
-#pragma dont_inline on
+/* JASDriver::updateDSP */
 void fn_80029BF0(void) {
     u32 tick;
     u32 elapsed;
     u32 subFrames;
     u32 remaining;
 
-    fn_80028DA8(3, lbl_8045CAE0);
+    fn_80028DA8(3, "SFR-UPDATE");
     fn_8002CE70();
     fn_800280E8();
     fn_8002C47C();

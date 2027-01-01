@@ -160,21 +160,6 @@ static inline f32 fabsf(f32 x) {
     return __fabs(x);
 }
 
-/* slows a speed down with the distance, to a minimum */
-static inline void slowDown(f32* speed, f32 distance, f32 rate) {
-    *speed -= rate * distance;
-    if (*speed < 0.2f) {
-        *speed = 0.2f;
-    }
-}
-
-static inline void slowDown2(f32* speed, f32 rate, f32 distance) {
-    *speed -= rate * distance;
-    if (*speed < 0.2f) {
-        *speed = 0.2f;
-    }
-}
-
 static inline BOOL isPlayerLayer(s32 layer, s32 player) {
     return layer == fn_8023DE58(player);
 }

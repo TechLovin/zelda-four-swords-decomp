@@ -160,8 +160,11 @@ extern "C" void fn_8028BB14(UnkActor* self) {
         self->mDestPos.y = destY + (self->mPos.y - fromY);
         self->mDestPos.z = lbl_805404C0;
     } else {
-        self->mDestPos.x = lbl_805404D8 + (self->getDestX() + destX);
-        self->mDestPos.y = lbl_805404D8 + (self->getDestY() + destY);
+        f32 x = self->getDestX();
+        f32 y = self->getDestY();
+
+        self->mDestPos.x = lbl_805404D8 + (x + destX);
+        self->mDestPos.y = lbl_805404D8 + (y + destY);
         self->mDestPos.z = lbl_805404C0;
     }
 

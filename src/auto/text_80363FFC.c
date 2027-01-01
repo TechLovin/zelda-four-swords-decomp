@@ -76,16 +76,6 @@ static inline f32 cosShort(s32 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
-static inline f32 fastReciprocal(f32 value) {
-    return __fres(value);
-}
-
-/* moves pos to the point of the circle around center at angle */
-static inline void setCirclePos(Vec3f* pos, const Vec3f* center, f32 radius, s32 angle) {
-    pos->x = radius * cosShort(angle) + center->x;
-    pos->y = radius * sinShort(angle) + center->y;
-}
-
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;

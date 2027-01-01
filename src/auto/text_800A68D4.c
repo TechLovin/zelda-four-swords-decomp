@@ -4767,6 +4767,25 @@ extern "C" void fn_800B5CFC(J2DTexMtx* self) {
     }
 }
 
+extern "C" void fn_800B5D64(J2DTexMtx* self, const J2DTextureSRTInfo* info, J2DVec center, f32 mtx[3][4]) {
+    f32 angle = 3.1415927f * info->mRotationDeg / 180.0f;
+
+    mtx[0][0] = info->mScaleX * cosf(angle);
+    mtx[0][1] = -info->mScaleX * sinf(angle);
+    mtx[0][2] = 0.0f;
+    mtx[0][3] = -info->mScaleX * cosf(angle) * center.x + info->mScaleX * sinf(angle) * center.y + center.x + info->mTranslationX;
+
+    mtx[1][0] = info->mScaleY * sinf(angle);
+    mtx[1][1] = info->mScaleY * cosf(angle);
+    mtx[1][2] = 0.0f;
+    mtx[1][3] = -info->mScaleY * sinf(angle) * center.x - info->mScaleY * cosf(angle) * center.y + center.y + info->mTranslationY;
+
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
+    mtx[2][2] = 1.0f;
+    mtx[2][3] = 0.0f;
+}
+
 /* J2DTexMtx::getTextureMtxMaya */
 extern "C" void fn_800B5EF4(J2DTexMtx* self, const J2DTextureSRTInfo* info, f32 mtx[3][4]) {
     f32 angle = 3.1415927f * info->mRotationDeg / 180.0f;

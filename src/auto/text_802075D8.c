@@ -130,6 +130,10 @@ static inline UnkTarget_802075D8* getActor(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
+static inline BOOL isLayerOfPlayer(s32 layer, s32 player) {
+    return layer == fn_8023DE58(player);
+}
+
 static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
     return layer == fn_8023DE58(player);
 }

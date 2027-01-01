@@ -69,7 +69,7 @@ void fn_800FD818(RingIndex* index, s8 delta);
 /* Layer of entry idx (0xFF: the current one). */
 s32 fn_800FE25C(RingIndex* index, u8 idx);
 /* Position of entry idx (0xFF: the current one). */
-Vec3f fn_800FE294(RingIndex* index, u8 idx);
+void fn_800FE294(Vec3f* dst, RingIndex* index, u8 idx);
 /* Entry of the layer nearest to pos. */
 u8 fn_800FE2E4(RingIndex* index, const Vec3f* pos, s32 layer);
 void fn_801C887C(UnkActor* self);

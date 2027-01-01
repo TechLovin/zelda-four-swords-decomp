@@ -6010,6 +6010,115 @@ extern "C" void fn_800D0CD4(s32 light, GXColor color) {
     GDWriteXFCmd(offset + 0x603, reg);
 }
 
+void fn_800D1704(s32 type, u32 src) {
+    u32 form = 0;
+    u32 proj = 0;
+    u32 row = 5;
+    u32 embossRow = 5;
+    u32 embossLit = 0;
+    u32 texGenType;
+
+    switch (src) {
+    case 0: /* GX_TG_POS */
+        row = 0;
+        form = 1;
+        break;
+    case 1: /* GX_TG_NRM */
+        row = 1;
+        form = 1;
+        break;
+    case 2: /* GX_TG_BINRM */
+        row = 3;
+        form = 1;
+        break;
+    case 3: /* GX_TG_TANGENT */
+        row = 4;
+        form = 1;
+        break;
+    case 19: /* GX_TG_COLOR0 */
+        row = 2;
+        break;
+    case 20: /* GX_TG_COLOR1 */
+        row = 2;
+        break;
+    case 4: /* GX_TG_TEX0 */
+        row = 5;
+        break;
+    case 5:
+        row = 6;
+        break;
+    case 6:
+        row = 7;
+        break;
+    case 7:
+        row = 8;
+        break;
+    case 8:
+        row = 9;
+        break;
+    case 9:
+        row = 10;
+        break;
+    case 10:
+        row = 11;
+        break;
+    case 11:
+        row = 12;
+        break;
+    case 12: /* GX_TG_TEXCOORD0 */
+        embossRow = 0;
+        break;
+    case 13:
+        embossRow = 1;
+        break;
+    case 14:
+        embossRow = 2;
+        break;
+    case 15:
+        embossRow = 3;
+        break;
+    case 16:
+        embossRow = 4;
+        break;
+    case 17:
+        embossRow = 5;
+        break;
+    case 18:
+        embossRow = 6;
+        break;
+    }
+
+    switch (type) {
+    case 1: /* GX_TG_MTX2x4 */
+        texGenType = 0;
+        break;
+    case 0: /* GX_TG_MTX3x4 */
+        texGenType = 0;
+        proj = 1;
+        break;
+    case 2: /* GX_TG_BUMP0 to GX_TG_BUMP7 */
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        texGenType = 1;
+        embossLit = type - 2;
+        break;
+    case 10: /* GX_TG_SRTG */
+        if (src == 19) {
+            texGenType = 2;
+        } else {
+            texGenType = 3;
+        }
+        break;
+    }
+
+    GDWrite_u32((proj << 1) | (form << 2) | (texGenType << 4) | (row << 7) | (embossRow << 12) | (embossLit << 15));
+}
+
 extern "C" void fn_800D1AD0(u32 texMap, u32 wrapS, u32 wrapT, u32 minFilter, s32 magFilter, f32 minLOD, f32 maxLOD,
                             f32 lodBias, u8 biasClamp, u8 doEdgeLOD, u32 maxAnisotropy) {
     GDWriteBPCmd(wrapS | wrapT << 2 | (u8)(magFilter == 1) << 4 | lbl_80539DF4[minFilter] << 5 | (u8)!doEdgeLOD << 8
@@ -7675,6 +7784,26 @@ extern "C" void fn_800DC290(J3DTexGenBlockBasic* self, J3DTexGenBlock* block) {
     }
     fn_800E49BC(&self->mNBTScale, block->getNBTScale());
 }
+
+#pragma cplusplus on
+extern "C" void fn_800DC3BC(J3DTevBlockPatched* self, J3DTevBlock* block) {
+    self->mTevStageNum = block->getTevStageNum();
+    for (u32 i = 0; i < 8; i++) {
+        self->mTexNo[i] = block->getTexNo(i);
+    }
+    for (u32 i = 0; i < 4; i++) {
+        self->mTevColor[i] = *block->getTevColor(i);
+    }
+    for (u32 i = 0; i < 4; i++) {
+        self->mTevKColor[i] = *block->getTevKColor(i);
+    }
+    for (u32 i = 0; i < 8; i++) {
+        J3DTevStage_copy(&self->mTevStage[i], block->getTevStage(i));
+        self->mIndTevStage[i] = *block->getIndTevStage(i);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

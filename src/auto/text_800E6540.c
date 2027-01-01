@@ -297,7 +297,7 @@ typedef struct JPAExTexShapeData {
 } JPAExTexShapeData;
 
 typedef struct JPAExTexShape {
-    /* 0x00 */ const JPAExTexShapeData* mData;
+    /* 0x00 */ JPAExTexShapeData* mData;
 } JPAExTexShape;
 
 static inline u32 JPAExTexShape_getIndTexIdx(const JPAExTexShape* self) {

@@ -8632,9 +8632,6 @@ u32 fn_8004E724(PADStatus* status) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma use_lmw_stmw reset
-#pragma dont_inline reset
-
 void fn_8004EA24(s32 chan, u32 command) {
     BOOL enabled;
     u32 chanBit;

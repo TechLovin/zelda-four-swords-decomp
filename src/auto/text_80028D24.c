@@ -341,26 +341,11 @@ void* fn_80085674(void* self, s16 shouldDelete); // JKRThread's destructor
 
 #pragma cplusplus on
 /* JASTaskThread::allocCallStack, with a copy of the message in the command */
-static inline JASThreadCallStack* JASTaskThread_allocCallStack(void* callback, const void* msg, u32 size) {
+static inline JASThreadCallStack* JASThread_allocCallStack(JASThreadCallback callback, const void* msg, u32 size) {
     JASThreadCallStack* command;
     u32 commandSize = size + 8;
 
     command = (JASThreadCallStack*)fn_80028C14()->alloc(commandSize);
-    if (command == 0) {
-        return 0;
-    }
-    command->mHasBuffer = true;
-    fn_80027844(msg, command->mBuffer, size);
-    command->mCallback = (void (*)(void*))callback;
-    return command;
-}
-#pragma cplusplus reset
-
-#pragma cplusplus on
-/* JASTaskThread::allocCallStack, with a copy of the message */
-static inline JASThreadCallStack* JASThread_allocCallStack(void (*callback)(void*), const void* msg, u32 size) {
-    JASThreadCallStack* command = (JASThreadCallStack*)fn_80028C14()->alloc(size + 8);
-
     if (command == 0) {
         return 0;
     }

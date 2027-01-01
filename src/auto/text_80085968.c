@@ -2871,7 +2871,7 @@ void fn_8008C494(const char* path) {
     fn_80086F58(&lbl_8052E894, &mapFile->mLink);
 }
 #pragma dont_inline reset
-BOOL fn_8008C528(const char* mapPath, u32 address, s32 sectionId, u32* outAddr, u32* outSize, char* outLine,
+u8 fn_8008C528(const char* mapPath, u32 address, s32 sectionId, u32* outAddr, u32* outSize, char* outLine,
                  u32 lineLength, u8 print, u8 beginWithNewline) {
     if (mapPath != NULL) {
         char buffer[80];

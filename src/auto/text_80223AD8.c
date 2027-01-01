@@ -64,13 +64,6 @@ static inline void Vec3f_setSum(Vec3f* self, const Vec3f& a, const Vec3f& b) {
     self->copy(sum);
 }
 
-static inline Vec3f operator+(const Vec3f& a, const Vec3f& b) {
-    Vec3f result(a);
-
-    result.add(b);
-    return result;
-}
-
 struct AnimPlayer {
     /* 0x00 */ u8 unk_0x0[0x38];
 }; // size 0x38

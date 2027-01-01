@@ -162,14 +162,15 @@ static inline void Vec2f_normalize(Vec2f* self) {
     f32 length = Vec2f_squared(self);
 
     if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
-        Vec2f_scale(self, invSqrt(length));
+        length = invSqrt(length);
+        Vec2f_scale(self, length);
     }
 }
 
 u8 fn_801CECF4(UnkActor* self, s32 actorId, f32 speed, f32 range) {
     s32 player = getClosestPlayer(self, &self->mPos, range);
-    u8 result;
     s32 id;
+    u8 result;
 
     if (player < 0) {
         return FALSE;
@@ -184,11 +185,9 @@ u8 fn_801CECF4(UnkActor* self, s32 actorId, f32 speed, f32 range) {
             const Vec3f* target = &self->mPlayerPos[player];
             Vec2f velocity;
 
-            velocity.y = target->y - self->mPos.y;
-            velocity.x = target->x - self->mPos.x;
+            Vec2f_set(&velocity, target->x - self->mPos.x, target->y - self->mPos.y);
             if (Vec2f_squared(&velocity) <= lbl_8053EFE0 * lbl_80539D44[0]) {
-                velocity.x = lbl_8053EFC4;
-                velocity.y = speed;
+                Vec2f_set(&velocity, lbl_8053EFC4, speed);
             } else {
                 Vec2f_normalize(&velocity);
                 Vec2f_scale(&velocity, speed);

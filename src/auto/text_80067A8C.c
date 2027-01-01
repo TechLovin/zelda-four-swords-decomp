@@ -2557,6 +2557,10 @@ f64 fn_8006F8B0(f64 x, f64 y, s32 iy) {
     }
 }
 
+static inline f64 fabs(f64 x) {
+    return __fabs(x);
+}
+
 static const f64 atanhi[] = {
     4.63647609000806093515e-01, /* atan(0.5)hi */
     7.85398163397448278999e-01, /* atan(1.0)hi */
@@ -3777,6 +3781,29 @@ void EXIIntrruptHandler(s16 interrupt, OSContext* context) {
     callback = Ecb_804B97D8[chan].exiCallback;
     if (callback) {
         OSContext exceptionContext;
+
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        callback(chan, context);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
+    }
+}
+
+void TCIntrruptHandler(s16 interrupt, OSContext* context) {
+    OSContext exceptionContext;
+    s32 chan;
+    EXIControl* exi;
+    EXICallback callback;
+
+    chan = (interrupt - 10) / 3;
+    exi = &Ecb_804B97D8[chan];
+    __OSMaskInterrupts(0x80000000u >> interrupt);
+    EXIClearInterrupts(chan, FALSE, TRUE, FALSE);
+    callback = exi->tcCallback;
+    if (callback) {
+        exi->tcCallback = NULL;
+        CompleteTransfer(chan);
 
         OSClearContext(&exceptionContext);
         OSSetCurrentContext(&exceptionContext);

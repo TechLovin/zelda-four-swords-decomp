@@ -64,29 +64,30 @@ static inline void Vec2f_set(Vec2f* vec, f32 x, f32 y) {
 }
 
 void fn_801C9234(UnkActor* self, Vec2f* out) {
-    Vec2f right;
-    Vec2f left;
-    Vec2f offset;
+    f32 rightX;
+    f32 rightY;
+    f32 leftX;
+    f32 leftY;
+    f32 x = self->unk_0x264.x;
+    f32 y = self->unk_0x264.y;
+    s16 angle = atan2Angle(self->mVelocity.x, self->mVelocity.y);
     f32 leftDistance;
     f32 rightDistance;
-    s16 angle;
+    Vec2f offset;
 
-    left.x = self->unk_0x264.x;
-    left.y = self->unk_0x264.y;
-    right.x = left.x;
-    right.y = left.y;
-    angle = atan2Angle(self->mVelocity.x, self->mVelocity.y);
-    Vec2f_rotate(&left, 0x4000);
-    Vec2f_rotate(&right, 0xC000);
+    rightX = x * cosShort(0xC000) - y * sinShort(0xC000);
+    rightY = x * sinShort(0xC000) + y * cosShort(0xC000);
+    leftX = x * cosShort(0x4000) - y * sinShort(0x4000);
+    leftY = x * sinShort(0x4000) + y * cosShort(0x4000);
 
-    leftDistance = fabsf((s16)(angle - atan2Angle(left.x, left.y)));
-    rightDistance = fabsf((s16)(angle - atan2Angle(right.x, right.y)));
-    if (lbl_8053EEE0 * rightDistance < lbl_8053EEE0 * leftDistance) {
-        offset.x = right.x;
-        offset.y = right.y;
+    leftDistance = fabsf((s16)(angle - atan2Angle(leftX, leftY)));
+    rightDistance = fabsf((s16)(angle - atan2Angle(rightX, rightY)));
+    if (rightDistance * (1.0f / 32768.0f) < leftDistance * (1.0f / 32768.0f)) {
+        offset.x = rightX;
+        offset.y = rightY;
     } else {
-        offset.x = left.x;
-        offset.y = left.y;
+        offset.x = leftX;
+        offset.y = leftY;
     }
     fn_801C9420(self, &offset);
     Vec2f_set(out, self->mPos.x + offset.x, self->mPos.y + offset.y);

@@ -150,16 +150,10 @@ static inline void RingIndex_setIndex(RingIndex* self, u8 index) {
     }
 }
 
-/* Entry of the route nearest to the actor; the current entry stays the same. */
-static inline u8 UnkActor_findNearestEntry(UnkActor* self) {
-    u8 current = RingIndex_getIndex(fn_80214244(&self->mRoute));
-    u8 nearest;
-    Vec3f pos;
+static inline s32 UnkRoute_findNearest(UnkRoute* self, const Vec3f* pos, const s32* layer) {
+    RingIndex* index = fn_80214244(self);
 
-    Vec3f_copy(&pos, &self->mPos);
-    nearest = fn_800FE2E4(fn_80214244(&self->mRoute), &pos, self->mLayer);
-    RingIndex_setIndex(fn_80214244(&self->mRoute), current);
-    return nearest;
+    return fn_800FE2E4(index, pos, *layer);
 }
 
 /* Whether the actor is at an entry of its route from which it should follow it. */
@@ -187,4 +181,50 @@ static inline u8 UnkActor_checkRoute(UnkActor* self) {
         }
     }
     return result;
+}
+
+void fn_801C5B08(UnkActor* self, u8 start) {
+    s32 target;
+
+    if (fn_801C5340(self)) {
+        self->mFlags |= 0x2000000;
+        fn_801C3B7C(self, 0x1E);
+        return;
+    }
+
+    target = fn_801D05F8(self, &self->mPos, self->unk_0x5AC);
+    if (target < 0) {
+        if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EE6C) {
+            fn_801C3B7C(self, 0xF);
+        } else {
+            fn_801C3B7C(self, 0x11);
+        }
+        return;
+    }
+
+    self->mTarget = target;
+    fn_801C6260(self);
+    if (self->mState == 0x1B) {
+        if (self->unk_0x59A == 0 && self->mTimer >= 240 && fn_801D0DD4(self) && !(self->unk_0x524 & 0x40)) {
+            if (isSideView(self->mLayer) && !fn_801CC9F8(&self->mPos, self->mLayer)) {
+                if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EE70) {
+                    self->mAngle = 0x4000;
+                } else {
+                    self->mAngle = -0x4000;
+                }
+            } else {
+                self->mAngle = fn_801D0280(self, target);
+                self->mAngle += getRandomAround(0x2000);
+            }
+            fn_801C3B7C(self, 0x1C);
+            self->unk_0x59A = 180;
+        } else if (UnkActor_checkRoute(self)) {
+            self->mFlags |= 0x200000;
+            fn_801C3B7C(self, 0x11);
+            self->mFlags &= ~0x200000;
+            self->unk_0x598 = 120;
+        } else {
+            fn_801C5EBC(self, target, start);
+        }
+    }
 }

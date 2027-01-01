@@ -84,10 +84,8 @@ static inline void setFlag(u8 flag, u8 set) {
 }
 
 void fn_8038D570(void) {
-    s32 i;
-
     lbl_8053AD78->unk_0xE7 = 0;
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         if (isPlayerBitSet(i) == 1) {
             lbl_8053AD78->unk_0x114[i]->mPlayer = i;
             fn_80390EBC(lbl_8053AD78->unk_0x114[i]);
@@ -96,32 +94,34 @@ void fn_8038D570(void) {
 
     if (lbl_8053AD78->unk_0xE4) {
         if (lbl_8053AD78->unk_0x7C == 0) {
-            for (i = 0; i < 4; i++) {
-                if ((lbl_8053AD78->unk_0xE5 & (1 << i)) && fn_80309D6C(lbl_8053AD30, fn_8030AAF4(i), 0x100) != 0) {
-                    lbl_8053AD78->setTextVisible(false);
+            for (s32 i = 0; i < 4; i++) {
+                if (lbl_8053AD78->isTextPlayer(i)) {
+                    if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(i), 0x100) != 0) {
+                        lbl_8053AD78->unk_0xE4 = 0;
+                    }
                 }
             }
         } else {
             lbl_8053AD78->unk_0x7C--;
             lbl_8053AD78->unk_0x70 -= lbl_8053AD78->unk_0x78;
             if (lbl_8053AD78->unk_0x7C == 0) {
-                lbl_8053AD78->setTextVisible(false);
+                lbl_8053AD78->unk_0xE4 = 0;
             }
-            for (i = 0; i < 4; i++) {
-                if ((lbl_8053AD78->unk_0xE5 & (1 << i)) && fn_80309D6C(lbl_8053AD30, fn_8030AAF4(i), 0x100) != 0) {
-                    lbl_8053AD78->setTextVisible(false);
+            for (s32 i = 0; i < 4; i++) {
+                if (lbl_8053AD78->isTextPlayer(i)) {
+                    if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(i), 0x100) != 0) {
+                        lbl_8053AD78->unk_0xE4 = 0;
+                    }
                 }
             }
         }
     }
 
     if (lbl_8053AD78->unk_0xE9) {
-        UnkStruct_8053AD78* self;
-
         if (lbl_8053AD78->unk_0xE9 == 1 && lbl_8053AD78->unk_0x44 < 100 * 3600) {
             lbl_8053AD78->unk_0x44++;
         }
-        self = lbl_8053AD78;
+        UnkStruct_8053AD78* self = lbl_8053AD78;
         if (getMinutes(self) * 60 + getSeconds(self) > self->unk_0x48) {
             if (self->unk_0xEB) {
                 if (!fn_802D800C(fn_802D6A9C(), self->unk_0xEA)) {
@@ -134,7 +134,7 @@ void fn_8038D570(void) {
     }
 
     if (lbl_8053AD78->unk_0xED) {
-        for (i = 0; i < fn_80138A30(lbl_8053AAF8); i++) {
+        for (s32 i = 0; i < fn_80138A30(lbl_8053AAF8); i++) {
             lbl_8053ACD8[i] = 1;
         }
     }

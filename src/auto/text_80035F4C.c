@@ -777,6 +777,27 @@ void fn_80037804(JASTrack* track) {
     }
 }
 
+#pragma use_lmw_stmw on
+void fn_800378A0(JASTrack* track, u8 param_1, f32 param_2) {
+    s32 i;
+
+    if (!param_1) {
+        param_1 = track->mTempoChanged;
+    }
+    track->mTempoChanged = FALSE;
+    if (param_1) {
+        fn_80037664(track, param_2);
+    }
+    param_2 *= track->unk_0x218;
+    for (i = 0; i < 16; i++) {
+        JASTrack* child = track->mChildren[i];
+        if (child != NULL && child->unk_0x240 == 1) {
+            fn_800378A0(child, param_1, param_2);
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 u32 fn_80037BC8(JASTrack* track, f32 time) {
     f32 count;
 

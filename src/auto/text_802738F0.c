@@ -79,16 +79,16 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     x2 = a->x2;
     y2 = a->y2;
 
-    if (x1 <= b->x1) {
+    if (a->x1 <= b->x1) {
         x1 = b->x1;
     }
-    if (y1 <= b->y1) {
+    if (a->y1 <= b->y1) {
         y1 = b->y1;
     }
-    if (x2 >= b->x2) {
+    if (a->x2 >= b->x2) {
         x2 = b->x2;
     }
-    if (y2 >= b->y2) {
+    if (a->y2 >= b->y2) {
         y2 = b->y2;
     }
     result = FALSE;
@@ -96,4 +96,48 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
         result = TRUE;
     }
     return result;
+}
+
+u8 fn_802738F0(UnkPlayer* player, const UnkRect* area, UnkVec2f* pos, u8 checkOuter, u8 useAverage) {
+    UnkRect inner;
+    UnkRect outer;
+    s32 innerLayer;
+    s32 outerLayer;
+
+    if (!fn_802413F0(player)) {
+        return FALSE;
+    }
+    if (fn_80249068(player)) {
+        return FALSE;
+    }
+    if (fn_802413E8(player)) {
+        return FALSE;
+    }
+
+    if (player->unk_0x458 == 1) {
+        UnkRect_copy(&inner, &player->unk_0x4A0);
+        innerLayer = player->mLayer;
+        UnkRect_toScreen(&inner, UnkScene_getRect(fn_802D6A9C(), innerLayer));
+
+        UnkRect_copy(&outer, &player->unk_0x4B0);
+        outerLayer = player->mLayer;
+        UnkRect_toScreen(&outer, UnkScene_getRect(fn_802D6A9C(), outerLayer));
+
+        if (UnkRect_intersects(&inner, area)) {
+            pos->x = (inner.x1 + inner.x2 + outer.x1 + outer.x2) * lbl_805402B8;
+            pos->y = (inner.y1 + inner.y2 + outer.y1 + outer.y2) * lbl_805402B8;
+            return TRUE;
+        }
+        if (checkOuter && UnkRect_intersects(&outer, area)) {
+            if (useAverage) {
+                pos->x = (inner.x1 + inner.x2 + outer.x1 + outer.x2) * lbl_805402B8;
+                pos->y = (inner.y1 + inner.y2 + outer.y1 + outer.y2) * lbl_805402B8;
+                return TRUE;
+            }
+            pos->x = lbl_8054029C * (outer.x1 - outer.x2) + outer.x2;
+            pos->y = lbl_8054029C * (outer.y1 - outer.y2) + outer.y2;
+            return TRUE;
+        }
+    }
+    return FALSE;
 }

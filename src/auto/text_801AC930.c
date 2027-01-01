@@ -128,3 +128,31 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_801AC930(UnkActor_801AC930* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    s32 type;
+    f32 direction;
+    void* texture;
+
+    UnkDrawParams_init(&params);
+    direction = 1.0f;
+    type = self->unk_0x258;
+    if (self->mFlags & 2) {
+        return;
+    }
+    if (type == 0 || type == 1 || type == 2 || type == 12 || type == 13 || type == 14 || type == 24 || type == 25 || type == 32) {
+        direction = -1.0f;
+    }
+    Mtx_setScale(mtx, self->mScaleX * direction, self->mScaleY, self->mScaleY);
+    Mtx_clearTranslation(mtx);
+    params.mMtx = &mtx;
+    if (self->unk_0x294 == 1) {
+        type += 36;
+        texture = fn_804032E8('TIMG', lbl_804A3208[type]);
+    } else {
+        texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804A3208[type]);
+    }
+    fn_801EFD34(self, texture, &params, 7, 0.0f, -2.0f, 0.0f);
+}

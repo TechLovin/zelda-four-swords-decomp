@@ -35,8 +35,7 @@ typedef struct UnkStruct_8018D9D4 {
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0x88];
     /* 0x090 */ u32 mParams;
-    u32 mSwitch0, mSwitch1, mSwitch2, mSwitch3;
-    /* 0x094 */ u8 unk_0x094[0x18C];
+    /* 0x094 */ u8 unk_0x094[0x19C];
     /* 0x230 */ s32 unk_0x230;
     /* 0x234 */ s32 unk_0x234;
     /* 0x238 */ u8 unk_0x238[0xC];

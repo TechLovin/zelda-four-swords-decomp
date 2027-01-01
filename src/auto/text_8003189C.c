@@ -138,6 +138,20 @@ struct JASAramStreamHeader {
     /* 0x29 */ u8 unk_0x29[0x17];
 }; // size 0x40
 
+/* Header of each block of a stream file */
+struct JASAramStreamBlockHeader {
+    /* 0x00 */ u32 mTag;
+    /* 0x04 */ u32 mSize; /* of one channel's samples */
+    struct {
+        /* 0x0 */ s16 mLast;
+        /* 0x2 */ s16 mPenult;
+    } /* 0x08 */ mAdpcmContinuation[6];
+}; // size 0x20
+
+/* JKRAram::mainToAram */
+extern "C" struct JKRAramBlock* fn_80079358(u8* buffer, u32 address, u32 size, s32 expandSwitch, u32 expandSize,
+                                            struct JKRHeap* heap, int id, u32* outSize);
+
 /* DVDReadPrio */
 extern "C" s32 fn_80048874(struct DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 prio);
 

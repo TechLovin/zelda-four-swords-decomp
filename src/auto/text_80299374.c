@@ -179,6 +179,8 @@ static inline void setFlag(s32 flag, u8 set) {
 #pragma cplusplus on
 extern "C" void fn_80299374(UnkActor* self) {
     if (self->mRemaining.y > 0.0f) {
+        s32 i;
+
         self->unk_0x248++;
 
         s32 layer = self->getParamsLayer();
@@ -198,17 +200,17 @@ extern "C" void fn_80299374(UnkActor* self) {
         edge.y += self->unk_0x060.bottom;
         edge.y -= 2.0f;
         edge.z = 0.0f;
-        for (s32 i = 0; i < 6; i++) {
+        for (i = 0; i < 6; i++) {
             fn_802A20F0(lbl_8053AC98, &edge, -1, self->mLayer, 0, 1);
             fn_802A1050(lbl_8053AC98, &edge);
             edge.x += 16.0f;
         }
 
-        UnkActor_scrollTowards(self, self->mPos, 2);
+        UnkActor_scrollTowards(self, 2);
 
         if (self->mRemaining.isZero()) {
             Vec3f offset(0.0f, 16.0f, 0.0f);
-            for (s32 i = 0; i < self->mRiderCount; i++) {
+            for (i = 0; i < self->mRiderCount; i++) {
                 UnkActor* rider = (UnkActor*)fn_801F666C(fn_801F856C(), self->mRiderIds[i]);
                 if (rider != NULL) {
                     rider->mPos = rider->mPos + offset;
@@ -221,16 +223,28 @@ extern "C" void fn_80299374(UnkActor* self) {
             self->mVelocity.setAll(0.0f);
             self->mRemaining.setAll(0.0f);
             if (self->unk_0x2CC == 1) {
-                setFlag((self->mParams >> 22) & 0x1F, FALSE);
+                s32 flag = (self->mParams >> 22) & 0x1F;
+                if (flag > 0) {
+                    fn_802D8050(fn_802D6A9C(), flag, FALSE, 0xFF);
+                }
             } else {
-                setFlag(self->mParams >> 27, FALSE);
+                s32 flag = self->mParams >> 27;
+                if (flag > 0) {
+                    fn_802D8050(fn_802D6A9C(), flag, FALSE, 0xFF);
+                }
             }
             self->unk_0x2CC = 0;
             self->unk_0x2C0 = 1;
         } else if (self->unk_0x2CC == 1) {
-            setFlag((self->mParams >> 22) & 0x1F, TRUE);
+            s32 flag = (self->mParams >> 22) & 0x1F;
+            if (flag > 0) {
+                fn_802D8050(fn_802D6A9C(), flag, TRUE, 0xFF);
+            }
         } else {
-            setFlag(self->mParams >> 27, TRUE);
+            s32 flag = self->mParams >> 27;
+            if (flag > 0) {
+                fn_802D8050(fn_802D6A9C(), flag, TRUE, 0xFF);
+            }
         }
     }
 }

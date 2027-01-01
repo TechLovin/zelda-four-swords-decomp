@@ -9130,6 +9130,16 @@ void fn_800DA35C(void) {
     GDWriteBPCmd(0x43000040); /* Z compare before texturing */
 }
 
+void fn_800DA624(void) {
+    GDOverflowCheck(30);
+    GDWriteBPCmd(0xF31EFF80); /* alpha compare: >= 0x80 and <= 0xFF */
+    GDWriteBPCmd(0xFE00FFE3);
+    GDWriteBPCmd(0x41003100); /* blend mode: none, one, zero, copy */
+    GDWriteBPCmd(0x40000017); /* Z mode: enabled, less or equal, update */
+    GDWriteBPCmd(0xFE000040);
+    GDWriteBPCmd(0x43000000); /* Z compare after texturing */
+}
+
 void fn_800DB844(J3DPEBlockFull* self) {
     u8* start;
 

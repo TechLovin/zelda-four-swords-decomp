@@ -65,6 +65,10 @@ static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 
+static inline UnkActor* getActor(s32 id) {
+    return (UnkActor*)fn_801F666C(fn_801F856C(), id);
+}
+
 static inline u8 isState3Or5Or6Or8(UnkActor* self) {
     u8 result = FALSE;
 
@@ -75,6 +79,75 @@ static inline u8 isState3Or5Or6Or8(UnkActor* self) {
         case 8:
             result = TRUE;
             break;
+    }
+    return result;
+}
+
+u8 fn_8020E030(UnkActor* self) {
+    Vec3f delta;
+    Vec3f offset;
+    UnkRect rect;
+    Vec3f effectPos;
+    Vec2f hitPos;
+    s32 id;
+    s32 index;
+    u8 isHit;
+    u8 isPlayerHit;
+    u8 result;
+
+    if (self->unk_0x070.right - self->unk_0x070.left <= lbl_8053FA2C ||
+        self->unk_0x070.bottom - self->unk_0x070.top <= lbl_8053FA2C) {
+        return FALSE;
+    }
+    Vec3f_set(&offset, lbl_8053FA2C, lbl_8053FA2C, lbl_8053FA2C);
+    id = -1;
+    isHit = FALSE;
+    isPlayerHit = FALSE;
+    fn_801F317C(self, &rect);
+    index = fn_8023AE34(&rect, self->mLayer, &hitPos);
+    if (index >= 0) {
+        isHit = fn_801CC820(index, &offset);
+    } else {
+        index = fn_8023AA18(&rect, self->mLayer, &hitPos);
+        if (index >= 0) {
+            isPlayerHit = TRUE;
+        } else {
+            index = fn_8023AC74(&rect, self->mLayer, &hitPos);
+            if (index >= 0) {
+                fn_801CC538(index, &hitPos, &delta, &id);
+            } else {
+                index = fn_8023AD54(&rect, self->mLayer, &hitPos);
+                if (index >= 0) {
+                    fn_801CC640(index, &id, &offset);
+                }
+            }
+        }
+    }
+    result = FALSE;
+    if (index >= 0) {
+        if (isHit) {
+            result = TRUE;
+        } else if (isPlayerHit) {
+            if (fn_801EAC20(&self->unk_0x1DC, index)) {
+                result = TRUE;
+            }
+        } else if (id >= 0) {
+            UnkActor* other = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+
+            if (other != NULL && fn_801EAC54(&self->unk_0x1DC, other->mId)) {
+                result = TRUE;
+            }
+        }
+        if (result) {
+            Vec3f_set(&effectPos, hitPos.x, hitPos.y, lbl_8053FA2C);
+            fn_801CB538(self->mLayer, &effectPos, 0, 0);
+        }
+        if (result) {
+            fn_801F0E34(self, 0x5007D, 0);
+            if (isState3Or5Or6Or8(self)) {
+                fn_8020ED5C(self, 4);
+            }
+        }
     }
     return result;
 }

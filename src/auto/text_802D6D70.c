@@ -197,6 +197,11 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
+typedef struct UnkStruct_8053AB10_20 {
+    /* 0x0000 */ u8 pad_0x0000[0x2368];
+    /* 0x2368 */ Vec3f unk_0x2368;
+} UnkStruct_8053AB10_20; /* the rest isn't known yet */
+
 extern UnkStruct_80529DEC lbl_80529DEC;
 extern const f32 lbl_80541160; /* -70.0f */
 extern const f32 lbl_80541164;

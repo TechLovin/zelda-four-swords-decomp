@@ -295,12 +295,17 @@ public:
         const u8* tagText = (const u8*)mCurrent;
         u32 size = tagText[1];
         const void* data = tagText + 5;
-        u32 tag = (tagText[2] << 16) | (tagText[3] << 8) | tagText[4];
+        u32 tag;
 
         mCurrent = (const char*)tagText + size;
+        tag = toTagCode(tagText[2], tagText[3], tagText[4]);
         if (!do_tag(tag, data, size - 5)) {
             do_tag_(tag, data, size - 5);
         }
+    }
+
+    static u32 toTagCode(u8 group, u8 codeHigh, u8 codeLow) {
+        return (group << 16) | (codeHigh << 8) | codeLow;
     }
 
     /* handles the next character or tag */
@@ -309,14 +314,18 @@ public:
 
         switch (character) {
             case 0:
-                return mOnEnd(this);
+                if (!mOnEnd(this)) {
+                    return false;
+                }
+                break;
             case 0x1A:
                 processTag();
                 break;
             default:
                 if (mReference->mContainer->mIsLeadByte(character)) {
                     mCurrent++;
-                    character = (character << 8) | *(const u8*)mCurrent;
+                    character <<= 8;
+                    character |= *(const u8*)mCurrent;
                 }
                 mCurrent++;
                 do_character(character);

@@ -520,6 +520,51 @@ void fn_8008D910(CButton* self) {
     self->mRepeatRate = 0;
 }
 
+void fn_8008D94C(CButton* self, const PADStatus* status, u32 stickButton) {
+    u32 button = stickButton | (status != NULL ? status->button : 0);
+
+    self->mRepeat = 0;
+    if (self->mRepeatDelay != 0 && self->mRepeatMask != 0) {
+        u32 repeatButton = button & self->mRepeatMask;
+
+        self->mRepeat = 0;
+        if (repeatButton == 0) {
+            self->mRepeatCount = 0;
+            self->mRepeatTimer = 0;
+        } else if (self->mRepeatCount == repeatButton) {
+            self->mRepeatTimer++;
+            if (self->mRepeatTimer == self->mRepeatDelay ||
+                (self->mRepeatTimer > self->mRepeatDelay &&
+                 (self->mRepeatTimer - self->mRepeatDelay) % self->mRepeatRate == 0)) {
+                self->mRepeat = repeatButton;
+            }
+        } else {
+            self->mRepeat = repeatButton & (self->mRepeatCount ^ 0xFFFFFFFFLL);
+            self->mRepeatCount = repeatButton;
+            self->mRepeatTimer = 0;
+        }
+    }
+
+    self->mTrigger = button & (button ^ self->mButton);
+    self->mRelease = self->mButton & (button ^ self->mButton);
+    self->mButton = button;
+    self->mRepeat |= (u32)((s32)self->mRepeatMask ^ -1LL) & self->mTrigger;
+
+    if (status != NULL) {
+        self->mAnalogA = status->analogA;
+        self->mAnalogB = status->analogB;
+        self->mTriggerLeft = status->triggerLeft;
+        self->mTriggerRight = status->triggerRight;
+    } else {
+        self->mAnalogA = 0;
+        self->mAnalogB = 0;
+        self->mTriggerLeft = 0;
+        self->mTriggerRight = 0;
+    }
+    self->mAnalogL = (s32)self->mTriggerLeft / 150.0f;
+    self->mAnalogR = (s32)self->mTriggerRight / 150.0f;
+}
+
 void fn_8008DADC(CStick* self) {
     self->mPosX = lbl_8053B8A0;
     self->mPosY = lbl_8053B8A0;

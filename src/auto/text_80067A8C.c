@@ -500,6 +500,8 @@ public:
     /* 0x04 */ const TReference* mReference;
     /* 0x08 */ TResource* mResourceCache;
     /* 0x0C */ const char* mCurrent;
+    TStack_& getStack() { return *(TStack_*)&mStackSize; }
+    const TStack_& getStack() const { return *(const TStack_*)&mStackSize; }
     /* 0x10 */ u32 mStackSize;
     /* 0x14 */ const char* mStack[4];
     /* 0x24 */ TProcessResult (*mOnEnd)(TProcessor* self);

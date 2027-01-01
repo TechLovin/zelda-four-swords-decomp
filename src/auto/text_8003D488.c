@@ -944,16 +944,15 @@ extern "C" JASBank* fn_8003E188(JAUSection* self, u32 bankNo, u32 waveBankNo) {
 }
 
 #pragma use_lmw_stmw on
-extern "C" bool fn_8003E2BC(JAUSection* self, u32 id, u32 count) {
+extern "C" BOOL fn_8003E2BC(JAUSection* self, u32 id, u32 count) {
     JAUBankTableLink* bankTable = 0;
     {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
         JASBank** banks = new JASBank*[count];
         if (banks != NULL) {
-            JAUBankTableLink* link = new JAUBankTableLink(id, banks, count);
-            bankTable = link;
-            if (link != NULL) {
-                self->mBuildingBankTable = link;
+            bankTable = new JAUBankTableLink(id, banks, count);
+            if (bankTable != NULL) {
+                self->mBuildingBankTable = bankTable;
             }
         }
     }

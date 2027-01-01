@@ -377,7 +377,7 @@ void fn_80026874(JAIStream* self, const JASSoundParams& params, JAISoundActivity
         self->mAramStream.setPitch(outParams->mPitch);
         if (self->mChildren[i] != 0) {
             self->mAramStream.setChannelVolume(i, self->mChildren[i]->mMove.mParams.mVolume * outParams->mVolume);
-            self->mAramStream.setChannelPan(i, self->mChildren[i]->mMove.mParams.mPan + outParams->mPan - lbl_8053B020);
+            self->mAramStream.setChannelPan(i, self->mChildren[i]->mMove.mParams.mPan + outParams->mPan - 0.5f);
             self->mAramStream.setChannelFxMix(i, self->mChildren[i]->mMove.mParams.mFxMix + outParams->mFxMix);
             self->mAramStream.setChannelDolby(i, self->mChildren[i]->mMove.mParams.mDolby + outParams->mDolby);
         } else {

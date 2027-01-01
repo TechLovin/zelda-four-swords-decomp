@@ -134,3 +134,50 @@ void fn_80402E08(UnkPane* self, f32 x, f32 y);
 void* fn_804031C4(u32 type, const char* name); /* gets a resource from the archive */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803F267C(UnkStruct_803F267C* self) {
+    const UnkRodata_80478A60* rodata = &lbl_80478A60;
+    char* handText = fn_8009F0D0(self->mScreen->search('Than01'));
+    char* startText = fn_8009F0D0(self->mScreen->search('Tsta01'));
+    char* ruleText = fn_8009F0D0(self->mScreen->search('Trule01'));
+
+    fn_803832BC(startText, 0x11B, 0, 0, 0);
+    fn_803832BC(handText, 0xAC, 0, 0, 0);
+    fn_803832BC(ruleText, 0xF7, 0, 0, 0);
+
+    if (self->unk_0x1AC == 0) {
+        const ResTIMG* timg = (const ResTIMG*)fn_804031C4('TIMG', rodata->unk_0xF30[0]);
+        ((J2DPicture*)self->mScreen->search('Pnop02'))->changeTexture(timg, 0);
+        ((J2DPicture*)self->mScreen->search('Pnop01'))->changeTexture(timg, 0);
+    } else if (self->unk_0x1AC == 1) {
+        const ResTIMG* timg = (const ResTIMG*)fn_804031C4('TIMG', rodata->unk_0xF30[1]);
+        ((J2DPicture*)self->mScreen->search('Pnop02'))->changeTexture(timg, 0);
+        ((J2DPicture*)self->mScreen->search('Pnop01'))->changeTexture(timg, 0);
+    } else {
+        const ResTIMG* timg = (const ResTIMG*)fn_804031C4('TIMG', rodata->unk_0xF30[2]);
+        ((J2DPicture*)self->mScreen->search('Pnop02'))->changeTexture(timg, 0);
+        ((J2DPicture*)self->mScreen->search('Pnop01'))->changeTexture(timg, 0);
+    }
+
+    self->unk_0x164 = lbl_80543754;
+    self->unk_0x168 = lbl_80543754;
+    self->unk_0x184[0] = lbl_8054375C;
+    self->unk_0x184[1] = lbl_8054375C;
+    self->unk_0x184[2] = lbl_8054375C;
+    self->unk_0x198 = lbl_80543760;
+
+    self->mScreen->search('Pmbabb07')->move(self->unk_0x15C, self->unk_0x160 + self->unk_0x164);
+    fn_80402E08(self->unk_0x074, lbl_8054372C, self->unk_0x168);
+    self->mScreen->search('Pstab04')->move(self->unk_0x16C[0] + self->unk_0x184[0], self->unk_0x178[0]);
+    self->mScreen->search('Phanb04')->move(self->unk_0x16C[1] + self->unk_0x184[1], self->unk_0x178[1]);
+    self->mScreen->search('Prub04')->move(self->unk_0x16C[2] + self->unk_0x184[2], self->unk_0x178[2]);
+    self->mScreen->search('Plibkk03')->move(self->unk_0x190 + self->unk_0x198, self->unk_0x194);
+
+    self->unk_0x1D0 = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x210 = 0;
+    self->mPrevState = self->mState;
+    self->mState = 7;
+}
+#pragma cplusplus reset

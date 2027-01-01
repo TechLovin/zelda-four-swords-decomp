@@ -127,7 +127,7 @@ static inline void chasePlayer(UnkActor* self) {
                         }
                     }
                 } else if (dy <= lbl_8053EB04) {
-                    f32 distance = fn_801D0DA0(self, i, &self->mPos);
+                    distance = fn_801D0DA0(self, i, &self->mPos);
 
                     if (lbl_8053EB08 < distance && distance < lbl_8053EB0C && distance < minDistance) {
                         if (self->mPos.x < fn_8023E724(i)->x) {

@@ -471,6 +471,40 @@ s32 fn_8003CBC0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x50);
 }
 
+#pragma cplusplus on
+extern "C" void fn_8002DC74(JASSoundParams* self, const JASSoundParams* a, const JASSoundParams* b); /* JASSoundParams::combine */
+extern "C" void fn_8003CBC8(UnkAudience* self, const JASSoundParams* inParams, UnkStruct_8003CE04* audible, int channelIndex) {
+    JASSoundParams params;
+    AudibleChannel* channel = audible->unk_0x18[channelIndex];
+
+    if (channel != NULL) {
+        JASSoundParams_init(&params);
+        if (audible->mCalcVolume) {
+            params.mVolume = UnkAudienceParam_calcVolume(&self->mParam, channel->mDistance);
+        } else {
+            params.mVolume = 1.0f;
+        }
+        if (audible->mCalcDolby) {
+            params.mDolby = UnkAudienceParam_calcDolby(&self->mParam, channel->mRelPos.z);
+        } else {
+            params.mDolby = self->mParam.unk_0x1C;
+        }
+        if (audible->mCalcPan) {
+            if (self->mNumPlayers > 2) {
+                params.mPan = (channelIndex & 1) ? 1.0f : 0.0f;
+            } else {
+                params.mPan = UnkAudienceParam_calcPan(&self->mParam, channel);
+            }
+        } else {
+            params.mPan = 0.5f;
+        }
+        params.mPitch = 1.0f;
+        params.mFxMix = audible->mCalcFxMix ? UnkAudienceParam_calcFxMix(&self->mParam, channel->mDistance) : 0.0f;
+        fn_8002DC74(audible->getOuterParams(channelIndex), inParams, &params);
+    }
+}
+#pragma cplusplus reset
+
 void* fn_8003CE04(UnkStruct_8003CE04* self, s32 index) {
     if (self->unk_0x18[index] == NULL) {
         return NULL;

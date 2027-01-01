@@ -123,6 +123,17 @@ static inline void Box2f_setMoved(Box2f* box, const Box2f* src, f32 x, f32 y) {
     Box2f_move(box, x, y);
 }
 
+static inline void UnkActor_getBox(const UnkActor* self, Box2f* box) {
+    box->minX = self->mBox.minX;
+    box->minY = self->mBox.minY;
+    box->maxX = self->mBox.maxX;
+    box->maxY = self->mBox.maxY;
+    box->minX += self->mPos.x;
+    box->minY += self->mPos.y;
+    box->maxX += self->mPos.x;
+    box->maxY += self->mPos.y;
+}
+
 static inline f32 lengthSquared(f32 x, f32 y) {
     return x * x + y * y;
 }

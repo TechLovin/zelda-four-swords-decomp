@@ -128,6 +128,11 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
+static inline void UnkDrawParams_setPalette(UnkDrawParams* self, u8 type, s8 palette) {
+    self->unk_0x1C = type;
+    self->unk_0x1D = palette;
+}
+
 void fn_8033E698(UnkActor_8033E698* self) {
     if (self->mScale <= lbl_80542210) {
         return;
@@ -149,10 +154,10 @@ void fn_8033E698(UnkActor_8033E698* self) {
         Mtx_setRotationScale(mtx, lbl_80542210, rotationY, lbl_80542210, scale);
     }
 
+    params.unk_0x20 = 0;
     params.mMtx = &mtx;
-    params.unk_0x20 = false;
-    params.unk_0x21 = true;
     params.unk_0x1C = 0;
+    params.unk_0x21 = 1;
     params.unk_0x1D = -3;
     fn_801F06F0(self, lbl_80471E98, self->mKind + 0x172, lbl_8054221C, lbl_8054221C, &params, -1);
 }

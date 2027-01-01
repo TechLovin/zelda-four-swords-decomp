@@ -2267,6 +2267,17 @@ static inline void TRKCopyVector(u32 offset) {
 #define DSMEM_ARAM 0x40
 
 extern s32 fn_80063A7C(u32 data, u32 start, u32* length, BOOL read); // TRKTargetAccessARAM
+extern s32 fn_80061040(TRKBuffer* buffer);                           // TRKMessageSend
+
+// Name from its trace message
+static inline s32 TRKSendACK(TRKBuffer* buffer) {
+    s32 error;
+
+    MWTRACE(1, "SendACK : Calling MessageSend\n");
+    error = fn_80061040(buffer);
+    MWTRACE(1, "MessageSend err : %ld\n", error);
+    return error;
+}
 
 extern s32 fn_80064CFC(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessDefault
 extern s32 fn_800647F0(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* length, BOOL read); // TRKTargetAccessFP

@@ -1509,6 +1509,8 @@ u32 fwrite(const void* buffer, u32 size, u32 count, FILE* file) {
     return ret;
 }
 
+#pragma auto_inline reset
+
 s32 fn_8006ACE8(FILE* file); /* ftell */
 int fn_8006A718(FILE* file) {
     s32 position;
@@ -2769,6 +2771,49 @@ f64 fn_8006FEF0(f64 x, s32* eptr) {
     hx = (hx & 0x800fffff) | 0x3fe00000;
     *(s32*)&x = hx;
     return x;
+}
+
+f64 fn_8006FF7C(f64 x, s32 n) {
+    s32 k, hx, lx;
+
+    if (!isfinite(x) || x == lbl_8053B680) {
+        return x;
+    }
+    hx = *(s32*)&x;
+    lx = *(1 + (s32*)&x);
+    k = (hx & 0x7ff00000) >> 20;
+    if (k == 0) {
+        if ((lx | (hx & 0x7fffffff)) == 0) {
+            return x;
+        }
+        x *= lbl_8053B688;
+        hx = *(s32*)&x;
+        k = ((hx & 0x7ff00000) >> 20) - 54;
+        if (n < -50000) {
+            return lbl_8053B690 * x;
+        }
+    }
+    if (k == 0x7ff) {
+        return x + x;
+    }
+    k = k + n;
+    if (k > 0x7fe) {
+        return lbl_8053B698 * fn_8006FCAC(lbl_8053B698, x);
+    }
+    if (k > 0) {
+        *(s32*)&x = (hx & 0x800fffff) | (k << 20);
+        return x;
+    }
+    if (k <= -54) {
+        if (n > 50000) {
+            return lbl_8053B698 * fn_8006FCAC(lbl_8053B698, x);
+        } else {
+            return lbl_8053B690 * fn_8006FCAC(lbl_8053B690, x);
+        }
+    }
+    k += 54;
+    *(s32*)&x = (hx & 0x800fffff) | (k << 20);
+    return x * lbl_8053B6A0;
 }
 
 f64 fn_80070140(f64 x, f64* iptr) {

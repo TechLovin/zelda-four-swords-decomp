@@ -779,7 +779,10 @@ extern "C" void fn_8008262C(JKRExpHeap* self, CMemBlock* block) {
     }
 }
 
+#pragma cplusplus reset
+
 void fn_8008918C(const char* message); /* JUTWarningConsole */
+/* JKRExpHeap::check */
 u8 fn_80082734(JKRExpHeap* self) {
     CMemBlock* block;
     u32 totalSize;

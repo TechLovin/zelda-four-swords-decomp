@@ -2139,7 +2139,7 @@ void fn_8042CC50(u8* tileY, u8* tileU, u8* tileV) {
 void fn_8042CD64(void) {
     u32* ptr;
     u32 offset, i, j, k;
-    u32 code;
+    s32 code;
     s32 dcTab0, dcTab1, dcTab2, acTab0, acTab1, acTab2;
 
     ptr = (u32*)((u32)lbl_8053AE74->file & 0xFFFFFFFC);
@@ -2160,11 +2160,12 @@ void fn_8042CD64(void) {
                 lbl_8053AE74->huffmanTabs[i].quick[j] = 0xFF;
 
                 for (k = 0; k < 5; k++) {
-                    code = j >> (4 - k);
+                    code = (s32)(j >> (4 - k));
 
-                    if ((s32)code <= lbl_8053AE74->huffmanTabs[i].maxCode[k + 1]) {
+                    if (code <= lbl_8053AE74->huffmanTabs[i].maxCode[k + 1]) {
                         lbl_8053AE74->huffmanTabs[i].quick[j] =
-                            (lbl_8053AE74->huffmanTabs[i].valPtr[k + 1] + lbl_8053AE74->huffmanTabs[i].Vij)[code];
+                            *(u8*)(code + lbl_8053AE74->huffmanTabs[i].valPtr[k + 1] +
+                                   (s32)lbl_8053AE74->huffmanTabs[i].Vij);
                         lbl_8053AE74->huffmanTabs[i].increment[j] = (u8)(k + 1);
                         k = 99;
                     }

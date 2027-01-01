@@ -66,7 +66,8 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    return 0.5f * guess * (3.0f - x * (guess * guess));
+    x = 0.5f * guess * (3.0f - x * (guess * guess));
+    return x;
 }
 
 // Point of the curve at step / 16 of a segment. The curve's end points count twice.
@@ -168,12 +169,14 @@ void fn_801E9224(UnkActor* self) {
             self->unk_0x3B0 = segment;
         } else {
             if (!(distanceSq <= 32.0f * lbl_80539D44[0])) {
-                f32 scale = invSqrt(distanceSq);
-                dx *= scale;
-                dy *= scale;
+                distanceSq = invSqrt(distanceSq);
+                dx *= distanceSq;
+                dy *= distanceSq;
             }
-            self->mPos.x += dx * remaining;
-            self->mPos.y += dy * remaining;
+            dx *= remaining;
+            dy *= remaining;
+            self->mPos.x += dx;
+            self->mPos.y += dy;
             self->unk_0x3B4 += remaining * (1.0f / fastSqrt(curveX * curveX + curveY * curveY));
             return;
         }

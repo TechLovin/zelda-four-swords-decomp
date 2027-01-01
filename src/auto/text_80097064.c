@@ -530,6 +530,8 @@ struct TVec2 {
 
 /* JGeometry::TVec2<s16> */
 struct TVec2S16 {
+    TVec2S16() {}
+
     /* 0x00 */ s16 x;
     /* 0x02 */ s16 y;
 };

@@ -92,3 +92,71 @@ static inline s16 atan2Angle(f32 y, f32 x) {
 static inline f32 angleSize(s16 angle) {
     return lbl_8053EE78 * fabsf(angle);
 }
+
+void fn_801C5EBC(UnkActor* self, s32 idx, u8 start) {
+    s32 layer = self->mLayer;
+    u32 isSideView = UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+
+    if (start) {
+        self->unk_0x595 = 0;
+        if (isSideView && !fn_801CC9F8(&self->mPos, self->mLayer)) {
+            switch (self->unk_0x98) {
+                case 0:
+                    self->mAngle = -0x4000;
+                    break;
+                case 1:
+                    self->mAngle = 0x4000;
+                    break;
+                default:
+                    if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EE70) {
+                        self->mAngle = 0x4000;
+                    } else {
+                        self->mAngle = -0x4000;
+                    }
+                    break;
+            }
+        } else {
+            fn_801D11FC(self);
+        }
+    } else {
+        self->unk_0x595++;
+        if (self->unk_0x595 >= self->unk_0x596) {
+            const Vec3f* target;
+
+            self->unk_0x595 = 0;
+            self->unk_0x596 = fn_801CD664(21) + 20;
+            target = &self->unk_0x1AC[idx];
+            if (isSideView && !fn_801CC9F8(&self->mPos, self->mLayer)) {
+                if (angleSize(self->mAngle + 0x4000) < lbl_8053EE80 &&
+                    fn_801CFA70(self, (const Vec2f*)&self->mPos, (const Vec2f*)target, self->mLayer) == TRUE) {
+                    self->mAngle = -0x4000;
+                } else if (angleSize(self->mAngle - 0x4000) < lbl_8053EE80 &&
+                           fn_801CFA70(self, (const Vec2f*)&self->mPos, (const Vec2f*)target, self->mLayer) == TRUE) {
+                    self->mAngle = 0x4000;
+                } else if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EE7C) {
+                    if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EE70) {
+                        self->mAngle = 0x4000;
+                    } else {
+                        self->mAngle = -0x4000;
+                    }
+                } else if (self->mPos.x < target->x) {
+                    self->mAngle = -0x4000;
+                } else {
+                    self->mAngle = 0x4000;
+                }
+            } else {
+                s16 angle = self->mAngle;
+                f32 dy = self->mPos.y - target->y;
+                f32 dx = self->mPos.x - target->x;
+                s32 offset;
+
+                if (!(dx * dx + dy * dy <= lbl_8053EE90 * lbl_80539D44[0])) {
+                    angle = atan2Angle(dx, dy);
+                }
+                offset = fn_801CD664(0x4001) - 0x2000;
+                angle += offset;
+                fn_801CD930(&self->mAngle, angle, 0xAAA);
+            }
+        }
+    }
+}

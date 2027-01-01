@@ -6278,11 +6278,13 @@ JSUIosBase* fn_800BA08C(JSUIosBase* self, s16 shouldDelete) {
     return self;
 }
 
+#ifndef J3DANMKEYTABLEBASE_DEFINED
 typedef struct J3DAnmKeyTableBase {
     /* 0x0 */ u16 mMaxFrame;
     /* 0x2 */ u16 mOffset;
     /* 0x4 */ u16 mType;
 } J3DAnmKeyTableBase; /* size = 0x6 */
+#endif
 
 /* Cubic between two keys: (time, value, tangent) */
 static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 tangent0, f32 time1, f32 value1,

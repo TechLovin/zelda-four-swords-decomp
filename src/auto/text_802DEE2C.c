@@ -14,7 +14,7 @@ typedef struct UnkData {
     /* 0x01048 */ u8 unk_0x1048[0x6748 - 0x1048];
     /* 0x06748 */ s32 unk_0x6748[8];
     /* 0x06768 */ u8 unk_0x6768[0xFD68 - 0x6768];
-    /* 0x0FD68 */ s32 unk_0xFD68[10][10][8][4];
+    /* 0x0FD68 */ s32 unk_0xFD68[10][10][4][8];
     /* 0x12F68 */ s32 unk_0x12F68[32];
     /* 0x12FE8 */ s32 unk_0x12FE8[32];
 } UnkData;
@@ -32,43 +32,21 @@ typedef struct UnkStruct_8053AAF8 {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 void fn_802DEE2C(void) {
-    s32 i;
-    s32 j;
     s32 k;
     s32 l;
+    s32 n;
+    s32 x;
+    s32 y;
 
-    for (i = 0; i < 10; i++) {
-        for (j = 0; j < 10; j++) {
-            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x178[i][j] = 0;
-            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x3C8[i][j] = 0;
-            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x6E8[i][j] = 0;
-            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0xA08[i][j] = 0;
-            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0xD28[i][j] = 0;
-        }
+    for (n = 0; n < 8; n++) {
+        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x6748[n] = 0;
     }
 
-    for (i = 0, j = 0; i < 32; i++, j++) {
-        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x308[i] = 0;
-        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x328[i] = 0xFF;
-        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x12F68[j] = 0;
-        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x12FE8[j] = 0;
-    }
-
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 8; j++) {
-            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x348[i][j] = 0;
-        }
-    }
-
-    for (i = 0; i < 8; i++) {
-        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x6748[i] = 0;
-    }
-
-    for (i = 0; i < 10; i++) {
-        for (j = 0; j < 10; j++) {
-            for (k = 0; k < 4; k++) {
-                for (l = 0; l < 8; l++) {
-                    lbl_8053AAF8->unk_0x4->unk_0xC->unk_0xFD68[i][j][k][l] = 0;
+    for (x = 0; x < 10; x++) {
+        for (y = 0; y < 10; y++) {
+            for (k = 0; k < 8; k++) {
+                for (l = 0; l < 4; l++) {
+                    lbl_8053AAF8->unk_0x4->unk_0xC->unk_0xFD68[x][y][k][l] = 0;
                 }
             }
         }

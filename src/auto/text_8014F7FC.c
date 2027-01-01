@@ -77,6 +77,38 @@ static inline f32 coss(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
+/* pushes the player away from this actor */
+static inline void releasePlayer(UnkActor* self) {
+    Vec3f velocity;
+
+    velocity.x = velocity.y = velocity.z = lbl_8053D1D4;
+    if (self->unk_0x98 == 2) {
+        Vec3f_set(&velocity, lbl_8053D1D4, lbl_8053D1E0, lbl_8053D1D4);
+    } else {
+        Vec3f_set(&velocity, lbl_8053D1D4, lbl_8053D1E4, lbl_8053D1D4);
+    }
+    if (self->unk_0x254 >= 0) {
+        f32 x = self->mPos.x;
+        f32 y = self->mPos.y;
+        f32 z = self->mPos.z;
+        Vec3f* playerPos = fn_8023E724(self->unk_0x254);
+
+        self->mPos.x = playerPos->x;
+        self->mPos.y = playerPos->y;
+        self->mPos.z = playerPos->z;
+        if (fn_801F2618(self, NULL, 0)) {
+            s32 angle = atan2Angle(x - self->mPos.x, y - self->mPos.y);
+
+            velocity.x = lbl_8053D1EC * sins(angle);
+            velocity.y = lbl_8053D1EC * coss(angle);
+        }
+        self->mPos.x = x;
+        self->mPos.y = y;
+        self->mPos.z = z;
+        fn_8022F784(self->unk_0x254, self->mId, &velocity);
+    }
+}
+
 /* same code as fn_8014F76C */
 static inline void releaseActor(UnkActor* self) {
     s32 id = self->unk_0x250;
@@ -94,4 +126,44 @@ static inline void releaseActor(UnkActor* self) {
             fn_801F0E34(self, 0x40008, 0);
         }
     }
+}
+
+UnkActor* fn_8014F7FC(UnkActor* self, s16 shouldDelete) {
+    if (self != NULL) {
+        Vec3f velocity;
+
+        self->vtable = lbl_8049F9B4;
+        velocity.x = velocity.y = velocity.z = lbl_8053D1D4;
+        if (self->unk_0x98 == 2) {
+            Vec3f_set(&velocity, lbl_8053D1D4, lbl_8053D1E0, lbl_8053D1D4);
+        } else {
+            Vec3f_set(&velocity, lbl_8053D1D4, lbl_8053D1E4, lbl_8053D1D4);
+        }
+        if (self->unk_0x254 >= 0) {
+            f32 x = self->mPos.x;
+            f32 y = self->mPos.y;
+            f32 z = self->mPos.z;
+            Vec3f* playerPos = fn_8023E724(self->unk_0x254);
+
+            self->mPos.x = playerPos->x;
+            self->mPos.y = playerPos->y;
+            self->mPos.z = playerPos->z;
+            if (fn_801F2618(self, NULL, 0)) {
+                s32 angle = atan2Angle(x - self->mPos.x, y - self->mPos.y);
+
+                velocity.x = lbl_8053D1EC * sins(angle);
+                velocity.y = lbl_8053D1EC * coss(angle);
+            }
+            self->mPos.x = x;
+            self->mPos.y = y;
+            self->mPos.z = z;
+            fn_8022F784(self->unk_0x254, self->mId, &velocity);
+        }
+        releaseActor(self);
+        dtor_801F593C(self, 0);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }

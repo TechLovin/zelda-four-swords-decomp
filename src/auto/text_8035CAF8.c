@@ -62,10 +62,58 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->z = z;
 }
 
+static inline f32 absf(f32 x) {
+    return __fabsf(x);
+}
+
+/* a - b in the xy plane */
+static inline void Vec3f_subXY(Vec3f* out, const Vec3f* a, const Vec3f* b) {
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = lbl_80542930;
+}
+
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     f32 z = src->z;
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
 
     dst->z = z;
     *(__vec2x32float__*)&dst->x = xy;
+}
+
+void fn_8035CAF8(UnkClass_8035E394* self) {
+    Vec3f target;
+    Vec3f temp;
+    Vec3f dest;
+    Vec3f delta;
+    f32 length;
+
+    if (self->mEmitter1 != NULL) {
+        fn_8013CB44(self->mEmitter1, &self->mPos, -1, -1, 1);
+    }
+    if (self->mEmitter2 != NULL) {
+        fn_8013CB44(self->mEmitter2, &self->mPos, -1, -1, 1);
+    }
+    if (fn_8035C15C(self, 10) == TRUE) {
+        fn_8035C1C4(self, 10, lbl_80472730[self->mParams & 7]);
+    }
+
+    Vec3f_set(&temp, self->mCenterX + self->mRadiusX * cosShort(self->mAngle),
+              self->mCenterY + self->mRadiusY * sinShort(self->mAngle), self->mPos.z);
+    Vec3f_copy(&target, &temp);
+    Vec3f_copy(&dest, &target);
+    delta.x = dest.x - self->mPos.x;
+    delta.y = dest.y - self->mPos.y;
+    delta.z = lbl_80542930;
+    length = fn_80093280(&delta);
+    self->mPos.x += delta.x * self->mSpeed / length;
+    self->mPos.y += delta.y * self->mSpeed / length;
+
+    if (__fabsf(self->mPos.x - target.x) + __fabsf(self->mPos.y - target.y) < lbl_80542934) {
+        self->mSpeed = lbl_80542930;
+        self->mPos.x = self->mCenterX + self->mRadiusX * cosShort(self->mAngle);
+        self->mPos.y = self->mCenterY + self->mRadiusY * sinShort(self->mAngle);
+        self->unk_0x234 = lbl_804727A4[self->mParams & 7] + 0x50;
+        self->mState = 5;
+    }
 }

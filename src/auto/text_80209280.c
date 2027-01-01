@@ -126,7 +126,8 @@ static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 
     self->bottom = bottom;
 }
 
-static inline void UnkPath_init(UnkPath_80209280* self, s32 side) {
+static inline void UnkPath_init(UnkPath_80209280* self, u32 startSide) {
+    s32 side = startSide;
     const UnkRect* area = &fn_802D6A9C()->unk_0xCC;
     f32 centerY = 0.5f * (area->top + area->bottom);
     f32 centerX = 0.5f * (area->left + area->right);
@@ -213,8 +214,6 @@ static inline void UnkActor_start(UnkActor_80209280* self) {
 }
 
 void fn_80209280(UnkActor_80209280* self) {
-    Vec2f start;
-
     fn_801D0ED0(self);
     self->unk_0x2AC = self->unk_0x90 & 3;
     if (self->unk_0x2AC >= 2 || self->unk_0x2AC < 0) {
@@ -243,12 +242,5 @@ void fn_80209280(UnkActor_80209280* self) {
     self->unk_0x250 = fn_801CD664(1201) + 600;
     self->unk_0x254 = lbl_8053F918;
     self->unk_0x258 = lbl_8053F918;
-    UnkActor_initPath(self);
-    UnkPath_getStart(&self->mPath, &start);
-    self->unk_0x24.x = start.x;
-    if (self->unk_0x344 == 0) {
-        self->unk_0x24.y = start.y;
-    }
-    self->unk_0x24.z = lbl_8053F940;
-    UnkActor_spawnChildren(self);
+    UnkActor_start(self);
 }

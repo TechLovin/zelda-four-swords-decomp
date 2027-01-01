@@ -935,6 +935,12 @@ struct GXColorS10 {
 
 struct J2DGXColorS10 : public GXColorS10 {
     J2DGXColorS10() {}
+    J2DGXColorS10(u8 cR, u8 cG, u8 cB, u8 cA) {
+        r = cR;
+        g = cG;
+        b = cB;
+        a = cA;
+    }
     J2DGXColorS10(const J2DGXColorS10& other) {
         r = other.r;
         g = other.g;
@@ -3817,7 +3823,7 @@ extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURando
     fn_80086AF8(stream, &info, sizeof(info));
     JUTColor* contentsColor[4] = { &self->mContentsColor[0], &self->mContentsColor[1], &self->mContentsColor[2],
                                    &self->mContentsColor[3] };
-    for (u8 i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         self->mFrameMaterialIndex[i] = info.mFrameMaterialIndex[i];
         self->mFrameMaterial[i] = 0;
         if (self->mFrameMaterialIndex[i] != 0xFFFF) {
@@ -4170,18 +4176,27 @@ extern "C" bool fn_800A3A3C(J2DWindowEx* self, JUTColor black, JUTColor white) {
     fn_800A354C(self, hasBlackWhite);
 
     if (hasBlackWhite) {
-        J2DGXColorS10 color0;
-        color0.r = black.r;
-        color0.g = black.g;
-        color0.b = black.b;
-        color0.a = black.a;
-        J2DGXColorS10 color1;
-        color1.r = white.r;
-        color1.g = white.g;
-        color1.b = white.b;
-        color1.a = white.a;
+        u8 blackR = black.r;
+        u8 blackG = black.g;
+        u8 blackB = black.b;
+        u8 blackA = black.a;
+        u8 whiteR = white.r;
+        u8 whiteG = white.g;
+        u8 whiteB = white.b;
+        u8 whiteA = white.a;
+
         for (int i = 0; i < 4; i++) {
+            J2DGXColorS10 color0;
+            color0.r = blackR;
+            color0.g = blackG;
+            color0.b = blackB;
+            color0.a = blackA;
             self->mFrameMaterial[i]->getTevBlock()->setTevColor(0, color0);
+            J2DGXColorS10 color1;
+            color1.r = whiteR;
+            color1.g = whiteG;
+            color1.b = whiteB;
+            color1.a = whiteA;
             self->mFrameMaterial[i]->getTevBlock()->setTevColor(1, color1);
         }
     }

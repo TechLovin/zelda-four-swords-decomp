@@ -171,7 +171,7 @@ typedef struct JKRArchive {
     /* 0x48 */ SDIDirEntry* mNodes;
     /* 0x4C */ SDIFileEntry* mFiles;
     /* 0x50 */ s32* mExpandedSize;
-    /* 0x54 */ const char* mStringTable;
+    /* 0x54 */ const char* const mStringTable;
     /* 0x58 */ u32 unk_0x58;
     /* 0x5C */ s32 mCompression;
     /* 0x60 */ s32 mMountDirection;

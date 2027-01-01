@@ -625,6 +625,7 @@ extern "C" void fn_80036420(JASTrack* track) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
+#pragma dont_inline on /* fn_80036420 calls it */
 void fn_80036750(JASTrack* track) {
     s32 i;
 
@@ -639,6 +640,7 @@ void fn_80036750(JASTrack* track) {
         track->mMoveParams[i].mTarget = track->mMoveParams[i].mCurrent;
     }
 }
+#pragma dont_inline reset
 
 void fn_800367C4(JASTrack* track, u32 index, JASSoundParams* params) {
     track->mChannelMgrs[index]->unk_0x48 = params;

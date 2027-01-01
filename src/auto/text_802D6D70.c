@@ -71,7 +71,8 @@ typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x131F1 */ u8 pad_0x131F1[0x6];
     /* 0x131F7 */ u8 unk_0x131F7;
     /* 0x131F8 */ u8 unk_0x131F8;
-    /* 0x131F9 */ u8 pad_0x131F9[0x53];
+    /* 0x131F9 */ u8 pad_0x131F9[0x43];
+    /* 0x1323C */ f32 unk_0x1323C[4]; /* vertical offset per player */
     /* 0x1324C */ f32 unk_0x1324C[4];
     /* 0x1325C */ f32 unk_0x1325C[4];
     /* 0x1326C */ f32 unk_0x1326C[4];

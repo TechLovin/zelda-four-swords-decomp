@@ -515,8 +515,8 @@ void fn_80036750(JASTrack* track) {
     }
 }
 
-void fn_800367C4(JASTrack* track, u32 index, struct JASSoundParams* params) {
-    *(struct JASSoundParams**)&track->mChannelMgrs[index]->unk_0x48 = params;
+void fn_800367C4(JASTrack* track, u32 index, JASSoundParams* params) {
+    track->mChannelMgrs[index]->unk_0x48 = params;
 }
 
 void fn_800367D8(void) {

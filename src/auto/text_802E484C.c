@@ -18,7 +18,6 @@ struct UnkStruct_8016A3AC {
 
 UnkStruct_8016A3AC* fn_8016A3AC(void);
 void* fn_80084370(u32 size); /* operator new */
-void dtor_80084580(void* ptr); /* operator delete */
 void* fn_804578F4(void* self, const void* pos, s32 arg2, s32 arg3); /* constructor */
 }
 

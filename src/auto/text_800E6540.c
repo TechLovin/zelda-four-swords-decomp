@@ -474,7 +474,7 @@ typedef struct JPAEmitterWorkData {
     /* 0x154 */ Mtx mYBBCamMtx;
     /* 0x184 */ Mtx mPosCamMtx;
     /* 0x1B4 */ Mtx mPrjMtx;
-    /* 0x1E4 */ u8 unk_0x1E4[0x4];
+    /* 0x1E4 */ JPAList* mAlivePtcls; // the list being drawn
     /* 0x1E8 */ JPANode* mCurNode;
     /* 0x1EC */ s32 mVolumeEmitAngleCount;
     /* 0x1F0 */ s32 mVolumeEmitAngleMax;

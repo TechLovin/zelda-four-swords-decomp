@@ -3301,21 +3301,6 @@ extern "C" bool fn_800ABF28(J2DTevBlock8* self, u32 index, const ResTLUT* tlut) 
     return true;
 }
 
-static inline u8 J2DTevStage_getCOp(const J2DTevStage* self) {
-    u8 op = self->getCOpMode();
-    if (self->getCBias() != 3) {
-        return op;
-    }
-    return op + 8 + ((self->mData[1] & 0x30) >> 3);
-}
-
-static inline u8 J2DTevStage_getAOp(const J2DTevStage* self) {
-    if (self->getABias() == 3) {
-        return self->getAOpMode() + 8 + self->getAScale() * 2;
-    }
-    return self->getAOpMode();
-}
-
 /* J2DTevBlock8::shiftDeleteFlag(u8, bool) */
 extern "C" void fn_800ABFF8(J2DTevBlock8* self, u8 index, bool insert) {
     if (insert) {

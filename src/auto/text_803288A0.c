@@ -7,6 +7,12 @@
 #pragma cplusplus on
 
 struct Vec2f {
+    Vec2f() {}
+    Vec2f(f32 px, f32 py) {
+        x = px;
+        y = py;
+    }
+
     f32 x;
     f32 y;
 };
@@ -96,4 +102,51 @@ void fn_80239914(Rect* rect, s32 layer, s32 id);
 s32 fn_8023BB50(Rect* rect, s32 layer, Vec2f* pos, s32 arg3);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803288A0(UnkActor* self) {
+    if ((self->unk_0x090 & 1) == 1 && self->unkVirtual_0x34() == 1) {
+        fn_8013CC50(self->mLayer, &self->mPos, 0x503, 1, 0, NULL, NULL, 1, lbl_80541CB8);
+        self->unk_0x11C = FALSE;
+        return;
+    }
+
+    Rect rect(self->unk_0x070);
+    Rect bounds(lbl_80541CBC, lbl_80541CBC, lbl_80541CC0, lbl_80541CC0);
+    Vec2f pos;
+    pos.x = self->mPos.x;
+    pos.y = self->mPos.y;
+    rect.move(pos.x, pos.y);
+    bounds.move(pos.x, pos.y);
+
+    switch (self->mState) {
+        case 0:
+        case 1: {
+            fn_80239914(&bounds, self->mLayer, self->mId);
+            s32 hit = fn_801F2B7C(self, self->unk_0x114, -1, 1);
+            s32 player = fn_801F285C(self, 0, 0, 1, -1);
+            if (hit > 0 || player >= 0 || self->unk_0x09C >= 0 || fn_8023BB50(&rect, self->mLayer, &pos, 1) >= 0) {
+                if (self->mState == 0) {
+                    fn_801F0E34(self, 0x50080, 0);
+                }
+                if (player >= 0) {
+                    fn_802379E4(player, &self->mPos);
+                }
+                self->mState = 1;
+                self->unk_0x23C = 0;
+            }
+            break;
+        }
+    }
+
+    if (self->mState == 1) {
+        fn_80239638(self->mId);
+        self->unk_0x23C++;
+        if (self->unk_0x23C >= 7) {
+            self->unk_0x23C = 0;
+            self->mState = 0;
+        }
+    }
+}
 #pragma cplusplus reset

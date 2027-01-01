@@ -2371,16 +2371,54 @@ static inline void J3DTexMtxAnm_calc(const J3DMaterialValueAnm* anm, J3DTextureS
 }
 #pragma cplusplus reset
 
+typedef struct GXVtxAttrFmtList {
+    /* 0x0 */ s32 mAttr; /* GXAttr */
+    /* 0x4 */ s32 mCnt;  /* GXCompCnt */
+    /* 0x8 */ s32 mType; /* GXCompType */
+    /* 0xC */ u8 mFrac;
+} GXVtxAttrFmtList; /* size = 0x10 */
+
 typedef struct J3DVertexData {
-    /* 0x0 */ u32 mVtxNum;
-    /* 0x4 */ u32 mNrmNum;
-    /* 0x8 */ u8 unk_0x08[0x8];
+    /* 0x00 */ u32 mVtxNum;
+    /* 0x04 */ u32 mNrmNum;
+    /* 0x08 */ u32 mColNum;
+    /* 0x0C */ u32 mTexCoordNum;
     /* 0x10 */ u32 mPacketNum;
-    /* 0x14 */ u8 unk_0x14[0x3C];
+    /* 0x14 */ GXVtxAttrFmtList* mVtxAttrFmtList;
+    /* 0x18 */ void* mVtxPosArray;
+    /* 0x1C */ void* mVtxNrmArray;
+    /* 0x20 */ void* mVtxNBTArray;
+    /* 0x24 */ void* mVtxColorArray[2];
+    /* 0x2C */ void* mVtxTexCoordArray[8];
+    /* 0x4C */ u8 mVtxPosFrac;
     /* 0x50 */ s32 mVtxPosType; /* GXCompType */
-    /* 0x54 */ u8 unk_0x54[0x4];
+    /* 0x54 */ u8 mVtxNrmFrac;
     /* 0x58 */ s32 mVtxNrmType; /* GXCompType */
-} J3DVertexData; /* the rest isn't known yet */
+} J3DVertexData; /* size = 0x5C */
+
+typedef struct J3DVertexBlock {
+    /* 0x00 */ u32 mBlockType;
+    /* 0x04 */ u32 mBlockSize;
+    /* 0x08 */ u32 mVtxAttrFmtListOffset;
+    /* 0x0C */ u32 mVtxPosArrayOffset;
+    /* 0x10 */ u32 mVtxNrmArrayOffset;
+    /* 0x14 */ u32 mVtxNBTArrayOffset;
+    /* 0x18 */ u32 mVtxColorArrayOffset[2];
+    /* 0x20 */ u32 mVtxTexCoordArrayOffset[8];
+} J3DVertexBlock; /* size = 0x40 */
+
+void* fn_800CE1EC(const void* base, u32 offset); /* JSUConvertOffsetToPtr */
+u8* fn_800CE204(u8* base, u32 offset);           /* JSUConvertOffsetToPtr */
+
+/* The component type of an attribute in a vertex format list */
+static inline s32 getFmtType(const GXVtxAttrFmtList* fmtList, s32 attr) {
+    for (; fmtList->mAttr != 0xFF; fmtList++) { /* GX_VA_NULL */
+        if (fmtList->mAttr == attr) {
+            return fmtList->mType;
+        }
+    }
+    return 4; /* GX_F32 */
+}
 
 typedef struct J3DVertexBuffer {
     /* 0x00 */ J3DVertexData* mVtxData;

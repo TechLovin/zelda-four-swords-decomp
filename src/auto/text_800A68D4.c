@@ -5519,6 +5519,7 @@ extern "C" JUTFont* fn_800B6D10(const J2DTextBoxEx* self) {
     return 0;
 }
 
+#pragma auto_inline off
 extern "C" void fn_800B6D5C(J2DTextBoxEx* self, bool twoStages) {
     J2DTevStage* stage = self->mMaterial->mTevBlock->getTevStage(0);
 
@@ -5529,6 +5530,7 @@ extern "C" void fn_800B6D5C(J2DTextBoxEx* self, bool twoStages) {
         fn_800B6E00(self, self->mMaterial->mTevBlock->getTevStage(1), J2DTEXTBOXEX_STAGE_2);
     }
 }
+#pragma auto_inline reset
 
 #pragma cplusplus on
 extern "C" bool fn_800B70B0(J2DTextBoxEx* self, JUTColor black) {
@@ -5558,6 +5560,53 @@ extern "C" bool fn_800B7138(J2DTextBoxEx* self, JUTColor white) {
         return false;
     }
     return self->setBlackWhite(black, white);
+}
+
+extern "C" bool fn_800B7578(const J2DTextBoxEx* self, JUTColor black, JUTColor white);
+extern "C" bool fn_800B71C0(J2DTextBoxEx* self, JUTColor black, JUTColor white) {
+    if (self->mMaterial == NULL) {
+        return false;
+    }
+    if (self->mMaterial->getTevBlock() == NULL) {
+        return false;
+    }
+    if (!fn_800B7578(self, black, white)) {
+        return false;
+    }
+
+    bool hasBlackWhite = false;
+    if (black.toUInt32() != 0 || white.toUInt32() != 0xFFFFFFFF) {
+        hasBlackWhite = true;
+    }
+    self->mMaterial->getTevBlock()->setTevStageNum(hasBlackWhite ? 2 : 1);
+
+    /* high byte: texture coordinate and map, low byte: color channel */
+    u16 tevOrder[2];
+    if (!hasBlackWhite) {
+        tevOrder[0] = 0x0004;
+        tevOrder[1] = 0xFFFF;
+    } else {
+        tevOrder[0] = 0x00FF;
+        tevOrder[1] = 0xFF04;
+    }
+    for (u8 i = 0; i < 2; i++) {
+        if (self->mMaterial->getTevBlock()->getMaxStage() > i) {
+            J2DTevOrder order;
+            order.mTexCoordID = tevOrder[i] >> 8;
+            order.mTexMapID = tevOrder[i] >> 8;
+            order.mColorChannelID = tevOrder[i];
+            self->mMaterial->getTevBlock()->setTevOrder(i, order);
+        }
+    }
+    fn_800B6D5C(self, hasBlackWhite);
+
+    if (hasBlackWhite) {
+        GXColorS10 color0 = {black.r, black.g, black.b, black.a};
+        self->mMaterial->getTevBlock()->setTevColor(0, J2DGXColorS10(color0));
+        GXColorS10 color1 = {white.r, white.g, white.b, white.a};
+        self->mMaterial->getTevBlock()->setTevColor(1, J2DGXColorS10(color1));
+    }
+    return true;
 }
 
 #pragma cplusplus on
@@ -5775,6 +5824,47 @@ extern "C" void fn_800B8330(J2DAnmColor* self, J2DScreen* screen) {
                 self->mUpdateMaterialID[i] = 0xFFFF;
             }
         }
+    }
+}
+
+extern "C" void fn_800B83DC(const J2DAnmColorFull* self, u16 index, J2DGXColor* color) {
+    J2DAnmColorFullTable* info = &self->mAnmTable[index];
+    u16 maxFrame;
+
+    maxFrame = info->mRMaxFrame;
+    if (self->base.base.mFrame < 0.0f) {
+        color->r = self->mRValues[info->mROffset];
+    } else if (self->base.base.mFrame >= maxFrame) {
+        color->r = self->mRValues[info->mROffset + (maxFrame - 1)];
+    } else {
+        color->r = self->mRValues[info->mROffset + (s32)self->base.base.mFrame];
+    }
+
+    maxFrame = info->mGMaxFrame;
+    if (self->base.base.mFrame < 0.0f) {
+        color->g = self->mGValues[info->mGOffset];
+    } else if (self->base.base.mFrame >= maxFrame) {
+        color->g = self->mGValues[info->mGOffset + (maxFrame - 1)];
+    } else {
+        color->g = self->mGValues[info->mGOffset + (s32)self->base.base.mFrame];
+    }
+
+    maxFrame = info->mBMaxFrame;
+    if (self->base.base.mFrame < 0.0f) {
+        color->b = self->mBValues[info->mBOffset];
+    } else if (self->base.base.mFrame >= maxFrame) {
+        color->b = self->mBValues[info->mBOffset + (maxFrame - 1)];
+    } else {
+        color->b = self->mBValues[info->mBOffset + (s32)self->base.base.mFrame];
+    }
+
+    maxFrame = info->mAMaxFrame;
+    if (self->base.base.mFrame < 0.0f) {
+        color->a = self->mAValues[info->mAOffset];
+    } else if (self->base.base.mFrame >= maxFrame) {
+        color->a = self->mAValues[info->mAOffset + (maxFrame - 1)];
+    } else {
+        color->a = self->mAValues[info->mAOffset + (s32)self->base.base.mFrame];
     }
 }
 

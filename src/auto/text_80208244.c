@@ -90,10 +90,8 @@ static inline void moveChildren(UnkActor_80208244* self, s32 direction, u8 steps
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        UnkChild_80208244* child = &self->mChildren[i];
-
-        if (child->unk_0x04 == 0 && child->unk_0x20 == 0) {
-            UnkActor_80208244* actor = getActor(child->mId);
+        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
+            UnkActor_80208244* actor = getActor(self->mChildren[i].mId);
 
             if (actor != NULL) {
                 fn_80209D20(actor, direction, steps);

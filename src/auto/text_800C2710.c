@@ -6216,6 +6216,19 @@ extern "C" void fn_800D0DE4(s32 light, f32 x, f32 y, f32 z) {
     GDWrite_f32(y);
     GDWrite_f32(z);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800D0FD0(s32 light, f32 x, f32 y, f32 z) {
+    u16 offset;
+
+    offset = __GDLightID2Offset(light);
+    GDWriteXFCmdHdr(offset + 0x60D, 3);
+    GDWrite_f32(x);
+    GDWrite_f32(y);
+    GDWrite_f32(z);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 extern "C" void fn_800D1704(s32 type, s32 src) {
     u32 texGenType;

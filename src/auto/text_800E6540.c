@@ -1094,6 +1094,7 @@ static inline u32 JPABaseShape_getTexLoopOffset(const JPABaseShape* self, u8 ran
     return random & self->mData->mTexAnmRndmMask;
 }
 
+void fn_800468C4(const Mtx src, Mtx dst);                          // PSMTXCopy
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab);                // PSMTXConcat
 void fn_80046C8C(Mtx m, const TVec3f* axis, f32 rad);              // PSMTXRotAxisRad
 void fn_80046D7C(Mtx m, f32 x, f32 y, f32 z);                      // PSMTXScale
@@ -3097,24 +3098,45 @@ void fn_80046898(Mtx mtx); /* PSMTXIdentity */
 extern "C" void fn_800EF0CC(const Mtx src, Mtx dst, TVec3f* scale, TVec3f* trans) {
     TVec3f axis;
 
-    TVec3f_set(&axis, src[0][0], src[1][0], src[2][0]);
+    axis.x = src[0][0];
+    axis.y = src[1][0];
+    axis.z = src[2][0];
     scale->x = fn_80047090(&axis);
-    TVec3f_set(&axis, src[0][1], src[1][1], src[2][1]);
+    axis.x = src[0][1];
+    axis.y = src[1][1];
+    axis.z = src[2][1];
     scale->y = fn_80047090(&axis);
-    TVec3f_set(&axis, src[0][2], src[1][2], src[2][2]);
+    axis.x = src[0][2];
+    axis.y = src[1][2];
+    axis.z = src[2][2];
     scale->z = fn_80047090(&axis);
     fn_80046898(dst);
     if (scale->x != 0.0f) {
         f32 inv = 1.0f / scale->x;
-        Mtx_setXDir(dst, src[0][0] * inv, src[1][0] * inv, src[2][0] * inv);
+        f32 x = src[0][0] * inv;
+        f32 y = src[1][0] * inv;
+        f32 z = src[2][0] * inv;
+        dst[0][0] = x;
+        dst[1][0] = y;
+        dst[2][0] = z;
     }
     if (scale->y != 0.0f) {
         f32 inv = 1.0f / scale->y;
-        Mtx_setYDir(dst, src[0][1] * inv, src[1][1] * inv, src[2][1] * inv);
+        f32 x = src[0][1] * inv;
+        f32 y = src[1][1] * inv;
+        f32 z = src[2][1] * inv;
+        dst[0][1] = x;
+        dst[1][1] = y;
+        dst[2][1] = z;
     }
     if (scale->z != 0.0f) {
         f32 inv = 1.0f / scale->z;
-        Mtx_setZDir(dst, src[0][2] * inv, src[1][2] * inv, src[2][2] * inv);
+        f32 x = src[0][2] * inv;
+        f32 y = src[1][2] * inv;
+        f32 z = src[2][2] * inv;
+        dst[0][2] = x;
+        dst[1][2] = y;
+        dst[2][2] = z;
     }
     TVec3f_set(trans, src[0][3], src[1][3], src[2][3]);
 }

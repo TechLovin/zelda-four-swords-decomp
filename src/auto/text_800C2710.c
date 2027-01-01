@@ -2531,6 +2531,31 @@ extern void* lbl_8049A8B8[]; /* J3DModel vtable */
 
 J3DVertexBuffer* dtor_800BB738(J3DVertexBuffer* self, s16 flag); /* J3DVertexBuffer::~J3DVertexBuffer */
 
+#pragma cplusplus on
+/* J3DJointTree, for its virtual functions */
+struct J3DJointTreeVirtual {
+    /* 0x08 */ virtual void calc(J3DMtxBuffer* mtxBuffer, const Vec& scale, const Mtx& mtx);
+};
+
+/* The classes of J3DModel's last two members, for their virtual functions */
+struct UnkClass_J3DModel_0xD4 {
+    /* 0x08 */ virtual void calc(J3DModel* model);
+};
+
+struct UnkClass_J3DModel_0xD8 {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void calc(J3DModelData* modelData);
+};
+#pragma cplusplus reset
+
+extern const struct Vec lbl_80463408; /* j3dDefaultScale */
+
+struct J3DDeformData;
+void fn_800C7954(struct J3DDeformData* self, J3DModel* model); /* J3DDeformData::deform */
+void fn_800E3898(void* self, J3DModel* model);                 /* J3DSkinDeform::deform */
+void fn_800E3920(void* self, J3DModel* model);                 /* J3DVtxColorCalc::calc */
+void fn_800E3F1C(J3DMtxBuffer* self);                          /* J3DMtxBuffer::calcWeightEnvelopeMtx */
+
 typedef struct UnkStruct_800C35C0 {
     /* 0x00 */ u8 unk_0x00[0x38];
     /* 0x38 */ void* vtable;

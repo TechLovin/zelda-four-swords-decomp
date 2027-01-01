@@ -137,3 +137,18 @@ public:
     /* 0x1217 */ u8 unk_0x1217[0x1224 - 0x1217];
     /* 0x1224 */ s32 mTurn;
 };
+
+extern "C" bool fn_8024C5A0(UnkPlayer* self, s32 id) {
+    if (!self->isTarget(id)) {
+        return false;
+    }
+
+    self->unk_0xD4C = 1;
+    UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+    if (actor == 0 || actor->mPos.x < self->mPos.x) {
+        fn_801F9484(fn_801F856C(), 'PEFF', self->mLayer, &self->mPos, (self->mIndex & 3) | 0x18, -1, -1);
+    } else {
+        fn_801F9484(fn_801F856C(), 'PEFF', self->mLayer, &self->mPos, (self->mIndex & 3) | 0x1C, -1, -1);
+    }
+    return true;
+}

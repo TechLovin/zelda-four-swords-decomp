@@ -180,11 +180,6 @@ static inline void UnkStruct_803CE370_resetButtonAlphas(UnkStruct_803CE370* self
             break;
     }
 }
-
-/* last frame of a movement: two panes, the second one starts an interval later */
-static inline s32 getMoveEnd(s32 delay, s32 duration, s32 interval) {
-    return delay + duration + interval;
-}
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on

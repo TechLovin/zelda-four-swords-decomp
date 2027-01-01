@@ -45,6 +45,10 @@ u8 fn_80235448(s32 player);
 void fn_802379E4(s32 player, const Vec3f* pos);
 s32 fn_8023B6CC(s32 player);
 
+static inline BOOL isFlag(const UnkActor* self, u32 flag) {
+    return self->mFlags & flag;
+}
+
 static inline void releaseChild(UnkActor* self) {
     self->mFlags &= ~0x100000;
     if (!(self->mFlags & 0x80000) && self->mChildId >= 0) {
@@ -60,4 +64,40 @@ static inline void releaseChild(UnkActor* self) {
         self->unk_0x2C0 = 0;
         self->mFlags &= ~0x8000;
     }
+}
+
+s32 fn_801E2610(UnkActor* self) {
+    s32 result = FALSE;
+    s32 player = fn_801F285C(self, NULL, NULL, 1, -1);
+
+    if (player >= 0) {
+        if (fn_801E1CF8(self) && (fn_80235448(player) || fn_80235310(player))) {
+            fn_801CB688(self->mLayer, &self->mPos, 0, 0);
+            if (self->mState == 12 && self->mStateTimer >= 6 && !fn_801E1DE8(self)) {
+                fn_801E1594(self, 13);
+            } else if (fn_801E1CF8(self) && !(self->mFlags & 0x10000)) {
+                self->mFlags |= 0x10000;
+                fn_801F0E34(self, 0x4003D, 0);
+                if (++lbl_8053AC30 >= 5) {
+                    lbl_8053AC30 = 0;
+                }
+                releaseChild(self);
+            }
+            result = TRUE;
+        } else if (fn_801E1D7C(self)) {
+            s32 i;
+
+            for (i = 0; i < 4; i++) {
+                if (i == fn_801F285C(self, NULL, NULL, 1, i)) {
+                    fn_8023B6CC(i);
+                    fn_802379E4(i, &self->mPos);
+                }
+            }
+            if (self->mState == 12 && self->mStateTimer >= 6 && !fn_801E1DE8(self)) {
+                fn_801E1594(self, 13);
+            }
+            result = TRUE;
+        }
+    }
+    return result;
 }

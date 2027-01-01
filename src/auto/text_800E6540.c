@@ -406,7 +406,7 @@ void fn_80092984(JUTTexture* self, s32 mapID);                       // JUTTextu
 typedef struct JPABaseParticle {
     /* 0x00 */ TVec3f mPosition;
     /* 0x0C */ TVec3f mLocalPosition;
-    /* 0x18 */ u8 unk_0x18[0xC];
+    /* 0x18 */ TVec3f mOffsetPosition;
     /* 0x24 */ TVec3f mVelocity;
     /* 0x30 */ TVec3f mVelType1; // sums of the fields' accelerations, by JPAFieldBlock_getAddType
     /* 0x3C */ TVec3f mVelType0;

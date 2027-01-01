@@ -1093,9 +1093,10 @@ extern "C" s32 fn_80091D0C(const JUTResFont* self, s32 chr) {
         chr = lbl_8045EE20[chr - 0x20];
     }
 
+    ResFontMap1** blocks = self->mpMapBlocks;
     for (int i = 0; i < self->mMap1BlockNum; i++) {
-        if (self->mpMapBlocks[i]->startCode <= chr && chr <= self->mpMapBlocks[i]->endCode) {
-            ResFontMap1* map = self->mpMapBlocks[i];
+        if (blocks[i]->startCode <= chr && chr <= blocks[i]->endCode) {
+            ResFontMap1* map = blocks[i];
 
             if (map->mappingMethod == 0) {
                 code = chr - map->startCode;
@@ -1177,19 +1178,19 @@ void fn_80091EC4(JUTResFont* self, s32 code, s32 texMapID) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80092044(const JUTResFont* self, s32 chr, u16* leadPtr) {
-    s32 hi = JSUHiByte(chr);
-    s32 lo = JSULoByte(chr);
-    s32 index = lo - 0x40;
+s32 fn_80092044(u8 arg1, u16 *arg2) {
+    s32 var_r6;
+    u16 var_r3;
 
-    if (index >= 0x40) {
-        index--;
+    var_r6 = arg1 - 0x40;
+    if (var_r6 >= 0x40) {
+        var_r6 -= 1;
     }
-    u16 lead = 0x31C;
-    if (leadPtr != NULL) {
-        lead = *leadPtr;
+    var_r3 = 0x31C;
+    if (arg2 != NULL) {
+        var_r3 = *arg2;
     }
-    return index + (hi - 0x88) * 0xBC - 0x5E + lead;
+    return var_r6 + ((((u8) (arg1 >> 8U) - 0x88) * 0xBC) - 0x5E + var_r3);
 }
 #pragma cplusplus reset
 void* fn_80092088(JUTResFont* self) {

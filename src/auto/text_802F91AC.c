@@ -33,30 +33,20 @@ void fn_80046898(Mtx mtx); /* PSMTXIdentity */
 void fn_8013B3CC(UnkStruct_8013B3CC* self, Mtx mtx);
 void fn_8013B3F0(UnkStruct_8013B3CC* self);
 
-static inline BOOL hasMtx(const UnkDrawParams* params) {
-    return params != NULL && params->mMtx != NULL;
-}
-
-static inline BOOL isScaled(const Vec3f* pos, const UnkDrawParams* params) {
-    return lbl_805414F8 != pos->z && (params == NULL || params->unk_0x1F);
-}
-
 static inline void Mtx_copy(const Mtx src, Mtx dst) {
-    const __vec2x32float__* from = (const __vec2x32float__*)src;
-    __vec2x32float__* to = (__vec2x32float__*)dst;
-    __vec2x32float__ a = from[0];
-    __vec2x32float__ b = from[1];
-    __vec2x32float__ c = from[2];
-    __vec2x32float__ d = from[3];
-    __vec2x32float__ e = from[4];
-    __vec2x32float__ f = from[5];
+    __vec2x32float__ a = *(const __vec2x32float__*)&src[0][0];
+    __vec2x32float__ b = *(const __vec2x32float__*)&src[0][2];
+    __vec2x32float__ c = *(const __vec2x32float__*)&src[1][0];
+    __vec2x32float__ d = *(const __vec2x32float__*)&src[1][2];
+    __vec2x32float__ e = *(const __vec2x32float__*)&src[2][0];
+    __vec2x32float__ f = *(const __vec2x32float__*)&src[2][2];
 
-    to[0] = a;
-    to[1] = b;
-    to[2] = c;
-    to[3] = d;
-    to[4] = e;
-    to[5] = f;
+    *(__vec2x32float__*)&dst[0][0] = a;
+    *(__vec2x32float__*)&dst[0][2] = b;
+    *(__vec2x32float__*)&dst[1][0] = c;
+    *(__vec2x32float__*)&dst[1][2] = d;
+    *(__vec2x32float__*)&dst[2][0] = e;
+    *(__vec2x32float__*)&dst[2][2] = f;
 }
 
 static inline void Mtx_scaleAll(Mtx mtx, f32 scale) {
@@ -76,4 +66,32 @@ static inline void Mtx_scaleAll(Mtx mtx, f32 scale) {
 
 static inline f32 getDepthScale(f32 z) {
     return lbl_805414FC / (lbl_805414FC - (z >= lbl_80541500 ? lbl_80541500 : z));
+}
+
+void fn_802F91AC(void* self, const Vec3f* pos, const UnkDrawParams* params, u8* isMtxSet, f32 offset) {
+    Mtx mtx;
+
+    *isMtxSet = FALSE;
+    if (hasMtx(params) || isScaled(pos, params)) {
+        if (hasMtx(params)) {
+            Mtx_copy(*params->mMtx, mtx);
+            if (lbl_805414F8 == mtx[0][0] && lbl_805414F8 == mtx[1][1] && lbl_805414F8 == mtx[2][2]) {
+                mtx[0][0] = lbl_80541518;
+                mtx[1][1] = lbl_80541518;
+                mtx[2][2] = lbl_80541518;
+            }
+        } else {
+            fn_80046898(mtx);
+        }
+        if (isScaled(pos, params)) {
+            Mtx_scaleAll(mtx, getDepthScale(pos->z));
+        }
+        mtx[0][3] += pos->x;
+        mtx[1][3] += pos->y + offset;
+        mtx[2][3] += pos->z + offset;
+        fn_8013B3CC(lbl_8053AB10, mtx);
+        *isMtxSet = TRUE;
+    } else {
+        fn_8013B3F0(lbl_8053AB10);
+    }
 }

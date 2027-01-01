@@ -644,6 +644,22 @@ typedef struct J3DAnmTevRegKey {
     /* 0x50 */ u8 unk_0x50[0x20];
 } J3DAnmTevRegKey; /* size = 0x70, the other fields are in text_800C2710.c */
 
+typedef struct J3DAnmTextureSRTKey {
+    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x14 */ u16 mTrackNum; /* three per texture matrix */
+    /* 0x16 */ u8 unk_0x16[0x12];
+    /* 0x28 */ u8* mUpdateTexMtxID;
+    /* 0x2C */ u16* mUpdateMaterialID;
+    /* 0x30 */ u8 unk_0x30[0x10];
+    /* 0x40 */ Vec* mSRTCenter;
+    /* 0x44 */ u8 unk_0x44[0x34];
+    /* 0x78 */ u32 mTexMtxCalcType;
+} J3DAnmTextureSRTKey; /* size = 0x7C, the other fields are in text_800C2710.c */
+
+extern const J3DTexMtxInfo lbl_80463470; /* j3dDefaultTexMtxInfo */
+
+void fn_800C768C(struct J3DMaterialAnm* self, s32 idx, const J3DMaterialValueAnm* anm); /* setTexMtxAnm */
+
 extern GDLObj* lbl_8053A760; /* __GDCurrentDL */
 
 BOOL OSDisableInterrupts(void);

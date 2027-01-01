@@ -172,7 +172,7 @@ extern "C" void fn_8045815C(UnkStruct_8053AF80* self, u8 arg1) {
     if (self->unk_0x80.isSoundAttached()) {
         id = self->unk_0x80->getID();
     }
-    switch ((s32)id.mFull) {
+    switch ((s32)(u32)id) {
     case 0x1000004:
     case 0x100000D:
         return;

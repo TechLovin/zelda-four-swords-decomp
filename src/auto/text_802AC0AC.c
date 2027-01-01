@@ -31,3 +31,78 @@ u8 fn_8023061C(s32 index, s32 arg1);
 u8 fn_80230534(s32 index);
 void fn_8029EC84(void* self, s32 index, s32 layer, s32 layerOffset, s32 upperTile, s32 lowerTile);
 u8 fn_80388EEC(s32 player);
+
+void fn_802AC0AC(UnkActor_802AC0AC* self) {
+    switch (self->mState) {
+    case 0:
+        if (self->mTimer == 0) {
+            if (fn_80388EEC(self->unk_0x234)) {
+                u32 params = self->mParams;
+                s32 index = params >> 16;
+                s32 layerOffset = (params >> 8) & 0xF;
+
+                switch (params & 0xF) {
+                case 0:
+                    break;
+                case 1:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0x18, 0x28);
+                    break;
+                case 2:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0x19, 0x29);
+                    break;
+                case 3:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0x1A, 0x2A);
+                    break;
+                case 4:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0x1B, 0x2B);
+                    break;
+                case 5:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0x1C, 0x2C);
+                    break;
+                case 6:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0x1D, 0x2D);
+                    break;
+                case 7:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0x1E, 0x2E);
+                    break;
+                case 8:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0x1F, 0x2F);
+                    break;
+                case 9:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0xA0, 0xB0);
+                    break;
+                case 10:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0xA1, 0xB1);
+                    break;
+                case 11:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0xA2, 0xB2);
+                    break;
+                case 12:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0xA3, 0xB3);
+                    break;
+                case 13:
+                    fn_8029EC84(lbl_8053AC98, index, self->mLayer, layerOffset, 0xFFF, 0x100F);
+                    break;
+                }
+
+                if (self->unk_0x23C != 0) {
+                    self->mState = 1;
+                } else {
+                    self->unk_0x11C = 0;
+                }
+            }
+        } else if (self->mTimer > 0) {
+            self->mTimer--;
+        }
+        break;
+    case 1:
+        if (lbl_8053AAF8->unk_0x7E == 1) {
+            if (fn_8023061C(self->unk_0x240, 0) == 1) {
+                self->unk_0x11C = 0;
+            }
+        } else if (fn_80230534(0) == 1) {
+            self->unk_0x11C = 0;
+        }
+        break;
+    }
+}

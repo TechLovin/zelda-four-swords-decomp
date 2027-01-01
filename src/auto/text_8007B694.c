@@ -1129,7 +1129,53 @@ extern "C" JKRCompArchive* fn_8007D368(JKRCompArchive* self, s16 shouldDelete) {
     }
     return self;
 }
+#pragma dont_inline reset
+
+/* JKRCompArchive::fetchResource */
+extern "C" void* fn_8007DA34(JKRCompArchive* self, SDIFileEntry* fileEntry, u32* resourceSize) {
+    u32 localSize;
+    u32 fileSize = fileEntry->dataSize;
+    s32 compression = JKRConvertAttrToCompressionType(fileEntry->typeFlagsAndNameOffset >> 24);
+
+    if (resourceSize == 0) {
+        resourceSize = &localSize;
+    }
+
+    if (fileEntry->data == 0) {
+        u32 flags = fileEntry->typeFlagsAndNameOffset >> 24;
+
+        if (flags & 0x10) {
+            fileEntry->data = (void*)(self->mMemPart + fileEntry->dataOffset);
+            *resourceSize = fileSize;
+        } else if (flags & 0x20) {
+            void* buffer;
+
+            *resourceSize = fn_8007A9A8(fileEntry->dataOffset + self->mAramPart->getAddress() - self->mSizeOfMemPart,
+                                        fileSize, self->mArchive.mHeap, compression, &buffer);
+            fileEntry->data = buffer;
+            if (compression == 2) {
+                ((JKRArchiveBase*)self)->setExpandSize(fileEntry, *resourceSize);
+            }
+        } else if (flags & 0x40) {
+            void* buffer;
+            u32 size = fn_80080414(self->mArchive.mEntryNum, self->mDvdOffset + fileEntry->dataOffset, fileSize,
+                                   self->mArchive.mHeap, compression, self->mArchive.mCompression, &buffer);
+
+            if (resourceSize != 0) {
+                *resourceSize = size;
+            }
+            fileEntry->data = buffer;
+            if (compression == 2) {
+                ((JKRArchiveBase*)self)->setExpandSize(fileEntry, *resourceSize);
+            }
+        }
+    } else if (resourceSize != 0) {
+        *resourceSize = fileSize;
+    }
+    return fileEntry->data;
+}
 #pragma cplusplus reset
+#pragma dont_inline on
 
 void fn_8007DD58(JKRArchive* self) {
     if (self->mArcInfoBlock != NULL && self->mMountMode != 1) {

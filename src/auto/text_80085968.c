@@ -3062,7 +3062,7 @@ void fn_8008A50C(JUTException* self, OSContext* context) {
 
 /* JUTException::showStack */
 #pragma dont_inline on
-void fn_8008AC7C(JUTException* self) {
+void fn_8008AC7C(JUTException* self, OSContext* context) {
     u32 i;
     u32* stackPointer;
 

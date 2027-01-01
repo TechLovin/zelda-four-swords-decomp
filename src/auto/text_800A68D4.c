@@ -77,9 +77,9 @@ typedef struct J2DTevStage {
         mData[4] = 0xC1 + stageNo * 2;
     }
 
-    u8 getColorA() const { return mData[2] >> 4; }
+    u8 getColorA() const { return (mData[2] >> 4) & 0x0F; }
     u8 getColorB() const { return mData[2] & 0x0F; }
-    u8 getColorC() const { return mData[3] >> 4; }
+    u8 getColorC() const { return (mData[3] >> 4) & 0x0F; }
     u8 getColorD() const { return mData[3] & 0x0F; }
     u8 getAlphaA() const { return (mData[6] & 0xE0) >> 5; }
     u8 getAlphaB() const { return (mData[6] >> 2) & 7; }

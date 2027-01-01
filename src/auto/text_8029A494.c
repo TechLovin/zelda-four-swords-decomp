@@ -142,7 +142,9 @@ static inline const Box2f* UnkScene_getLayerBox(const UnkScene* self, s32 layer)
 }
 
 static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
-    return layer == fn_8023DE58(player);
+    s32 playerLayer = fn_8023DE58(player);
+
+    return playerLayer == layer;
 }
 
 // whether another actor is at the position
@@ -226,30 +228,67 @@ static inline void setTiles(UnkActor* self) {
 }
 
 void fn_8029A494(UnkActor* self) {
+    Box2f layerBox;
+    Vec3f pos;
     s32 direction;
+    u8 canMove;
+    s32 i;
 
     if (Vec3f_isZero(&self->unk_0x250)) {
         if (self->unk_0x2C0 == 1) {
             self->unk_0x2C0 = 0;
-        } else if (self->unk_0x2B4) {
-            direction = -1;
-            if (!self->unk_0x2B9) {
-                direction = getPullDirection(self);
-                if (direction == -1) {
-                    direction = getPushDirection(self);
-                }
+            return;
+        }
+        if (!self->unk_0x2B4) {
+            return;
+        }
+
+        direction = -1;
+        if (!self->unk_0x2B9) {
+            direction = getPullDirection(self);
+            if (direction == -1) {
+                direction = getPushDirection(self);
             }
-            if (direction == 2 && canMoveDown(self) == TRUE) {
-                if (direction == 2) {
-                    fn_80238E08(self->mId);
-                    self->mVelocity.y = lbl_805406F0;
-                    self->unk_0x2B8 = TRUE;
-                }
-                fn_801F0E34(self, 0x30004, 0);
-                self->unk_0x250.y = lbl_8054067C;
-                self->unk_0x248 = 0;
-                setTiles(self);
+        }
+        if (direction != 2) {
+            return;
+        }
+
+        // the 6 tiles below the actor have to be free and inside the layer
+        layerBox = *UnkScene_getLayerBox(fn_802D6A9C(), self->mLayer);
+        Box2f_expand(&layerBox, lbl_80540670);
+        canMove = TRUE;
+        Vec3f_copy(&pos, &self->mPos);
+        pos.x += self->mBox.minX;
+        pos.x += lbl_80540678;
+        pos.y += self->mBox.maxY;
+        pos.y += lbl_80540678;
+        pos.z = lbl_80540674;
+        for (i = 0; i < 6; i++) {
+            if (!fn_802A1554(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
+                canMove = FALSE;
+                break;
             }
+            if (!Box2f_contains(&layerBox, &pos)) {
+                canMove = FALSE;
+                break;
+            }
+            pos.x += lbl_8054067C;
+        }
+        if (!fn_802957CC(self, 2)) {
+            canMove = FALSE;
+        }
+
+        if (canMove == TRUE) {
+            if (direction == 2) {
+                fn_80238E08(self->mId);
+                self->mVelocity.y = lbl_805406F0;
+                self->unk_0x2B8 = TRUE;
+            }
+            fn_801F0E34(self, 0x30004, 0);
+            self->unk_0x250.y = lbl_8054067C;
+            self->unk_0x248 = 0;
+            setTiles(self);
         }
     }
 }

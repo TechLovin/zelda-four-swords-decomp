@@ -5135,6 +5135,7 @@ HandlerTable* dtor_800788C0(HandlerTable* self, s16 shouldDelete) {
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma auto_inline off /* TControl, a separate file, calls it */
 /* TRenderingProcessor: process */
 extern "C" const char* fn_8007891C(TProcessor* self, const char* end) {
     do {

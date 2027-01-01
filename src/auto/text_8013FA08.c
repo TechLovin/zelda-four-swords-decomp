@@ -164,8 +164,11 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-static inline s32 getSobIndex(const UnkActor_8013FA08* self, s32 base, s32 frame) {
-    return base + (self->mDirection * 4 + frame);
+static inline s32 getSobIndex(const UnkActor_8013FA08* self, s32 frame) {
+    s32 index = self->mDirection * 4;
+
+    index += frame;
+    return index;
 }
 
 static inline s32 getIcon(const UnkActor_8013FA08* self) {

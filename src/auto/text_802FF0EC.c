@@ -50,7 +50,7 @@ u8 fn_80301D30(s32 index);
 u8 fn_8030A364(void* self, s32 port);
 s32 fn_8030AAF4(s32 player);
 void fn_80432638(void* self);
-void fn_80432750(void* self, bool arg1, f32 x, f32 y, f32 width, f32 height);
+void fn_80432750(void* self, u8 arg1, f32 x, f32 y, f32 width, f32 height);
 }
 
 static inline u32 getFadeTimer(s32 player) {

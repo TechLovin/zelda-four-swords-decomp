@@ -4990,7 +4990,7 @@ s32 fn_80045D44(OSThread* thread) {
     OSRestoreInterrupts(enabled);
     return suspendCount;
 }
-#pragma inline_depth(smart)
+#pragma auto_inline reset
 
 #pragma auto_inline off
 s32 fn_80045FCC(OSThread* thread) {

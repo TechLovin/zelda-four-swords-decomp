@@ -461,6 +461,10 @@ public:
     /* 0xBC */ virtual void setIndTevStage(u32 idx, J3DIndTevStage stage);
     /* 0xC0 */ virtual void setIndTevStage(u32 idx, const J3DIndTevStage* stage);
     /* 0xC4 */ virtual J3DIndTevStage* getIndTevStage(u32 idx);
+    /* 0xC8 */ virtual void unkVirtual_0xC8();
+    /* 0xCC */ virtual void unkVirtual_0xCC();
+    /* 0xD0 */ virtual void setTexNoOffset(u32 offset);
+    /* 0xD4 */ virtual void setTevRegOffset(u32 offset);
 };
 #pragma cplusplus reset
 

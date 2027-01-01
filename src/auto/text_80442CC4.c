@@ -25,6 +25,10 @@ struct TVec3f {
 };
 
 struct UnkActor_80442CC4 {
+    s32 getPlayer() const {
+        return mParams >> 28;
+    }
+
     /* 0x000 */ u8 unk_0x000[0x4];
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0xC - 0x8];
@@ -59,4 +63,81 @@ u8 fn_80388CAC(s32 player, s32 id);
 u8 fn_8038C678(s32 player, s32 message, s32 id, s32 layer, TVec3f pos, s32 flags);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80442CC4(UnkActor_80442CC4* self) {
+    s32 player = self->mParams >> 28;
+
+    switch (self->mState) {
+        case 0:
+            if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x400) != 0 &&
+                fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 0x100) != 0) {
+                lbl_8053AED0->unk_0x1F0[player] = 2;
+                fn_8023061C(player, 0);
+                self->unk_0x11C = 0;
+                break;
+            }
+
+            if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x100) != 0) {
+                if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x200) != 0) {
+                    if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 2) != 0) {
+                        self->mMessage += 100;
+                    } else if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 1) != 0) {
+                        if (self->mMessage > 100) {
+                            self->mMessage -= 100;
+                        } else {
+                            self->mMessage = 1;
+                        }
+                    }
+                } else {
+                    if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 2) != 0) {
+                        self->mMessage += 10;
+                    } else if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 1) != 0) {
+                        if (self->mMessage > 10) {
+                            self->mMessage -= 10;
+                        } else {
+                            self->mMessage = 1;
+                        }
+                    }
+                }
+            } else {
+                if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 2) != 0) {
+                    self->mMessage += 1;
+                } else if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 1) != 0) {
+                    if (self->mMessage > 1) {
+                        self->mMessage -= 1;
+                    } else {
+                        self->mMessage = 1;
+                    }
+                }
+            }
+
+            if (fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x20) != 0 &&
+                fn_80309D24(lbl_8053AD30, fn_8030AAF4(player), 0x20) != 0 &&
+                fn_80309D6C(lbl_8053AD30, fn_8030AAF4(player), 0x100) != 0) {
+                self->mState = 1;
+                fn_8023061C(player, 0);
+            }
+            break;
+        case 1:
+            fn_8022FE80(player, self->mLayer, self->mId, 0, 0);
+            if (fn_8022FD8C(self->mId) == player) {
+                if (fn_8038C678(player, self->mMessage, self->mId, self->mLayer, self->mPos, 0x10)) {
+                    self->mState = 2;
+                } else {
+                    lbl_8053AED0->unk_0x1F0[player] = 2;
+                    self->unk_0x11C = 0;
+                }
+            }
+            break;
+        case 2:
+            fn_8022FE80(player, self->mLayer, self->mId, 0, 0);
+            if (fn_80388CAC(player, self->mId)) {
+                lbl_8053AED0->unk_0x1F0[player] = 2;
+                self->unk_0x11C = 0;
+            }
+            break;
+    }
+}
 #pragma cplusplus reset

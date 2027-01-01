@@ -109,9 +109,9 @@ static inline void Mtx_setRotationScale(Mtx mtx, f32 x, f32 y, f32 z, f32 scale)
     cosX = cosf(x);
     cosY = cosf(y);
     cosZ = cosf(z);
+    cosXcosZ = cosX * cosZ;
     sinXsinY = sinX * sinY;
     cosXsinZ = cosX * sinZ;
-    cosXcosZ = cosX * cosZ;
 
     mtx[0][0] = scale * (cosY * cosZ);
     mtx[1][0] = scale * (cosY * sinZ);
@@ -157,4 +157,65 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80162208(UnkActor* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
+    if (self->mType == 1) {
+        return;
+    }
+    if (self->mType == 2) {
+        params.unk_0x1D = 3;
+        params.unk_0x1C = 1;
+        fn_801F02BC(self, lbl_80466274, self->unk_0x258 + 0x1B1, lbl_8053D6C4, lbl_8053D6C4, &params, 0, 0, 0);
+        return;
+    }
+
+    params.unk_0x1C = 1;
+    if (self->unk_0x258 >= 3) {
+        params.unk_0x1D = 2;
+    } else {
+        params.unk_0x1D = -1;
+    }
+
+    if (self->unk_0x188 == 0 && self->unk_0xD8 > 0) {
+        s32 total = self->unk_0xDC;
+        s32 frame = self->unk_0xD8;
+        s32 start = total - 25;
+
+        if (frame > start || total < 25) {
+            s32 flash;
+
+            if (total < 25) {
+                flash = frame * 255 / total;
+            } else {
+                flash = (frame - start) * 255 / 25;
+            }
+            if (self->unk_0xF8 == 2) {
+                flash = flash - lbl_8053D6E0 * self->mPosition.z;
+                flash = flash <= 0 ? 0 : flash;
+            }
+            if (self->unk_0xFC == 5) {
+                params.mPaletteMap.unk_0x14.c.r += flash;
+                params.mPaletteMap.unk_0x14.c.g += flash >> 1;
+            } else {
+                params.mPaletteMap.unk_0x14.c.r += flash;
+                params.mPaletteMap.unk_0x14.c.g += flash;
+                params.mPaletteMap.unk_0x14.c.b += flash;
+            }
+        }
+    }
+    if (self->unk_0x188 > 0) {
+        params.mPaletteMap.unk_0x14.c.r = 200;
+        params.mPaletteMap.unk_0x14.c.g = 65;
+    }
+
+    Mtx_setRotationScale(mtx, lbl_8053D6C0, self->unk_0x290 / lbl_8053D6E4, lbl_8053D6C0, self->unk_0x27C);
+    params.mMtx = &mtx;
+    params.unk_0x2D = 1;
+    fn_801618D0(self, &self->mPosition, &params);
 }

@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f; // size 0x8
+
 typedef struct UnkStruct_8053AAF8_04_0C_3C8 {
     /* 0x000 */ u64 unk_0x00; /* bit flags */
     /* 0x008 */ u8 pad_0x008[0x318];
@@ -698,6 +703,8 @@ void fn_8037AE30(void* self);
 void fn_8038D454(void);
 u8 fn_802DEDFC(s32* direction);
 void fn_802DA788(UnkStruct_802D9FBC* arg0) {
+    s32 i;
+
     if (arg0->unk_0x14 < arg0->unk_0x1C) {
         arg0->unk_0x2C = 1;
         arg0->unk_0x30 = 0;
@@ -706,22 +713,17 @@ void fn_802DA788(UnkStruct_802D9FBC* arg0) {
         arg0->unk_0x30 = 0;
     }
     if (fn_802DEDFC(&arg0->unk_0x2C)) {
-        s32 i;
-
         fn_8038D454();
         fn_801F7CAC(fn_801F856C());
         fn_801F6204(fn_801F856C(), 0);
         fn_80308D0C();
         fn_802D782C(arg0, 0);
         fn_8013C8CC(fn_8013C824());
-        i = 0;
-        arg0->unk_0xC9 = i;
-        for (; i < 4; i++) {
+        arg0->unk_0xC9 = 0;
+        for (i = 0; i < 4; i++) {
             Vec3f pos;
 
-            pos.x = lbl_8046E148[i].x;
-            pos.y = lbl_8046E148[i].y;
-            pos.z = lbl_8046E148[i].z;
+            Vec3f_set(&pos, &lbl_8046E148[i]);
             pos.x += arg0->unk_0xCC;
             pos.y += arg0->unk_0xD0;
             fn_8023F1D4(i, &pos, 2, 0, 0);

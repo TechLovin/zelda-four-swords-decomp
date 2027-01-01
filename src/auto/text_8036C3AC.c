@@ -189,6 +189,11 @@ extern "C" void fn_8036C3AC(Actor* self) {
     topRight.set(self->unk_0x024.x + lbl_80542CBC, self->unk_0x024.y - lbl_80542C9C, lbl_80542C6C);
     bottomLeft.set(self->unk_0x024.x - lbl_80542CBC, self->unk_0x024.y + lbl_80542C9C, lbl_80542C6C);
     bottomRight.set(self->unk_0x024.x + lbl_80542CBC, self->unk_0x024.y + lbl_80542C9C, lbl_80542C6C);
+    pos[0] = self->mPos;
+    pos[1] = topLeft;
+    pos[2] = topRight;
+    pos[3] = bottomLeft;
+    pos[4] = bottomRight;
     createEmitters(self, pos);
     fn_802D7440(fn_802D6A9C(), 0);
 
@@ -196,6 +201,7 @@ extern "C" void fn_8036C3AC(Actor* self) {
         self->mPartPos[i].set(self->mPos.x + lbl_80542CD4 * cosShort(lbl_80474CA4[i]),
                               lbl_80542C84 + (self->mPos.y + lbl_80542CD0 * sinShort(lbl_80474CA4[i])), lbl_80542C6C);
     }
+    self->mPartPos[5] = self->mPos;
 
     s32 count = fn_801F856C()->getCount();
     for (s32 i = 0; i < count; i++) {

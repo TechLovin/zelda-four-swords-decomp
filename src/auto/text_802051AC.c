@@ -105,20 +105,6 @@ static inline bool isPlayerOnLayer(s32 player, s32 layer) {
     return playerLayer == layer;
 }
 
-// Goes to state 3 when a player is hit
-static inline void checkPlayerHit(UnkActor* self) {
-    TBox2 box;
-
-    fn_801F31C4(self, &box);
-    for (int i = 0; i < 4; i++) {
-        if (fn_801CCFE4(i) && isPlayerOnLayer(i, self->mLayer) && fn_80239C00(i, &box, self->mLayer) &&
-            fn_8022F9E4(i, self->unk_0x198, 1, 0)) {
-            fn_80205E0C(self, 3);
-            break;
-        }
-    }
-}
-
 void fn_802051AC(UnkActor* self, s32 arg1) {
     if (self->unk_0x0C4 && self->mPlayer >= 0 && self->mPlayer < 4) {
         if (fn_80204638()->unk_0x0 || isUnk354Set(self)) {

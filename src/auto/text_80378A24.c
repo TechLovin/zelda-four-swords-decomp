@@ -106,6 +106,17 @@ static inline void UnkActor_deleteEffect(UnkActor* self) {
     }
 }
 
+static inline void UnkActor_startFade(UnkActor* self) {
+    s32 i;
+
+    self->mFadeTimer = 50;
+    self->mFadeState = 4;
+    self->mFadeFrame = 0;
+    for (i = 0; i < 4; i++) {
+        fn_80230498(i, fn_8023E724(i), 0xE8, 0xFF, -0x80, -0x80, 1);
+    }
+}
+
 static inline void UnkStruct_801902C0_show(UnkStruct_801902C0* self, const Vec3f* pos, s32 frame) {
     if (self->unk_0x7E0 != NULL && !self->unk_0x7EC) {
         self->unk_0x7D0.x = pos->x;
@@ -114,4 +125,79 @@ static inline void UnkStruct_801902C0_show(UnkStruct_801902C0* self, const Vec3f
         self->unk_0x7DC = frame;
         self->unk_0x7EC = TRUE;
     }
+}
+
+void fn_80378A24(UnkActor* self) {
+    UnkRect rect;
+    UnkStruct_804CB8B0* manager;
+    s32 id;
+    s32 frame;
+
+    if (fn_8037845C(self) == TRUE) {
+        return;
+    }
+
+    rect.left = self->unk_0x060.left;
+    rect.top = self->unk_0x060.top;
+    rect.right = self->unk_0x060.right;
+    rect.bottom = self->unk_0x060.bottom;
+    rect.left += self->mPos.x;
+    rect.top += self->mPos.y;
+    rect.right += self->mPos.x;
+    rect.bottom += self->mPos.y;
+    fn_80239914(&rect, self->mLayer, self->mId);
+
+    id = self->mId;
+    manager = fn_8020D58C();
+    fn_8020D7D0(&manager->mLists[manager->unk_0x0], id);
+    fn_80378680(self);
+
+    switch (self->mState) {
+        case 0:
+            self->unk_0x060.left = lbl_80542FE0;
+            self->unk_0x060.top = lbl_80542FE4;
+            self->unk_0x060.right = lbl_80542FE8;
+            self->unk_0x060.bottom = lbl_80542FDC;
+            if (fn_80378880(self) == TRUE) {
+                if (self->mEffect == NULL) {
+                    self->mEffect =
+                        fn_8013CC50(self->mLayer, &self->mPos, 0x456, 0, 1, NULL, NULL, 1, lbl_80542FD8);
+                }
+                self->mHeight -= lbl_80542FEC;
+                if (self->mHeight < lbl_80542FF0) {
+                    self->mState = 1;
+                }
+                fn_801F0E34(self, 0x50087, 0);
+            } else {
+                UnkActor_deleteEffect(self);
+            }
+            break;
+        case 1:
+            fn_801F0E34(self, 0x50087, 0);
+            self->mWidth -= lbl_80542FF8;
+            if (self->mWidth < 0.01f) {
+                self->mWidth = 0.01f;
+            }
+            self->mHeight -= lbl_80542FEC;
+            if (self->mHeight < lbl_80542FEC) {
+                self->mHeight = 0.01f;
+                if (fn_8023077C()) {
+                    s32 i = 0;
+
+                    self->mFadeTimer = 50;
+                    self->mFadeState = 4;
+                    self->mFadeFrame = 0;
+                    for (; i < 4; i++) {
+                        fn_80230498(i, fn_8023E724(i), 0xE8, 0xFF, -0x80, -0x80, 1);
+                    }
+                }
+                UnkActor_deleteEffect(self);
+            }
+            break;
+    }
+
+    Vec3f_set(&self->mScale, self->mWidth, lbl_80542FD8, self->mHeight);
+    frame = 100 - (s32)(lbl_80543004 * self->mHeight);
+    UnkStruct_801902C0_show(fn_801902C0(), &self->mPos, frame);
+    self->unk_0x251 = TRUE;
 }

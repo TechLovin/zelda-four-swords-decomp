@@ -311,13 +311,35 @@ typedef struct J3DDrawPacket {
     /* 0x24 */ void* mpTexMtxObj;
 } J3DDrawPacket; // size 0x28
 
+typedef struct J3DMtxBuffer {
+    /* 0x00 */ void* mJointTree;
+    /* 0x04 */ u8* mpScaleFlagArr;
+    /* 0x08 */ u8* mpEvlpScaleFlagArr;
+    /* 0x0C */ void* mpAnmMtx;
+    /* 0x10 */ void* mpWeightEvlpMtx;
+    /* 0x14 */ void** mpDrawMtxArr[2];
+    /* 0x1C */ void** mpNrmMtxArr[2];
+    /* 0x24 */ void*** mpBumpMtxArr[2];
+    /* 0x2C */ u32 unk_0x2C;
+    /* 0x30 */ u32 mCurrentViewNo;
+} J3DMtxBuffer; // size 0x34
+
+typedef struct J3DModel {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ struct J3DModelData* mModelData;
+    /* 0x08 */ u32 mFlags;
+    /* 0x0C */ u8 unk_0x0C[0x78];
+    /* 0x84 */ J3DMtxBuffer* mMtxBuffer;
+    /* 0x88 */ J3DVertexBuffer mVertexBuffer;
+} J3DModel; // the rest is in text_800C2710.c
+
 typedef struct J3DShapePacket {
     /* 0x00 */ J3DDrawPacket base;
-    /* 0x28 */ void* mpShape;
-    /* 0x2C */ void* mpMtxBuffer;
+    /* 0x28 */ J3DShape* mpShape;
+    /* 0x2C */ J3DMtxBuffer* mpMtxBuffer;
     /* 0x30 */ void* mpBaseMtxPtr;
     /* 0x34 */ u32 mDiffFlag;
-    /* 0x38 */ void* mpModel;
+    /* 0x38 */ J3DModel* mpModel;
 } J3DShapePacket; // size 0x3C
 
 typedef struct J3DMatPacket {

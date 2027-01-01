@@ -28,3 +28,39 @@ typedef struct UnkEntry_80504A38 {
 extern UnkEntry_80504A38 lbl_80504A38[4][16];
 extern UnkEntry_80504A38 lbl_80505438[4][40];
 
+void fn_80304D64(void) {
+    UnkEntry_80504A38* entry;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        entry = lbl_80504A38[i];
+        for (j = 0; j < 16; entry++, j++) {
+            if (entry->mDone == 1) {
+                entry->mActive = 0;
+                entry->mDone = 0;
+                entry->unk_0x04 = -1;
+            } else if (entry->mActive == 1) {
+                if (entry->mPriority < PRIORITY_MAX) {
+                    entry->mPriority++;
+                }
+            }
+        }
+        entry = lbl_80505438[i];
+        for (j = 0; j < 40; entry++, j++) {
+            if (entry->mDone == 1 && entry->mPriority == 0) {
+                entry->mActive = 0;
+                entry->mDone = 0;
+                entry->unk_0x04 = -1;
+                entry->mPlayer = -1;
+            } else if (entry->mDone == 1) {
+                entry->mPlayer = -1;
+                entry->mPriority = 0;
+            } else if (entry->mActive == 1) {
+                if (entry->mPriority < PRIORITY_MAX) {
+                    entry->mPriority++;
+                }
+            }
+        }
+    }
+}

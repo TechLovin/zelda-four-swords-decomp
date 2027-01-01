@@ -83,6 +83,17 @@ static inline void Vec3f_set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->z = z;
 }
 
+static inline void updateEffect(JPABaseEmitter** effect, const Vec3f* pos, s32 layer, s32 priority) {
+    fn_8013CB44(*effect, pos, layer, priority, 1);
+}
+
+static inline void deleteEffect(JPABaseEmitter** effect) {
+    JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+
+    fn_800EC240(manager, *effect);
+    *effect = NULL;
+}
+
 static inline u8 isFadedOut(const UnkStruct_801EB950* self) {
     u8 result = FALSE;
 
@@ -93,7 +104,8 @@ static inline u8 isFadedOut(const UnkStruct_801EB950* self) {
 }
 
 void fn_801EB418(UnkStruct_801EB950* self, const Vec3f* __restrict pos) {
-    u32 isFinished;
+    Vec3f* __restrict dst = &self->mPos;
+    BOOL isFinished;
     u8 alpha;
     s32 i;
     f32 x;
@@ -102,7 +114,9 @@ void fn_801EB418(UnkStruct_801EB950* self, const Vec3f* __restrict pos) {
     f32 z;
     f32 offsetX;
 
-    Vec3f_copy(&self->mPos, pos);
+    dst->x = pos->x;
+    dst->y = pos->y;
+    dst->z = pos->z;
     self->mAngle += 0x16A;
     if (self->mAlpha != self->mTargetAlpha) {
         f32 step = lbl_8053F690;

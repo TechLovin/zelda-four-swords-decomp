@@ -43,6 +43,11 @@ struct Vec3f {
         z = other.z;
     }
 
+    void set(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
     Vec3f& operator=(const Vec3f& other) {
         __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
         f32 otherZ = other.z;
@@ -125,13 +130,11 @@ extern "C" void fn_80115248(Actor* self) {
     fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C69C);
     self->mPos.y -= lbl_8053C67C;
 
-    Vec3f pos[5] = {
-        self->mPos,
-        Vec3f(self->unk_0x024.x - lbl_8053C698, self->unk_0x024.y - lbl_8053C684, lbl_8053C69C),
-        Vec3f(self->unk_0x024.x + lbl_8053C698, self->unk_0x024.y - lbl_8053C684, lbl_8053C69C),
-        Vec3f(self->unk_0x024.x - lbl_8053C698, self->unk_0x024.y + lbl_8053C684, lbl_8053C69C),
-        Vec3f(self->unk_0x024.x + lbl_8053C698, self->unk_0x024.y + lbl_8053C684, lbl_8053C69C),
-    };
+    Vec3f topLeft(self->unk_0x024.x - lbl_8053C698, self->unk_0x024.y - lbl_8053C684, lbl_8053C69C);
+    Vec3f topRight(self->unk_0x024.x + lbl_8053C698, self->unk_0x024.y - lbl_8053C684, lbl_8053C69C);
+    Vec3f bottomLeft(self->unk_0x024.x - lbl_8053C698, self->unk_0x024.y + lbl_8053C684, lbl_8053C69C);
+    Vec3f bottomRight(self->unk_0x024.x + lbl_8053C698, self->unk_0x024.y + lbl_8053C684, lbl_8053C69C);
+    Vec3f pos[5] = { self->mPos, topLeft, topRight, bottomLeft, bottomRight };
 
     for (i = 0; i < 5; i++) {
         self->mEmitters[i] = fn_8013CC50(self->mLayer, &pos[i], lbl_804648E8[i], 0, lbl_804648F4[i], NULL, NULL, 1, lbl_8053C690);

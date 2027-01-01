@@ -69,6 +69,10 @@ static inline void UnkEffect_stop(UnkEffect* effect) {
     effect->unk_0x24 = 1;
 }
 
+static inline int abs(int n) {
+    return __abs(n);
+}
+
 static inline s32 UnkActor_getHeight(const UnkActor_802A7D40* self, const UnkScene* scene) {
     return self->mPos.y - scene->unk_0xD0;
 }
@@ -90,12 +94,14 @@ extern "C" void fn_802A7D40(UnkActor_802A7D40* self) {
             if (self->mTimer == 0) {
                 self->mState = 1;
                 switch ((u8)self->unk_0x090) {
-                    case 1: {
-                        s32 height = self->mPos.y - scene->unk_0xD0;
-                        if (height < 0) {
+                    case 1:
+                        (s32)(self->mPos.x - scene->unk_0xD0);
+                        UnkActor_getHeight(self, scene);
+                        switch ((s32)(self->mPos.z - scene->unk_0xD0)) {
+                            default:
+                                break;
                         }
                         break;
-                    }
                 }
             }
             break;

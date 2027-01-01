@@ -82,9 +82,14 @@ static inline u8 isInside(const Vec3f* pos, f32 left, f32 top, f32 right, f32 bo
     return result;
 }
 
+static inline BOOL isPlayerLayer(s32 layer, s32 player) {
+    s32 playerLayer = fn_8023DE58(player);
+
+    return playerLayer == layer;
+}
+
 static inline u8 isPlayerOn(const UnkActor_8010645C* self, s32 player) {
     Vec3f pos;
-    s32 layer = self->mLayer;
     f32 x;
     f32 y;
     f32 left;
@@ -92,7 +97,7 @@ static inline u8 isPlayerOn(const UnkActor_8010645C* self, s32 player) {
     f32 right;
     f32 bottom;
 
-    if (layer != fn_8023DE58(player)) {
+    if (!isPlayerLayer(self->mLayer, player)) {
         return FALSE;
     }
     Vec3f_copy(&pos, fn_8023E724(player));
@@ -108,16 +113,14 @@ static inline u8 isPlayerOn(const UnkActor_8010645C* self, s32 player) {
     return FALSE;
 }
 
-void fn_8010645C(UnkActor_8010645C* self) {
-    Vec3f offset;
-    s32 i;
-
+#pragma cplusplus on
+extern "C" void fn_8010645C(UnkActor_8010645C* self) {
     fn_801F5930(self);
     switch (self->mState) {
         case 3:
             break;
         case 0:
-            for (i = 0; i < 4; i++) {
+            for (s32 i = 0; i < 4; i++) {
                 if (!isPlayerOn(self, i)) {
                     return;
                 }
@@ -125,13 +128,15 @@ void fn_8010645C(UnkActor_8010645C* self) {
             self->mState = 1;
             Vec3f_copy(&self->unk_0x274, &self->mPos);
             break;
-        case 1:
+        case 1: {
+            Vec3f offset;
+
             self->mTimer++;
             Vec3f_set(&offset, lbl_8053C274, lbl_8053C27C, lbl_8053C274);
             Vec3f_add(&self->mPos, &offset);
             self->unk_0x280 *= lbl_8053C280;
             self->unk_0x284 *= lbl_8053C280;
-            for (i = 0; i < 4; i++) {
+            for (s32 i = 0; i < 4; i++) {
                 fn_8022DF48(i);
                 fn_8023DF68(i, &offset);
             }
@@ -140,6 +145,7 @@ void fn_8010645C(UnkActor_8010645C* self) {
                 self->mTimer = 0;
             }
             break;
+        }
         case 2:
             fn_802D9FF4(fn_802D6A9C(), self->unk_0x29C, self->unk_0x2A0);
             fn_80136798(lbl_8053AAF8, 0xD, 0);
@@ -147,3 +153,4 @@ void fn_8010645C(UnkActor_8010645C* self) {
             break;
     }
 }
+#pragma cplusplus reset

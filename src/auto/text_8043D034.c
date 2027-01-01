@@ -77,10 +77,6 @@ void fn_8030C5F0(UnkCamera* self, const Vec3f* pos, u8 useScissor, u8 normalized
 s32 fn_803837A4(char* dst, s32 messageId, s32 player, s32 number, f32 width, f32 charWidth);
 void fn_80402E08(UnkPane* self, f32 x, f32 y);
 
-static inline void getMessageText(char* dst, s32 messageId, f32 width, s32 player, s32 number) {
-    fn_803837A4(dst, messageId, player, number, width, lbl_80543CCC);
-}
-
 static inline int getFbWidth(JUTVideo* video) {
     return video->mRenderObj->fbWidth;
 }

@@ -91,3 +91,78 @@ void fn_804023D0(UnkPaneMove* self, J2DPane* pane, u8 alpha);
 u8 fn_80402628(UnkPaneMove* self, s16 duration, u8 start, u8 end);
 u8 fn_80402B10(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
 }
+
+static inline void UnkStruct_803CE11C_resetPaneAlphas(UnkStruct_803CE11C* self) {
+    for (s32 i = 0; i < 9; i++) {
+        fn_804023D0(self->unk_0x020, self->mScreen->search(lbl_80476938[i]), self->mPaneAlpha[i]);
+    }
+}
+
+extern "C" void fn_803CE11C(UnkStruct_803CE11C* self) {
+    u32 cardState = fn_803B9940(&lbl_8051C1A0, 0);
+
+    if (self->unk_0x020->getGlobalPosX() - self->unk_0x020->getInitPosX() < lbl_80543498) {
+        fn_80402B10(self->unk_0x020, lbl_8050DB0C.unk_0x1D2, 0, lbl_80543458, lbl_80543498);
+        fn_80402628(self->unk_0x020, lbl_8050DB0C.unk_0x1D2, self->unk_0x020->mAlpha, 0);
+        for (int i = 0; i < 9; i++) {
+            fn_804023D0(self->unk_0x020, self->mScreen->search(lbl_80476938[i]), self->mPaneAlpha[i]);
+        }
+        self->unk_0x117 = 0;
+    } else {
+        switch (cardState) {
+            case 0:
+                self->unk_0x080 = 0x4C;
+                self->mPrevState = self->mState;
+                self->unk_0x1A4 = 1;
+                fn_803C24BC(self);
+                self->mState = 2;
+                lbl_8050EC80.unk_0x08 = 0;
+                break;
+            case 8:
+                self->unk_0x080 = 0x4D;
+                self->mPrevState = self->mState;
+                self->unk_0x1A4 = 1;
+                self->mState = 2;
+                break;
+            case 9:
+                self->unk_0x080 = 0x4E;
+                self->mPrevState = self->mState;
+                self->unk_0x1A4 = 1;
+                self->mState = 2;
+                break;
+            case 10:
+                self->unk_0x080 = 0x4F;
+                self->mPrevState = self->mState;
+                self->unk_0x1A4 = 1;
+                self->mState = 2;
+                break;
+            case 6:
+            case 7:
+                self->unk_0x080 = 0x50;
+                self->mPrevState = self->mState;
+                self->mState = 11;
+                break;
+            case 11:
+            case 12:
+                self->unk_0x080 = 0x51;
+                self->mPrevState = self->mState;
+                self->unk_0x1A4 = 1;
+                self->mState = 2;
+                break;
+            case 2:
+                fn_803B9B8C(&lbl_8051C1A0);
+                self->unk_0x080 = 0;
+                self->mPrevState = self->mState;
+                self->mState = 17;
+                break;
+            case 1:
+                self->unk_0x080 = 0x57;
+                self->mPrevState = self->mState;
+                self->mState = 7;
+                break;
+            default:
+                self->unk_0x080 = 0;
+                break;
+        }
+    }
+}

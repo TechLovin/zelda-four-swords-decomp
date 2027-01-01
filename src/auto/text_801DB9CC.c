@@ -83,6 +83,35 @@ static inline BOOL Vec2f_isZero(const Vec2f* v) {
     return Vec2f_lengthSq(v) <= lbl_8053F2FC * lbl_80539D44[0];
 }
 
+static inline f32 lengthSquared(f32 x, f32 y) {
+    f32 xSq = x * x;
+    f32 ySq = y * y;
+
+    return xSq + ySq;
+}
+
+static inline BOOL isZero(f32 x, f32 y) {
+    return lengthSquared(x, y) <= lbl_8053F2FC * lbl_80539D44[0];
+}
+
+static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
+    v->x = x;
+    v->y = y;
+}
+
+static inline void Vec2f_scale(Vec2f* v, f32 scale) {
+    v->x *= scale;
+    v->y *= scale;
+}
+
+static inline void Vec2f_setRotated(Vec2f* dst, f32 x, f32 y, s16 angle) {
+    f32 cos = cosShort(angle);
+    f32 sin = sinShort(angle);
+
+    dst->x = x * cos - y * sin;
+    dst->y = x * sin + y * cos;
+}
+
 static inline f32 sqrtf(f32 x) {
     f32 guess;
 
@@ -114,17 +143,19 @@ void fn_801DB9CC(Actor* self) {
     self->unk_0x2DE = 0;
     self->unk_0x2DC = fn_801CD664(0x10000);
     if (self->unk_0x16C == -1) {
-        BOOL zero = Vec2f_isZero(&self->unk_0x2B4);
+        Vec2f velocity;
 
-        if (!zero) {
+        velocity.x = self->unk_0x2B4.x;
+        velocity.y = self->unk_0x2B4.y;
+        if (Vec2f_isZero(&velocity) == FALSE) {
             Vec2f direction;
 
-            if (self->unk_0x2B4.x < lbl_8053F2E4) {
+            if (velocity.x < lbl_8053F2E4) {
                 self->unk_0x230 |= 0x2000;
-                Vec2f_rotate(&direction, &self->unk_0x2B4, -0x4000);
+                Vec2f_rotate(&direction, &velocity, -0x4000);
             } else {
                 self->unk_0x230 &= ~0x2000;
-                Vec2f_rotate(&direction, &self->unk_0x2B4, 0x4000);
+                Vec2f_rotate(&direction, &velocity, 0x4000);
             }
             if (fn_801CD664(2) == 0) {
                 direction.x = -direction.x;

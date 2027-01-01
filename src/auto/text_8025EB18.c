@@ -107,10 +107,10 @@ extern "C" u8 fn_8025EB18(UnkPlayer* self) {
         f32 x = to.left;
         f32 y = to.top;
         const UnkBox& from = getLayerBox(self->mLayer);
-        f32 newY = pos.y + (y - from.top);
-        f32 newX = pos.x + (x - from.left);
-        pos.y = newY;
-        pos.x = newX;
+        f32 offsetY = y - from.top;
+        f32 offsetX = x - from.left;
+        pos.x += offsetX;
+        pos.y += offsetY;
 
         u16 type = fn_8022461C(&pos, fn_8023DE58(self->unk_0xD70));
         if ((fn_802265DC(&pos, fn_8023DE58(self->unk_0xD70), 1) && type != 0xE && type != 0x39 && type != 0xD) ||

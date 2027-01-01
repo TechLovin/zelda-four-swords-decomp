@@ -50,3 +50,74 @@ static inline void setTile(s32 layer, s32 index, u16 tile) {
     fn_802D782C(fn_802D6A9C(), 1);
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
 }
+
+// Writes a block of 4x4 tiles.
+static inline void setTileBlock(s32 layer, s32 index, const u16 (*tiles)[4]) {
+    s32 row;
+    s32 column;
+    s32 tileIndex;
+
+    for (row = 0; row < 4; row++) {
+        tileIndex = index;
+        for (column = 0; column < 4; column++) {
+            setTile(layer, tileIndex, tiles[row][column]);
+            tileIndex++;
+            if ((tileIndex & 0xF) == 0) {
+                tileIndex += 0xF0;
+            }
+        }
+        index = getBelowIndex(index);
+    }
+}
+
+void fn_8029D8F0(void* self, UnkVec2_80226AE0* pos, s32 layer, s32 layerOffset, s32 type) {
+    UnkStruct_802D6A9C* scene = fn_802D6A9C();
+    UnkRect_80226AE0 rect = (layer & 0xFE) < 8 ? scene->unk_0xCC : scene->unk_0xDC;
+    s32 x = pos->x - rect.left;
+    s32 y = pos->y - rect.top;
+    s32 start;
+    s32 index;
+    s32 tileIndex;
+    s32 row;
+    s32 column;
+
+    if (x < 0) {
+        x = 0;
+    } else if (x >= 0x200) {
+        x = 0x1FF;
+    }
+    if (y < 0) {
+        y = 0;
+    } else if (y >= 0x200) {
+        y = 0x1FF;
+    }
+    x -= 0x10;
+    y -= 0x30;
+    start = ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
+
+    index = start;
+    for (row = 0; row < 4; row++) {
+        tileIndex = index;
+        for (column = 0; column < 4; column++) {
+            setTile(layer + layerOffset, tileIndex, lbl_8046C5A0[type][row][column]);
+            tileIndex++;
+            if ((tileIndex & 0xF) == 0) {
+                tileIndex += 0xF0;
+            }
+        }
+        index = getBelowIndex(index);
+    }
+
+    index = getBelowIndex(start);
+    for (row = 0; row < 4; row++) {
+        tileIndex = index;
+        for (column = 0; column < 4; column++) {
+            setTile(layer, tileIndex, lbl_8046C528[type][row][column]);
+            tileIndex++;
+            if ((tileIndex & 0xF) == 0) {
+                tileIndex += 0xF0;
+            }
+        }
+        index = getBelowIndex(index);
+    }
+}

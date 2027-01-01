@@ -744,6 +744,84 @@ BOOL fn_80428C6C(void) {
     return -1;
 }
 
+void fn_80428CBC(u32 retraceCount) {
+    THPTextureSet* decodedTexture;
+    u32 frame;
+
+    if (lbl_8053AE90 != NULL) {
+        lbl_8053AE90(retraceCount);
+    }
+
+    decodedTexture = (THPTextureSet*)-1;
+
+    if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mState == 2) {
+        if (lbl_8052AAD0.mDvdError || lbl_8052AAD0.mVideoError) {
+            lbl_8052AAD0.mInternalState = lbl_8052AAD0.mState = 5;
+            return;
+        }
+
+        lbl_8052AAD0.mRetraceCount++;
+
+        if (lbl_8052AAD0.mRetraceCount == 0) {
+            if (fn_804290B4()) {
+                if (lbl_8052AAD0.mAudioExist) {
+                    if (lbl_8052AAD0.mCurVideoNumber - lbl_8052AAD0.mCurAudioNumber <= 1) {
+                        decodedTexture = fn_8042E2C4(0);
+                        lbl_8052AAD0.mVideoDecodeCount--;
+                        lbl_8052AAD0.mCurVideoNumber++;
+                    } else {
+                        lbl_8052AAD0.mInternalState = 2;
+                    }
+                } else {
+                    decodedTexture = fn_8042E2C4(0);
+                }
+            } else {
+                lbl_8052AAD0.mRetraceCount = -1;
+            }
+        } else {
+            if (lbl_8052AAD0.mRetraceCount == 1) {
+                lbl_8052AAD0.mInternalState = 2;
+            }
+            if (fn_80428F74()) {
+                if (lbl_8052AAD0.mAudioExist) {
+                    if (lbl_8052AAD0.mCurVideoNumber - lbl_8052AAD0.mCurAudioNumber <= 1) {
+                        decodedTexture = fn_8042E2C4(0);
+                        lbl_8052AAD0.mVideoDecodeCount--;
+                        lbl_8052AAD0.mCurVideoNumber++;
+                    }
+                } else {
+                    decodedTexture = fn_8042E2C4(0);
+                }
+            }
+        }
+
+        if (decodedTexture != NULL && decodedTexture != (THPTextureSet*)-1) {
+            if (lbl_8052AAD0.mDispTextureSet != NULL) {
+                fn_80429894(lbl_8052AAD0.mDispTextureSet);
+            }
+            lbl_8052AAD0.mDispTextureSet = decodedTexture;
+        }
+
+        if (!(lbl_8052AAD0.mPlayFlag & 1)) {
+            if (lbl_8052AAD0.mAudioExist) {
+                frame = lbl_8052AAD0.mCurAudioNumber + lbl_8052AAD0.mInitReadFrame;
+                if (frame == lbl_8052AAD0.mNumFrames && lbl_8052AAD0.mPlayAudioBuffer == NULL) {
+                    lbl_8052AAD0.mState = lbl_8052AAD0.mInternalState = 3;
+                }
+            } else {
+                if (lbl_8052AAD0.mDispTextureSet != NULL) {
+                    frame = lbl_8052AAD0.mDispTextureSet->mFrameNumber + lbl_8052AAD0.mInitReadFrame;
+                } else {
+                    frame = lbl_8052AAD0.mInitReadFrame - 1;
+                }
+                if (frame == lbl_8052AAD0.mNumFrames - 1 && decodedTexture == NULL) {
+                    lbl_8052AAD0.mState = lbl_8052AAD0.mInternalState = 3;
+                }
+            }
+        }
+    }
+}
+
 u32 VIGetTvFormat(void);
 u8 fn_80428F74(void) {
     s32 frameRate;

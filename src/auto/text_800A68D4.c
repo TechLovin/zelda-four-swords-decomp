@@ -1415,7 +1415,11 @@ extern "C" {
 J2DPrint* fn_8009AB8C(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 lineSpacing, JUTColor charColor, JUTColor gradColor,
                       JUTColor black, JUTColor white);
 void* fn_8009AC20(void* self, s16 flag);                                           /* J2DPrint::~J2DPrint */
+void fn_8009AF54(J2DPrint* self, f32 x, f32 y);                                    /* J2DPrint::locate */
 f32 fn_8009AF70(J2DPrint* self, f32 x, f32 y, u8 alpha, const char* format, ...);  /* J2DPrint::print */
+/* J2DPrint::printReturn */
+void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 height, int hBinding, int vBinding, f32 x, f32 y,
+                 u8 alpha);
 void fn_80046898(Mtx mtx);                                                         /* PSMTXIdentity */
 void fn_8005E8B8(u8 num);                                                          /* GXSetNumIndStages */
 void fn_8005E8DC(s32 tevStage);                                                    /* GXSetTevDirect */

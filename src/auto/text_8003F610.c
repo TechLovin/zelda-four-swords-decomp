@@ -2542,11 +2542,6 @@ void OSInitAlarm(void) {
 }
 
 extern u16 lbl_80539C18;
-void OSCreateAlarm(OSAlarm* alarm) {
-    alarm->handler = NULL;
-    alarm->tag = 0;
-}
-
 extern void PPCMtdec(u32 newDec);
 
 static inline void SetTimer(OSAlarm* alarm) {
@@ -2559,6 +2554,11 @@ static inline void SetTimer(OSAlarm* alarm) {
     } else {
         PPCMtdec(0x7FFFFFFF);
     }
+}
+
+void OSCreateAlarm(OSAlarm* alarm) {
+    alarm->handler = NULL;
+    alarm->tag = 0;
 }
 
 extern void InsertAlarm(OSAlarm* alarm, s64 fire, void (*handler)(OSAlarm* alarm, OSContext* context));

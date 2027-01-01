@@ -14,8 +14,10 @@ struct Vec3f {
     }
 
     Vec3f& operator=(const Vec3f& other) {
+        f32 otherZ = other.z;
+
         *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
-        z = other.z;
+        z = otherZ;
         return *this;
     }
 
@@ -93,42 +95,34 @@ static inline bool UnkActor_isOnPlayerLayer(const UnkActor_8032B0A4* self, s32 p
 
 #pragma cplusplus on
 extern "C" void fn_8032B7C0(UnkActor_8032B0A4* self) {
-    s32 i;
-    u8 isNear;
-    s32 layer;
-
     if (self->unk_0x094 == 0x23 || self->unk_0x094 == 0x24) {
         return;
     }
 
-    layer = self->mLayer;
-    isNear = FALSE;
-    if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 0) {
+    bool isNear = false;
+    if (UnkScene_getUnk131DF(fn_802D6A9C(), self->mLayer) == 0) {
         if (self->mState == 1 || self->mState == 9) {
-            for (i = 0; i < 4; i++) {
-                if (fn_8023A51C(i)) {
-                    layer = self->mLayer;
-                    if (layer == fn_8023DE58(i) &&
-                        !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8)) {
-                        isNear = TRUE;
-                        break;
-                    }
+            for (s32 i = 0; i < 4; i++) {
+                if (fn_8023A51C(i) && UnkActor_isOnPlayerLayer(self, i) &&
+                    !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8)) {
+                    isNear = true;
+                    break;
                 }
             }
             if (isNear && self->mPos.z <= lbl_80541D98) {
                 self->mVelocity.z = lbl_80541DBC;
                 switch (fn_8023A240()) {
                     case 0:
-                        self->mVelocity = Vec3f(lbl_80541DB0, lbl_80541D88, self->mVelocity.z);
+                        self->mVelocity = Vec3f(-2.0f, 0.0f, self->mVelocity.z);
                         break;
                     case 1:
-                        self->mVelocity = Vec3f(lbl_80541DA0, lbl_80541D88, self->mVelocity.z);
+                        self->mVelocity = Vec3f(2.0f, 0.0f, self->mVelocity.z);
                         break;
                     case 2:
-                        self->mVelocity = Vec3f(lbl_80541D88, lbl_80541DB0, self->mVelocity.z);
+                        self->mVelocity = Vec3f(0.0f, -2.0f, self->mVelocity.z);
                         break;
                     case 3:
-                        self->mVelocity = Vec3f(lbl_80541D88, lbl_80541DA0, self->mVelocity.z);
+                        self->mVelocity = Vec3f(0.0f, 2.0f, self->mVelocity.z);
                         break;
                 }
                 self->mBounceCount = 1;
@@ -136,37 +130,34 @@ extern "C" void fn_8032B7C0(UnkActor_8032B0A4* self) {
             }
         }
     } else if (self->mState == 0 || self->mState == 1 || self->mState == 9) {
-        self->unk_0x284.x = self->unk_0x284.y = self->unk_0x284.z = lbl_80541D88;
+        self->unk_0x284.x = self->unk_0x284.y = self->unk_0x284.z = 0.0f;
         self->unk_0x283 = 1;
         self->unk_0x27E = fn_801F2618(self, &self->unk_0x284, 0);
         if (self->unk_0x283 == 1) {
             self->mPos = self->unk_0x29C;
         }
         if (self->mState != 0) {
-            for (i = 0; i < 4; i++) {
-                if (fn_8023A51C(i)) {
-                    layer = self->mLayer;
-                    if (layer == fn_8023DE58(i) &&
-                        !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8)) {
-                        isNear = TRUE;
-                        break;
-                    }
+            for (s32 i = 0; i < 4; i++) {
+                if (fn_8023A51C(i) && UnkActor_isOnPlayerLayer(self, i) &&
+                    !(squaredDistanceXY(fn_8023A478(i), &self->mPos) > lbl_80541DB8)) {
+                    isNear = true;
+                    break;
                 }
             }
             if (isNear && self->unk_0x27E) {
                 self->mVelocity.y = lbl_80541DC0;
                 switch (fn_8023A240()) {
                     case 0:
-                        self->mVelocity = Vec3f(lbl_80541DA0, self->mVelocity.y, lbl_80541D88);
+                        self->mVelocity = Vec3f(2.0f, self->mVelocity.y, 0.0f);
                         break;
                     case 1:
-                        self->mVelocity = Vec3f(lbl_80541DB0, self->mVelocity.y, lbl_80541D88);
+                        self->mVelocity = Vec3f(-2.0f, self->mVelocity.y, 0.0f);
                         break;
                     case 2:
-                        self->mVelocity = Vec3f(lbl_80541D88, self->mVelocity.y, lbl_80541D88);
+                        self->mVelocity = Vec3f(0.0f, self->mVelocity.y, 0.0f);
                         break;
                     case 3:
-                        self->mVelocity = Vec3f(lbl_80541D88, self->mVelocity.y, lbl_80541D88);
+                        self->mVelocity = Vec3f(0.0f, self->mVelocity.y, 0.0f);
                         break;
                 }
                 self->mBounceCount = 1;

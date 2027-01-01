@@ -294,8 +294,6 @@ extern "C" JKRADCommand* fn_8007EF58(JKRADCommand* command) {
     JKRDvdFile* dvdFile = command->mDvdFile;
     s32 compression = 0;
     u32 expandSize;
-    u32 fileSize;
-    void* stream;
 
     fn_80043568(&dvdFile->unk_0x34);
     if (command->mReturnSize != 0) {
@@ -305,11 +303,11 @@ extern "C" JKRADCommand* fn_8007EF58(JKRADCommand* command) {
     if (dvdFile->unk_0x50 != 0) {
         result = false;
     } else {
+        void* stream;
+        u32 fileSize;
+
         dvdFile->unk_0x50 = fn_80045214();
-        stream = fn_8008440C(0x10, lbl_8053A8A8, -4);
-        if (stream != 0) {
-            stream = fn_800874D0(stream, dvdFile);
-        }
+        stream = newFileInputStream(dvdFile);
         dvdFile->unk_0x54 = stream;
 
         fileSize = ((JKRFile*)dvdFile)->getFileSize();

@@ -74,3 +74,15 @@ static inline s32 remapIndex(s32 index) {
 static inline u8 getState(s32 index) {
     return lbl_8053AD78->unk_0x114[remapIndex(index)]->unk_0x24;
 }
+
+extern "C" u8 fn_80388CAC(s32 player, s32 id) {
+    s32 index = remapIndex(player);
+
+    if (getState(index) == 0) {
+        return true;
+    }
+    if (fn_803865B8(player)) {
+        return fn_80384C58(player, id);
+    }
+    return false;
+}

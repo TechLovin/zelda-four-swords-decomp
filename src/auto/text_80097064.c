@@ -1255,6 +1255,26 @@ public:
         fn_80086AF8(this, &value, sizeof(value));
         return value;
     }
+    u32 readU32() {
+        u32 value;
+        fn_80086AF8(this, &value, sizeof(value));
+        return value;
+    }
+    s16 readS16() {
+        s16 value;
+        fn_80086AF8(this, &value, sizeof(value));
+        return value;
+    }
+    u16 readU16() {
+        u16 value;
+        fn_80086AF8(this, &value, sizeof(value));
+        return value;
+    }
+    u8 readU8() {
+        u8 value;
+        fn_80086AF8(this, &value, sizeof(value));
+        return value;
+    }
     bool isGood() const { return mState == 0; }
 
     /* 0x04 */ u8 mState;
@@ -2235,19 +2255,35 @@ extern "C" s16 fn_80096890(f32 value, u8 fracBits); /* J2DCast_F32_TO_S16 */
 #pragma cplusplus on
 extern "C" void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTexture* texture, s32 binding, s32 mirror,
                             bool rotate90) {
-    u8 bindLeft;
-    u8 bindRight;
-    u8 bindTop;
-    u8 bindBottom;
+    bool bindLeft;
+    bool bindRight;
+    bool bindTop;
+    bool bindBottom;
 
     if (!rotate90) {
-        bindLeft = (mirror & 2) ? (binding & 4) != 0 : (binding & 8) != 0;
-        bindRight = (mirror & 2) ? (binding & 8) != 0 : (binding & 4) != 0;
+        if (mirror & 2) {
+            bindLeft = (binding & 4) != 0;
+        } else {
+            bindLeft = (binding & 8) != 0;
+        }
+        if (mirror & 2) {
+            bindRight = (binding & 8) != 0;
+        } else {
+            bindRight = (binding & 4) != 0;
+        }
         bindTop = (mirror & 1) ? (binding & 1) != 0 : (binding & 2) != 0;
         bindBottom = (mirror & 1) ? (binding & 2) != 0 : (binding & 1) != 0;
     } else {
-        bindLeft = (mirror & 2) ? (binding & 1) != 0 : (binding & 2) != 0;
-        bindRight = (mirror & 2) ? (binding & 2) != 0 : (binding & 1) != 0;
+        if (mirror & 2) {
+            bindLeft = (binding & 1) != 0;
+        } else {
+            bindLeft = (binding & 2) != 0;
+        }
+        if (mirror & 2) {
+            bindRight = (binding & 2) != 0;
+        } else {
+            bindRight = (binding & 1) != 0;
+        }
         bindTop = (mirror & 1) ? (binding & 8) != 0 : (binding & 4) != 0;
         bindBottom = (mirror & 1) ? (binding & 4) != 0 : (binding & 8) != 0;
     }

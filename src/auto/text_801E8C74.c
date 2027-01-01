@@ -61,24 +61,24 @@ static inline s16 atan2Angle(f32 y, f32 x) {
 
 // Angle from a point a little way into a segment of the curve to the actor. The curve's end points count twice.
 static inline s16 getCurveAngle(UnkActor* self, s32 segment) {
-    f32 x3, y3;
-    f32 x0, y0;
-    f32 x1, y1;
     f32 x2, y2;
+    f32 x1, y1;
+    f32 x0, y0;
+    f32 x3, y3;
     f32 x, y;
     f32 dx, dy;
 
-    x1 = self->unk_0x2B0[segment].x;
-    y1 = self->unk_0x2B0[segment].y;
-    x2 = self->unk_0x2B0[segment + 1].x;
-    y2 = self->unk_0x2B0[segment + 1].y;
     if (segment == 0) {
-        x0 = x1;
-        y0 = y1;
+        x0 = self->unk_0x2B0[segment].x;
+        y0 = self->unk_0x2B0[segment].y;
     } else {
         x0 = self->unk_0x2B0[segment - 1].x;
         y0 = self->unk_0x2B0[segment - 1].y;
     }
+    x1 = self->unk_0x2B0[segment].x;
+    y1 = self->unk_0x2B0[segment].y;
+    x2 = self->unk_0x2B0[segment + 1].x;
+    y2 = self->unk_0x2B0[segment + 1].y;
     if (segment == self->unk_0x2AD - 2) {
         x3 = x2;
         y3 = y2;
@@ -98,13 +98,6 @@ static inline s16 getCurveAngle(UnkActor* self, s32 segment) {
 
 void fn_801E8C74(UnkActor* self, s32 id) {
     Vec2f offset;
-    f32 x3, y3;
-    f32 x0, y0;
-    f32 x1, y1;
-    f32 x2, y2;
-    f32 x, y;
-    f32 dx, dy;
-    s32 segment;
     u8 valid;
     s32 i;
 
@@ -123,34 +116,7 @@ void fn_801E8C74(UnkActor* self, s32 id) {
 
     Vec3f_set(&self->mPos, self->unk_0x2B0[0].x, self->unk_0x2B0[0].y, lbl_8053F5FC);
 
-    // A point a little way into the first segment; the curve's end points count twice.
-    segment = 0;
-    x1 = self->unk_0x2B0[segment].x;
-    y1 = self->unk_0x2B0[segment].y;
-    x2 = self->unk_0x2B0[segment + 1].x;
-    y2 = self->unk_0x2B0[segment + 1].y;
-    if (segment == 0) {
-        x0 = x1;
-        y0 = y1;
-    } else {
-        x0 = self->unk_0x2B0[segment - 1].x;
-        y0 = self->unk_0x2B0[segment - 1].y;
-    }
-    if (segment == self->unk_0x2AD - 2) {
-        x3 = x2;
-        y3 = y2;
-    } else {
-        x3 = self->unk_0x2B0[segment + 2].x;
-        y3 = self->unk_0x2B0[segment + 2].y;
-    }
-    y = fn_801CD6D8(y0, y1, y2, y3, lbl_8053F604);
-    x = fn_801CD6D8(x0, x1, x2, x3, lbl_8053F604);
-
-    dx = self->mPos.x;
-    dy = self->mPos.y;
-    dx -= x;
-    dy -= y;
-    self->unk_0x3BC = atan2Angle(dx, dy);
+    self->unk_0x3BC = getCurveAngle(self, 0);
     fn_801E9C00(self->unk_0x3BC, &offset);
     self->unk_0x060.left += offset.x;
     self->unk_0x060.top += offset.y;

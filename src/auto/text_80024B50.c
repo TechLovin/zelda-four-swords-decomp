@@ -183,6 +183,44 @@ static inline void JAISeq_delete(JAISeq* seq) {
     }
 }
 
+static inline f32 JAITransition_apply(JAITransition* transition, f32 value) {
+    if (transition->mRemainingSteps > 1) {
+        transition->mRemainingSteps--;
+        value += transition->mIncrement;
+    } else if (transition->mRemainingSteps == 1) {
+        transition->mRemainingSteps = 0;
+        value = transition->mTarget;
+    }
+    return value;
+}
+
+static inline void JAISoundParamsMove_calc(JAISoundParamsMove* move) {
+    move->mParams.mVolume = JAITransition_apply(&move->mVolume, move->mParams.mVolume);
+    move->mParams.mPitch = JAITransition_apply(&move->mPitch, move->mParams.mPitch);
+    move->mParams.mFxMix = JAITransition_apply(&move->mFxMix, move->mParams.mFxMix);
+    move->mParams.mDolby = JAITransition_apply(&move->mDolby, move->mParams.mDolby);
+    move->mParams.mPan = JAITransition_apply(&move->mPan, move->mParams.mPan);
+}
+
+extern "C" {
+void fn_80024150(JAISeq* self);
+u8 fn_80087298(JSUPtrList* self, JSUPtrLink* link); /* JSUPtrList::remove */
+}
+
+/* JAISeqMgr::freeDeadSeq_ */
+static inline void JAISeqMgr_freeDeadSeq(JAISeqMgr* self) {
+    JSUPtrLink* link = self->mSeqList.mHead;
+    while (link != NULL) {
+        JAISeq* seq = (JAISeq*)link->mObject;
+        JSUPtrLink* next = link->mNext;
+        if (seq->mState == 6) {
+            fn_80087298(&self->mSeqList, link);
+            JAISeq_delete(seq);
+        }
+        link = next;
+    }
+}
+
 /* JAISeqDataRegion::intersects */
 static inline bool intersects(const JAISeqDataRegion& region, const JAISeqData& seqData) {
     if (region.mAddr + region.mSize < seqData.mAddr) {

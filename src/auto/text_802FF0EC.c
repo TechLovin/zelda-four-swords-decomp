@@ -9,6 +9,7 @@ typedef struct {
     /* 0xC */ s32 height;
 } UnkRect;
 
+#pragma cplusplus on
 /* one entry per player in the arrays of 4 */
 typedef struct {
     /* 0x0000 */ u8 unk_0x0000[0xFC];

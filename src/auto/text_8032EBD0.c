@@ -124,3 +124,66 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541E44;
 }
+
+void fn_8032EBD0(UnkActor_8032EBD0* self) {
+    self->mKind = (self->mParams >> 16) & 0xFF;
+    self->unk_0x264 = self->mParams & 7;
+    self->unk_0x284 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->mAngle = 0;
+    self->mAngleSpeed = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x268 = 0;
+    self->unk_0x108 = 10000;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = -1;
+    self->unk_0x098 = 0;
+    self->mStartPos.x = self->mPos.x;
+    self->mStartPos.y = self->mPos.y;
+    self->mStartPos.z = self->mPos.z;
+    self->mAngleSpeed = 100;
+    self->unk_0x238 = lbl_80541E44;
+    self->unk_0x23C = lbl_80541E40;
+    if (self->unkVirtual_0x34()) {
+        fn_801F3668(self);
+        return;
+    }
+
+    self->mRadius = lbl_80541E80;
+    self->mState = 0;
+    self->mAngle = lbl_80541E84 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+
+    switch (self->mKind) {
+        case 1:
+            self->mPos.z = lbl_80541E50;
+            self->unk_0x098 = 2;
+            self->unk_0x098 |= (s32)(lbl_80541E88 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+            break;
+        case 2:
+            self->mPos.z = lbl_80541E50;
+            self->unk_0x098 |= (s32)(lbl_80541E88 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+            break;
+        case 3:
+            self->mAngleSpeed = -100;
+            /* fallthrough */
+        case 4:
+            self->mPos.z = lbl_80541E50;
+            self->mPos.x = self->mStartPos.x + self->mRadius * lbl_8052EBC0[(u16)self->mAngle >> 5].sin;
+            self->mPos.y = self->mStartPos.y + self->mRadius * lbl_8052EBC0[(u16)self->mAngle >> 5].cos;
+            break;
+        case 6:
+            self->mState = 4;
+            break;
+        case 5:
+            self->mState = 3;
+            break;
+    }
+
+    Vec3f_set(&self->unk_0x26C, lbl_80541E40, lbl_80541E40, lbl_80541E40);
+    Vec3f_set(&self->mVelocity, lbl_80541E40, lbl_80541E40, lbl_80541E40);
+    Rect2f_set(&self->unk_0x080, lbl_80541E8C, lbl_80541E8C, lbl_80541E90, lbl_80541E90);
+    Rect2f_set(&self->unk_0x060, lbl_80541E94, lbl_80541E94, lbl_80541E54, lbl_80541E54);
+}

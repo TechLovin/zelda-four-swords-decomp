@@ -580,9 +580,17 @@ static inline void resetBit(BitSet256* self, u32 index) {
     fn_8003EC9C(self, index);
 }
 
-static inline void resetAllBits(BitSet256* self) {
+/* JAUSection::TSectionData::resetRegisteredWaveBanks */
+static inline void JAUSectionData_resetWaveBanks(JAUSectionData* self) {
     for (u32 i = 0; i < 255; i++) {
-        resetBit(self, i);
+        resetBit(&self->mRegisteredWaveBanks, i);
+    }
+}
+
+/* JAUSection::TSectionData::resetRegisteredBanks */
+static inline void JAUSectionData_resetBanks(JAUSectionData* self) {
+    for (u32 i = 0; i < 255; i++) {
+        resetBit(&self->mRegisteredBanks, i);
     }
 }
 
@@ -594,16 +602,22 @@ static inline void JAUSectionData_ct(JAUSectionData* self) {
     fn_8003ECE4(&self->mRegisteredBanks);
     fn_80086F44(&self->mBankTables);
     fn_80086F44(&self->unk_0xC4);
-    resetAllBits(&self->mRegisteredWaveBanks);
-    resetAllBits(&self->mRegisteredBanks);
+    JAUSectionData_resetWaveBanks(self);
+    JAUSectionData_resetBanks(self);
     self->mBst = 0;
     self->mBstn = 0;
     self->mSeqCollection = 0;
 }
 
+/* JKRDisposer::JKRDisposer */
+static inline void* JKRDisposer_ct(void* self) {
+    fn_8007E6F4(self);
+    return self;
+}
+
 /* JAUSection::JAUSection */
 static inline JAUSection* JAUSection_ct(JAUSection* self, JAUSectionHeap* sectionHeap, u32 sectionID, s32 freeSize) {
-    fn_8007E6F4(self);
+    self = (JAUSection*)JKRDisposer_ct(self);
     fn_80086E2C(&self->mLink, self);
     self->vtable = lbl_804955A4;
     self->mSectionID = sectionID;

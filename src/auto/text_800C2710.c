@@ -1941,6 +1941,10 @@ typedef struct J3DMaterial {
     J3DJoint* getJoint() { return mJoint; }
     J3DTexGenBlock* getTexGenBlock() { return mTexGenBlock; }
     J3DNBTScale* getNBTScale() { return mTexGenBlock->getNBTScale(); }
+    J3DGXColor* getMatColor(u32 idx) { return mColorBlock->getMatColor(idx); }
+    J3DGXColorS10* getTevColor(u32 idx) { return mTevBlock->getTevColor(idx); }
+    J3DGXColor* getTevKColor(u32 idx) { return mTevBlock->getTevKColor(idx); }
+    J3DTevBlock* getTevBlock() { return mTevBlock; }
     /* NULL unless the pointer is below 0xC0000000 */
     J3DMaterialAnmVirtual* getMaterialAnm() const {
         if ((u32)mMaterialAnm < 0xC0000000) {

@@ -137,11 +137,11 @@ static inline s32 getClosestPlayer(UnkActor* self, const Vec3f* pos, f32 range) 
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053EFC4) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    x = lbl_8053EFE4 * guess * (lbl_8053EFE8 - x * (guess * guess));
+    x = 0.5f * guess * (3.0f - x * (guess * guess));
     return x;
 }
 

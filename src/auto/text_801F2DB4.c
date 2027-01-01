@@ -67,8 +67,10 @@ static inline u8 UnkActor_matchesType(UnkActor* actor, u32 type, u32 excludedTyp
     if ((type == 'NULL' || type == actor->mType) && (excludedType == 'NULL' || excludedType != actor->mType)) {
         matches = TRUE;
         if (excludedTypes != NULL) {
-            for (; *excludedTypes != 'NULL'; excludedTypes++) {
-                if (*excludedTypes == actor->mType) {
+            s32 i;
+
+            for (i = 0; excludedTypes[i] != 'NULL'; i++) {
+                if (excludedTypes[i] == actor->mType) {
                     matches = FALSE;
                     break;
                 }
@@ -78,7 +80,7 @@ static inline u8 UnkActor_matchesType(UnkActor* actor, u32 type, u32 excludedTyp
     return matches;
 }
 
-u8 fn_801F2DB4(UnkActor* self, u32 type, u32 excludedType, const u32* excludedTypes) {
+BOOL fn_801F2DB4(UnkActor* self, u32 type, u32 excludedType, const u32* excludedTypes) {
     u8 result = FALSE;
     s32 id = fn_801F82CC(fn_801F856C(), self, self->unk_0x195, lbl_8053F748);
 

@@ -83,6 +83,15 @@ static inline f32 bitsToFloat(u32 bits) {
     return *(f32*)&bits;
 }
 
+static inline void UnkActor_80142684_updateFrame(UnkActor_80142684* self) {
+    s32 direction = 0;
+
+    if (self->mVelocity.x < lbl_8053CF34) {
+        direction = 1;
+    }
+    self->mFrame = lbl_8049F2B8[direction * 8 + self->unk_0x258];
+}
+
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053CF30;

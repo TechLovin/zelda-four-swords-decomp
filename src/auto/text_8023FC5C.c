@@ -95,12 +95,19 @@ public:
 
     /* position of this player behind the leader, 0 for the leader */
     s32 getOrder() const {
+        s32 num;
+        s32 i;
+        s32 leader;
+        s32 index;
+
         if (mLeader < 0) {
             return 0;
         }
-        s32 num = 0;
-        for (s32 i = 0; i < mIndex; i++) {
-            if (getLeader() == fn_8022F3DC(i)) {
+        leader = mLeader;
+        num = 0;
+        index = mIndex;
+        for (i = 0; i < index; i++) {
+            if (leader == fn_8022F3DC(i)) {
                 num++;
             }
         }

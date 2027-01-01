@@ -37,13 +37,6 @@ struct Vec2f {
     /* 0x4 */ f32 y;
 }; // size 0x8
 
-static inline Vec2f operator+(const Vec3f& a, const Vec2f& b) {
-    Vec2f sum(a);
-
-    sum += b;
-    return sum;
-}
-
 static inline Vec2f operator-(const Vec2f& a, const Vec3f& b) {
     return Vec2f(a) -= b;
 }

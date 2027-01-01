@@ -76,6 +76,12 @@ struct Vec2 {
         y = v.y;
     }
 
+    Vec2& operator-=(const Vec3f& v) {
+        x -= v.x;
+        y -= v.y;
+        return *this;
+    }
+
     Vec2& sub(f32 dx, f32 dy) {
         x -= dx;
         y -= dy;

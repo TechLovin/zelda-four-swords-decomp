@@ -837,6 +837,15 @@ static inline u8 decideAramGroupId(s32 groupId) {
 }
 
 /* JKRAram::checkOkAddress */
+static inline void checkOkAddress(u8* buffer, u32 address, JKRAramBlock* block, u32 offset) {
+    if (((u32)buffer & 0x1F) && (address & 0x1F)) {
+        fn_8008A324(lbl_8045E0C8, 219, lbl_8053B6C8, lbl_8045E0D4);
+    }
+    if (block != 0 && ((block->getAddress() + offset) & 0x1F)) {
+        fn_8008A324(lbl_8045E0C8, 227, lbl_8053B6C8, lbl_8045E0D4);
+    }
+}
+
 static inline void checkOkAddress(u8* buffer, u32 address) {
     if (((u32)buffer & 0x1F) && (address & 0x1F)) {
         fn_8008A324(lbl_8045E0C8, 219, lbl_8053B6C8, lbl_8045E0D4);
@@ -7364,6 +7373,74 @@ void* fn_800792E8(void* self) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" JKRAramBlock* fn_80079358(u8* buffer, u32 address, u32 size, s32 expandSwitch, u32 fileSize, JKRHeap* heap, s32 id,
+                                     u32* outSize) {
+    JKRAramBlock* block = 0;
+
+    checkOkAddress(buffer, address);
+    if (expandSwitch == 1) {
+        expandSwitch = checkCompressed_noASR(buffer) != 0 ? 1 : 0;
+    }
+    if (expandSwitch == 1) {
+        u32 expandSize = getExpandSize(buffer);
+
+        if (fileSize == 0 || fileSize > expandSize) {
+            fileSize = (expandSize + 0x1F) & ~0x1F;
+        }
+        if (address == 0) {
+            block = JKRAllocFromAram(fileSize, 0);
+            if (block == 0) {
+                return 0;
+            }
+            block->newGroupID(decideAramGroupId(id));
+            address = block->getAddress();
+        }
+        if (size == 0 || size > expandSize) {
+            size = (expandSize + 0x1F) & ~0x1F;
+        }
+        if (size > fileSize) {
+            size = fileSize;
+        }
+        u8* expandBuffer = (u8*)JKRAllocFromHeap(heap, fileSize, -0x20);
+        if (expandBuffer == 0) {
+            if (block != 0) {
+                delete block;
+            }
+            block = 0;
+        } else {
+            fn_8007E23C(buffer, expandBuffer, fileSize, 0);
+            fn_8007B268(0, (u32)expandBuffer, address, size, block);
+            JKRFreeToHeap(heap, expandBuffer);
+
+            block = block == 0 ? (JKRAramBlock*)-1 : block;
+            if (outSize != 0) {
+                *outSize = size;
+            }
+        }
+    } else {
+        if (fileSize != 0 && size > fileSize) {
+            size = fileSize;
+        }
+        if (address == 0) {
+            block = JKRAllocFromAram(size, 0);
+            block->newGroupID(decideAramGroupId(id));
+            if (block == 0) {
+                return 0;
+            }
+            address = block->getAddress();
+        }
+        fn_8007B268(0, (u32)buffer, address, size, block);
+
+        block = block == 0 ? (JKRAramBlock*)-1 : block;
+        if (outSize != 0) {
+            *outSize = size;
+        }
+    }
+    return block;
+}
+#pragma cplusplus reset
 
 #pragma push
 #pragma use_lmw_stmw on

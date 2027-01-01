@@ -79,3 +79,107 @@ extern const char lbl_8054328C[8]; /* " return" */
 
 char* fn_8006D950(char* dst, const char* src); /* strcat */
 }
+
+extern "C" void fn_80398700(UnkStruct_8039A510* self, u8 kind, s32 count) {
+    const char* strings = lbl_80475768;
+    f32 scale = self->unk_0x048 / self->mFont->getCellWidth();
+    char text[15];
+    char* p = text;
+    s32 i;
+
+    text[0] = '\0';
+    text[1] = '\0';
+    text[2] = '\0';
+    text[3] = '\0';
+    text[4] = '\0';
+    text[5] = '\0';
+    text[6] = '\0';
+    text[7] = '\0';
+    text[8] = '\0';
+    text[9] = '\0';
+    text[10] = '\0';
+    text[11] = '\0';
+    text[12] = '\0';
+    text[13] = '\0';
+    text[14] = '\0';
+
+    switch (kind) {
+        case 0:
+            break;
+        case 1:
+            if (count == 1) {
+                fn_8006D950(p, strings + 0x788);
+            } else {
+                fn_8006D950(p, strings + 0x794);
+            }
+            break;
+        case 2:
+            if (count == 1) {
+                fn_8006D950(p, lbl_80543244);
+            } else {
+                fn_8006D950(p, lbl_8054324C);
+            }
+            break;
+        case 3:
+            if (count == 1) {
+                fn_8006D950(p, lbl_80543254);
+            } else {
+                fn_8006D950(p, strings + 0x7A0);
+            }
+            break;
+        case 4:
+            if (count == 1) {
+                fn_8006D950(p, lbl_8054325C);
+            } else {
+                fn_8006D950(p, lbl_80543264);
+            }
+            break;
+        case 5:
+            if (count == 1) {
+                fn_8006D950(p, lbl_8054326C);
+            } else {
+                fn_8006D950(p, strings + 0x7AC);
+            }
+            break;
+        case 6:
+            if (count == 1) {
+                fn_8006D950(p, lbl_80543274);
+            } else {
+                fn_8006D950(p, strings + 0x7B8);
+            }
+            break;
+        case 7:
+            if (count == 1) {
+                fn_8006D950(p, lbl_8054327C);
+            } else {
+                fn_8006D950(p, lbl_80543284);
+            }
+            break;
+        case 8:
+            if (count == 1) {
+                fn_8006D950(p, lbl_8054328C);
+            } else {
+                fn_8006D950(p, strings + 0x7C4);
+            }
+            break;
+        case 9:
+            if (count == 1) {
+                fn_8006D950(p, strings + 0x7D0);
+            } else {
+                fn_8006D950(p, strings + 0x7E0);
+            }
+            break;
+    }
+
+    i = 0;
+    while (*p != '\0') {
+        self->unk_0x04C[self->unk_0x201] += scale * (self->unk_0x044 * self->mFont->getWidth(*p));
+        self->unk_0x0F4[self->unk_0x201] += lbl_805431E8;
+        self->unk_0x22D[self->unk_0x201]++;
+        p++;
+        i++;
+        if (i >= 15) {
+            break;
+        }
+    }
+}

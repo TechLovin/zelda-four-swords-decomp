@@ -12,7 +12,7 @@ typedef union PPCWGPipe {
     f32 f32;
 } PPCWGPipe;
 
-#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
 static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
     GXWGFifo.f32 = x;
@@ -94,4 +94,92 @@ static inline int getHeight(const JUTTexture* texture) {
 
 static inline int getFormat(const JUTTexture* texture) {
     return texture->mTexInfo->format;
+}
+
+void fn_8015F454(JUTTexture* texture, const UnkBox_8015F454* box, const UnkBox_8015F454* texBox, const GXColor* color0,
+                 const GXColorS10* color1, JUTTexture* mask, u8 centered, u8 blend) {
+    f32 s0 = texBox->x0;
+    f32 t0 = texBox->y0;
+    f32 s1 = texBox->x1;
+    f32 t1 = texBox->y1;
+
+    fn_8013B490(lbl_8053AB10);
+    fn_8013B1E8(lbl_8053AB10);
+    fn_80092984(texture, 0);
+    if (mask != NULL) {
+        fn_8005AD7C();
+        fn_8005A464(9, 1);                /* GX_VA_POS, GX_DIRECT */
+        fn_8005A464(13, 1);               /* GX_VA_TEX0, GX_DIRECT */
+        fn_8005A464(14, 1);               /* GX_VA_TEX1, GX_DIRECT */
+        fn_8005ADB4(0, 9, 1, 4, 0);       /* GX_POS_XYZ, GX_F32 */
+        fn_8005ADB4(0, 13, 1, 4, 0);      /* GX_TEX_ST, GX_F32 */
+        fn_8005ADB4(0, 14, 1, 4, 0);      /* GX_TEX_ST, GX_F32 */
+        fn_8005B6BC(0, 1, 4, 60, 0, 125); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
+        fn_8005B6BC(1, 1, 5, 60, 0, 125); /* GX_TG_MTX2x4, GX_TG_TEX1, GX_IDENTITY, GX_PTIDENTITY */
+        fn_8005B93C(2);
+        fn_80092984(mask, 1);
+        fn_8005EF80(1, 1, 1, 0xFF);    /* GX_COLOR_NULL */
+        fn_8005EA6C(1, 15, 15, 15, 0); /* GX_CC_ZERO x3, GX_CC_CPREV */
+        fn_8005EAF4(1, 0, 0, 0, 1, 0);
+        fn_8005EAB0(1, 7, 0, 4, 7); /* GX_CA_ZERO, GX_CA_APREV, GX_CA_TEXA, GX_CA_ZERO */
+        fn_8005EB5C(1, 0, 0, 0, 1, 0);
+        if (getFormat(mask) == 14) { /* GX_TF_CMPR */
+            fn_8005EDE8(1, 0, 1);
+            fn_8005EE30(1, 3, 3, 3, 0);
+        }
+        fn_8005F11C(2);
+    }
+    fn_8005EBC4(1, *color0); /* GX_TEVREG0 */
+    if (color1 != NULL) {
+        fn_8005EC40(2, *color1); /* GX_TEVREG1 */
+    }
+    fn_8005F538(0, 3, 0); /* GX_LEQUAL */
+    if (blend) {
+        fn_8005F48C(1, 4, 1, 15); /* GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_SET */
+    }
+
+    s0 /= getWidth(texture);
+    t0 /= getHeight(texture);
+    s1 /= getWidth(texture);
+    t1 /= getHeight(texture);
+
+    fn_8005C24C(0x80, 0, 4); /* GX_QUADS */
+    if (mask != NULL) {
+        if (centered) {
+            GXPosition3f32(box->x0, box->y0, 0.0f);
+            GXTexCoord2f32(s0, t0);
+            GXTexCoord2f32(-1.0f, -1.0f);
+            GXPosition3f32(box->x1, box->y0, 0.0f);
+            GXTexCoord2f32(s1, t0);
+            GXTexCoord2f32(1.0f, -1.0f);
+            GXPosition3f32(box->x1, box->y1, 0.0f);
+            GXTexCoord2f32(s1, t1);
+            GXTexCoord2f32(1.0f, 1.0f);
+            GXPosition3f32(box->x0, box->y1, 0.0f);
+            GXTexCoord2f32(s0, t1);
+            GXTexCoord2f32(-1.0f, 1.0f);
+        } else {
+            GXPosition3f32(box->x0, box->y0, 0.0f);
+            GXTexCoord2f32(s0, t0);
+            GXTexCoord2f32(0.0f, 0.0f);
+            GXPosition3f32(box->x1, box->y0, 0.0f);
+            GXTexCoord2f32(s1, t0);
+            GXTexCoord2f32(1.0f, 0.0f);
+            GXPosition3f32(box->x1, box->y1, 0.0f);
+            GXTexCoord2f32(s1, t1);
+            GXTexCoord2f32(1.0f, 1.0f);
+            GXPosition3f32(box->x0, box->y1, 0.0f);
+            GXTexCoord2f32(s0, t1);
+            GXTexCoord2f32(0.0f, 1.0f);
+        }
+    } else {
+        GXPosition3f32(box->x0, box->y0, 0.0f);
+        GXTexCoord2f32(s0, t0);
+        GXPosition3f32(box->x1, box->y0, 0.0f);
+        GXTexCoord2f32(s1, t0);
+        GXPosition3f32(box->x1, box->y1, 0.0f);
+        GXTexCoord2f32(s1, t1);
+        GXPosition3f32(box->x0, box->y1, 0.0f);
+        GXTexCoord2f32(s0, t1);
+    }
 }

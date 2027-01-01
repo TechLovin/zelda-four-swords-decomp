@@ -86,18 +86,26 @@ static inline f32 squaredDistanceXY(const Vec3f* a, const Vec3f* b) {
 
     return square(dx) + square(dy);
 }
+
+static inline bool UnkActor_isOnPlayerLayer(const UnkActor_8032B0A4* self, s32 player) {
+    s32 layer = self->mLayer;
+
+    return layer == fn_8023DE58(player);
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_8032B7C0(UnkActor_8032B0A4* self) {
+    s32 i;
+    u8 isNear;
+    s32 layer;
+
     if (self->unk_0x094 == 0x23 || self->unk_0x094 == 0x24) {
         return;
     }
 
-    s32 layer = self->mLayer;
-    u8 isNear = FALSE;
-    s32 i;
-
+    layer = self->mLayer;
+    isNear = FALSE;
     if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 0) {
         if (self->mState == 1 || self->mState == 9) {
             for (i = 0; i < 4; i++) {

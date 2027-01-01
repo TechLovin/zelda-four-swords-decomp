@@ -61,9 +61,16 @@ static inline u8 swapPixels(u8 pixels) {
     return ((pixels >> 4) & 0xF) | ((pixels & 0xF) << 4);
 }
 
+static inline void copyPixelsAddr(u8* dst, u32 src, u32 size) {
+    for (u32 i = 0; i < size; i++) {
+        dst[i] = swapPixels(*(const u8*)(src + i));
+    }
+    DCFlushRange(dst, size);
+}
+
 static inline void copyPixels(u8* dst, const u8* src, u32 size) {
     for (u32 i = 0; i < size; i++) {
-        dst[i] = ((src[i] >> 4) & 0xF) | ((src[i] & 0xF) << 4);
+        dst[i] = swapPixels(src[i]);
     }
     DCFlushRange(dst, size);
 }
@@ -98,8 +105,8 @@ extern "C" void fn_802FA160(UnkStruct_802FA160* self, u8* src, s32 offset, s32 i
     if (index == 1) {
         u8* from = self->unk_0x0004[1] + 0x200;
         u8* to = self->unk_0x238C;
-        for (s32 i = 0; i < 0x100; i++) {
-            to[i] = from[i];
+        for (u32 i = 0; i < 0x100; i++) {
+            *to++ = *from++;
         }
     }
 }

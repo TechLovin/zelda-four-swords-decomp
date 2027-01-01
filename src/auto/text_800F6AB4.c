@@ -135,25 +135,25 @@ void fn_800F6AB4(UnkActor_800F6AB4* self) {
     UnkDrawParams_init(&params);
     switch (self->unk_0x230) {
         case 0:
-            fn_801F02BC(self, lbl_80463710, self->unk_0x235 + sBaseFrames0[self->unk_0x234], lbl_8053BF30, lbl_8053BF30, &params, 0, 0, 0);
+            fn_801F02BC(self, lbl_80463710, self->unk_0x235 + sBaseFrames0[self->unk_0x234], 1.0f, 1.0f, &params, 0, 0, 0);
             break;
         case 2:
             self->mPos.x += self->unk_0x260;
             self->mPos.y += self->unk_0x264;
-            fn_801F02BC(self, lbl_80463724, self->unk_0x235 + sBaseFrames2[self->unk_0x234], lbl_8053BF30, lbl_8053BF30, &params, 7, 0, 0);
+            fn_801F02BC(self, lbl_80463724, self->unk_0x235 + sBaseFrames2[self->unk_0x234], 1.0f, 1.0f, &params, 7, 0, 0);
             self->mPos.x -= self->unk_0x260;
             self->mPos.y -= self->unk_0x264;
             break;
         default:
             // the more rupees, the wider
-            scale = lbl_8053BF3C * (self->mRupees / lbl_8053BF40) + lbl_8053BF30;
-            if (scale > lbl_8053BF44) {
-                scale = lbl_8053BF44;
+            scale = 0.3f * (self->mRupees / 600.0f) + 1.0f;
+            if (scale > 1.3f) {
+                scale = 1.3f;
             }
             Mtx_clearTranslation(mtx);
-            Mtx_setScale(mtx, scale, lbl_8053BF30, scale);
+            Mtx_setScale(mtx, scale, 1.0f, scale);
             params.mMtx = &mtx;
-            fn_801F02BC(self, lbl_80463724, self->unk_0x235 + sBaseFramesDefault[self->unk_0x234], lbl_8053BF30, lbl_8053BF30, &params, 7, 0, 0);
+            fn_801F02BC(self, lbl_80463724, self->unk_0x235 + sBaseFramesDefault[self->unk_0x234], 1.0f, 1.0f, &params, 7, 0, 0);
             break;
         case 4:
             break;

@@ -430,6 +430,61 @@ s32 fn_80085FF4(JKRUnitHeap* self, s32 direction, u32 count) {
     return fn_800861C4(self, count);
 }
 
+s32 fn_8008603C(JKRUnitHeap* self, u32 count) {
+    u8 inRun = FALSE;
+    s32 start = -1;
+    s32 bestStart = -1;
+    s32 length;
+    s32 bestLength = count == 0 ? 0 : 0xFFFF;
+    u32* bitmap = (u32*)self->mBitmap;
+    u32* end = bitmap + (self->mUnitCount + 31) / 32;
+    u32* word;
+    s32 bit;
+
+    for (word = bitmap; word <= end; word++) {
+        u32 used = word != end ? *word : 0xFFFFFFFF;
+
+        if (used == 0) {
+            if (!inRun) {
+                start = (word - bitmap) * 32;
+                length = 0;
+                inRun = TRUE;
+            }
+            length += 32;
+        } else if (used != 0xFFFFFFFF || inRun) {
+            for (bit = 0; bit < 32; bit++) {
+                if (!(used & (0x80000000 >> bit))) {
+                    if (!inRun) {
+                        start = (word - bitmap) * 32 + bit;
+                        length = 0;
+                        inRun = TRUE;
+                    }
+                    length++;
+                } else if (inRun) {
+                    if (count == 0) {
+                        if (length > bestLength) {
+                            bestStart = start;
+                            bestLength = length;
+                        }
+                    } else if (length == count) {
+                        return start;
+                    } else if (length > count) {
+                        if (self->mAllocMode == 1) {
+                            return start;
+                        }
+                        if (length < bestLength) {
+                            bestStart = start;
+                            bestLength = length;
+                        }
+                    }
+                    inRun = FALSE;
+                }
+            }
+        }
+    }
+    return count == 0 ? bestLength : bestStart;
+}
+
 void fn_800863C0(JKRUnitHeap* self, void* ptr) {
     s32 index = fn_8008668C(self, ptr);
 
@@ -2488,6 +2543,42 @@ void fn_8008A220(u16 error, OSContext* context, u32 dsisr, u32 dar) {
     fn_80042F1C(&lbl_80499390, &lbl_804BA1B0, OS_MESSAGE_BLOCK);
     OSEnableScheduler();
     fn_800457E0();
+}
+
+struct OSThread;
+void OSReport(const char* msg, ...);
+void fn_80041FB4(const char* file, int line, const char* msg, ...); /* OSPanic */
+OSContext* fn_80041848(void);                                       /* OSGetCurrentContext */
+u32 fn_800419AC(void);                                              /* OSGetStackPointer */
+struct OSThread* fn_80045214(void);                                 /* OSGetCurrentThread */
+s32 fn_80045FCC(struct OSThread* thread);                           /* OSSuspendThread */
+extern OSContext lbl_804BA1D0;     /* the context panic_f reports */
+extern const char lbl_8045E934[]; /* "%s in \"%s\" on line %d\n" */
+void fn_8008A324(const char* file, int line, const char* format, ...) {
+    va_list args;
+    char buffer[256];
+
+    va_start(args, format);
+    fn_8006B4E8(buffer, sizeof(buffer) - 1, format, args);
+    va_end(args);
+    if (lbl_8053A900 == NULL) {
+        fn_80041FB4(file, line, buffer);
+    }
+    memcpy(&lbl_804BA1D0, fn_80041848(), sizeof(OSContext));
+    lbl_8053A900->mStackPointer = (u32*)fn_800419AC();
+    lbl_804BA1B0.mErrorHandler = lbl_8053A904;
+    lbl_804BA1B0.mError = 255;
+    lbl_804BA1B0.mContext = &lbl_804BA1D0;
+    lbl_804BA1B0.mDsisr = 0;
+    lbl_804BA1B0.mDar = 0;
+    if (lbl_8053A914 == NULL || (lbl_8053A914 != NULL && (lbl_8053A914->mOutput & 2) == 0)) {
+        OSReport(lbl_8045E934, buffer, file, line);
+    }
+    if (lbl_8053A914 != NULL) {
+        fn_80088684(lbl_8053A914, lbl_8045E934, buffer, file, line);
+    }
+    fn_80042F1C(&lbl_80499390, &lbl_804BA1B0, OS_MESSAGE_BLOCK);
+    fn_80045FCC(fn_80045214());
 }
 
 #pragma cplusplus on

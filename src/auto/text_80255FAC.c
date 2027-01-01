@@ -121,7 +121,7 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scale)
     mtx[2][1] = scale * (sinX * cosY);
     mtx[0][2] = scale * (cosXcosZ * sinY + sinXsinZ);
     mtx[1][2] = scale * (cosXsinZ * sinY - sinX * cosZ);
-    mtx[2][2] = scale * (cosY * cosX);
+    mtx[2][2] = scale * (cosX * cosY);
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {

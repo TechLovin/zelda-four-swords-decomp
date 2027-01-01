@@ -58,13 +58,45 @@ typedef struct UnkStruct_8053AF80 {
 
 extern UnkStruct_8053AF80* lbl_8053AF80;
 
-extern const f32 lbl_80543E68; /* 0.0f */
-extern const f32 lbl_80543E6C;
-extern const f32 lbl_80543E70;
-extern const f32 lbl_80543E74;
-extern const f32 lbl_80543E78;
-extern const f32 lbl_80543E7C;
-extern const f32 lbl_80543E80;
-
 void fn_800262AC(JAISoundParamsMove* self, f32 value, u32 count); /* move volume */
 void fn_800263B4(JAISoundParamsMove* self, f32 value, u32 count); /* move pan */
+
+void fn_80455CA4(const UnkSoundObject* self, JAISoundHandle* handle, const UnkScreenPos* pos, const JAISoundID* id) {
+    if (pos->x < 0.0f) {
+        fn_800263B4(&handle->mSound->mMove, 0.0f, 0);
+        fn_800262AC(&handle->mSound->mMove, 0.4f, 0);
+    } else if (pos->x > 1.0f) {
+        fn_800263B4(&handle->mSound->mMove, 1.0f, 0);
+        fn_800262AC(&handle->mSound->mMove, 0.4f, 0);
+    } else if (pos->y < 0.0f) {
+        fn_800263B4(&handle->mSound->mMove, pos->x, 0);
+        fn_800262AC(&handle->mSound->mMove, 0.4f, 0);
+    } else if (pos->y > 1.0f) {
+        fn_800263B4(&handle->mSound->mMove, pos->x, 0);
+        fn_800262AC(&handle->mSound->mMove, 0.4f, 0);
+    } else if (pos->x < 0.1f || pos->y < 0.1f) {
+        f32 volume = 10.0f * (pos->x <= pos->y ? pos->x : pos->y) + 0.4f;
+        if (volume > 1.0f) {
+            volume = 1.0f;
+        }
+        fn_800262AC(&handle->mSound->mMove, volume, 0);
+        fn_800263B4(&handle->mSound->mMove, pos->x, 0);
+    } else if (pos->x > 0.9f || pos->y > 0.9f) {
+        f32 volume = 10.0f * (1.0f - (pos->x >= pos->y ? pos->x : pos->y)) + 0.4f;
+        if (volume > 1.0f) {
+            volume = 1.0f;
+        }
+        fn_800262AC(&handle->mSound->mMove, volume, 0);
+        fn_800263B4(&handle->mSound->mMove, pos->x, 0);
+    } else {
+        fn_800263B4(&handle->mSound->mMove, pos->x, 0);
+        if (id->mBytes[1] != 0 && id->mId != 0x30009 && id->mId != 0x30051 && id->mId != 0x3004B &&
+            id->mId != 0x5006D && self->unk_0x44 != 1) {
+            if (lbl_8053AF80->unk_0x06 == 1) {
+                fn_800262AC(&handle->mSound->mMove, 0.35f, 0);
+            } else {
+                fn_800262AC(&handle->mSound->mMove, 1.0f, 0);
+            }
+        }
+    }
+}

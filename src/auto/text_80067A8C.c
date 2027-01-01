@@ -593,11 +593,8 @@ static inline const char** copyTexts(const char* const* first, const char* const
 
 /* replaces the stack of texts to return to */
 static inline void TProcessor_setStack(TProcessor* self, const u32& size, const char* const* stack) {
-    const char** dest = self->mStack;
-
     self->mStackSize = size;
-    const char* const* last = stack + size;
-    copyTexts(stack, last, dest);
+    copyTexts(stack, stack + size, self->mStack);
 }
 
 static inline const u32* TProcessor_getMessageEntry(const TProcessor* self, u16 groupID, u16 index) {

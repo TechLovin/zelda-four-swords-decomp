@@ -80,3 +80,75 @@ static inline void drawShadow(s32 layer, UnkVec* pos, u8 alpha, f32 size) {
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802B0CD8(UnkStruct_802B0CD8* arg0) {
+    if (fn_802D6A9C()->unk_0x131F5 != 0) {
+        if (arg0->unk_0x250 > lbl_805409B0) {
+            arg0->unk_0x250 -= lbl_805409B4;
+            if (arg0->unk_0x250 <= lbl_805409B0) {
+                arg0->unk_0x250 = lbl_805409B0;
+            }
+        }
+    } else if (arg0->unk_0x24C == 0) {
+        f32 size = arg0->unk_0x250;
+        if (size > lbl_805409B0) {
+            arg0->unk_0x250 = size - lbl_805409B8;
+            if (arg0->unk_0x250 <= lbl_805409B0) {
+                arg0->unk_0x250 = lbl_805409B0;
+            }
+        } else {
+            arg0->unk_0x250 = lbl_805409B0;
+        }
+    } else {
+        if (arg0->unk_0x250 < arg0->unk_0x254) {
+            arg0->unk_0x250 += lbl_805409B8;
+        } else {
+            arg0->unk_0x250 = arg0->unk_0x254;
+        }
+    }
+
+    switch (arg0->unk_0x23C) {
+        case 0:
+            if (arg0->unk_0x248 == 1) {
+                UnkVec pos;
+                f32 size = arg0->unk_0x250;
+                f32 y = lbl_805409B4 + arg0->unk_0x00C.y;
+                f32 x = lbl_805409B4 + arg0->unk_0x00C.x;
+                Vec3f_set(&pos, x, y, lbl_805409B0);
+                drawShadow(arg0->unk_0x004, &pos, 0x80, size);
+            }
+            break;
+        case 1: {
+            UnkVec pos;
+            f32 size = arg0->unk_0x250;
+            Vec3f_set(&pos, arg0->unk_0x00C.x, arg0->unk_0x00C.y - lbl_805409B8, arg0->unk_0x00C.z);
+            drawShadow(arg0->unk_0x004, &pos, 0xC8, size);
+            break;
+        }
+        case 2:
+            if (arg0->unk_0x248 == 1) {
+                UnkVec pos;
+                f32 size;
+                f32 x;
+                f32 y;
+                lbl_8053AB10->unk_0x2C->unk_0xD = 1;
+                size = arg0->unk_0x250;
+                y = lbl_805409B4 + arg0->unk_0x00C.y;
+                x = lbl_805409B4 + arg0->unk_0x00C.x;
+                Vec3f_set(&pos, x, y, lbl_805409B0);
+                drawShadow(arg0->unk_0x004, &pos, 0x80, size);
+            }
+            break;
+        case 3: {
+            UnkVec pos;
+            f32 size;
+            lbl_8053AB10->unk_0x2C->unk_0xD = 1;
+            size = arg0->unk_0x250;
+            Vec3f_set(&pos, arg0->unk_0x00C.x, arg0->unk_0x00C.y - lbl_805409B8, arg0->unk_0x00C.z);
+            drawShadow(arg0->unk_0x004, &pos, 0xC8, size);
+            break;
+        }
+    }
+}
+#pragma cplusplus reset

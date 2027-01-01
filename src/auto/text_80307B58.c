@@ -118,7 +118,7 @@ static inline void fillPacket(void* self, s32 index, u8 arg2) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80307B58(void* self, s32 index, u8 arg2) {
+extern "C" void fn_80307B58(void* self, int index, u8 arg2) {
     fillPacket(self, index, arg2);
 }
 #pragma cplusplus reset

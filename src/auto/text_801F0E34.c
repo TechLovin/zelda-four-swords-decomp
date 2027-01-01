@@ -63,10 +63,6 @@ static inline u32 getPlayerBits83(s32 index) {
     return (lbl_8053AAF8->unk_0x83 >> (index * 2)) & 3;
 }
 
-static inline BOOL isLayerBelowLimit(UnkScene* scene, s32 layer) {
-    return layer < scene->unk_0x54;
-}
-
 static inline BOOL isBelowSceneLimit(UnkActor* self) {
     UnkScene* scene = fn_802D6A9C();
 

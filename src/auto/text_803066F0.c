@@ -72,6 +72,10 @@ static inline u8 isLayerCheckMode(UnkStruct_8053AAF8* self) {
     return mode0B != FALSE;
 }
 
+static inline u8 getHighByte(s32 value) {
+    return value >> 8;
+}
+
 s32 fn_803066F0(void* arg0, s32 index, s32 maxCount) {
     UnkSprite* sprite = lbl_80506DE8[index].mSprites;
     s32 count = 0;
@@ -89,7 +93,7 @@ s32 fn_803066F0(void* arg0, s32 index, s32 maxCount) {
                 u8 y;
 
                 if (entry->mLayer != fn_8023DE58(player) ||
-                    (isLayerCheckMode(lbl_8053AAF8) && !entry->unk_0x23)) {
+                    ((isLayerCheckMode(lbl_8053AAF8) || lbl_8053AAF8->unk_0x88) && !entry->unk_0x23)) {
                     entry->mDone = 1;
                     entry++;
                     continue;
@@ -109,14 +113,16 @@ s32 fn_803066F0(void* arg0, s32 index, s32 maxCount) {
                     }
                     largeCount++;
                 }
-                setX(sprite, x);
+                count++;
+                sprite->mXHigh = x >> 8;
+                sprite->mXLow = x;
                 sprite->mY = y;
-                setTile(sprite, entry->mTile);
+                sprite->mTileHigh = entry->mTile >> 8;
+                sprite->mTileLow = entry->mTile;
                 sprite->mKind = entry->mKind;
                 sprite->unk_0x3_4 = entry->unk_0x21;
                 sprite->unk_0x3_3 = entry->unk_0x22;
                 entry->mDone = 1;
-                count++;
                 if (count >= maxCount) {
                     return count;
                 }

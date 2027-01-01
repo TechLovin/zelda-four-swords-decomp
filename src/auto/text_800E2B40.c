@@ -1884,6 +1884,60 @@ void fn_800E5B70(JFWDisplay* self) {
     fn_8005D974(&lbl_804BA5D4, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
 }
 
+typedef f32 Mtx44[4][4];
+
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    f32 f32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+
+static inline void GXPosition2u16(const u16 x, const u16 y) {
+    GXWGFifo.u16 = x;
+    GXWGFifo.u16 = y;
+}
+
+static inline void GXTexCoord2u8(const u8 s, const u8 t) {
+    GXWGFifo.u8 = s;
+    GXWGFifo.u8 = t;
+}
+
+extern const Mtx lbl_8049BE20; /* e_mtx, the identity matrix */
+
+void fn_80046FB4(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f);                /* C_MTXOrtho */
+void fn_8005A464(s32 attr, s32 type);                                               /* GXSetVtxDesc */
+void fn_8005AD7C(void);                                                             /* GXClearVtxDesc */
+void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac);                  /* GXSetVtxAttrFmt */
+void fn_8005B6BC(s32 dst, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx);   /* GXSetTexCoordGen2 */
+void fn_8005B93C(u8 numTexGens);                                                    /* GXSetNumTexGens */
+void fn_8005C24C(s32 type, s32 fmt, u16 count);                                     /* GXBegin */
+void fn_8005C46C(s32 cullMode);                                                     /* GXSetCullMode */
+void fn_8005D3C8(u8 numChans);                                                      /* GXSetNumChans */
+void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffFn, s32 attnFn); /* GXSetChanCtrl */
+void fn_8005DC74(GXTexObj* obj, s32 mapID);                                         /* GXLoadTexObj */
+void fn_8005EA6C(s32 stage, s32 a, s32 b, s32 c, s32 d);                            /* GXSetTevColorIn */
+void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                            /* GXSetTevAlphaIn */
+void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg);     /* GXSetTevColorOp */
+void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg);     /* GXSetTevAlphaOp */
+void fn_8005EBC4(s32 reg, GXColor color);                                           /* GXSetTevColor */
+void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1);                   /* GXSetAlphaCompare */
+void fn_8005EEF4(s32 op, s32 fmt, u32 bias);                                        /* GXSetZTexture */
+void fn_8005EF80(s32 stage, s32 coord, u32 map, s32 color);                         /* GXSetTevOrder */
+void fn_8005F11C(u8 numStages);                                                     /* GXSetNumTevStages */
+void fn_8005F48C(s32 type, s32 srcFactor, s32 dstFactor, s32 op);                   /* GXSetBlendMode */
+void fn_8005F50C(u8 updateEnable);                                                  /* GXSetAlphaUpdate */
+void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable);                    /* GXSetZMode */
+void fn_8005F56C(u8 beforeTex);                                                     /* GXSetZCompLoc */
+void fn_8005F6A0(u8 enable, u8 alpha);                                              /* GXSetDstAlpha */
+void fn_8005FCC4(const Mtx44 mtx, s32 type);                                        /* GXSetProjection */
+void fn_8005FDF4(const Mtx mtx, u32 id);                                            /* GXLoadPosMtxImm */
+void fn_8005FE94(u32 id);                                                           /* GXSetCurrentMtx */
+void fn_8006000C(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz);           /* GXSetViewport */
+void fn_800600C0(u32 left, u32 top, u32 wd, u32 ht);                                /* GXSetScissor */
+
 /* JFWDisplay::clearEfb */
 void fn_800E5BE4(JFWDisplay* self) {
     fn_800E5C10(self, self->mClearColor);

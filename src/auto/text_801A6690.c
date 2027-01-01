@@ -61,6 +61,17 @@ extern const f32 lbl_8053E630;
 
 void fn_801F06F0(UnkActor_801A6690* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
+static inline void UnkFishingScreen_setCount(UnkFishingScreen* self, s32 count) {
+    self->unk_0x10 = count;
+    lbl_8053AF20->unk_0x13 |= 1;
+}
+
+static inline void UnkFishingScreen_setTime(s32 seconds, s32 frames) {
+    lbl_8053AF20->unk_0x11 = seconds;
+    lbl_8053AF20->unk_0x12 = 100.0f * frames / 60.0f;
+    lbl_8053AF20->unk_0x13 |= 2;
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -94,4 +105,31 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_801A6690(UnkActor_801A6690* self) {
+    switch (self->unk_0x260) {
+        case 0:
+        case 1: {
+            UnkDrawParams params;
+
+            UnkDrawParams_init(&params);
+            if (self->unk_0x250 != 1) {
+                fn_801F06F0(self, lbl_80468500, self->unk_0x254 + 0x303, lbl_8053E628, lbl_8053E628, &params, -1);
+            }
+            if (self->unk_0x258 >= 0) {
+                s32 time;
+                s32 frames;
+
+                lbl_8053AF20->unk_0x10 = self->unk_0x25C;
+                lbl_8053AF20->unk_0x13 |= 1;
+                time = self->unk_0x258;
+                frames = time % 60;
+                lbl_8053AF20->unk_0x11 = time / 60;
+                lbl_8053AF20->unk_0x12 = lbl_8053E62C * frames / lbl_8053E630;
+                lbl_8053AF20->unk_0x13 |= 2;
+            }
+            break;
+        }
+    }
 }

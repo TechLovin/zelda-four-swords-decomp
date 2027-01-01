@@ -110,3 +110,51 @@ s32 fn_802366CC(s32 player); /* frames left */
 void* fn_804030C4(u32 type, const char* name); /* gets a resource from the archive */
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8041918C(UnkScreen_8041918C* self, s32 player) {
+    if (fn_802366CC(fn_8022EA0C(player)) > 0 && fn_802366CC(fn_8022EA0C(player)) < 300) {
+        s32 seconds = fn_802366CC(fn_8022EA0C(player)) / 60 + 1;
+
+        if (seconds != self->mSeconds[player]) {
+            if (seconds > 99) {
+                seconds = 99;
+            }
+            if (seconds < 0) {
+                seconds = 0;
+            }
+
+            if (seconds < 10) {
+                const ResTIMG* timg = (const ResTIMG*)fn_804030C4('TIMG', lbl_804B139C[seconds]);
+                ((J2DPicture*)self->unk_0x02C[player]->search(lbl_8048DDD0[0]))->changeTexture(timg, 0);
+                ((J2DPicture*)self->unk_0x02C[player]->search(lbl_8048DDD0[1]))->changeTexture(timg, 0);
+
+                if (self->unk_0x02C[player]->search(lbl_8048DDD0[2])->isVisible() == true) {
+                    self->unk_0x02C[player]->search(lbl_8048DDD0[2])->hide();
+                    self->unk_0x02C[player]->search(lbl_8048DDD0[3])->hide();
+                }
+            } else {
+                const ResTIMG* timg = (const ResTIMG*)fn_804030C4('TIMG', lbl_804B139C[seconds / 10]);
+                ((J2DPicture*)self->unk_0x02C[player]->search(lbl_8048DDD0[0]))->changeTexture(timg, 0);
+                ((J2DPicture*)self->unk_0x02C[player]->search(lbl_8048DDD0[1]))->changeTexture(timg, 0);
+
+                timg = (const ResTIMG*)fn_804030C4('TIMG', lbl_804B139C[seconds % 10]);
+                ((J2DPicture*)self->unk_0x02C[player]->search(lbl_8048DDD0[2]))->changeTexture(timg, 0);
+                ((J2DPicture*)self->unk_0x02C[player]->search(lbl_8048DDD0[3]))->changeTexture(timg, 0);
+
+                if (self->unk_0x02C[player]->search(lbl_8048DDD0[2])->isVisible() == false) {
+                    self->unk_0x02C[player]->search(lbl_8048DDD0[2])->show();
+                    self->unk_0x02C[player]->search(lbl_8048DDD0[3])->show();
+                }
+            }
+            self->mSeconds[player] = seconds;
+        }
+    } else {
+        self->mSeconds[player] = 0;
+    }
+
+    if (self->unk_0x234[player] > 0) {
+        self->unk_0x234[player]--;
+    }
+}
+#pragma cplusplus reset

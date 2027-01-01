@@ -160,23 +160,18 @@ static inline s32 getSpritePriority(const UnkSprite* sprite) {
     return fn_803074A4(sprite->mKind, getTile(sprite));
 }
 
-void fn_803022C4(const UnkPacket_803022C4* packet, s32 screen, u8 arg2, u8 arg3) {
-    UnkSprite(*sprites)[SPRITE_COUNT];
-    s32 i;
-    s32 j;
-    s32 k;
+#pragma cplusplus on
+extern "C" void fn_803022C4(const UnkPacket_803022C4* packet, s32 screen, u8 arg2, u8 arg3) {
     s32 order[PLAYER_COUNT];
-    s32 mask = packet->mPlayerMask;
-    s32 n;
-    s32 m;
 
-    for (n = 0; n < PLAYER_COUNT; n++) {
+    for (int n = 0; n < PLAYER_COUNT; n++) {
         order[n] = n;
     }
-    for (n = PLAYER_COUNT - 1; n > 0; n--) {
-        for (m = 0; m < n; m++) {
-            if (getPriority(mask, screen, order[m]) < getPriority(mask, screen, order[m + 1]) ||
-                (getPriority(mask, screen, order[m]) == getPriority(mask, screen, order[m + 1]) &&
+    u8 mask = packet->mPlayerMask;
+    for (int n = PLAYER_COUNT - 1; n > 0; n--) {
+        for (int m = 0; m < n; m++) {
+            if (getPlayerPriority(mask, screen, order[m]) < getPlayerPriority(mask, screen, order[m + 1]) ||
+                (getPlayerPriority(mask, screen, order[m]) == getPlayerPriority(mask, screen, order[m + 1]) &&
                  packet->mSprites[order[m]].mY < packet->mSprites[order[m + 1]].mY)) {
                 s32 player = order[m];
                 order[m] = order[m + 1];
@@ -185,10 +180,10 @@ void fn_803022C4(const UnkPacket_803022C4* packet, s32 screen, u8 arg2, u8 arg3)
         }
     }
 
-    sprites = lbl_80506F88[screen];
-    i = SPRITE_COUNT - 1;
-    j = SPRITE_COUNT - 1;
-    k = PLAYER_COUNT - 1;
+    UnkSprite(*sprites)[SPRITE_COUNT] = lbl_80506F88[screen];
+    s32 i = SPRITE_COUNT - 1;
+    s32 j = SPRITE_COUNT - 1;
+    s32 k = PLAYER_COUNT - 1;
     while (i >= 0 && sprites[0][i].mXHigh == 1 && sprites[0][i].mXLow == 0x80) {
         i--;
     }
@@ -200,7 +195,7 @@ void fn_803022C4(const UnkPacket_803022C4* packet, s32 screen, u8 arg2, u8 arg3)
     }
 
     while (i >= 0 || j >= 0 || k >= 0) {
-        s32 playerPriority = k >= 0 ? getPriority(packet->mPlayerMask, screen, order[k]) : 0xFF;
+        s32 playerPriority = k >= 0 ? getPlayerPriority(packet->mPlayerMask, screen, order[k]) : 0xFF;
         s32 priority0 = i >= 0 ? getSpritePriority(&sprites[0][i]) : 0xFF;
         s32 priority1 = j >= 0 ? getSpritePriority(&sprites[1][j]) : 0xFF;
 
@@ -226,10 +221,11 @@ void fn_803022C4(const UnkPacket_803022C4* packet, s32 screen, u8 arg2, u8 arg3)
                 i--;
             }
         } else {
-            if (getPriority(packet->mPlayerMask, screen, order[k]) >= 2) {
+            if (getPlayerPriority(packet->mPlayerMask, screen, order[k]) >= 2) {
                 fn_80302C34(&packet->mSprites[order[k]], screen, order[k], packet->mPlayerMask, arg2);
             }
             k--;
         }
     }
 }
+#pragma cplusplus reset

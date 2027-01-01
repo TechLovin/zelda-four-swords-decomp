@@ -39,7 +39,7 @@ u8 fn_801CC960(void* actor);
 u8 fn_801CC9B0(void* actor);
 void fn_801E1594(UnkActor* self, s32 state);
 void* fn_801F666C(void* manager, s32 id);
-s32 fn_801F732C(void* manager, s32 layer, const Vec3f* center, const Vec3f* pos, s32 excludeId, f32 radius);
+s32 fn_801F732C(void* manager, s32 layer, const Vec3f* center, const Vec3f* pos, f32 radius, s32 excludeId);
 s32 fn_801F7464(void* manager, s32 layer, s32 excludeId);
 s32 fn_801F750C(void* manager, s32 layer, s32 excludeId);
 void* fn_801F856C(void); /* actor manager */
@@ -109,4 +109,37 @@ static inline u8 canEnterState7(const UnkActor* self) {
             break;
     }
     return result;
+}
+
+void fn_801E1300(UnkActor* self) {
+    u8 isLost = FALSE;
+
+    if (self->unk_0x2AC >= 0) {
+        void* target = getActor(self->unk_0x2AC);
+
+        if (target == NULL || !fn_801CC910(target)) {
+            isLost = TRUE;
+        }
+    } else if (self->unk_0x2B0 >= 0) {
+        void* target = getActor(self->unk_0x2B0);
+
+        if (target == NULL || !fn_801CC960(target)) {
+            isLost = TRUE;
+        }
+    } else if (self->unk_0x2B4 >= 0) {
+        void* target = getActor(self->unk_0x2B4);
+
+        if (target == NULL || !fn_801CC9B0(target)) {
+            isLost = TRUE;
+        }
+    } else {
+        searchTarget(self);
+    }
+
+    if (isLost) {
+        searchTarget(self);
+        if (canEnterState7(self)) {
+            fn_801E1594(self, 7);
+        }
+    }
 }

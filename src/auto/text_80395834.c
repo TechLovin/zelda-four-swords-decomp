@@ -35,6 +35,8 @@ struct UnkStruct_8050DB0C {
 }; // size 0x310
 
 struct UnkStruct_80395834 {
+    u8 getAlpha() const { return mAlpha; }
+
     /* 0x000 */ u8 unk_0x000[0xF8];
     /* 0x0F8 */ f32 mPosX;
     /* 0x0FC */ f32 mPosY;

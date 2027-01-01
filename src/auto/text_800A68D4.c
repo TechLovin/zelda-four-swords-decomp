@@ -1133,6 +1133,8 @@ typedef struct J2DAnmBase {
     /* 0x0C */ s32 unk_0x0C;
 } J2DAnmBase; // size 0x10
 
+static inline f32 J2DAnmBase_getFrame(const J2DAnmBase* self) { return self->mFrame; }
+
 struct J2DAnmColor {
     /* 0x00 */ J2DAnmBase base;
     /* 0x10 */ u8 unk_0x10[0x8];
@@ -5827,7 +5829,7 @@ extern "C" void fn_800B8330(J2DAnmColor* self, J2DScreen* screen) {
     }
 }
 
-extern "C" void fn_800B83DC(const J2DAnmColorFull* self, u16 index, J2DGXColor* color) {
+extern "C" void fn_800B83DC(const J2DAnmColorFull* __restrict self, u16 index, J2DGXColor* __restrict color) {
     J2DAnmColorFullTable* info = &self->mAnmTable[index];
     u16 maxFrame;
 

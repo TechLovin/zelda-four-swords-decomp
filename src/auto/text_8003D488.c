@@ -193,6 +193,35 @@ struct JAUStreamFileTable : public JAIStreamDataMgr {
     /* 0x8 */ s32* mEntryNums;
 }; // size 0xC
 
+/* JAIStreamDataMgr::JAIStreamDataMgr */
+static inline JAIStreamDataMgr* JAIStreamDataMgr_ct(JAIStreamDataMgr* self) {
+    self->vtbl = lbl_80491870;
+    return self;
+}
+
+/* JAUStreamFileTable::JAUStreamFileTable */
+static inline JAUStreamFileTable* JAUStreamFileTable_ct(JAUStreamFileTable* self, const void* data) {
+    JAIStreamDataMgr_ct(self);
+    self->vtbl = lbl_80495594;
+    JAUStreamPathTable table;
+    fn_8003C7A0(&table, data);
+    if (!table.isValid()) {
+        self->mNumFiles = 0;
+        self->mEntryNums = 0;
+        return self;
+    }
+    self->mNumFiles = fn_8003C7EC(&table);
+    self->mEntryNums = (s32*)fn_80084478(self->mNumFiles * sizeof(s32));
+    if (self->mEntryNums == 0) {
+        self->mNumFiles = 0;
+        return self;
+    }
+    for (u32 i = 0; i < self->mNumFiles; i++) {
+        self->mEntryNums[i] = fn_8004810C(fn_8003C7F8(&table, i));
+    }
+    return self;
+}
+
 struct JASBank;
 struct JASHeap;
 struct JASWaveArc;
@@ -584,6 +613,30 @@ extern "C" JAUSoundNameTable* fn_8003D728(JAUSection* self, const void* bstn, u3
     }
     return self->mSectionHeap->mSoundNameTable;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" JAIStreamDataMgr* fn_8003D7F4(JAUSection* self, const void* bsft, bool convertPaths) {
+    {
+        TPushCurrentHeap push(self->mSectionHeap->mHeap);
+        JAIStreamDataMgr* dataMgr = 0;
+        if (convertPaths) {
+            JAUStreamFileTable* fileTable = new JAUStreamFileTable(bsft);
+            if (fileTable->isValid()) {
+                dataMgr = fileTable;
+            }
+        } else {
+            JAUStreamPathMgr* pathMgr = new JAUStreamPathMgr();
+            fn_8003C7A0(&pathMgr->mTable, bsft);
+            if (pathMgr->isValid()) {
+                dataMgr = pathMgr;
+            }
+        }
+        self->mSectionHeap->mStreamDataMgr = dataMgr;
+    }
+    return self->mSectionHeap->mStreamDataMgr;
+}
+#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 extern "C" JAUSeqDataMgr_SeqCollection* fn_8003D990(JAUSection* self, const void* bsc, u32 size) {

@@ -122,20 +122,6 @@ static inline f32 sinShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
-static inline f32 getRatio(s32 frame, s32 duration) {
-    return (f32)frame / (f32)duration;
-}
-
-static inline f32 getSquaredRatio(s32 frame, s32 duration) {
-    f32 ratio = getRatio(frame, duration);
-    return ratio * ratio;
-}
-
-/* Quadratic ease-in */
-static inline f32 easeIn(f32 distance, s32 frame, s32 duration) {
-    f32 ratio = getRatio(frame, duration);
-    return distance * ratio * ratio;
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on

@@ -146,3 +146,15 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053E5D0;
 }
+
+/* random number in (-1, 1] */
+static inline f32 getRandomSigned(void) {
+    return lbl_8053E5D0 - lbl_8053E5E8 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+}
+
+static inline void react(UnkActor* self, s32 player) {
+    if (player >= 0) {
+        lbl_8053A100 = player;
+    }
+    self->unkVirtual_0x44();
+}

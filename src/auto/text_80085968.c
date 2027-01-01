@@ -2647,25 +2647,26 @@ void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code) {
     s32 column = (codepoint % 5) * 6;
     s32 row = (codepoint / 5) * 7;
     const u32* font;
+    const u32* line;
     s32 scaleX;
     s32 scaleY;
     u16* pixel;
     s32 i;
     s32 j;
 
+    font = tables->fontData2;
+    font += row;
     if (code < 100) {
         font = tables->fontData;
         font += row;
-    } else {
-        font = tables->fontData2;
-        font += row;
     }
+    line = font;
     scaleX = (self->mFbWidth < 400) ? 1 : 2;
     scaleY = (self->mFbHeight < 300) ? 1 : 2;
     pixel = self->mFrameMemory + self->mStride * y * scaleY + x * scaleX;
 
     for (i = 0; i < 7; i++) {
-        u32 data = *font++ << column;
+        u32 data = *line++ << column;
 
         if (scaleX == 1) {
             data = (data & 0xFC000000) >> 1;
@@ -2677,13 +2678,13 @@ void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code) {
         }
 
         for (j = 0; j < scaleX * 6; j += 2) {
-            u16 cb = (data & 0x40000000) ? self->mCharColorCb2 : 0x40;
-            u16 cbPrev = (data & 0x80000000) ? self->mCharColorCb4 : 0x20;
-            u16 cbNext = (data & 0x20000000) ? self->mCharColorCb4 : 0x20;
+            s32 cb = (data & 0x40000000) ? self->mCharColorCb2 : 0x40;
+            s32 cbPrev = (data & 0x80000000) ? self->mCharColorCb4 : 0x20;
+            s32 cbNext = (data & 0x20000000) ? self->mCharColorCb4 : 0x20;
             u16 value = ((data & 0x40000000) ? self->mCharColorY : 0) | (cbPrev + (cb + cbNext));
-            u16 cr;
-            u16 crPrev;
-            u16 crNext;
+            s32 cr;
+            s32 crPrev;
+            s32 crNext;
 
             pixel[0] = value;
             if (scaleY > 1) {
@@ -2948,6 +2949,72 @@ extern "C" void fn_8008A4C4(u32 enableBits) {
     }
 }
 #pragma cplusplus reset
+
+#define FP_NAN 1
+#define FP_INFINITE 2
+#define FP_ZERO 3
+#define FP_NORMAL 4
+#define FP_SUBNORMAL 5
+
+static inline int fpclassifyf(f32 x) {
+    switch (*(s32*)&x & 0x7F800000) {
+        case 0x7F800000:
+            if (*(s32*)&x & 0x007FFFFF) {
+                return FP_NAN;
+            } else {
+                return FP_INFINITE;
+            }
+            break;
+        case 0:
+            if (*(s32*)&x & 0x007FFFFF) {
+                return FP_SUBNORMAL;
+            } else {
+                return FP_ZERO;
+            }
+            break;
+    }
+    return FP_NORMAL;
+}
+
+/* JUTException::showFloatSub */
+static inline void JUTException_showFloatSub(int index, f32 value) {
+    if (fpclassifyf(value) == FP_NAN) {
+        fn_80088684(lbl_8053A914, "F%02d: Nan      ", index);
+    } else if (fpclassifyf(value) == FP_INFINITE) {
+        /* the original prints the signs the wrong way round */
+        if (*(u8*)&value & 0x80) {
+            fn_80088684(lbl_8053A914, "F%02d:+Inf     ", index);
+        } else {
+            fn_80088684(lbl_8053A914, "F%02d:-Inf     ", index);
+        }
+    } else if (0.0f == value) {
+        fn_80088684(lbl_8053A914, "F%02d: 0.0      ", index);
+    } else {
+        fn_80088684(lbl_8053A914, "F%02d:%+.3E", index, value);
+    }
+}
+
+/* JUTException::showFloat */
+void fn_8008A50C(JUTException* self, OSContext* context) {
+    int i;
+
+    if (lbl_8053A914 == NULL) {
+        return;
+    }
+    fn_80088710(lbl_8053A914, "-------------------------------- FPR\n");
+    for (i = 0; i < 10; i++) {
+        JUTException_showFloatSub(i, context->fpr[i]);
+        fn_80088710(lbl_8053A914, " ");
+        JUTException_showFloatSub(i + 11, context->fpr[i + 11]);
+        fn_80088710(lbl_8053A914, " ");
+        JUTException_showFloatSub(i + 22, context->fpr[i + 22]);
+        fn_80088710(lbl_8053A914, "\n");
+    }
+    JUTException_showFloatSub(10, context->fpr[10]);
+    fn_80088710(lbl_8053A914, " ");
+    JUTException_showFloatSub(21, context->fpr[21]);
+    fn_80088710(lbl_8053A914, "\n");
+}
 
 /* JUTException::showStack */
 void fn_8008AC7C(JUTException* self) {

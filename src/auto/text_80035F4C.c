@@ -543,6 +543,82 @@ extern "C" void fn_80036310(JASTrack* track, u32 count) {
         }
     }
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_80036420(JASTrack* track) {
+    fn_80033338(track);
+    fn_80039964(&track->mPort);
+    fn_80036750(track);
+    fn_80033058(track->unk_0x080);
+    track->mOscData[0] = lbl_8045D368;
+    track->mOscData[1] = lbl_8045D380;
+    for (int i = 0; i < 4; i++) {
+        track->mAdsrTable[i] = lbl_8045D350[i];
+    }
+    track->mParent = 0;
+    for (int i = 0; i < 16; i++) {
+        track->mChildren[i] = 0;
+    }
+    fn_80039368(track->mChannelMgrs[0]);
+    track->mChannelMgrCount = 1;
+    for (int i = 1; i < 4; i++) {
+        if (track->mChannelMgrs[i] != NULL) {
+            freeChannelMgr(track->mChannelMgrs[i]);
+            track->mChannelMgrs[i] = 0;
+        }
+    }
+    track->mBankList = &lbl_8052E330;
+    track->unk_0x1D8 = 1.0f;
+    track->unk_0x1DC = 1.0f;
+    track->mVibDepth = 0.0f;
+    track->mVibPitch = 1.0f;
+    track->mTremDepth = 0.0f;
+    track->mTremPitch = 1.0f;
+    track->mVibDelay = 0;
+    track->mTremDelay = 0;
+    track->unk_0x218 = 1.0f;
+    track->mDirectRelease = 0;
+    track->mSkipSamples = 0;
+    track->mTempo = 120;
+    track->mTimebase = 48;
+    track->mTempoRate = 1.0f;
+    fn_80037804(track);
+    track->unk_0x22A = 0;
+    track->unk_0x22B = 60;
+    track->mBankNumber = 0;
+    track->mProgNumber = 0xF0;
+    track->unk_0x230 = 12;
+    track->mNoteOnPrio = 0x40;
+    track->mReleasePrio = 0;
+    track->mGateRate = 100;
+    track->unk_0x234[0] = 0x150;
+    track->unk_0x234[1] = 0x210;
+    track->unk_0x234[2] = 0x352;
+    track->unk_0x234[3] = 0x412;
+    track->unk_0x234[4] = 0;
+    track->unk_0x234[5] = 0;
+    for (int i = 0; i < 8; i++) {
+        track->unk_0x1F4[i] = 0;
+    }
+    track->unk_0x1F4[0] = 0x7FFF;
+    for (int i = 0; i < 8; i++) {
+        track->unk_0x204[i] = 0;
+    }
+    track->unk_0x204[0] = 0x7FFF;
+    track->unk_0x214 = 0;
+    track->unk_0x244_0 = false;
+    track->mPaused = false;
+    track->unk_0x244_2 = 1;
+    track->mTempoChanged = 1;
+    track->mAutoDelete = 0;
+    track->unk_0x244_4 = 0;
+    track->unk_0x244_6 = 0;
+    track->unk_0x240 = 0;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
@@ -606,8 +682,9 @@ extern "C" void fn_80036898(JASTrack* track) {
         }
     }
     for (u32 i = 0; i < track->mChannelMgrCount; i++) {
-        if (track->mChannelMgrs[i] != NULL) {
-            fn_800393D8(track->mChannelMgrs[i]);
+        TChannelMgr* mgr = track->mChannelMgrs[i];
+        if (mgr) {
+            fn_800393D8(mgr);
         }
     }
     track->mParent = 0;

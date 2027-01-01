@@ -3446,6 +3446,41 @@ void UnlockedHandler(s32 chan, OSContext* context) {
     EXIGetID(chan, 0, &id);
 }
 
+#pragma dont_inline on
+BOOL fn_800735F0(s32 chan, u32 dev, u32* revision) {
+    BOOL err;
+    u32 cmd;
+
+    if (chan != 2 && dev == 0 && !fn_800726A8(chan, NULL)) {
+        return FALSE;
+    }
+
+    err = !EXILock(chan, dev, NULL);
+    if (!err) {
+        err = !EXISelect(chan, dev, 0);
+        if (!err) {
+            cmd = 0x20011300;
+            err = FALSE;
+            err |= !EXIImm(chan, &cmd, 4, 1, NULL);
+            err |= !EXISync(chan);
+            err |= !EXIImm(chan, revision, 4, 0, NULL);
+            err |= !EXISync(chan);
+            err |= !EXIDeselect(chan);
+        }
+        EXIUnlock(chan);
+    }
+
+    if (chan != 2 && dev == 0) {
+        fn_800727B4(chan);
+    }
+
+    if (err) {
+        return FALSE;
+    }
+    return *revision != 0xFFFFFFFF ? TRUE : FALSE;
+}
+#pragma dont_inline reset
+
 extern u32 fn_8003F938(void);
 extern s32 lbl_8053A770;
 extern s32 lbl_8053A774;
@@ -5151,7 +5186,7 @@ extern "C" TControl* fn_80078B20(TControl* self) {
     self->unk_0x18 = 0;
     self->unk_0x1C = NULL;
     self->unk_0x20 = 0;
-    self->unk_0x24 = NULL;
+    self->unk_0x24 = 0;
     return self;
 }
 #pragma cplusplus reset

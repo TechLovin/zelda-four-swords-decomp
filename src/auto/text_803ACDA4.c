@@ -60,3 +60,87 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_805433D4;
 }
+
+void fn_803ACDA4(UnkStruct_8053ADA0* self) {
+    u8 counts[4];
+    s32 bonuses[4];
+    s32 finished = 0;
+    s32 selected = 0;
+    s32 highest = 0;
+
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        counts[i] = 0;
+    }
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        counts[self->mVotes[i]]++;
+    }
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (counts[i] == 3) {
+            bonuses[i] = 500;
+        } else if (counts[i] == 2) {
+            bonuses[i] = 300;
+        } else if (counts[i] == 1) {
+            bonuses[i] = 100;
+        } else {
+            bonuses[i] = 0;
+        }
+    }
+
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (self->mShownBonuses[i] < bonuses[i]) {
+            self->mShownBonuses[i] += 2;
+        }
+        if (self->mShownBonuses[i] >= bonuses[i]) {
+            self->mShownBonuses[i] = bonuses[i];
+            finished++;
+        }
+    }
+
+    if (finished >= self->mPlayerCount) {
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            if (highest < bonuses[i]) {
+                self->mLastSelected = 0;
+                highest = bonuses[i];
+                self->mSelected[self->mLastSelected] = i;
+            } else if (highest > 0 && highest == bonuses[i]) {
+                self->mLastSelected++;
+                self->mSelected[self->mLastSelected] = i;
+            }
+        }
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            if (self->mLastSelected != 0xFF && i == self->mSelected[selected]) {
+                self->unk_0x3C0[i] = 0x3E;
+                self->mSelectedMask |= (u8)(1 << (i + 4));
+                if (self->mLastSelected > selected) {
+                    selected++;
+                }
+            }
+        }
+        if (self->mLastSelected != 0xFF) {
+            fn_80458880(lbl_8053AF80, 0xF, -1);
+            fn_80458880(lbl_8053AF80, 0x2A, -1);
+        } else {
+            fn_80458880(lbl_8053AF80, 0x2D, -1);
+        }
+        if (self->mPlayerCount == 3) {
+            if (self->mLastSelected == 0) {
+                lbl_80529DEC.unk_0x64 = self->mSelected[0];
+            } else {
+                s32 player = lbl_8054341C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+                if (player >= 3) {
+                    player = 2;
+                }
+                lbl_80529DEC.unk_0x64 = player;
+            }
+        }
+        self->mFinishedCount = 0;
+        self->mTimer = 150;
+        self->mState = 0x1B;
+    } else {
+        if (finished != self->mFinishedCount) {
+            self->mFinishedCount = finished;
+            fn_80458880(lbl_8053AF80, 0x10, -1);
+        }
+        fn_80458880(lbl_8053AF80, 0xE, -1);
+    }
+}

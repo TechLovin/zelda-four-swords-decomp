@@ -59,13 +59,12 @@ static inline void setHole(UnkActor_8032221C* self, f32 x, f32 y) {
 }
 
 static inline void startFalling(UnkActor_8032221C* self, const Vec3f* pos) {
-    f32 y;
-    f32 x;
+    Vec2f tilePos;
 
-    x = lbl_80541ADC + ((u16)pos->x & ~0xF);
-    y = lbl_80541ADC + ((u16)pos->y & ~0xF);
-    self->mHoleX = x;
-    self->mHoleY = y;
+    tilePos.x = pos->x;
+    tilePos.y = pos->y;
+    self->mHoleX = lbl_80541ADC + ((u16)tilePos.x & ~0xF);
+    self->mHoleY = lbl_80541ADC + ((u16)tilePos.y & ~0xF);
     self->mIsFalling = 1;
     self->unk_0x2AC = 1;
     self->mPos.z = lbl_80541AE0;

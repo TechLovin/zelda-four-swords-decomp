@@ -35,15 +35,17 @@ typedef struct UnkClass_801DA504 {
 s32 fn_801CD664(s32 max); /* random integer in [0, max) */
 void fn_801D9C58(UnkClass_801DA504* self, u32 state);
 
-/* One of the points 1, 2, 5, 6, 9, 10 */
+/* The points are a grid of 3 rows of 4: picks one in the two middle columns */
 static inline void chooseMiddlePoint(UnkClass_801DA504* self) {
     s32 points[12];
-    int count = 0;
-    int i;
+    s32 count = 0;
+    s32 row;
+    s32 column;
 
-    for (i = 0; i < 3; i++) {
-        points[count++] = i * 4 + 1;
-        points[count++] = i * 4 + 2;
+    for (row = 0; row < 3; row++) {
+        for (column = 1; column < 3; column++) {
+            points[count++] = row * 4 + column;
+        }
     }
     if (count > 0) {
         self->unk_0x334 = points[fn_801CD664(count)];

@@ -81,4 +81,87 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 static inline f32 sinShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
+
+static inline void UnkActor_createFairy(UnkActor_803939E0* self, const Vec3f* pos) {
+    fn_801F9484(fn_801F856C(), 'FARY', self->mLayer, pos, 0, -1, -1);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80393514(UnkActor_803939E0* self) {
+    if (self->mTimer == 90) {
+        UnkScales scales = lbl_80475738;
+
+        fn_8013CC50(self->mLayer, &self->mPos, 0xCB, 0, 0, NULL, NULL, 1, scales.values[0]);
+        fn_8013CC50(self->mLayer, &self->mPos, 0xCC, 0, 0, NULL, NULL, 1, scales.values[0]);
+
+        s32 index = 9;
+        if (self->mNumber < 10) {
+            index = self->mNumber - 1;
+        }
+        fn_80458880(lbl_8053AF80, lbl_80475710[index], -1);
+    }
+
+    s16 angle = self->mTimer % 60 * 0x400;
+    if (self->mType == 0) {
+        self->mVelocity.x = lbl_805431A8 * sinShort(angle);
+        self->mPos += self->mVelocity;
+    } else {
+        self->unk_0x248 += lbl_805431A8 * sinShort(angle);
+        self->unk_0x24C -= lbl_805431A8;
+        self->mPos.x = self->unk_0x248 + fn_8023E724(self->mPlayer)->x;
+        self->mPos.y = self->unk_0x24C + fn_8023E724(self->mPlayer)->y;
+    }
+
+    if (self->mTimer-- == 0) {
+        s32 newLevel = self->unk_0x240 / 10;
+        s32 oldLevel = self->unk_0x244 / 10;
+        s32 level = oldLevel + 1;
+
+        if (newLevel > oldLevel) {
+            for (s32 i = 0; i < newLevel - oldLevel; i++) {
+                s32 id = -1;
+
+                switch (level) {
+                    case 1:
+                    case 2:
+                        id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer,
+                                         Vec3f(fn_8023E724(self->mPlayer)->x, fn_8023E724(self->mPlayer)->y, lbl_805431B8), 2);
+                        break;
+                    case 3:
+                    case 4:
+                    case 5:
+                        id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer,
+                                         Vec3f(fn_8023E724(self->mPlayer)->x, fn_8023E724(self->mPlayer)->y, lbl_805431B8), 3);
+                        break;
+                    default:
+                        fn_801F9484(fn_801F856C(), 'FARY', self->mLayer, fn_8023E724(self->mPlayer), 0, -1, -1);
+                        break;
+                }
+                if (id >= 0) {
+                    UnkActor_803939E0* rupee = (UnkActor_803939E0*)fn_801F666C(fn_801F856C(), id);
+
+                    if (rupee != NULL) {
+                        rupee->mVelocity = Vec3f(lbl_805431BC, lbl_805431BC, lbl_805431C0);
+                    }
+                }
+                level++;
+            }
+        }
+
+        if (self->unk_0x240 >= 15 && self->unk_0x244 < 15) {
+            s32 id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer,
+                                 Vec3f(fn_8023E724(self->mPlayer)->x, fn_8023E724(self->mPlayer)->y, lbl_805431B8), 2);
+
+            if (id >= 0) {
+                UnkActor_803939E0* rupee = (UnkActor_803939E0*)fn_801F666C(fn_801F856C(), id);
+
+                if (rupee != NULL) {
+                    rupee->mVelocity = Vec3f(lbl_805431BC, lbl_805431BC, lbl_805431C0);
+                }
+            }
+        }
+        self->unk_0x11C = 0;
+    }
+}
 #pragma cplusplus reset

@@ -84,7 +84,78 @@ static inline void Vec3f_subXY(Vec3f* out, const Vec3f* a, const Vec3f* b) {
     out->z = lbl_80542930;
 }
 
+/* moves the actor by mSpeed towards target, in the xy plane */
+static inline void moveTowards(UnkClass_8035E394* self, const Vec3f& target) {
+    Vec3f dest(target);
+    Vec3f delta;
+    f32 length;
+
+    Vec3f_subXY(&delta, &dest, &self->mPos);
+    length = fn_80093280(&delta);
+    self->mPos.x += delta.x * self->mSpeed / length;
+    self->mPos.y += delta.y * self->mSpeed / length;
+}
+
 extern "C" void fn_8035CF50(UnkClass_8035E394* self) {
+    Vec3f target;
+    f32 length;
+    s16 prevAngle;
+
+    if (self->mPos.y < lbl_80542948) {
+        f32 height = self->mPos.y - self->mPos.z;
+
+        if (height < lbl_8054294C) {
+            self->unk_0x272 = -2;
+        } else if (height < lbl_80542924) {
+            self->unk_0x272 = -1;
+        } else {
+            self->unk_0x272 = 0;
+        }
+    } else {
+        self->unk_0x272 = 0;
+    }
+
+    if (self->mEmitter1 != NULL) {
+        fn_8013CB44(self->mEmitter1, &self->mPos, -1, -1, 1);
+    }
+    if (self->mEmitter2 != NULL) {
+        fn_8013CB44(self->mEmitter2, &self->mPos, -1, -1, 1);
+    }
+    if (fn_8035C15C(self, 10) == TRUE) {
+        fn_8035C1C4(self, 10, lbl_80472730[self->mParams & 7]);
+    }
+
+    if ((self->unk_0x270 & 0xC000U) == 0xC000) {
+        if (self->mCenterY < lbl_80542950) {
+            self->mCenterY += lbl_80542954;
+        }
+    } else {
+        if (self->mSpeed < lbl_80542958) {
+            self->mSpeed += lbl_8054295C;
+        }
+        if (self->mCenterY > lbl_80542960) {
+            self->mCenterY -= lbl_80542964;
+        }
+    }
+
+    prevAngle = self->mAngle;
+    Vec3f next = (self->*lbl_804AD594[self->unk_0x270 & 3])();
+    target = next;
+    Vec3f dest(target);
+    Vec3f delta;
+    Vec3f_subXY(&delta, &dest, &self->mPos);
+    length = fn_80093280(&delta);
+    self->mPos.x += delta.x * self->mSpeed / length;
+    self->mPos.y += delta.y * self->mSpeed / length;
+
+    if ((self->unk_0x270 & 0xC000U) == 0xC000) {
+        if ((u16)self->mAngle >= (u16)lbl_80472798[self->mParams & 7] &&
+            (u16)prevAngle < (u16)lbl_80472798[self->mParams & 7]) {
+            self->mState = 4;
+            self->mAngle = lbl_80472798[self->mParams & 7];
+            self->unk_0x272 = 0;
+        }
+    }
 }
 
 #pragma exceptions reset

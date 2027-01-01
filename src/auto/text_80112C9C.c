@@ -53,11 +53,10 @@ static inline s32 UnkClass_8011921C_getFrame(const UnkClass_8011921C* self) {
 }
 
 void fn_80112C9C(UnkActor_80112C9C* self) {
-    UnkClass_8011921C* manager = fn_8011921C();
-    int frame = manager->unk_0x8;
+    s32 frame = UnkClass_8011921C_getFrame(fn_8011921C());
 
     switch (self->unk_0x23C) {
-    case 0: {
+    case 0:
         if (frame == lbl_8046471C[2]) {
             fn_80112654(self, 2);
         } else if (frame == lbl_8046471C[3] + lbl_8046475C[self->unk_0x234]) {
@@ -84,6 +83,5 @@ void fn_80112C9C(UnkActor_80112C9C* self) {
             fn_80112654(self, 15);
         }
         break;
-    }
     }
 }

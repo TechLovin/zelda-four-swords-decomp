@@ -34,11 +34,6 @@ struct UnkBox {
         max.y = other.max.y;
     }
 
-    void set(const Vec2f& min_, Vec2f max_) {
-        min = min_;
-        max = max_;
-    }
-
     void move(const f32& x, const f32& y) {
         min.x += x;
         min.y += y;
@@ -99,4 +94,68 @@ Vec3f* fn_8023E724(s32 player); /* the player's position */
 void fn_8036FB60(UnkActor* self);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8037251C(UnkActor* self) {
+    if (self->unk_0x238 != 0) {
+        self->unk_0x238--;
+    }
+
+    self->unk_0x39C = fn_8022EA0C(0);
+    for (s32 i = 0; i < 4; i++) {
+        self->mPlayerPos[i].copy(*fn_8023E724(i));
+    }
+
+    if (lbl_8053AAF8->unk_0x7E) {
+        fn_8036FB60(self);
+        return;
+    }
+
+    if (self->unk_0x240 != 0) {
+        self->unk_0x240--;
+    }
+    if (self->unk_0x3AC != 0) {
+        self->unk_0x3AC--;
+    }
+
+    if (self->unk_0x360 != 0) {
+        self->unk_0x360--;
+    }
+    if (self->unk_0x360 == 0) {
+        self->unk_0x360 = 8;
+        self->unk_0x364++;
+        if (self->unk_0x364 >= 4) {
+            self->unk_0x364 = 0;
+        }
+    }
+
+    if (self->unk_0x36C != 0) {
+        self->unk_0x36C--;
+    }
+    if (self->unk_0x36C == 0) {
+        if (self->unk_0x368 == 0x108) {
+            self->unk_0x36C = 16;
+        } else {
+            self->unk_0x36C = 10;
+        }
+        self->unk_0x370 ^= 1;
+    }
+
+    UnkBox box(self->unk_0x060);
+    UnkBox baseBox(box);
+    for (s32 i = 0; i < 4; i++) {
+        if (self->unk_0x330[i] != 0) {
+            self->unk_0x330[i]--;
+        }
+        box.move(self->unk_0x294[i].x, self->unk_0x294[i].y);
+        fn_80239914(&box, self->mLayer, self->mId);
+        box = baseBox;
+    }
+    box.move(self->unk_0x324.x, self->unk_0x324.y);
+    fn_80239914(&box, self->mLayer, self->mId);
+    box = baseBox;
+
+    (self->*lbl_804AE420[self->mState])();
+}
 #pragma cplusplus reset

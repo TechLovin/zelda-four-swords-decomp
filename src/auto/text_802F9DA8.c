@@ -106,15 +106,15 @@ static inline u16 convertPalettes(const u8* src, u8* dst, u32 size) {
 
 /* The first color of each palette of 16 is transparent; returns the original very first color */
 static inline u16 convertPalettes(const u8* src, s32 offset, u8* dst, u32 size) {
+    u16 color;
     u16 firstColor;
 
     for (s32 i = 0; i < size; i += 2) {
-        u16 color;
-
         if (i != 0 && (i & 0x1F) == 0) {
             color = 0;
         } else {
-            color = convertColor(&src[offset + i]);
+            color = src[offset + i] | (src[offset + i + 1] << 8);
+            color = ((color & 0x1F) << 10) | (color & 0x3E0) | ((color >> 10) & 0x1F) | 0x8000;
             if (i == 0) {
                 firstColor = color;
                 color = 0;

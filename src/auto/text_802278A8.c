@@ -117,8 +117,31 @@ static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
 #pragma use_lmw_stmw on
 extern "C" void fn_802278A8(UnkActor* self, Rect rect) {
     for (s32 i = 0; i < 4; i++) {
-        Rect_copy(&rect, &self->mRect);
-        Rect_move(&rect, self->mPos.x, self->mPos.y);
+        f32 bottom;
+        f32 right;
+        f32 top;
+        f32 left;
+        f32 x;
+        f32 y;
+
+        left = self->mRect.left;
+        rect.left = left;
+        top = self->mRect.top;
+        rect.top = top;
+        right = self->mRect.right;
+        rect.right = right;
+        bottom = self->mRect.bottom;
+        rect.bottom = bottom;
+        y = self->mPos.y;
+        x = self->mPos.x;
+        left += x;
+        top += y;
+        right += x;
+        bottom += y;
+        rect.left = left;
+        rect.top = top;
+        rect.right = right;
+        rect.bottom = bottom;
 
         if (!fn_8022D75C(i) && fn_8022D534(i)) {
             self->unk_0x234[i] = 1;

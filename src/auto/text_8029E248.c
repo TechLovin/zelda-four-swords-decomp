@@ -43,16 +43,15 @@ static inline void setTileAt(f32 x, f32 y, u32 layer, s32 tile) {
     UnkClass_8029E888* self = lbl_8053AC98;
     UnkVec2_80226AE0 tilePos;
     s32 index;
-    s32 slot;
 
     Vec2_set(&tilePos, x, y);
     self->mTileIndex = fn_80226BC4(&tilePos, layer & 0xFE);
     index = self->mTileIndex;
     fn_802D782C(fn_802D6A9C(), 1);
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
-    slot = fn_802D4C10(fn_802D6A9C(), layer, self->mTileIndex);
-    if (slot != -1) {
-        fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
+    index = fn_802D4C10(fn_802D6A9C(), layer, self->mTileIndex);
+    if (index != -1) {
+        fn_802D7D00(fn_802D6A9C(), layer, index, 1);
     }
 }
 
@@ -82,11 +81,11 @@ BOOL fn_8029E248(UnkClass_8029E888* self, const UnkVec2_80226AE0* pos, u32 layer
     self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, layer, self->mTileIndex);
     if (self->mTile == 0x19C || self->mTile == 0x19D) {
         if (self->mTile == 0x19D) {
-            setTile(lbl_8053AC98, pos->x, pos->y, layer, 0x19F);
-            setTile(lbl_8053AC98, pos->x - lbl_80540780, pos->y, layer, 0x19E);
+            setTileAt(pos->x, pos->y, layer, 0x19F);
+            setTileAt(pos->x - lbl_80540780, pos->y, layer, 0x19E);
         } else {
-            setTile(lbl_8053AC98, pos->x, pos->y, layer, 0x19E);
-            setTile(lbl_8053AC98, lbl_80540780 + pos->x, pos->y, layer, 0x19F);
+            setTileAt(pos->x, pos->y, layer, 0x19E);
+            setTileAt(lbl_80540780 + pos->x, pos->y, layer, 0x19F);
         }
         fn_80230FD0(0, 0x30007);
         result = TRUE;

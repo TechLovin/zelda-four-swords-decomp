@@ -155,7 +155,7 @@ extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 ds
     u32 expandSize;
     u8* src = 0;
 
-    fileSize = (((JKRDvdFileVtbl*)file->vtbl)->getFileSize(file) + 0x1F) & ~0x1F;
+    fileSize = (((JKRFile*)file)->getFileSize() + 0x1F) & ~0x1F;
     if (expandSwitch == 1) {
         u8 buffer[0x40];
         u8* header = (u8*)(((u32)buffer + 0x1F) & ~0x1F);

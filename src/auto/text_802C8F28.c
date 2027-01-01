@@ -61,7 +61,7 @@ extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 
-u8 fn_80138A30(UnkStruct_8053AAF8* self); /* number of players */
+s32 fn_80138A30(UnkStruct_8053AAF8* self); /* number of players */
 s32 fn_80226BC4(UnkVec2_80226AE0* pos, s32 layer);
 void fn_802D4874(void* self, s32 layer, u16 tileIndex, u64* outMask, u64* outNibbles);
 u8 fn_802D49A8(void* self, s32 layer, u16 tileIndex);
@@ -76,4 +76,95 @@ static inline void Vec2_set(UnkVec2_80226AE0* self, f32 x, f32 y) {
     self->y = y;
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802C8F28(UnkActor_802C8E60* self) {
+    UnkVec2_80226AE0 tilePos;
+    u8 players = fn_80138A30(lbl_8053AAF8);
+    BOOL active = FALSE;
+
+    if (self->mPlayerCondition == 0) {
+        active = TRUE;
+    } else if (self->mPlayerCondition == 1) {
+        if (players >= 3) {
+            active = TRUE;
+        }
+    } else if (self->mPlayerCondition == 2) {
+        if (players >= 4) {
+            active = TRUE;
+        }
+    } else if (self->mPlayerCondition == 3) {
+        if (players >= 2) {
+            active = TRUE;
+        }
+    }
+
+    Vec2_set(&tilePos, self->mPosX, self->mPosY);
+    self->mTileIndex = fn_80226BC4(&tilePos, self->mLayer);
+    if (fn_802D4ADC(fn_802D6A9C(), self->mLayer, self->mTileIndex) == TRUE && self->mNewTile != 0x30) {
+        active = FALSE;
+    }
+
+    if (active == TRUE || self->unk_0x23C == 2) {
+        if (self->unk_0x238 != 0) {
+            if (self->mLayer < 8) {
+                self->mLayerOffset = 1;
+            } else {
+                self->mLayerOffset = 8;
+            }
+        } else {
+            self->mLayerOffset = 0;
+        }
+        if (self->mParams & 0x04000000) {
+            self->unk_0x24C = 1;
+        } else {
+            self->unk_0x24C = 0;
+        }
+        self->mOldTile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex);
+        self->unk_0x230 = 0;
+
+        if (self->mNewTile == 0x30) {
+            u64 nibbles;
+            u64 mask;
+
+            self->unk_0x240 = 2;
+            fn_802D4874(fn_802D6A9C(), self->mLayer, self->mTileIndex, &mask, &nibbles);
+            if (fn_802D4ADC(fn_802D6A9C(), self->mLayer, self->mTileIndex) == TRUE) {
+                self->mNewTile = 0x10;
+                fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + self->mLayerOffset, self->mTileIndex, self->mNewTile);
+                self->unk_0x11C = 0;
+            }
+        } else if (self->mNewTile >= 0x8B && self->mNewTile <= 0x8E) {
+            if (fn_802D49A8(fn_802D6A9C(), self->mLayer, self->mTileIndex) == TRUE) {
+                fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer + self->mLayerOffset, self->mTileIndex, self->mNewTile);
+                self->unk_0x230 = 1;
+            }
+        } else if (self->mNewTile == 0x17 || self->mNewTile == 0x16) {
+            self->unk_0x240 = 2;
+        } else if (self->mNewTile == 0x3EE || self->mNewTile == 0x3EF) {
+            self->unk_0x240 = 3;
+        }
+
+        if ((self->mParams >> 27) != 0 && self->unk_vt34() == TRUE) {
+            self->unk_0x24C = 0;
+        }
+
+        if (self->unk_0x23C == 2 && !self->unk_vt34()) {
+            self->unk_0x230 = 3;
+            if (self->mOldTile == self->mNewTile) {
+                switch (self->mNewTile) {
+                case 0x9E:
+                    self->mOldTile = 0xDC;
+                    break;
+                }
+            }
+            self->unk_vt14();
+        } else if (self->unk_0x11C != 0) {
+            self->unk_vt14();
+        }
+    } else {
+        self->unk_0x11C = 0;
+    }
+}
 #pragma cplusplus reset

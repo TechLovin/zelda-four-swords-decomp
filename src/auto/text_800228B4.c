@@ -383,7 +383,7 @@ JAISeMgr* fn_80022C50(JAISeMgr* self, u8 setInstance) {
     self->unk_0xC = NULL;
     self->unk_0x10 = NULL;
     JAISoundParamsMove_init(&self->mParams);
-    *(u8*)&self->unk_0x4 = 0;
+    self->unk_0x4.mFlags = 0;
     return self;
 }
 

@@ -378,13 +378,24 @@ struct JAUBankTableLink : public JAUBankTableListLink, public JAUBankTable {
     /* 0x20 */ void* linkVtbl;
 }; // size 0x24
 
-typedef struct JAUSectionHeap {
+struct JAUSectionHeapBase {
     /* 0x000 */ void* vtable;
     /* 0x004 */ u8 unk_0x004[0xD0]; /* rest of JAUSection */
-    /* 0x0D4 */ void* seqDataMgrVtable; /* JAISeqDataMgr base */
+}; // size 0xD4
+
+/* JAISeqDataMgr, and the empty JASGlobalInstance<JAUSectionHeap> at the same address */
+struct JAUSectionHeapInstance {
+    /* 0x0D4 */ void* seqDataMgrVtable;
+}; // size 0x4
+
+struct JAUSectionHeapMembers {
     /* 0x0D8 */ JKRHeap* mHeap;
     /* 0x0DC */ u8 unk_0x0DC[0x4];
     /* 0x0E0 */ JSUPtrList mSectionList; /* of JAUSection */
+}; // size 0x14
+
+/* JAUSectionHeap::TSectionHeapData, with its offsets in JAUSectionHeap */
+struct JAUSectionHeapData {
     /* 0x0EC */ JASWaveBankTable mWaveBanks;
     /* 0x0F4 */ u8 unk_0x0F4[0x4F0 - 0xF4];
     /* 0x4F0 */ JAISeqDataUser* mSeqDataUser;
@@ -393,7 +404,12 @@ typedef struct JAUSectionHeap {
     /* 0x520 */ JAIStreamDataMgr* mStreamDataMgr;
     /* 0x524 */ JAUSoundTable* mSoundTable;
     /* 0x528 */ JAUSoundNameTable* mSoundNameTable;
-} JAUSectionHeap; // size 0x52C
+}; // size 0x440
+
+struct JAUSectionHeap : public JAUSectionHeapBase,
+                        public JAUSectionHeapInstance,
+                        public JAUSectionHeapMembers,
+                        public JAUSectionHeapData {}; // size 0x52C
 
 struct JAUSectionBase {
     /* 0x00 */ void* vtable;

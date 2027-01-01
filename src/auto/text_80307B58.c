@@ -94,7 +94,7 @@ static inline void fillPacket(void* self, s32 index, u8 arg2) {
             break;
         }
     }
-    advanceDataPosition(index, i);
+    lbl_8053AD0C[index] += i;
     for (; i < count; i++) {
         lbl_805071E8[index][start + i] = 0;
     }

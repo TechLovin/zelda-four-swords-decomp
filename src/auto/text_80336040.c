@@ -25,7 +25,7 @@ typedef struct UnkActor_80336040 {
     /* 0x274 */ s32 mOtherSprite;
 } UnkActor_80336040;
 
-extern const Vec3f lbl_80471AE0[4][4]; /* offsets by direction and step */
+extern const Vec3f lbl_80471AE0[16]; /* offsets, 4 steps for each direction */
 
 s32 fn_80230CFC(s32 index); /* the player's direction */
 void fn_80230498(s32 index, const Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);

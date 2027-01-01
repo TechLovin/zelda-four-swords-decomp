@@ -148,7 +148,7 @@ static inline bool pressAll(UnkActor_8036CBBC* self) {
         return false;
     }
     for (i = 0; i < 3; i++) {
-        if (getActor(self->mOtherIds[i])->mHeight < 8.0f) {
+        if (getActor(self->mOtherIds[i])->mHeight < lbl_80542CE0) {
             return false;
         }
     }

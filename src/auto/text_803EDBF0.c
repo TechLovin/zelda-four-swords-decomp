@@ -113,3 +113,35 @@ static inline void resetPanes(UnkStruct_803E4344* self) {
     self->mPrevState = self->mState;
     self->mState = 2;
 }
+
+void fn_803EDBF0(UnkStruct_803E4344* self, u8 arg1) {
+    fn_804310CC(lbl_8053AEC0);
+
+    switch (arg1) {
+    case 1:
+        self->mState = 10;
+        fn_803E3564(self);
+        break;
+    case 2:
+        self->mState = 9;
+        fn_803E3564(self);
+        break;
+    default:
+        if (fn_8030A388(lbl_8053AD30, fn_8030AAF4(0))) {
+            self->unk_0x1BC = 0;
+        } else if (fn_8030A308(lbl_8053AD30, fn_8030AAF4(0))) {
+            self->unk_0x1BC = 0;
+            for (s32 i = 1; i < 4; i++) {
+                if (!fn_8030A308(lbl_8053AD30, fn_8030AAF4(i))) {
+                    break;
+                }
+                self->unk_0x1BC++;
+            }
+        }
+        self->mState = 2;
+        resetPanes(self);
+        break;
+    }
+
+    self->unk_0x360 = 4;
+}

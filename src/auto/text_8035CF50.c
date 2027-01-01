@@ -5,15 +5,21 @@
 #pragma cplusplus on
 #pragma exceptions on
 
+/* Vec3f as the paired-single copies see it */
+struct Vec3fPair {
+    /* 0x0 */ __vec2x32float__ xy;
+    /* 0x8 */ f32 z;
+};
+
 struct Vec3f {
     Vec3f() {}
-    Vec3f(const Vec3f& __restrict other) {
-        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+    Vec3f(const Vec3f& other) {
+        ((Vec3fPair*)this)->xy = ((const Vec3fPair*)&other)->xy;
         z = other.z;
     }
 
-    Vec3f& operator=(const Vec3f& __restrict other) {
-        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+    Vec3f& operator=(const Vec3f& other) {
+        ((Vec3fPair*)this)->xy = ((const Vec3fPair*)&other)->xy;
         z = other.z;
         return *this;
     }

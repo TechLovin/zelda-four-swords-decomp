@@ -69,11 +69,6 @@ static inline bool CRumble_isEnabled(u32 mask) {
     return (lbl_8053A938 & mask) ? TRUE : FALSE;
 }
 
-/* JUTGamePad::CRumble::isEnabledPort */
-static inline bool CRumble_isEnabledPort(int port) {
-    return CRumble_isEnabled(lbl_80499470[port]);
-}
-
 static inline u8 CRumble_getStatus(int port) {
     return lbl_8053A934[port];
 }
@@ -671,10 +666,10 @@ extern "C" void fn_8008DFA0(CRumble* self, s16 port) {
         if (isOn && !isRumbling) {
             fn_8008DED8(port);
         } else if (!isOn) {
-            u8 stopHard = FALSE;
+            bool stopHard = false;
 
             if (self->unk_0x10 != 0) {
-                stopHard = getNumBit(self->unk_0x10, self->mFrame % self->mFrameCount) != 0;
+                stopHard = getNumBit(self->unk_0x10, self->mFrame % self->mFrameCount);
             }
             if (isRumbling) {
                 fn_8008DF30(port, stopHard);

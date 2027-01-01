@@ -108,6 +108,14 @@ static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 
     rect->bottom = bottom;
 }
 
+static inline f32 UnkRect_getWidth(const UnkRect* rect) {
+    return rect->right - rect->left;
+}
+
+static inline f32 UnkRect_getHeight(const UnkRect* rect) {
+    return rect->bottom - rect->top;
+}
+
 static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
     dst->left = src->left;
     dst->top = src->top;
@@ -156,11 +164,10 @@ u8 fn_801E4094(UnkActor* self) {
             UnkRect rect;
             s32 id;
 
-            UnkRect_set(&rect, self->unk_0x060.left, self->unk_0x060.top, self->unk_0x060.right,
-                        self->unk_0x060.bottom);
+            UnkRect_copy(&rect, &self->unk_0x060);
             UnkRect_scale(&self->unk_0x060, lbl_8053F54C);
             id = fn_801F82CC(fn_801F856C(), self, self->unk_0x195, lbl_8053F550);
-            UnkRect_set(&self->unk_0x060, rect.left, rect.top, rect.right, rect.bottom);
+            UnkRect_copy(&self->unk_0x060, &rect);
 
             if (id >= 0 && id != self->mId) {
                 UnkActor* bomb = fn_801F666C(fn_801F856C(), id);

@@ -109,6 +109,37 @@ public:
 };
 
 /* Everyone is registered: picks one to three different bits by the number of players */
+inline void UnkActor_80207830::pickRandomBits() {
+    s32 values[4];
+    s32 pickCount = 1;
+    s32 remaining;
+    s32 i;
+
+    unk_0x2A8 = TRUE;
+    switch (fn_80138A30(lbl_8053AAF8)) {
+        case 3:
+            pickCount = 2;
+            break;
+        case 4:
+            pickCount = 3;
+            break;
+    }
+
+    for (i = 0; i < 4; i++) {
+        values[i] = i;
+    }
+    remaining = 4;
+    for (i = 0; i < pickCount; i++) {
+        s32 value = values[fn_801CD664(remaining)];
+
+        unk_0x2A9 |= 1 << value;
+        if (remaining > 0 && removeValue(values, remaining, value)) {
+            remaining--;
+        }
+    }
+    unkVirtual_0xA8();
+}
+
 static inline void pickRandomBits(UnkActor_80207830* self) {
     s32 values[4];
     s32 pickCount = 1;

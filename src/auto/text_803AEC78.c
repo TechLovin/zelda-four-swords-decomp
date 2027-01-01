@@ -58,3 +58,47 @@ u32 fn_80309C4C(void* self, u32 mask, s32 playerCount);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
 
+/* y offset of a sliding pane, 12 frames from its resting place to -150 */
+inline f32 getSlideOffset(s32 frame) {
+    return lbl_80543404 * ((f32)frame / lbl_80543408);
+}
+
+extern "C" void fn_803AEC78(UnkActor_803AEC78* self) {
+    self->mTimer--;
+    if (fn_80309C4C(lbl_8053AD30, 0x100, -1)) {
+        if (self->mTimer >= 60) {
+            self->unk_0x08C->mVisible = FALSE;
+            self->unk_0x090->mVisible = TRUE;
+            self->unk_0x08C->move(self->unk_0x08C->getGlobalPosX(), self->unk_0x3F8);
+            self->unk_0x090->move(self->unk_0x090->getGlobalPosX(), self->unk_0x3FC);
+            fn_80458880(lbl_8053AF80, 0x2C, -1);
+        }
+        self->mTimer = 0;
+    }
+
+    s32 timer = self->mTimer;
+    if (timer == 0) {
+        self->mTimer = 150;
+        self->mFrame = 0;
+        self->unk_0x4C6 = 0;
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            self->unk_0x3C0[i] = 0x3E;
+        }
+        self->mState = 0x10;
+    } else if (timer >= 138) {
+        f32 offset = lbl_80543404 * ((f32)(12 - (timer - 138)) / lbl_80543408);
+        self->unk_0x08C->move(self->unk_0x08C->getGlobalPosX(), self->unk_0x3F8 + offset);
+        if (self->mTimer == 138) {
+            self->unk_0x08C->mVisible = FALSE;
+            self->unk_0x090->mVisible = TRUE;
+            self->unk_0x090->move(self->unk_0x090->getGlobalPosX(), self->unk_0x3FC + offset);
+        }
+    } else if (timer >= 128) {
+        self->unk_0x090->move(self->unk_0x090->getGlobalPosX(),
+                              self->unk_0x3FC + lbl_80543404 * ((f32)(timer - 128) / lbl_80543408));
+        if (self->mTimer == 128) {
+            self->unk_0x090->move(self->unk_0x090->getGlobalPosX(), self->unk_0x3FC);
+            fn_80458880(lbl_8053AF80, 0x2C, -1);
+        }
+    }
+}

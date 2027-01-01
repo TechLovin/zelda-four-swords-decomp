@@ -148,7 +148,6 @@ void fn_802D1DB4(UnkActor_802D1DB4* self) {
     s32 arg6 = 7;
     UnkDrawParams params;
     s32 layer;
-    s32 index;
 
     UnkDrawParams_init(&params);
     params.mPaletteMap.unk_0x10.rgba.a = self->mAlpha;
@@ -161,10 +160,9 @@ void fn_802D1DB4(UnkActor_802D1DB4* self) {
 
     layer = self->mLayer;
     if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
-        fn_801F02BC(self, lbl_8046E100, getSpriteIndex(self, 0x1BB), lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
+        fn_801F02BC(self, lbl_8046E100, self->unk_0x234 + 0x1BB + self->unk_0x238, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
     } else {
-        index = getFrame(self);
-        fn_801F02BC(self, lbl_8046E100, index + 0x21, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
+        fn_801F02BC(self, lbl_8046E100, 0x21 + self->unk_0x234 + self->unk_0x238, lbl_80540ECC, lbl_80540ECC, &params, arg6, 0, 1);
     }
 
     if (self->unk_0x234 == 1) {

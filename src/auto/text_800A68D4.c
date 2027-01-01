@@ -1321,6 +1321,25 @@ typedef struct J2DResReference {
     /* 0x2 */ u16 mOffsets[1];
 } J2DResReference;
 
+struct JUTResReference {
+    JUTResReference() { mType = 0; }
+
+    /* 0x000 */ u8 mType;
+    /* 0x001 */ u8 mNameLength;
+    /* 0x002 */ char mName[0x100];
+}; // size 0x102
+
+extern "C" {
+void* fn_80084478(u32 size); /* operator new[] */
+/* __construct_new_array */
+void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count);
+/* J2DAnmTexPattern::J2DAnmTexPatternTIMGPointer::J2DAnmTexPatternTIMGPointer() */
+void fn_800B931C(UnkStruct_8002C54C* self);
+/* JUTResReference::getResource(const void*, u32, JKRArchive*) */
+void* fn_80092154(JUTResReference* self, const void* data, u32 resType, void* archive);
+extern J2DDataManage* lbl_8053A9B0; /* J2DScreen::mDataManage */
+}
+
 typedef struct J2DColorChanInfo {
     /* 0x0 */ u8 field_0x0;
     /* 0x1 */ u8 mColorChan;
@@ -3854,7 +3873,13 @@ extern "C" J2DIndBlock* fn_800AF3AC(s32 type, bool noAlign) {
         if (type != 0) {
             J2DIndBlockFull* block = (J2DIndBlockFull*)fn_80084370(sizeof(J2DIndBlockFull));
             if (block != NULL) {
-                block = J2DIndBlockFull_construct(block);
+                block->vtable = lbl_80499BA8;
+                block->vtable = lbl_80499B70;
+                fn_80066FFC(block->mIndTexOrder, (void*)fn_800AF5DC, 0, sizeof(J2DIndTexOrder), 4);
+                fn_80066FFC(block->mIndTexMtx, (void*)fn_800AF59C, (void*)fn_800AE07C, sizeof(J2DIndTexMtx), 3);
+                fn_80066FFC(block->mIndTexCoordScale, (void*)fn_800AF584, (void*)fn_800AE0B8,
+                            sizeof(J2DIndTexCoordScale), 4);
+                ((J2DIndBlock*)block)->unk_0x08();
             }
             return (J2DIndBlock*)block;
         } else {
@@ -3868,7 +3893,13 @@ extern "C" J2DIndBlock* fn_800AF3AC(s32 type, bool noAlign) {
         if (type != 0) {
             J2DIndBlockFull* block = (J2DIndBlockFull*)fn_800843BC(sizeof(J2DIndBlockFull), -4);
             if (block != NULL) {
-                block = J2DIndBlockFull_construct(block);
+                *(void**)block = lbl_80499BA8;
+                *(void**)block = lbl_80499B70;
+                fn_80066FFC(block->mIndTexOrder, (void*)fn_800AF5DC, NULL, sizeof(J2DIndTexOrder), 4);
+                fn_80066FFC(block->mIndTexMtx, (void*)fn_800AF59C, (void*)fn_800AE07C, sizeof(J2DIndTexMtx), 3);
+                fn_80066FFC(block->mIndTexCoordScale, (void*)fn_800AF584, (void*)fn_800AE0B8,
+                            sizeof(J2DIndTexCoordScale), 4);
+                ((J2DIndBlock*)block)->unk_0x08();
             }
             return (J2DIndBlock*)block;
         } else {
@@ -4584,9 +4615,9 @@ extern "C" bool fn_800B2934(J2DPictureEx* self, u8 index) {
     if (!fn_800B2C0C(self, index)) {
         return false;
     }
-    bool hasBlackWhite;
     u32 texGenNum = (u8)self->mMaterial->mTexGenNum;
-    hasBlackWhite = texGenNum + 1 != self->mMaterial->mTevBlock->getTevStageNum();
+    u8 tevStageNum = self->mMaterial->mTevBlock->getTevStageNum();
+    bool hasBlackWhite = tevStageNum != texGenNum + 1;
     fn_800B4680(self, index, 0.0f, true, false);
     fn_800B4680(self, index, 0.0f, false, false);
     self->mMaterial->mTexGenNum = (u8)(texGenNum - 1);

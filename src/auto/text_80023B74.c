@@ -4,12 +4,6 @@
 /* JSystem's JAudio2: JAISeq (names inferred from JAudio2). */
 #pragma cplusplus on
 
-extern "C" {
-extern const f32 lbl_8053AFC0; /* 1.0f */
-extern const f32 lbl_8053AFC4; /* 0.0f */
-extern const f32 lbl_8053AFC8; /* 0.5f */
-}
-
 struct JASGenericMemPool;
 struct JAISe;
 struct JAISeq;

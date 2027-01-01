@@ -84,17 +84,66 @@ static inline u8 isInside(const Vec3f* pos, f32 left, f32 top, f32 right, f32 bo
 
 static inline u8 isPlayerOn(const UnkActor_8010645C* self, s32 player) {
     Vec3f pos;
+    s32 layer = self->mLayer;
     f32 x;
     f32 y;
+    f32 left;
+    f32 top;
+    f32 right;
+    f32 bottom;
 
-    if (self->mLayer != fn_8023DE58(player)) {
+    if (fn_8023DE58(player) != layer) {
         return FALSE;
     }
     Vec3f_copy(&pos, fn_8023E724(player));
     x = lbl_8053C270 + self->mPos.x;
     y = lbl_8053C270 + self->mPos.y;
-    if (isInside(&pos, self->mRect.left + x, self->mRect.top + y, self->mRect.right + x, self->mRect.bottom + y)) {
+    left = self->mRect.left + x;
+    top = self->mRect.top + y;
+    right = self->mRect.right + x;
+    bottom = self->mRect.bottom + y;
+    if (isInside(&pos, left, top, right, bottom)) {
         return TRUE;
     }
     return FALSE;
+}
+
+void fn_8010645C(UnkActor_8010645C* self) {
+    Vec3f offset;
+    s32 i;
+
+    fn_801F5930(self);
+    switch (self->mState) {
+        default:
+            break;
+        case 0:
+            for (i = 0; i < 4; i++) {
+                if (!isPlayerOn(self, i)) {
+                    return;
+                }
+            }
+            self->mState = 1;
+            Vec3f_copy(&self->unk_0x274, &self->mPos);
+            break;
+        case 1:
+            self->mTimer++;
+            Vec3f_set(&offset, lbl_8053C274, lbl_8053C27C, lbl_8053C274);
+            Vec3f_add(&self->mPos, &offset);
+            self->unk_0x280 *= lbl_8053C280;
+            self->unk_0x284 *= lbl_8053C280;
+            for (i = 0; i < 4; i++) {
+                fn_8022DF48(i);
+                fn_8023DF68(i, &offset);
+            }
+            if (self->mTimer >= 120) {
+                self->mState = 2;
+                self->mTimer = 0;
+            }
+            break;
+        case 2:
+            fn_802D9FF4(fn_802D6A9C(), self->unk_0x29C, self->unk_0x2A0);
+            fn_80136798(lbl_8053AAF8, 0xD, 0);
+            self->mState = 3;
+            break;
+    }
 }

@@ -548,11 +548,7 @@ extern "C" s32 fn_80029300(JASThread* self, JASThreadCallback callback, const vo
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
+/* JASTaskThread::sendCmdMsg, with a pointer */
 extern "C" s32 fn_80029558(JASThread* self, void (*callback)(void*), void* arg) {
     JASThreadCallStack* command = JASThread_allocCallStack(callback, arg);
     if (command == 0) {

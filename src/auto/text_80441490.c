@@ -100,3 +100,60 @@ static inline void setWindow(UnkStruct_8053AB10_20* self, s32 player, s32 x, s32
     self->unk_0x234 = arg6;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80441490(UnkStruct_80441318* self) {
+    if (!lbl_8053AAF8->unk_0x7F) {
+        self->unk_0x4 = -1;
+
+        s32 x = (getFbWidth(lbl_8053A980) - 365) / 2;
+        s32 y = (getEfbHeight(lbl_8053A980) - 261) / 2;
+        s32 count = 0;
+        s32 player;
+
+        if (lbl_80529DEC.unk_0x1A8 >= 0 && lbl_80529DEC.unk_0x1A8 < 4) {
+            if (fn_8023DE58(lbl_80529DEC.unk_0x1A8) >= 8) {
+                self->unk_0x4 = lbl_80529DEC.unk_0x1A8;
+            }
+        } else if (lbl_80529DEC.unk_0x1A8 == 4) {
+            for (s32 i = 0; i < 4; i++) {
+                if ((lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) && fn_8023DE58(i) >= 8) {
+                    count++;
+                }
+            }
+            if (count == fn_80138A30(lbl_8053AAF8)) {
+                self->unk_0x4 = 0;
+            }
+        }
+
+        player = self->unk_0x4;
+        if (player >= 0) {
+            setWindow(lbl_8053AB10->unk_0x20, player, x, y, 365, 261, 0);
+        }
+    } else if (lbl_8053AD78->unk_0xED) {
+        s32 x = (getFbWidth(lbl_8053A980) - 365) / 2;
+        s32 y = (getEfbHeight(lbl_8053A980) - 261) / 2;
+        s32 player;
+
+        self->unk_0x4 = lbl_8053AD78->unk_0x110;
+        player = self->unk_0x4;
+        if (player >= 0) {
+            setWindow(lbl_8053AB10->unk_0x20, player, x, y, 365, 261, lbl_8053AD78->unk_0xEE);
+        }
+    } else if (lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 2) {
+        s32 player;
+
+        self->unk_0x4 = lbl_8053A160;
+        player = self->unk_0x4;
+        if (player >= 0) {
+            setWindow(lbl_8053AB10->unk_0x20, player, (getFbWidth(lbl_8053A980) - 365) / 2,
+                      (getEfbHeight(lbl_8053A980) - 261) / 2, 365, 261, 0);
+        }
+    } else {
+        if (fn_802DCD0C(fn_802D6A9C()) == TRUE) {
+            self->unk_0xE = 0;
+        }
+        (self->*lbl_804B19BC[self->unk_0xE])();
+    }
+}
+#pragma cplusplus reset

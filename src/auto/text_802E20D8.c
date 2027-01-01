@@ -90,11 +90,6 @@ UnkScene* fn_802D6A9C(void);
 void fn_802E20D8(UnkActor* self);
 }
 
-struct TilePos {
-    /* 0x0 */ u16 x;
-    /* 0x2 */ u16 y;
-}; // size 0x4
-
 static inline void UnkActor_start(UnkActor* self) {
     if (self != NULL) {
         self->mState = 1;
@@ -179,14 +174,11 @@ void fn_802E20D8(UnkActor* self) {
                 if (isFound == TRUE) {
                     const EnemyMapEntry* entry = (const EnemyMapEntry*)(self->mEnemyMap + offset);
                     u8 entryLayer = entry->mLayer;
-                    u16 column = entry->mColumn;
-                    u16 row = entry->mRow;
+                    u8 column = entry->mColumn;
+                    u8 row = entry->mRow;
                     f32 x;
                     f32 y;
 
-                    TilePos tile;
-                    tile.x = column;
-                    tile.y = row;
                     params = (entry->mParams[0] << 24) | (entry->mParams[1] << 16) | (entry->mParams[2] << 8) |
                              entry->mParams[3];
                     offset += sizeof(EnemyMapEntry);
@@ -200,13 +192,13 @@ void fn_802E20D8(UnkActor* self) {
                     }
 
                     if (self->mDirection < 2) {
-                        Vec3f pos(lbl_805411BC * tile.x + x,
+                        Vec3f pos(lbl_805411BC * (u16)column + x,
                                   lbl_805411BC * lbl_8046E9D8[self->mDirection][self->mLine] + y, lbl_805411B8);
 
                         lbl_804D4768[lbl_8053ACB0] = fn_801F9484(fn_801F856C(), type, layer, &pos, params, 0, -1);
                     } else {
                         Vec3f pos(lbl_805411BC * lbl_8046E9D8[self->mDirection][self->mLine] + x,
-                                  lbl_805411BC * tile.y + y, lbl_805411B8);
+                                  lbl_805411BC * (u16)row + y, lbl_805411B8);
 
                         lbl_804D4768[lbl_8053ACB0] = fn_801F9484(fn_801F856C(), type, layer, &pos, params, 0, -1);
                     }

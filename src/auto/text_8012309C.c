@@ -139,19 +139,19 @@ static inline f32 getLength(f32 x, f32 y) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_8012309C(UnkActor* self, u16* angle, s32* direction, f32* distance, s32* outPlayer, s32 player) {
+extern "C" void fn_8012309C(UnkActor* self, u16* angle, s32* direction, f32* distance, s32* outPlayer, int player) {
     if (self->unk_0x334) {
         fn_801EEC98(self, self->unk_0x198, angle, direction, distance, outPlayer, player, 2);
         self->unk_0x334 = 0;
     } else {
-        s32 target = player;
-        s32 found = target;
+        s32 found = player;
+        s32 target = found;
         f32 offsetX = lbl_8053C9B4;
         f32 offsetY = lbl_8053C9B4;
         f32 dx;
         f32 dy;
 
-        switch (fn_8022CAF8(target)) {
+        switch (fn_8022CAF8(found)) {
         case 0:
             self->unkVirtual_0xA4(&offsetX, &offsetY, &target);
             break;

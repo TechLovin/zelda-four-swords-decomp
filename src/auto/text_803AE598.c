@@ -98,7 +98,7 @@ static inline BOOL updateVanish(UnkActor_803AE598* self) {
     }
     if (lbl_804AF8CC[self->mFrame] == -1) {
         for (s32 i = 0; i < self->mLastSelected + 1; i++) {
-            createEffect(0xCB, Vec3f(self->unk_0x2F0[self->unk_0x4AC[i]].x + lbl_80543418,
+            createEffect(0xCB, Vec3f(lbl_80543418 + self->unk_0x2F0[self->unk_0x4AC[i]].x,
                                      self->unk_0x2F0[self->unk_0x4AC[i]].y - lbl_80543414,
                                      self->unk_0x2F0[self->unk_0x4AC[i]].z));
             createEffect(0xCC, Vec3f(self->unk_0x2F0[self->unk_0x4AC[i]].x + lbl_80543418,

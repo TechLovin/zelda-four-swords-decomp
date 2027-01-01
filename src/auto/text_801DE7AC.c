@@ -55,15 +55,24 @@ static inline UnkActor_801DE7AC* getActor(s32 id) {
 
 static inline UnkActor_801DE7AC* getTarget(const UnkActor_801DE7AC* self) {
     UnkActor_801DE7AC* target = NULL;
+    s32 id0 = self->mTargetIds[0];
 
-    if (self->mTargetIds[0] >= 0) {
-        target = getActor(self->mTargetIds[0]);
+    if (id0 >= 0) {
+        target = getActor(id0);
     }
-    if (target == NULL && self->mTargetIds[1] >= 0) {
-        target = getActor(self->mTargetIds[1]);
+    if (target == NULL) {
+        s32 id1 = self->mTargetIds[1];
+
+        if (id1 >= 0) {
+            target = getActor(id1);
+        }
     }
-    if (target == NULL && self->mTargetIds[2] >= 0) {
-        target = getActor(self->mTargetIds[2]);
+    if (target == NULL) {
+        s32 id2 = self->mTargetIds[2];
+
+        if (id2 >= 0) {
+            target = getActor(id2);
+        }
     }
     return target;
 }
@@ -123,8 +132,7 @@ static inline void updateVelocityZ(UnkActor_801DE7AC* self, u8 stopped) {
     }
 }
 
-void fn_801DE7AC(void* arg0) {
-    UnkActor_801DE7AC* self = arg0;
+void fn_801DE7AC(UnkActor_801DE7AC* self) {
     u8 stopped = fn_801CCF7C(self);
 
     self->mVelocity.x = lbl_8053F480;

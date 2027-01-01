@@ -146,3 +146,32 @@ void* fn_80403084(u32 type, const char* name); /* gets a resource from the archi
 void fn_804310CC(UnkSelectWindow* self);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80454A6C(UnkClass_80454A6C* self) {
+    fn_804310CC(lbl_8053AEC0);
+    self->mCursor = 0;
+    self->unk_0x1E = 2;
+    self->unk_0x20 = 0;
+
+    self->unk_0x08->mPane->setAlpha(0);
+    self->unk_0x08->mAlphaTimer = 0;
+    fn_80402E08(self->unk_0x0C, lbl_80543E44, lbl_80543E40);
+    self->unk_0x0C->mMoveTimer = 0;
+
+    const ResTIMG* timg = (const ResTIMG*)fn_80403084('TIMG', lbl_80491488);
+    ((J2DPicture*)self->mScreen->search('Psc01'))->changeTexture(timg, 0);
+
+    for (s32 i = 0; i < 3; i++) {
+        if (i == self->mCursor) {
+            ((J2DPicture*)self->mScreen->search(lbl_80491470[i]))->setWhite(JUTColor(255, 237, 160, 255));
+            ((J2DPicture*)self->mScreen->search(lbl_80491470[i]))->setBlack(JUTColor(39, 16, 0, 0));
+        } else {
+            ((J2DPicture*)self->mScreen->search(lbl_80491470[i]))->setWhite(JUTColor(167, 76, 42, 255));
+            ((J2DPicture*)self->mScreen->search(lbl_80491470[i]))->setBlack(JUTColor(0, 0, 0, 0));
+        }
+    }
+
+    self->unk_0x58 = 9;
+}
+#pragma cplusplus reset

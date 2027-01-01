@@ -91,8 +91,12 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
-static inline f32 distanceSquared(const Vec3f* a, const Vec3f* b) {
-    return square(a->x - b->x) + square(a->y - b->y);
+static inline f32 lengthSquared(f32 x, f32 y) {
+    return square(x) + square(y);
+}
+
+static inline f32 distanceSquared(f32 x1, f32 y1, f32 x2, f32 y2) {
+    return square(x1 - x2) + square(y1 - y2);
 }
 
 s32 fn_801D05F8(UnkActor* self, const Vec3f* pos, f32 range) {
@@ -103,8 +107,9 @@ s32 fn_801D05F8(UnkActor* self, const Vec3f* pos, f32 range) {
 
     for (i = 0; i < 4; i++) {
         if (canTargetPlayer(self, i)) {
-            const Vec3f* target = &self->mPlayerPos[i];
-            f32 distance = square(target->x - pos->x) + square(target->y - pos->y);
+            f32 dx = self->mPlayerPos[i].x - pos->x;
+            f32 dy = self->mPlayerPos[i].y - pos->y;
+            f32 distance = square(dx) + square(dy);
 
             if (distance < minDistance && (lbl_8053EFC4 == range || distance <= maxDistance)) {
                 minDistance = distance;

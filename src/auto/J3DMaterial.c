@@ -433,11 +433,11 @@ typedef struct J3DMaterial {
     /* 0x48 */ J3DDisplayListObj* mSharedDLObj;
 } J3DMaterial;
 
-static inline u32 J3DTexCoord_getTexGenMtx(J3DTexCoord* self) {
+static inline u8 J3DTexCoord_getTexGenMtx(J3DTexCoord* self) {
     return self->mInfo.mTexGenMtx;
 }
 
-static inline u32 J3DTexCoord_getTexMtxReg(J3DTexCoord* self) {
+static inline u16 J3DTexCoord_getTexMtxReg(J3DTexCoord* self) {
     return self->mTexMtxReg;
 }
 

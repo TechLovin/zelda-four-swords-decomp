@@ -2486,6 +2486,8 @@ JPABaseParticle* fn_800EB5A0(JPABaseEmitter* self) {
     return NULL;
 }
 
+/* fn_800F0310 (JPABaseParticle) is in another file in the original: drop auto_inline off once this file is split. */
+#pragma auto_inline off
 JPABaseParticle* fn_800EB6BC(JPABaseEmitter* self, JPABaseParticle* parent) {
     if (self->mPtclFreeList->mNum != 0) {
         JPANode* node = JPAList_pop_front(self->mPtclFreeList);

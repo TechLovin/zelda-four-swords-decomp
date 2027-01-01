@@ -80,3 +80,55 @@ static inline s32 getPlayerLayer(s32 index) {
     }
     return lbl_8053AC90->unk_0x4[index]->mLayer;
 }
+
+/* 0 as soon as an active player on a layer below 8 fails fn_80240670 */
+static inline void updateSound(void) {
+    s32 i;
+
+    if (lbl_8053AC90 == NULL) {
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && !callPlayer_80240670(i) && getPlayerLayer(i) < 8) {
+            fn_80457DFC(lbl_8053AF80, 0);
+            return;
+        }
+    }
+    fn_80457DFC(lbl_8053AF80, 1);
+}
+
+void fn_8023F390(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        fn_80253E6C(getPlayer(i));
+    }
+    if (lbl_8053AAF8->unk_0x94 == 1) {
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        fn_80252FC0(getPlayer(i));
+    }
+    for (i = 0; i < 4; i++) {
+        getPlayer(i)->unk_0x434 = 0;
+        getPlayer(i)->unk_0x435 = 0;
+    }
+    fn_80232A0C();
+    if (lbl_8053AAF8->unk_0x7F) {
+        fn_80231DE4();
+    }
+    for (i = 0; i < 4; i++) {
+        fn_80252FBC(getPlayer(i));
+    }
+    if (lbl_8053AC90 != NULL) {
+        s32 j;
+
+        for (j = 0; j < 4; j++) {
+            if (isPlayerActive(j) && !callPlayer_80240670(j) && getPlayerLayer(j) < 8) {
+                fn_80457DFC(lbl_8053AF80, 0);
+                return;
+            }
+        }
+        fn_80457DFC(lbl_8053AF80, 1);
+    }
+}

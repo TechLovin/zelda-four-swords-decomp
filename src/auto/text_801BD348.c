@@ -92,6 +92,11 @@ static inline s32 clamp(s32 value, s32 min, s32 max) {
     return value;
 }
 
+/* a field of the spawn parameters */
+static inline u32 getParam(const UnkActor_801BD348* self, s32 shift, u32 mask) {
+    return (self->mParams >> shift) & mask;
+}
+
 /* speed, reversed while the switch is on */
 static inline s16 applySwitch(s16 speed, s32 bit) {
     if (bit != 0 && fn_802D800C(fn_802D6A9C(), bit)) {

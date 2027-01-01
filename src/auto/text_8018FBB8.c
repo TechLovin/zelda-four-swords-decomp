@@ -104,16 +104,6 @@ static inline void UnkActor_80201D00_updatePoint(UnkActor_80201D00* self, s32 in
     self->unk_0x288[index].y += 6.0f * JMASCos(angle);
 }
 
-
-
-extern const f32 lbl_8053E1C8; /* 4000.0f */
-extern const f32 lbl_8053E1CC; /* 6.0f */
-extern const f32 lbl_8053E1D8; /* 0.0f */
-extern const f32 lbl_8053E1E0; /* 1.0f */
-extern const f32 lbl_8053E1F8; /* -6.0f */
-extern const f32 lbl_8053E1FC; /* 15.0f */
-extern const f32 lbl_8053E200; /* 0.3f */
-extern const f32 lbl_8053E204; /* 1.3f */
 void fn_8018FBB8(UnkActor_80201D00* self) {
     int i;
 

@@ -137,18 +137,22 @@ static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
-/* the first actor with that name becomes the one in 0x2F4 */
-static inline void findTarget(Actor* self, u32 name) {
-    s32 i = 0;
+/* stores the first 'GOL2' actor */
+static inline void findGol2(Actor* self) {
     s32 count = fn_801F856C()->getCount();
 
-    for (; i < count; i++) {
+    for (s32 i = 0; i < count; i++) {
         Actor* actor = fn_801F856C()->getActor(i);
-        if (actor != NULL && actor->mName == name) {
+
+        if (actor != NULL && actor->mName == 'GOL2') {
             self->unk_0x2F4 = actor;
-            return;
+            break;
         }
     }
+}
+
+static inline void findTarget(Actor* self, u32) {
+    findGol2(self);
 }
 
 static inline void createEmitters(Actor* self, const Vec3f* pos) {

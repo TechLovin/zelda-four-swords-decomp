@@ -1565,13 +1565,70 @@ void fn_800D01DC(J3DAnmClusterKeyLoader* self, const J3DAnmClusterKeyData* data)
 void fn_800D0270(J3DAnmTevRegKeyLoader* self, const J3DAnmTevRegKeyData* data);
 void fn_800D0424(J3DAnmVtxColorKeyLoader* self, const J3DAnmVtxColorData* data);
 
-/* How a shape loads its matrices; only the vtable is known so far */
-typedef struct J3DShapeMtx {
-    /* 0x00 */ void* vtable;
-} J3DShapeMtx;
-
-extern u8 lbl_8049BD4C[]; /* vtable of a class derived from J3DShapeMtx */
+extern u8 lbl_8049BCB4[]; /* J3DShapeMtxBBoardConcatView's vtable */
+extern u8 lbl_8049BCDC[]; /* J3DShapeMtxYBBoardConcatView's vtable */
+extern u8 lbl_8049BD04[]; /* J3DShapeMtxMultiConcatView's vtable */
+extern u8 lbl_8049BD2C[]; /* J3DShapeMtxMulti's vtable */
+extern u8 lbl_8049BD4C[]; /* J3DShapeMtxConcatView's vtable */
 extern u8 lbl_8049BD74[]; /* J3DShapeMtx's vtable */
+
+#pragma cplusplus on
+void* fn_80084370(u32 size); /* operator new */
+
+/* How a shape loads its matrices */
+typedef struct J3DShapeMtx {
+    J3DShapeMtx(u16 useMtxIndex) {
+        vtable = lbl_8049BD74;
+        mUseMtxIndex = useMtxIndex;
+    }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u16 mUseMtxIndex;
+} J3DShapeMtx; /* size = 0x8 */
+
+typedef struct J3DShapeMtxMulti : public J3DShapeMtx {
+    J3DShapeMtxMulti(u16 useMtxIndex, u16 useMtxNum, u16* useMtxIndexTable) : J3DShapeMtx(useMtxIndex) {
+        vtable = lbl_8049BD2C;
+        mUseMtxNum = useMtxNum;
+        mUseMtxIndexTable = useMtxIndexTable;
+    }
+
+    /* 0x08 */ u16 mUseMtxNum;
+    /* 0x0C */ u16* mUseMtxIndexTable;
+} J3DShapeMtxMulti; /* size = 0x10 */
+
+typedef struct J3DShapeMtxConcatView : public J3DShapeMtx {
+    J3DShapeMtxConcatView(u16 useMtxIndex) : J3DShapeMtx(useMtxIndex) { vtable = lbl_8049BD4C; }
+} J3DShapeMtxConcatView; /* size = 0x8 */
+
+typedef struct J3DShapeMtxYBBoardConcatView : public J3DShapeMtxConcatView {
+    J3DShapeMtxYBBoardConcatView(u16 useMtxIndex) : J3DShapeMtxConcatView(useMtxIndex) { vtable = lbl_8049BCDC; }
+} J3DShapeMtxYBBoardConcatView; /* size = 0x8 */
+
+typedef struct J3DShapeMtxBBoardConcatView : public J3DShapeMtxConcatView {
+    J3DShapeMtxBBoardConcatView(u16 useMtxIndex) : J3DShapeMtxConcatView(useMtxIndex) { vtable = lbl_8049BCB4; }
+} J3DShapeMtxBBoardConcatView; /* size = 0x8 */
+
+typedef struct J3DShapeMtxMultiConcatView : public J3DShapeMtxConcatView {
+    J3DShapeMtxMultiConcatView(u16 useMtxIndex, u16 useMtxNum, u16* useMtxIndexTable)
+        : J3DShapeMtxConcatView(useMtxIndex) {
+        vtable = lbl_8049BD04;
+        mUseMtxNum = useMtxNum;
+        mUseMtxIndexTable = useMtxIndexTable;
+    }
+
+    /* 0x08 */ u16 mUseMtxNum;
+    /* 0x0C */ u16* mUseMtxIndexTable;
+} J3DShapeMtxMultiConcatView; /* size = 0x10 */
+#pragma cplusplus reset
+
+typedef struct J3DShapeMtxInitData {
+    /* 0x0 */ u16 mUseMtxIndex;
+    /* 0x2 */ u16 mUseMtxNum;
+    /* 0x4 */ u32 mFirstUseMtxIndex;
+} J3DShapeMtxInitData; /* size = 0x8 */
 
 void fn_800D0298(J3DAnmTevRegKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data);
 void fn_800D044C(J3DAnmVtxColorKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorData* __restrict data);

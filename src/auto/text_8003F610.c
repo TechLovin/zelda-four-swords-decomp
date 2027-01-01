@@ -4069,6 +4069,85 @@ static inline void UpdatePriority(OSThread* thread) {
     } while (thread != NULL);
 }
 
+static inline void __OSSwitchThread(OSThread* nextThread) {
+    SwitchThreadCallback_80539C20(__OSCurrentThread, nextThread);
+    __OSCurrentThread = nextThread;
+    OSSetCurrentContext(&nextThread->context);
+    OSLoadContext(&nextThread->context);
+}
+
+#pragma auto_inline off
+OSThread* SelectThread(BOOL yield) {
+    OSContext* currentContext;
+    OSThread* currentThread;
+    OSThread* nextThread;
+    OSThread* next;
+    OSThreadQueue* queue;
+    s32 priority;
+
+    if (Reschedule_8053A490 > 0) {
+        return NULL;
+    }
+
+    currentContext = fn_80041848();
+    currentThread = __OSCurrentThread;
+    if (currentContext != &currentThread->context) {
+        return NULL;
+    }
+
+    if (currentThread != NULL) {
+        if (currentThread->state == OS_THREAD_STATE_RUNNING) {
+            if (!yield) {
+                priority = __cntlzw(RunQueueBits_8053A488);
+                if (currentThread->priority <= priority) {
+                    return NULL;
+                }
+            }
+            currentThread->state = OS_THREAD_STATE_READY;
+            SetRun(currentThread);
+        }
+
+        if (!(currentThread->context.state & OS_CONTEXT_STATE_EXC) && fn_80041854(&currentThread->context) != 0) {
+            return NULL;
+        }
+    }
+
+    // nothing to run: idle until an interrupt readies a thread
+    if (RunQueueBits_8053A488 == 0) {
+        SwitchThreadCallback_80539C20(__OSCurrentThread, NULL);
+        __OSCurrentThread = NULL;
+        OSSetCurrentContext(&RunQueue_804B4E18.IdleContext);
+        do {
+            OSEnableInterrupts();
+            while (RunQueueBits_8053A488 == 0) {
+            }
+            OSDisableInterrupts();
+        } while (RunQueueBits_8053A488 == 0);
+        OSClearContext(&RunQueue_804B4E18.IdleContext);
+    }
+
+    RunQueueHint_8053A48C = FALSE;
+
+    priority = __cntlzw(RunQueueBits_8053A488);
+    queue = &RunQueue_804B4E18.RunQueue[priority];
+    nextThread = queue->head;
+    next = nextThread->link.next;
+    if (next == NULL) {
+        queue->tail = NULL;
+    } else {
+        next->link.prev = NULL;
+    }
+    queue->head = next;
+    if (queue->head == NULL) {
+        RunQueueBits_8053A488 &= ~(1 << (31 - priority));
+    }
+    nextThread->queue = NULL;
+    nextThread->state = OS_THREAD_STATE_RUNNING;
+    __OSSwitchThread(nextThread);
+    return nextThread;
+}
+#pragma auto_inline reset
+
 void __OSReschedule(void) {
     if (RunQueueHint_8053A48C) {
         SelectThread(FALSE);
@@ -9149,8 +9228,7 @@ s32 fn_80057828(s32 chan, const char* fileName, u32 size, CARDFileInfo* fileInfo
 
     freeNo = (u16)-1;
     dir = fn_80054DB0(card);
-    for (fileNo = 0; fileNo < CARD_MAX_FILE; fileNo++) {
-        ent = &dir[fileNo];
+    for (ent = dir, fileNo = 0; fileNo < CARD_MAX_FILE; ent++, fileNo++) {
         if (ent->gameName[0] == 0xFF) {
             if (freeNo == (u16)-1) {
                 freeNo = fileNo;

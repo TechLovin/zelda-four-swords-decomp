@@ -160,11 +160,16 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-/* fn_802F5FF4 of the angle, relative to its value at 90 */
-static inline f32 getScale(f32 angle) {
+/* fn_802F5FF4 of the height, relative to its value at 90 */
+static inline f32 getHeightScale(const Vec3f* pos) {
     f32 ratio = 1.0f / fn_802F5FF4(lbl_8053F0B8);
+    f32 scale = fn_802F5FF4(pos->z);
 
-    return fn_802F5FF4(angle) * ratio;
+    return scale * ratio;
+}
+
+static inline f32 getScale(f32 angle) {
+    return fn_802F5FF4(angle);
 }
 
 void fn_801EDD0C(UnkObject_801EDC0C* self) {

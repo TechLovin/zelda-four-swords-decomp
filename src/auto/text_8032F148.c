@@ -88,13 +88,13 @@ static inline int fpclassifyf(f32 x) {
 }
 
 static inline f32 sqrtf(f32 x) {
-    if (x > lbl_80541E9C) {
+    if (x > 0.0f) {
         f64 guess = __frsqrte(x);
-        guess = lbl_80541EA0 * guess * (lbl_80541EA8 - guess * guess * x);
-        guess = lbl_80541EA0 * guess * (lbl_80541EA8 - guess * guess * x);
-        guess = lbl_80541EA0 * guess * (lbl_80541EA8 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
         return x * guess;
-    } else if (x < lbl_80541EB0) {
+    } else if (x < 0.0) {
         return lbl_80539D38[0];
     } else if (fpclassifyf(x) == FP_NAN) {
         return lbl_80539D38[0];
@@ -102,7 +102,7 @@ static inline f32 sqrtf(f32 x) {
     return x;
 }
 
-static inline s32 atan2Angle(f32 y, f32 x) {
+static inline u16 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_80541EB8;
 }
@@ -112,4 +112,74 @@ static inline f32 getLength(f32 x, f32 y) {
     return sqrtf(length);
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8032F148(void* self, s32 id, u16* outAngle, s32* outDirection, f32* outDistance, s32* outPlayer, s32 player) {
+    UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+    f32 distance = lbl_80541E98;
+    u16 angle = 0;
+    s32 found = -1;
+    s32 layerMatch;
+
+    if (actor == NULL) {
+        if (outDirection != NULL) {
+            *outDirection = -1;
+        }
+        if (outPlayer != NULL) {
+            *outPlayer = -1;
+        }
+        return;
+    }
+
+    layerMatch = 0;
+    if (fn_8023DE58(player) < 8 && actor->mLayer == 8) {
+        layerMatch = 2;
+    } else if (actor->getLayer() == fn_8023DE58(player)) {
+        layerMatch = 1;
+    }
+
+    if (fn_8023F264(player) && !fn_8022DCD8(player) && layerMatch != 0 && !fn_8022F478(player) && !fn_80236B50(player) &&
+        !fn_8022D534(player)) {
+        f32 dx;
+        f32 dy;
+
+        if (layerMatch == 1) {
+            dx = actor->mPos.x - fn_8023E724(player)->x;
+            dy = actor->mPos.y - fn_8023E724(player)->y;
+        } else {
+            s32 layer = fn_8023DE58(player);
+            UnkBox box = fn_802D6A9C()->getLayerBox(layer);
+
+            dx = actor->mPos.x - (fn_8023E724(player)->x - box.left);
+            dy = actor->mPos.y - (fn_8023E724(player)->y - box.top);
+        }
+        distance = getLength(dx, dy);
+        angle = atan2Angle(-dx, -dy);
+        found = player;
+    }
+
+    if (found < 0) {
+        if (outDirection != NULL) {
+            *outDirection = -1;
+        }
+        if (outPlayer != NULL) {
+            *outPlayer = -1;
+        }
+        return;
+    }
+
+    if (outAngle != NULL) {
+        *outAngle = angle;
+    }
+    if (outDirection != NULL) {
+        *outDirection = fn_801F681C(angle);
+    }
+    if (outDistance != NULL) {
+        *outDistance = distance;
+    }
+    if (outPlayer != NULL) {
+        *outPlayer = found;
+    }
+}
 #pragma cplusplus reset

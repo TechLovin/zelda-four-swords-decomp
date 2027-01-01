@@ -101,11 +101,12 @@ static inline u8 getPosTowardsPlayer(UnkActor* self, Vec2f* out) {
             if (direction.x * direction.x + direction.y * direction.y <= lbl_8053F0D0 * lbl_80539D44[0]) {
                 Vec2f_set(&direction, lbl_8053F0D8, lbl_8053F0C8);
             }
-            lengthSq = direction.x * direction.x + direction.y * direction.y;
-            if (!(lengthSq <= lbl_8053F0D0 * lbl_80539D44[0])) {
-                lengthSq = invSqrt(lengthSq);
-                direction.x *= lengthSq;
-                direction.y *= lengthSq;
+            if (!(direction.x * direction.x + direction.y * direction.y <= lbl_8053F0D0 * lbl_80539D44[0])) {
+                f32 scale = lengthSquared(direction.x, direction.y);
+
+                scale = invSqrt(scale);
+                direction.x *= scale;
+                direction.y *= scale;
             }
             direction.x *= lbl_8053F128;
             direction.y *= lbl_8053F128;

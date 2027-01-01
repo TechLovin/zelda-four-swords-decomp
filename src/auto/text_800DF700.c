@@ -474,7 +474,7 @@ J3DTevOrderInfo* fn_800CBFC8(const void* base, u32 offset);
 J3DTexMtxInfo* fn_800CBFE0(const void* base, u32 offset);
 void* fn_800CBFF8(const void* base, u32 offset);
 J3DTexCoordInfo* fn_800CC010(const void* base, u32 offset);
-void* fn_800CC040(const void* base, u32 offset);
+J3DColorChanInfo* fn_800CC040(const void* base, u32 offset);
 u8* fn_800E1300(u8* base, u32 offset);
 
 /* the GX write gather pipe */
@@ -1429,6 +1429,52 @@ extern "C" void fn_800E216C(J3DShapeMtxMulti* self, const Vec* scale, f32 (*nrmM
         }
     }
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800E221C(const J3DShapeMtxMultiConcatView* self) {
+    lbl_8053AA18[0] = lbl_80536C50.mModel->mMtxBuffer->mpUserAnmMtx;
+    lbl_8053AA18[1] = lbl_80536C50.mModel->mMtxBuffer->mpWeightEvlpMtx;
+
+    if (lbl_8053AA11 == 0) {
+        J3DShapeMtxConcatViewLoadFunc func = lbl_8049BB50[lbl_8053AA08];
+        s32 useMtxNum = self->mUseMtxNum;
+        const u16* indexTable = self->mUseMtxIndexTable;
+
+        for (s32 i = 0; i < useMtxNum; i++) {
+            if (indexTable[i] != 0xFFFF) {
+                u16 drawMtxIndex =
+                    lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxIndex[indexTable[i]];
+                J3DSys_setModelDrawMtx(
+                    &lbl_80536C50,
+                    lbl_8053AA18[lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxFlag[indexTable[i]]]);
+                (self->*func)(i, drawMtxIndex);
+            }
+        }
+    } else {
+        const u16* importantMtxIndex = lbl_80536C50.mModel->mModelData->mJointTree.mWEvlpImportantMtxIdx;
+        J3DSys_setModelDrawMtx(&lbl_80536C50, lbl_8053AA18[0]);
+        s32 useMtxNum = self->mUseMtxNum;
+        const u16* indexTable = self->mUseMtxIndexTable;
+
+        for (s32 i = 0; i < useMtxNum; i++) {
+            J3DShapeMtxConcatViewLoadFunc func = lbl_8049BBB0[lbl_8053AA08];
+            if (indexTable[i] != 0xFFFF) {
+                u16 drawMtxIndex = importantMtxIndex[indexTable[i]];
+                if (drawMtxIndex != lbl_80539B14[i]) {
+                    if (lbl_80536C50.mModel->mModelData->mJointTree.mDrawMtxData.mDrawMtxFlag[indexTable[i]] == 0) {
+                        func = lbl_8049BB50[lbl_8053AA08];
+                    }
+                    (self->*func)(i, drawMtxIndex);
+                    lbl_80539B14[i] = drawMtxIndex;
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on

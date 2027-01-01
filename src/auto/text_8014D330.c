@@ -53,6 +53,7 @@ typedef struct UnkActor {
     /* 0x298 */ JPABaseEmitter* unk_0x298;
 } UnkActor;
 
+extern "C" {
 extern void* lbl_8053AAF8;
 extern void* lbl_8053AC98;
 extern s32 lbl_8049F760[9];
@@ -70,11 +71,17 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitte
 void fn_80134DE4(void* self, s32 arg1, s32 arg2);
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+void fn_8014D330(UnkActor* self);
 void fn_8014D868(UnkActor* self, const Vec3f* pos);
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 u8 fn_8029EDB8(void* arg0, const Vec3f* pos, s32 arg2, s32 layer, Vec3f* outPos);
 void* fn_802D6A9C(void);
 void fn_802D79E8(void* self, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
+}
+
+static inline u8 breakTile(const Vec3f& pos, s32 layer, Vec3f* outPos) {
+    return fn_8029EDB8(lbl_8053AC98, &pos, 0, layer, outPos);
+}
 
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;

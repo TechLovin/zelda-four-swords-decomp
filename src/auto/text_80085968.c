@@ -1552,7 +1552,9 @@ struct JUTFont {
 
 /* JUTFont::drawString_size_scale */
 extern "C" f32 fn_8008CD70(JUTFont* self, f32 x, f32 y, f32 width, f32 height, const char* string, u32 length,
-                           bool flag);
+                                                        bool flag);
+extern "C" void fn_8008CCB8(JUTFont* self, JUTColor color); /* JUTFont::setCharColor */
+extern "C" u32 strlen(const char* str);
 #pragma cplusplus reset
 
 typedef struct DVDFileInfo {

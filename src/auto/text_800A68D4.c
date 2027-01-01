@@ -459,7 +459,7 @@ typedef struct J2DTextBoxEx {
     /* 0x144 */ J2DAnmVisibilityFull* mAnmVisibility;
 } J2DTextBoxEx;
 
-/* The preset TEV stage settings a J2DTextBoxEx can use (index into lbl_80463270's tables) */
+/* The preset TEV stage settings a J2DTextBoxEx can use (index into setStage's tables) */
 typedef enum J2DTextBoxExStage {
     J2DTEXTBOXEX_STAGE_0,
     J2DTEXTBOXEX_STAGE_1,
@@ -5109,11 +5109,9 @@ extern "C" void fn_800B3AC0(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool
         J2DTevStage* stage = self->mMaterial->mTevBlock->getTevStage(0);
         JUTTexture* texture = self->mMaterial->mTevBlock->getTexture(0);
         bool isOpaqueIntensity = false;
-        if (texture != NULL) {
-            const ResTIMG* img = texture->getTexInfo();
-            if (img != NULL && (img->format == 0 || img->format == 1) && img->alphaEnabled == 0) {
-                isOpaqueIntensity = true;
-            }
+        if (texture != NULL && texture->getTexInfo() != NULL &&
+            (texture->getFormat() == 0 || texture->getFormat() == 1) && texture->getTransparency() == 0) {
+            isOpaqueIntensity = true;
         }
 
         if (!hasBlackWhite) {

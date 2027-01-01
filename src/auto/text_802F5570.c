@@ -90,8 +90,6 @@ struct UnkStruct_8053AB10_20 {
     /* 0xC21C */ s32 unk_0xC21C;
 
     bool hasGrid() const { return unk_0xC21C > 0; }
-    f32 getGridRight() const { return unk_0x2368.x + 8.0f * unk_0x2380; }
-    f32 getGridBottom() const { return unk_0x2368.y + 8.0f * unk_0x2384; }
     f32 getHeight(const Vec3f& pos) const;
 };
 

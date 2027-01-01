@@ -113,24 +113,26 @@ static inline void arrangeChildren(UnkActor_80208244* self, Vec2f* pos, const Ve
 
 /* average position of the remaining children */
 static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
-    s32 id;
-    s32 count;
-    s32 i;
     f32 y;
     f32 x;
+    s32 i;
+    s32 count;
 
     x = lbl_8053F8E0;
     y = x;
     count = 0;
     for (i = 0; i < 4; i++) {
-        if (isChildActive(&self->mChildren[i])) {
-            id = self->mChildren[i].mId;
-            if (id >= 0) {
-                UnkActor_80208244* child = getActor(id);
+        UnkChild_80208244* child = &self->mChildren[i];
 
-                if (child != NULL) {
-                    x += child->mPos.x;
-                    y += child->mPos.y;
+        if (child->unk_0x04 == 0 && child->unk_0x20 == 0) {
+            s32 id = child->mId;
+
+            if (id >= 0) {
+                UnkActor_80208244* actor = getActor(id);
+
+                if (actor != NULL) {
+                    x += actor->mPos.x;
+                    y += actor->mPos.y;
                     count++;
                 }
             }

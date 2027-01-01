@@ -1014,8 +1014,8 @@ void fn_800DFAEC(UnkStruct_800DFA80* self) {
 #pragma use_lmw_stmw on
 /* J3DMaterialTable::createTexMtxForAnimator */
 static inline s32 J3DMaterialTable_createTexMtxForAnimator(J3DMaterialTable* self, J3DAnmTextureSRTKey* anm) {
-    s32 result = 0;
     u16 updateNum = anm->mTrackNum / 3;
+    s32 result = 0;
 
     if (self->unk_0x1C == 1) {
         result = 2;

@@ -575,12 +575,6 @@ typedef struct J3DFog {
     /* 0x18 */ u16 mFogAdjTable[10];
 } J3DFog; // size 0x2C
 
-typedef struct J3DAlphaComp {
-    /* 0x0 */ u16 mID;
-    /* 0x2 */ u8 mRef0;
-    /* 0x3 */ u8 mRef1;
-} J3DAlphaComp; // size 0x4
-
 typedef struct J3DBlendInfo {
     /* 0x0 */ u8 mType;
     /* 0x1 */ u8 mSrcFactor;

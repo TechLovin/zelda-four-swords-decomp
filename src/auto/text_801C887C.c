@@ -92,9 +92,8 @@ static inline void UnkRoute_step(UnkRoute* self, s8 delta) {
     fn_800FD818(fn_80214244(self), delta);
 }
 
-/* Indices of the entries before and after the current one, and the current one itself. */
-static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current, u8* next) {
-    s16 index = UnkRoute_getIndex(self);
+/* Steps to the entries before and after the current one, index, which is restored after each step. */
+static inline void UnkRoute_findNeighbours(UnkRoute* self, s32 index, u8* prev, u8* current, u8* next) {
     u8 nextIndex;
     u8 prevIndex;
 
@@ -114,6 +113,13 @@ static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current,
     if (next != NULL) {
         *next = nextIndex;
     }
+}
+
+/* Indices of the entries before and after the current one, and the current one itself. */
+static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* current, u8* next) {
+    u8 index = UnkRoute_getIndex(self);
+
+    UnkRoute_findNeighbours(self, index, prev, current, next);
 }
 
 void fn_801C887C(UnkActor* self) {

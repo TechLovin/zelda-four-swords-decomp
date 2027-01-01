@@ -70,7 +70,37 @@ typedef struct J2DGXColorS10 : public GXColorS10 {
 } J2DGXColorS10;
 
 typedef struct J2DTevStage {
-    /* 0x0 */ u8 mData[8];
+    /* 0x0 */ u8 mData[8]; // 1: color op, 2-3: color in, 5: alpha op, 6-7: alpha in, 7: swap mode
+
+    u8 getColorA() const { return mData[2] >> 4; }
+    u8 getColorB() const { return mData[2] & 0x0F; }
+    u8 getColorC() const { return mData[3] >> 4; }
+    u8 getColorD() const { return mData[3] & 0x0F; }
+    u8 getAlphaA() const { return (mData[6] & 0xE0) >> 5; }
+    u8 getAlphaB() const { return (mData[6] >> 2) & 7; }
+    u8 getAlphaC() const { return ((mData[6] & 3) << 1) | (mData[7] >> 7); }
+    u8 getAlphaD() const { return (mData[7] >> 4) & 7; }
+
+    u8 getCBias() const { return mData[1] & 3; }
+    u8 getCScale() const { return (mData[1] & 0x30) >> 4; }
+    u8 getCClamp() const { return (mData[1] >> 3) & 1; }
+    u8 getCReg() const { return (mData[1] >> 6) & 3; }
+    u8 getCOp() const {
+        u8 op = (mData[1] >> 2) & 1;
+        return getCBias() != 3 ? op : op + ((mData[1] >> 4) & 3) * 2 + 8;
+    }
+
+    u8 getABias() const { return mData[5] & 3; }
+    u8 getAScale() const { return (mData[5] & 0x30) >> 4; }
+    u8 getAClamp() const { return (mData[5] >> 3) & 1; }
+    u8 getAReg() const { return (mData[5] >> 6) & 3; }
+    u8 getAOp() const {
+        u8 op = (mData[5] >> 2) & 1;
+        return getABias() != 3 ? op : op + ((mData[5] >> 4) & 3) * 2 + 8;
+    }
+
+    u8 getRasSel() const { return mData[7] & 3; }
+    u8 getTexSel() const { return (mData[7] >> 2) & 3; }
 } J2DTevStage;
 
 typedef struct J2DGXColor {
@@ -5557,6 +5587,49 @@ extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
         }
     }
     return self;
+}
+
+extern "C" void fn_800B6818(J2DTextBoxEx* self, f32 x, f32 y) {
+    if (self->mVisible) {
+        J2DPrint print;
+        Mtx mtx;
+
+        fn_8009AB8C(&print, J2DTextBoxEx_getFont(self), self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
+                    *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
+        print.setFontSize(self->mFontSizeX, self->mFontSizeY);
+        self->mColorAlpha = self->mAlpha;
+        if (self->mMaterial != 0) {
+            fn_800AF174(self->mMaterial);
+            self->makeMatrix(x, y, 0.0f, 0.0f);
+            fn_8005FDF4(self->mPositionMtx, 0);
+            fn_8005FE94(0); /* GX_PNMTX0 */
+            if (!self->mMaterial->mVisible) {
+                fn_8009AC20(&print, -1);
+                return;
+            }
+            fn_8005AD7C();
+            fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
+            fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
+            fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
+            if (self->mStringPtr != 0) {
+                u8 alpha = 0xFF;
+                if (self->mMaterial->getMaterialAlphaCalc() == 1) {
+                    alpha = self->mColorAlpha;
+                }
+                fn_8009AF70(&print, 0.0f, 0.0f, alpha, "%s", self->mStringPtr);
+            }
+            for (int i = 0; i < 4; i++) {
+                fn_8005EE30(i, 0, 1, 2, 3);
+            }
+            fn_8005E8B8(0);
+            for (int i = 0; i < 16; i++) {
+                fn_8005E8DC(i);
+            }
+            fn_80046898(mtx);
+            fn_8005FDF4(mtx, 0);
+        }
+        fn_8009AC20(&print, -1);
+    }
 }
 
 extern "C" void fn_800B6CC4(J2DTextBoxEx* self, JUTFont* font) {

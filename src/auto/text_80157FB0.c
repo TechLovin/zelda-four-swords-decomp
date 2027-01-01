@@ -159,21 +159,11 @@ extern "C" void fn_80157FB0(UnkActor* self) {
         self->unk_0x280 = -1;
     }
 
-    self->unk_0x25C = 0;
-    self->unk_0x260 = 0;
-    self->unk_0x264 = 0;
-    self->unk_0x268 = 0;
-    self->unk_0x26C = 0;
-    self->unk_0x270 = 0;
-    self->unk_0x238 = 0;
-    self->unk_0x23C = 0;
-    self->unk_0x240 = 0;
-    self->unk_0x244 = 0;
-    self->unk_0x248 = 0;
-    self->unk_0x24C = 0;
-    self->unk_0x250 = 0;
-    self->unk_0x254 = 0;
-    self->unk_0x258 = 0;
+    clearCounters(&self->unk_0x25C);
+    clearCounters(&self->unk_0x268);
+    clearCounters(&self->unk_0x238);
+    clearCounters(&self->unk_0x244);
+    clearCounters(&self->unk_0x250);
     self->mType &= 0xFF;
     self->unk_0x108 = lbl_8049FDC8[self->mType][0];
     self->unk_0x274 = 0;

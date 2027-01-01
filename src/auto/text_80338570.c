@@ -91,10 +91,12 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
+    register const __vec2x32float__* srcXY = (const __vec2x32float__*)src;
+    register __vec2x32float__* dstXY = (__vec2x32float__*)dst;
+    register __vec2x32float__ xy = *srcXY;
+    register f32 z = src->z;
 
-    *(__vec2x32float__*)&dst->x = xy;
+    *dstXY = xy;
     dst->z = z;
 }
 
@@ -117,4 +119,64 @@ static inline f32 bitsToFloat(u32 bits) {
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8054205C;
+}
+
+void fn_80338570(UnkActor_80338570* self) {
+    self->mMoveType = 0;
+    self->unk_0x0B0 = 0;
+    Vec3f_set(&self->mVelocity, lbl_80542078, lbl_80542078, lbl_80542078);
+    self->unk_0x108 = 10000;
+    self->unk_0x23C = 0;
+    Vec3f_copy(&self->unk_0x26C, &self->unk_0x024);
+    self->mPos.x += (s32)(lbl_80542088 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) - 3;
+    self->mPos.y += (s32)(lbl_80542088 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) - 3;
+    Vec3f_copy(&self->unk_0x024, &self->mPos);
+    self->unk_0x238 = 0;
+    self->unk_0x234 = 0;
+    self->mTimer = 0;
+    self->mDirection = 3;
+
+    self->unk_0x258 = (self->mParams >> 22) & 7;
+    if ((self->mParams >> 25) & 1) {
+        self->unk_0x258 = -self->unk_0x258;
+    }
+    self->mTargetPos.x = self->unk_0x024.x + lbl_8054208C * self->unk_0x258;
+
+    self->unk_0x25C = (self->mParams >> 18) & 7;
+    if ((self->mParams >> 21) & 1) {
+        self->unk_0x25C = -self->unk_0x25C;
+    }
+    self->mTargetPos.y = self->unk_0x024.y + lbl_8054208C * self->unk_0x25C;
+    self->mTargetPos.z = lbl_80542078;
+
+    self->unk_0x24C = -1;
+    self->unk_0x264 = (self->mParams & 0xFFF) + 299;
+    self->mType = (self->mParams >> 12) & 0xF;
+    self->unk_0x240 = 0;
+    self->unk_0x260 = lbl_80542078;
+    self->unk_0x254 = 1;
+    self->unk_0x268 = (self->mParams >> 26) & 1;
+    if (self->unk_0x268 == 1) {
+        self->mMoveType = 2;
+        self->unk_0x254 = 0;
+        if (!fn_801F6758(lbl_80542078, &self->mTargetPos, self->mLayer)) {
+            self->mMoveType = 1;
+            Vec3f_copy(&self->mPos, &self->mTargetPos);
+        }
+    }
+
+    fn_80337A08(self);
+    switch (self->mType) {
+        case 2:
+            Rect2f_set(&self->unk_0x080, lbl_80542090, lbl_80542090, lbl_8054208C, lbl_80542094);
+            Rect2f_set(&self->unk_0x060, lbl_80542090, lbl_80542090, lbl_8054208C, lbl_80542094);
+            self->unk_0x234 = lbl_80471BB8[self->mType].unk_0x0[0][0];
+            break;
+        default:
+            Rect2f_set(&self->unk_0x080, lbl_80542098, lbl_80542098, lbl_80542094, lbl_80542094);
+            Rect2f_set(&self->unk_0x060, lbl_80542098, lbl_80542098, lbl_80542094, lbl_80542094);
+            self->unk_0x234 = lbl_80471BB8[self->mType].unk_0x0[0][0];
+            break;
+    }
+    self->unk_0x194 = 1;
 }

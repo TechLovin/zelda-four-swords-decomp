@@ -9,12 +9,24 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
+#pragma cplusplus on
 typedef struct JPABaseEmitter {
+    enum {
+        STATUS_STOP_EMIT = 0x01
+    };
+
+    void setStatus(u32 status) { mStatus |= status; }
+    void becomeInvalidEmitter() {
+        setStatus(STATUS_STOP_EMIT);
+        mMaxFrame = 1;
+    }
+
     /* 0x00 */ u8 unk_0x00[0x24];
     /* 0x24 */ s32 mMaxFrame;
     /* 0x28 */ u8 unk_0x28[0xF4 - 0x28];
     /* 0xF4 */ u32 mStatus;
 } JPABaseEmitter;
+#pragma cplusplus reset
 
 typedef struct UnkTarget {
     /* 0x000 */ u8 unk_0x000[0x11C];
@@ -86,7 +98,7 @@ static inline void clearTarget(s32 id) {
 
 void fn_80295C40(UnkActor* self) {
     const char* sceneName;
-    int i;
+    s32 i;
 
     for (i = 0; i < 4; i++) {
         if (fn_8023F264(i) && !fn_8022F514(i) && getParamsLayer(self) == fn_8023DE58(i)) {
@@ -110,18 +122,10 @@ void fn_80295C40(UnkActor* self) {
     fn_801F0E34(self, 0x30092, 0);
 
     for (i = 0; i < 4; i++) {
-        if (self->mEmitters[i] != NULL) {
-            becomeInvalidEmitter(self->mEmitters[i]);
-            self->mEmitters[i] = NULL;
-        }
+        releaseEmitter(&self->mEmitters[i]);
     }
-
     for (i = 0; i < self->unk_0x2A4; i++) {
-        UnkTarget* target = fn_801F666C(fn_801F856C(), self->unk_0x27C[i]);
-
-        if (target != NULL) {
-            target->unk_0x11C = FALSE;
-        }
+        clearTarget(self->unk_0x27C[i]);
     }
     self->unk_0x2BB = TRUE;
 }

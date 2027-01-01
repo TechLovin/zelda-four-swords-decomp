@@ -38,3 +38,48 @@ static inline void addCharacter(UnkStruct_8039D0DC* self, u16 code) {
     self->unk_0x2C0[self->unk_0x2D0++] = glyph >> 8;
     self->unk_0x2C0[self->unk_0x2D0++] = glyph;
 }
+
+void fn_8039C258(UnkStruct_8039D0DC* self, s32 number) {
+    u8 started = FALSE;
+    s32 digit;
+    s32 code;
+
+    if (number < 0) {
+        number *= -1;
+        addCharacter(self, '-');
+    }
+
+    digit = number / 10000;
+    number %= 10000;
+    if (digit != 0) {
+        code = digit + '0';
+        started = TRUE;
+        addCharacter(self, code);
+    }
+
+    digit = number / 1000;
+    number %= 1000;
+    if (digit != 0 || started) {
+        code = digit + '0';
+        started = TRUE;
+        addCharacter(self, code);
+    }
+
+    digit = number / 100;
+    number %= 100;
+    if (digit != 0 || started) {
+        code = digit + '0';
+        started = TRUE;
+        addCharacter(self, code);
+    }
+
+    digit = number / 10;
+    number %= 10;
+    if (digit != 0 || started) {
+        code = digit + '0';
+        addCharacter(self, code);
+    }
+
+    code = number + '0';
+    addCharacter(self, code);
+}

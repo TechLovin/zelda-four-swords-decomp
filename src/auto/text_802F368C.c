@@ -91,7 +91,7 @@ extern const f32 lbl_805414C0; /* -32.0f */
 extern const f32 lbl_805414C4; /* -40.0f */
 extern const f32 lbl_805414C8; /* -24.0f */
 extern const f32 lbl_805414CC; /* -0.06f */
-#pragma cplusplus on
+
 void fn_802F368C(Actor* self) {
     self->mType = self->mParams & 0xF;
     self->unk_0x238 = (self->mParams >> 4) & 0xF;

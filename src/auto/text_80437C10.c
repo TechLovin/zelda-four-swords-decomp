@@ -185,7 +185,6 @@ void fn_80437C10(UnkActor_80437F78* self) {
         if (checkFlags(&lbl_80529DEC.unk_0x236, mask)) {
             UnkDrawParams params;
             Mtx mtx;
-            void* texture;
             f32 scale;
 
             UnkDrawParams_init(&params);
@@ -197,11 +196,9 @@ void fn_80437C10(UnkActor_80437F78* self) {
             Mtx_setTranslation(mtx, lbl_80543C08, lbl_80543C08, lbl_80543C08);
             params.mMtx = &mtx;
             if (self->mDirections[i] == 0) {
-                texture = fn_804030C4('TIMG', lbl_804B16C0[i]);
-                drawTexture(self, &lbl_80529DEC.unk_0x1C4[i], texture, &params);
+                drawTexture(self, getUnk1C4(i), fn_804030C4('TIMG', lbl_804B16C0[i]), &params);
             } else if (self->mDirections[i] == 1) {
-                texture = fn_804030C4('TIMG', lbl_804B16D0[i]);
-                drawTexture(self, &lbl_80529DEC.unk_0x1C4[i], texture, &params);
+                drawTexture(self, getUnk1C4(i), fn_804030C4('TIMG', lbl_804B16D0[i]), &params);
             }
             clearFlags(&lbl_80529DEC.unk_0x236, mask);
         } else {

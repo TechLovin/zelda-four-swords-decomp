@@ -2075,6 +2075,58 @@ struct J2DStackOrthoGraph {
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0xD0];
 }; // size 0xD4
+
+static inline void JFWDisplay_endGX(JFWDisplay* self) {
+    u16 width = lbl_8053A980->mRenderMode->fbWidth;
+    u16 height = lbl_8053A980->mRenderMode->efbHeight;
+    J2DStackOrthoGraph graph(0.0f, 0.0f, width, height, -1.0f, 1.0f);
+
+    if (self->mFader != 0) {
+        graph.setPort();
+        fn_8008CB40(self->mFader);
+    }
+    graph.setPort();
+    fn_8008927C(lbl_8053A8F0);
+    if (lbl_8053A8E0 != 0) {
+        graph.setPort();
+        fn_80088D1C(lbl_8053A8E0);
+    }
+    graph.setPort();
+    fn_8008EEA4(lbl_8053A968);
+    if (self->mDrawDoneMethod != 0 || JUTXfb_getBufferNum(lbl_8053A998) == 1) {
+        fn_80087BAC();
+    }
+    fn_8005BA0C();
+}
+
+static inline void JFWDisplay_exchangeXfb(JFWDisplay* self) {
+    JUTXfb* xfb = lbl_8053A998;
+
+    switch (xfb->mBufferNum) {
+        case 1:
+            if (xfb->mDrawingXfbIndex >= 0) {
+                JFWDisplay_prepareCopyDisp(self);
+                fn_800E6224();
+                fn_8005BA0C();
+                JUTXfb_setDrawnXfbIndex(xfb, JUTXfb_getDrawingXfbIndex(xfb));
+            }
+            break;
+        case 2:
+            break;
+        case 3:
+            if (xfb->mDrawingXfbIndex >= 0) {
+                if (self->unk_0x44 != 0) {
+                    self->unk_0x44();
+                }
+                JFWDisplay_prepareCopyDisp(self);
+                fn_8005CE08(JUTXfb_getDrawingXfb(xfb), 1);
+                fn_8005BE5C();
+            }
+            break;
+        default:
+            break;
+    }
+}
 #pragma cplusplus reset
 
 void fn_800E5748(JFWDisplay* self) {

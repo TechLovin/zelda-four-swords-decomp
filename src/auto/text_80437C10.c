@@ -159,7 +159,7 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 }
 
 static inline u8 checkFlags(const u8* flags, u8 mask) {
-    return (*flags & mask) != 0;
+    return (*flags & mask) ? TRUE : FALSE;
 }
 
 static inline void clearFlags(u8* flags, u8 mask) {

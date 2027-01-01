@@ -131,7 +131,7 @@ struct J2DTevBlock {
     /* 0x2C */ virtual void unk_0x2C();
     /* 0x30 */ virtual void unk_0x30();
     /* 0x34 */ virtual void unk_0x34();
-    /* 0x38 */ virtual void unk_0x38();
+    /* 0x38 */ virtual J2DGXColorS10* getTevColor(u32 index);
     /* 0x3C */ virtual void unk_0x3C();
     /* 0x40 */ virtual void unk_0x40();
     /* 0x44 */ virtual void setTevKColorSel(u32 index, u8 sel);

@@ -199,16 +199,6 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-static inline void UnkSprite_set(UnkSprite* self, f32 x, f32 y, f32 z, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    self->mPos.x = x;
-    self->mPos.y = y;
-    self->mPos.z = z;
-    self->unk_0xC = arg4;
-    self->unk_0x10 = arg5;
-    self->unk_0x14 = arg6;
-    self->unk_0x18 = arg7;
-}
-
 extern const f32 lbl_805414FC;
 extern const f32 lbl_80541500;
 f32 fn_802F5FF4(f32 x) {
@@ -308,6 +298,40 @@ s32 fn_802F6298(UnkDrawList* self, const Vec3f* pos, s32 arg2, s32 arg3, s32 arg
         }
         added = TRUE;
         self->unk_0xE424++;
+    }
+    return added;
+}
+
+s32 fn_802F654C(UnkDrawList* self, const Vec3f* __restrict pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, const UnkDrawParams* params) {
+    u8 added = FALSE;
+
+    if (self->unk_0xD320 < 32) {
+        UnkSprite* sprite;
+        f32 z;
+        f32 y;
+        f32 x;
+
+        x = pos->x;
+        y = pos->y;
+        z = pos->z;
+        sprite = &self->unk_0xC220[self->unk_0xD320];
+        Vec3f_set(&sprite->mPos, x, y, z);
+        sprite->unk_0xC = arg2;
+        sprite->unk_0x10 = arg3;
+        sprite->unk_0x14 = arg4;
+        sprite->unk_0x18 = arg5;
+        if (params != NULL) {
+            UnkDrawParams_copy(&sprite->mParams, params);
+            sprite->mParams.unk_0x21 = 0;
+            if (params->mMtx != NULL) {
+                Mtx_copy(*params->mMtx, sprite->mMtx);
+                sprite->mParams.mMtx = &sprite->mMtx;
+            }
+        } else {
+            UnkDrawParams_init(&sprite->mParams);
+        }
+        added = TRUE;
+        self->unk_0xD320++;
     }
     return added;
 }

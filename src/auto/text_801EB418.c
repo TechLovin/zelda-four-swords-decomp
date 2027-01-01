@@ -97,6 +97,10 @@ static inline void deleteEffect(JPABaseEmitter** effect) {
     *effect = 0;
 }
 
+static inline JPABaseEmitter*& getEffect(UnkStruct_801EB950* self, s32 index) {
+    return self->mEffects[index];
+}
+
 static inline u8 isFadedOut(const UnkStruct_801EB950* self) {
     u8 result = FALSE;
 
@@ -106,8 +110,8 @@ static inline u8 isFadedOut(const UnkStruct_801EB950* self) {
     return result;
 }
 
-void fn_801EB418(UnkStruct_801EB950* __restrict self, const Vec3f* __restrict pos) {
-    u32 isFinished;
+extern "C" void fn_801EB418(UnkStruct_801EB950* self, const Vec3f* pos) {
+    bool isFinished;
     u8 alpha;
     s32 i;
     f32 x;
@@ -116,9 +120,7 @@ void fn_801EB418(UnkStruct_801EB950* __restrict self, const Vec3f* __restrict po
     f32 z;
     f32 offsetX;
 
-    self->mPos.x = pos->x;
-    self->mPos.y = pos->y;
-    self->mPos.z = pos->z;
+    self->mPos = *pos;
     self->mAngle += 0x16A;
     if (self->mAlpha != self->mTargetAlpha) {
         f32 step = lbl_8053F690;
@@ -129,7 +131,7 @@ void fn_801EB418(UnkStruct_801EB950* __restrict self, const Vec3f* __restrict po
         fn_801CD950(&self->mAlpha, self->mTargetAlpha, step);
     }
 
-    isFinished = isFadedOut(self) ? 1u : 0u;
+    isFinished = isFadedOut(self);
     alpha = (s32)self->mAlpha;
     offsetX = lbl_8053F678;
     z = pos->z;
@@ -147,7 +149,7 @@ void fn_801EB418(UnkStruct_801EB950* __restrict self, const Vec3f* __restrict po
         effectPos.y = y + rotatedY;
         effectPos.x = x + rotatedX;
 
-        if (self->mEffects[i] != NULL) {
+        if (self->mEffects[i] != 0) {
             if (isFinished) {
                 deleteEffect(&self->mEffects[i]);
             } else {
@@ -155,7 +157,7 @@ void fn_801EB418(UnkStruct_801EB950* __restrict self, const Vec3f* __restrict po
                 self->mEffects[i]->mAlpha = alpha;
             }
         }
-        if (i == 0 && self->mCenterEffect != NULL) {
+        if (i == 0 && self->mCenterEffect != 0) {
             if (isFinished) {
                 deleteEffect(&self->mCenterEffect);
             } else {

@@ -97,3 +97,83 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
     dst->z = src->z;
 }
+
+/* steps id to the next actor with that name, FALSE if there is none */
+static inline BOOL nextActorId(u32 name, s32* id) {
+    s32 nextId = fn_801F78F4(fn_801F856C(), name, *id);
+    *id = nextId;
+    return nextId >= 0;
+}
+
+void fn_802E80A0(UnkActor_802E80A0* self) {
+    Vec3f pos;
+    s32 nearestId = -1;
+    s32 minDistance = -1;
+    s32 id = -1;
+
+    while (TRUE) {
+        UnkKeyActor* key;
+
+        id = fn_801F78F4(fn_801F856C(), 'KEY0', id);
+        if (id < 0) {
+            break;
+        }
+        key = fn_801F666C(fn_801F856C(), id);
+        if (key != NULL && key->unk_0x280 == 6 && key->unk_0x240 != 0) {
+            f32 dx;
+            f32 dy;
+            s32 distance;
+
+            Vec3f_copy(&pos, &key->mPos);
+            dy = pos.y - self->mPos.y;
+            dx = pos.x - self->mPos.x;
+            distance = sqrtf(dx * dx + dy * dy);
+            if (distance > 64) {
+                distance = 64;
+            }
+            if (minDistance < 0) {
+                minDistance = distance;
+                nearestId = id;
+            } else if (distance < minDistance) {
+                minDistance = distance;
+                nearestId = id;
+            }
+        }
+    }
+
+    if (nearestId >= 0) {
+        UnkKeyActor* key = fn_801F666C(fn_801F856C(), nearestId);
+        s32 alpha = (64 - minDistance) * 4;
+
+        Vec3f_copy(&pos, &key->mPos);
+        if (self->mKeyEmitter == NULL) {
+            self->mKeyEmitter = fn_8013CC50(self->mLayer, &pos, 0x314, 0, 2, NULL, NULL, 1, lbl_8054126C);
+        }
+        if (self->unk_0x23C == NULL) {
+            self->unk_0x23C = fn_8013CC50(self->mLayer, &self->mPos, 0x312, 0, 0, NULL, NULL, 1, lbl_8054126C);
+        }
+        if (self->unk_0x240 == NULL) {
+            self->unk_0x240 = fn_8013CC50(self->mLayer, &self->mPos, 0x313, 0, 0, NULL, NULL, 1, lbl_8054126C);
+        }
+        if (self->mKeyEmitter != NULL) {
+            if (key->mCarried) {
+                const Vec3f* playerPos = fn_8023E7B0(key->mPlayer);
+
+                pos.x = playerPos->x;
+                pos.y = playerPos->y;
+                pos.z = playerPos->z;
+                fn_8013CB44(self->mKeyEmitter, &pos, -1, 3, 1);
+            } else {
+                pos.z += lbl_80541288;
+                fn_8013CB44(self->mKeyEmitter, &pos, 0, 0, 1);
+            }
+            self->mKeyEmitter->mAlpha = alpha;
+        }
+        if (self->unk_0x23C != NULL) {
+            self->unk_0x23C->mAlpha = alpha;
+        }
+        if (self->unk_0x240 != NULL) {
+            self->unk_0x240->mAlpha = alpha;
+        }
+    }
+}

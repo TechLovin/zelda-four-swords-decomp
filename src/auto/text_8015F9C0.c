@@ -131,3 +131,103 @@ void fn_8015F454(JUTTexture* texture, const TBox2& dst, const TBox2& src, TColor
 void fn_8030C5F0(UnkCamera* self, const Vec3f& pos, u8 useScissor, u8 normalized, Vec3f* out);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8015F9C0(UnkStruct_80160278* self) {
+    bool active = false;
+
+    for (int i = 0; i < 32; i++) {
+        if (self->mTimers[i] > 0) {
+            active = true;
+        }
+    }
+
+    if (active) {
+        f32 width = lbl_8053A980->getFbWidth();
+        f32 height = lbl_8053A980->getEfbHeight();
+
+        for (int i = 0; i < 32; i++) {
+            if (self->mTimers[i] > 0) {
+                switch (self->mTypes[i]) {
+                case 0: {
+                    Vec3f screenPos;
+                    f32 ratio = lbl_8053D640 * self->mTimers[i];
+                    f32 alpha;
+
+                    ratio *= ratio;
+                    alpha = lbl_8053D644 * ratio;
+                    if (alpha > lbl_8053D63C) {
+                        alpha = lbl_8053D644 - alpha;
+                    }
+                    alpha *= lbl_8053D648;
+                    fn_8030C5F0(lbl_8053AB10->unk_0x24, self->mPositions[i], 0, 0, &screenPos);
+                    fn_8015F454(lbl_8053AB10->unk_0x34, TBox2(lbl_8053D628, lbl_8053D628, width, height),
+                                TBox2(ratio * (screenPos.x - lbl_8053D64C), ratio * (screenPos.y - lbl_8053D650),
+                                      ratio * (lbl_8053D64C + screenPos.x) + (lbl_8053D63C - ratio) * width,
+                                      ratio * (lbl_8053D650 + screenPos.y) + (lbl_8053D63C - ratio) * height),
+                                TColor(255, 255, 255, alpha), 0, 0, 0, 0);
+                    break;
+                }
+                case 1: {
+                    Vec3f screenPos;
+                    f32 ratio = lbl_8053D63C - lbl_8053D640 * self->mTimers[i];
+                    f32 alpha;
+
+                    ratio *= ratio;
+                    alpha = lbl_8053D644 * ratio;
+                    if (alpha > lbl_8053D63C) {
+                        alpha = lbl_8053D644 - alpha;
+                    }
+                    alpha *= lbl_8053D648;
+                    fn_8030C5F0(lbl_8053AB10->unk_0x24, self->mPositions[i], 0, 0, &screenPos);
+                    fn_8015F454(lbl_8053AB10->unk_0x34, TBox2(lbl_8053D628, lbl_8053D628, width, height),
+                                TBox2(ratio * (screenPos.x - lbl_8053D64C), ratio * (screenPos.y - lbl_8053D650),
+                                      ratio * (lbl_8053D64C + screenPos.x) + (lbl_8053D63C - ratio) * width,
+                                      ratio * (lbl_8053D650 + screenPos.y) + (lbl_8053D63C - ratio) * height),
+                                TColor(255, 255, 255, alpha), 0, 0, 0, 0);
+                    break;
+                }
+                case 5: {
+                    Vec3f center;
+                    Vec3f size;
+
+                    fn_8030C5F0(lbl_8053AB10->unk_0x24,
+                                Vec3f(self->mPositions[i].x, self->mPositions[i].y,
+                                      lbl_8053D654 + self->mPositions[i].z),
+                                1, 0, &center);
+                    fn_8030C5F0(lbl_8053AB10->unk_0x24,
+                                Vec3f(lbl_8053D64C + self->mPositions[i].x, lbl_8053D64C + self->mPositions[i].y,
+                                      lbl_8053D654 + self->mPositions[i].z),
+                                1, 0, &size);
+                    size -= center;
+                    fn_8015F454(self->unk_0x294,
+                                TBox2(center.x - lbl_8053D660 - lbl_8053D664, center.y - lbl_8053D660 - lbl_8053D664,
+                                      lbl_8053D664 + (lbl_8053D660 + center.x),
+                                      lbl_8053D664 + (lbl_8053D660 + center.y)),
+                                TBox2(lbl_8053D658, lbl_8053D658, lbl_8053D65C, lbl_8053D65C), TColor(0xFFFFFFFF),
+                                0, 0, 0, 0);
+                    fn_8015F454(lbl_8053AB10->unk_0x34,
+                                TBox2(center.x - lbl_8053D660, center.y - lbl_8053D660, lbl_8053D660 + center.x,
+                                      lbl_8053D660 + center.y),
+                                TBox2(center.x - size.x, center.y - size.y, center.x + size.x, center.y + size.y),
+                                TColor(0xFFFFFFFF), 0, self->unk_0x294, 1, 0);
+                    break;
+                }
+                }
+            }
+        }
+    }
+
+    if (self->unk_0x288 > lbl_8053D628) {
+        f32 ratio = self->unk_0x288 * self->unk_0x288;
+        TColor color(0, 0, 0, lbl_8053D668 * ratio);
+        f32 barHeight;
+
+        fn_8013B460(lbl_8053AB10);
+        barHeight = lbl_8053D66C * ratio;
+        fn_80093BD0(lbl_8053D628, lbl_8053D628, lbl_8053A980->getFbWidth(), barHeight, color);
+        fn_80093BD0(lbl_8053D628, lbl_8053A980->getEfbHeight() - barHeight, lbl_8053A980->getFbWidth(),
+                    lbl_8053A980->getEfbHeight(), color);
+    }
+}
+#pragma cplusplus reset

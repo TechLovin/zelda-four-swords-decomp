@@ -99,3 +99,21 @@ static inline int getCurrentRoom() {
     return fn_802D6A9C()->getRoomInRow(fn_802D6A9C()->unk_0x14);
 }
 
+s32 fn_802265FC(const UnkVec2_80226AE0* pos, s32 layer) {
+    u16 attribute = lbl_8046CB88[getTile(fn_802D6A9C(), *pos, layer)];
+
+    if (isLayerRemapped(layer)) {
+        if (attribute == 0) {
+            return 2;
+        }
+        return attribute == 0x61 ? 0 : attribute;
+    }
+    if (attribute == 0xE && lbl_8053AAF8->unk_0x7F != 0 &&
+        ((fn_802D6A9C()->unk_0x4 == 7 && fn_802D6A9C()->unk_0x8 == 2) ||
+         (fn_802D6A9C()->unk_0x4 == 7 && fn_802D6A9C()->unk_0x8 == 3 &&
+          getCurrentRoom() == 0x10 &&
+          pos->y > lbl_8053FF50))) {
+        return 0x51;
+    }
+    return attribute;
+}

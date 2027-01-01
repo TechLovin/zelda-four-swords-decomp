@@ -130,6 +130,27 @@ struct JASAramStream {
     /* 0x1DC */ u16 mMixConfig[6];
 }; // size 0x1E8
 
+/* Header of a stream file */
+struct JASAramStreamHeader {
+    /* 0x00 */ u32 mTag;
+    /* 0x04 */ u32 unk_0x4;
+    /* 0x08 */ u8 unk_0x8;
+    /* 0x09 */ u8 mFormat;
+    /* 0x0A */ u8 unk_0xA[0x2];
+    /* 0x0C */ u16 mChannelNum;
+    /* 0x0E */ u16 mLoop;
+    /* 0x10 */ u32 mSampleRate;
+    /* 0x14 */ u32 unk_0x14;
+    /* 0x18 */ u32 mLoopStart;
+    /* 0x1C */ u32 mLoopEnd;
+    /* 0x20 */ u8 unk_0x20[0x8];
+    /* 0x28 */ u8 mVolume;
+    /* 0x29 */ u8 unk_0x29[0x17];
+}; // size 0x40
+
+/* DVDReadPrio */
+extern "C" s32 fn_80048874(struct DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 prio);
+
 /* Argument of the header load task */
 struct JASAramStreamHeaderTask {
     /* 0x0 */ JASAramStream* mStream;

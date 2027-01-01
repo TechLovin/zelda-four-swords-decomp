@@ -193,7 +193,7 @@ extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
         if (self->mState == 2 || self->mState == 1) {
             icon = lbl_8049F1E0[self->unk_0x258];
         } else {
-            icon = lbl_8049F1C0[self->mDirection][(self->mTimer >> 3) & 1];
+            icon = 0;
         }
         fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, icon + 0x158, false, 2, -1, 0, 0, 0);
     } else if (self->mParams == 1) {

@@ -547,6 +547,24 @@ extern "C" TProcessResult fn_80077E68(TProcessor* self); /* end of string: pops 
 extern "C" void fn_80077C8C(TProcessor* self, u16 code, const void* data, u32 size); /* do_systemTagCode */
 extern "C" const char* fn_80078744(TSequenceProcessor* self);
 extern "C" void fn_800779FC(TProcessor* self, u32 tag, const void* data, u32 size); /* do_tag */
+extern "C" const char* fn_80077C3C(TProcessor* self, u16 index); /* getMessageText_messageIndex */
+extern "C" TProcessResult fn_80077EE8(TProcessor* self);         /* a choice's text has ended */
+extern "C" const char* fn_80077FD4(TProcessor* self);            /* next choice, 16-bit offsets */
+extern "C" const char* fn_80077FF0(TProcessor* self);            /* next choice, 32-bit offsets */
+
+/* starts going through the texts of num choices */
+static inline void TProcessor_selectBegin(TProcessor* self, const char* (*selectNext)(TProcessor* self),
+                                          const void* offsets, const char* base, u32 num) {
+    if (self->getStack().mSize < 4) {
+        self->mOnEnd = fn_80077EE8;
+        self->mSelectNext = selectNext;
+        self->mSelectBase = base;
+        self->mSelectOffset = offsets;
+        self->mSelectRest = num;
+        self->pushCurrent(selectNext(self));
+        self->do_select_begin(num);
+    }
+}
 
 /* JMessage::TControl */
 struct TControl {

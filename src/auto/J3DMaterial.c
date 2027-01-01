@@ -668,6 +668,83 @@ static inline J3DPEBlockFull* J3DPEBlockFull_ct(J3DPEBlockFull* self) {
     return self;
 }
 
+#pragma cplusplus on
+void* operator new(u32 size);
+
+struct J3DFogObj {
+    J3DFogObj() { fn_800E4910(&mInfo, &lbl_80463510); }
+    ~J3DFogObj() {}
+
+    /* 0x00 */ J3DFog mInfo;
+};
+
+struct J3DAlphaCompObj {
+    J3DAlphaCompObj() : mID(lbl_8053BBE2), mRef0(0), mRef1(0) {}
+
+    /* 0x0 */ u16 mID;
+    /* 0x2 */ u8 mRef0;
+    /* 0x3 */ u8 mRef1;
+};
+
+struct J3DBlendObj {
+    J3DBlendObj() : mInfo(lbl_8053BBD4) {}
+
+    /* 0x0 */ J3DBlendInfo mInfo;
+};
+
+struct J3DZModeObj {
+    J3DZModeObj() : mZModeID(lbl_8053BBE4) {}
+
+    /* 0x0 */ u16 mZModeID;
+};
+
+class J3DPEBlockOpaObj : public J3DPEBlock {
+public:
+    /* 0x08 */ virtual void reset(J3DPEBlock* block);
+    virtual ~J3DPEBlockOpaObj();
+};
+
+class J3DPEBlockTexEdgeObj : public J3DPEBlock {
+public:
+    /* 0x08 */ virtual void reset(J3DPEBlock* block);
+    virtual ~J3DPEBlockTexEdgeObj();
+};
+
+class J3DPEBlockXluObj : public J3DPEBlock {
+public:
+    /* 0x08 */ virtual void reset(J3DPEBlock* block);
+    virtual ~J3DPEBlockXluObj();
+};
+
+class J3DPEBlockFogOffObj : public J3DPEBlock {
+public:
+    J3DPEBlockFogOffObj() { fn_800D3DC0((J3DPEBlockFogOff*)this); }
+    /* 0x08 */ virtual void reset(J3DPEBlock* block);
+    virtual ~J3DPEBlockFogOffObj();
+
+    /* 0x4 */ J3DAlphaCompObj mAlphaComp;
+    /* 0x8 */ J3DBlendObj mBlend;
+    /* 0xC */ J3DZModeObj mZMode;
+    /* 0xE */ u8 mZCompLoc;
+    /* 0xF */ u8 mDither;
+};
+
+class J3DPEBlockFullObj : public J3DPEBlock {
+public:
+    J3DPEBlockFullObj() { fn_800D3DE4((J3DPEBlockFull*)this); }
+    /* 0x08 */ virtual void reset(J3DPEBlock* block);
+    virtual ~J3DPEBlockFullObj();
+
+    /* 0x04 */ J3DFogObj mFog;
+    /* 0x30 */ J3DAlphaCompObj mAlphaComp;
+    /* 0x34 */ J3DBlendObj mBlend;
+    /* 0x38 */ J3DZModeObj mZMode;
+    /* 0x3A */ u8 mZCompLoc;
+    /* 0x3B */ u8 mDither;
+    /* 0x3C */ u32 mFogOffset;
+};
+#pragma cplusplus reset
+
 typedef struct J3DTexGenBlockPatched {
     /* 0x00 */ void* vtbl;
     /* 0x04 */ u32 mTexGenNum;
@@ -1803,7 +1880,7 @@ u16 fn_800C1790(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_800C179C(u32 texMap, const u16* texNo) {
-    ResTIMG* timg = lbl_80536C50.mTexture->getResTIMG(*texNo);
+    ResTIMG* timg = &lbl_80536C50.mTexture->mpRes[*texNo];
 
     lbl_80536E3C[texMap].mScaleS = timg->width;
     lbl_80536E3C[texMap].mScaleT = timg->height;
@@ -1815,7 +1892,10 @@ extern "C" void fn_800C179C(u32 texMap, const u16* texNo) {
                 timg->maxLOD * 0.125f, timg->LODBias * 0.01f, timg->biasClamp, timg->doEdgeLOD, timg->maxAnisotropy);
 
     if (timg->indexTexture == 1) {
-        u32 tlutSize = timg->numColors > 16 ? 16 : 1;
+        u32 tlutSize = 1;
+        if (timg->numColors > 16) {
+            tlutSize = 16;
+        }
         GDOverflowCheck(0x14);
         u32 tmemAddr = (texMap << 13) + 0xF0000;
         fn_800D1F20((u8*)timg + timg->paletteOffset, tmemAddr, tlutSize);

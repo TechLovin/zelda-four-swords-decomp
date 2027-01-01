@@ -238,10 +238,8 @@ extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
 
         if (hasEntries) {
             if (drawBoth) {
-                s32 count = self->mLists[0].count;
-                drawEntryShadows(self->mLists[0].entries, count);
-                count = self->mLists[1].count;
-                drawEntryShadows(self->mLists[1].entries, count);
+                drawEntryShadows(self->mLists[0].entries, self->mLists[0].count);
+                drawEntryShadows(self->mLists[1].entries, self->mLists[1].count);
             } else {
                 drawListShadows(&self->mLists[self->mCurrent]);
             }

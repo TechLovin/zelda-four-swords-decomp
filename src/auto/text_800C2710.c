@@ -2148,10 +2148,10 @@ typedef struct J3DModelLoader {
     /* 0x18 */ virtual void unkVirtual_0x18();
     /* 0x1C */ virtual void unkVirtual_0x1C();
     /* 0x20 */ virtual void unkVirtual_0x20();
-    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x24 */ virtual void setupBBoardInfo();
     /* 0x28 */ virtual void unkVirtual_0x28();
-    /* 0x2C */ virtual void unkVirtual_0x2C();
-    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x2C */ virtual void readMaterial(const struct J3DMaterialBlock* block, u32 flags);
+    /* 0x30 */ virtual void readMaterial_v21(const struct J3DMaterialBlock* block, u32 flags);
     /* 0x34 */ virtual void readMaterialTable(const struct J3DMaterialBlock* block, u32 flags);
     /* 0x38 */ virtual void readMaterialTable_v21(const struct J3DMaterialBlock* block, u32 flags);
 
@@ -4304,13 +4304,17 @@ extern "C" void fn_800C7BB4(J3DDeformer* self, J3DVertexBuffer* buffer, J3DClust
 
         for (u16 j = 0; j < keyNum; j++) {
             u32 posIdx = key[j].mPosIdx[i];
-            f32 x = srcArray[(posIdx & ~0xE000) * 3 + 0];
-            f32 y = srcArray[(posIdx & ~0xE000) * 3 + 1];
-            f32 z = srcArray[(posIdx & ~0xE000) * 3 + 2];
+            u32 signX = (posIdx >> 15) & 1;
+            u32 signY = (posIdx >> 14) & 1;
+            u32 signZ = (posIdx >> 13) & 1;
+            f32* src = &srcArray[(posIdx & ~0xE000) * 3];
+            f32 x = src[0];
+            f32 y = src[1];
+            f32 z = src[2];
 
-            x *= sign[(posIdx >> 15) & 1];
-            y *= sign[(posIdx >> 14) & 1];
-            z *= sign[(posIdx >> 13) & 1];
+            x *= sign[signX];
+            y *= sign[signY];
+            z *= sign[signZ];
 
             dst[0] += x * weightList[j];
             dst[1] += y * weightList[j];
@@ -5818,7 +5822,7 @@ J3DMaterial* fn_800CD398(J3DMaterial* self); /* J3DMaterial::J3DMaterial */
 
 #pragma cplusplus on
 /* J3DModelLoader_v26::readMaterial */
-extern "C" void fn_800CD124(J3DModelLoader* __restrict const self, const J3DMaterialBlock* __restrict const block, u32 flags) {
+extern "C" void fn_800CD124(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
     J3DMaterialFactory factory;
     JUTNameTab* nameTab;
 
@@ -6336,12 +6340,10 @@ extern "C" J3DShapeMtx* fn_800CE6A0(const J3DShapeFactory* self, u32 flags, s32 
                 case 2:
                     shapeMtx = new J3DShapeMtxYBBoardConcatView(mtxInitData.mUseMtxIndex);
                     break;
-                case 3: {
-                    u16* useMtxIndexTable = &self->mpMtxTable[mtxInitData.mFirstUseMtxIndex];
+                case 3:
                     shapeMtx = new J3DShapeMtxMultiConcatView(mtxInitData.mUseMtxIndex, mtxInitData.mUseMtxNum,
-                                                              useMtxIndexTable);
+                                                              &self->mpMtxTable[mtxInitData.mFirstUseMtxIndex]);
                     break;
-                }
             }
             break;
         case 0:

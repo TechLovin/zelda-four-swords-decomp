@@ -357,6 +357,21 @@ static inline TChannelMgr* newChannelMgr(JASTrack* track) {
     return mgr;
 }
 
+extern "C" JASTrack* fn_80036188(JASTrack* track); /* JASTrack's constructor */
+
+/* new JASTrack() */
+static inline JASTrack* newTrack() {
+    JASTrack* track;
+    {
+        JASCriticalSection cs;
+        track = (JASTrack*)fn_80028A8C(&lbl_804B21BC, sizeof(JASTrack));
+    }
+    if (track != NULL) {
+        track = fn_80036188(track);
+    }
+    return track;
+}
+
 /* JASMemPool<T>::free */
 static inline void JASMemPool_free(JASGenericMemPool* pool, void* ptr, u32 size) {
     JASCriticalSection cs;

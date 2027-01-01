@@ -52,7 +52,7 @@ static inline f32 fabsf(f32 x) {
     return __fabsf(x);
 }
 
-static inline s16 atan2Angle(f32 y, f32 x) {
+static inline s32 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_8053EF84;
 }
@@ -78,4 +78,73 @@ static inline f32 invSqrt(f32 x) {
     }
     guess = __frsqrte(x);
     return lbl_8053EF8C * guess * (lbl_8053EF90 - x * (guess * guess));
+}
+
+u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radius, f32 speed) {
+    u8 pushed = FALSE;
+    f32 dx;
+    f32 dy;
+    f32 distanceSq;
+
+    dy = pos->y - center->y;
+    dx = pos->x - center->x;
+    distanceSq = dx * dx + dy * dy;
+    if (distanceSq <= lbl_8053EF78 * lbl_80539D44[0]) {
+        f32 x = velocity->x;
+        f32 y = velocity->y;
+
+        pushed = TRUE;
+        if (x * x + y * y <= lbl_8053EF78 * lbl_80539D44[0]) {
+            x = lbl_8053EF7C;
+            y = lbl_8053EF60;
+        }
+        if ((s32)(lbl_8053EF80 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) == 0) {
+            f32 sin = sinShort(-0x2000);
+            f32 cos = cosShort(-0x2000);
+
+            dx = x * cos - y * sin;
+            dy = x * sin + y * cos;
+        } else {
+            f32 sin = sinShort(0x2000);
+            f32 cos = cosShort(0x2000);
+
+            dx = x * cos - y * sin;
+            dy = x * sin + y * cos;
+        }
+    } else if (distanceSq <= radius * radius) {
+        s32 angle;
+        s32 awayAngle;
+
+        pushed = TRUE;
+        angle = atan2Angle(velocity->x, velocity->y);
+        awayAngle = atan2Angle(dx, dy);
+        if (angleDistance(angle, awayAngle) > lbl_8053EF8C) {
+            s16 left = angle + 0x4000;
+            s16 right = angle - 0x4000;
+
+            if (angleDistance(awayAngle, left) < angleDistance(awayAngle, right)) {
+                dx = sinShort(left);
+                dy = cosShort(left);
+            } else {
+                dx = sinShort(right);
+                dy = cosShort(right);
+            }
+        }
+    }
+
+    if (pushed) {
+        f32 lengthSq = dx * dx + dy * dy;
+
+        if (!(lengthSq <= lbl_8053EF78 * lbl_80539D44[0])) {
+            f32 scale = invSqrt(lengthSq);
+
+            dx *= scale;
+            dy *= scale;
+        }
+        dx *= speed;
+        dy *= speed;
+        pos->x += dx;
+        pos->y += dy;
+    }
+    return pushed;
 }

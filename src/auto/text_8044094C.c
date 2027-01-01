@@ -48,6 +48,7 @@ const char* lbl_804B1820[8 * 4] = {
     "w07_01.bti", "w07_02.bti", "w07_03.bti", "w07_04.bti", // world 7
     "w08_01.bti", "w08_02.bti", "w08_03.bti", "w08_04.bti", // world 8
 };
+#pragma cplusplus reset
 
 // Pointer-to-member constants (one object each), copied into the state table at startup.
 static MemberFuncPtr lbl_804B18A0 = { 0, -1, fn_8043D034 };

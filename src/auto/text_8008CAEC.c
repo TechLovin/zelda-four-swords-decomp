@@ -524,6 +524,80 @@ void fn_8008D148(JUTGamePad* self) {
     self->unk_0xA8 = 1;
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" u32 fn_8008D15C(void) {
+    lbl_8053A930 = fn_8004E724(lbl_8052EA28);
+
+    switch (lbl_80539D9C) {
+        case CLAMP_STICK:
+            fn_8004D918(lbl_8052EA28);
+            break;
+        case CLAMP_STICK_CIRCLE:
+            fn_8004DA2C(lbl_8052EA28);
+            break;
+    }
+
+    u32 resetMask = 0;
+    u32 portMask;
+    u32 stick;
+    for (int i = 0; i < 4; i++) {
+        portMask = 0x80000000 >> i;
+
+        if (lbl_8052EA28[i].err == 0) {
+            stick = fn_8008DAF8(&lbl_8052EB18[i], lbl_8052EA28[i].stickX, lbl_8052EA28[i].stickY, lbl_80539D98,
+                                WHICH_MAIN_STICK, lbl_8052EA58[i].mButton) << 24;
+            stick |= fn_8008DAF8(&lbl_8052EB58[i], lbl_8052EA28[i].substickX, lbl_8052EA28[i].substickY, lbl_80539D98,
+                                 WHICH_SUB_STICK, lbl_8052EA58[i].mButton) << 16;
+            fn_8008D94C(&lbl_8052EA58[i], &lbl_8052EA28[i], stick);
+        } else if (lbl_8052EA28[i].err == -1) {
+            fn_8008DAF8(&lbl_8052EB18[i], 0, 0, lbl_80539D98, WHICH_MAIN_STICK, 0);
+            fn_8008DAF8(&lbl_8052EB58[i], 0, 0, lbl_80539D98, WHICH_SUB_STICK, 0);
+            fn_8008D94C(&lbl_8052EA58[i], 0, 0);
+            if (!(lbl_8053A928 & portMask)) {
+                resetMask |= portMask;
+            }
+        } else {
+            lbl_8052EA58[i].mTrigger = 0;
+            lbl_8052EA58[i].mRelease = 0;
+            lbl_8052EA58[i].mRepeat = 0;
+        }
+    }
+
+    for (JSUPtrLink* link = lbl_8052E8A0.mHead; link != NULL; link = link->mNext) {
+        if (getPadObject(link)->mPadReplay != NULL && getPadObject(link)->mPadReplay->isActive()) {
+            PADStatus status;
+            getPadObject(link)->mPadReplay->read(&status);
+
+            u32 stick = fn_8008DAF8(&getPadObject(link)->mMainStick, status.stickX, status.stickY, lbl_80539D98,
+                                    WHICH_MAIN_STICK, getPadObject(link)->mButton.mButton) << 24;
+            stick |= fn_8008DAF8(&getPadObject(link)->mSubStick, status.substickX, status.substickY, lbl_80539D98,
+                                 WHICH_SUB_STICK, getPadObject(link)->mButton.mButton) << 16;
+            fn_8008D94C(&getPadObject(link)->mButton, &status, stick);
+        } else {
+            if (getPadObject(link)->mPortNum == -1) {
+                fn_8008D424(getPadObject(link));
+            }
+            fn_8008D538(getPadObject(link));
+        }
+
+        if (getPadObject(link)->mPadRecord != NULL && getPadObject(link)->mPadRecord->isActive()) {
+            s16 port = getPadObject(link)->mPortNum;
+            if (port >= 0 && lbl_8052EA28[port].err == 0) {
+                getPadObject(link)->mPadRecord->write(&lbl_8052EA28[port]);
+            }
+        }
+    }
+
+    if (resetMask != 0) {
+        fn_8004E3B0(resetMask);
+    }
+    fn_8008D864();
+    return lbl_8053A930;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 void fn_8008D424(JUTGamePad* self) {
     s32 i;
 

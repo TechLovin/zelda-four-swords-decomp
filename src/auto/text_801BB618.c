@@ -124,6 +124,7 @@ static inline f32 clamp01(f32 value) {
 /* opacity of the sprite: fades out with the height above the ground */
 static inline u8 UnkActor_getAlpha(UnkActor_801BB618* self) {
     f32 height;
+    f32 ratio;
 
     switch (self->mState) {
         case 0:

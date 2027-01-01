@@ -50,8 +50,10 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
-s32 fn_803075AC(s32 arg0, s32 layer, Vec3f* pos, s32 tile, u8 arg4, s32 priority, s32 player, u8 kind, u8 arg8, u8 arg9) {
-    s32 result = 0;
+s32 fn_803075AC(s32 arg0, s32 layer, Vec3f* pos, s32 tile, u8 arg4, s32 priority, s32 player, s32 arg7, u8 arg8, u8 arg9) {
+    u8 flag;
+    u8 kind;
+    s32 result;
     s32 i;
     s32 j;
     UnkEntry_80504A38* entry;
@@ -59,6 +61,9 @@ s32 fn_803075AC(s32 arg0, s32 layer, Vec3f* pos, s32 tile, u8 arg4, s32 priority
     if (layer < 8 && layer != -1) {
         return 0;
     }
+    flag = arg4 != 0;
+    kind = arg7;
+    result = 0;
     for (i = 0; i < 4; i++) {
         s32 index = fn_8022EA0C(i);
 
@@ -78,7 +83,7 @@ s32 fn_803075AC(s32 arg0, s32 layer, Vec3f* pos, s32 tile, u8 arg4, s32 priority
             entry->mLayer = layer;
             Vec3f_copy(&entry->mPos, pos);
             entry->mTile = tile;
-            entry->unk_0x21 = arg4 != 0;
+            entry->unk_0x21 = flag;
             entry->unk_0x22 = arg8;
             result = 1;
         } else {
@@ -91,7 +96,7 @@ s32 fn_803075AC(s32 arg0, s32 layer, Vec3f* pos, s32 tile, u8 arg4, s32 priority
                     entry->mPlayer = player;
                     Vec3f_copy(&entry->mPos, pos);
                     entry->mTile = tile;
-                    entry->unk_0x21 = arg4 != 0;
+                    entry->unk_0x21 = flag;
                     entry->mKind = kind;
                     entry->unk_0x23 = arg9;
                     entry->unk_0x22 = arg8;

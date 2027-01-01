@@ -7563,6 +7563,19 @@ extern "C" void fn_800D6DAC(J3DTexGenBlockBasic* self) {
     }
 }
 
+extern "C" void fn_800D6DE0(J3DTevBlock1* self) {
+    self->mTexNoOffset = GDGetCurrOffset();
+    GDOverflowCheck(0x69);
+    if (self->mTexNo[0] != 0xFFFF) {
+        fn_800C179C(0, &self->mTexNo[0]);
+    }
+    fn_800D27A8(0, self->mTevOrder[0].mTexCoord, self->mTevOrder[0].mTexMap, self->mTevOrder[0].mColorChan, 0xFF, 0xFF, 0xFF);
+    loadTexCoordScale(self->mTevOrder[0].mTexCoord, &lbl_80536E3C[self->mTevOrder[0].mTexMap & 7]);
+    GDWriteBPCmd(*(u32*)&self->mTevStage[0].unk_0x0);
+    GDWriteBPCmd(*(u32*)&self->mTevStage[0].unk_0x4);
+    GDWriteBPCmd(self->mIndTevStage[0].mInfo | 0x10 << 24);
+}
+
 #pragma cplusplus reset
 
 void fn_800D7F78(J3DTevBlockPatched* self) {

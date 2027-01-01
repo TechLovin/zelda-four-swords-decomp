@@ -18,7 +18,7 @@ typedef union PPCWGPipe {
     f32 f32;
 } PPCWGPipe;
 
-#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+volatile PPCWGPipe GXWGFifo : 0xCC008000;
 
 typedef struct Vec {
     /* 0x0 */ f32 x;
@@ -102,8 +102,9 @@ static inline void GXTexCoord2f32(f32 s, f32 t) {
     GXWGFifo.f32 = t;
 }
 
-void fn_80158B5C(UnkStruct_80158B5C* self, s32 index, const Vec* pos, const GXColor* color, f32 size) {
-    if (index < 8 && (self->unk_0xC < 0xFF || self->unk_0x4 != 0xFFFFFF00)) {
+#pragma cplusplus on
+extern "C" void fn_80158B5C(UnkStruct_80158B5C* self, s32 layer, const Vec* pos, JUTColor color, f32 size) {
+    if (layer < 8 && (self->unk_0xC < 0xFF || self->unk_0x4 != 0xFFFFFF00)) {
         fn_8013B438(lbl_8053AB10);
         fn_8005AD7C();
         fn_8005A464(9, 1);
@@ -114,6 +115,11 @@ void fn_80158B5C(UnkStruct_80158B5C* self, s32 index, const Vec* pos, const GXCo
         fn_8005D3C8(1);
         fn_8005B6BC(0, 1, 4, 60, FALSE, 125);
         fn_8005B93C(1);
+        if (self->mAlpha < 0xFF) {
+            fn_8005EBC4(1, JUTColor(color.r, color.g, color.b, color.a * self->mAlpha / 255));
+        } else {
+            fn_8005EBC4(1, color);
+        }
         fn_8005EF80(0, 0, 0, 0xFF);
         fn_8005EA6C(0, 15, 2, 8, 15);
         fn_8005EAB0(0, 7, 1, 4, 7);
@@ -132,13 +138,17 @@ void fn_80158B5C(UnkStruct_80158B5C* self, s32 index, const Vec* pos, const GXCo
         fn_80092984(self->mTexture, 0);
 
         fn_8005C24C(0x80, 0, 4);
-        GXPosition3f32(pos->x - size, pos->y, pos->z + size);
+        f32 x = pos->x;
+        f32 y = pos->y;
+        f32 z = pos->z;
+        GXPosition3f32(x - size, y, z + size);
         GXTexCoord2f32(lbl_8053D450, lbl_8053D450);
-        GXPosition3f32(pos->x + size, pos->y, pos->z + size);
+        GXPosition3f32(x + size, y, z + size);
         GXTexCoord2f32(lbl_8053D43C, lbl_8053D450);
-        GXPosition3f32(pos->x + size, pos->y, pos->z - size);
+        GXPosition3f32(x + size, y, z - size);
         GXTexCoord2f32(lbl_8053D43C, lbl_8053D43C);
-        GXPosition3f32(pos->x - size, pos->y, pos->z - size);
+        GXPosition3f32(x - size, y, z - size);
         GXTexCoord2f32(lbl_8053D450, lbl_8053D43C);
     }
 }
+#pragma cplusplus reset

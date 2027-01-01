@@ -196,37 +196,6 @@ static inline s32 getPushDirection(UnkActor* self) {
     return -1;
 }
 
-// Whether the 6 tiles below the actor are free and inside the layer
-static inline u8 canMoveDown(UnkActor* self) {
-    Box2f layerBox = *UnkScene_getLayerBox(fn_802D6A9C(), self->mLayer);
-    Vec3f pos;
-    u8 canMove = TRUE;
-    s32 i;
-
-    Box2f_expand(&layerBox, lbl_80540670);
-    Vec3f_copy(&pos, &self->mPos);
-    pos.x += self->mBox.minX;
-    pos.x += lbl_80540678;
-    pos.y += self->mBox.maxY;
-    pos.y += lbl_80540678;
-    pos.z = lbl_80540674;
-    for (i = 0; i < 6; i++) {
-        if (!fn_802A1554(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
-            canMove = FALSE;
-            break;
-        }
-        if (!Box2f_contains(&layerBox, &pos)) {
-            canMove = FALSE;
-            break;
-        }
-        pos.x += lbl_8054067C;
-    }
-    if (!fn_802957CC(self, 2)) {
-        canMove = FALSE;
-    }
-    return canMove;
-}
-
 // Puts the actor's tiles into the map
 static inline void setTiles(UnkActor* self) {
     if (!self->mHasTiles) {

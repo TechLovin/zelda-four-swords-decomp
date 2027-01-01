@@ -76,6 +76,13 @@ static inline u16* getBuffer(UnkStruct_802F9BE8* self, s32 index, u32 offset) {
 static inline u16 makeU16(u8 low, u8 high) {
     return (high << 8) | low;
 }
+
+/* Copies little-endian tile numbers */
+static inline void copyTiles(u16* dst, const u8* src, u32 size) {
+    for (u32 i = 0; i < size; i += 2) {
+        dst[i / 2] = makeU16(src[i], src[i + 1]);
+    }
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -93,16 +100,8 @@ extern "C" void fn_802F99DC(UnkStruct_802F9BE8* self, u8* src, s32 offset, s32 i
         end = size;
     }
 
-    u8* data = expandData(self, src) + offset;
-    u16* dst;
-    if (index >= 0 && index < 4) {
-        dst = &self->unk_0x28[index][dstOffset / 2];
-    } else if (index >= 4 && index < 8) {
-        dst = &self->unk_0x28[index][dstOffset / 2];
-    } else {
-        dst = &self->unk_0x28[index][dstOffset / 2];
-    }
-
+    const u8* __restrict data = expandData(self, src) + offset;
+    u16* __restrict dst = getBuffer(self, index, dstOffset);
     for (u32 i = 0; i < end; i += 2) {
         dst[i / 2] = makeU16(data[i], data[i + 1]);
     }

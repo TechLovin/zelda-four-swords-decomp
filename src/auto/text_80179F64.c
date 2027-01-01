@@ -93,3 +93,90 @@ static inline void copyVec3f(Vec3f* dst, const Vec3f* src) {
     dst->y = src->y;
     dst->z = src->z;
 }
+
+void fn_80179F64(UnkActor_80179F64* self) {
+    self->unk_0x60 = lbl_8053DC64;
+    self->unk_0x64 = lbl_8053DC64;
+    self->unk_0x68 = lbl_8053DC68;
+    self->unk_0x6C = lbl_8053DC68;
+    self->unk_0x80 = lbl_8053DC64;
+    self->unk_0x84 = lbl_8053DC64;
+    self->unk_0x88 = lbl_8053DC68;
+    self->unk_0x8C = lbl_8053DC68;
+    self->unk_0x328 = (self->mType >> 4) & 0xF;
+    self->unk_0x32C = (self->mType >> 8) & 0xF;
+    self->unk_0x330 = (self->mType >> 12) & 0xF;
+    self->unk_0x334 = (self->mType >> 16) & 0xFF;
+    self->mType &= 0xF;
+    self->unk_0x338 = 0;
+    self->unk_0x33C = 0;
+    zeroVec3f(&lbl_804C0EA0);
+    lbl_8053AB68 = -1;
+    lbl_80539F80 = -1;
+    lbl_80539F84 = -1;
+    self->unk_0x30C = 0;
+    self->unk_0x310 = 0;
+    self->unk_0x314 = 0;
+    self->unk_0x318 = 0;
+    self->unk_0x31C = 0;
+    self->unk_0x320 = 0;
+    self->unk_0x300 = 0;
+    self->unk_0x304 = 0;
+    self->unk_0x308 = 0;
+    self->unk_0x324 = 0;
+    self->unk_0x344 = lbl_8053DC6C;
+    zeroVec3f(&self->mVelocity);
+    zeroVec3f(&self->unk_0x3C);
+    copyVec3f(&self->unk_0x34C, &self->mPos);
+    copyVec3f(&self->unk_0x358, &self->mPos);
+    copyVec3f(&self->unk_0x364, &self->mPos);
+    self->mRadius = lbl_8053DC70;
+    self->unk_0x30C = 100;
+
+    switch (self->mType) {
+    case 0:
+    case 4:
+    case 8:
+        self->mDirection = 3;
+        break;
+    case 1:
+    case 5:
+    case 9:
+        self->mDirection = 2;
+        break;
+    case 2:
+    case 6:
+    case 10:
+        self->mDirection = 1;
+        break;
+    case 3:
+    case 7:
+    case 11:
+        self->mDirection = 0;
+        break;
+    }
+    if (self->mType >= 4 && self->mType <= 7) {
+        self->unk_0x30C = -100;
+    }
+    self->mAngle = fn_801F6874(self->mDirection);
+
+    if (self->mType == 12) {
+        self->mState = 2;
+        self->mPrevState = self->mState;
+    } else if (self->mType == 13) {
+        self->mState = 4;
+        self->mPrevState = self->mState;
+    } else {
+        if (self->mType >= 4 && self->mType <= 11) {
+            self->mPos.x = self->mRadius * sinShort(self->mAngle) + self->unk_0x34C.x;
+            self->mPos.y = self->mRadius * cosShort(self->mAngle) + self->unk_0x34C.y;
+            self->mState = 1;
+        } else {
+            self->unk_0x300 = 300;
+            self->mVelocity.x = lbl_8053DC74 * sinShort(self->mAngle);
+            self->mVelocity.y = lbl_8053DC74 * cosShort(self->mAngle);
+            self->mState = 0;
+        }
+        self->mPrevState = self->mState;
+    }
+}

@@ -151,39 +151,39 @@ extern "C" void fn_8015F9C0(UnkStruct_80160278* self) {
                 switch (self->mTypes[i]) {
                 case 0: {
                     Vec3f screenPos;
-                    f32 ratio = lbl_8053D640 * self->mTimers[i];
+                    f32 ratio = (1.0f / 30.0f) * self->mTimers[i];
                     f32 alpha;
 
                     ratio *= ratio;
-                    alpha = lbl_8053D644 * ratio;
-                    if (alpha > lbl_8053D63C) {
-                        alpha = lbl_8053D644 - alpha;
+                    alpha = 2.0f * ratio;
+                    if (alpha > 1.0f) {
+                        alpha = 2.0f - alpha;
                     }
-                    alpha *= lbl_8053D648;
+                    alpha *= 159.0f;
                     fn_8030C5F0(lbl_8053AB10->unk_0x24, self->mPositions[i], 0, 0, &screenPos);
-                    fn_8015F454(lbl_8053AB10->unk_0x34, TBox2(lbl_8053D628, lbl_8053D628, width, height),
-                                TBox2(ratio * (screenPos.x - lbl_8053D64C), ratio * (screenPos.y - lbl_8053D650),
-                                      ratio * (lbl_8053D64C + screenPos.x) + (lbl_8053D63C - ratio) * width,
-                                      ratio * (lbl_8053D650 + screenPos.y) + (lbl_8053D63C - ratio) * height),
+                    fn_8015F454(lbl_8053AB10->unk_0x34, TBox2(0.0f, 0.0f, width, height),
+                                TBox2(ratio * (screenPos.x - 20.0f), ratio * (screenPos.y - 15.0f),
+                                      ratio * (20.0f + screenPos.x) + (1.0f - ratio) * width,
+                                      ratio * (15.0f + screenPos.y) + (1.0f - ratio) * height),
                                 TColor(255, 255, 255, alpha), 0, 0, 0, 0);
                     break;
                 }
                 case 1: {
                     Vec3f screenPos;
-                    f32 ratio = lbl_8053D63C - lbl_8053D640 * self->mTimers[i];
+                    f32 ratio = 1.0f - self->mTimers[i] / 30.0f;
                     f32 alpha;
 
                     ratio *= ratio;
-                    alpha = lbl_8053D644 * ratio;
-                    if (alpha > lbl_8053D63C) {
-                        alpha = lbl_8053D644 - alpha;
+                    alpha = 2.0f * ratio;
+                    if (alpha > 1.0f) {
+                        alpha = 2.0f - alpha;
                     }
-                    alpha *= lbl_8053D648;
+                    alpha *= 159.0f;
                     fn_8030C5F0(lbl_8053AB10->unk_0x24, self->mPositions[i], 0, 0, &screenPos);
-                    fn_8015F454(lbl_8053AB10->unk_0x34, TBox2(lbl_8053D628, lbl_8053D628, width, height),
-                                TBox2(ratio * (screenPos.x - lbl_8053D64C), ratio * (screenPos.y - lbl_8053D650),
-                                      ratio * (lbl_8053D64C + screenPos.x) + (lbl_8053D63C - ratio) * width,
-                                      ratio * (lbl_8053D650 + screenPos.y) + (lbl_8053D63C - ratio) * height),
+                    fn_8015F454(lbl_8053AB10->unk_0x34, TBox2(0.0f, 0.0f, width, height),
+                                TBox2(ratio * (screenPos.x - 20.0f), ratio * (screenPos.y - 15.0f),
+                                      ratio * (20.0f + screenPos.x) + (1.0f - ratio) * width,
+                                      ratio * (15.0f + screenPos.y) + (1.0f - ratio) * height),
                                 TColor(255, 255, 255, alpha), 0, 0, 0, 0);
                     break;
                 }
@@ -192,23 +192,19 @@ extern "C" void fn_8015F9C0(UnkStruct_80160278* self) {
                     Vec3f size;
 
                     fn_8030C5F0(lbl_8053AB10->unk_0x24,
-                                Vec3f(self->mPositions[i].x, self->mPositions[i].y,
-                                      lbl_8053D654 + self->mPositions[i].z),
-                                1, 0, &center);
+                                Vec3f(self->mPositions[i].x, self->mPositions[i].y, 6.0f + self->mPositions[i].z), 1,
+                                0, &center);
                     fn_8030C5F0(lbl_8053AB10->unk_0x24,
-                                Vec3f(lbl_8053D64C + self->mPositions[i].x, lbl_8053D64C + self->mPositions[i].y,
-                                      lbl_8053D654 + self->mPositions[i].z),
+                                Vec3f(20.0f + self->mPositions[i].x, 20.0f + self->mPositions[i].y,
+                                      6.0f + self->mPositions[i].z),
                                 1, 0, &size);
                     size -= center;
                     fn_8015F454(self->unk_0x294,
-                                TBox2(center.x - lbl_8053D660 - lbl_8053D664, center.y - lbl_8053D660 - lbl_8053D664,
-                                      lbl_8053D664 + (lbl_8053D660 + center.x),
-                                      lbl_8053D664 + (lbl_8053D660 + center.y)),
-                                TBox2(lbl_8053D658, lbl_8053D658, lbl_8053D65C, lbl_8053D65C), TColor(0xFFFFFFFF),
-                                0, 0, 0, 0);
+                                TBox2(center.x - 80.0f - 4.0f, center.y - 80.0f - 4.0f, 80.0f + center.x + 4.0f,
+                                      80.0f + center.y + 4.0f),
+                                TBox2(-256.0f, -256.0f, 256.0f, 256.0f), TColor(0xFFFFFFFF), 0, 0, 0, 0);
                     fn_8015F454(lbl_8053AB10->unk_0x34,
-                                TBox2(center.x - lbl_8053D660, center.y - lbl_8053D660, lbl_8053D660 + center.x,
-                                      lbl_8053D660 + center.y),
+                                TBox2(center.x - 80.0f, center.y - 80.0f, 80.0f + center.x, 80.0f + center.y),
                                 TBox2(center.x - size.x, center.y - size.y, center.x + size.x, center.y + size.y),
                                 TColor(0xFFFFFFFF), 0, self->unk_0x294, 1, 0);
                     break;
@@ -218,15 +214,15 @@ extern "C" void fn_8015F9C0(UnkStruct_80160278* self) {
         }
     }
 
-    if (self->unk_0x288 > lbl_8053D628) {
+    if (self->unk_0x288 > 0.0f) {
         f32 ratio = self->unk_0x288 * self->unk_0x288;
-        TColor color(0, 0, 0, lbl_8053D668 * ratio);
+        TColor color(0, 0, 0, 255.0f * ratio);
         f32 barHeight;
 
         fn_8013B460(lbl_8053AB10);
-        barHeight = lbl_8053D66C * ratio;
-        fn_80093BD0(lbl_8053D628, lbl_8053D628, lbl_8053A980->getFbWidth(), barHeight, color);
-        fn_80093BD0(lbl_8053D628, lbl_8053A980->getEfbHeight() - barHeight, lbl_8053A980->getFbWidth(),
+        barHeight = 48.0f * ratio;
+        fn_80093BD0(0.0f, 0.0f, lbl_8053A980->getFbWidth(), barHeight, color);
+        fn_80093BD0(0.0f, lbl_8053A980->getEfbHeight() - barHeight, lbl_8053A980->getFbWidth(),
                     lbl_8053A980->getEfbHeight(), color);
     }
 }

@@ -53,7 +53,7 @@ struct Vec3f {
 };
 
 static inline Vec3f operator+(const Vec3f& a, const Vec3f& b) {
-    Vec3f sum(a.x, a.y, a.z);
+    Vec3f sum(a);
 
     sum += b;
     return sum;

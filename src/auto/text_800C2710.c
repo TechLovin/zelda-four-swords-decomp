@@ -3738,7 +3738,7 @@ extern "C" void fn_800C5B44(const J3DAnmColorFull* __restrict self, u16 idx, GXC
     }
 }
 
-void fn_800C5D58(const J3DAnmColorKey* self, u16 index, GXColor* color) {
+extern "C" void fn_800C5D58(const J3DAnmColorKey* self, u16 index, GXColor* color) {
     J3DAnmColorKeyTable* info = &((J3DAnmColorKeyTable*)self->mAnmTable)[index];
     f32 value;
 
@@ -5797,17 +5797,6 @@ HandlerTable* fn_800CC244(HandlerTable* self, s16 shouldDelete) {
     return self;
 }
 
-extern u8 lbl_8049ADCC[];
-void* fn_800CC2A0(void* self, s16 flag) {
-    if (self != NULL) {
-        *(void**)self = lbl_8049ADCC;
-        if (flag > 0) {
-            dtor_80084580(self);
-        }
-    }
-    return self;
-}
-
 #pragma cplusplus on
 extern "C" {
 void fn_800DF700(J3DModelData* self);          /* J3DModelData::clear */
@@ -5840,6 +5829,17 @@ static inline void J3DModelData_makeHierarchy(J3DModelData* self, J3DJoint* join
     fn_800E4778(&self->mShapeTable, &self->mJointTree.mDrawMtxData, J3DModelData_getVertexData(self));
 }
 #pragma cplusplus reset
+
+extern u8 lbl_8049ADCC[];
+void* fn_800CC2A0(void* self, s16 flag) {
+    if (self != NULL) {
+        *(void**)self = lbl_8049ADCC;
+        if (flag > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
 
 void fn_800CC5A4(void) {
 

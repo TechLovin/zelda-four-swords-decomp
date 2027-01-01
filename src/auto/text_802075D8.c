@@ -82,19 +82,6 @@ static inline f32 invSqrt(f32 x) {
     return x;
 }
 
-static inline void Vec2f_scale(Vec2f* self, f32 scale) {
-    self->x *= scale;
-    self->y *= scale;
-}
-
-static inline void Vec2f_normalize(Vec2f* self) {
-    f32 lengthSq = self->x * self->x + self->y * self->y;
-
-    if (!(lengthSq <= FLT_TOLERANCE)) {
-        Vec2f_scale(self, invSqrt(lengthSq));
-    }
-}
-
 class UnkActor_802075D8 {
 public:
     /* 0x08 */ virtual void unkVirtual_0x08();

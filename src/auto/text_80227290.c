@@ -22,7 +22,13 @@ struct UnkBox {
     /* 0x0 */ Vec2f min;
     /* 0x8 */ Vec2f max;
 
+    UnkBox() {}
     UnkBox(const UnkBox& other) : min(other.min), max(other.max) {}
+
+    void set(const UnkBox& other) {
+        min = other.min;
+        max = other.max;
+    }
 
     void move(const f32& x, const f32& y) {
         min.x += x;
@@ -138,8 +144,26 @@ extern "C" s32 fn_80227290(UnkActor* self, u32* types, s32 excludeId, f32 range)
         }
         for (u32* type = types; *type != 'NULL'; type++) {
             if (*type == actor->mType) {
-                foundId = actor->mId;
-                break;
+                UnkBox box(self->mBox);
+                Vec3f pos;
+                Vec3f otherPos;
+
+                Vec3f_copy(&pos, &self->mPos);
+                Vec3f_copy(&otherPos, &actor->mPos);
+                UnkBox otherBox(actor->mBox);
+
+                box.move(pos.x, pos.y);
+                otherBox.move(otherPos.x, otherPos.y);
+                box.min.y -= pos.z;
+                otherBox.min.y -= otherPos.z;
+                pos.z *= lbl_8053FF7C;
+                otherPos.z *= lbl_8053FF7C;
+                box.max.y -= pos.z;
+                otherBox.max.y -= otherPos.z;
+                if (box.intersects(otherBox)) {
+                    foundId = actor->mId;
+                    break;
+                }
             }
         }
         if (foundId >= 0) {

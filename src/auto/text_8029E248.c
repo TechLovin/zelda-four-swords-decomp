@@ -40,7 +40,7 @@ static inline void Vec2_set(UnkVec2_80226AE0* self, f32 x, f32 y) {
 }
 
 /* the same code as fn_8029E928 */
-static inline void setTile(UnkClass_8029E888* self, f32 x, f32 y, s32 layer, s32 tile) {
+static inline void setTile(UnkClass_8029E888* self, f32 x, f32 y, u32 layer, s32 tile) {
     UnkVec2_80226AE0 tilePos;
     s32 index;
     s32 slot;
@@ -54,4 +54,27 @@ static inline void setTile(UnkClass_8029E888* self, f32 x, f32 y, s32 layer, s32
     if (slot != -1) {
         fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
     }
+}
+
+BOOL fn_8029E248(UnkClass_8029E888* self, const UnkVec2_80226AE0* pos, u32 layerNo) {
+    BOOL result = FALSE;
+    UnkVec2_80226AE0 tilePos;
+    s32 layer;
+
+    Vec2_set(&tilePos, pos->x, pos->y);
+    self->mTileIndex = fn_80226BC4(&tilePos, layerNo);
+    layer = layerNo;
+    self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, layer, self->mTileIndex);
+    if (self->mTile == 0x19C || self->mTile == 0x19D) {
+        if (self->mTile == 0x19D) {
+            setTile(lbl_8053AC98, pos->x, pos->y, layer, 0x19F);
+            setTile(lbl_8053AC98, pos->x - lbl_80540780, pos->y, layer, 0x19E);
+        } else {
+            setTile(lbl_8053AC98, pos->x, pos->y, layer, 0x19E);
+            setTile(lbl_8053AC98, lbl_80540780 + pos->x, pos->y, layer, 0x19F);
+        }
+        fn_80230FD0(0, 0x30007);
+        result = TRUE;
+    }
+    return result;
 }

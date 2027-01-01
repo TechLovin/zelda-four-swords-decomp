@@ -108,10 +108,22 @@ extern "C" UnkStruct_803B6D04* fn_803B6D04(UnkStruct_803B6D04* self, s16 shouldD
             }
         }
         for (s32 i = 0; i < 4; i++) {
-            deleteEmitter(&self->unk_0x1A8[i]);
-            deleteEmitter(&self->unk_0x188[i]);
-            deleteEmitter(&self->unk_0x198[i]);
-            deleteEmitter(&self->unk_0x1B8[i]);
+            if (self->unk_0x1A8[i] != NULL) {
+                self->unk_0x1A8[i]->becomeInvalidEmitter();
+                self->unk_0x1A8[i] = 0;
+            }
+            if (self->unk_0x188[i] != NULL) {
+                self->unk_0x188[i]->becomeInvalidEmitter();
+                self->unk_0x188[i] = 0;
+            }
+            if (self->unk_0x198[i] != NULL) {
+                self->unk_0x198[i]->becomeInvalidEmitter();
+                self->unk_0x198[i] = 0;
+            }
+            if (self->unk_0x1B8[i] != NULL) {
+                self->unk_0x1B8[i]->becomeInvalidEmitter();
+                self->unk_0x1B8[i] = 0;
+            }
         }
         fn_80083A68(lbl_80529DEC.unk_0x08);
         for (s32 i = 0; i < 3; i++) {

@@ -1603,13 +1603,13 @@ typedef struct J3DShapeMtxConcatView : public J3DShapeMtx {
     J3DShapeMtxConcatView(u16 useMtxIndex) : J3DShapeMtx(useMtxIndex) { vtable = lbl_8049BD4C; }
 } J3DShapeMtxConcatView; /* size = 0x8 */
 
-typedef struct J3DShapeMtxYBBoardConcatView : public J3DShapeMtxConcatView {
-    J3DShapeMtxYBBoardConcatView(u16 useMtxIndex) : J3DShapeMtxConcatView(useMtxIndex) { vtable = lbl_8049BCDC; }
-} J3DShapeMtxYBBoardConcatView; /* size = 0x8 */
-
 typedef struct J3DShapeMtxBBoardConcatView : public J3DShapeMtxConcatView {
-    J3DShapeMtxBBoardConcatView(u16 useMtxIndex) : J3DShapeMtxConcatView(useMtxIndex) { vtable = lbl_8049BCB4; }
+    J3DShapeMtxBBoardConcatView(u16 useMtxIndex) : J3DShapeMtxConcatView(useMtxIndex) { vtable = lbl_8049BCDC; }
 } J3DShapeMtxBBoardConcatView; /* size = 0x8 */
+
+typedef struct J3DShapeMtxYBBoardConcatView : public J3DShapeMtxConcatView {
+    J3DShapeMtxYBBoardConcatView(u16 useMtxIndex) : J3DShapeMtxConcatView(useMtxIndex) { vtable = lbl_8049BCB4; }
+} J3DShapeMtxYBBoardConcatView; /* size = 0x8 */
 
 typedef struct J3DShapeMtxMultiConcatView : public J3DShapeMtxConcatView {
     J3DShapeMtxMultiConcatView(u16 useMtxIndex, u16 useMtxNum, u16* useMtxIndexTable)

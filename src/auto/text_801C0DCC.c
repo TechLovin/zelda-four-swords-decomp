@@ -74,7 +74,7 @@ static inline void activateActors(UnkActorGroup_801C0DCC* self) {
 
 static inline void updateActors(UnkActorGroup_801C0DCC* self) {
     s32 i;
-    u32 allReady = isAllReady(self);
+    u32 allReady = getReadyCount(self) >= self->unk_0x2;
 
     for (i = 0; i < self->mCount; i++) {
         UnkActor_801C0DCC* actor = getActor(self->mIds[i]);
@@ -98,8 +98,6 @@ static inline void updateActors(UnkActorGroup_801C0DCC* self) {
 }
 
 void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {
-    s32 i;
-
     if (self->mFlags & 0x100) {
         if (fn_801186B0(fn_8011921C(), 0xF)) {
             s32 id = self->unk_0x50;
@@ -110,12 +108,7 @@ void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {
                 }
             }
             fn_801F7AB8(fn_801F856C(), 'HBMB', -1);
-            for (i = 0; i < self->mCount; i++) {
-                UnkActor_801C0DCC* actor = getActor(self->mIds[i]);
-                if (actor != NULL) {
-                    actor->unk_0x568 = 1;
-                }
-            }
+            activateActors(self);
             self->mFlags &= ~0x40;
             self->mFlags |= 0x400;
             self->mFlags &= ~0x100;

@@ -47,6 +47,54 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
+s32 fn_800FE090(UnkStruct_800FD498* self, const Vec3f* pos, Vec3f* target) {
+    s32 result = 0;
+    const UnkEntry_800FD498* entry;
+    f32 dx = self->mEntries[self->unk_0x03]->mPos.x - pos->x;
+    f32 dy = self->mEntries[self->unk_0x03]->mPos.y - pos->y;
+
+    if (sqrtf(dx * dx + dy * dy) < lbl_8053C0D4) {
+        u32 endType;
+        u8 index = self->unk_0x03;
+
+        endType = self->mEntries[index]->mFlags & 3;
+        result = 2;
+        if (index == 0) {
+            result = 1;
+            if ((self->mEntries[self->unk_0x02 - 1]->mFlags & 3) == 2 && self->unk_0x01 == 1) {
+                self->unk_0x01 = 0;
+            }
+        } else if (index == self->unk_0x02 - 1) {
+            result = 3;
+            if (endType != 1) {
+                if (endType != 2) {
+                    goto end;
+                }
+                self->unk_0x01 ^= 1;
+            }
+        }
+
+        if (self->unk_0x01 == 0) {
+            self->unk_0x03++;
+        } else {
+            self->unk_0x03--;
+        }
+        if (self->unk_0x03 == self->unk_0x02) {
+            self->unk_0x03 = 0;
+        }
+        if (self->unk_0x03 == 0xFF) {
+            self->unk_0x03 = self->unk_0x02 - 1;
+        }
+    }
+
+end:
+    entry = self->mEntries[self->unk_0x03];
+    target->x = entry->mPos.x;
+    target->y = entry->mPos.y;
+    target->z = entry->mPos.z;
+    return result;
+}
+
 u32 fn_800FE21C(UnkStruct_800FD498* self, u8 idx) {
     if (idx == 0xFF) {
         return self->mEntries[self->unk_0x03]->mFlags >> 24;

@@ -103,3 +103,95 @@ u8 fn_801F305C(UnkActor* self);
 u8 fn_802242F4(UnkActor* self);
 s32 fn_801A6160(UnkActor* self);
 }
+
+// Counts down to the end of a defeated actor; TRUE while it is running
+static inline BOOL updateDefeat(UnkActor* self) {
+    s32 timer = self->unk_0x0A8;
+
+    if (timer != 0) {
+        if (timer == 30) {
+            f32 scale = fn_801EE4F0(self);
+
+            if (scale < lbl_8053E5D0) {
+                scale = lbl_8053E5D0;
+            }
+            fn_8013CC50(self->mLayer, &self->mPos, 0x17C, 0, 1, 0, 0, 1, scale);
+        }
+        if (timer - 1 <= 0) {
+            self->unkVirtual_0x24();
+        }
+        self->unk_0x0A8 = timer - 1;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+s32 fn_801A6160(UnkActor* self) {
+    Rect rect(self->unk_0x070);
+    Vec2f center(self->mPos.x, self->mPos.y - self->mPos.z);
+    s32 timer = self->unk_0x0A8;
+    s32 result = 0;
+    s32 hit;
+
+    if (timer != 0) {
+        if (timer == 30) {
+            f32 scale = fn_801EE4F0(self);
+
+            if (scale < lbl_8053E5D0) {
+                scale = lbl_8053E5D0;
+            }
+            fn_8013CC50(self->mLayer, &self->mPos, 0x17C, 0, 1, 0, 0, 1, scale);
+        }
+        if (timer - 1 <= 0) {
+            self->unkVirtual_0x24();
+        }
+        self->unk_0x0A8 = timer - 1;
+        return 1;
+    }
+    if (self->mHealth > 0 && fn_802242F4(self)) {
+        return 1;
+    }
+    if (self->unk_0x0B0 == 0 || self->mHealth <= 0) {
+        return 0;
+    }
+
+    lbl_8053A100 = -1;
+    rect.move(center);
+    if ((hit = fn_801A5400(self, &rect, &center)) != 0) {
+        result = 3;
+    } else if ((hit = fn_801A4D74(self, &rect, &center)) != 0) {
+        result = 3;
+    } else if ((hit = fn_801A4754(self, &rect, &center)) != 0) {
+        result = 1;
+    } else if ((hit = fn_801A41D8(self, &rect, &center)) == 0x32) {
+        result = 1;
+    }
+    if (hit == 0xFF) {
+        return 0;
+    }
+    if (result <= 1 && fn_801A4FB4(self)) {
+        result = 2;
+    }
+
+    if (self->unk_0x0A4 != 0) {
+        if (self->mPos.z > lbl_8053E5D4) {
+            self->mVelocity = Vec3f(self->mVelocity.x, self->mVelocity.y, lbl_8053E5D4);
+            self->mPos = Vec3f(self->mPos.x, self->mPos.y, self->mPos.z - lbl_8053E5D0);
+        } else {
+            self->mPos = Vec3f(self->mPos.x, self->mPos.y, lbl_8053E5D4);
+        }
+        self->unk_0x0A4--;
+        result = 1;
+        if (fn_801F305C(self)) {
+            if (self->unk_0x0BC == 3) {
+                self->mVelocity = Vec3f(lbl_8053E5D4, lbl_8053E5D4, lbl_8053E5D4);
+            }
+            result = 2;
+            fn_801F2618(self, 0, 0);
+        }
+    }
+    if (result > 1) {
+        self->unk_0x0A4 = 0;
+    }
+    return result;
+}

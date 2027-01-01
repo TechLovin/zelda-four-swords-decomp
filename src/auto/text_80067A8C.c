@@ -2651,6 +2651,125 @@ void fn_8006C628(decimal* dec, int new_length) {
     dec->sig.length = new_length;
 }
 
+char* double2hex(f64 num, char* buff, print_format format) {
+    decform form;
+    f64 ld;
+    print_format exp_format;
+    decimal dec;
+    char* p;
+    u8* q;
+    int i;
+    s16 exp;
+    u8 working_byte;
+    char hex_digit;
+
+    p = buff;
+    ld = num;
+
+    if (format.precision > CONVERSION_BUFF_SIZE - 3) {
+        return NULL;
+    }
+
+    form.style = 0;
+    form.digits = 32;
+    fn_80068304(&form, num, &dec);
+
+    if (*dec.sig.text == 'I') {
+        if (*(s16*)&ld & 0x8000) {
+            p -= 5;
+            if (format.conversion_char == 'A') {
+                fn_8006D9C0(p, "-INF");
+            } else {
+                fn_8006D9C0(p, "-inf");
+            }
+        } else {
+            p -= 4;
+            if (format.conversion_char == 'A') {
+                fn_8006D9C0(p, "INF");
+            } else {
+                fn_8006D9C0(p, "inf");
+            }
+        }
+        return p;
+    } else if (*dec.sig.text == 'N') {
+        if (*(u8*)&num & 0x80) {
+            p -= 5;
+            if (format.conversion_char == 'A') {
+                fn_8006D9C0(p, "-NAN");
+            } else {
+                fn_8006D9C0(p, "-nan");
+            }
+        } else {
+            p -= 4;
+            if (format.conversion_char == 'A') {
+                fn_8006D9C0(p, "NAN");
+            } else {
+                fn_8006D9C0(p, "nan");
+            }
+        }
+        return p;
+    }
+
+    exp_format.justification_options = right_justification;
+    exp_format.sign_options = sign_always;
+    exp_format.precision_specified = 0;
+    exp_format.alternate_form = 0;
+    exp_format.argument_options = 0;
+    exp_format.conversion_char = 'd';
+    exp_format.field_width = 0;
+    exp_format.precision = 1;
+
+    exp = (*(s16*)&ld >> 4) & 0x7FF;
+    p = long2str_8006CDA0(exp - 0x3FF, buff, exp_format);
+
+    if (format.conversion_char == 'a') {
+        *--p = 'p';
+    } else {
+        *--p = 'P';
+    }
+
+    q = (u8*)&num;
+    for (i = format.precision; i >= 1; i--) {
+        working_byte = q[i / 2 + 1];
+        if (i % 2) {
+            hex_digit = working_byte & 0xF;
+        } else {
+            hex_digit = (working_byte >> 4) & 0xF;
+        }
+
+        if (hex_digit < 10) {
+            hex_digit += '0';
+        } else if (format.conversion_char == 'a') {
+            hex_digit += 'a' - 10;
+        } else {
+            hex_digit += 'A' - 10;
+        }
+        *--p = hex_digit;
+    }
+
+    if (format.precision || format.alternate_form) {
+        *--p = '.';
+    }
+    *--p = '1';
+
+    if (format.conversion_char == 'a') {
+        *--p = 'x';
+    } else {
+        *--p = 'X';
+    }
+    *--p = '0';
+
+    if (*(s16*)&ld & 0x8000) {
+        *--p = '-';
+    } else if (format.sign_options == sign_always) {
+        *--p = '+';
+    } else if (format.sign_options == space_holder) {
+        *--p = ' ';
+    }
+
+    return p;
+}
+
 #pragma push
 #pragma use_lmw_stmw on
 char* longlong2str_8006CA8C(s64 num, char* buff, print_format format) {
@@ -4158,6 +4277,9 @@ extern s64 lbl_804B99D8[4]; /* XferTime */
 s64 __OSGetSystemTime(void);
 extern const char* __SIVersion;
 void SIInterruptHandler(s16 interrupt, OSContext* context);
+BOOL SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes,
+                void (*callback)(s32 chan, u32 sr, OSContext* context), s64 delay);
+void GetTypeCallback(s32 chan, u32 error, OSContext* context);
 
 typedef void (*SIPollingHandler)(s16 interrupt, OSContext* context);
 extern SIPollingHandler lbl_804B9A38[4]; /* RDSTHandler */

@@ -553,18 +553,30 @@ struct TVec2S16 {
     /* 0x02 */ s16 y;
 };
 
+/* JGeometry::TBox<T> */
+template <typename T>
+struct TBox {
+    TBox() {}
+    TBox(const TBox& other) : i(other.i), f(other.f) {}
+
+    /* 0x00 */ T i;
+    /* 0x08 */ T f;
+};
+
 /* JGeometry::TBox2<f32> */
-struct TBox2 {
+struct TBox2 : public TBox<TVec2> {
     TBox2() {}
     TBox2(f32 x0, f32 y0, f32 x1, f32 y1) {
         i.set(x0, y0);
         f.set(x1, y1);
     }
-    TBox2(const TVec2& pos, f32 x1, f32 y1) {
+    TBox2(const TVec2& pos, f32 x1, f32 y1) { set(pos, x1, y1); }
+    TBox2(const TBox2& other) : TBox<TVec2>(other) {}
+
+    void set(const TVec2& pos, f32 x1, f32 y1) {
         i.set(pos);
         f.set(x1, y1);
     }
-    TBox2(const TBox2& other) : i(other.i), f(other.f) {}
 
     void set(f32 x0, f32 y0, f32 x1, f32 y1) {
         i.set(x0, y0);
@@ -578,9 +590,6 @@ struct TBox2 {
 
     f32 getWidth() const { return f.x - i.x; }
     f32 getHeight() const { return f.y - i.y; }
-
-    /* 0x00 */ TVec2 i;
-    /* 0x08 */ TVec2 f;
 };
 
 typedef f32 Mtx[3][4];

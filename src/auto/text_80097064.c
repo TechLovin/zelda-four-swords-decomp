@@ -2403,6 +2403,43 @@ extern "C" J2DPane* fn_8009CFDC(J2DScreen* self, const J2DScrnBlockHeader& heade
     return self->createPane(header, stream, flags, parent, 0);
 }
 
+#pragma cplusplus on
+extern "C" void fn_8009D340(J2DScreen* self, f32 x, f32 y, const J2DGrafContext* grafContext) {
+    u32 left;
+    u32 top;
+    u32 width;
+    u32 height;
+
+    if (self->mScissor) {
+        fn_80060138(&left, &top, &width, &height);
+    }
+    if (grafContext != NULL) {
+        fn_8009556C(self, x, y, grafContext, self->mScissor, true);
+    } else {
+        J2DStackOrthoGraph orthoGraph(0.0f, 0.0f, 640.0f, 480.0f, -1.0f, 1.0f);
+        orthoGraph.setPort();
+        fn_8009556C(self, x, y, orthoGraph.getGraf(), self->mScissor, true);
+    }
+    if (self->mScissor) {
+        fn_800600C0(left, top, width, height);
+    }
+    fn_8005E8B8(0);
+    for (s32 i = 0; i < 16; i++) {
+        fn_8005E8DC(i);
+    }
+    fn_8005F11C(1);
+    fn_8005E9E0(0, 4);             /* GX_TEVSTAGE0, GX_PASSCLR */
+    fn_8005EF80(0, 0xFF, 0xFF, 4); /* GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0 */
+    fn_8005A464(13, 0);            /* GX_VA_TEX0, GX_NONE */
+    fn_8005C46C(GX_CULL_NONE);
+    fn_8005B93C(0);
+    fn_8005D404(4, 0, 0, 1, 0, 0, 2); /* GX_COLOR0A0, GX_SRC_REG, GX_SRC_VTX, GX_DF_NONE, GX_AF_NONE */
+    for (s32 i = 0; i < 4; i++) {
+        fn_8005EE30(i, 0, 1, 2, 3);
+    }
+}
+#pragma cplusplus reset
+
 extern "C" J2DPane* fn_8009D50C(J2DScreen* self, u64 tag) {
     if (tag == 0) {
         return 0;
@@ -3382,8 +3419,8 @@ extern "C" bool fn_800A3D2C(const J2DWindowEx* self, JUTColor* black, JUTColor* 
         J2DGXColorS10 color0 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(0);
         J2DGXColorS10 color1 = *self->mFrameMaterial[0]->getTevBlock()->getTevColor(1);
 
-        *black = JUTColor(color0.r, color0.g, color0.b, color0.a);
-        *white = JUTColor(color1.r, color1.g, color1.b, color1.a);
+        *black = JUTColor(((u8)color0.r << 24) | ((u8)color0.g << 16) | ((u8)color0.b << 8) | (u8)color0.a);
+        *white = JUTColor(((u8)color1.r << 24) | ((u8)color1.g << 16) | ((u8)color1.b << 8) | (u8)color1.a);
     }
     return true;
 }

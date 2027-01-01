@@ -66,15 +66,27 @@ void* fn_802D6A9C(void);
 void fn_802D9FF4(void* self, s32 arg1, s32 arg2);
 }
 
-static inline bool isInside(const Vec3f* pos, f32 left, f32 top, f32 right, f32 bottom) {
-    return pos->x >= left && pos->y >= top && pos->x < right && pos->y < bottom;
-}
+// JGeometry::TBox2<f32>
+struct TBox2 {
+    bool isInside(const Vec3f& pos) const { return pos.x >= x0 && pos.y >= y0 && pos.x < x1 && pos.y < y1; }
+
+    /* 0x0 */ f32 x0;
+    /* 0x4 */ f32 y0;
+    /* 0x8 */ f32 x1;
+    /* 0xC */ f32 y1;
+};
 
 static inline bool areAllPlayersInside(const UnkActor_8012ED40* self) {
-    f32 left = self->unk_0x60 + self->mPos.x;
-    f32 top = self->unk_0x64 + self->mPos.y;
-    f32 right = self->unk_0x68 + self->mPos.x;
-    f32 bottom = self->unk_0x6C + self->mPos.y;
+    TBox2 box;
+
+    box.x0 = self->unk_0x60;
+    box.y0 = self->unk_0x64;
+    box.x1 = self->unk_0x68;
+    box.y1 = self->unk_0x6C;
+    box.x0 += self->mPos.x;
+    box.y0 += self->mPos.y;
+    box.x1 += self->mPos.x;
+    box.y1 += self->mPos.y;
 
     for (s32 i = 0; i < 4; i++) {
         if (lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) {
@@ -90,7 +102,7 @@ static inline bool areAllPlayersInside(const UnkActor_8012ED40* self) {
             if (fn_80230188(i)) {
                 return false;
             }
-            if (!isInside(fn_8023E724(i), left, top, right, bottom)) {
+            if (!box.isInside(*fn_8023E724(i))) {
                 return false;
             }
         }
@@ -114,4 +126,25 @@ static inline void setState(UnkActor_8012ED40* self, s32 state) {
     }
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8012EA60(UnkActor_8012ED40* self) {
+    fn_801F5930(self);
+    switch (self->mState) {
+    case 2:
+        break;
+    case 0:
+        if ((!self->unk_vt3C() || self->unk_vt34()) && areAllPlayersInside(self)) {
+            setState(self, 2);
+        }
+        break;
+    case 1:
+        self->mTimer++;
+        if (self->mTimer == 120) {
+            setState(self, 2);
+        }
+        break;
+    }
+}
 #pragma cplusplus reset

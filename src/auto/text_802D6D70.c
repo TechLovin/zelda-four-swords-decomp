@@ -270,10 +270,43 @@ static inline u8 Vec2f_equals(const Vec2f* a, const Vec2f* b) {
     return Vec2f_isNear(a, b, lbl_80541120 * lbl_80539D44[0]);
 }
 
+static inline Vec2f* getEntryKey(s32 index) {
+    return &lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[index];
+}
+
 static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
     v->x = x;
     v->y = y;
 }
+
+#pragma exceptions on
+u8 fn_802D6D70(void* scene, const Vec2f* pos, const Vec2f* key, u32 params, u32 id) {
+    u8 result = FALSE;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        UnkStruct_8053AAF8_04* obj = lbl_8053AAF8->unk_0x04;
+
+        if (Vec2f_equals(&obj->unk_0x0C->unk_0x13148[i], key) &&
+            id == lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13188[i]) {
+            result = TRUE;
+            break;
+        }
+    }
+    if (!result) {
+        for (i = 0; i < 8; i++) {
+            if (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13128[i] == -1) {
+                Vec2f_set(&lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x130E8[i], pos->x, pos->y);
+                Vec2f_set(&lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[i], key->x, key->y);
+                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13128[i] = params;
+                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13188[i] = id;
+                break;
+            }
+        }
+    }
+    return result;
+}
+#pragma exceptions reset
 
 BOOL fn_802D72BC(void* self, s32 index) {
     if ((1 << (index % 32)) & lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x12FE8[index / 32]) {

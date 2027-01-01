@@ -3875,24 +3875,6 @@ public:
     /* 0x34 */ virtual ~J2DIndBlockNullObj();
 }; // size 0x4
 
-/* J2DIndBlockFull::J2DIndBlockFull() */
-static inline J2DIndBlockFull* J2DIndBlockFull_construct(J2DIndBlockFull* self) {
-    self->vtable = lbl_80499BA8;
-    self->vtable = lbl_80499B70;
-    fn_80066FFC(self->mIndTexOrder, (void*)fn_800AF5DC, 0, sizeof(J2DIndTexOrder), 4);
-    fn_80066FFC(self->mIndTexMtx, (void*)fn_800AF59C, (void*)fn_800AE07C, sizeof(J2DIndTexMtx), 3);
-    fn_80066FFC(self->mIndTexCoordScale, (void*)fn_800AF584, (void*)fn_800AE0B8, sizeof(J2DIndTexCoordScale), 4);
-    ((J2DIndBlock*)self)->unk_0x08();
-    return self;
-}
-
-/* J2DIndBlockNull::J2DIndBlockNull() */
-static inline J2DIndBlock* J2DIndBlockNull_construct(J2DIndBlock* self) {
-    *(void**)self = lbl_80499BA8;
-    *(void**)self = lbl_8049A058;
-    return self;
-}
-
 /* J2DMaterial::createIndBlock(int, bool) */
 extern "C" J2DIndBlock* fn_800AF3AC(s32 type, bool noAlign) {
     if (noAlign) {

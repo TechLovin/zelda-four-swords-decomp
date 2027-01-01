@@ -1,3 +1,86 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma cplusplus on
+#pragma exceptions on
+
+struct GXColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+}; // size 0x4
+
+/* JUtility::TColor */
+struct JUTColor : public GXColor {
+    JUTColor(const JUTColor& other) { set(other.toUInt32()); }
+
+    u32 toUInt32() const { return *(u32*)&r; }
+    void set(u32 color) { *(u32*)&r = color; }
+}; // size 0x4
+
+/* names from JSystem, inferred */
+class J2DTextBox {
+public:
+    struct TFontSize {
+        /* 0x0 */ f32 mSizeX;
+        /* 0x4 */ f32 mSizeY;
+    };
+
+    void setFontSize(f32 sizeX, f32 sizeY) {
+        mFontSizeX = sizeX > 0.0f ? sizeX : 0.0f;
+        mFontSizeY = sizeY > 0.0f ? sizeY : 0.0f;
+    }
+    void setFontSize(TFontSize size) { setFontSize(size.mSizeX, size.mSizeY); }
+
+    void setFontColor(JUTColor charColor, JUTColor gradColor) {
+        mCharColor = charColor;
+        mGradColor = gradColor;
+    }
+    void setFontColor(JUTColor color) { setFontColor(color, color); }
+
+    /* 0x000 */ u8 unk_0x000[0x104];
+    /* 0x104 */ GXColor mCharColor;
+    /* 0x108 */ GXColor mGradColor;
+    /* 0x10C */ u8 unk_0x10C[0x11C - 0x10C];
+    /* 0x11C */ f32 mFontSizeX;
+    /* 0x120 */ f32 mFontSizeY;
+};
+
+struct GXRenderModeObj {
+    /* 0x0 */ u32 viTVmode;
+    /* 0x4 */ u16 fbWidth;
+};
+
+struct JUTVideo {
+    int getFbWidth() const { return mRenderObj->fbWidth; }
+
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ const GXRenderModeObj* mRenderObj;
+};
+
+/* full layout in text_8038DA00.c */
+struct UnkStruct_8053AD78 {
+    /* 0x000 */ const void* vtable;
+    /* 0x004 */ J2DTextBox* mTextBox;
+    /* 0x008 */ u8 unk_0x008[0x3C - 0x8];
+    /* 0x03C */ u32 mMessageId;
+    /* 0x040 */ u8 unk_0x040[0x6C - 0x40];
+    /* 0x06C */ f32 mTextWidth;
+    /* 0x070 */ f32 mPosX;
+    /* 0x074 */ f32 mPosY;
+    /* 0x078 */ f32 mScrollSpeed;
+    /* 0x07C */ s32 mScrollTime;
+    /* 0x080 */ char mText[100];
+    /* 0x0E4 */ u8 unk_0xE4;
+    /* 0x0E5 */ u8 unk_0xE5;
+};
+
+extern "C" {
+extern UnkStruct_8053AD78* lbl_8053AD78;
+extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
+
+char* fn_8009F0D0(J2DTextBox* self); /* J2DTextBox::getStringPtr */
+f32 fn_803832BC(char* text, u32 messageId, s32 number, char* text2, char* text3);
+}

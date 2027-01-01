@@ -639,11 +639,6 @@ typedef struct J2DPictureEx {
     J2DGXColor& cornerColor(u32 corner) { return mCornerColor[corner]; }
     u16& vtxColorIndex(u32 corner) { return mVtxColorIndex[corner]; }
 
-    void setTexCoord(u32 corner, const TVec2S16& texCoord) { mTexCoord[corner] = texCoord; }
-    void setCornerColor(u32 corner, J2DGXColor color) { mCornerColor[corner] = color; }
-    void setVtxColorIndex(u32 corner, u16 index) { mVtxColorIndex[corner] = index; }
-    void setCornerInfo(const struct J2DPictureExInfo& info);
-
     /* 0x004 */ u8 unk_0x004[0x8 - 0x4];
     /* 0x008 */ u32 mKind;
     /* 0x00C */ u8 unk_0x00C[0x20 - 0xC];

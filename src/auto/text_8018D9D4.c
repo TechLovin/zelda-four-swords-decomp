@@ -145,7 +145,7 @@ static inline s32 findFires(s32 layer, UnkFireActor** fires) {
 
 static inline s32 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
-    return radians * lbl_8053E1B0;
+    return radians * (32768.0f / 3.1415927f);
 }
 
 static inline f32 sins(u16 angle) {
@@ -303,27 +303,30 @@ extern "C" void fn_8018DC70(UnkStruct_8018D9D4* self, s32 mode) {
                         if (mode == 0 || mode == 1) {
                             UnkFireActor* fires[1024];
                             s32 count = findFires(self->mLayer, fires);
-                            UnkFireActor** it = fires;
 
-                            for (s32 j = 0; j < count; it++, j++) {
-                                UnkFireActor* fire = *it;
+                            for (s32 j = 0; j < count; j++) {
+                                UnkFireActor* fire = fires[j];
 
                                 if (fire != NULL && ((fire->mParams >> 6) & 3) == 0 &&
-                                    fabsf(fire->mPos.x - self->mPos.x) < lbl_8053E0EC &&
-                                    self->mPos.y - lbl_8053E0CC < fire->mPos.y &&
-                                    fabsf(fire->mPos.y - self->mPos.y) < lbl_8053E100) {
-                                    fire->unk_vt24();
+                                    fabsf(fire->mPos.x - self->mPos.x) < lbl_8053E0EC) {
+                                    f32 fireY;
+                                    f32 selfY = self->mPos.y;
+
+                                    fireY = fire->mPos.y;
+                                    if (selfY - lbl_8053E0CC < fireY && fabsf(fireY - selfY) < lbl_8053E100) {
+                                        fire->unk_vt24();
+                                    }
                                 }
                             }
                         }
                         if (mode != 1) {
-                            velocity.x -= lbl_8053E1BC * fabsf(fn_8023E724(i)->x - x);
-                            if (velocity.x < lbl_8053E110) {
-                                velocity.x = lbl_8053E110;
+                            velocity.x -= fabsf(fn_8023E724(i)->x - x) * 0.03f;
+                            if (velocity.x < 0.2f) {
+                                velocity.x = 0.2f;
                             }
-                            velocity.y -= lbl_8053E1C0 * fabsf(fn_8023E724(i)->y - y);
-                            if (velocity.y < lbl_8053E110) {
-                                velocity.y = lbl_8053E110;
+                            velocity.y -= fabsf(fn_8023E724(i)->y - y) * 0.005f;
+                            if (velocity.y < 0.2f) {
+                                velocity.y = 0.2f;
                             }
                         }
                         velocity.x *= sins(angle);

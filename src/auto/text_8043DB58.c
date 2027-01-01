@@ -31,7 +31,7 @@ struct J2DPane {
     /* 0x30 */ virtual void unkVirtual_0x30();
     /* 0x34 */ virtual void unkVirtual_0x34();
     /* 0x38 */ virtual void unkVirtual_0x38();
-    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x3C */ virtual J2DPane* search(u64 tag);
     /* 0x40 */ virtual void unkVirtual_0x40();
     /* 0x44 */ virtual void unkVirtual_0x44();
     /* 0x48 */ virtual void unkVirtual_0x48();

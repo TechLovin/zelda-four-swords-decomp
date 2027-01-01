@@ -57,13 +57,8 @@ BOOL fn_803477DC(UnkActor_803477DC* self, s32 layer, const Vec3f* pos) {
 
     if (type == 3) {
         if (self->mPos.z <= lbl_80542438) {
-            f32 tileX;
-            f32 tileY;
-
-            tileX = (s32)self->mPos.x & 0xFFF0;
-            self->mHoleX = lbl_8054245C + tileX;
-            tileY = (s32)self->mPos.y & 0xFFF0;
-            self->mHoleY = lbl_8054245C + tileY;
+            self->mHoleX = lbl_8054245C + ((u16)self->mPos.x & ~0xF);
+            self->mHoleY = lbl_8054245C + ((u16)self->mPos.y & ~0xF);
             self->unk_0x24C = 0x400;
             self->mState = 3;
             self->mVelocity.x = lbl_80542438;

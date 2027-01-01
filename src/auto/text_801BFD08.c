@@ -63,11 +63,69 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->y = y;
 }
 
+static inline void addClampMax(f32* value, f32 step, f32 max) {
+    *value += step;
+    if (*value > max) {
+        *value = max;
+    }
+}
+
+static inline void subClampMin(f32* value, f32 step, f32 min) {
+    *value -= step;
+    if (*value < min) {
+        *value = min;
+    }
+}
+
 /* moves value towards target so that it gets there in the given number of frames */
 static inline void approach(f32* value, f32 target, f32 frames) {
     if (frames < lbl_80539D44[0]) {
         *value = target;
     } else {
         *value += lbl_8053ED30 / frames * (target - *value);
+    }
+}
+
+void fn_801BFD08(UnkActor_801BFD08* self) {
+    Vec2f velocity;
+    f32 frames;
+
+    self->mVelocity.x = lbl_8053ED34;
+    self->mVelocity.y = lbl_8053ED34;
+    self->mVelocity.z = lbl_8053ED34;
+    Vec2f_set(&velocity, lbl_8053ED34, lbl_8053ED34);
+    switch (self->mState) {
+    case 2:
+    case 5:
+        fn_801D01A0(self, &self->mTargetPos, &velocity, lbl_80539D40[0]);
+        self->mVelocity.x = velocity.x;
+        self->mVelocity.y = velocity.y;
+        if (self->mState == 5) {
+            frames = 20 - self->unk_0x24C;
+            approach(&self->unk_0x2C8.x, lbl_8053ED34, frames);
+            approach(&self->unk_0x2C8.y, lbl_8053ED34, frames);
+            self->mVelocity.x += self->unk_0x2C8.x;
+            self->mVelocity.y += self->unk_0x2C8.y;
+        }
+        break;
+    case 4:
+        Vec2f_set(&velocity, getSin(self->mAngle), getCos(self->mAngle));
+        self->mVelocity.x = self->mSpeed * velocity.x;
+        self->mVelocity.y = self->mSpeed * velocity.y;
+        break;
+    }
+    switch (self->mState) {
+    case 1:
+        self->unk_0x14 += lbl_8053ED40;
+        if (self->unk_0x14 > lbl_8053ED44) {
+            self->unk_0x14 = lbl_8053ED44;
+        }
+        break;
+    case 6:
+        self->unk_0x14 -= lbl_8053ED48;
+        if (self->unk_0x14 < lbl_8053ED30) {
+            self->unk_0x14 = lbl_8053ED30;
+        }
+        break;
     }
 }

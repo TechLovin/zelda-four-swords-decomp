@@ -178,7 +178,7 @@ public:
     /* 0x2D0 */ s32 unk_0x2D0;
     /* 0x2D4 */ u8 unk_0x2D4;
     /* 0x2D5 */ u8 unk_0x2D5;
-    /* 0x2D6 */ u8 unk_0x2D6;
+    /* 0x2D6 */ bool unk_0x2D6;
     /* 0x2D7 */ u8 unk_0x2D7;
     /* 0x2D8 */ UnkActor_8039FB28* unk_0x2D8;
 };
@@ -203,14 +203,12 @@ extern "C" void fn_8039FB6C(UnkStruct_8039FB28* self, const void* entry, const c
     self->unk_0x2D6 = 1;
 
     self->mMeasure.unk_0x38 = self->unk_0x2BC;
-    self->mMeasure.setParams(self->unk_0x2D8->unk_0x178, self->unk_0x2D8->unk_0x17C, self->unk_0x2D8->unk_0x190,
-                             self->unk_0x2D8->unk_0x192);
+    self->mMeasure.setParams(self->unk_0x2D8->unk_0x190, self->unk_0x2D8->unk_0x192, self->unk_0x2D8->unk_0x178,
+                             self->unk_0x2D8->unk_0x17C);
 
     frames = lbl_8053AD78->unk_0x44;
     seconds = frames / 60 % 60;
-    if (seconds == 0) {
-        seconds = 1;
-    }
+    seconds = seconds == 0 ? 1 : seconds;
     self->mMeasure.setTime(frames / 3600, seconds);
     TProcessor_setBegin(&self->mMeasure, self->getResourceCache(), entry, text);
     fn_8007891C(&self->mMeasure, 0);

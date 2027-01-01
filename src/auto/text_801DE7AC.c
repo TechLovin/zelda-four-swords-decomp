@@ -55,22 +55,15 @@ static inline UnkActor_801DE7AC* getActor(s32 id) {
 
 static inline UnkActor_801DE7AC* getTarget(const UnkActor_801DE7AC* self) {
     UnkActor_801DE7AC* target = NULL;
-    s32 id = self->mTargetIds[0];
 
-    if (id >= 0) {
-        target = fn_801F666C(fn_801F856C(), id);
+    if (self->mTargetIds[0] >= 0) {
+        target = getActor(self->mTargetIds[0]);
     }
-    if (target == NULL) {
-        id = self->mTargetIds[1];
-        if (id >= 0) {
-            target = fn_801F666C(fn_801F856C(), id);
-        }
+    if (target == NULL && self->mTargetIds[1] >= 0) {
+        target = getActor(self->mTargetIds[1]);
     }
-    if (target == NULL) {
-        id = self->mTargetIds[2];
-        if (id >= 0) {
-            target = fn_801F666C(fn_801F856C(), id);
-        }
+    if (target == NULL && self->mTargetIds[2] >= 0) {
+        target = getActor(self->mTargetIds[2]);
     }
     return target;
 }

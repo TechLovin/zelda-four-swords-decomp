@@ -185,11 +185,12 @@ typedef struct J2DIndTevStage {
     J2DIndTevStage() { setIndTevStageInfo(lbl_80463264); }
     J2DIndTevStage(const J2DIndTevStageInfo& info) { setIndTevStageInfo(info); }
 
-    void setIndTevStageInfo(J2DIndTevStageInfo info) {
-        mFlags = (info.mAlphaSel << 22) | (info.mLod << 21) | (info.mPrev << 20) | (info.mMtxSel << 16) |
-                 (info.mWrapT << 11) | (info.mWrapS << 8) | (info.mBiasSel << 4) | (info.mIndFormat << 2) |
-                 (info.mIndStage << 0);
+    static u32 calcIndTevStage(J2DIndTevStageInfo info) {
+        return (info.mAlphaSel << 22) | (info.mLod << 21) | (info.mPrev << 20) | (info.mMtxSel << 16) |
+               (info.mWrapT << 11) | (info.mWrapS << 8) | (info.mBiasSel << 4) | (info.mIndFormat << 2) |
+               (info.mIndStage << 0);
     }
+    void setIndTevStageInfo(const J2DIndTevStageInfo& info) { mFlags = calcIndTevStage(info); }
 
     u8 getIndStage() const { return mFlags & 3; }
     u8 getIndFormat() const { return (mFlags >> 2) & 3; }
@@ -2982,6 +2983,49 @@ extern "C" J2DTevBlock4* fn_800A9574(J2DTevBlock4* self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_800A9644(J2DTevBlock4* self) {
+    for (int i = 0; i < 4; i++) {
+        self->mTexNo[i] = 0xFFFF;
+    }
+    self->mFontNo = 0xFFFF;
+    for (int i = 0; i < 4; i++) {
+        J2DTevOrder_setTevOrderInfo(&self->mTevOrder[i], &lbl_8053BAF8);
+    }
+    for (int i = 0; i < 4; i++) {
+        self->mTevColor[i].r = lbl_8053BB00.r;
+        self->mTevColor[i].g = lbl_8053BB00.g;
+        self->mTevColor[i].b = lbl_8053BB00.b;
+        self->mTevColor[i].a = lbl_8053BB00.a;
+    }
+    self->mTevStageNum = 1;
+    for (int i = 0; i < 4; i++) {
+        self->mTevStage[i].setStageNo(i);
+    }
+    for (int i = 0; i < 4; i++) {
+        *(JUTColor*)&self->mTevKColor[i] = JUTColor(lbl_8053BB0C);
+    }
+    for (int i = 0; i < 4; i++) {
+        self->mTevKColorSel[i] = 0xFF;
+    }
+    for (int i = 0; i < 4; i++) {
+        self->mTevKAlphaSel[i] = 0xFF;
+    }
+    for (int i = 0; i < 4; i++) {
+        J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[i], &lbl_8053BB14);
+    }
+    for (int i = 0; i < 4; i++) {
+        self->mIndTevStage[i].setIndTevStageInfo(lbl_80463264);
+    }
+    for (int i = 0; i < 4; i++) {
+        self->mPalette[i] = 0;
+    }
+    self->mFont = 0;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 extern "C" bool fn_800A9A00(J2DTevBlock4* self, u8 num) {
     for (u8 i = 0; i < num; i++) {

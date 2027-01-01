@@ -60,15 +60,6 @@ struct UnkActorManager {
 };
 
 extern "C" {
-extern const f32 lbl_80542D58; /* 1.0f */
-extern const f32 lbl_80542D60; /* 0.0f */
-extern const f32 lbl_80542DA8; /* -0.35f */
-extern const f32 lbl_80542DAC; /* 192.0f */
-extern const f32 lbl_80542DB0; /* 384.0f */
-extern const f32 lbl_80542DB4; /* 256.0f */
-extern const f32 lbl_80542DB8; /* 512.0f */
-extern const f32 lbl_80542DBC; /* 1.0f / 512.0f */
-
 JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 UnkActorManager* fn_801F856C(void);
 s32 fn_80230498(s32 index, const Vec3f* pos, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);

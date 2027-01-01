@@ -5381,7 +5381,7 @@ static inline void TProcessor_construct(TProcessor* self, void* reference) {
     *(u8**)self = lbl_80498AB8;
     self->setReference((const TReference*)reference);
     self->mCurrent = 0;
-    self->mStackSize = 0;
+    self->clearStack();
     self->mOnEnd = fn_80077E68;
 }
 

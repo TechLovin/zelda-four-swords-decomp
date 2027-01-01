@@ -93,3 +93,73 @@ static inline void UnkActor_setHitBox(UnkActor* self, f32 min, f32 max) {
     UnkBox_set(&self->mHitBox, min, min, max, max);
     UnkBox_copy(&self->unk_0x070, &self->mHitBox);
 }
+
+void fn_801BA8F8(UnkActor* self) {
+    switch (self->mState) {
+        case 0:
+            if (self->mActorId == 'LTZR') {
+                UnkActor_setHitBox(self, lbl_8053EBB4, lbl_8053EBB8);
+            }
+            self->vtable->unk_0xA8(self);
+            if (self->mTimer >= self->unk_0x250 && fn_801D05F8(self, &self->mPos, lbl_8053EBBC) >= 0) {
+                fn_801BACE8(self, 1);
+            }
+            break;
+        case 1:
+            fn_801F0E34(self, 0x4006F, 0);
+            if (self->mActorId == 'LTZR') {
+                UnkActor_setHitBox(self, lbl_8053EBB4, lbl_8053EBB8);
+            }
+            self->vtable->unk_0xA8(self);
+            if (lbl_8053EBC0 != self->mScale.x) {
+                fn_801CD950(&self->mScale.x, lbl_8053EBC0, lbl_8053EBC4);
+                self->mScale.y = self->mScale.x;
+                self->mScale.z = self->mScale.x;
+            } else if (self->mTimer >= self->unk_0x250 && fn_801D217C(&self->mAnim)) {
+                fn_801BACE8(self, 2);
+                self->vtable->unk_0xB0(self);
+            }
+            break;
+        case 2:
+            if (self->mTimer > 1 && fn_801D21F0(&self->mAnim)) {
+                fn_801BACE8(self, 3);
+            }
+            break;
+        case 3:
+            if (self->mTimer >= self->unk_0x250 && fn_801D217C(&self->mAnim)) {
+                fn_801BACE8(self, 4);
+            }
+            break;
+        case 4:
+            if (self->mTimer > 1) {
+                if (self->mActorId == 'ZORA' && fn_800C3638(&self->mAnim.mFrameCtrl, self->mAnim.mFrameMax - 2) &&
+                    fn_801CECF4(self, 'ZOSH', lbl_8053EBC0, lbl_8053EBBC)) {
+                    fn_801F0E34(self, 0x50030, 0);
+                }
+                if (fn_801D21F0(&self->mAnim)) {
+                    fn_801BACE8(self, 5);
+                }
+            }
+            break;
+        case 5:
+            if (self->mActorId == 'LTZR') {
+                UnkActor_setHitBox(self, lbl_8053EBB4, lbl_8053EBB8);
+            }
+            if (self->mTimer > 1 && fn_801D21F0(&self->mAnim)) {
+                fn_801BACE8(self, 0);
+            }
+            break;
+    }
+
+    switch (self->mState) {
+        case 0:
+        case 1:
+        case 2:
+        case 5:
+            UnkActor_setHitBox(self, lbl_8053EBB0, lbl_8053EBC8);
+            break;
+        default:
+            UnkActor_setHitBox(self, lbl_8053EBCC, lbl_8053EBD0);
+            break;
+    }
+}

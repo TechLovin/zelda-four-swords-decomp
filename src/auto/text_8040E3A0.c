@@ -111,7 +111,8 @@ static inline f32 getLength(f32 x, f32 y) {
 }
 
 static inline s16 atan2s(f32 y, f32 x) {
-    return fn_80093340(lbl_80534C00, y, x) * (32768.0f / 3.1415927f);
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+    return radians * lbl_80543968;
 }
 #pragma cplusplus reset
 

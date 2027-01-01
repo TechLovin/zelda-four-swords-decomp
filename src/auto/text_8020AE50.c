@@ -79,7 +79,7 @@ extern const f32 lbl_8053F974;
 extern const f32 lbl_8053F978;
 extern const f32 lbl_8053F98C;
 extern const f32 lbl_8053F9A8;
-extern const f32 lbl_8053F9AC;
+extern f32 lbl_8053F9AC; // 1.5f
 extern const f32 lbl_8053F9B0;
 
 s32 fn_801CD664(s32 max); // random integer in [0, max)

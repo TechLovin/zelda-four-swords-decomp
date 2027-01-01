@@ -1026,16 +1026,19 @@ extern "C" void fn_800BC86C(J3DMatPacket* self) {
 }
 #pragma cplusplus reset
 
-J3DShapePacket* fn_800BC900(J3DShapePacket* self) {
+#pragma cplusplus on
+extern "C" J3DShapePacket* fn_800BC900(J3DShapePacket* self) {
     J3DDrawPacket_ct(&self->base);
     self->base.vtbl = lbl_8049A3D8;
-    self->mpShape = NULL;
-    self->mpMtxBuffer = NULL;
-    self->mpBaseMtxPtr = NULL;
+    self->mpShape = 0;
+    self->mpMtxBuffer = 0;
+    self->mpBaseMtxPtr = 0;
     self->mDiffFlag = 0;
-    self->mpModel = NULL;
+    self->mpModel = 0;
     return self;
 }
+#pragma cplusplus reset
+
 J3DShapePacket* fn_800BC958(J3DShapePacket* self, s16 shouldDelete) {
     if (self != NULL) {
         self->base.vtbl = lbl_8049A3D8;
@@ -1161,7 +1164,7 @@ extern "C" void fn_800BD73C(const J3DShape* self) {
     fn_800BD36C(self);
     J3DShape_setArrayAndBindPipeline(self);
 
-    u32 mtxGroupNum = self->mMtxGroupNum;
+    u16 mtxGroupNum = self->mMtxGroupNum;
     void** shapeDraw = self->mShapeDraw;
     for (u16 i = 0; i < mtxGroupNum; i++) {
         if (shapeDraw[i] != NULL) {

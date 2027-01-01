@@ -90,7 +90,7 @@ extern "C" {
 extern const char lbl_80465A80[]; // sob file name
 extern s32 lbl_8049F1C0[];        // two animation frames per direction
 extern s32 lbl_8049F1E0[];
-extern const f32 lbl_8053CE28; /* 0.0f */
+extern f32 lbl_8053CE28;       /* 0.0f */
 extern const f32 lbl_8053CE2C; /* 1.0f */
 
 void fn_801EF574(const char* fileName, s32 index, const Vec3f* pos, const UnkDrawParams* baseParams);

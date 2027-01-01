@@ -4517,6 +4517,49 @@ extern "C" void fn_800C8DAC(J3DJoint* self) {
         fn_800C8DAC(self->mYounger);
     }
 }
+
+extern "C" J3DMaterialFactory* fn_800C8F54(J3DMaterialFactory* __restrict self, const J3DMaterialBlock* __restrict block) {
+    self->mMaterialNum = block->mMaterialNum;
+    self->mpMaterialInitData = fn_800CC070(block, (u32)block->mpMaterialInitData);
+    self->mpMaterialID = fn_800A64FC(block, (u32)block->mpMaterialID);
+    if (block->mIndInitDataOffset != 0 && block->mIndInitDataOffset - (u32)block->mpNameTable > 4) {
+        self->mpIndInitData = fn_800CC058(block, block->mIndInitDataOffset);
+    } else {
+        self->mpIndInitData = 0;
+    }
+    self->mpCullMode = fn_800B190C(block, block->mCullModeOffset);
+    self->mpMatColor = fn_800B18F4(block, block->mMatColorOffset);
+    self->mpColorChanNum = fn_800A64CC(block, block->mColorChanNumOffset);
+    self->mpColorChanInfo = fn_800CC040(block, block->mColorChanInfoOffset);
+    self->mpAmbColor = fn_800B18F4(block, block->mAmbColorOffset);
+    self->mpLightInfo = fn_800CC028(block, block->mLightInfoOffset);
+    self->mpTexGenNum = fn_800A64CC(block, block->mTexGenNumOffset);
+    self->mpTexCoordInfo = fn_800CC010(block, block->mTexCoordInfoOffset);
+    self->unk_0x2C = fn_800CBFF8(block, block->unk_0x3C);
+    self->mpTexMtxInfo = fn_800CBFE0(block, block->mTexMtxInfoOffset);
+    self->unk_0x34 = fn_800CBFE0(block, block->unk_0x44);
+    self->mpTexNo = fn_800A64FC(block, block->mTexNoOffset);
+    self->mpTevOrderInfo = fn_800CBFC8(block, block->mTevOrderInfoOffset);
+    self->mpTevColor = fn_800B187C(block, block->mTevColorOffset);
+    self->mpTevKColor = fn_800B18F4(block, block->mTevKColorOffset);
+    self->mpTevStageNum = fn_800A64CC(block, block->mTevStageNumOffset);
+    self->mpTevStageInfo = fn_800CBFB0(block, block->mTevStageInfoOffset);
+    self->unk_0x54 = fn_800CBF98(block, block->unk_0x60);
+    self->mpTevSwapModeTableInfo = fn_800CBF80(block, block->mTevSwapModeTableInfoOffset);
+    self->mpFogInfo = fn_800CBF68(block, block->mFogInfoOffset);
+    self->mpAlphaCompInfo = fn_800CBF50(block, block->mAlphaCompInfoOffset);
+    self->mpBlendInfo = fn_800CBF38(block, block->mBlendInfoOffset);
+    self->mpZModeInfo = fn_800CBF20(block, block->mZModeInfoOffset);
+    self->mpZCompLoc = fn_800A64CC(block, block->mZCompLocOffset);
+    self->mpDither = fn_800A64CC(block, block->mDitherOffset);
+    self->mpNBTScaleInfo = fn_800CBF08(block, block->mNBTScaleInfoOffset);
+    self->mpDisplayListInit = 0;
+    self->mpPatchingInfo = 0;
+    self->mpCurrentMtxInfo = 0;
+    self->mpMaterialMode = 0;
+    return self;
+}
+
 #pragma cplusplus reset
 
 extern "C" J3DMaterialFactory* fn_800C919C(J3DMaterialFactory* __restrict self, const J3DMaterialDLBlock* __restrict block) {
@@ -5612,7 +5655,7 @@ HandlerTable* fn_800CCC54(HandlerTable* self, s16 shouldDelete) {
 extern "C" void fn_800CCCB0(J3DModelLoader* self, const J3DVertexBlock* block) {
     J3DVertexData& vertexData = *J3DModelData_getVertexData(self->mpModelData);
 
-    vertexData.mVtxAttrFmtList = (GXVtxAttrFmtList*)fn_800CE1EC(block, block->mVtxAttrFmtListOffset);
+    vertexData.mVtxAttrFmtList = fn_800CE204(block, block->mVtxAttrFmtListOffset);
     vertexData.mVtxPosArray = fn_800CE1EC(block, block->mVtxPosArrayOffset);
     vertexData.mVtxNrmArray = fn_800CE1EC(block, block->mVtxNrmArrayOffset);
     vertexData.mVtxNBTArray = fn_800CE1EC(block, block->mVtxNBTArrayOffset);

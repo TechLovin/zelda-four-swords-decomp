@@ -136,8 +136,7 @@ static inline void UnkActor_spawnPickup(const UnkActor_8032B0A4* self, s32 playe
 
     params = (player << 24) + params;
     params += 0xA00000;
-    params = self->mKind + params;
-    fn_801F9484(manager, 'IMUP', self->mLayer, pos, params, -1, -1);
+    fn_801F9484(manager, 'IMUP', self->mLayer, pos, self->mKind + params, -1, -1);
 }
 
 static inline void UnkActor_setPickedUp(UnkActor_8032B0A4* self, s32 player) {
@@ -209,8 +208,7 @@ void fn_8032ABE0(UnkActor_8032B0A4* self) {
                             } else {
                                 fn_80230498(player, &playerPos, 0xED, 0xFF, -0x80, -0x80, 1);
                             }
-                            fn_801F9484(fn_801F856C(), 'IMUP', self->mLayer, &pos,
-                                        UnkActor_getSpawnParams(self, player), -1, -1);
+                            UnkActor_spawnPickup(self, player, &pos);
                             fn_801F3668(self);
                         }
                     } else {

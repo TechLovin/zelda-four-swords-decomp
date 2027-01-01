@@ -74,8 +74,8 @@ s32 fn_801F68E0(void* self);
 void* fn_801F856C(void);     /* actor manager */
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 
-static inline f32 JMASSin(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].sin;
+static inline f32 JMASSin(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
 /* adds step to value, up to max */

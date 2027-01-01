@@ -58,3 +58,59 @@ u8 fn_8023F264(s32 player);
 void* fn_802D6A9C(void);
 void fn_802D79E8(void* self, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
 void fn_8037AE30(void* self);
+
+static inline s32 UnkActor_getLayer(const UnkActor* self) {
+    return self->mLayer;
+}
+
+void fn_8019D958(UnkActor* self) {
+    UnkStruct_8053AB10_24* camera = lbl_8053AB10->unk_0x24;
+    Vec3f pos;
+    s32 i;
+
+    pos.x = -camera->unk_0x10;
+    pos.y = -camera->unk_0x20;
+    pos.z = lbl_8053E440;
+
+    switch (self->unk_0x230) {
+        case 1:
+            fn_80134FC4(lbl_8053AAF8, 1);
+            fn_8022ADE4();
+            fn_8013CC50(self->mLayer, &self->mPos, 0x8E, 1, 7, NULL, NULL, 1, lbl_8053E444);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x8F, 1, 7, NULL, NULL, 1, lbl_8053E444);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x90, 1, 7, NULL, NULL, 1, lbl_8053E444);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x421, 1, 7, NULL, NULL, 1, lbl_8053E444);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x422, 1, 7, NULL, NULL, 1, lbl_8053E444);
+            fn_8013CC50(self->mLayer, &self->mPos, 0x423, 1, 7, NULL, NULL, 1, lbl_8053E444);
+            fn_8013CC50(self->mLayer, &pos, 0x425, 1, 7, NULL, NULL, 1, lbl_8053E444);
+            fn_801F0E34(self, 0x30001, 0);
+            fn_80134DE4(lbl_8053AAF8, 3, 0);
+            for (i = 0; i < 4; i++) {
+                if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i)) {
+                    fn_8013CC50(self->mLayer, fn_8023E724(i), 0x424, 1, 4, NULL, NULL, 1, lbl_8053E444);
+                }
+            }
+            fn_8013CC50(self->mLayer, &pos, 0x550, 1, 7, NULL, NULL, 1, lbl_8053E444);
+            self->unk_0x230 = 2;
+            break;
+        case 2:
+            fn_801F0E34(self, 0x3005B, 0);
+            self->unk_0x24C++;
+            if (self->unk_0x24C == 190) {
+                fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_8053E448, lbl_8053E440);
+                fn_801F0E34(self, 0x3005C, 0);
+                fn_8019DC5C(self);
+            } else {
+                fn_801F0D20(self, 0x4F);
+                if (self->unk_0x24C >= 260) {
+                    self->unk_0x11C = 0;
+                    fn_80134FC4(lbl_8053AAF8, 0);
+                    fn_8022ADCC();
+                    fn_8037AE30(lbl_8053AD70);
+                    self->unk_0x248 = 0;
+                    lbl_8053ABB0 = 0;
+                }
+            }
+            break;
+    }
+}

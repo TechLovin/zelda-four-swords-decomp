@@ -588,34 +588,6 @@ typedef struct J3DBlendInfo {
     /* 0x3 */ u8 mOp;
 } J3DBlendInfo; // size 0x4
 
-typedef struct J3DZMode {
-    /* 0x0 */ u16 mZModeID;
-} J3DZMode; // size 0x2
-
-typedef struct J3DPEBlockNull {
-    /* 0x0 */ void* vtbl;
-} J3DPEBlockNull; // size 0x4, also J3DPEBlockOpa, J3DPEBlockTexEdge and J3DPEBlockXlu
-
-typedef struct J3DPEBlockFogOff {
-    /* 0x0 */ J3DPEBlockNull base;
-    /* 0x4 */ J3DAlphaComp mAlphaComp;
-    /* 0x8 */ J3DBlendInfo mBlend;
-    /* 0xC */ J3DZMode mZMode;
-    /* 0xE */ u8 mZCompLoc;
-    /* 0xF */ u8 mDither;
-} J3DPEBlockFogOff; // size 0x10
-
-typedef struct J3DPEBlockFull {
-    /* 0x00 */ J3DPEBlockNull base;
-    /* 0x04 */ J3DFog mFog;
-    /* 0x30 */ J3DAlphaComp mAlphaComp;
-    /* 0x34 */ J3DBlendInfo mBlend;
-    /* 0x38 */ J3DZMode mZMode;
-    /* 0x3A */ u8 mZCompLoc;
-    /* 0x3B */ u8 mDither;
-    /* 0x3C */ u32 mFogOffset;
-} J3DPEBlockFull; // size 0x40
-
 extern const J3DFog lbl_80463510;       /* j3dDefaultFogInfo */
 extern J3DBlendInfo lbl_8053BBD4;       /* j3dDefaultBlendInfo */
 extern const u16 lbl_8053BBE2;          /* j3dDefaultAlphaCmpID */

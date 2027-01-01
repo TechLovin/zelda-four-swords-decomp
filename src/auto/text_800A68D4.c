@@ -5240,6 +5240,14 @@ struct J2DPictureExInfo {
     /* 0x20 */ u32 mCornerColor[4];
 }; // size 0x30
 
+inline void J2DPictureEx::setCornerInfo(const J2DPictureExInfo& info) {
+    for (int i = 0; i < 4; i++) {
+        mVtxColorIndex[i] = info.mVtxColorIndex[i];
+        mTexCoord[i] = info.mTexCoord[i];
+        mCornerColor[i] = JUTColor(info.mCornerColor[i]);
+    }
+}
+
 extern "C" {
 void fn_80097064(J2DPictureEx* self); /* J2DPicture::J2DPicture() */
 void fn_80097128(void);               /* JGeometry::TVec2<s16>::TVec2 */

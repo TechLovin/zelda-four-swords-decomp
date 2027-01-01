@@ -60,6 +60,14 @@ public:
     BOOL isFlag(u32 flag) const { return (mFlags & flag) != 0; }
     void onFlag(u32 flag) { mFlags |= flag; }
 
+    u8 isMovable() const {
+        u8 result = TRUE;
+        if (isFlag(0x80)) {
+            result = FALSE;
+        }
+        return result;
+    }
+
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0x4];
     /* 0x00C */ Vec3f mPos;
@@ -87,56 +95,56 @@ s32 fn_801F3D94(UnkActor* self, u8 arg1);
 
 #pragma cplusplus on
 extern "C" void fn_801CDD58(UnkActor* self) {
-    if (!(self->mFlags & 0x400)) {
-        self->mFlags |= 0x400;
+    if (!self->isFlag(0x400)) {
+        self->onFlag(0x400);
         self->unkVirtual_0x54();
     }
 
-    bool isMovable = true;
+    u8 enabled = TRUE;
     self->mFlags &= ~0x1F;
-    self->unk_0x240 = false;
-    if (self->mFlags & 0x80) {
-        isMovable = false;
+    self->unk_0x240 = FALSE;
+    if (self->isFlag(0x80)) {
+        enabled = FALSE;
     }
     self->mPrevVelocity.x = self->mVelocity.x;
     self->mPrevVelocity.y = self->mVelocity.y;
     self->mPrevVelocity.z = self->mVelocity.z;
-    if (self->mFlags & 0x200) {
+    if (self->isFlag(0x200)) {
         self->mHealth = self->mFixedHealth;
     }
     self->unkVirtual_0x58();
 
     s32 prevTimer = self->unk_0x0D8;
-    if (fn_801F3D94(self, isMovable)) {
-        self->mFlags |= 1;
+    if (fn_801F3D94(self, enabled)) {
+        self->onFlag(1);
     } else if (self->unkVirtual_0x5C()) {
-        self->mFlags |= 2;
+        self->onFlag(2);
         self->unkVirtual_0x6C();
     } else if (self->unkVirtual_0x60()) {
-        self->mFlags |= 4;
+        self->onFlag(4);
         self->unkVirtual_0x70();
     }
 
-    if (!isMovable && self->unk_0x0D8 > 0 && self->unk_0x0F8 == 2 && self->mVelocity.z > lbl_8053EFC4) {
+    if (!enabled && self->unk_0x0D8 > 0 && self->unk_0x0F8 == 2 && self->mVelocity.z > lbl_8053EFC4) {
         self->mVelocity.z = lbl_8053EFC4;
     }
-    if (self->mFlags & 0x200) {
+    if (self->isFlag(0x200)) {
         self->mHealth = self->mFixedHealth;
     }
     if (prevTimer == 1 && self->unk_0x0D8 == 0) {
         self->unkVirtual_0x74();
     }
-    if (!(self->mFlags & 0x800) && self->mHealth <= 0) {
-        self->mFlags |= 0x800;
+    if (!self->isFlag(0x800) && self->mHealth <= 0) {
+        self->onFlag(0x800);
         self->unkVirtual_0x78();
     }
     self->unkVirtual_0x98();
 
-    bool result = self->unkVirtual_0x64();
-    if (!self->isBusy() && !(self->mFlags & 0x100)) {
+    enabled = self->unkVirtual_0x64();
+    if (!self->isFlag(7) && !self->isFlag(0x100)) {
         self->unk_0x240 = self->unkVirtual_0x68();
     }
-    self->unkVirtual_0x9C(result);
+    self->unkVirtual_0x9C(enabled);
     if (!fn_801CD2F8(self->mLayer)) {
         self->unkVirtual_0xA0();
     }

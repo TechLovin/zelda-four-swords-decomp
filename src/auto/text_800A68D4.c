@@ -1255,7 +1255,6 @@ typedef struct J2DScreen {
 s32 fn_8008E9F4(const JUTNameTab* self, const char* name); /* JUTNameTab::getIndex */
 const char* fn_8008EA8C(const JUTNameTab* self, u16 index); /* JUTNameTab::getName */
 
-#define J3DANMKEYTABLEBASE_DEFINED
 typedef struct J3DAnmKeyTableBase {
     /* 0x0 */ u16 mMaxFrame;
     /* 0x2 */ u16 mOffset;

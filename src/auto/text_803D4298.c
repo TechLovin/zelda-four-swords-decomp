@@ -63,3 +63,56 @@ extern void* lbl_8053AF80;
 u32 fn_80309C4C(void* self, u32 mask, s32 count);
 void fn_804310BC(UnkSelectWindow* self);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
+
+void fn_803D4298(UnkStruct_803D4298* self) {
+    if (fn_80309C4C(lbl_8053AD30, 1, -1)) {
+        if (self->mCursor != 0) {
+            self->mCursor--;
+            self->unk_0x2171 = self->mCursor;
+            self->unk_0x82 = 1;
+            fn_80458880(lbl_8053AF80, 0x26, -1);
+        }
+    } else if (fn_80309C4C(lbl_8053AD30, 2, -1)) {
+        if (self->mCursor < 1) {
+            self->mCursor++;
+            self->unk_0x2171 = self->mCursor;
+            self->unk_0x82 = 1;
+            fn_80458880(lbl_8053AF80, 0x26, -1);
+        }
+    } else if (fn_80309C4C(lbl_8053AD30, 0x100, -1)) {
+        self->unk_0x2175 = 0;
+        self->unk_0x2171 = self->mCursor;
+        if (self->mCursor == 0) {
+            self->mState = 5;
+            fn_80458880(lbl_8053AF80, 0xB, -1);
+        } else {
+            self->unk_0x01B4 = 1;
+            if (lbl_80529DEC.unk_0x24D != 0) {
+                self->unk_0x18->mMoveTimer = 0;
+                self->unk_0x1C[0]->mMoveTimer = 0;
+                self->unk_0x1C[1]->mMoveTimer = 0;
+                self->unk_0x24->mMoveTimer = 0;
+                if (self->unk_0x2176 != 0) {
+                    self->unk_0x4C->mMoveTimer = 0;
+                }
+                self->unk_0x28->mPane->mVisible = FALSE;
+                self->mTimer = 0;
+                self->unk_0x216F = 2;
+                self->unk_0x2171 = self->mCursor;
+                if (self->mWindowState != 0) {
+                    fn_804310BC(lbl_8053AEC0);
+                    self->mWindowAlpha = 0;
+                }
+                self->mNextState = 25;
+                self->mState = 4;
+            } else {
+                self->mCursor = 0;
+                self->unk_0x54 = 130;
+                self->unk_0x2177 = 0;
+                self->mNextState = 3;
+            }
+            fn_80458880(lbl_8053AF80, 0xC, -1);
+        }
+        self->unk_0x82 = 1;
+    }
+}

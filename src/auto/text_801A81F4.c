@@ -94,6 +94,10 @@ void fn_801F02BC(UnkActor_801A81F4* self, const char* fileName, s32 index, f32 s
                  s32 arg7, u8 arg8);
 }
 
+static inline BOOL isZero(f32 value) {
+    return value == 0.0f;
+}
+
 static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;
@@ -146,5 +150,62 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801A81F4(UnkActor_801A81F4* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    Mtx_clearTranslation(mtx);
+    if (self->unk_0x240[6] != 0 || (self->mParams >> 27) == 0 || self->unkVirtual_0x34()) {
+        f32 x, y, z;
+        f32 scale, alpha;
+        s32 frame;
+
+        params.mPaletteMap.mEntries[4] = 3;
+        params.unk_0x1D = 2;
+        Mtx_setScale(mtx, self->mScale, self->mScale, self->mScale);
+        params.mMtx = &mtx;
+        fn_801F02BC(self, lbl_80468518, self->mFrame + 0x155, 1.0f, 1.0f, &params, 7, 0, 0);
+
+        // trail: the older the position, the smaller and fainter
+        scale = self->mScale;
+        alpha = self->mTrailAlpha;
+        frame = self->mFrame;
+        params.mPaletteMap.mEntries[4] = 5;
+        params.unk_0x1D = 1;
+        x = self->mPos.x;
+        y = self->mPos.y;
+        z = self->mPos.z;
+        for (s32 i = 1; i < 40; i++) {
+            if (0.0f != self->mPosHistory[i].z) {
+                scale *= 0.95f;
+                if (scale < 0.5f) {
+                    scale = 0.5f;
+                }
+                alpha -= 2.0f;
+                if (alpha < 0.0f) {
+                    alpha = 0.0f;
+                }
+                params.mPaletteMap.unk_0x10.rgba.a = alpha;
+                Mtx_setScale(mtx, scale, scale, scale);
+                params.mMtx = &mtx;
+                frame--;
+                if (frame < 0) {
+                    frame = 2;
+                }
+                self->mPos.x = self->mPosHistory[i].x;
+                self->mPos.y = self->mPosHistory[i].y;
+                self->mPos.z = self->mPosHistory[i].z;
+                fn_801F02BC(self, lbl_80468518, frame + 0x155, 1.0f, 1.0f, &params, 7, 0, 0);
+            }
+        }
+        self->mPos.x = x;
+        self->mPos.y = y;
+        self->mPos.z = z;
+    }
 }
 #pragma cplusplus reset

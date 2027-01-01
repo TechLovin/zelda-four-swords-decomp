@@ -61,7 +61,7 @@ static inline u8 swapPixels(u8 pixels) {
     return ((pixels >> 4) & 0xF) | ((pixels & 0xF) << 4);
 }
 
-static inline void copyPixels(u8* dst, const u8* src, u32 size) {
+static inline void copyPixels(u8* dst, const u8* __restrict src, u32 size) {
     for (u32 i = 0; i < size; i++) {
         dst[i] = swapPixels(src[i]);
     }

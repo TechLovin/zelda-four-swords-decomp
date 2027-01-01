@@ -134,3 +134,34 @@ public:
     /* 0x1244 */ s32 unk_0x1244;
 };
 
+extern "C" void fn_8024CAC8(UnkPlayer* player, s32 layer, s32 arg2, u8 arg3, u8 arg4) {
+    if (player->unk_0xD50 > 0) {
+        return;
+    }
+    if (player->unk_0xD44 >= 0 && player->unk_0xD44 != arg2) {
+        return;
+    }
+    if (player->unk_0xD3C >= 0) {
+        return;
+    }
+    if (player->isInactive()) {
+        return;
+    }
+    if (layer != player->mLayer) {
+        return;
+    }
+    if (fn_8025F448(player)) {
+        return;
+    }
+    if (player->unk_0xCE8) {
+        return;
+    }
+    if (!player->unk_0x454 && player->isState(0xB)) {
+        return;
+    }
+    if (arg4 == 1 && player->mDirection != 3) {
+        return;
+    }
+    player->unk_0xD3C = arg2;
+    player->unk_0xD4E = arg3;
+}

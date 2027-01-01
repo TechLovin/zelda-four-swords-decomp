@@ -115,14 +115,6 @@ static inline void Box2f_move(Box2f* box, f32 x, f32 y) {
     box->maxY += y;
 }
 
-static inline void Box2f_setMoved(Box2f* box, const Box2f* src, f32 x, f32 y) {
-    box->minX = src->minX;
-    box->minY = src->minY;
-    box->maxX = src->maxX;
-    box->maxY = src->maxY;
-    Box2f_move(box, x, y);
-}
-
 static inline void UnkActor_getBox(const UnkActor* self, Box2f* box) {
     box->minX = self->mBox.minX;
     box->minY = self->mBox.minY;

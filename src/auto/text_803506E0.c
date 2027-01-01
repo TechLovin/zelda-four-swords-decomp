@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct Vec2f {
     /* 0x0 */ f32 x;
@@ -48,3 +49,77 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->y = y;
 }
 
+s32 fn_803506E0(UnkActor* self) {
+    s32 wasInRange;
+    s32 flags;
+    s32 i;
+    s32 j;
+
+    if (!lbl_8053AD40) {
+        Vec2f_set(&lbl_8050AED8[0], lbl_80542614, lbl_805425D8);
+        Vec2f_set(&lbl_8050AED8[1], lbl_80542620, lbl_805425D8);
+        Vec2f_set(&lbl_8050AED8[2], lbl_805425D8, lbl_80542614);
+        Vec2f_set(&lbl_8050AED8[3], lbl_805425D8, lbl_80542620);
+        lbl_8053AD40 = 1;
+    }
+
+    wasInRange = self->unk_0x270;
+    self->unk_0x270 = 0;
+    for (i = 0; i < 4; i++) {
+        if (fn_8022F514(i) != 1 || fn_8022CAF8(i) != 5) {
+            for (j = 0; j < 4; j++) {
+                f32 x = lbl_8050AED8[j].x + self->mPos.x;
+                f32 y = lbl_8050AED8[j].y + self->mPos.y;
+                f32 rangeSq = lbl_80542618;
+                s32 bit = 1 << j;
+                s32 wasSideInRange = wasInRange & bit;
+                Vec3f* pos;
+                f32 dx;
+                f32 dy;
+
+                if (wasSideInRange) {
+                    rangeSq = square(lbl_8054261C + self->unk_0x260);
+                }
+                pos = fn_8023E724(i);
+                dx = x - pos->x;
+                dy = y - pos->y;
+                if (square(dx) + square(dy) < rangeSq && lbl_805425D8 == fn_8023E724(i)->z) {
+                    if (!wasSideInRange) {
+                        fn_801F0E34(self, 0x30009, 0);
+                    }
+                    self->unk_0x270 |= bit;
+                }
+            }
+        }
+    }
+
+    flags = self->unk_0x270;
+    /* opposite sides cancel out */
+    if ((flags & 1) && ((flags >> 1) & 1)) {
+        flags &= 0xC;
+    }
+    if (((flags >> 2) & 1) && ((flags >> 3) & 1)) {
+        flags &= 3;
+    }
+
+    if (flags == 1) {
+        self->unk_0x268 = 0;
+    } else if (flags == 2) {
+        self->unk_0x268 = 1;
+    } else if (flags == 4) {
+        self->unk_0x268 = 2;
+    } else if (flags == 8) {
+        self->unk_0x268 = 3;
+    } else if (flags == 5) {
+        self->unk_0x268 = 4;
+    } else if (flags == 6) {
+        self->unk_0x268 = 5;
+    } else if (flags == 9) {
+        self->unk_0x268 = 6;
+    } else if (flags == 10) {
+        self->unk_0x268 = 7;
+    } else {
+        self->unk_0x268 = -1;
+    }
+    return self->unk_0x268;
+}

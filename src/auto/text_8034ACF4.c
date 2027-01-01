@@ -63,10 +63,6 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
-static inline u8 isNearGround(const Vec3f* pos) {
-    return pos->z <= lbl_80542518;
-}
-
 static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 bottom) {
     rect->left = left;
     rect->top = top;

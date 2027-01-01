@@ -785,6 +785,30 @@ extern "C" void fn_80093FA0(J2DGrafContext* self) {
     fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
     fn_8005A464(13, 0); /* GX_VA_TEX0, GX_NONE */
 }
+
+#pragma cplusplus on
+u32 fn_80067334(f64 value);                                /* __cvt_fp2unsigned */
+f64 fn_8006FB68(f64 x);                                    /* ceil */
+void fn_800600C0(u32 left, u32 top, u32 width, u32 height); /* GXSetScissor */
+extern "C" void fn_8009417C(J2DGrafContext* self) {
+    TBox2 screen(0.0f, 0.0f, 1024.0f, 1024.0f);
+    TBox2 box(self->mScissorBounds);
+
+    self->mScissorBounds.intersect(screen);
+    box.absolute();
+    box.intersect(screen);
+    if (box.isValid()) {
+        f32 x0 = fn_80067334(box.i.x);
+        f32 y0 = fn_80067334(box.i.y);
+        f32 x1 = fn_8006FB68(box.f.x);
+        f32 y1 = fn_8006FB68(box.f.y);
+        fn_800600C0(fn_80067334(x0), fn_80067334(y0), fn_80067334(x1 - x0), fn_80067334(y1 - y0));
+    } else {
+        fn_800600C0(0, 0, 0, 0);
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

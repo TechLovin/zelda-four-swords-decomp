@@ -95,18 +95,13 @@ static inline s32 getFrame(s32 direction, s32 index) {
     return lbl_8049F2B8[direction * 8 + index];
 }
 
-/* 0: moving right, 1: moving left */
-static inline s32 UnkActor_80142684_getDirection(UnkActor_80142684* self) {
+static inline void UnkActor_80142684_updateFrame(UnkActor_80142684* self) {
     s32 direction = 0;
 
     if (self->mVelocity.x < lbl_8053CF34) {
         direction = 1;
     }
-    return direction;
-}
-
-static inline void UnkActor_80142684_updateFrame(UnkActor_80142684* self) {
-    self->mFrame = getFrame(UnkActor_80142684_getDirection(self), self->unk_0x258);
+    self->mFrame = lbl_8049F2B8[self->unk_0x258 + direction * 8];
 }
 
 /* random number in [0, 1) */

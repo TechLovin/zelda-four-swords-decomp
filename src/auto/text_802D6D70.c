@@ -272,12 +272,21 @@ static inline u8 Vec2f_isNear(const Vec2f& a, const Vec2f& b, f32 range) {
     return result;
 }
 
+static inline u8 Vec2f_isNear(const Vec2f& a, f32 x, f32 y, f32 range) {
+    u8 result = FALSE;
+
+    if (isNearZero(a.x - x, range) && isNearZero(a.y - y, range)) {
+        result = TRUE;
+    }
+    return result;
+}
+
 static inline const Vec2f& getEntryKey(s32 index) {
     return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[index];
 }
 
 #pragma exceptions on
-extern "C" u8 fn_802D6D70(void* scene, const Vec2f& pos, const Vec2f& key, u32 params, u32 id) {
+extern "C" u8 fn_802D6D70(void* scene, const Vec2f pos, const Vec2f key, u32 params, u32 id) {
     u8 result = FALSE;
     s32 i;
 

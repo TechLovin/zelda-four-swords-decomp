@@ -104,6 +104,112 @@ static inline f32 invSqrt(f32 x) {
     return x;
 }
 
+static inline void Vec2f_scale(Vec2f* self, f32 scale) {
+    self->x *= scale;
+    self->y *= scale;
+}
+
+static inline void Vec2f_normalize(Vec2f* self) {
+    f32 lengthSq = lengthSquared(self->x, self->y);
+
+    if (!(lengthSq <= lbl_8053EF2C * lbl_80539D44[0])) {
+        Vec2f_scale(self, invSqrt(lengthSq));
+    }
+}
+
 static inline u8 getPlayerMask(s32 player) {
-    return player == 4 ? 0xF : 1 << player;
+    u8 mask = 0xF;
+
+    if (player != 4) {
+        mask = 1 << player;
+    }
+    return mask;
+}
+
+u8 fn_801CA274(UnkActor* self) {
+    u8 result = 0;
+    s32 i;
+
+    if (self->unk_0x564 != 3) {
+        u8 players = getPlayerMask(self->mPlayer);
+
+        if (self->unk_0x528.mRect.right - self->unk_0x528.mRect.left > lbl_8053EF20 &&
+            self->unk_0x528.mRect.bottom - self->unk_0x528.mRect.top > lbl_8053EF20) {
+            u8 blocked = fn_8021693C(&self->unk_0x528, players);
+            u8 touching;
+            f32 left;
+            f32 top;
+            f32 right;
+            f32 bottom;
+
+            if (blocked) {
+                u8 pushed = FALSE;
+
+                for (i = 0; i < 4; i++) {
+                    if (blocked & (1 << i)) {
+                        fn_802379E4(i, &self->mPos);
+                        if (!pushed) {
+                            Vec2f direction;
+                            f32 scale;
+
+                            pushed = TRUE;
+                            Vec2f_set(&direction, self->mPos.x - fn_8023E724(i)->x, self->mPos.y - fn_8023E724(i)->y);
+                            scale = lengthSquared(direction.x, direction.y);
+                            if (!(scale <= lbl_8053EF2C * lbl_80539D44[0])) {
+                                scale = invSqrt(scale);
+                                direction.x *= scale;
+                                direction.y *= scale;
+                            }
+                            direction.x *= lbl_8053EF34;
+                            direction.y *= lbl_8053EF34;
+                            self->mVelocity.x = direction.x;
+                            self->mVelocity.y = direction.y;
+                            fn_801C3B7C(self, 0x20);
+                            self->mFlags |= 0x80000;
+                        }
+                        players &= ~(1 << i);
+                    }
+                }
+            }
+            left = self->mRect.left;
+            top = self->mRect.top;
+            right = self->mRect.right;
+            bottom = self->mRect.bottom;
+            UnkRect_copy(&self->mRect, &self->unk_0x528.mRect);
+            if (!players) {
+                touching = 0;
+            } else {
+                touching = fn_801F2740(self, -1);
+                if (touching) {
+                    Vec2f center;
+
+                    fn_801F3128(self, &center);
+                    for (i = 0; i < 4; i++) {
+                        if (touching & (1 << i)) {
+                            if (players & (1 << i)) {
+                                Vec2f pos;
+
+                                if (fn_801F329C(self, i)) {
+                                    Vec3f result;
+                                    Vec3f worldPos;
+
+                                    Vec3f_set(&worldPos, center.x, center.y, lbl_8053EF20);
+                                    fn_801CD0D0(&worldPos, &result);
+                                    Vec2f_set(&pos, result.x, result.y);
+                                } else {
+                                    Vec2f_set(&pos, center.x, center.y);
+                                }
+                                fn_80238548(i, self->unk_0x114, &pos, 2);
+                            } else {
+                                touching &= ~(1 << i);
+                            }
+                        }
+                    }
+                }
+            }
+            UnkRect_set(&self->mRect, left, top, right, bottom);
+            result = touching;
+        }
+    }
+    return result;
 }

@@ -1893,6 +1893,23 @@ extern "C" void fn_80087AC0(void) {
     }
 }
 
+extern "C" void fn_80087BAC(void) {
+    if (flush_subroutine() != 0 && lbl_80539D88 == TRUE && lbl_8053A8F0 != 0) {
+        JUTFont* font = lbl_8053A8F0->mFont;
+
+        if (font != 0) {
+            u8 color = ((fn_8004D140() & 0x3C) << 2) | 0xF;
+
+            font->setGX();
+            fn_8008CCB8(font, JUTColor(255, color, color, 255));
+            fn_8008CD70(font, 30.0f, 36.0f, font->getWidth(), font->getHeight(), lbl_804BA070, strlen(lbl_804BA070),
+                        true);
+            fn_8008CD70(font, 30.0f, 54.0f, font->getWidth(), font->getHeight(), lbl_804BA0B0, strlen(lbl_804BA0B0),
+                        true);
+        }
+    }
+}
+
 extern "C" {
 void* fn_80083868(u32 size, int alignment, JKRHeap* heap);                                  /* JKRHeap::alloc */
 JUTConsole* fn_80087EE0(JUTConsole* self, u32 columns, u32 maxLines, bool param_3);         /* JUTConsole::JUTConsole */
@@ -2382,6 +2399,31 @@ void fn_80089620(JUTDirectFile* self) {
         OSRestoreInterrupts(interrupts);
         self->mIsOpen = FALSE;
     }
+}
+
+BOOL fn_80048784(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, void* callback, s32 prio); /* DVDReadAsyncPrio */
+s32 fn_8004A9EC(const DVDFileInfo* fileInfo); /* DVDGetCommandBlockStatus */
+
+/* JUTDirectFile::fetch32byte */
+static inline s32 JUTDirectFile_fetch32byte(JUTDirectFile* self) {
+    BOOL interrupts;
+    BOOL result;
+
+    self->mToRead = self->mLength - (self->mPos & ~31);
+    if (self->mToRead > 0x800) {
+        self->mToRead = 0x800;
+    }
+    interrupts = OSEnableInterrupts();
+    result = fn_80048784(&self->mFileInfo, self->mSectorStart, (self->mToRead + 31) & ~31, self->mPos & ~31, NULL, 2);
+    OSRestoreInterrupts(interrupts);
+    if (!result) {
+        return -1;
+    }
+    interrupts = OSEnableInterrupts();
+    while (fn_8004A9EC(&self->mFileInfo) != 0) {
+    }
+    OSRestoreInterrupts(interrupts);
+    return self->mToRead;
 }
 
 #pragma cplusplus on

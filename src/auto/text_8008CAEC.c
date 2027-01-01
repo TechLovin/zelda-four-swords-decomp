@@ -638,20 +638,6 @@ void fn_8008D94C(CButton* self, const PADStatus* status, u32 stickButton) {
 #define FP_NORMAL 4
 #define FP_SUBNORMAL 5
 
-#ifndef JUT_STICK_ENUMS
-/* JUTGamePad::EStickMode */
-typedef enum EStickMode {
-    STICK_MODE_0,
-    STICK_MODE_1 /* keep the position inside the unit circle */
-} EStickMode;
-
-/* JUTGamePad::EWhichStick */
-typedef enum EWhichStick {
-    WHICH_MAIN_STICK,
-    WHICH_SUB_STICK
-} EWhichStick;
-#endif
-
 extern f32 lbl_80539D38[]; /* __float_nan */
 extern s32 lbl_80539D9C;   /* JUTGamePad::sClampMode */
 

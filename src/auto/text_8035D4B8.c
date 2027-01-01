@@ -29,17 +29,57 @@ static inline BOOL updateSteps(UnkClass_8035E394* self) {
     if (self->mStepValue < 0x14) {
         self->mStepValue = 0x14;
         self->mStepTimer = 9;
-    } else if (self->mStepTimer == 0) {
-        if (self->mStepValue == 0x14) {
-            self->mStepValue = 0x18;
-            self->mStepTimer = 60;
-        } else if (self->mStepValue == 0x18) {
-            self->mStepValue = 0x19;
-            self->mStepTimer = 3;
-        } else {
+        return FALSE;
+    }
+    if (self->mStepTimer != 0) {
+        return FALSE;
+    }
+    if (self->mStepValue == 0x14) {
+        self->mStepValue = 0x18;
+        self->mStepTimer = 60;
+        return FALSE;
+    }
+    if (self->mStepValue == 0x18) {
+        self->mStepValue = 0x19;
+        self->mStepTimer = 3;
+        return FALSE;
+    }
+    self->mStepValue = 8;
+    return TRUE;
+}
+
+void fn_8035D4B8(UnkClass_8035E394* self) {
+    if (self->mSubState == 0) {
+        if (fn_8035C15C(self, 7) == TRUE) {
+            fn_8035C1C4(self, 7, lbl_80472718[self->mParams & 7]);
+        }
+    } else if (self->mSubState == 1) {
+        if (fn_8035C15C(self, 9) == TRUE) {
+            self->mStepIndex = 0;
+            self->mSubState = 2;
+        }
+    } else if (self->mSubState == 2) {
+        if (fn_8035C15C(self, 8) == TRUE) {
+            fn_8035C1C4(self, 8, lbl_80472718[self->mParams & 7]);
+        }
+    } else if (self->mSubState == 3) {
+        if (updateSteps(self)) {
             self->mStepValue = 8;
-            return TRUE;
+            self->mStepIndex = 0;
+            self->mState = 2;
+            self->unk_0x234 = lbl_80472780[self->mParams & 7] + 0x128;
+            self->mSubState = 0;
+        }
+    } else if (self->mSubState == 4) {
+        if (self->mStepTimer == 0) {
+            self->mStepIndex = fn_801CD664(6);
+            fn_8035C1C4(self, 7, lbl_80472718[self->mParams & 7]);
+            self->mStepTimer = fn_801CD664(4);
+            self->mSubState = 0;
+        } else if (self->mStepTimer == 40) {
+            self->mStepValue = 10;
+        } else if (self->mStepTimer == 10) {
+            self->mStepValue = 11;
         }
     }
-    return FALSE;
 }

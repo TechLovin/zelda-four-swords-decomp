@@ -39,72 +39,44 @@ u8 fn_802412E0(UnkPlayer* player);
 u8 fn_80241338(UnkPlayer* player);
 u8 fn_802413F0(UnkPlayer* player);
 
-static inline void UnkPlayer_setBoxAround(UnkPlayer* player) {
-    f32 left = player->mPosX - lbl_805402E0;
-    f32 top = player->mPosY - lbl_805402E0;
-    f32 right = lbl_805402E0 + player->mPosX;
-    f32 bottom = player->mPosY - lbl_805402E0;
+static inline void UnkBox_set(UnkBox* box, f32 left, f32 top, f32 right, f32 bottom) {
+    box->left = left;
+    box->top = top;
+    box->right = right;
+    box->bottom = bottom;
+}
 
-    player->unk_0x5EC.left = left;
-    player->unk_0x5EC.top = top;
-    player->unk_0x5EC.right = right;
-    player->unk_0x5EC.bottom = bottom;
+static inline void UnkPlayer_setBoxAround(UnkPlayer* player) {
+    UnkBox_set(&player->unk_0x5EC, player->mPosX - 15.0f, player->mPosY - 15.0f, player->mPosX + 15.0f,
+               player->mPosY - 15.0f);
     player->mDirection = -1;
     player->unk_0xB98 = 1;
 }
 
 static inline void UnkPlayer_setBox0(UnkPlayer* player) {
-    f32 left = lbl_805402C4 + player->mPosX;
-    f32 top = player->mPosY - lbl_805402C4;
-    f32 right = lbl_805402D8 + player->mPosX;
-    f32 bottom = lbl_805402C4 + player->mPosY;
-
-    player->unk_0x5EC.left = left;
-    player->unk_0x5EC.top = top;
-    player->unk_0x5EC.right = right;
-    player->unk_0x5EC.bottom = bottom;
+    UnkBox_set(&player->unk_0x5EC, player->mPosX + 8.0f, player->mPosY - 8.0f, player->mPosX + 16.0f,
+               player->mPosY + 8.0f);
     player->mDirection = 0;
     player->unk_0xB98 = 1;
 }
 
 static inline void UnkPlayer_setBox1(UnkPlayer* player) {
-    f32 left = player->mPosX - lbl_805402D8;
-    f32 top = player->mPosY - lbl_805402C4;
-    f32 right = player->mPosX - lbl_805402C4;
-    f32 bottom = lbl_805402C4 + player->mPosY;
-
-    player->unk_0x5EC.left = left;
-    player->unk_0x5EC.top = top;
-    player->unk_0x5EC.right = right;
-    player->unk_0x5EC.bottom = bottom;
+    UnkBox_set(&player->unk_0x5EC, player->mPosX - 16.0f, player->mPosY - 8.0f, player->mPosX - 8.0f,
+               player->mPosY + 8.0f);
     player->mDirection = 1;
     player->unk_0xB98 = 1;
 }
 
 static inline void UnkPlayer_setBox2(UnkPlayer* player) {
-    f32 left = player->mPosX - lbl_805402C4;
-    f32 top = lbl_805402C4 + player->mPosY;
-    f32 right = lbl_805402C4 + player->mPosX;
-    f32 bottom = lbl_805402D8 + player->mPosY;
-
-    player->unk_0x5EC.left = left;
-    player->unk_0x5EC.top = top;
-    player->unk_0x5EC.right = right;
-    player->unk_0x5EC.bottom = bottom;
+    UnkBox_set(&player->unk_0x5EC, player->mPosX - 8.0f, player->mPosY + 8.0f, player->mPosX + 8.0f,
+               player->mPosY + 16.0f);
     player->mDirection = 2;
     player->unk_0xB98 = 1;
 }
 
 static inline void UnkPlayer_setBox3(UnkPlayer* player) {
-    f32 left = player->mPosX - lbl_805402C4;
-    f32 top = player->mPosY - lbl_805402D8;
-    f32 right = lbl_805402C4 + player->mPosX;
-    f32 bottom = player->mPosY - lbl_805402C4;
-
-    player->unk_0x5EC.left = left;
-    player->unk_0x5EC.top = top;
-    player->unk_0x5EC.right = right;
-    player->unk_0x5EC.bottom = bottom;
+    UnkBox_set(&player->unk_0x5EC, player->mPosX - 8.0f, player->mPosY - 16.0f, player->mPosX + 8.0f,
+               player->mPosY - 8.0f);
     player->mDirection = 3;
     player->unk_0xB98 = 1;
 }

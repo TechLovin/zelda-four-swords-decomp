@@ -101,3 +101,38 @@ public:
     /* 0x124C */ u8 unk_0x124C;
     /* 0x124D */ u8 unk_0x124D;
 };
+
+bool fn_80247C0C(UnkPlayer* self) {
+    if (fn_8022AF5C()) {
+        self->unk_0xBC0 = 60;
+        return true;
+    }
+    if (fn_8022ADFC()) {
+        return false;
+    }
+    if (self->mState == 0xB) {
+        self->resetTimer();
+        self->unk_0xBC0 = 60;
+        return true;
+    }
+    if (!fn_80251BFC(self, 0xB)) {
+        return false;
+    }
+    if (self->getMode() == 4) {
+        fn_80248004(self, 5, 1);
+    }
+    if (self->getMode() == 4) {
+        return false;
+    }
+    if (self->mTimer == 0) {
+        self->unk_0x490 = 1;
+    }
+    self->resetTimer();
+    if (self->mLeader < 0) {
+        self->requestState(0xB);
+        if (self->unk_0x490 == 1) {
+            fn_8022AD88();
+        }
+    }
+    return true;
+}

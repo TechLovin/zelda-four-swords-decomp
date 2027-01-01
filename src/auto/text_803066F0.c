@@ -5,7 +5,7 @@
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
-#define SPRITE_X_HIDDEN 0x180
+#define SPRITE_X_HIDDEN 0x180u
 #define SPRITE_Y_HIDDEN 0xE0
 
 typedef struct Vec3f {
@@ -114,7 +114,7 @@ s32 fn_803066F0(void* arg0, s32 index, s32 maxCount) {
                     largeCount++;
                 }
                 count++;
-                sprite->mXHigh = x >> 8;
+                sprite->mXHigh = getHighByte(x);
                 sprite->mXLow = x;
                 sprite->mY = y;
                 sprite->mTileHigh = entry->mTile >> 8;

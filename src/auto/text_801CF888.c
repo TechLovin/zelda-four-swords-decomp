@@ -43,10 +43,12 @@ u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
     u8 blocked = fn_801CFA70(self, from, to, layer);
 
     if (!blocked) {
-        f32 y = to->y - from->y;
-        f32 x = to->x - from->x;
-        BOOL zero = isZero(x, y);
+        Vec2f delta;
+        BOOL zero;
 
+        delta.y = to->y - from->y;
+        delta.x = to->x - from->x;
+        zero = isZero(delta.x, delta.y);
         if (!zero) {
             Vec2f start;
             Vec2f end;
@@ -54,17 +56,17 @@ u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
             f32 sin;
             f32 offsetX;
             f32 offsetY;
+            f32 lengthSq = lengthSquared(delta.x, delta.y);
 
-            if (!(lengthSquared(x, y) <= 32.0f * lbl_80539D44[0])) {
-                f32 scale = invSqrt(lengthSquared(x, y));
-
-                x *= scale;
-                y *= scale;
+            if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
+                lengthSq = invSqrt(lengthSq);
+                delta.x *= lengthSq;
+                delta.y *= lengthSq;
             }
             cos = lbl_8052EBC0[0xC000 >> 5].cos;
             sin = lbl_8052EBC0[0xC000 >> 5].sin;
-            offsetX = x * cos - y * sin;
-            offsetY = x * sin + y * cos;
+            offsetX = delta.x * cos - delta.y * sin;
+            offsetY = delta.x * sin + delta.y * cos;
             offsetX *= 7.0f;
             offsetY *= 7.0f;
 

@@ -46,19 +46,30 @@ public:
 
     /* number of players in this player's group */
     s32 getGroupNum() const {
-        s32 num = 0;
-        for (s32 i = 0; i < 4; i++) {
-            if (i == getIndex()) {
+        s32 leader;
+        s32 self;
+        s32 index;
+        s32 num;
+        s32 i;
+
+        num = 0;
+        index = mIndex;
+        for (i = 0; i < 4; i++) {
+            if (i == index) {
                 num++;
             } else if (fn_8022F514(i)) {
-                if (getLeader() >= 0) {
-                    if (getLeader() == fn_8022F3DC(i)) {
+                leader = mLeader;
+                if (leader >= 0) {
+                    if (leader == fn_8022F3DC(i)) {
                         num++;
                     }
-                } else if (getIndex() == fn_8022F3DC(i)) {
-                    num++;
+                } else {
+                    self = mIndex;
+                    if (self == fn_8022F3DC(i)) {
+                        num++;
+                    }
                 }
-            } else if (i == getLeader()) {
+            } else if (i == mLeader) {
                 num++;
             }
         }
@@ -130,4 +141,16 @@ public:
     /* 0x1216 */ u8 unk_0x1216[0x1224 - 0x1216];
     /* 0x1224 */ s32 mTurn;
 };
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" u8 fn_8023FC5C(UnkPlayer* self) {
+    if (self->isControllable()) {
+        if (self->getMode() == 4 && self->isInactive() && self->unk_0xCFE == 0 && !self->unk_0x454) {
+            return self->unk_0xCA0 >> 1;
+        }
+        return self->unk_0xCA0;
+    }
+    return 0;
+}
 #pragma cplusplus reset

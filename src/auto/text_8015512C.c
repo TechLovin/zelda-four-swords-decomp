@@ -88,12 +88,12 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053D334;
 }
 
-static inline f32 sinShort(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].sin;
+static inline f32 sinShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
-static inline f32 cosShort(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].cos;
+static inline f32 cosShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
 static inline void setVec2f(Vec2f* vec, f32 x, f32 y) {
@@ -143,8 +143,8 @@ void fn_8015512C(UnkActor* self) {
         if (direction >= 0) {
             angle += 0x8000;
         }
-        self->unk_0x258.x = lbl_8053D34C * lbl_8052EBC0[angle >> 5].sin;
-        self->unk_0x258.y = lbl_8053D34C * lbl_8052EBC0[angle >> 5].cos;
+        self->unk_0x258.x = lbl_8053D34C * sinShort(angle);
+        self->unk_0x258.y = lbl_8053D34C * cosShort(angle);
         self->unk_0x3C.z = lbl_8053D33C;
         self->unk_0x238 = 0;
         self->unk_0x90 &= 1;

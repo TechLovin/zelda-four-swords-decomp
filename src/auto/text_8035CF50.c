@@ -8,19 +8,13 @@
 struct Vec3f {
     Vec3f() {}
     Vec3f(const Vec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
-        f32 otherZ = other.z;
-
-        *(__vec2x32float__*)&x = xy;
-        z = otherZ;
+        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+        z = other.z;
     }
 
     Vec3f& operator=(const Vec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
-        f32 otherZ = other.z;
-
-        *(__vec2x32float__*)&x = xy;
-        z = otherZ;
+        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+        z = other.z;
         return *this;
     }
 

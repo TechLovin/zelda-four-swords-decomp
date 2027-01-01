@@ -86,3 +86,28 @@ static inline void setState(s32 index, u8 state) {
     getEntry(remapIndex(index))->unk_0x24 = state;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803895EC(void* self, s32 player, s32 value, bool arg3, bool arg4) {
+    s32 originalPlayer = player;
+    player = remapIndex(player);
+
+    for (s32 i = 0; i < 4; i++) {
+        if (getState(i) == 9) {
+            if (arg4) {
+                if (i == player) {
+                    fn_8022FB1C(originalPlayer, value);
+                } else if (fn_8022CAF8(i) == 4) {
+                    fn_8022FB1C(fn_8022EA0C(i), value);
+                } else {
+                    fn_8022FB1C(i, value);
+                }
+            }
+            if (arg3) {
+                fn_8023061C(i, 0);
+            }
+            setState(i, 0);
+        }
+    }
+}
+#pragma cplusplus reset

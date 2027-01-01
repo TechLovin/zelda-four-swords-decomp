@@ -140,3 +140,46 @@ static inline void TResourceContainer_delete(TResourceContainer* self) {
     }
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkClass_80396FDC* fn_80396FDC(UnkClass_80396FDC* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AF5A0;
+        for (s32 i = 0; i < 12; i++) {
+            dtor_80084580(self->unk_0x068[i]);
+            self->unk_0x068[i] = 0;
+        }
+        delete self->unk_0x3BC;
+        self->unk_0x3BC = 0;
+        delete self->unk_0x020;
+        self->unk_0x020 = 0;
+        delete self->unk_0x024;
+        self->unk_0x024 = 0;
+        delete self->unk_0x028;
+        self->unk_0x028 = 0;
+        delete self->unk_0x02C;
+        self->unk_0x02C = 0;
+        for (s32 i = 0; i < 11; i++) {
+            delete self->unk_0x030[i];
+            self->unk_0x030[i] = 0;
+        }
+        delete self->unk_0x05C;
+        self->unk_0x05C = 0;
+        self->mResourceContainer->destroyResource();
+        TResourceContainer_delete(self->mResourceContainer);
+        self->mResourceContainer = 0;
+        delete self->unk_0x008;
+        self->unk_0x008 = 0;
+        delete self->unk_0x00C;
+        self->unk_0x00C = 0;
+        delete self->unk_0x010;
+        self->unk_0x010 = 0;
+        delete self->unk_0x014;
+        self->unk_0x014 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

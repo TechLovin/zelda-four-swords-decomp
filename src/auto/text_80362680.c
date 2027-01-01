@@ -62,9 +62,6 @@ typedef struct UnkDrawParams {
     /* 0x38 */ s32 unk_0x38;
 } UnkDrawParams;
 
-extern const char lbl_80474BD4[]; /* "enemy_gc_sob.bin", then "enemy_both_sob.bin" at 0x14 */
-extern const char lbl_80474BFC[]; /* "enemy_both2_sob.bin" */
-
 // Tables of this actor's original file; its other functions use them from their own files.
 /* textures by type and direction */
 const s32 lbl_80474320[19][4] = {

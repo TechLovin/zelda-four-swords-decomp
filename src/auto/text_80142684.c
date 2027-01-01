@@ -123,22 +123,22 @@ void fn_801F06F0(UnkActor_80142684* self, const char* fileName, s32 index, f32 s
 }
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_8053CF34;
-    mtx[1][3] = lbl_8053CF34;
-    mtx[2][3] = lbl_8053CF34;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale along x */
 static inline void Mtx_setScaleX(Mtx mtx, f32 x) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8053CF34;
-    mtx[0][2] = lbl_8053CF34;
-    mtx[1][0] = lbl_8053CF34;
-    mtx[1][1] = lbl_8053CF30;
-    mtx[1][2] = lbl_8053CF34;
-    mtx[2][0] = lbl_8053CF34;
-    mtx[2][1] = lbl_8053CF34;
-    mtx[2][2] = lbl_8053CF30;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
+    mtx[1][1] = 1.0f;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
+    mtx[2][2] = 1.0f;
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {

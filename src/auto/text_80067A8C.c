@@ -1765,6 +1765,7 @@ void __close_all(void) {
     __end_critical_region(2);
 }
 
+#pragma auto_inline off /* printf.c, a separate file, calls it */
 void fn_80068304(const decform* form, f64 x, decimal* dec) {
     s16 digits = form->digits;
     int i;
@@ -1785,6 +1786,7 @@ void fn_80068304(const decform* form, f64 x, decimal* dec) {
         dec->sig.text[i] += '0';
     }
 }
+#pragma auto_inline reset
 
 #pragma use_lmw_stmw on
 void fn_80069FE0(decimal* result, const decimal* x, const decimal* y) {
@@ -3334,6 +3336,124 @@ u32 fn_8006DB84(const char* str, char** end, int base) {
         uvalue = -uvalue;
     }
     return uvalue;
+}
+
+u32 fn_8006DC30(int base, int max_width, int (*readProc)(void*, int, int), void* readProcArg, int* chars_scanned,
+                int* negative, int* overflow) {
+    int scan_state = start;
+    int count = 0;
+    int spaces = 0;
+    u32 value = 0;
+    u32 value_max = 0;
+    int c;
+
+    *negative = *overflow = 0;
+
+    if (base < 0 || base == 1 || base > 36 || max_width < 1) {
+        scan_state = failure;
+    } else {
+        c = fetch();
+    }
+
+    if (base != 0) {
+        value_max = 0xFFFFFFFF / base;
+    }
+
+    while (count <= max_width && c != -1 && !final_state(scan_state)) {
+        switch (scan_state) {
+        case start:
+            if (isspace(c)) {
+                c = fetch();
+                count--;
+                spaces++;
+                break;
+            }
+            if (c == '+') {
+                c = fetch();
+            } else if (c == '-') {
+                c = fetch();
+                *negative = 1;
+            }
+            scan_state = check_for_zero;
+            break;
+
+        case check_for_zero:
+            if (base == 0 || base == 16) {
+                if (c == '0') {
+                    scan_state = leading_zero;
+                    c = fetch();
+                    break;
+                }
+            }
+            scan_state = need_digit;
+            break;
+
+        case leading_zero:
+            if (c == 'X' || c == 'x') {
+                base = 16;
+                scan_state = need_digit;
+                c = fetch();
+                break;
+            }
+            if (base == 0) {
+                base = 8;
+            }
+            scan_state = digit_loop;
+            break;
+
+        case need_digit:
+        case digit_loop:
+            if (base == 0) {
+                base = 10;
+            }
+            if (!value_max) {
+                value_max = 0xFFFFFFFF / base;
+            }
+
+            if (isdigit(c)) {
+                if ((c -= '0') >= base) {
+                    if (scan_state == digit_loop) {
+                        scan_state = finished;
+                    } else {
+                        scan_state = failure;
+                    }
+                    c += '0';
+                    break;
+                }
+            } else if (!isalpha(c) || toupper(c) - 'A' + 10 >= base) {
+                if (scan_state == digit_loop) {
+                    scan_state = finished;
+                } else {
+                    scan_state = failure;
+                }
+                break;
+            } else {
+                c = toupper(c) - 'A' + 10;
+            }
+
+            if (value > value_max) {
+                *overflow = 1;
+            }
+            value *= base;
+            if (c > 0xFFFFFFFF - value) {
+                *overflow = 1;
+            }
+            value += c;
+            scan_state = digit_loop;
+            c = fetch();
+            break;
+        }
+    }
+
+    if (!success(scan_state)) {
+        value = 0;
+        *chars_scanned = 0;
+    } else {
+        *chars_scanned = count + spaces - 1;
+    }
+
+    unget(c);
+    return value;
 }
 
 int fwide(FILE* file, int mode) {
@@ -5543,6 +5663,76 @@ u32 fn_80073C20(void) {
     }
     return sr;
 }
+
+extern u32 lbl_8053A780; /* cmdTypeAndStatus */
+extern u32 fn_8004D288(void); /* VIGetCurrentLine */
+BOOL fn_8007498C(s32 chan); /* SIGetResponseRaw */
+#pragma use_lmw_stmw on
+void SIInterruptHandler(s16 interrupt, OSContext* context) {
+    u32 reg;
+
+    reg = __SIRegs[13];
+
+    if ((reg & 0xC0000000) == 0xC0000000) {
+        s32 chan;
+        u32 sr;
+        void (*callback)(s32 chan, u32 sr, OSContext* context);
+
+        chan = Si_80498424.chan;
+        sr = fn_80073C20();
+        callback = Si_80498424.callback;
+        Si_80498424.callback = NULL;
+
+        SITransferNext(chan);
+
+        if (callback) {
+            callback(chan, sr, context);
+        }
+
+        sr = __SIRegs[14];
+        sr &= 0x0F000000 >> (8 * chan);
+        __SIRegs[14] = sr;
+
+        if (Type_80498438[chan] == SI_ERROR_BUSY && !fn_80073BE4(chan)) {
+            SITransfer(chan, &lbl_8053A780, 1, &Type_80498438[chan], 3, GetTypeCallback, OSMicrosecondsToTicks(65));
+        }
+    }
+
+    if ((reg & 0x18000000) == 0x18000000) {
+        int i;
+        u32 vcount;
+        u32 x;
+
+        vcount = fn_8004D288() + 1;
+        x = (Si_80498424.poll & 0x03FF0000) >> 16;
+
+        for (i = 0; i < 4; i++) {
+            if (fn_8007498C(i)) {
+                lbl_804B9A78[i] = vcount;
+            }
+        }
+
+        for (i = 0; i < 4; i++) {
+            if (!(Si_80498424.poll & (0x80000000 >> (31 - 7 + i)))) {
+                continue;
+            }
+            if (lbl_804B9A78[i] == 0 || lbl_804B9A78[i] + (x / 2) < vcount) {
+                return;
+            }
+        }
+
+        for (i = 0; i < 4; i++) {
+            lbl_804B9A78[i] = 0;
+        }
+
+        for (i = 0; i < 4; i++) {
+            if (lbl_804B9A38[i]) {
+                lbl_804B9A38[i](interrupt, context);
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 BOOL fn_80074260(BOOL enable) {
     BOOL enabled;

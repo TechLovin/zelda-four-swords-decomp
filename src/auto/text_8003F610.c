@@ -2419,6 +2419,7 @@ extern u32 __OSSavedRegionStart;
 extern u32 __OSSavedRegionEnd;
 u32 OSGetResetCode(void);
 s32 OSGetArenaHi(void);
+s32 OSGetTick(void);
 s32 OSGetArenaLo(void);
 #pragma dont_inline on
 void ClearArena(void) {
@@ -6795,6 +6796,7 @@ void fn_8004FAF0(s16 interrupt, OSContext* context) {
 }
 
 #pragma use_lmw_stmw on
+#pragma peephole off
 void fn_8004FBF4(void) {
     s64 rising_32khz = 0;
     s64 rising_48khz = 0;
@@ -6840,6 +6842,7 @@ void fn_8004FBF4(void) {
     while (rising_48khz + temp > OSGetTime()) {
     }
 }
+#pragma peephole reset
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset

@@ -472,6 +472,84 @@ extern "C" void fn_8018DFCC(UnkStruct_8018D9D4* self) {
     }
 }
 
+extern "C" void fn_8018E30C(UnkStruct_8018D9D4* self, s32 anim) {
+    Vec3f pos;
+
+    pos.x = self->mPos.x;
+    pos.y = self->mPos.y;
+    pos.z = self->mPos.z;
+    pos.x -= lbl_8053E190;
+    if (self->unk_0x26C != 1 && anim >= 0) {
+        if (self->mAnim != anim) {
+            self->mAnim = anim;
+            self->unk_0x27A = 0;
+            self->unk_0x234 = 0;
+            self->mAnimFrame = 0;
+        } else {
+            return;
+        }
+        switch (self->mAnim) {
+        case 0:
+            self->mAnimStart = 0;
+            break;
+        case 1:
+        case 10:
+            fn_801F0E34(self, 0x4004C, 0);
+            self->mAnimStart = 6;
+            break;
+        case 2:
+            if (self->unk_0x328 != NULL) {
+                becomeInvalidEmitter(self->unk_0x328);
+            }
+            if (self->unk_0x32C != NULL) {
+                becomeInvalidEmitter(self->unk_0x32C);
+            }
+            pos.y += lbl_8053E1C4;
+            self->unk_0x328 = fn_8013CC50(self->mLayer, &pos, 0x54, 1, 2, NULL, NULL, 1, lbl_8053E0D0);
+            self->unk_0x32C = fn_8013CC50(self->mLayer, &pos, 0x55, 1, 2, NULL, NULL, 1, lbl_8053E0D0);
+            self->mAnimStart = 14;
+            break;
+        case 3:
+        case 5:
+        case 11:
+            self->mAnimStart = 18;
+            break;
+        case 4:
+        case 6:
+            if (self->unk_0x328 != NULL) {
+                becomeInvalidEmitter(self->unk_0x328);
+            }
+            if (self->unk_0x32C != NULL) {
+                becomeInvalidEmitter(self->unk_0x32C);
+            }
+            pos.y += lbl_8053E128;
+            if (self->mAnim == 4) {
+                self->unk_0x328 = fn_8013CC50(self->mLayer, &pos, 0x52, 1, 2, NULL, NULL, 1, lbl_8053E0D0);
+                self->unk_0x32C = 0;
+            } else {
+                self->unk_0x328 = fn_8013CC50(self->mLayer, &pos, 0x50, 1, 2, NULL, NULL, 1, lbl_8053E0D0);
+                self->unk_0x32C = fn_8013CC50(self->mLayer, &pos, 0x51, 1, 2, NULL, NULL, 1, lbl_8053E0D0);
+            }
+            self->mAnimStart = 26;
+            break;
+        case 7:
+        case 9:
+            self->mAnimStart = 30;
+            break;
+        case 8:
+            self->mAnimStart = 52;
+            break;
+        case 12:
+            self->mAnimStart = 59;
+            break;
+        case 13:
+            self->mAnimStart = 71;
+            break;
+        }
+        self->unk_0x234 = lbl_804A1B70[self->mAnimStart + self->mAnimFrame];
+    }
+}
+
 extern Vec3f lbl_804C18B8;  /* position of the last actor set up with unk_0x26C */
 extern s32 lbl_80539FC8;    /* its layer */
 extern s32 lbl_80539FCC;

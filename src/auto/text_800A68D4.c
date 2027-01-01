@@ -2197,12 +2197,14 @@ extern "C" void fn_800A6F6C(J2DTexGenBlock* self, u32 index, const J2DTexMtx& te
 }
 #pragma auto_inline reset
 
+#pragma auto_inline off /* J2DMaterial, a separate file, calls it */
 /* J2DTexGenBlock::getTexMtx(u32, J2DTexMtx&) */
 extern "C" void fn_800A70C4(J2DTexGenBlock* self, u32 index, J2DTexMtx* texMtx) {
     if (self->mTexMtx[index] != NULL) {
         texMtx->setTexMtxInfo(*self->mTexMtx[index]);
     }
 }
+#pragma auto_inline reset
 #pragma cplusplus reset
 
 s32 fn_800A717C(void) {
@@ -5606,6 +5608,84 @@ extern "C" void fn_800AFA70(J2DMaterial* self, J2DAnmTevRegKey* anm) {
         }
     }
 }
+
+extern "C" void fn_800AFC6C(J2DMaterial* self) {
+    if (self->mAnmPointer != NULL) {
+        if (self->mAnmPointer->mAnmColor != NULL && self->mAnmPointer->mColorIndex != 0xFFFF) {
+            J2DGXColor color;
+            ((J2DAnmColorObj*)self->mAnmPointer->mAnmColor)->getColor(self->mAnmPointer->mColorIndex, &color);
+            ((J2DColorBlock*)&self->mMatColor)->setMatColor(0, JUTColor(color));
+        }
+        if (self->mAnmPointer->mAnmTextureSRTKey != NULL) {
+            for (u8 i = 0; i < 8; i++) {
+                if (self->mAnmPointer->mTextureSRTIndex[i] != 0xFFFF) {
+                    J3DTextureSRTInfo srt;
+                    fn_800B8E14(self->mAnmPointer->mAnmTextureSRTKey,
+                                J2DAnmBase_getFrame(&self->mAnmPointer->mAnmTextureSRTKey->base),
+                                self->mAnmPointer->mTextureSRTIndex[i], &srt);
+                    f32 scaleX = srt.mScaleX;
+                    f32 scaleY = srt.mScaleY;
+                    f32 rotation = 360.0f * (u16)srt.mRotation / 65535.0f;
+                    f32 translationX = srt.mTranslationX;
+                    f32 translationY = srt.mTranslationY;
+                    J2DTexMtx texMtx(lbl_80463210);
+                    fn_800A70C4((J2DTexGenBlock*)&self->mTexGenNum, i, &texMtx);
+                    texMtx.mTexSRT.mScaleX = scaleX;
+                    texMtx.mTexSRT.mScaleY = scaleY;
+                    texMtx.mTexSRT.mRotationDeg = rotation;
+                    texMtx.mTexSRT.mTranslationX = translationX;
+                    texMtx.mTexSRT.mTranslationY = translationY;
+                    fn_800A6F6C((J2DTexGenBlock*)&self->mTexGenNum, i, texMtx);
+                    ((J2DTexGenBlock*)&self->mTexGenNum)->mTexCoord[i].setTexGenMtx(30 + i * 3); /* GX_TEXMTX0 + i * 3 */
+                }
+            }
+        }
+        if (self->mTevBlock != NULL && self->mAnmPointer->mAnmTexPattern != NULL) {
+            for (u8 i = 0; i < 8; i++) {
+                if (self->mAnmPointer->mTexPatternIndex[i] != 0xFFFF) {
+                    JUTTexture* texture = self->mTevBlock->getTexture(i);
+                    if (texture != NULL) {
+                        u16 index = self->mAnmPointer->mTexPatternIndex[i];
+                        u16 texNo;
+                        fn_800B9380(self->mAnmPointer->mAnmTexPattern, index, &texNo);
+                        self->mTevBlock->setTexNo(i, texNo);
+                        const ResTIMG* img = fn_800B9434(self->mAnmPointer->mAnmTexPattern, index);
+                        if (texture->getTexInfo() != img) {
+                            JUTPalette* palette = 0;
+                            s32 tlutName = 0;
+                            if (img->indexTexture != 0) {
+                                palette = fn_800B94F8(self->mAnmPointer->mAnmTexPattern, index);
+                                if (palette->getNumColors() > 0x100) {
+                                    tlutName = i % 4 + 0x10; /* GX_BIGTLUT0 */
+                                } else {
+                                    tlutName = i;
+                                }
+                            }
+                            fn_800925B8(texture, img, palette, tlutName);
+                        }
+                    }
+                }
+            }
+        }
+        if (self->mTevBlock != NULL && self->mAnmPointer->mAnmTevRegKey != NULL) {
+            for (u8 i = 0; i < 4; i++) {
+                if (self->mAnmPointer->mCRegIndex[i] != 0xFFFF) {
+                    GXColorS10 color;
+                    fn_800B9668(self->mAnmPointer->mAnmTevRegKey, self->mAnmPointer->mCRegIndex[i], &color);
+                    self->mTevBlock->setTevColor(i, J2DGXColorS10(color));
+                }
+            }
+            for (u8 i = 0; i < 4; i++) {
+                if (self->mAnmPointer->mKRegIndex[i] != 0xFFFF) {
+                    JUTColor color;
+                    fn_800B9934(self->mAnmPointer->mAnmTevRegKey, self->mAnmPointer->mKRegIndex[i], &color);
+                    self->mTevBlock->setTevKColor(i, color);
+                }
+            }
+        }
+    }
+}
+
 #pragma auto_inline reset
 #pragma cplusplus reset
 

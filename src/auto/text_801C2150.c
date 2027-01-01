@@ -74,10 +74,15 @@ extern const f32 lbl_8053EDC0;
 extern const f32 lbl_8053EDD0;
 extern const f32 lbl_8053EDE8;
 
+#pragma cplusplus on
+
+extern "C" {
 void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 UnkStruct_804C7E70* fn_801C0D70(void); /* returns the lbl_804C7E70 singleton */
 void fn_801D0ED0(UnkActor* self);
 void* fn_804032E8(u32 type, const char* name);
+void fn_801C2150(UnkActor* self);
+}
 
 static inline void Rect_set(Rect* self, f32 left, f32 top, f32 right, f32 bottom) {
     self->left = left;
@@ -91,4 +96,41 @@ static inline void Rect_copy(Rect* self, const Rect* other) {
     self->top = other->top;
     self->right = other->right;
     self->bottom = other->bottom;
+}
+
+void fn_801C2150(UnkActor* self) {
+    s32 i;
+    s32 id;
+
+    fn_801D0ED0(self);
+    self->unk_0x2A8 = self->unk_0x90 >> 8;
+    self->unk_0x2A9 = self->unk_0x90 >> 16;
+    Rect_set(&self->unk_0x60, lbl_8053EDC0, lbl_8053EDC0, lbl_8053EDE8, lbl_8053EDE8);
+    Rect_copy(&self->unk_0x70, &self->unk_0x60);
+    Rect_set(&self->unk_0x80, lbl_8053EDC0, lbl_8053EDC0, lbl_8053EDE8, lbl_8053EDE8);
+    self->unk_0xB0 = 0;
+    self->unk_0x98 = 2;
+    self->unk_0x230 |= 0x380;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053EDD0;
+    self->unk_0x258 = lbl_8053EDD0;
+    if (!lbl_8053AC1C) {
+        lbl_8053AC18 = lbl_80469444;
+        lbl_8053AC1C = 1;
+    }
+    self->mTimg = fn_804032E8('TIMG', lbl_8053AC18);
+    if (self->vtbl->unk_0x34(self)) {
+        self->unk_0x248 = 11;
+    } else {
+        self->unk_0x2B0 = fn_8013CC50(self->mLayer, &self->mPos, 0x4F, 0, 0, NULL, NULL, 1, lbl_8053EDC0);
+        for (i = 0; i < 3; i++) {
+            self->unk_0x2B4[i] = fn_8013CC50(self->mLayer, &self->mPos, lbl_8053EDA8[i], 0, 0, NULL, NULL, 1, lbl_8053EDC0);
+        }
+    }
+    id = self->unk_0x198;
+    fn_801C0D70()->unk_0x50 = id;
 }

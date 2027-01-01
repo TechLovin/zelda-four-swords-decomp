@@ -314,7 +314,7 @@ public:
 class J3DTevBlock {
 public:
     /* 0x08 */ virtual void reset(J3DTevBlock* block);
-    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x0C */ virtual void load();
     /* 0x10 */ virtual void diff(u32 diffFlags);
     /* 0x14 */ virtual void unkVirtual_0x14();
     /* 0x18 */ virtual void unkVirtual_0x18();

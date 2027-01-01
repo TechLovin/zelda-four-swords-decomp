@@ -420,10 +420,7 @@ void fn_8002ED08(JASWaveGroup* self, u32 count, JKRHeap* heap);     /* JASWaveGr
 
 /* what new does with the block it allocated */
 static inline JASBasicWaveBank* constructBasicWaveBank(JASBasicWaveBank* self) {
-    if (self != NULL) {
-        self = fn_8002E90C(self);
-    }
-    return self;
+    return self != NULL ? fn_8002E90C(self) : self;
 }
 
 /* new (heap, 0) JASBasicWaveBank() */
@@ -458,8 +455,11 @@ extern "C" void* fn_8002DD34(const void* stream, JKRHeap* heap) {
     }
     s32 freeSize = fn_80083A3C(heap);
     const THeader* header = (const THeader*)stream;
-    JASBasicWaveBank* block = (JASBasicWaveBank*)fn_8008440C(sizeof(JASBasicWaveBank), heap, 0);
-    JASBasicWaveBank* waveBank = block != NULL ? fn_8002E90C(block) : block;
+    void* block = fn_8008440C(sizeof(JASBasicWaveBank), heap, 0);
+    if (block != NULL) {
+        block = fn_8002E90C((JASBasicWaveBank*)block);
+    }
+    JASBasicWaveBank* waveBank = (JASBasicWaveBank*)block;
     if (waveBank == NULL) {
         return NULL;
     }

@@ -839,6 +839,8 @@ public:
     /* 0x2C */ J3DPacket* mpShapePacket;
     /* 0x30 */ J3DMaterial* mpMaterial;
     /* 0x34 */ u32 mDiffFlag;
+    /* 0x38 */ u32 unk_0x38;
+    /* 0x3C */ void* mpMaterialAnm;
 
     u32 isChanged() const { return mDiffFlag & 0x80000000; }
 };
@@ -980,6 +982,16 @@ J3DTevStage* fn_800BE3F0(J3DTevStage* self) {
     fn_800BE458(self, &lbl_804634F0);
     J3DTevStage_setTevSwapModeInfo(self, &lbl_8053BBCC);
     return self;
+}
+
+void fn_800BE458(J3DTevStage* self, const J3DTevStageInfo* info) {
+    J3DTevStage_setTevColorOp(self, info->mTevColorOp, info->mTevColorBias, info->mTevColorScale, info->mTevColorClamp,
+                              info->mTevColorReg);
+    J3DTevStage_setTevColorAB(self, info->mTevColorA, info->mTevColorB);
+    J3DTevStage_setTevColorCD(self, info->mTevColorC, info->mTevColorD);
+    J3DTevStage_setAlphaABCD(self, info->mTevAlphaA, info->mTevAlphaB, info->mTevAlphaC, info->mTevAlphaD);
+    J3DTevStage_setTevAlphaOp(self, info->mTevAlphaOp, info->mTevAlphaBias, info->mTevAlphaScale, info->mTevAlphaClamp,
+                              info->mTevAlphaReg);
 }
 
 J3DTevOrder* fn_800BE630(J3DTevOrder* self) {

@@ -101,3 +101,121 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
 static inline s32 UnkActor_getLayer(const UnkActor* self) {
     return self->mLayer;
 }
+
+static inline u8 isPlayerInLayer(s32 player, s32 layer) {
+    return fn_8023DE58(player) == layer;
+}
+
+static inline void UnkStruct_801D789C_release(UnkStruct_801D789C* self) {
+    fn_801D789C(self);
+    self->mIsCaught = FALSE;
+}
+
+static inline void UnkStruct_801D789C_updateCooldown(UnkStruct_801D789C* self) {
+    if (self->mCooldown > 0) {
+        self->mCooldown--;
+    }
+}
+
+void fn_801E5754(UnkActor* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (self->mPlayers[i].mIsCaught) {
+            if (!fn_8023F264(i) || fn_80236B50(i) || fn_8022D75C(i) || UnkActor_getLayer(self) != fn_8023DE58(i)) {
+                UnkStruct_801D789C* player = &self->mPlayers[i];
+
+                fn_801D789C(player);
+                player->mIsCaught = FALSE;
+                if (fn_80230188(i)) {
+                    fn_80230224(i, 0);
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < 4; i++) {
+        if (self->mPlayers[i].mCooldown > 0) {
+            if (self->mPlayers[i].mCooldown > 0) {
+                self->mPlayers[i].mCooldown--;
+            }
+        } else if (self->mPlayers[i].mIsCaught || fn_801D08B4(self, i, &self->mPos, self->unk_0x464.mInnerRadius)) {
+            Vec3f pos;
+            Vec3f drawPos;
+            Vec3f pull;
+            Vec2f direction;
+            f32 moveX = self->mPos.x - self->mPrevPos.x;
+            f32 moveY = self->mPos.y - self->mPrevPos.y;
+            const Vec3f* playerPos = fn_8023E724(i);
+
+            pos.x = playerPos->x;
+            pos.y = playerPos->y;
+            pos.z = playerPos->z;
+            if (self->mPlayers[i].mIsCaught) {
+                pos.x += moveX;
+                pos.y += moveY;
+                if (self->mFlags & 0x4000) {
+                    self->mPlayers[i].mCaughtTime++;
+                    if (self->mPlayers[i].mCaughtTime % 40 == 0) {
+                        fn_80236074(i, 10, 0);
+                    }
+                }
+            }
+
+            fn_801EB00C(&self->unk_0x464, &pos, &pull);
+            if (pull.z > lbl_8053F578) {
+                if ((self->mFlags & 0x4000) && !fn_80230188(i) && fn_802300EC(i) && !fn_80236BEC(i)) {
+                    fn_80230C6C(i);
+                    fn_80230AD4(i);
+                    self->mPlayers[i].mIsCaught = TRUE;
+                    fn_8021BD18(&self->mPlayers[i].mAnim, fn_80230CFC(i));
+                }
+                if (!fn_80230188(i)) {
+                    if ((self->mFlags & 0x4000) && !fn_80236BEC(i)) {
+                        pull.x += moveX;
+                        pull.y += moveY;
+                        fn_8023DFF4(i, &pull);
+                        fn_8022CD48(i);
+                    }
+                } else {
+                    u8 isReleased;
+                    u8 isSwallowed;
+                    u8 isHurt;
+
+                    Vec3f_set(&drawPos, pos.x, pos.y, pos.z);
+                    Vec3f_add(&drawPos, &pull);
+                    fn_8021BCBC(&self->mPlayers[i].mAnim);
+                    fn_80230498(i, &drawPos, self->mPlayers[i].mAnim.mFrame, 0xFF, -0x80, -0x80, 0);
+                    fn_8022CB94(i);
+
+                    isReleased = FALSE;
+                    isSwallowed = FALSE;
+                    isHurt = FALSE;
+                    Vec2f_set(&direction, pos.x, pos.y);
+                    direction.x -= pull.x;
+                    direction.y -= pull.y;
+                    if (!(self->mFlags & 0x4000)) {
+                        isReleased = TRUE;
+                        isHurt = fn_80238548(i, 0, &direction, 0x19);
+                    } else if (drawPos.z > self->unk_0x464.mMaxHeight) {
+                        isSwallowed = TRUE;
+                        isHurt = fn_80238548(i, self->unk_0x114, &direction, 0x17);
+                    }
+                    if (isReleased || isSwallowed) {
+                        fn_80230224(i, 0);
+                        fn_801D789C(&self->mPlayers[i]);
+                        self->mPlayers[i].mIsCaught = FALSE;
+                        if (isHurt) {
+                            self->mPlayers[i].mCooldown = 120;
+                        } else {
+                            self->mPlayers[i].mCooldown = 30;
+                        }
+                    }
+                }
+            } else if ((self->mFlags & 0x4000) && !(fn_8023E724(i)->z >= self->unk_0x464.mMaxHeight) && !fn_80236BEC(i)) {
+                fn_8023DFF4(i, &pull);
+                fn_8022CD48(i);
+            }
+        }
+    }
+}

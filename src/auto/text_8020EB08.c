@@ -15,6 +15,15 @@ struct Vec3f {
         z = otherZ;
     }
 
+    Vec3f& operator=(const Vec3f& other) {
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
+        f32 otherZ = other.z;
+
+        *(__vec2x32float__*)&x = xy;
+        z = otherZ;
+        return *this;
+    }
+
     Vec3f& operator-=(const Vec3f& other) {
         *(__vec2x32float__*)&x = *(__vec2x32float__*)&x - *(const __vec2x32float__*)&other.x;
         z -= other.z;
@@ -125,7 +134,9 @@ void fn_8020EB08(UnkActor_8020EB08* self) {
         if (self->mState == 5) {
             fn_80230498(self->mPlayer, &pos, fn_8023CBC0(self->mPlayer), 0xFF, -0x80, -0x80, 1);
         } else {
-            fn_8023DFF4(self->mPlayer, pos - playerPos);
+            Vec3f offset(pos - playerPos);
+
+            fn_8023DFF4(self->mPlayer, offset);
         }
     }
     if ((self->mFlags & 0x4000) && fn_8022DD74(self->unk_0x2C0)) {

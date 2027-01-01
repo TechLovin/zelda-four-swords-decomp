@@ -86,8 +86,8 @@ static inline void Vec3f_subXY(Vec3f* out, const Vec3f* a, const Vec3f* b) {
 
 /* moves the actor by mSpeed towards target, in the xy plane */
 static inline void moveTowards(UnkClass_8035E394* self, const Vec3f& target) {
-    Vec3f dest(target);
     Vec3f delta;
+    Vec3f dest(target);
     f32 length;
 
     Vec3f_subXY(&delta, &dest, &self->mPos);
@@ -98,7 +98,6 @@ static inline void moveTowards(UnkClass_8035E394* self, const Vec3f& target) {
 
 extern "C" void fn_8035CF50(UnkClass_8035E394* self) {
     Vec3f target;
-    f32 length;
     s16 prevAngle;
 
     if (self->mPos.y < lbl_80542948) {
@@ -139,14 +138,8 @@ extern "C" void fn_8035CF50(UnkClass_8035E394* self) {
     }
 
     prevAngle = self->mAngle;
-    Vec3f next = (self->*lbl_804AD594[self->unk_0x270 & 3])();
-    target = next;
-    Vec3f dest(target);
-    Vec3f delta;
-    Vec3f_subXY(&delta, &dest, &self->mPos);
-    length = fn_80093280(&delta);
-    self->mPos.x += delta.x * self->mSpeed / length;
-    self->mPos.y += delta.y * self->mSpeed / length;
+    target = (self->*lbl_804AD594[self->unk_0x270 & 3])();
+    moveTowards(self, target);
 
     if ((self->unk_0x270 & 0xC000U) == 0xC000) {
         if ((u16)self->mAngle >= (u16)lbl_80472798[self->mParams & 7] &&

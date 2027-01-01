@@ -47,7 +47,6 @@ struct UnkStruct_80209640 {
 extern "C" {
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern const f32 lbl_8053F91C;     /* 1.2f, speed on the lines */
-extern const f32 lbl_8053F938;     /* 125.0f, radius of the half circles */
 }
 
 static inline f32 sinShort(s16 angle) {

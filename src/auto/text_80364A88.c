@@ -174,10 +174,6 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
-extern const s32 lbl_80474548[5][4];
-extern const s32 lbl_80474A68[4];
-extern const s32 lbl_80474A78[4];
-extern const s32 lbl_80474A88[4];
 void fn_80364A88(UnkWalker* self) {
     f32 speed;
 

@@ -56,3 +56,47 @@ extern u8 lbl_804B0F10[]; /* UnkStruct_803FC904 vtable */
 
 void dtor_80084580(void* ptr); /* operator delete */
 }
+
+extern "C" UnkStruct_803FC904* fn_803FC904(UnkStruct_803FC904* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B0F10;
+        delete self->unk_0x08;
+        self->unk_0x08 = 0;
+        delete self->unk_0x04;
+        self->unk_0x04 = 0;
+        delete self->unk_0x0C;
+        self->unk_0x0C = 0;
+        delete self->unk_0x10;
+        self->unk_0x10 = 0;
+        delete self->unk_0x14;
+        self->unk_0x14 = 0;
+        for (s32 i = 0; i < 4; i++) {
+            delete self->unk_0x18[i];
+            self->unk_0x18[i] = 0;
+            delete self->unk_0x38[i];
+            self->unk_0x38[i] = 0;
+            delete self->unk_0x28[i];
+            self->unk_0x28[i] = 0;
+            delete self->unk_0x48[i];
+            self->unk_0x48[i] = 0;
+        }
+        delete self->unk_0x60;
+        self->unk_0x60 = 0;
+        for (s32 i = 0; i < 4; i++) {
+            delete self->unk_0x64[i];
+            self->unk_0x64[i] = 0;
+        }
+        delete self->unk_0x58;
+        self->unk_0x58 = 0;
+        delete self->unk_0x5C;
+        self->unk_0x5C = 0;
+        for (s32 i = 0; i < 4; i++) {
+            delete self->unk_0x78[i];
+            self->unk_0x78[i] = 0;
+        }
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

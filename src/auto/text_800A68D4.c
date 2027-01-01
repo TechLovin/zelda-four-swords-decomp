@@ -82,26 +82,27 @@ typedef struct J2DTevStage {
     u8 getColorC() const { return (mData[3] >> 4) & 0x0F; }
     u8 getColorD() const { return mData[3] & 0x0F; }
     u8 getAlphaA() const { return (mData[6] & 0xE0) >> 5; }
-    u8 getAlphaB() const { return (mData[6] >> 2) & 7; }
-    u8 getAlphaC() const { return ((mData[6] & 3) << 1) | ((mData[7] >> 7) & 1); }
-    u8 getAlphaD() const { return (mData[7] >> 4) & 7; }
+    u8 getAlphaB() const { return (mData[6] & 0x1C) >> 2; }
+    u8 getAlphaC() const { return ((mData[6] & 0x03) << 1) | ((mData[7] & 0x80) >> 7); }
+    u8 getAlphaD() const { return (mData[7] & 0x70) >> 4; }
 
-    u8 getCBias() const { return mData[1] & 3; }
+    u8 getCOpMode() const { return (mData[1] & 0x04) >> 2; }
+    u8 getCBias() const { return mData[1] & 0x03; }
     u8 getCScale() const { return (mData[1] & 0x30) >> 4; }
-    u8 getCClamp() const { return (mData[1] >> 3) & 1; }
-    u8 getCReg() const { return (mData[1] >> 6) & 3; }
+    u8 getCClamp() const { return (mData[1] & 0x08) >> 3; }
+    u8 getCReg() const { return (mData[1] & 0xC0) >> 6; }
+    /* bias 3 selects a compare op, which the scale bits and the op bit pick */
     u8 getCOp() const {
-        u8 op = (mData[1] >> 2) & 1;
-        return getCBias() != 3 ? op : op + ((mData[1] >> 4) & 3) * 2 + 8;
+        return getCBias() != 3 ? getCOpMode() : (u8)(getCOpMode() + getCScale() * 2 + 8);
     }
 
-    u8 getABias() const { return mData[5] & 3; }
+    u8 getAOpMode() const { return (mData[5] & 0x04) >> 2; }
+    u8 getABias() const { return mData[5] & 0x03; }
     u8 getAScale() const { return (mData[5] & 0x30) >> 4; }
-    u8 getAClamp() const { return (mData[5] >> 3) & 1; }
-    u8 getAReg() const { return (mData[5] >> 6) & 3; }
+    u8 getAClamp() const { return (mData[5] & 0x08) >> 3; }
+    u8 getAReg() const { return (mData[5] & 0xC0) >> 6; }
     u8 getAOp() const {
-        u8 op = (mData[5] >> 2) & 1;
-        return getABias() != 3 ? op : op + ((mData[5] >> 4) & 3) * 2 + 8;
+        return getABias() != 3 ? getAOpMode() : (u8)(getAOpMode() + getAScale() * 2 + 8);
     }
 
     u8 getRasSel() const { return mData[7] & 3; }

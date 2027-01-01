@@ -141,3 +141,49 @@ static inline void fadePanes4(UnkStruct_80416BD0* self, s32 group, f32 rate) {
     }
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80416BD0(UnkStruct_80416BD0* self) {
+    fn_8042EB24(lbl_8053AEC4);
+
+    self->unk_0x01C = -1;
+    self->unk_0x020 = 5;
+    self->unk_0x109 = 0;
+    self->unk_0x10A = 0;
+    self->unk_0x102 = 0;
+
+    fadePanes0(self, lbl_805439CC);
+    fadePanes1(self, lbl_805439CC);
+    fadePanes2(self, lbl_805439CC);
+    fadePanes3(self, lbl_805439CC);
+    for (s32 i = 0; i < 10; i++) {
+        fadePanes4(self, i, lbl_805439CC);
+    }
+
+    for (s32 i = 0; i < 3; i++) {
+        fn_80402E08(self->unk_0x028[i], lbl_805439CC, lbl_805439C8);
+        self->unk_0x028[i]->unk_0x22 = 0;
+    }
+    fn_80402E08(self->unk_0x034, lbl_805439CC, lbl_805439D4);
+    self->unk_0x034->unk_0x22 = 0;
+    fn_80402E08(self->unk_0x038, lbl_805439CC, lbl_805439DC);
+    self->unk_0x038->unk_0x22 = 0;
+    for (s32 i = 0; i < 10; i++) {
+        fn_80402E08(self->unk_0x03C[i], lbl_805439CC, lbl_805439C8);
+        self->unk_0x03C[i]->unk_0x22 = 0;
+        fn_80402E08(self->unk_0x06C[i], lbl_805439CC, lbl_805439C8);
+        self->unk_0x06C[i]->unk_0x22 = 0;
+    }
+    fn_80402E08(self->unk_0x09C, lbl_805439CC, lbl_805439C8);
+    self->unk_0x09C->unk_0x22 = 0;
+    fn_80402E08(self->unk_0x0A0, lbl_805439CC, lbl_805439DC);
+    self->unk_0x0A0->unk_0x22 = 0;
+
+    self->mScreen->search('Pscur01')->hide();
+    self->mScreen->search('Pscur02')->hide();
+    self->mScreen->search('Pscur03')->hide();
+    self->mScreen->search('Pocur01')->setAlpha(0);
+    self->mScreen->search('Pocur02')->setAlpha(0);
+    self->unk_0x0E0 = 6;
+}
+#pragma cplusplus reset

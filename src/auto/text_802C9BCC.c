@@ -53,20 +53,19 @@ s32 fn_8022EA0C(s32 player);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    f32 z;
-    __vec2x32float__ xy;
-
-    xy = *(const __vec2x32float__*)&src->x;
-    z = src->z;
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
 }
 
-static inline void UnkRect_move(UnkRect* rect, f32 x, f32 y) {
-    rect->left += x;
-    rect->top += y;
-    rect->right += x;
-    rect->bottom += y;
+static inline void UnkRect_copyMoved(UnkRect* dst, const UnkRect* src, f32 x, f32 y) {
+    dst->left = src->left;
+    dst->top = src->top;
+    dst->right = src->right;
+    dst->bottom = src->bottom;
+    dst->left += x;
+    dst->top += y;
+    dst->right += x;
+    dst->bottom += y;
 }
 
 static inline u8 UnkRect_containsPos(const UnkRect* rect, const Vec3f* pos) {
@@ -80,4 +79,91 @@ static inline u8 UnkRect_containsPos(const UnkRect* rect, const Vec3f* pos) {
 
 static inline u8 isPlayerBitSet(s32 player) {
     return (lbl_8053AAF8->unk_0x82 & (u8)(1 << player)) != 0;
+}
+
+void fn_802C9BCC(UnkActor_802C9BCC* self) {
+    UnkRect rect;
+    u8 isInside = FALSE;
+    s32 i;
+
+    rect.left = self->mRect.left;
+    rect.top = self->mRect.top;
+    rect.right = self->mRect.right;
+    rect.bottom = self->mRect.bottom;
+    UnkRect_move(&rect, self->mPos.x, self->mPos.y);
+
+    if (lbl_8053AAF8->unk_0x7E == 1) {
+        for (i = 0; i < 4; i++) {
+            if (isPlayerBitSet(i) == TRUE) {
+                Vec3f pos;
+
+                Vec3f_copy(&pos, fn_8023E724(fn_8022EA0C(i)));
+                if (UnkRect_containsPos(&rect, &pos)) {
+                    isInside = TRUE;
+                    break;
+                }
+            } else {
+                Vec3f pos;
+
+                Vec3f_copy(&pos, fn_8023E724(fn_8022EA0C(i)));
+                if (UnkRect_containsPos(&rect, &pos)) {
+                    isInside = TRUE;
+                    break;
+                }
+            }
+        }
+    } else {
+        Vec3f pos;
+
+        Vec3f_copy(&pos, fn_8023E724(fn_8022EA0C(0)));
+        if (UnkRect_containsPos(&rect, &pos)) {
+            isInside = TRUE;
+        }
+    }
+
+    switch (self->mState) {
+        case 0:
+            if (isInside) {
+                self->mState = 1;
+            }
+            break;
+        case 1:
+            if (self->unk_0x240) {
+                fn_8013CC50(self->mLayer, &self->mPos, 0x564, 0, 0, NULL, NULL, 1, lbl_80540D80);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x503, 1, 0, NULL, NULL, 1, lbl_80540D74);
+                fn_801F0E34(self, 0x30003, 0);
+                self->unk_0x240 = FALSE;
+                self->unk_0x11C = 0;
+            }
+            if (self->unk_0x241) {
+                self->mAlpha -= 12;
+                if (self->mAlpha < 0) {
+                    self->mAlpha = 0;
+                    self->mState = 2;
+                }
+            }
+            if (!isInside) {
+                self->mState = 3;
+            }
+            break;
+        case 2:
+            if (!isInside) {
+                self->mState = 3;
+            }
+            break;
+        case 3:
+            if (self->unk_0x241 <= 0xFF) {
+                self->mAlpha += 12;
+                if (self->mAlpha >= 0xFF) {
+                    self->mAlpha = 0xFF;
+                    self->mState = 0;
+                }
+            }
+            if (isInside) {
+                self->mState = 1;
+            }
+            break;
+        case 4:
+            break;
+    }
 }

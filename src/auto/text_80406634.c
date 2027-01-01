@@ -214,7 +214,7 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 }
 
 void fn_80406634(UnkStruct_80405B10* self, s32 kind, u8 arg2) {
-    const UnkStruct_8048C1F8* tables = &lbl_8048C1F8;
+    const UnkStruct_8048C1F8* tables = (const UnkStruct_8048C1F8*)&lbl_8048C1F8;
     UnkDrawParams params;
     Vec3f pos;
     f32 x;
@@ -227,9 +227,8 @@ void fn_80406634(UnkStruct_80405B10* self, s32 kind, u8 arg2) {
         self->unk_0x432 = 0;
     }
 
-    const UnkPoint* points = tables->mPoints[0];
-    x = points[self->unk_0x348 + self->unk_0x340 * 4].x;
-    y = points[self->unk_0x348 + self->unk_0x340 * 4].y;
+    x = getPointX(tables->mPoints[0], self->unk_0x348 + self->unk_0x340 * 4);
+    y = getPointY(tables->mPoints[0], self->unk_0x348 + self->unk_0x340 * 4);
     if (!arg2) {
         y -= lbl_805438D8;
     }
@@ -250,9 +249,7 @@ void fn_80406634(UnkStruct_80405B10* self, s32 kind, u8 arg2) {
 
     if (self->unk_0x308 == NULL) {
         self->unk_0x308 = fn_8013CC50(0, &pos, 0x32C, 1, 0, NULL, NULL, 1, lbl_805438BC);
-        const u8(*colors)[3] = tables->mColors;
-        setGlobalPrmColor(self->unk_0x308, colors[self->unk_0x340][0], colors[self->unk_0x340][1],
-                          colors[self->unk_0x340][2]);
+        setColorFromTable(self->unk_0x308, tables->mColors, self->unk_0x340);
     } else {
         fn_8013CB44(self->unk_0x308, &pos, 1, 0, 1);
     }
@@ -263,6 +260,6 @@ void fn_80406634(UnkStruct_80405B10* self, s32 kind, u8 arg2) {
         fn_8013CB44(self->unk_0x30C, &pos, 1, 0, 1);
     }
 
-    const s32* sprites = tables->mSprites;
-    drawSprite(&pos, tables->mFileName, sprites[kind] + self->unk_0x432 % 6, lbl_805438BC, lbl_805438BC, &params);
+    drawSprite(&pos, tables->mFileName, getSprite(tables->mSprites, kind) + self->unk_0x432 % 6, lbl_805438BC, lbl_805438BC,
+               &params);
 }

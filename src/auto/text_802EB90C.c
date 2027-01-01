@@ -34,13 +34,6 @@ typedef struct UnkStruct_8053AB10 {
     /* 0x20 */ void* unk_0x20;
 } UnkStruct_8053AB10;
 
-typedef struct UnkActor UnkActor;
-
-typedef struct UnkActorVtable {
-    /* 0x00 */ u8 unk_0x00[0x54];
-    /* 0x54 */ u8 (*unk_0x54)(UnkActor* self);
-} UnkActorVtable;
-
 /* same actor as in text_802EBDCC.c (init) */
 struct UnkActor {
     /* 0x08 */ virtual void unkVirtual_0x08();

@@ -157,6 +157,22 @@ static inline void setGlobalPrmColor(JPABaseEmitter* emitter, u8 r, u8 g, u8 b) 
     emitter->mGlobalPrmColor.b = b;
 }
 
+static inline void setColorFromTable(JPABaseEmitter* emitter, const u8 (*colors)[3], s32 row) {
+    setGlobalPrmColor(emitter, colors[row][0], colors[row][1], colors[row][2]);
+}
+
+static inline s16 getPointX(const UnkPoint* points, s32 index) {
+    return points[index].x;
+}
+
+static inline s16 getPointY(const UnkPoint* points, s32 index) {
+    return points[index].y;
+}
+
+static inline s32 getSprite(const s32* sprites, s32 kind) {
+    return sprites[kind];
+}
+
 static inline void drawSprite(Vec3f* pos, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params) {
     void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', fileName);
     fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, scaleX, scaleY, params);
@@ -195,4 +211,58 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_80406634(UnkStruct_80405B10* self, s32 kind, u8 arg2) {
+    const UnkStruct_8048C1F8* tables = &lbl_8048C1F8;
+    UnkDrawParams params;
+    Vec3f pos;
+    f32 x;
+    f32 y;
+
+    UnkDrawParams_init(&params);
+
+    self->unk_0x432++;
+    if (self->unk_0x432 >= 6000) {
+        self->unk_0x432 = 0;
+    }
+
+    const UnkPoint* points = tables->mPoints[0];
+    x = points[self->unk_0x348 + self->unk_0x340 * 4].x;
+    y = points[self->unk_0x348 + self->unk_0x340 * 4].y;
+    if (!arg2) {
+        y -= lbl_805438D8;
+    }
+
+    pos.x = self->unk_0x3A0 + x * (lbl_805438C4 / getFbWidth(lbl_8053A980));
+    pos.y = self->unk_0x3A4 + y * (lbl_805438CC / getEfbHeight(lbl_8053A980));
+    pos.z = lbl_80543898;
+
+    fn_8005E8DC(0);
+    fn_8005E8DC(1);
+    fn_8005E8DC(2);
+    fn_8005E8DC(3);
+
+    params.unk_0x26 = 0;
+    params.unk_0x1D = 1;
+    params.unk_0x1C = 1;
+    params.mPaletteMap.unk_0x10.rgba.a = lbl_805438DC * self->mAlpha;
+
+    if (self->unk_0x308 == NULL) {
+        self->unk_0x308 = fn_8013CC50(0, &pos, 0x32C, 1, 0, NULL, NULL, 1, lbl_805438BC);
+        const u8(*colors)[3] = tables->mColors;
+        setGlobalPrmColor(self->unk_0x308, colors[self->unk_0x340][0], colors[self->unk_0x340][1],
+                          colors[self->unk_0x340][2]);
+    } else {
+        fn_8013CB44(self->unk_0x308, &pos, 1, 0, 1);
+    }
+
+    if (self->unk_0x30C == NULL) {
+        self->unk_0x30C = fn_8013CC50(0, &pos, 0x184, 1, 0, NULL, NULL, 1, lbl_805438BC);
+    } else {
+        fn_8013CB44(self->unk_0x30C, &pos, 1, 0, 1);
+    }
+
+    const s32* sprites = tables->mSprites;
+    drawSprite(&pos, tables->mFileName, sprites[kind] + self->unk_0x432 % 6, lbl_805438BC, lbl_805438BC, &params);
 }

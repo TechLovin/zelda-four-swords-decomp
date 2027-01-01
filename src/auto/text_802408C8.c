@@ -22,12 +22,18 @@ struct Vec3f {
     f32 z;
 };
 
+/* a Vec3f seen as a pair and a single */
+struct Vec3fPair {
+    __vec2x32float__ xy;
+    f32 z;
+};
+
 static inline void Vec3f_Copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
+    __vec2x32float__ xy = ((const Vec3fPair*)src)->xy;
 
     dst->z = z;
-    *(__vec2x32float__*)&dst->x = xy;
+    ((Vec3fPair*)dst)->xy = xy;
 }
 
 class UnkPlayer;
@@ -110,3 +116,15 @@ public:
     /* 0x1210 */ u8 unk_0x1210[0x1216 - 0x1210];
     /* 0x1216 */ u8 unk_0x1216;
 };
+
+extern "C" void fn_802408C8(UnkPlayer* self, s32 id, const Vec3f* pos) {
+    if (self->mLeader >= 0) {
+        return;
+    }
+    if (self->isOnScreen(id, pos) && !fn_80270A8C(self) && !self->unk_0xCE8) {
+        fn_80248004(self, 5, 0);
+        if (self->getMode() == 5) {
+            self->resetTrail(pos->x, pos->y, pos->z);
+        }
+    }
+}

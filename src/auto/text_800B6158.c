@@ -1714,7 +1714,6 @@ void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32
 void fn_800B5CCC(J2DTexMtx* self, u32 index); /* J2DTexMtx::load(u32) */
 }
 
-#define J2D_DECLS_AT_TOP
 /* the GX write gather pipe */
 typedef union PPCWGPipe {
     u8 u8;

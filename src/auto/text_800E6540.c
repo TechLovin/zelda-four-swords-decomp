@@ -1434,6 +1434,36 @@ void fn_800E70C0(void) {
     fn_8005B6BC(0, 0, 0, 0x1E, 0, 0x7D); /* GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, GX_FALSE, GX_PTIDENTITY */
 }
 
+void fn_800E70F8(JPAEmitterWorkData* work) {
+    JPABaseShape* shape = work->mResource->mBaseShape;
+    f32 frame = work->mEmitter->mTick;
+    f32 centerS = 0.5f * (1.0f + JPABaseShape_getTilingS(shape));
+    f32 centerT = 0.5f * (1.0f + JPABaseShape_getTilingT(shape));
+    f32 transX = frame * JPABaseShape_getIncTransX(shape) + JPABaseShape_getInitTransX(shape);
+    f32 transY = frame * JPABaseShape_getIncTransY(shape) + JPABaseShape_getInitTransY(shape);
+    f32 scaleX = frame * JPABaseShape_getIncScaleX(shape) + JPABaseShape_getInitScaleX(shape);
+    f32 scaleY = frame * JPABaseShape_getIncScaleY(shape) + JPABaseShape_getInitScaleY(shape);
+    s16 angle = frame * JPABaseShape_getIncRot(shape) + JPABaseShape_getInitRot(shape);
+    f32 sin = JMASSin(angle);
+    f32 cos = JMASCos(angle);
+    Mtx mtx;
+
+    mtx[0][0] = scaleX * cos;
+    mtx[0][1] = -scaleX * sin;
+    mtx[0][2] = 0.0f;
+    mtx[0][3] = scaleX * (sin * (centerT + transY) - cos * (centerS + transX)) + centerS;
+    mtx[1][0] = scaleY * sin;
+    mtx[1][1] = scaleY * cos;
+    mtx[1][2] = 0.0f;
+    mtx[1][3] = -scaleY * (sin * (centerS + transX) + cos * (centerT + transY)) + centerT;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
+    mtx[2][2] = 1.0f;
+    mtx[2][3] = 0.0f;
+    fn_8005FEC8(mtx, 0x1E, 1); /* GX_TEXMTX0, GX_MTX2x4 */
+    fn_8005B6BC(0, 1, 4, 0x1E, FALSE, 0x7D); /* GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX0, GX_PTIDENTITY */
+}
+
 void fn_800E7290(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     JPABaseShape* shape = work->mResource->mBaseShape;
     f32 frame = ptcl->mAge;

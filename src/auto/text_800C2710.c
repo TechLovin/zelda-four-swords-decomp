@@ -2333,6 +2333,8 @@ void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* 
 void fn_800BC900(void);    /* J3DShapePacket::J3DShapePacket */
 void fn_800BC958(void);    /* J3DShapePacket::~J3DShapePacket */
 
+void fn_800BF700(J3DMaterial* self);  /* J3DMaterial::setCurrentMtx */
+extern u32 lbl_8053A9E0;              /* J3DDrawBuffer::entryNum */
 void fn_800C8C10(J3DJoint* self);     /* J3DJoint::entryIn */
 void fn_800DF908(J3DModelData* self); /* J3DModelData::syncJ3DSysFlags */
 extern J3DMtxBuffer* lbl_8053A9E8; /* J3DMtxCalc::mMtxBuffer */

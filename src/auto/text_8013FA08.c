@@ -30,7 +30,11 @@ struct UnkScene {
 };
 
 struct UnkActor_8013FA08 {
-    s32 getFrameIndex(s32 frame) const { return mDirection * 4 + frame; }
+    // four frames per direction, starting at index
+    s32 getFrameIndex(s32 index, s32 frame) const {
+        index += mDirection * 4 + frame;
+        return index;
+    }
     s32 getTimerBit(s32 shift) const { return (mTimer >> shift) & 1; }
     s32 getFrame() const {
         if (mState == 2 || mState == 1) {
@@ -184,7 +188,6 @@ static inline s32 getIcon(const UnkActor_8013FA08* self) {
 extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
     UnkDrawParams params;
     Mtx mtx;
-    s32 index;
 
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
@@ -206,15 +209,12 @@ extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
         if (self->mParams == 1) {
             base = 0x446;
         }
-        index = self->mDirection * 4 + frame;
-        fn_801EF574(lbl_80465A80, base + index, &pos, &params);
+        fn_801EF574(lbl_80465A80, base + getSobIndex(self, frame), &pos, &params);
         fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, getIcon(self) + 0x158, false, 2, -1, 0, 0, 0);
     } else if (self->mParams == 1) {
-        index = self->mDirection * 4 + frame;
-        fn_801F02BC(self, lbl_80465A80, index + 0x446, 1.0f, 1.0f, &params, 7, 0, 0);
+        fn_801F02BC(self, lbl_80465A80, getSobIndex(self, frame) + 0x446, 1.0f, 1.0f, &params, 7, 0, 0);
     } else {
-        index = self->mDirection * 4 + frame;
-        fn_801F02BC(self, lbl_80465A80, index, 1.0f, 1.0f, &params, 7, 0, 0);
+        fn_801F02BC(self, lbl_80465A80, getSobIndex(self, frame), 1.0f, 1.0f, &params, 7, 0, 0);
     }
 }
 #pragma cplusplus reset

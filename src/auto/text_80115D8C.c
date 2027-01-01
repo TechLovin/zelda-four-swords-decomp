@@ -52,6 +52,14 @@ static inline f32 cosS(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
+static inline void Vec2f_Rotate(Vec2f* dst, const Vec2f* src, s16 angle) {
+    f32 cos = cosS(angle);
+    f32 sin = sinS(angle);
+
+    dst->x = src->x * cos - src->y * sin;
+    dst->y = src->x * sin + src->y * cos;
+}
+
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
@@ -89,40 +97,42 @@ static inline void Vec3f_Sub(Vec3f* dst, const Vec3f* a, const Vec3f* b) {
 void fn_80115D8C(UnkActor* self, const Vec3f* __restrict pos, Vec3f* __restrict offset) {
     Vec3f target;
     f32 length;
-    f32 x;
-    f32 y;
-    f32 lengthSq;
-    f32 dy;
-    f32 dx;
 
     Vec3f_Set(offset, lbl_8053C6D0, lbl_8053C6D0, lbl_8053C6D0);
     if (pos->z <= lbl_8053C6E4) {
-        dx = pos->x - self->mPos.x;
-        dy = pos->y - self->mPos.y;
-        if (square(dx) + square(dy) <= lbl_8053C6FC) {
-            f32 sin = sinS(-0x600);
-            f32 cos = cosS(-0x600);
+        if (square(pos->x - self->mPos.x) + square(pos->y - self->mPos.y) <= lbl_8053C6FC) {
+            Vec2f delta;
+            Vec2f dir;
+            f32 lengthSq;
+            f32 cos;
+            f32 sin;
 
-            x = dx * cos - dy * sin;
-            y = dx * sin + dy * cos;
-            lengthSq = x * x + y * y;
+            delta.x = pos->x - self->mPos.x;
+            delta.y = pos->y - self->mPos.y;
+            cos = cosS(-0x600);
+            sin = sinS(-0x600);
+            dir.x = delta.x * cos - delta.y * sin;
+            dir.y = delta.x * sin + delta.y * cos;
+            lengthSq = dir.x * dir.x + dir.y * dir.y;
             if (lengthSq <= lbl_8053C6F4 * lbl_80539D44[0]) {
-                x = lbl_8053C6D0;
-                y = lbl_8053C700;
+                dir.x = lbl_8053C6D0;
+                dir.y = lbl_8053C700;
             } else {
                 length = sqrtf(lengthSq);
                 fn_801CD950(&length, lbl_8053C704, lbl_8053C708);
                 if (!(lengthSq <= lbl_8053C6F4 * lbl_80539D44[0])) {
-                    f32 scale = x * x + y * y;
+                    f32 scale = dir.x * dir.x + dir.y * dir.y;
 
                     scale = invSqrt(scale);
-                    x *= scale;
-                    y *= scale;
+                    dir.x *= scale;
+                    dir.y *= scale;
                 }
-                x *= length;
-                y *= length;
+                dir.x *= length;
+                dir.y *= length;
             }
-            Vec3f_Set(&target, x + self->mPos.x, y + self->mPos.y, pos->z);
+            target.x = dir.x + self->mPos.x;
+            target.y = dir.y + self->mPos.y;
+            target.z = pos->z;
             Vec3f_Sub(offset, &target, pos);
             offset->z = lbl_8053C70C;
         }

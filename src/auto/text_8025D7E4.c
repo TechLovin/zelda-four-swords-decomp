@@ -36,13 +36,6 @@ extern const Vec3f lbl_8046AFE0[4]; /* velocity for each direction */
 extern f32 lbl_80539D44[]; // __float_epsilon
 extern void* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_805400C0; /* 0.5f */
-extern const f32 lbl_805400C4; /* 0.0f */
-extern const f32 lbl_805400D4;
-extern const f32 lbl_805400D8; /* 32.0f */
-extern const f32 lbl_805400E0;
-extern const f32 lbl_805400FC; /* 3.0f */
-extern const f32 lbl_80540130; /* -8.0f */
 
 void fn_80134DE4(void* self, s32 arg1, s32 arg2);
 void fn_8024F0E8(UnkActor* self, s32 arg1);
@@ -101,31 +94,31 @@ void fn_8025D7E4(UnkActor* self) {
     Vec3f direction;
     Vec3f pos;
     Vec3f sum;
+    const Vec3f* velocity;
 
     self->unk_0x124D = 1;
     self->unk_0x458 = 0;
-    self->mVelocity.x = lbl_8046AFE0[self->mDirection].x;
-    self->mVelocity.y = lbl_8046AFE0[self->mDirection].y;
-    self->mVelocity.z = lbl_8046AFE0[self->mDirection].z;
+    velocity = &lbl_8046AFE0[self->mDirection];
+    Vec3f_set(&self->mVelocity, velocity->x, velocity->y, velocity->z);
     fn_8024F0E8(self, 0x20010);
-    if (lbl_805400C4 != self->mVelocity.y) {
-        fn_802D79E8(fn_802D6A9C(), self->mLayer, lbl_805400E0, lbl_805400C4, 0);
+    if (0.0f != self->mVelocity.y) {
+        fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, 4.0f, 0.0f);
     } else {
-        fn_802D79E8(fn_802D6A9C(), self->mLayer, lbl_805400C4, lbl_805400E0, 0);
+        fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, 0.0f, 4.0f);
     }
     fn_80134DE4(lbl_8053AAF8, 1, 0);
     if (self->mDirection == 0 || self->mDirection == 1) {
-        Vec3f_set(&offset, lbl_805400C4, lbl_80540130, lbl_805400C4);
+        Vec3f_set(&offset, 0.0f, -8.0f, 0.0f);
     } else {
-        offset.x = offset.y = offset.z = lbl_805400C4;
+        offset.x = offset.y = offset.z = 0.0f;
     }
-    Vec3f_set(&direction, -self->mVelocity.x, -self->mVelocity.y, lbl_805400C4);
+    Vec3f_set(&direction, -self->mVelocity.x, -self->mVelocity.y, 0.0f);
     Vec3f_normalize(&direction);
     Vec3f_copy(&sum, &self->mPos);
     Vec3f_add(&sum, &offset);
     Vec3f_copy(&pos, &sum);
     if (self->mLayer < 8) {
-        fn_802F601C(lbl_8053AB10->unk_0x20, &pos, 3, &direction, lbl_805400D4, lbl_805400D4);
+        fn_802F601C(lbl_8053AB10->unk_0x20, &pos, 3, &direction, 1.0f, 1.0f);
     }
     self->unk_0xB9C = 1;
 }

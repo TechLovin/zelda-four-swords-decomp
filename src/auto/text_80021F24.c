@@ -222,6 +222,47 @@ static inline bool JAISeq_prepareGetSeqData(JAISeq* self) {
     return false;
 }
 
+void fn_800254FC(JAISoundParams* self, const JASSoundParams& in, JASSoundParams* out, f32 volume); /* JAISoundParams::mixOutAll */
+void fn_80025BCC(JAISound* self, JASTrack* track);                   /* JAISound::initTrack_JAISound_ */
+void fn_80036310(JASTrack* self, u32 count);                         /* JASTrack::setChannelMgrCount */
+void fn_80036420(JASTrack* self);                                    /* JASTrack::init */
+void fn_800367C4(JASTrack* self, s32 index, JASSoundParams* params); /* JASTrack::assignExtBuffer */
+void fn_800367D8(JASTrack* self, void* base, u32 offset);            /* JASTrack::setSeqData */
+void fn_800367F8(JASTrack* self);                                    /* JASTrack::startSeq */
+void fn_80036848(JASTrack* self);                                    /* JASTrack::stopSeq */
+void fn_80037F1C(JASTrack* self, bool mute);                         /* JASTrack::mute */
+void fn_800383D4(JASTrack* self, bool pause);                        /* JASTrack::pause */
+void fn_80038744(JASTrack* self, f32 tempo);                         /* JASTrack::updateTempo */
+
+static inline void JAISeq_stopTrack(JAISeq* self) {
+    switch (self->mTrack.mTrackStatus) {
+    case 0:
+        break;
+    case 1:
+        fn_80036848(&self->mTrack);
+        break;
+    case 2:
+        break;
+    }
+}
+
+static inline void JAISeq_startTrack(JAISeq* self, const JASSoundParams& params) {
+    if (self->mTrack.mTrackStatus == 2) {
+        fn_80036420(&self->mTrack);
+    }
+
+    if (self->mSound.mAudible != 0) {
+        fn_80025BCC(&self->mSound, &self->mTrack);
+    } else {
+        fn_800254FC(&self->mSound.mSoundParams, params, &self->mParams, self->mSound.mFader.getIntensity());
+        fn_80036310(&self->mTrack, 1);
+        fn_800367C4(&self->mTrack, 0, &self->mParams);
+    }
+    self->mPlaying = TRUE;
+    fn_800367D8(&self->mTrack, self->mSeqData.mBase, self->mSeqData.mOffset);
+    fn_800367F8(&self->mTrack);
+}
+
 JAISeq* fn_80021F24(JAISeq* self, JAISeqMgr* seqMgr, JAISeqStrategyMgr* strategyMgr, s32 param_3) {
     fn_80086E2C(self->mLink, self);
     fn_80025574(&self->mSound);

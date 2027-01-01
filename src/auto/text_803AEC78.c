@@ -58,10 +58,6 @@ u32 fn_80309C4C(void* self, u32 mask, s32 playerCount);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
 
-/* y offset of a sliding pane, 12 frames from its resting place to -150 */
-inline f32 getSlideOffset(s32 frame) {
-    return lbl_80543404 * ((f32)frame / lbl_80543408);
-}
 
 extern "C" void fn_803AEC78(UnkActor_803AEC78* self) {
     self->mTimer--;

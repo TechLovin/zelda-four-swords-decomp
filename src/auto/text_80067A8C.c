@@ -579,10 +579,16 @@ static inline void TProcessor_setBegin(TProcessor* self, TResource* resource, co
     self->unkVirtual_0x10(entry, text);
 }
 
-static inline void copyTexts(const char* const* first, const char* const* last, const char** dest) {
-    for (; first < last; first++, dest++) {
+/* std::copy and the helper it forwards to */
+static inline const char** copyTexts_(const char* const* first, const char* const* last, const char** dest) {
+    for (; first < last; ++first, ++dest) {
         *dest = *first;
     }
+    return dest;
+}
+
+static inline const char** copyTexts(const char* const* first, const char* const* last, const char** dest) {
+    return copyTexts_(first, last, dest);
 }
 
 /* replaces the stack of texts to return to */

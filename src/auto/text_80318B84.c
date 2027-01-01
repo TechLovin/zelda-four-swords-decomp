@@ -53,8 +53,8 @@ static inline Vec3f* Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)src;
     f32 z = src->z;
 
-    *(__vec2x32float__*)dst = xy;
     dst->z = z;
+    *(__vec2x32float__*)dst = xy;
     return dst;
 }
 

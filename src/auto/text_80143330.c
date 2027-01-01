@@ -52,7 +52,7 @@ typedef struct UnkActor_80142684 {
     /* 0x258 */ s32 unk_0x258;
     /* 0x25C */ s32 mFrame;
     /* 0x260 */ Vec3f unk_0x260;
-    /* 0x26C */ s16 mAngle;
+    /* 0x26C */ u16 mAngle;
     /* 0x26E */ u8 unk_0x26E[0x270 - 0x26E];
     /* 0x270 */ f32 mAlpha;
 } UnkActor_80142684;
@@ -98,8 +98,6 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
 }
 
 void fn_80143330(UnkActor_80142684* self) {
-    s32 direction;
-
     self->unk_0x060 = lbl_8053CF38;
     self->unk_0x064 = lbl_8053CF38;
     self->unk_0x068 = lbl_8053CF94;
@@ -140,8 +138,8 @@ void fn_80143330(UnkActor_80142684* self) {
         self->mAlpha = lbl_8053CF34;
         self->mPos.z = lbl_8053CF98;
         self->unk_0x238 = 30;
-        self->mVelocity.x = lbl_8053CF9C * lbl_8052EBC0[self->mAngle >> 5].sin;
-        self->mVelocity.y = lbl_8053CF9C * lbl_8052EBC0[self->mAngle >> 5].cos;
+        self->mVelocity.x = lbl_8053CF9C * lbl_8052EBC0[(u16)self->mAngle >> 5].sin;
+        self->mVelocity.y = lbl_8053CF9C * lbl_8052EBC0[(u16)self->mAngle >> 5].cos;
         self->unk_0x230 = 0;
         break;
     case 4:
@@ -173,9 +171,5 @@ void fn_80143330(UnkActor_80142684* self) {
         break;
     }
 
-    direction = 0;
-    if (self->mVelocity.x < lbl_8053CF34) {
-        direction = 1;
-    }
-    self->mFrame = lbl_8049F2B8[direction * 8 + self->unk_0x258];
+    UnkActor_80142684_updateFrame(self);
 }

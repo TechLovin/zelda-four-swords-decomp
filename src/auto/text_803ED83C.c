@@ -49,3 +49,48 @@ static inline void clearPlayerBit(UnkStruct_8053AAF8* self, s32 player) {
 
 #pragma exceptions reset
 #pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma exceptions on
+extern "C" void fn_803ED83C(UnkClass_803ED83C* self) {
+    s32 i;
+
+    self->mControllerCount = 0;
+    if (self->unk_0x1BC == 0) {
+        if (fn_8030A3B0(lbl_8053AD30, fn_8030AAF4(0))) {
+            setPlayerBit(lbl_8053AAF8, 4);
+            self->mControllerCount++;
+        } else {
+            clearPlayerBit(lbl_8053AAF8, 4);
+        }
+        clearPlayerBit(lbl_8053AAF8, 5);
+        clearPlayerBit(lbl_8053AAF8, 6);
+        clearPlayerBit(lbl_8053AAF8, 7);
+    } else {
+        for (i = 0; i < 4; i++) {
+            if (i <= self->unk_0x1BC) {
+                if (fn_8030A308(lbl_8053AD30, fn_8030AAF4(i))) {
+                    setPlayerBit(lbl_8053AAF8, i + 4);
+                    self->mControllerCount++;
+                } else {
+                    clearPlayerBit(lbl_8053AAF8, i + 4);
+                }
+            } else {
+                clearPlayerBit(lbl_8053AAF8, i + 4);
+            }
+        }
+    }
+
+    if (self->unk_0x26E == 0 || self->mState == 6) {
+        if (self->mState != 15) {
+            (self->*lbl_804B08BC[self->mState])();
+        } else {
+            (self->*lbl_804B08BC[self->unk_0x1D8])();
+        }
+        for (i = 0; i < 4; i++) {
+            fn_80456154(self->unk_0x07C[i]);
+        }
+    }
+}
+#pragma exceptions reset
+#pragma cplusplus reset

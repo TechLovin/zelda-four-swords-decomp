@@ -89,13 +89,20 @@ void fn_80458408(void* self, s32 soundId, u8 enabled);
 void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
 }
 
+extern "C" void* fn_80084370(u32 size);   /* operator new */
+extern "C" void dtor_80084580(void* ptr); /* operator delete */
+
 class UnkClass_803EE254 : public UnkStruct_803EE254 {
 public:
+    void* operator new(u32 size) { return fn_80084370(size); }
+    void operator delete(void* ptr) { dtor_80084580(ptr); }
     UnkClass_803EE254() { fn_803EE254(this); }
 };
 
 class UnkClass_803FCBC4 : public UnkStruct_803FCBC4 {
 public:
+    void* operator new(u32 size) { return fn_80084370(size); }
+    void operator delete(void* ptr) { dtor_80084580(ptr); }
     UnkClass_803FCBC4() { fn_803FCBC4(this); }
 };
 #pragma cplusplus reset

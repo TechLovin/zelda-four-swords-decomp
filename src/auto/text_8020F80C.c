@@ -202,13 +202,13 @@ void fn_8020F80C(UnkActor_8020F798* self, s32 index) {
         params.unk_0x1D = fn_8023CB24(self->mPlayer) + 1;
         arg5 = 2;
         Mtx_clearTranslation(mtx);
-        Mtx_setScale(mtx, lbl_8053FA94, lbl_8053FA94, lbl_8053FA98);
+        Mtx_setScale(mtx, 1.0f, 1.0f, -1.0f);
         params.mMtx = &mtx;
         self->mPos.z -= lbl_8046A238[self->unk_0x350].unk_0x10;
     }
     if (self->mLayer < 8) {
         void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_8046A458);
-        fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_8053FA94, lbl_8053FA94, &params);
+        fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, 1.0f, 1.0f, &params);
     }
     if (self->mLayer == 8) {
         Vec3f pos;

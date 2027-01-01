@@ -42,9 +42,52 @@ u8 fn_8022BA58(s32 layer, const Vec3f* pos);
 u8 fn_8030C2A8(void* self, const Vec3f* pos);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
+}
 
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+void fn_8021835C(UnkActor* self) {
+    if (self->unk_0x248 == 1) {
+        Vec3f pos;
+        Vec3f left;
+        Vec3f right;
+        u8 isInside = FALSE;
+
+        fn_801CE010(self, &pos);
+        Vec3f_copy(&left, &pos);
+        Vec3f_copy(&right, &pos);
+        if (self->mRight - self->mLeft > lbl_8053FC40) {
+            left.x += self->mLeft;
+            right.x += self->mRight;
+        }
+        if (fn_801CD2F8(self->mLayer)) {
+            if (fn_8022BA58(self->mLayer, &left) && fn_8022BA58(self->mLayer, &right)) {
+                isInside = TRUE;
+            }
+        } else {
+            if (fn_8030C2A8(lbl_8053AB10->unk_0x24, &left) && fn_8030C2A8(lbl_8053AB10->unk_0x24, &right)) {
+                isInside = TRUE;
+            }
+        }
+        if (isInside) {
+            if (!(self->mFlags & 0x200000) && !(self->mFlags & 0x4000)) {
+                if (!fn_801E1DE8(self)) {
+                    if (self->mFlags & 0x20000) {
+                        fn_801F0E34(self, 0x5001C, 0);
+                    } else {
+                        fn_801F0E34(self, 0x50018, 0);
+                    }
+                }
+                self->mFlags |= 0x200000;
+            }
+        } else {
+            if ((self->mFlags & 0x200000) && !(self->mFlags & 0x400000) && (self->mFlags & 0x4000) &&
+                !(self->mFlags & 0x80000) && self->unk_0x2BC >= 0) {
+                if (!fn_801E1DE8(self)) {
+                    fn_801F0E34(self, 0x5001B, 0);
+                }
+                self->mFlags |= 0x400000;
+            }
+        }
+    }
 }

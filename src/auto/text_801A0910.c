@@ -133,9 +133,9 @@ static inline void UnkVolleyballScreen_setUnk10(u8 value) {
     lbl_8053AF28->mFlags |= 1;
 }
 
-static inline void UnkVolleyballScreen_setTime(s32 seconds, s32 frames) {
+static inline void UnkVolleyballScreen_setTime(u8 seconds, u8 hundredths) {
     lbl_8053AF28->mSeconds = seconds;
-    lbl_8053AF28->mHundredths = 100.0f * (f32)frames / 60.0f;
+    lbl_8053AF28->mHundredths = hundredths;
     lbl_8053AF28->mFlags |= 2;
 }
 

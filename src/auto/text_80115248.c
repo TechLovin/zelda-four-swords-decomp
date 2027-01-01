@@ -43,6 +43,15 @@ struct Vec3f {
         z = other.z;
     }
 
+    Vec3f& operator=(const Vec3f& other) {
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
+        f32 otherZ = other.z;
+
+        *(__vec2x32float__*)&x = xy;
+        z = otherZ;
+        return *this;
+    }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
@@ -90,3 +99,43 @@ void fn_802D7440(void* self, s32 arg1);
 
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80115248(Actor* self) {
+    s32 i;
+
+    fn_8010DF98(self);
+    self->unk_0x238 = self->mParams & 0xFF;
+    self->mFlag = (self->mParams >> 22) & 0x1F;
+    self->unk_0x260 = lbl_8053AAF8->unk_0xA4->getResource('????', lbl_80539F00);
+    fn_801D2608((AnimPlayer*)self->anim, lbl_8049D820, 7);
+    switch (self->unk_0x238) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            fn_801D22DC((AnimPlayer*)self->anim, 4, 2, 0);
+            break;
+        case 6:
+        default:
+            fn_801D22DC((AnimPlayer*)self->anim, 6, 2, 0);
+            break;
+    }
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_8053C69C);
+    self->mPos.y -= lbl_8053C67C;
+
+    Vec3f pos[5] = {
+        self->mPos,
+        Vec3f(self->unk_0x024.x - lbl_8053C698, self->unk_0x024.y - lbl_8053C684, lbl_8053C69C),
+        Vec3f(self->unk_0x024.x + lbl_8053C698, self->unk_0x024.y - lbl_8053C684, lbl_8053C69C),
+        Vec3f(self->unk_0x024.x - lbl_8053C698, self->unk_0x024.y + lbl_8053C684, lbl_8053C69C),
+        Vec3f(self->unk_0x024.x + lbl_8053C698, self->unk_0x024.y + lbl_8053C684, lbl_8053C69C),
+    };
+
+    for (i = 0; i < 5; i++) {
+        self->mEmitters[i] = fn_8013CC50(self->mLayer, &pos[i], lbl_804648E8[i], 0, lbl_804648F4[i], NULL, NULL, 1, lbl_8053C690);
+    }
+    fn_802D7440(fn_802D6A9C(), 0);
+}
+#pragma cplusplus reset

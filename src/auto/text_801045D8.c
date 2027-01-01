@@ -4,6 +4,41 @@
 
 #pragma exceptions on
 
+/* textures of the buildings, their covers and their doors */
+const char lbl_80463C40[] = "tenkuunotou.bti";
+const char lbl_80463C50[] = "koorinoshinden.bti";
+const char lbl_80463C64[] = "yaminosinden.bti";
+const char lbl_80463C78[] = "honounotou.bti";
+const char lbl_80463C88[] = "pyramid.bti";
+const char lbl_80463C94[] = "sabaku_sinden_l.bti";
+const char lbl_80463CA8[] = "higasi_sinden.bti";
+const char lbl_80463CBC[] = "bg_tenkuu_ue.bti";
+const char lbl_80463CD0[] = "tenkuunotou_ue.bti";
+const char lbl_80463CE4[] = "koorinoshinden_kabuse.bti";
+const char lbl_80463D00[] = "yaminosinden_ue.bti";
+const char lbl_80463D14[] = "honounotou_ue.bti";
+const char lbl_80463D28[] = "pyramid_kabuse.bti";
+const char lbl_80463D3C[] = "sabaku_sinden_l_ue.bti";
+const char lbl_80463D54[] = "ana_ue.bti";
+const char lbl_80463D60[] = "higasi_sinden_ue.bti";
+const char lbl_80463D78[] = "bg_tenkuu_tobira.bti";
+const char lbl_80463D90[] = "tenkuunotou_tobira.bti";
+const char lbl_80463DA8[] = "koorinoshinden_tobira.bti";
+const char lbl_80463DC4[] = "yaminosinden_tobira.bti";
+const char lbl_80463DDC[] = "honounotou_tobira.bti";
+const char lbl_80463DF4[] = "pyramid_tobira.bti";
+const char lbl_80463E08[] = "sabaku_sinden_l_tobira.bti";
+const char lbl_80463E24[] = "ana_tobira.bti";
+const char lbl_80463E34[] = "higasi_sinden_tobira.bti";
+
+/* by building: y offsets, then the sound of its door */
+const s32 lbl_80463E50[9] = { -4, -3, 4, -2, -1, 3, 0, -1, -6 };
+const f32 lbl_80463E74[9] = { -5.0f, 0.0f, 2.0f, -3.0f, 0.0f, 2.0f, -3.5f, -2.0f, -6.0f };
+const f32 lbl_80463E98[9] = { 0.0f, 4.0f, -24.0f, 0.0f, 0.0f, -12.0f, 0.0f, 0.0f, 0.0f };
+const u32 lbl_80463EBC[9] = {
+    0x01000016, 0x01000015, 0x01000015, 0x01000011, 0x01000011, 0x01000012, 0x01000012, 0x01000000, 0x0100000E,
+};
+
 #pragma cplusplus on
 struct Vec3f {
     /* 0x0 */ f32 x;
@@ -85,5 +120,73 @@ Vec3f* fn_8023E724(s32 player); /* the player's position */
 void* fn_802D6A9C(void);
 void fn_802D79E8(void* self, s32 arg1, s32 arg2, f32 arg3, f32 arg4);
 void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801045D8(UnkActor* self) {
+    f32 y = lbl_8049C3B8.unk_0x4 +
+            (self->mPos.y + lbl_8053C1FC * (lbl_8049C3B8.unk_0x0 + lbl_80463C30.unk_0x220[self->unk_0x238]) +
+             lbl_80463C30.unk_0x268[self->unk_0x238]);
+
+    switch (self->unk_0x234) {
+    case 0:
+        self->unk_0x244 = 1;
+        break;
+    case 1:
+        self->unk_0x244 = 0;
+        break;
+    case 2:
+        if (self->unk_0x245 == 0) {
+            f32 distance;
+            s32 direction;
+            s32 player;
+            u16 angle;
+
+            angle = 0;
+            distance = lbl_8053C1F8;
+            direction = 0;
+            player = 0;
+            fn_801EEC98(self, self->mId, &angle, &direction, &distance, &player, 0, 0);
+            if (player >= 0 && fn_8023E724(player)->y - y < lbl_8053C210) {
+                self->unkVirtual_0x30(0xFF, 1);
+                self->unk_0x245 = 1;
+            }
+        } else if (self->unk_0x245 == 1) {
+            self->unk_0x240 -= lbl_8053C214;
+            if (self->unk_0x240 < lbl_8053C218) {
+                self->unk_0x244 = 0;
+            }
+            if (self->unk_0x240 < lbl_8053C21C) {
+                self->unk_0x240 = lbl_8053C21C;
+                self->unk_0x245 = 2;
+            }
+            fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_8053C220, lbl_8053C1F8);
+            fn_80134DE4(lbl_8053AAF8, 1, 0);
+        } else {
+            self->unk_0x240 = lbl_8053C21C;
+            self->unk_0x244 = 0;
+        }
+        break;
+    }
+
+    if (self->unk_0x244 != 0) {
+        UnkRect rect;
+
+        rect.left = self->mPos.x - lbl_8053C224;
+        rect.top = y - lbl_8053C224;
+        rect.right = lbl_8053C224 + self->mPos.x;
+        rect.bottom = lbl_8053C224 + y;
+        fn_80239914(&rect, self->mLayer, self->mId);
+    }
+
+    if (self->unk_0x246 != 0) {
+        if (self->unk_0x246 == 1) {
+            fn_80458FF0(lbl_8053AF80, lbl_80463C30.unk_0x28C[self->unk_0x238], 0, 0);
+        } else if (self->unk_0x246 == 2) {
+            fn_80458FF0(lbl_8053AF80, lbl_80463C30.unk_0x28C[self->unk_0x238], 1, 0);
+        }
+        self->unk_0x246 = 0;
+    }
 }
 #pragma cplusplus reset

@@ -192,26 +192,25 @@ extern "C" void fn_80142684(UnkActor_80142684* self) {
             color.g = 0;
             color.b = 0;
             color.a = 0x80;
-            drawShadow(self->mLayer, &self->mPos, color, lbl_8053CF28);
+            drawShadow(self->mLayer, &self->mPos, color, 40.0f);
 
             params.mPaletteMap.unk_0x10.rgba.a = self->mAlpha;
             params.unk_0x30 = 9;
             if (self->mType == 3 || self->mType == 7) {
+                // frames 0-5 are drawn mirrored, 6-11 are the same textures as they are
                 s32 index = self->mFrame;
-                f32 scaleX = lbl_8053CF2C;
-                void* texture;
+                f32 scaleX = -1.0f;
 
                 if (index > 5) {
-                    scaleX = lbl_8053CF30;
+                    scaleX = 1.0f;
                     index -= 6;
                 }
                 Mtx_setScaleX(mtx, scaleX);
                 Mtx_clearTranslation(mtx);
                 params.mMtx = &mtx;
-                texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_8049F318[index]);
-                fn_801EFD34(self, texture, &params, 7, lbl_8053CF34, lbl_8053CF38, lbl_8053CF34);
+                fn_801EFD34(self, lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_8049F318[index]), &params, 7, 0.0f, -8.0f, 0.0f);
             } else {
-                fn_801F06F0(self, lbl_80465B50, self->mFrame + 0x84, lbl_8053CF30, lbl_8053CF30, &params, 7);
+                fn_801F06F0(self, lbl_80465B50, self->mFrame + 0x84, 1.0f, 1.0f, &params, 7);
             }
         }
     }

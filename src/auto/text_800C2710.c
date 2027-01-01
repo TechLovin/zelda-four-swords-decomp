@@ -2091,6 +2091,25 @@ struct J3DMaterialAnmVirtual {
     /* 0x0C */ virtual void calc(struct J3DMaterial* material) const;
 };
 
+struct J3DCurrentMtxInfo {
+    /* 0x0 */ u32 mMtxIdxReg[2]; /* matrix index registers A and B */
+};
+
+struct J3DCurrentMtx : public J3DCurrentMtxInfo {
+    J3DCurrentMtx() {
+        mMtxIdxReg[0] = 0x3CF3CF00;
+        mMtxIdxReg[1] = 0x00F3CF3C;
+    }
+
+    J3DCurrentMtx& operator=(const J3DCurrentMtxInfo& info) {
+        mMtxIdxReg[0] = info.mMtxIdxReg[0];
+        mMtxIdxReg[1] = info.mMtxIdxReg[1];
+        return *this;
+    }
+
+    operator u32*() { return mMtxIdxReg; }
+};
+
 struct J3DMaterial;
 extern "C" void* lbl_8049A4A0[];                /* J3DMaterial vtable */
 extern "C" void fn_800BEBAC(J3DMaterial* self); /* J3DMaterial::initialize */
@@ -9634,6 +9653,12 @@ void fn_800DB8F4(J3DPEBlockFull* self) {
     GDOverflowCheck(0x37);
     fn_800D2CCC(self->mFog.mType, self->mFog.mStartZ, self->mFog.mEndZ, self->mFog.mNearZ, self->mFog.mFarZ, self->mFog.mColor);
     fn_800D302C(self->mFog.mAdjEnable, self->mFog.mCenter, self->mFog.mFogAdjTable);
+}
+
+void fn_800DB96C(J3DPEBlockFull* self) {
+    GDOverflowCheck(0xF);
+    loadBlend(&self->mBlend, self->mDither);
+    loadZMode(&self->mZMode);
 }
 
 #pragma cplusplus on

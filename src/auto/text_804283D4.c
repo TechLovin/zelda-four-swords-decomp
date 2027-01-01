@@ -1980,6 +1980,70 @@ void fn_8042C1CC(THPFileInfo* info, s16* block) {
         }
     }
 }
+
+void fn_8042C79C(void) {
+    u8 clNum;
+    u32 xPos;
+    THPComponent* comp;
+
+    fn_80041298(3);
+
+    for (clNum = 0; clNum < lbl_8053AE74->unk_0x696; clNum++) {
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[0]);
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[1]);
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[2]);
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[3]);
+        fn_8042C1CC(lbl_8053AE74, lbl_8052AAB8[4]);
+        fn_8042BD84(lbl_8053AE74, lbl_8052AAB8[5]);
+
+        comp = &lbl_8053AE74->components[0];
+        lbl_8053AE44 = lbl_8052AAAC[0];
+        lbl_8053AE60 = 640;
+        lbl_8053AE64 = lbl_8053AE74->quantTabs[comp->quantizationTableSelector];
+        xPos = (u32)(clNum * 16);
+        fn_8042B8DC(lbl_8052AAB8[0], xPos);
+        fn_8042B8DC(lbl_8052AAB8[1], xPos + 8);
+        fn_8042B430(lbl_8052AAB8[2], xPos);
+        fn_8042B430(lbl_8052AAB8[3], xPos + 8);
+
+        comp = &lbl_8053AE74->components[1];
+        lbl_8053AE44 = lbl_8052AAAC[1];
+        lbl_8053AE60 = 320;
+        lbl_8053AE64 = lbl_8053AE74->quantTabs[comp->quantizationTableSelector];
+        xPos /= 2;
+        fn_8042B8DC(lbl_8052AAB8[4], xPos);
+
+        comp = &lbl_8053AE74->components[2];
+        lbl_8053AE44 = lbl_8052AAAC[2];
+        lbl_8053AE64 = lbl_8053AE74->quantTabs[comp->quantizationTableSelector];
+        fn_8042B8DC(lbl_8052AAB8[5], xPos);
+
+        if (lbl_8053AE74->RST != 0) {
+            lbl_8053AE74->currMCU--;
+            if (lbl_8053AE74->currMCU == 0) {
+                lbl_8053AE74->currMCU = lbl_8053AE74->nMCU;
+                lbl_8053AE74->cnt = 1 + ((lbl_8053AE74->cnt + 6) & 0xFFFFFFF8);
+
+                if (lbl_8053AE74->cnt > 32) {
+                    lbl_8053AE74->cnt = 33;
+                }
+
+                lbl_8053AE74->components[0].predDC = 0;
+                lbl_8053AE74->components[1].predDC = 0;
+                lbl_8053AE74->components[2].predDC = 0;
+            }
+        }
+    }
+
+    fn_800411EC(lbl_8053AE74->dLC[0], lbl_8052AAAC[0], 0x2800);
+    fn_800411EC(lbl_8053AE74->dLC[1], lbl_8052AAAC[1], 0xA00);
+    fn_800411EC(lbl_8053AE74->dLC[2], lbl_8052AAAC[2], 0xA00);
+
+    lbl_8053AE74->dLC[0] += 0x2800;
+    lbl_8053AE74->dLC[1] += 0xA00;
+    lbl_8053AE74->dLC[2] += 0xA00;
+}
+
 #pragma scheduling reset
 
 void fn_8042C9F8(void) {

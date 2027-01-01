@@ -98,17 +98,12 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
-/* steps id to the next actor with that name, FALSE if there is none */
-static inline BOOL nextActorId(u32 name, s32* id) {
-    s32 nextId = fn_801F78F4(fn_801F856C(), name, *id);
-    *id = nextId;
-    return nextId >= 0;
+static inline f32 length(f32 x, f32 y) {
+    return sqrtf(x * x + y * y);
 }
 
-void fn_802E80A0(UnkActor_802E80A0* self) {
-    Vec3f pos;
-    s32 nearestId = -1;
-    s32 minDistance = -1;
+/* finds the key closest to the actor; distances count up to 64 */
+static inline void findNearestKey(UnkActor_802E80A0* self, Vec3f* pos, s32* nearestId, s32* minDistance) {
     s32 id = -1;
 
     while (TRUE) {
@@ -120,13 +115,45 @@ void fn_802E80A0(UnkActor_802E80A0* self) {
         }
         key = fn_801F666C(fn_801F856C(), id);
         if (key != NULL && key->unk_0x280 == 6 && key->unk_0x240 != 0) {
+            s32 distance;
+
+            Vec3f_copy(pos, &key->mPos);
+            distance = length(pos->x - self->mPos.x, pos->y - self->mPos.y);
+            if (distance > 64) {
+                distance = 64;
+            }
+            if (*minDistance < 0) {
+                *minDistance = distance;
+                *nearestId = id;
+            } else if (distance < *minDistance) {
+                *minDistance = distance;
+                *nearestId = id;
+            }
+        }
+    }
+}
+
+void fn_802E80A0(UnkActor_802E80A0* self) {
+    Vec3f pos;
+    s32 nearestId = -1;
+    s32 minDistance = -1;
+    s32 id = -1;
+
+    while (TRUE) {
+        UnkKeyActor* key;
+
+        if (!nextActorId('KEY0', &id)) {
+            break;
+        }
+        key = fn_801F666C(fn_801F856C(), id);
+        if (key != NULL && key->unk_0x280 == 6 && key->unk_0x240 != 0) {
             f32 dx;
             f32 dy;
             s32 distance;
 
             Vec3f_copy(&pos, &key->mPos);
-            dy = pos.y - self->mPos.y;
             dx = pos.x - self->mPos.x;
+            dy = pos.y - self->mPos.y;
             distance = sqrtf(dx * dx + dy * dy);
             if (distance > 64) {
                 distance = 64;

@@ -3560,6 +3560,68 @@ extern "C" void fn_8009E6DC(J2DTextBox* self, const void* resFont, const char* s
     ((J2DPane*)self)->mKind = 'TBX1';
     self->mFontOwned = true;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80094ED8(J2DPane* self, J2DPane* parent, JSURandomInputStream* stream); /* J2DPane::makePaneStream */
+extern "C" void* fn_80096948(J2DPane* self, JSURandomInputStream* stream, u32 resType, JKRArchive* archive); /* J2DPane::getPointer */
+extern "C" void fn_8009E904(J2DTextBox* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive) {
+    s32 position = stream->getPosition();
+    J2DScrnBlockHeader header;
+    fn_80086AF8(stream, &header, sizeof(header));
+    ((J2DPane*)self)->mKind = header.mTag;
+    fn_80094ED8((J2DPane*)self, parent, stream);
+
+    u8 paramCount = stream->readU8();
+    void* resFont = fn_80096948((J2DPane*)self, stream, 'FONT', archive);
+    if (resFont != 0) {
+        JUTFont* font = (JUTFont*)fn_80084370(0x70);
+        if (font != 0) {
+            font = fn_80090DF0(font, resFont, 0);
+        }
+        self->mFont = font;
+    }
+    self->mCharColor = stream->readU32();
+    self->mGradientColor = stream->readU32();
+    self->mBinding = stream->readU8();
+    self->mCharSpacing = stream->readS16();
+    self->mLineSpacing = stream->readS16();
+    self->mFontSizeX = stream->readU16();
+    self->mFontSizeY = stream->readU16();
+
+    s16 length = stream->readU16();
+    self->mStringPtr = (char*)fn_80084478(length + 1);
+    if (self->mStringPtr != 0) {
+        fn_80086AF8(stream, self->mStringPtr, length);
+        self->mStringPtr[length] = 0;
+        self->mStringLength = length + 1;
+    } else {
+        stream->skip(length);
+        self->mStringLength = 0;
+    }
+
+    paramCount -= 10;
+    if (paramCount != 0) {
+        if (stream->readU8() != 0) {
+            ((J2DPane*)self)->setConnectParent(true);
+        }
+        paramCount--;
+    }
+    *(JUTColor*)&self->mBlack = JUTColor(0);
+    *(JUTColor*)&self->mWhite = JUTColor(0xFFFFFFFF);
+    if (paramCount != 0) {
+        self->mBlack = stream->readU32();
+        paramCount--;
+    }
+    if (paramCount != 0) {
+        self->mWhite = stream->readU32();
+    }
+    self->unk_0x10C[0] = 0.0f;
+    self->unk_0x10C[1] = 0.0f;
+    fn_80086D7C(stream, position + header.mSize, 0);
+    self->mFontOwned = true;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -3973,6 +4035,63 @@ extern "C" void fn_800A0DF8(J2DWindow* self, f32 x, f32 y, Mtx* mtx) {
         fn_800A05FC(self, box, self->mContentsBounds);
     }
     fn_8009614C(self, self->mContentsBounds);
+}
+
+extern "C" void fn_8005D3C8(u8 numChans); /* GXSetNumChans */
+extern "C" void fn_800A0EF0(J2DWindow* self, const TBox2& box) {
+    if (box.isValid()) {
+        fn_8005D3C8(1);
+        fn_8005B93C(0);
+        fn_8005F11C(1);
+        fn_8005E9E0(0, 4); /* GX_TEVSTAGE0, GX_PASSCLR */
+        fn_8005EF80(0, 0xFF, 0xFF, 4);
+        if ((self->mContentsColor[0] & 0xFF) == 0xFF && (self->mContentsColor[1] & 0xFF) == 0xFF &&
+            (self->mContentsColor[2] & 0xFF) == 0xFF && (self->mContentsColor[3] & 0xFF) == 0xFF &&
+            self->mColorAlpha == 0xFF) {
+            fn_8005F48C(0, 1, 0, 0xF);
+        } else {
+            fn_8005F48C(1, 4, 5, 0xF);
+        }
+        fn_8005AD7C();
+        fn_8005A464(9, 1);   /* GX_VA_POS, GX_DIRECT */
+        fn_8005A464(0xB, 1); /* GX_VA_CLR0, GX_DIRECT */
+        fn_8005D404(4, 0, 0, 1, 0, 0, 2);
+        fn_8005E8B8(0);
+        for (s32 i = 0; i < 16; i++) {
+            fn_8005E8DC(i);
+        }
+
+        if (self->mContentsTexture == NULL) {
+            JUTColor color0(self->mContentsColor[0].toUInt32());
+            JUTColor color2(self->mContentsColor[2].toUInt32());
+            JUTColor color1(self->mContentsColor[1].toUInt32());
+            JUTColor color3(self->mContentsColor[3].toUInt32());
+            if (self->mColorAlpha != 0xFF) {
+                color0.a = color0.a * self->mColorAlpha / 0xFF;
+                color2.a = color2.a * self->mColorAlpha / 0xFF;
+                color1.a = color1.a * self->mColorAlpha / 0xFF;
+                color3.a = color3.a * self->mColorAlpha / 0xFF;
+            }
+            fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+            fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
+            GXPosition3f32(box.i.x, box.i.y, 0.0f);
+            GXColor1u32(color0);
+            GXPosition3f32(box.f.x, box.i.y, 0.0f);
+            GXColor1u32(color1);
+            GXPosition3f32(box.f.x, box.f.y, 0.0f);
+            GXColor1u32(color3);
+            GXPosition3f32(box.i.x, box.f.y, 0.0f);
+            GXColor1u32(color2);
+            fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+        } else {
+            fn_8005AD7C();
+            fn_8005A464(9, 1);
+            fn_8005A464(0xB, 1);
+            fn_8005A464(0xD, 1); /* GX_VA_TEX0, GX_DIRECT */
+            fn_8005B93C(1);
+            fn_800A15D8(self, box.i.x, box.i.y, box.getWidth(), box.getHeight());
+        }
+    }
 }
 
 #pragma cplusplus on

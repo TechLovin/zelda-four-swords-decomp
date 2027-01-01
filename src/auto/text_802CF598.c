@@ -75,6 +75,14 @@ static inline void UnkActor_getRect(const UnkActor_802CF598* self, UnkRect* rect
     UnkRect_move(rect, self->mPos.x, self->mPos.y);
 }
 
+static inline void UnkActor_getScreenRect(const UnkActor_802CF598* self, UnkRect* rect) {
+    s32 layer;
+
+    UnkActor_getRect(self, rect);
+    layer = self->mLayer;
+    UnkRect_toScreen(rect, UnkScene_getRect(fn_802D6A9C(), layer));
+}
+
 static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
     u8 result;
     f32 y2;
@@ -111,4 +119,39 @@ static inline BOOL nextActorId(u32 name, s32* id) {
     s32 nextId = fn_801F78F4(fn_801F856C(), name, *id);
     *id = nextId;
     return nextId >= 0;
+}
+
+u8 fn_802CF598(UnkActor_802CF598* self) {
+    s32 id = -1;
+    s32 layer;
+    UnkRect rect;
+
+    UnkActor_getRect(self, &rect);
+    layer = self->mLayer;
+    UnkRect_toScreen(&rect, UnkScene_getRect(fn_802D6A9C(), layer));
+
+    while (TRUE) {
+        UnkActor_802CF598* other;
+
+        if (!nextActorId('BLZ2', &id)) {
+            return FALSE;
+        }
+        if (id == self->mId) {
+            continue;
+        }
+        other = fn_801F666C(fn_801F856C(), id);
+        if (other != NULL) {
+            UnkRect otherRect;
+            s32 otherLayer;
+
+            UnkActor_getRect(other, &otherRect);
+            otherLayer = other->mLayer;
+            UnkRect_toScreen(&otherRect, UnkScene_getRect(fn_802D6A9C(), otherLayer));
+            if (UnkRect_intersects(&otherRect, &rect)) {
+                fn_801F0E34(self, 0x3002F, 0);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x1A2, 1, 0, NULL, NULL, 1, lbl_80540E58);
+                return TRUE;
+            }
+        }
+    }
 }

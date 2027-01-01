@@ -32,21 +32,47 @@ typedef struct UnkStruct_8053AAF8 {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 
 void fn_802DEE2C(void) {
+    s32 i;
+    s32 j;
     s32 k;
     s32 l;
-    s32 n;
-    s32 x;
-    s32 y;
+    s32 slot;
+    s32 index;
+    s32 row;
+    s32 column;
 
-    for (n = 0; n < 8; n++) {
-        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x6748[n] = 0;
+    for (i = 0; i < 10; i++) {
+        for (j = 0; j < 10; j++) {
+            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x178[i][j] = 0;
+            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x3C8[i][j] = 0;
+            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x6E8[i][j] = 0;
+            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0xA08[i][j] = 0;
+            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0xD28[i][j] = 0;
+        }
     }
 
-    for (x = 0; x < 10; x++) {
-        for (y = 0; y < 10; y++) {
-            for (k = 0; k < 8; k++) {
-                for (l = 0; l < 4; l++) {
-                    lbl_8053AAF8->unk_0x4->unk_0xC->unk_0xFD68[x][y][k][l] = 0;
+    for (slot = 0, index = 0; slot < 32; slot++, index++) {
+        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x308[slot] = 0;
+        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x328[slot] = 0xFF;
+        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x12F68[index] = 0;
+        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x12FE8[index] = 0;
+    }
+
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 4; j++) {
+            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x348[i][j] = 0;
+        }
+    }
+
+    for (i = 0; i < 8; i++) {
+        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x6748[i] = 0;
+    }
+
+    for (row = 0; row < 10; row++) {
+        for (column = 0; column < 10; column++) {
+            for (k = 0; k < 4; k++) {
+                for (l = 0; l < 8; l++) {
+                    lbl_8053AAF8->unk_0x4->unk_0xC->unk_0xFD68[row][column][k][l] = 0;
                 }
             }
         }

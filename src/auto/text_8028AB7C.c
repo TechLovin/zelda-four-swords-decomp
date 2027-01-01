@@ -82,12 +82,12 @@ static inline void Mtx_setRotationScale(Mtx mtx, f32 x, f32 y, f32 z, f32 scale)
     f32 sinX, sinY, sinZ;
     f32 cosX, cosY, cosZ;
 
-    sinX = (f32)fn_8007023C(x);
-    sinY = (f32)fn_8007023C(y);
-    sinZ = (f32)fn_8007023C(z);
-    cosX = (f32)fn_8006FCD4(x);
-    cosY = (f32)fn_8006FCD4(y);
-    cosZ = (f32)fn_8006FCD4(z);
+    sinX = sinf(x);
+    sinY = sinf(y);
+    sinZ = sinf(z);
+    cosX = cosf(x);
+    cosY = cosf(y);
+    cosZ = cosf(z);
     sinXsinY = sinX * sinY;
     cosXsinZ = cosX * sinZ;
     cosXcosZ = cosX * cosZ;

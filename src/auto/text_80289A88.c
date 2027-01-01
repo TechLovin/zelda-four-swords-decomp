@@ -24,11 +24,6 @@ struct UnkVec2 {
 
 struct Vec3f {
     Vec3f() {}
-    Vec3f(f32 newX, f32 newY, f32 newZ) {
-        x = newX;
-        y = newY;
-        z = newZ;
-    }
     void set(f32 newX, f32 newY, f32 newZ) {
         x = newX;
         y = newY;

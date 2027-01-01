@@ -2141,6 +2141,102 @@ void fn_8006C628(decimal* dec, int new_length) {
     dec->sig.length = new_length;
 }
 
+char* long2str_8006CDA0(s32 num, char* buff, print_format format) {
+    u32 unsigned_num, base;
+    char* p;
+    int n, digits;
+    int minus = 0;
+
+    unsigned_num = num;
+    p = buff;
+    *--p = 0;
+    digits = 0;
+
+    if (!num && !format.precision && !(format.alternate_form && format.conversion_char == 'o')) {
+        return p;
+    }
+
+    switch (format.conversion_char) {
+    case 'd':
+    case 'i':
+        base = 10;
+        if (num < 0) {
+            unsigned_num = -unsigned_num;
+            minus = 1;
+        }
+        break;
+    case 'o':
+        base = 8;
+        format.sign_options = only_minus;
+        break;
+    case 'u':
+        base = 10;
+        format.sign_options = only_minus;
+        break;
+    case 'x':
+    case 'X':
+        base = 16;
+        format.sign_options = only_minus;
+        break;
+    }
+
+    do {
+        n = unsigned_num % base;
+        unsigned_num /= base;
+        if (n < 10) {
+            n += '0';
+        } else {
+            n -= 10;
+            if (format.conversion_char == 'x') {
+                n += 'a';
+            } else {
+                n += 'A';
+            }
+        }
+        *--p = n;
+        ++digits;
+    } while (unsigned_num != 0);
+
+    if (base == 8 && format.alternate_form && *p != '0') {
+        *--p = '0';
+        ++digits;
+    }
+
+    if (format.justification_options == zero_fill) {
+        format.precision = format.field_width;
+        if (minus || format.sign_options != only_minus) {
+            --format.precision;
+        }
+        if (base == 16 && format.alternate_form) {
+            format.precision -= 2;
+        }
+    }
+
+    if (buff - p + format.precision > CONVERSION_BUFF_SIZE - 3) {
+        return NULL;
+    }
+
+    while (digits < format.precision) {
+        *--p = '0';
+        ++digits;
+    }
+
+    if (base == 16 && format.alternate_form) {
+        *--p = format.conversion_char;
+        *--p = '0';
+    }
+
+    if (minus) {
+        *--p = '-';
+    } else if (format.sign_options == sign_always) {
+        *--p = '+';
+    } else if (format.sign_options == space_holder) {
+        *--p = ' ';
+    }
+
+    return p;
+}
+
 void fn_8006D4FC(void* table_base, u32 num_members, u32 member_size, int (*compare_members)(const void*, const void*)) {
     u32 l, r, j;
     char* lp;
@@ -3422,6 +3518,36 @@ void fn_80070618(void) {
 
 void fn_8007061C(void) {
 
+}
+
+extern u8 lbl_80539D48;                                         /* SendCount */
+extern BOOL fn_80070B9C(u32 addr, void* buffer, s32 count);     /* DBGWrite */
+
+/* the body of fn_80070AF0 (DBGReadStatus), for the callers above it */
+static inline BOOL DBGReadStatus(u32* status) {
+    BOOL total = FALSE;
+    u32 v;
+
+    DBGEXISelect(4);
+    v = 0x40000000;
+    total |= !fn_80070E00(&v, 2, 1);
+    total |= !DBGEXISync();
+    total |= !fn_80070E00(status, 4, 0);
+    total |= !DBGEXISync();
+    DBGEXIDeselect();
+    return !total;
+}
+
+static inline BOOL DBGWriteMailbox(u32 mail) {
+    BOOL total = FALSE;
+    u32 v;
+
+    DBGEXISelect(4);
+    v = (mail & 0x1FFFFFFF) | 0xC0000000;
+    total |= !fn_80070E00(&v, 4, 1);
+    total |= !DBGEXISync();
+    DBGEXIDeselect();
+    return !total;
 }
 
 s32 fn_80070880(void* buffer, s32 count) {

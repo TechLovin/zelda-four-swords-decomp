@@ -1,3 +1,119 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
+typedef struct UnkRect {
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 top;
+    /* 0x8 */ f32 right;
+    /* 0xC */ f32 bottom;
+} UnkRect; // size 0x10
+
+typedef struct UnkScene {
+    /* 0x00000 */ u8 unk_0x0[0x131DF];
+    /* 0x131DF */ u8 unk_0x131DF[0x10]; // by layer
+} UnkScene;
+
+typedef struct UnkActor_80323434 UnkActor_80323434;
+
+typedef struct UnkActorVtable {
+    /* 0x00 */ u8 unk_0x00[0x4C];
+    /* 0x4C */ u8 (*unk_0x4C)(UnkActor_80323434* self, s32 layer, Vec3f* pos);
+} UnkActorVtable;
+
+struct UnkActor_80323434 {
+    /* 0x000 */ UnkActorVtable* vtable;
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[0x4];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x3C - 0x18];
+    /* 0x03C */ Vec3f unk_0x03C;
+    /* 0x048 */ u8 unk_0x048[0x60 - 0x48];
+    /* 0x060 */ UnkRect unk_0x060;
+    /* 0x070 */ UnkRect unk_0x070;
+    /* 0x080 */ UnkRect unk_0x080;
+    /* 0x090 */ u32 mParams;
+    /* 0x094 */ u16 unk_0x094; // kind, from the params
+    /* 0x096 */ u8 unk_0x096[0xB0 - 0x96];
+    /* 0x0B0 */ u32 unk_0x0B0;
+    /* 0x0B4 */ u8 unk_0x0B4[0x11C - 0xB4];
+    /* 0x11C */ u8 unk_0x11C;
+    /* 0x11D */ u8 unk_0x11D[0x198 - 0x11D];
+    /* 0x198 */ s32 unk_0x198;
+    /* 0x19C */ u8 unk_0x19C[0x230 - 0x19C];
+    /* 0x230 */ s32 mState;
+    /* 0x234 */ f32 unk_0x234;
+    /* 0x238 */ f32 unk_0x238;
+    /* 0x23C */ s32 mPlayer;
+    /* 0x240 */ s32 unk_0x240;
+    /* 0x244 */ s32 unk_0x244;
+    /* 0x248 */ s32 mFrameTimer;
+    /* 0x24C */ s32 mStepsLeft;
+    /* 0x250 */ s32 unk_0x250;
+    /* 0x254 */ s32 unk_0x254;
+    /* 0x258 */ s32 unk_0x258;
+    /* 0x25C */ s32 unk_0x25C;
+    /* 0x260 */ s32 mStartDelay;
+    /* 0x264 */ s32 mFrame;
+    /* 0x268 */ s32 mStep;
+    /* 0x26C */ s32 unk_0x26C;
+    /* 0x270 */ s32 unk_0x270;
+    /* 0x274 */ s32 unk_0x274;
+    /* 0x278 */ s32 unk_0x278;
+    /* 0x27C */ s32 unk_0x27C;
+    /* 0x280 */ s32 unk_0x280;
+    /* 0x284 */ s32 unk_0x284;
+    /* 0x288 */ s32 unk_0x288;
+    /* 0x28C */ u8 unk_0x28C;
+    /* 0x290 */ s32 unk_0x290;
+    /* 0x294 */ s32 unk_0x294;
+    /* 0x298 */ s32 unk_0x298;
+    /* 0x29C */ s32 unk_0x29C;
+    /* 0x2A0 */ s32 unk_0x2A0;
+    /* 0x2A4 */ u8 unk_0x2A4;
+    /* 0x2A5 */ u8 unk_0x2A5;
+    /* 0x2A6 */ u8 mIsStarting;
+    /* 0x2A8 */ s32 unk_0x2A8;
+    /* 0x2AC */ u8 unk_0x2AC;
+    /* 0x2AD */ u8 unk_0x2AD;
+    /* 0x2B0 */ s32 unk_0x2B0;
+    /* 0x2B4 */ s32 mTargetStep;
+    /* 0x2B8 */ Vec3f unk_0x2B8;
+    /* 0x2C4 */ s32 unk_0x2C4;
+    /* 0x2C8 */ s32 unk_0x2C8;
+};
+
+extern const f32 lbl_80541ADC; /* 8.0f */
+extern const f32 lbl_80541AE0; /* 0.0f */
+extern const f32 lbl_80541AEC; /* 1.0f */
+extern const f32 lbl_80541B3C; /* -6.0f */
+extern const f32 lbl_80541B40; /* 6.0f */
+extern const f32 lbl_80541B44; /* -8.0f */
+extern const f32 lbl_80541B54; /* 4.0f */
+extern const f32 lbl_80541B58; /* -4.0f */
+extern const f32 lbl_80541B5C; /* -10.0f */
+extern const f32 lbl_80541B60; /* -14.0f */
+extern const f32 lbl_80541B64; /* 10.0f */
+
+u8 fn_8022F9E4(s32 player, s32 arg1, u8 arg2, u8 arg3);
+UnkScene* fn_802D6A9C(void);
+void fn_80322F44(UnkActor_80323434* self);
+
+static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
+    return self->unk_0x131DF[layer];
+}
+
+static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
+    self->left = left;
+    self->top = top;
+    self->right = right;
+    self->bottom = bottom;
+}

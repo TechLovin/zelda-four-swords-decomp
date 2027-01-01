@@ -87,8 +87,8 @@ void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archi
 
 #pragma gen_fsel on
 
-static inline f32 maxf(f32 value, f32 limit) {
-    return limit >= value ? limit : value;
+static inline f32 maxf(f32 a, f32 b) {
+    return a >= b ? a : b;
 }
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
@@ -188,10 +188,7 @@ void fn_801EDD0C(UnkObject_801EDC0C* __restrict self) {
         priority = 0x407;
         params.mPaletteMap.unk_0x10.rgba.a = 0;
     }
-    f32 scaleZ = 1.0f + self->unk_0x554;
-    scaleZ = maxf(scaleZ, 0.001f);
-    Mtx_clearTranslation(mtx);
-    Mtx_setScale(mtx, 1.0f, 1.0f, scaleZ);
+    Mtx_initScale(mtx, 1.0f, 1.0f, maxf(1.0f + self->unk_0x554, 0.001f));
     params.mMtx = &mtx;
     if (self->mState == 5) {
         if (self->unk_0x138 == 0) {

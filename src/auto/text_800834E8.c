@@ -387,7 +387,7 @@ extern "C" inline JSUPtrLink* fn_80028DA0(const JSUPtrList* self) {
 
 /* JSUTree<JKRHeap>::getNextChild */
 extern "C" inline JSUHeapTree* fn_80083E20(const JSUHeapTree* self) {
-    return self->getNextChild();
+    return static_cast<JSUHeapTree*>(self->mNext);
 }
 
 /* JSUTreeIterator<JKRHeap>::operator!= */

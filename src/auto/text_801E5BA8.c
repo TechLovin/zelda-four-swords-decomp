@@ -86,30 +86,36 @@ static inline s32 getId(const UnkActor* actor) {
     return actor->unk_0x198;
 }
 
-static inline void Vec2f_Set(Vec2f* v, f32 x, f32 y) {
-    v->x = x;
-    v->y = y;
+static inline void Vec2f_Scale(Vec2f* v, f32 scale) {
+    v->x *= scale;
+    v->y *= scale;
+}
+
+static inline void Vec2f_NormalizeTo(Vec2f* dst, const Vec2f* src) {
+    f32 x = src->x;
+    f32 y = src->y;
+    f32 length = lengthSquared(x, y);
+
+    if (!(length <= lbl_8053F580 * lbl_80539D44[0])) {
+        length = invSqrt(length);
+        x *= length;
+        y *= length;
+    }
+    dst->x = x;
+    dst->y = y;
 }
 
 void fn_801E5BA8(UnkActor* self, UnkActor* other, const Vec2f* direction, u8 arg3) {
-    s32 i;
     s32 id = getId(other);
+    s32 i;
 
     for (i = 0; i < 16; i++) {
         if (self->unk_0x308[i].unk_0x04 && self->unk_0x308[i].unk_0x00 == id) {
-            Vec2f velocity;
-
             if (!arg3) {
-                f32 length;
+                Vec2f velocity;
 
-                velocity.x = direction->x;
-                velocity.y = direction->y;
-                length = velocity.x * velocity.x + velocity.y * velocity.y;
-                if (!(length <= lbl_8053F580 * lbl_80539D44[0])) {
-                    length = fastInvSqrt(length);
-                    velocity.x *= length;
-                    velocity.y *= length;
-                }
+                Vec2f_Set(&velocity, direction->x, direction->y);
+                Vec2f_Normalize(&velocity);
                 velocity.x *= lbl_8053F58C;
                 velocity.y *= lbl_8053F58C;
                 self->unk_0x308[i].mVelocity.x = velocity.x;
@@ -117,6 +123,7 @@ void fn_801E5BA8(UnkActor* self, UnkActor* other, const Vec2f* direction, u8 arg
                 self->unk_0x308[i].unk_0x10 = lbl_8053F590;
                 self->unk_0x308[i].unk_0x05 = TRUE;
             } else {
+                Vec2f velocity;
                 s32 player = fn_801D05F8(self, &self->mPos, lbl_8053F594);
 
                 if (player >= 0 && !self->unk_0x2A8[player].unk_0x00) {

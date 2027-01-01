@@ -104,7 +104,14 @@ static inline f32 bitsToFloat(u32 bits) {
 
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
-    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - 1.0f;
+    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541888;
+}
+
+/* random number in [0, max) */
+static inline s32 UnkStruct_8053AAF8_getRandomMax(UnkStruct_8053AAF8* self, s32 max) {
+    f32 random = UnkStruct_8053AAF8_getRandomF(self);
+
+    return random * max;
 }
 
 static inline s32 UnkActor_getLayer(const UnkActor* self) {
@@ -185,7 +192,7 @@ void fn_803142E4(UnkActor* self) {
 
                 fn_8022FF8C(self->mPlayerIndex, &rect, self->mLayer, self->mId, 1, 0);
                 count = fn_80138A30(lbl_8053AAF8);
-                winner = (s32)(UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) * count) & 3;
+                winner = (s32)(count * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) & 3;
                 fn_803894BC(self->mPlayerIndex, winner + 1);
                 if (UnkActor_nextMessage(self, 0x4DA)) {
                     fn_8043D874(lbl_8053AED0, winner, 300, 0);

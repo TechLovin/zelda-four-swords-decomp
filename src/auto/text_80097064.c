@@ -4065,7 +4065,7 @@ void fn_800A5468(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const JUTDataFi
                 break;
             case 'TTK1':
                 if (anm->unk_0x0C == 4) {
-                    fn_800A56A8(self, (void*)anm, (const void*)block);
+                    fn_800A56A8(self, (J3DAnmTextureSRTKey*)anm, (const J3DAnmTextureSRTKeyData*)block);
                 }
                 break;
             case 'TRK1':

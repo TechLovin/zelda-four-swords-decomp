@@ -8563,28 +8563,6 @@ void fn_8004DE6C(s32 chan, u32 error, OSContext* context) {
     DoReset();
 }
 
-#define SI_TYPE_MASK 0x18000000
-#define SI_TYPE_GC 0x08000000
-#define SI_GC_STANDARD 0x01000000
-
-extern u32 lbl_80539C94; // CmdCalibrate
-extern u32 lbl_8053A5D4; // RecalibrateBits
-
-// DoReset, with Origin addressed from the start of Pad.c's .bss
-static inline void DoResetBss(void) {
-    u32 chanBit;
-
-    lbl_80539C7C = __cntlzw(lbl_8053A5D0);
-    if (lbl_80539C7C == 32) {
-        return;
-    }
-
-    chanBit = PAD_CHAN0_BIT >> lbl_80539C7C;
-    lbl_8053A5D0 &= ~chanBit;
-    memset(&lbl_804B5B50.origin[lbl_80539C7C], 0, sizeof(PADStatus));
-    fn_80075178(lbl_80539C7C, fn_8004DF44);
-}
-
 void fn_8004E270(s32 chan, u32 type) {
     u32 error;
     u32 chanBit;

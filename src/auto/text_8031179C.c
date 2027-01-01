@@ -37,3 +37,47 @@ static inline void showMessage(UnkActor_8031179C* self, s32 player, u32 messageI
         fn_8043D67C(lbl_8053AED0, messageIndex, player, 0);
     }
 }
+
+void fn_8031179C(UnkActor_8031179C* self) {
+    Vec2f pos;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (fn_8023A97C(i, self->mRect, 0, &pos.x) && fn_80226998(&pos, 0) == 0x1B0) {
+            if (!self->unk_0x259) {
+                showMessage(self, self->mPlayerIndex, 0x826);
+            } else {
+                s32 dx = (fn_80067334(pos.x) & ~0xF) + 8 - (s32)self->mTarget.x;
+                s32 dy = (fn_80067334(pos.y) & ~0xF) + 8 - (s32)self->mTarget.y;
+
+                if (dy < -48) {
+                    showMessage(self, i, 0x825);
+                } else if (dy > 48) {
+                    showMessage(self, i, 0x826);
+                } else if (dx < -48) {
+                    showMessage(self, i, 0x827);
+                } else if (dx > 48) {
+                    showMessage(self, i, 0x828);
+                } else if (dy < -16) {
+                    showMessage(self, i, 0x829);
+                } else if (dy > 16) {
+                    showMessage(self, i, 0x82A);
+                } else if (dx < -16) {
+                    showMessage(self, i, 0x82B);
+                } else if (dx > 16) {
+                    showMessage(self, i, 0x82C);
+                } else if (dy < -8) {
+                    showMessage(self, i, 0x82D);
+                } else if (dy > 8) {
+                    showMessage(self, i, 0x82E);
+                } else if (dx < -8) {
+                    showMessage(self, i, 0x82F);
+                } else if (dx > 8) {
+                    showMessage(self, i, 0x830);
+                } else {
+                    fn_802D8050(fn_802D6A9C(), 0x14, TRUE, 0xFF);
+                }
+            }
+        }
+    }
+}

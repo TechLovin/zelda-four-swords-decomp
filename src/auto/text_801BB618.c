@@ -126,7 +126,8 @@ static inline u8 UnkActor_getAlpha(UnkActor_801BB618* self) {
         case 8:
             return 255;
         default:
-            return lbl_8053EC10 * clamp01((self->mPos.z - lbl_8053EC00) * lbl_8053EC04);
+            height = self->mPos.z - lbl_8053EC00;
+            return lbl_8053EC10 * clamp01(height * lbl_8053EC04);
     }
 }
 

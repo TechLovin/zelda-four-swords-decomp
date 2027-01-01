@@ -60,3 +60,22 @@ static inline u8 callPlayer_80270A8C(s32 index) {
     }
     return fn_80270A8C(lbl_8053AC90->unk_0x4[index]);
 }
+
+u8 fn_80239D38(void) {
+    s32 i;
+
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && (lbl_8053AAF8->unk_0x82 & (u8)(1 << i))) {
+            if (callPlayer_80270A58(i)) {
+                return 0;
+            }
+            if (!callPlayer_80270A8C(i)) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}

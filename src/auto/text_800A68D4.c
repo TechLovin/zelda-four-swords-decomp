@@ -1019,6 +1019,11 @@ static inline u8 J2DCalcTevSwapTable(u8 r, u8 g, u8 b, u8 a) {
     return (r << 6) + (g << 4) + (b << 2) + a;
 }
 
+/* The same through J2DCalcTevSwapTable, as the TEV blocks' initialize() does */
+static inline void J2DTevSwapModeTable_initialize(J2DTevSwapModeTable* self, const J2DTevSwapModeTableInfo& info) {
+    self->mIndex = J2DCalcTevSwapTable(info.mR, info.mG, info.mB, info.mA);
+}
+
 /* J2DTevSwapModeTable::setTevSwapModeTableInfo */
 static inline void J2DTevSwapModeTable_setTevSwapModeTableInfo(J2DTevSwapModeTable* self,
                                                                const J2DTevSwapModeTableInfo* info) {

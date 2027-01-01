@@ -3244,6 +3244,7 @@ extern "C" u8 fn_8008AFBC(JUTException* self, u32 address, u8 beginWithNewline) 
 }
 
 /* JUTException::showGPRMap */
+#pragma auto_inline off
 extern "C" void fn_8008B214(JUTException* self, OSContext* context) {
     if (lbl_8053A914 == 0) {
         return;

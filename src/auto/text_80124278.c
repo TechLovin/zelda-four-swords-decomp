@@ -93,17 +93,20 @@ typedef struct UnkStruct_8053AB10 {
     /* 0x24 */ void* unk_0x24;
 } UnkStruct_8053AB10;
 
+extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_8053C9B4; /* 0.0f */
 extern const f32 lbl_8053C9F8;
 
 u8 fn_80121438(UnkActor* self, Vec3f* offset);
-void fn_801217EC(UnkActor* self, u8 arg1);
+void fn_801217EC(UnkActor* self, bool arg1);
 void fn_801D1C18(UnkAnim* anim);
 u8 fn_801F2618(UnkActor* actor, Vec3f* normal, s32 arg2);
 void fn_801F5930(UnkActor* self);
 void fn_80239914(UnkRect* rect, s32 arg1, s32 arg2);
 u8 fn_8030C210(void* self, Vec3f* pos);
+void fn_80124278(UnkActor* self);
+}
 
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;

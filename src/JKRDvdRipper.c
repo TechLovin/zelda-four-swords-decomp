@@ -161,7 +161,7 @@ extern "C" void* fn_80080828(s32 entryNum, u8* dst, s32 expandSwitch, u32 dstLen
 extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 dstLength, JKRHeap* heap,
                              s32 allocDirection, u32 offset, s32* compression, u32* returnSize) {
     s32 fileSize;
-    u8 allocated = FALSE;
+    bool allocated = false;
     s32 type = 0;
     u32 expandSize;
     u8* src = 0;
@@ -172,11 +172,11 @@ extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 ds
         u8* header = (u8*)(((u32)buffer + 0x1F) & ~0x1F);
 
         while (TRUE) {
-            s32 result = fn_80048874(&file->mFileInfo, header, 0x20, 0, 2);
+            s32 result = fn_80048874(JKRDvdFile_getFileInfo(file), header, 0x20, 0, 2);
             if (result >= 0) {
                 break;
             }
-            if (result == -3 || !lbl_80539D70) {
+            if (result == -3 || !isErrorRetry()) {
                 return 0;
             }
             fn_8004C228();
@@ -195,16 +195,16 @@ extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 ds
             expandSize = dstLength;
         }
         if (dst == 0) {
-            dst = (u8*)fn_80083868(expandSize, allocDirection == 1 ? 0x20 : -0x20, heap);
-            allocated = TRUE;
+            dst = (u8*)JKRAllocFromHeap(heap, expandSize, allocDirection == 1 ? 0x20 : -0x20);
+            allocated = true;
         }
         if (dst == 0) {
             return 0;
         }
         if (type == 1) {
-            src = (u8*)fn_80083868(fileSize, 0x20, heap);
-            if (src == 0 && allocated == TRUE) {
-                fn_800838F4(dst, 0);
+            src = (u8*)JKRAllocFromHeap(heap, fileSize, 0x20);
+            if (src == 0 && allocated == true) {
+                JKRFree(dst);
                 return 0;
             }
         }
@@ -214,8 +214,8 @@ extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 ds
             if (dstLength != 0 && size > dstLength) {
                 size = dstLength;
             }
-            dst = (u8*)fn_80083868(size, allocDirection == 1 ? 0x20 : -0x20, heap);
-            allocated = TRUE;
+            dst = (u8*)JKRAllocFromHeap(heap, size, allocDirection == 1 ? 0x20 : -0x20);
+            allocated = true;
         }
         if (dst == 0) {
             return 0;
@@ -230,13 +230,13 @@ extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 ds
             u8* header = (u8*)(((u32)buffer + 0x1F) & ~0x1F);
 
             while (TRUE) {
-                s32 result = fn_80048874(&file->mFileInfo, header, 0x20, offset, 2);
+                s32 result = fn_80048874(JKRDvdFile_getFileInfo(file), header, 0x20, offset, 2);
                 if (result >= 0) {
                     break;
                 }
-                if (result == -3 || !lbl_80539D70) {
-                    if (allocated == TRUE) {
-                        fn_800838F4(dst, 0);
+                if (result == -3 || !isErrorRetry()) {
+                    if (allocated == true) {
+                        JKRFree(dst);
                     }
                     return 0;
                 }
@@ -252,13 +252,13 @@ extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 ds
                 size = dstLength;
             }
             while (TRUE) {
-                s32 result = fn_80048874(&file->mFileInfo, dst, size, offset, 2);
+                s32 result = fn_80048874(JKRDvdFile_getFileInfo(file), dst, size, offset, 2);
                 if (result >= 0) {
                     break;
                 }
-                if (result == -3 || !lbl_80539D70) {
-                    if (allocated == TRUE) {
-                        fn_800838F4(dst, 0);
+                if (result == -3 || !isErrorRetry()) {
+                    if (allocated == true) {
+                        JKRFree(dst);
                     }
                     return 0;
                 }
@@ -279,22 +279,22 @@ extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 ds
             fn_8008A324("JKRDvdRipper.cpp", 333, "%s", "Not support SZP with offset read");
         }
         while (TRUE) {
-            s32 result = fn_80048874(&file->mFileInfo, src, fileSize, 0, 2);
+            s32 result = fn_80048874(JKRDvdFile_getFileInfo(file), src, fileSize, 0, 2);
             if (result >= 0) {
                 break;
             }
-            if (result == -3 || !lbl_80539D70) {
-                if (allocated == TRUE) {
-                    fn_800838F4(dst, 0);
+            if (result == -3 || !isErrorRetry()) {
+                if (allocated == true) {
+                    JKRFree(dst);
                 }
-                fn_800838F4(src, 0);
+                JKRFree(src);
                 return 0;
             }
             fn_8004C228();
         }
         DCInvalidateRange(src, fileSize);
         fn_8007E23C(src, dst, expandSize, offset);
-        fn_800838F4(src, 0);
+        JKRFree(src);
         if (returnSize != 0) {
             *returnSize = expandSize;
         }
@@ -302,13 +302,14 @@ extern "C" void* fn_800808DC(JKRDvdFile* file, u8* dst, s32 expandSwitch, u32 ds
     } else if (type == 2) {
         if (fn_80080DA8(file, dst, fileSize, expandSize, offset, 0, returnSize) != 0u) {
             if (allocated) {
-                fn_800838F4(dst, 0);
+                JKRFree(dst);
             }
             dst = 0;
         }
         return dst;
     } else if (allocated) {
-        fn_800838F4(dst, 0);
+        JKRFree(dst);
+        dst = 0;
     }
     return 0;
 }

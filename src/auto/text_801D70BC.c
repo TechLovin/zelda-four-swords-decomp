@@ -69,7 +69,8 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_8053F160 * guess * (lbl_8053F164 - x * (guess * guess));
+    x = lbl_8053F160 * guess * (lbl_8053F164 - x * (guess * guess));
+    return x;
 }
 
 static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
@@ -81,4 +82,61 @@ static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
     dst->z = src->z;
+}
+
+void fn_801D70BC(UnkStruct_801D70BC* self, const Vec3f* pos, s32 player) {
+    s32 id;
+
+    Vec3f_Set(&self->mPos, pos->x, lbl_8053F16C + pos->y, pos->z);
+    if (fn_801CD2F8(self->mLayer)) {
+        self->mPos.y = lbl_8053F170 + pos->y;
+    }
+
+    id = self->mActorId;
+    if (id >= 0) {
+        UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+        if (actor != NULL) {
+            Vec3f velocity;
+            f32 x;
+            f32 y;
+
+            if (player >= 0 && player < 4) {
+                f32 lengthSq;
+                f32 dirX;
+                f32 dirY;
+                f32 sin;
+                f32 cos;
+                s16 angle;
+
+                dirY = fn_8023E724(player)->y - actor->mPos.y;
+                dirX = fn_8023E724(player)->x - actor->mPos.x;
+                lengthSq = dirX * dirX + dirY * dirY;
+                if (lengthSq <= FLT_TOLERANCE) {
+                    dirX = lbl_8053F174;
+                    dirY = lbl_8053F150;
+                } else if (!(lengthSq <= FLT_TOLERANCE)) {
+                    lengthSq = invSqrt(lengthSq);
+                    dirX *= lengthSq;
+                    dirY *= lengthSq;
+                }
+
+                angle = fn_801CD664(0xE39) - 0x71C;
+                sin = sinS(-angle);
+                cos = cosS(-angle);
+                x = dirX * cos - dirY * sin;
+                y = dirX * sin + dirY * cos;
+            } else {
+                s16 angle = fn_801CD664(0x10000);
+
+                x = sinS(angle);
+                y = cosS(angle);
+            }
+            x *= lbl_8053F188;
+            y *= lbl_8053F188;
+            Vec3f_Set(&velocity, x, y, lbl_8053F150);
+            Vec3f_copy(&actor->mVelocity, &velocity);
+        }
+    }
+    self->mState = 4;
 }

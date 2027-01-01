@@ -143,8 +143,13 @@ static inline BOOL isStageBitSet(s32 index, s32 bit) {
 }
 
 #pragma cplusplus on
-static inline bool isSwitchSet(s32 bit) {
-    return bit != 0 && fn_802D800C(fn_802D6A9C(), bit);
+/* whether the current stage is marked in the save data */
+static inline bool isStageDone() {
+    return isStageBitSet(lbl_80529DEC.unk_0x118, lbl_80529DEC.unk_0x11C);
+}
+
+static inline bool isFirstStage() {
+    return lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 0;
 }
 #pragma cplusplus reset
 
@@ -165,27 +170,34 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
     self->bottom = bottom;
 }
 
-void fn_80219E4C(UnkActor* self) {
-    u8 isStageDone;
-    u8 isUnk131F9;
+#pragma cplusplus on
+extern "C" void fn_80219E4C(UnkActor* self) {
+    UnkStruct_80529DEC* stage;
+    bool isStageDone;
+    bool isUnk131F9;
     u32 value;
+    f32 amount;
+    s32 switchId;
     const UnkBox* box;
 
     fn_801D0ED0(self);
-    isStageDone = isStageBitSet(lbl_80529DEC.unk_0x118, lbl_80529DEC.unk_0x11C) != 0;
-    isUnk131F9 = fn_802D6A9C()->unk_0x131F9 != 0;
+    stage = &lbl_80529DEC;
+    isStageDone = isStageBitSet(stage->unk_0x118, stage->unk_0x11C);
+    isUnk131F9 = fn_802D6A9C()->unk_0x131F9;
 
     self->unk_0x2A8 = (self->mParams & 0xFFFF) + 0x12B;
     value = (self->mParams >> 20) & 0x1F;
-    self->unk_0x2AC = MAX((f32)value, lbl_8053FC94);
+    amount = value;
+    self->unk_0x2AC = value < lbl_8053FC94 ? lbl_8053FC94 : amount;
     self->unk_0x2B0 = (self->mParams >> 25) & 0x1F;
-    if (lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 0 && (self->mParams >> 31) != 0) {
+    if (stage->unk_0x118 == 0 && stage->unk_0x11C == 0 && (self->mParams >> 31) != 0) {
         self->mFlags |= 0x10000;
     }
 
     if ((self->mParams >> 19) & 1) {
         self->unk_0x2B4 = 2;
-    } else if (isStageDone || isUnk131F9 || isSwitchSet(self->unk_0x2B0)) {
+    } else if (isStageDone || isUnk131F9 ||
+               ((switchId = self->unk_0x2B0) != 0 && fn_802D800C(fn_802D6A9C(), switchId))) {
         self->unk_0x2B4 = 1;
         self->mFlags &= ~0x10000;
     } else {
@@ -254,3 +266,4 @@ void fn_80219E4C(UnkActor* self) {
         lbl_8053AB10->unk_0x2C->unk_0xC = self->unk_0x2C8.unk_0x10;
     }
 }
+#pragma cplusplus reset

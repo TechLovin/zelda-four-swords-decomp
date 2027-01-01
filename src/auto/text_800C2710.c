@@ -5075,6 +5075,34 @@ void fn_800C845C(J3DDeformer* self, int keyNum, f32* weightList); /* J3DDeformer
 void fn_800C7BB4(J3DDeformer* self, J3DVertexBuffer* buffer, J3DCluster* cluster, J3DClusterKey* key, f32* weightList);
 /* J3DDeformer::deform_VtxNrmF32 */
 void fn_800C7E20(J3DDeformer* self, J3DVertexBuffer* buffer, J3DCluster* cluster, J3DClusterKey* key, f32* weightList);
+void fn_8004704C(const Vec3f* src, Vec3f* unit); /* PSVECNormalize */
+extern f32 lbl_80535C20[1025];                   /* JMath asin/acos table */
+
+/* JMAAcosRadian */
+static inline f32 acosRadian(f32 value) {
+    if (value >= 1.0f) {
+        return 0.0f;
+    }
+    if (value <= -1.0f) {
+        return 3.1415927f;
+    }
+    if (value < 0.0f) {
+        return lbl_80535C20[fn_80067334(-value * 1023.5f)] + 1.5707964f;
+    }
+    return 1.5707964f - lbl_80535C20[fn_80067334(value * 1023.5f)];
+}
+
+/* The angle whose cosine is value, in degrees */
+static inline f32 acosDegree(f32 value) {
+    if (value >= 1.0f) {
+        return 0.0f;
+    }
+    if (value > -1.0f) {
+        return acosRadian(value) * 57.29578f;
+    }
+    return 180.0f;
+}
+
 void fn_800C7954(J3DDeformData* self, J3DModel* model) {
     fn_800C7978(self, &model->mVertexBuffer);
 }

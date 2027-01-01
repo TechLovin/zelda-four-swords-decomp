@@ -103,6 +103,21 @@ static inline f32 getCrossingTime(s32 player, f32 goalX) {
     return time;
 }
 
+/* index of the player who crossed the line first, -1 if none did */
+static inline s32 findFirst(const u8* crossed, const f32* times, s32 count) {
+    f32 minTime = lbl_80539D40[0];
+    s32 first = -1;
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+        if (crossed[i] && times[i] <= minTime) {
+            first = i;
+            minTime = times[i];
+        }
+    }
+    return first;
+}
+
 static inline u8 UnkEntryList_isComplete(UnkEntryList* self) {
     return self->mCount == fn_80215E98(self);
 }

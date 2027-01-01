@@ -947,6 +947,7 @@ extern void fn_800531DC(DVDDiskID* id);  // __CARDSetDiskID
 
 #define CARD_RESULT_WRONGDEVICE -2
 #define CARD_RESULT_NOPERM -10
+#define CARD_RESULT_LIMIT -11
 #define CARD_RESULT_CANCELED -14
 #define CARD_RESULT_FATAL_ERROR -128
 
@@ -5893,6 +5894,39 @@ void fn_8004D640(s8* px, s8* py, s8 max, s8 xy, s8 min) {
 
     *px = (s8)(signX * x);
     *py = (s8)(signY * y);
+}
+
+void fn_8004D770(s8* px, s8* py, s8 radius, s8 min) {
+    int x = *px;
+    int y = *py;
+    int squared;
+    int length;
+
+    if (-min < x && x < min) {
+        x = 0;
+    } else if (x > 0) {
+        x -= min;
+    } else {
+        x += min;
+    }
+
+    if (-min < y && y < min) {
+        y = 0;
+    } else if (y > 0) {
+        y -= min;
+    } else {
+        y += min;
+    }
+
+    squared = x * x + y * y;
+    if (radius * radius < squared) {
+        length = sqrtf(squared);
+        x = (x * radius) / length;
+        y = (y * radius) / length;
+    }
+
+    *px = x;
+    *py = y;
 }
 
 // Dolphin SDK Pad.c, uninitialized data

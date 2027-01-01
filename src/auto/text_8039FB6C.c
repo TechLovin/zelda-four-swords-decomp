@@ -155,7 +155,7 @@ struct UnkActor_8039FB28 {
 /* goes through the text first and finds its lines and pages (role inferred) */
 class UnkMeasureProcessor : public TProcessor {
 public:
-    void setParams(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
+    void setParams(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         unk_0x1EA = arg0;
         unk_0x1EC = arg1;
         unk_0x1E0 = arg2;

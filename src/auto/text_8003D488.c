@@ -1057,7 +1057,17 @@ extern "C" JAUSectionHeap* fn_8003E45C(bool setInstance) {
 
 #pragma use_lmw_stmw on
 extern "C" JAUSectionHeap* fn_8003E4F8(JAUSectionHeap* self, JKRHeap* heap, bool setInstance, s32 freeSize) {
-    self->__ct(heap, setInstance, freeSize);
+    JAUSection_ct((JAUSection*)self, self, 0, freeSize);
+    JAUSectionHeapInstance_ct(self, setInstance);
+    self->seqDataMgrVtable = lbl_80491790;
+    self->vtable = lbl_80495540;
+    self->seqDataMgrVtable = lbl_80495540 + 0x10;
+    self->mHeap = heap;
+    fn_80086F44(&self->mSectionList);
+    JAUSectionHeapData_ct(&static_cast<JAUSectionHeapData&>(*self));
+    self->mSeqDataUser = 0;
+    self->unk_0x0DC = 0;
+    fn_80086F58(&self->mSectionList, JAUSection_getLink((JAUSection*)self));
     return self;
 }
 #pragma use_lmw_stmw reset

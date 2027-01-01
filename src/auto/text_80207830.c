@@ -141,23 +141,6 @@ public:
     /* 0x2B0 */ UnkStruct_80207B2C unk_0x2B0[4];
 };
 
-static inline void setEntry(UnkActor_80207830* __restrict self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
-    f32 z;
-    f32 y;
-    f32 x;
-
-    x = pos->x;
-    y = pos->y;
-    z = pos->z;
-    self->unk_0x2B0[index].unk_0x4 = TRUE;
-    self->unk_0x2B0[index].unk_0x8 = arg2;
-    self->unk_0x2B0[index].unk_0xC = arg3;
-    self->unk_0x2B0[index].unk_0x10.x = x;
-    self->unk_0x2B0[index].unk_0x10.y = y;
-    self->unk_0x2B0[index].unk_0x10.z = z;
-    self->unk_0x2B0[index].unk_0x1C = arg5;
-}
-
 /* Everyone is registered: picks one to three different bits by the number of players */
 inline void UnkActor_80207830::pickRandomBits() {
     s32 values[4];

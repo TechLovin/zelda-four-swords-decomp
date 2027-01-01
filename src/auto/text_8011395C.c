@@ -54,6 +54,24 @@ typedef struct UnkTables_804647C8 {
 } UnkTables_804647C8;
 
 extern const UnkTables_804647C8 lbl_804647C8;
+
+typedef struct UnkAnimFrame {
+    /* 0x0 */ s16 mId;
+    /* 0x2 */ s16 mDuration;
+} UnkAnimFrame;
+
+const UnkAnimFrame lbl_804647E4[7] = { { 0, 9 }, { 1, 9 }, { 2, 9 }, { 3, 9 }, { 4, 9 }, { 5, 9 }, { -1, -1 } };
+const UnkAnimFrame lbl_80464800[4] = { { 11, 10 }, { 10, 30 }, { 8, 10 }, { -1, -1 } };
+const UnkAnimFrame lbl_80464810[4] = { { 0, 9 }, { 1, 9 }, { 2, 9 }, { -1, -1 } };
+const char lbl_80464820[] = "kk_black.bti";
+const s32 lbl_80464830[15] = { 0x199, 0x1E7, 0x17F, 0x201, 0x1CD, 0x1B3, 0x21B, 0x21B,
+                               0x14C, 0x173, 0x20E, 0x21A, 0x29B, 0x2B1, 0x2CD };
+const s32 lbl_8046486C[18] = { 0,    0,    0,    150,  510,  810,  1010, 1310, 1410,
+                               1460, 1760, 1760, 2030, 2130, 2130, 2220, 2260, 2420 };
+const s32 sAnimStartFrames[3] = { 0, 201, 401 };
+const s32 sAnimEndFrames[3] = { 200, 400, 600 };
+const s32 sModelIndices[7] = { 1, 4, 0, 5, 3, 2, 6 };
+
 extern const f32 lbl_8053C690; /* 1.0f */
 extern const f32 lbl_8053C694;
 extern const f32 lbl_8053C69C; /* 0.0f */

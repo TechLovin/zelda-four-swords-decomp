@@ -43,3 +43,45 @@ extern const f32 lbl_80540E8C;
 extern const f32 lbl_80540E9C;
 extern const f32 lbl_80540EA0;
 extern const f32 lbl_80540EA4;
+
+void fn_802D06BC(UnkActor_802D06BC* self) {
+    int i;
+
+    for (i = 0; i < 256; i++) {
+        self->mSpawnedIds[i] = -1;
+    }
+    self->unk_0x060 = lbl_80540E9C;
+    self->unk_0x064 = lbl_80540E9C;
+    self->unk_0x068 = lbl_80540EA0;
+    self->unk_0x06C = lbl_80540EA0;
+    self->mSpawnTypes[0] = (self->mParams >> 22) & 0x1F;
+    self->mSpawnTypes[1] = (self->mParams >> 17) & 0x1F;
+    self->mSpawnTypes[2] = (self->mParams >> 12) & 0x1F;
+    self->mSpawnInterval = ((self->mParams >> 7) & 0x1F) * 30;
+    if (self->mSpawnInterval == 0) {
+        self->mSpawnInterval = 10;
+    }
+    self->mSpawnTimer = 1;
+    self->mSpawnMax = self->mParams & 0x7F;
+    if (self->mSpawnMax == 0) {
+        self->mSpawnMax = 256;
+    }
+    self->mSpawnCount = 0;
+    self->unk_0x250 = self->mParams >> 27;
+    self->mState = 0;
+    self->unk_0x264 = 3;
+    self->unk_0x268 = 0;
+    self->unk_0x674 = 0;
+    self->unk_0x26C = 1;
+    for (i = 0; i < 3; i++) {
+        if (self->mSpawnTypes[i] == 10 || self->mSpawnTypes[i] == 17 || self->mSpawnTypes[i] == 19 || self->mSpawnTypes[i] == 11 ||
+            self->mSpawnTypes[i] == 12 || self->mSpawnTypes[i] == 13 || self->mSpawnTypes[i] == 15 || self->mSpawnTypes[i] == 14) {
+            self->unk_0x26C = 0;
+        }
+    }
+    self->unk_0x270 = lbl_80540E8C;
+    self->mSpawnTypeIndex = 0;
+    self->mSpawnPos.x = lbl_80540E7C + self->mPos.x;
+    self->mSpawnPos.y = lbl_80540EA4 + self->mPos.y;
+    self->mSpawnPos.z = self->mPos.z;
+}

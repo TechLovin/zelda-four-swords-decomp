@@ -6633,6 +6633,44 @@ extern "C" J2DTextBoxEx* fn_800B6488(J2DTextBoxEx* self, s16 flag) {
     return self;
 }
 
+extern "C" void fn_800B6518(J2DTextBoxEx* self, f32 x, f32 y, Mtx* mtx) {
+    JUTFont* font = 0;
+    if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
+        font = self->mMaterial->mTevBlock->getFont();
+    }
+
+    J2DPrint print;
+    Mtx drawMtx;
+
+    fn_8009AB8C(&print, font, (int)self->mCharSpacing, (int)self->mLineSpacing, *(JUTColor*)&self->mCharColor,
+                *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
+    print.setFontSize((int)self->mFontSizeX, (int)self->mFontSizeY);
+    if (self->mMaterial != 0) {
+        fn_800AF174(self->mMaterial);
+        fn_800468F8(*mtx, self->mGlobalMtx, drawMtx);
+        fn_8005FDF4(drawMtx, 0);
+        fn_8005AD7C();
+        fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
+        fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
+        fn_8005A464(13, 1); /* GX_VA_TEX0, GX_DIRECT */
+        fn_8009AF54(&print, x + self->mBounds.i.x, y + self->mBounds.i.y);
+        if (self->mMaterial->mVisible && self->mStringPtr != 0) {
+            u8 alpha = 0xFF;
+            if (((J2DColorBlock*)&self->mMaterial->mMatColor)->mColorChan[1].getMatSrc() == 1) {
+                if (self->mMaterial->getMaterialAlphaCalc() == 1) {
+                    alpha = self->mColorAlpha;
+                }
+            } else if (self->mInfluencedAlpha) {
+                fn_8005D2D8(2, JUTColor(self->mColorAlpha)); /* GX_ALPHA0 */
+            }
+            fn_8009B090(&print, self->mStringPtr, (int)(0.0001f + (self->mBounds.f.x - self->mBounds.i.x)),
+                        (int)(self->mBounds.f.y - self->mBounds.i.y), (self->mBinding >> 2) & 3, self->mBinding & 3,
+                        self->unk_0x10C[0], self->unk_0x10C[1], alpha);
+        }
+    }
+    fn_8009AC20(&print, -1);
+}
+
 extern "C" void fn_800B6818(J2DTextBoxEx* self, f32 x, f32 y) {
     if (self->mVisible) {
         JUTFont* font = 0;

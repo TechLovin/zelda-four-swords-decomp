@@ -1127,6 +1127,13 @@ typedef struct J3DAnmKeyTableBase {
     /* 0x4 */ u16 mType;
 } J3DAnmKeyTableBase; /* size = 0x6 */
 
+/* one axis of an animated transform */
+typedef struct J3DAnmTransformKeyTable {
+    /* 0x0 */ J3DAnmKeyTableBase mScaleInfo;
+    /* 0x6 */ J3DAnmKeyTableBase mRotationInfo;
+    /* 0xC */ J3DAnmKeyTableBase mTranslateInfo;
+} J3DAnmTransformKeyTable; /* size = 0x12 */
+
 typedef struct J3DAnmClusterFullTable {
     /* 0x0 */ u16 mMaxFrame;
     /* 0x2 */ u16 mOffset;

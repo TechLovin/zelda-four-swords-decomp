@@ -79,3 +79,42 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_805433D4;
 }
+
+extern "C" void fn_803AF79C(UnkActor_803AF79C* self) {
+    self->mTimer--;
+    if (fn_80309C4C(lbl_8053AD30, 0x100, -1)) {
+        if (self->mTimer >= 60) {
+            self->unk_0x08C->mVisible = FALSE;
+            self->unk_0x08C->move(self->unk_0x08C->getGlobalPosX(), self->unk_0x3F8);
+            fn_80458880(lbl_8053AF80, 0x2C, -1);
+        }
+        self->mTimer = 0;
+    }
+
+    s32 timer = self->mTimer;
+    if (timer == 0) {
+        s32 sum = 0;
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            sum += self->unk_0x320[i];
+        }
+        self->mTimer = sum % 9 + 150 + (s32)(lbl_80543420 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+        self->mFrame = 0;
+        self->unk_0x4C6 = 0;
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            self->unk_0x3C0[i] = 0x3E;
+        }
+        self->mState = 0xC;
+    } else if (timer >= 138) {
+        f32 x = self->unk_0x08C->getGlobalPosX();
+        f32 offset = lbl_80543404 * ((f32)(12 - (timer - 138)) / lbl_80543408);
+        self->unk_0x08C->move(x, self->unk_0x3F8 + offset);
+        if (self->mTimer == 138) {
+            self->unk_0x08C->mVisible = FALSE;
+        }
+    } else if (timer >= 128) {
+        if (timer == 128) {
+            self->unk_0x08C->move(self->unk_0x08C->getGlobalPosX(), self->unk_0x3F8);
+            fn_80458880(lbl_8053AF80, 0x2C, -1);
+        }
+    }
+}

@@ -99,3 +99,21 @@ static inline Vec3f* getPlayerPos(s32 index) {
     }
     return &lbl_8053AC90->unk_0x4[index]->mPos;
 }
+
+s32 fn_80239108(s32 arg0) {
+    s32 direction = -1;
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (isPlayerActive(i) && (callPlayer_802729F0(i, arg0) || callPlayer_80250090(i)) && callPlayer_80250D30(i) &&
+            !callPlayer_802413C8(i) && !(getPlayerPos(i)->z > lbl_80540008)) {
+            if (direction != -1 && direction != lbl_8053AC90->unk_0x4[i]->mDirection) {
+                return 0;
+            }
+            count++;
+            direction = lbl_8053AC90->unk_0x4[i]->mDirection;
+        }
+    }
+    return count;
+}

@@ -65,11 +65,8 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
 }
 
 static inline u8 isPlayerBitSet(s32 index) {
@@ -102,4 +99,46 @@ static inline void setTile(UnkClass_8029E888* self, const Vec3f* pos, s32 layer,
     if (slot != -1) {
         fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
     }
+}
+
+BOOL fn_8029E508(UnkClass_8029E888* self, const UnkVec2_80226AE0* pos, s32 player, u32 layerNo) {
+    s32 layer = layerNo;
+    UnkVec2_80226AE0 tilePos;
+    Vec3f effectPos;
+    BOOL found;
+    s32 i;
+
+    Vec2_set(&tilePos, pos->x, pos->y);
+    self->mTileIndex = fn_80226BC4(&tilePos, layer);
+    self->mTile = fn_802F9908(lbl_8053AB10->unk_0x20, layer, self->mTileIndex);
+    Vec3f_copy(&effectPos, fn_8023E724(player));
+    if (self->mTile == 0x19C || self->mTile == 0x19D) {
+        found = FALSE;
+        if (lbl_8053AAF8->unk_0x7E == 1) {
+            for (i = 0; i < 4; i++) {
+                if (isPlayerBitSet(i) == TRUE && fn_8023F264(i) == TRUE && fn_80303750(i) == TRUE &&
+                    fn_8022C8EC(i) == TRUE) {
+                    found = TRUE;
+                }
+            }
+        } else if (fn_80303750(0) == TRUE && fn_8022C8EC(0) == TRUE) {
+            found = TRUE;
+        }
+        if (!found) {
+            if (self->mTile == 0x19D) {
+                setTileAt(self->mTileIndex, layer, 0x19F);
+                Vec3f_set(&effectPos, pos->x - lbl_80540780, pos->y, lbl_80540784);
+                setTile(lbl_8053AC98, &effectPos, layer, 0x19E);
+            } else {
+                setTileAt(self->mTileIndex, layer, 0x19E);
+                Vec3f_set(&effectPos, lbl_80540780 + pos->x, pos->y, lbl_80540784);
+                setTile(lbl_8053AC98, &effectPos, layer, 0x19F);
+            }
+            fn_80230FD0(player, 0x30007);
+        } else {
+            fn_80230FD0(player, 0x30017);
+        }
+        return TRUE;
+    }
+    return FALSE;
 }

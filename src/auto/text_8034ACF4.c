@@ -137,7 +137,7 @@ void fn_8034ACF4(UnkActor_8034ACF4* self) {
         }
 
         Vec3f_copy(&pos, fn_8023E724(i));
-        if (isNearGround(&pos) && UnkRect_containsPos(&rect, &pos) == TRUE) {
+        if (pos.z <= lbl_80542518 && UnkRect_containsPos(&rect, &pos) == TRUE) {
             fn_8043D67C(lbl_8053AED0, 0x410, 0, 0);
             switch (self->unk_0x260[i]) {
                 case 0:

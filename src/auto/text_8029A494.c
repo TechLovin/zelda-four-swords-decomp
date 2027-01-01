@@ -227,6 +227,25 @@ static inline void setTiles(UnkActor* self) {
     }
 }
 
+// Whether 6 tiles to the right, starting at pos, are free and inside the box
+static inline u8 isRowFree(UnkActor* self, const Box2f* box, Vec3f* pos) {
+    u8 isFree = TRUE;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        if (!fn_802A1554(lbl_8053AC98, pos) || checkList(self->mLayer, pos, self->mId) == TRUE) {
+            isFree = FALSE;
+            break;
+        }
+        if (!Box2f_contains(box, pos)) {
+            isFree = FALSE;
+            break;
+        }
+        pos->x += lbl_8054067C;
+    }
+    return isFree;
+}
+
 // Starts a move by 16 units down if the players push or pull the actor that way
 static inline void startMoveDown(UnkActor* self) {
     Box2f layerBox;
@@ -294,9 +313,8 @@ static inline void startMoveDown(UnkActor* self) {
 
 #pragma cplusplus on
 extern "C" void fn_8029A494(UnkActor* self) {
-    fn_801F0E34(self, 0x30004, 0);
-    self->unk_0x250.y = lbl_8054067C;
-    self->unk_0x248 = 0;
-    setTiles(self);
+    if (Vec3f_isZero(&self->unk_0x250)) {
+        startMoveDown(self);
+    }
 }
 #pragma cplusplus reset

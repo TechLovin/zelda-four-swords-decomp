@@ -94,13 +94,17 @@ static inline BOOL nextActorId(u32 name, s32* id) {
 s32 fn_8034AAA0(UnkActor_8034AAA0* self) {
     UnkRect rect;
     UnkRect area;
+    f32 x;
+    f32 y;
     s32 id = -1;
     s32 count = 0;
     s32 missing;
 
     UnkRect_set(&area, lbl_80542528, lbl_8054252C, lbl_80542530, lbl_80542534);
     rect = area;
-    UnkRect_move(&rect, self->mPos.x, self->mPos.y);
+    x = self->mPos.x;
+    y = self->mPos.y;
+    UnkRect_move(&rect, x, y);
     self->unk_0x274[0] = 0;
     self->unk_0x274[1] = 0;
     self->unk_0x274[2] = 0;
@@ -114,7 +118,7 @@ s32 fn_8034AAA0(UnkActor_8034AAA0* self) {
         }
         actor = fn_801F666C(fn_801F856C(), id);
         if (actor != NULL && self->mLayer == actor->mLayer && actor->mPos.z < lbl_8054252C &&
-            UnkRect_contains(&rect, actor->mPos.x, actor->mPos.y) == TRUE && !actor->unk_0x0C4) {
+            UnkRect_containsPos(&rect, &actor->mPos) == TRUE && !actor->unk_0x0C4) {
             count++;
             actor->unk_0x2A8 = 1;
             self->unk_0x274[actor->unk_0x25C]++;

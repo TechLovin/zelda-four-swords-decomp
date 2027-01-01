@@ -115,3 +115,109 @@ static inline void Rect_copy(Rect* self, const Rect* other) {
     self->right = other->right;
     self->bottom = other->bottom;
 }
+
+void fn_8020AA78(UnkActor_8020AA78* self, s32 state) {
+    if (self->unk_0x230 & 0x2000) {
+        switch (state) {
+        case 8:
+        case 11:
+        case 12:
+            break;
+        default:
+            return;
+        }
+    }
+
+    switch (state) {
+    case 0:
+    case 3:
+    case 12:
+        break;
+    case 1:
+        fn_801D22DC(&self->mAnim, 1, 0, 0);
+        Vec3f_set(&self->unk_0x2B4, lbl_8053F964, lbl_8053F964, lbl_8053F964);
+        break;
+    case 2:
+        fn_801D22DC(&self->mAnim, 4, 0, 0);
+        break;
+    case 4:
+        fn_801D22DC(&self->mAnim, 8, 0, 0);
+        break;
+    case 5:
+        fn_801D22DC(&self->mAnim, 1, 0, 0);
+        Vec3f_set(&self->unk_0x2B4, lbl_8053F988 * self->unk_0x2C0.x, lbl_8053F988 * self->unk_0x2C0.y,
+                  lbl_8053F98C * (lbl_8053F990 * -lbl_8053EFB8));
+        break;
+    case 6:
+        fn_801D22A0(&self->mAnim, 5, 2);
+        break;
+    case 7:
+        self->unk_0x230 &= ~0x4000;
+        self->mDirection = self->unk_0x2AC;
+        fn_801D22DC(&self->mAnim, 1, 0, 0);
+        self->unk_0x2B4.x = lbl_8053F964;
+        self->unk_0x2B4.y = lbl_8053F964;
+        switch (self->mDirection) {
+        case 0:
+            self->unk_0x2B4.x = lbl_8053F994;
+            self->unk_0x2B4.y = lbl_8053F964;
+            break;
+        case 1:
+            self->unk_0x2B4.x = lbl_8053F998;
+            self->unk_0x2B4.y = lbl_8053F964;
+            break;
+        case 2:
+            self->unk_0x2B4.x = lbl_8053F964;
+            self->unk_0x2B4.y = lbl_8053F994;
+            break;
+        case 3:
+            self->unk_0x2B4.x = lbl_8053F964;
+            self->unk_0x2B4.y = lbl_8053F998;
+            break;
+        }
+        self->unk_0x2B4.z = lbl_8053F98C * (lbl_8053F990 * -lbl_8053EFB8);
+        self->unk_0x2B1 = self->unk_0x2B0;
+        if (self->unk_0x2B1 < 1) {
+            self->unk_0x2B1 = 1;
+        }
+        break;
+    case 8: {
+        Vec2f direction;
+        s32 player;
+        s16 angle;
+
+        self->unk_0x230 &= ~0x2000;
+        fn_801D22DC(&self->mAnim, 1, 0, 0);
+        player = fn_801D05F8(self, &self->mPos, lbl_8053F964);
+        if (player >= 0) {
+            angle = fn_801D0280(self, player) - 0x8000;
+        } else {
+            angle = fn_801CD664(0x10000);
+        }
+        Vec2f_set(&direction, getSin(angle), getCos(angle));
+        Vec2f_scale(&direction, 4.0f);
+        Vec3f_set(&self->unk_0x2B4, direction.x, direction.y, lbl_8053F98C * (lbl_8053F990 * -lbl_8053EFB8));
+        self->unk_0x2B1 = 3;
+        break;
+    }
+    case 9:
+        self->unk_0x230 &= ~0x8000;
+        fn_801D22DC(&self->mAnim, 1, 0, 0);
+        Vec3f_set(&self->unk_0x2B4, lbl_8053F9A0 * (self->unk_0x2C8.x - self->mPos.x),
+                  lbl_8053F9A0 * (self->unk_0x2C8.y - self->mPos.y),
+                  lbl_8053F98C * (lbl_8053F9A4 * -lbl_8053EFB8));
+        break;
+    case 10:
+        fn_801D22DC(&self->mAnim, 4, 0, 0);
+        break;
+    case 11:
+        fn_801D22DC(&self->mAnim, 9, 0, 0);
+        fn_801F0E34(self, 0x50038, 0);
+        Rect_set(&self->unk_0x060, lbl_8053F968, lbl_8053F968, lbl_8053F9A8, lbl_8053F9A8);
+        Rect_copy(&self->unk_0x070, &self->unk_0x060);
+        break;
+    }
+
+    self->unk_0x24C = 0;
+    self->mState = state;
+}

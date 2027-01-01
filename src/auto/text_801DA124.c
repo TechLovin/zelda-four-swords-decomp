@@ -147,7 +147,7 @@ static inline void setPointRow(UnkClass_801DA504* self, s32 first, f32 x, f32 y)
     s32 column;
 
     for (column = 0; column < 4; column++) {
-        Vec2f_set(&self->unk_0x2D4[first + column], x, y);
+        Vec2f_set(&self->getPoint(first + column), x, y);
         x += lbl_8053F1F4;
     }
 }
@@ -164,8 +164,6 @@ void fn_801DA124(UnkClass_801DA504* self) {
     f32 left;
     f32 y;
     f32 stepY;
-    s32 row;
-    s32 column;
 
     fn_801D0ED0(self);
     self->unk_0x60.x = lbl_8053F1D8;
@@ -205,15 +203,11 @@ void fn_801DA124(UnkClass_801DA504* self) {
     left = self->unk_0x24.x - lbl_8053F22C;
     y = lbl_8053F1E4 + self->unk_0x24.y;
     stepY = lbl_8053F1E8 * (self->unk_0x2D0 - lbl_8053F230 - y);
-    for (row = 0; row < 3; row++) {
-        f32 x = left;
-
-        for (column = 0; column < 4; column++) {
-            Vec2f_set(&self->getPoint(row * 4 + column), x, y);
-            x += lbl_8053F1F4;
-        }
-        y += stepY;
-    }
+    setPointRow(self, 0, left, y);
+    y += stepY;
+    setPointRow(self, 4, left, y);
+    y += stepY;
+    setPointRow(self, 8, left, y);
 
     self->mState = 0;
     self->unk_0x24C = 0;

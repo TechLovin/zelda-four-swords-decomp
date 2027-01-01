@@ -3003,11 +3003,12 @@ void __OSCacheInit(void) {
 }
 #pragma dont_inline reset
 
-s32 fn_80041848(void) {
-    return *(s32 *)0x800000D4;
+#pragma auto_inline off /* OSContext.c: other SDK files call these */
+// OSGetCurrentContext
+OSContext* fn_80041848(void) {
+    return *(OSContext**)0x800000D4;
 }
 
-#pragma auto_inline off /* OSContext.c: other SDK files call this */
 void OSClearContext(OSContext* context) {
     context->mode = 0;
     context->state = 0;

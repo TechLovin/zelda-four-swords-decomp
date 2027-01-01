@@ -963,3 +963,82 @@ extern "C" s32 fn_80035158(JASSeqParser* self, JASTrack* track, JASSeqCommand co
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+/* JSystem's JASSeqParser::CmdInfo */
+struct JASSeqCommandInfo {
+    /* 0x0 */ JASSeqCommand mCommand;
+    /* 0xC */ u16 mArgCount;
+    /* 0xE */ u16 mArgTypes; /* 2 bits per argument */
+}; /* size: 0x10 */
+
+extern "C" JASSeqCommandInfo lbl_80491E54[]; /* commands 0xA0-0xFF */
+extern "C" JASSeqCommandInfo lbl_80492460[]; /* extended commands, after 0xB0 */
+
+static inline u32 JASSeqReader_read16(JASSeqReader* reader) {
+    return *((u16*)reader->mCurPos)++;
+}
+
+static inline u32 JASSeqReader_read24(JASSeqReader* reader) {
+    reader->mCurPos--;
+    return *((u32*)reader->mCurPos)++ & 0xFFFFFF;
+}
+
+/* JASSeqParser::parseCommand: reads the arguments of a command and runs it */
+static inline s32 JASSeqParser_parseCommand(JASSeqParser* self, JASTrack* track, u8 cmd, u16 regTypes) {
+    JASSeqCommandInfo* info;
+    u32 args[8];
+    u16 types;
+    int i;
+
+    if (cmd != 0xB0) {
+        info = &lbl_80491E54[cmd - 0xA0];
+    } else {
+        info = &lbl_80492460[JASSeqReader_readByte(&track->mReader)];
+    }
+
+    types = info->mArgTypes | regTypes;
+    for (i = 0; i < info->mArgCount; i++) {
+        u32 value = 0;
+        switch (types & 3) {
+        case 0:
+            value = JASSeqReader_readByte(&track->mReader);
+            break;
+        case 1:
+            value = JASSeqReader_read16(&track->mReader);
+            break;
+        case 2:
+            value = JASSeqReader_read24(&track->mReader);
+            break;
+        case 3:
+            value = fn_80033984(self, track, JASSeqReader_readByte(&track->mReader));
+            break;
+        }
+        args[i] = value;
+        types >>= 2;
+    }
+
+    JASSeqCommand command = info->mCommand;
+    if (!command) {
+        return 0;
+    }
+    return self->execCommand(track, command, info->mArgCount, args);
+}
+
+/* JASSeqParser::parseRegCommand: the next byte says which arguments come from registers */
+static inline s32 JASSeqParser_parseRegCommand(JASSeqParser* self, JASTrack* track, int argCount) {
+    u8 flags = JASSeqReader_readByte(&track->mReader);
+    u16 regTypes = 0;
+    u16 mask = 3;
+    int i;
+
+    for (i = 0; i < argCount; i++) {
+        if (flags & 0x80) {
+            regTypes |= mask;
+        }
+        flags <<= 1;
+        mask <<= 2;
+    }
+    return JASSeqParser_parseCommand(self, track, JASSeqReader_readByte(&track->mReader), regTypes);
+}
+#pragma cplusplus reset
+

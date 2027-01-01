@@ -1398,9 +1398,10 @@ typedef struct JUTColor : public GXColor {
         a = alpha;
     }
 } JUTColor; // size 0x4
-#pragma cplusplus reset
 
 typedef struct JUTConsole {
+    u8* getLinePtr(s32 line) const { return &mBuffer[(mColumns + 2) * line] + 1; }
+
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0x14]; /* JKRDisposer */
     /* 0x18 */ struct TLinkListNode mListNode; /* the link in the manager's list */

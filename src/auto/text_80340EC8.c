@@ -47,10 +47,6 @@ typedef struct UnkActor_80340EC8 {
 } UnkActor_80340EC8;
 
 extern const char lbl_80471EC8[]; /* "player_sob.bin" */
-extern const f32 lbl_805422B8;    /* 3.0f */
-extern const f32 lbl_805422BC;    /* 2.0f */
-extern const f32 lbl_805422C0;    /* 0.0f */
-extern const f32 lbl_805422C4;    /* 1.0f */
 
 void fn_80046898(Mtx mtx); /* PSMTXIdentity */
 void fn_801F06F0(UnkActor_80340EC8* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);

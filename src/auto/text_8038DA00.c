@@ -44,9 +44,11 @@ J2DTextBox* fn_8009E018(J2DTextBox* self, const char* fontName, const char* stri
 UnkStruct_80391A1C* fn_80391A1C(UnkStruct_80391A1C* self, s32 arg1);
 }
 
+class JKRHeap;
+
 class JUTResFont {
 public:
-    JUTResFont(const ResFONT* resFont, void* heap) { fn_80090DF0(this, resFont, heap); }
+    JUTResFont(const ResFONT* resFont, JKRHeap* heap); /* fn_80090DF0 */
 
     /* 0x00 */ u8 unk_0x00[0x70];
 }; // size 0x70

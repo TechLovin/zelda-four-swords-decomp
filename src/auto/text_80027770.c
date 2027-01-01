@@ -61,6 +61,62 @@ extern "C" void fn_80027770(const s16* __restrict s1, const s16* __restrict s2, 
     }
 }
 
+/* JASCalc::bcopyfast */
+static inline void bcopyfast(const u32* src, u32* dst, u32 size) {
+    for (size /= 16; size != 0; size--) {
+        u32 word0 = *src++;
+        u32 word1 = *src++;
+        u32 word2 = *src++;
+        u32 word3 = *src++;
+        *dst++ = word0;
+        *dst++ = word1;
+        *dst++ = word2;
+        *dst++ = word3;
+    }
+}
+
+void fn_80041018(u8* addr, u32 nBytes); /* DCZeroRange */
+extern "C" void fn_80041018(u8* addr, u32 nBytes); /* DCZeroRange */
+extern "C" void fn_80027B18(void* ptr, u32 size) {
+    u8* dst8 = (u8*)ptr;
+
+    if ((size & 0x1F) == 0 && ((u32)ptr & 0x1F) == 0) {
+        fn_80041018((u8*)ptr, size);
+        return;
+    }
+
+    u8 misalign = (u32)dst8 & 3;
+    if ((size & 0xF) == 0 && misalign == 0) {
+        u32* dst32 = (u32*)ptr;
+        for (size /= 16; size != 0; size--, dst32 += 4) {
+            dst32[0] = 0;
+            dst32[1] = 0;
+            dst32[2] = 0;
+            dst32[3] = 0;
+        }
+    } else if (size >= 0x10) {
+        if (misalign != 0) {
+            for (misalign = 4 - misalign; misalign != 0; misalign--) {
+                *dst8++ = 0;
+                size--;
+            }
+        }
+        u32* dst32 = (u32*)dst8;
+        for (; size >= 4; size -= 4) {
+            *dst32++ = 0;
+        }
+        if (size != 0) {
+            for (dst8 = (u8*)dst32; size != 0; size--) {
+                *dst8++ = 0;
+            }
+        }
+    } else {
+        for (; size != 0; size--) {
+            *dst8++ = 0;
+        }
+    }
+}
+
 extern f32 lbl_80539D3C[];          /* __float_huge */
 extern const f32 lbl_8045CAB8[6];   /* 2^x polynomial */
 extern const f32 lbl_8053B038;      /* 0.5f */
@@ -70,11 +126,6 @@ extern const f32 lbl_8053B054[2];   /* { 1.0f, 0.70710677f } */
 extern const f32 lbl_8053B05C;      /* 0.75f */
 extern const f32 lbl_8053B060;      /* 0.25f */
 extern "C" f32 fn_80027D8C(f32 x) {
-    static const f32 coefficients[6] = {
-        0.6931472f, 0.24022651f, 0.05550290f, 0.009625022f, 0.0013131053f, 0.00018300806f,
-    };
-    static const f32 offsets[2] = { 0.0f, 0.5f };
-    static const f32 roots[2] = { 1.0f, 0.70710677f };
     s32 whole;
     s32 index = 0;
     f32 frac;
@@ -98,11 +149,9 @@ extern "C" f32 fn_80027D8C(f32 x) {
     if (x < 0.0f) {
         index = 1;
     }
-    frac = x + offsets[index];
-    frac *= coefficients[0] + frac * (coefficients[1] + frac * (coefficients[2] + frac * (coefficients[3] + frac * (coefficients[4] + frac * coefficients[5]))));
-    frac = (0.25f + frac) * roots[index];
-    frac += 0.75f * roots[index];
-    return scale.f * frac;
+    frac = x + lbl_8053B04C[index];
+    frac *= lbl_8045CAB8[0] + frac * (lbl_8045CAB8[1] + frac * (lbl_8045CAB8[2] + frac * (lbl_8045CAB8[3] + frac * (lbl_8045CAB8[4] + frac * lbl_8045CAB8[5]))));
+    return scale.f * (0.75f * lbl_8053B054[index] + (0.25f + frac) * lbl_8053B054[index]);
 }
 
 #pragma cplusplus reset

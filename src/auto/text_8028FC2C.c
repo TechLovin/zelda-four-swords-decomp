@@ -68,17 +68,7 @@ struct UnkScene {
     int getRoomInRow(int x) const { return *(fn_802D6A9C()->unk_0x60 + x + unk_0x18 * 10); }
 };
 
-static inline int getCurrentStage() {
-    return fn_802D6A9C()->unk_0x4;
-}
 
-static inline int getCurrentArea() {
-    return fn_802D6A9C()->unk_0x8;
-}
-
-static inline int getCurrentRoom() {
-    return fn_802D6A9C()->getRoomInRow(fn_802D6A9C()->unk_0x14);
-}
 
 extern "C" s32 fn_8028FC2C(UnkPlayer* player);
 s32 fn_8028FC2C(UnkPlayer* player) {

@@ -87,30 +87,33 @@ extern "C" void fn_80443B0C(void* self, char* buffer, s32 index, s32 value) {
 
                 if (value >= 10000) {
                     digit = rest / 10000;
-                    buffer[length++] = digit + '0';
                     rest %= 10000;
+                    buffer[length++] = digit + '0';
                 }
                 if (value >= 1000) {
                     digit = rest / 1000;
-                    buffer[length++] = digit + '0';
                     rest %= 1000;
+                    buffer[length++] = digit + '0';
                 }
                 if (value >= 100) {
                     digit = rest / 100;
-                    buffer[length++] = digit + '0';
                     rest %= 100;
+                    buffer[length++] = digit + '0';
                 }
                 if (value >= 10) {
                     digit = rest / 10;
-                    buffer[length++] = digit + '0';
                     rest %= 10;
+                    buffer[length++] = digit + '0';
                 }
                 buffer[length++] = rest + '0';
             }
             pos += text[pos + 1];
         } else {
-            buffer[length++] = text[pos];
-            if (lbl_8053AD78->mFont->isLeadByte((u8)text[pos++])) {
+            buffer[length] = text[pos];
+            s32 chr = text[pos];
+            pos++;
+            length++;
+            if (lbl_8053AD78->mFont->isLeadByte((u8)chr)) {
                 buffer[length++] = text[pos++];
             }
         }

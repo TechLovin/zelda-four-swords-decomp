@@ -114,9 +114,32 @@ static inline void* findTarget(UnkActor* self) {
     return actor;
 }
 
+// Where the rupee appears and its parameters; FALSE if there is nothing to spawn.
+static inline u8 getSpawnInfo(UnkActor* self, u8 arg1, Vec3f& pos, s32& params) {
+    u8 spawn = FALSE;
+
+    if (arg1) {
+        pos.set(self->mPos);
+        params = 2;
+        spawn = TRUE;
+    } else {
+        UnkActor* target = (UnkActor*)findTarget(self);
+
+        pos.set(target->mPos);
+        params = target->mParams;
+        if (target->unk_0x230 == 0 || target->unk_0x230 == 15 || target->unk_0x230 == 16 || target->unk_0x230 == 1 ||
+            target->unk_0x230 == 2 || target->unk_0x230 == 9 || target->unk_0x230 == 13) {
+            fn_801F3668(target);
+        }
+        if (!target->unk_0x11C) {
+            spawn = TRUE;
+        }
+    }
+    return spawn;
+}
+
 void fn_801E1AB4(UnkActor* self, u8 arg1) {
     Vec3f pos;
-    UnkActor* actor;
     s32 params;
     u8 spawn = FALSE;
 
@@ -125,14 +148,15 @@ void fn_801E1AB4(UnkActor* self, u8 arg1) {
         params = 2;
         spawn = TRUE;
     } else {
-        actor = (UnkActor*)findTarget(self);
-        pos.set(actor->mPos);
-        params = actor->mParams;
-        if (actor->unk_0x230 == 0 || actor->unk_0x230 == 15 || actor->unk_0x230 == 16 || actor->unk_0x230 == 1 ||
-            actor->unk_0x230 == 2 || actor->unk_0x230 == 9 || actor->unk_0x230 == 13) {
-            fn_801F3668(actor);
+        UnkActor* target = (UnkActor*)findTarget(self);
+
+        pos.set(target->mPos);
+        params = target->mParams;
+        if (target->unk_0x230 == 0 || target->unk_0x230 == 15 || target->unk_0x230 == 16 || target->unk_0x230 == 1 ||
+            target->unk_0x230 == 2 || target->unk_0x230 == 9 || target->unk_0x230 == 13) {
+            fn_801F3668(target);
         }
-        if (!actor->unk_0x11C) {
+        if (!target->unk_0x11C) {
             spawn = TRUE;
         }
     }
@@ -144,16 +168,7 @@ void fn_801E1AB4(UnkActor* self, u8 arg1) {
             if (!arg1 && self->unk_0x2B0 >= 0) {
                 self->unk_0x230 |= 0x8000;
             }
-            actor = (UnkActor*)fn_801F666C(fn_801F856C(), self->mChildId);
-            if (actor != 0) {
-                actor->unk_0x194 = 1;
-                self->unk_0x2C0 = fn_8032D564(actor, (u8)actor->mParams);
-                if (arg1) {
-                    fn_8021FDB8(self);
-                    actor->unk_0x060 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
-                    actor->unk_0x070 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
-                }
-            }
+            initChild(self, (UnkActor*)fn_801F666C(fn_801F856C(), self->mChildId), arg1);
         }
         self->unk_0x2AC = -1;
         self->unk_0x2B0 = -1;

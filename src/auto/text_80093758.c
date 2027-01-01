@@ -1115,6 +1115,64 @@ void fn_80095BC8(void) {
 }
 
 #pragma cplusplus on
+extern "C" J2DPane* fn_800965F8(J2DPane* self); /* J2DPane::getFirstChildPane */
+extern "C" J2DPane* fn_80096630(J2DPane* self); /* J2DPane::getNextChildPane */
+extern "C" void fn_80095BCC(J2DPane* self, const TBox2& bounds) {
+    TBox2 box;
+
+    if (0.0f == self->mBounds.i.x) {
+        f32 left = bounds.i.x;
+        box.i.x = 0.0f;
+        box.f.x = bounds.f.x - left;
+        self->mTranslateX = left;
+    } else if (0.0f == self->mBounds.f.x) {
+        f32 right = bounds.f.x;
+        box.i.x = -(right - bounds.i.x);
+        box.f.x = 0.0f;
+        self->mTranslateX = right;
+    } else {
+        box.f.x = bounds.getWidth() / 2;
+        box.i.x = -box.f.x;
+        self->mTranslateX = (bounds.i.x + bounds.f.x) / 2;
+    }
+
+    if (0.0f == self->mBounds.i.y) {
+        f32 top = bounds.i.y;
+        box.i.y = 0.0f;
+        box.f.y = bounds.f.y - top;
+        self->mTranslateY = top;
+    } else if (0.0f == self->mBounds.f.y) {
+        f32 bottom = bounds.f.y;
+        box.i.y = -(bottom - bounds.i.y);
+        box.f.y = 0.0f;
+        self->mTranslateY = bottom;
+    } else {
+        box.f.y = bounds.getHeight() / 2;
+        box.i.y = -box.f.y;
+        self->mTranslateY = (bounds.i.y + bounds.f.y) / 2;
+    }
+
+    f32 offsetX = box.i.x - self->mBounds.i.x;
+    f32 offsetY = box.i.y - self->mBounds.i.y;
+    for (J2DPane* child = fn_800965F8(self); child != 0; child = fn_80096630(child)) {
+        child->mTranslateX += offsetX;
+        child->mTranslateY += offsetY;
+        if (0.0f != offsetX || 0.0f != offsetY) {
+            child->calcMtx();
+        }
+    }
+
+    self->mBounds = box;
+    J2DPane* parent = fn_80096668(self);
+    if (parent != 0) {
+        self->mTranslateX += parent->mBounds.i.x;
+        self->mTranslateY += parent->mBounds.i.y;
+    }
+    self->calcMtx();
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" {
 extern TBox2 lbl_80536C40; /* J2DPane::static_mBounds */
 

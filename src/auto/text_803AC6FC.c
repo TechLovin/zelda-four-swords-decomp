@@ -79,3 +79,75 @@ JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 a
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 void fn_803AC6FC(UnkStruct_8053ADA0* self);
 }
+
+void fn_803AC6FC(UnkStruct_8053ADA0* self) {
+    s32 finished = 0;
+    s32 best = -999999;
+    s32 winner = 0;
+
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (self->mShownScores[i] < lbl_80529DEC.unk_0x150[i]) {
+            if (self->unk_0x1A8[i] == 0) {
+                J2DPane* pane = self->unk_0x158[i];
+                f32 width = pane->mBounds.getWidth();
+                Vec3f pos(width * lbl_805433E8 + pane->mGlobalBounds.x0, lbl_805433C8, lbl_805433C8);
+                self->unk_0x1A8[i] = fn_8013CC50(0, &pos, 0x3DD, 0, 0, 0, 0, 1, lbl_805433D4);
+            }
+            self->mShownScores[i] += 2;
+            if (self->mShownScores[i] >= lbl_80529DEC.unk_0x150[i]) {
+                JPABaseEmitter* emitter = self->unk_0x1A8[i];
+                if (emitter != 0) {
+                    emitter->mFlags |= 1;
+                    emitter->unk_0x24 = 1;
+                    self->unk_0x1A8[i] = 0;
+                }
+                self->mShownScores[i] = lbl_80529DEC.unk_0x150[i];
+                finished++;
+            }
+        } else if (self->mShownScores[i] > lbl_80529DEC.unk_0x150[i]) {
+            self->mShownScores[i] -= 2;
+            if (self->mShownScores[i] <= lbl_80529DEC.unk_0x150[i]) {
+                self->mShownScores[i] = lbl_80529DEC.unk_0x150[i];
+                finished++;
+            }
+        } else {
+            finished++;
+        }
+    }
+
+    if (finished >= self->mPlayerCount) {
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            s32 score = lbl_80529DEC.unk_0x150[i];
+            if (best < score) {
+                self->mLastWinner = 0;
+                best = score;
+                self->mWinners[self->mLastWinner] = i;
+            } else if (best == score) {
+                self->mLastWinner++;
+                self->mWinners[self->mLastWinner] = i;
+            }
+        }
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            if (self->mLastWinner != 0xFF && i == self->mWinners[winner]) {
+                self->unk_0x3C0[i] = 0x3E;
+                if (self->mLastWinner > winner) {
+                    winner++;
+                }
+            }
+        }
+        if (self->mLastWinner != 0xFF) {
+            fn_80458880(lbl_8053AF80, 0xF, -1);
+            fn_80458880(lbl_8053AF80, 0x2A, -1);
+        } else {
+            fn_80458880(lbl_8053AF80, 0x2D, -1);
+        }
+        self->mFinishedCount = 0;
+        self->mState = 0x1E;
+    } else {
+        if (finished != self->mFinishedCount) {
+            self->mFinishedCount = finished;
+            fn_80458880(lbl_8053AF80, 0x10, -1);
+        }
+        fn_80458880(lbl_8053AF80, 0xE, -1);
+    }
+}

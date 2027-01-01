@@ -1284,7 +1284,17 @@ extern "C" f64 fn_8007023C(f64 x); /* sin */
 static inline f32 cosf(f32 x) { return (f32)fn_8006FCD4(x); }
 static inline f32 sinf(f32 x) { return (f32)fn_8007023C(x); }
 
-typedef struct J3DTransformInfo J3DTransformInfo;
+typedef struct J3DTransformInfo {
+    /* 0x00 */ f32 mScaleX;
+    /* 0x04 */ f32 mScaleY;
+    /* 0x08 */ f32 mScaleZ;
+    /* 0x0C */ s16 mRotationX;
+    /* 0x0E */ s16 mRotationY;
+    /* 0x10 */ s16 mRotationZ;
+    /* 0x14 */ f32 mTranslateX;
+    /* 0x18 */ f32 mTranslateY;
+    /* 0x1C */ f32 mTranslateZ;
+} J3DTransformInfo; // size 0x20
 
 typedef struct J2DAnmTransformKey {
     /* 0x08 */ virtual ~J2DAnmTransformKey();

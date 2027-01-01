@@ -79,10 +79,6 @@ static inline f32 Vec2f_lengthSq(const Vec2f* v) {
     return xSq + ySq;
 }
 
-static inline BOOL Vec2f_isZero(const Vec2f* v) {
-    return Vec2f_lengthSq(v) <= lbl_8053F2FC * lbl_80539D44[0];
-}
-
 static inline f32 lengthSquared(f32 x, f32 y) {
     f32 xSq = x * x;
     f32 ySq = y * y;

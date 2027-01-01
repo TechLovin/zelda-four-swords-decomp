@@ -20,12 +20,12 @@ extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 
 void fn_8005C24C(s32 type, s32 fmt, u16 count); /* GXBegin */
 
-static inline f32 sinShort(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].sin;
+static inline f32 sinShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
-static inline f32 cosShort(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].cos;
+static inline f32 cosShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
 static inline f32 rotateX(f32 x, f32 y, s16 angle) {
@@ -75,8 +75,8 @@ void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
     f32 offsetX = lbl_8053F66C;
     f32 cos;
     f32 sin;
-    f32 bottom;
-    f32 top;
+    f32 cornerY;
+    f32 cornerX;
     f32 y0;
     f32 x0;
     f32 y1;
@@ -100,12 +100,26 @@ void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
     fn_8005C24C(0x80, 0, 4); /* GX_QUADS */
     x0 = lbl_8053F670;
     y0 = lbl_8053F670;
-    top = lbl_8053F660;
     x1 = lbl_8053F664;
     y1 = lbl_8053F664;
-    bottom = lbl_8053F668;
-    drawCorner(x, y, x0, y0, z, -angle, left, top);
-    drawCorner(x, y, x1, y0, z, -angle, right, top);
-    drawCorner(x, y, x1, y1, z, -angle, right, bottom);
-    drawCorner(x, y, x0, y1, z, -angle, left, bottom);
+
+    cornerY = y + rotateY(x0, y0, -angle);
+    cornerX = x + rotateX(x0, y0, -angle);
+    GXPosition3f32(cornerX, z + cornerY, z);
+    GXTexCoord2f32(left, lbl_8053F660);
+
+    cornerY = y + rotateY(x1, y0, -angle);
+    cornerX = x + rotateX(x1, y0, -angle);
+    GXPosition3f32(cornerX, z + cornerY, z);
+    GXTexCoord2f32(right, lbl_8053F660);
+
+    cornerY = y + rotateY(x1, y1, -angle);
+    cornerX = x + rotateX(x1, y1, -angle);
+    GXPosition3f32(cornerX, z + cornerY, z);
+    GXTexCoord2f32(right, lbl_8053F668);
+
+    cornerY = y + rotateY(x0, y1, -angle);
+    cornerX = x + rotateX(x0, y1, -angle);
+    GXPosition3f32(cornerX, z + cornerY, z);
+    GXTexCoord2f32(left, lbl_8053F668);
 }

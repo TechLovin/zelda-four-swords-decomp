@@ -82,6 +82,7 @@ struct Random {
 extern "C" {
 extern f32 lbl_80539D44[]; /* __float_epsilon */
 extern const f32 lbl_80491680[4]; /* pitches */
+extern const f32 lbl_80543EE8; /* 1.0f */
 extern UnkSoundPlayer* lbl_8053AF80;
 extern s8 lbl_8053AF88; /* lbl_8053AF8C is initialised */
 extern Random lbl_8053AF8C;

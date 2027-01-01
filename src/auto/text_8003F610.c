@@ -2917,6 +2917,7 @@ s32 fn_80041848(void) {
     return *(s32 *)0x800000D4;
 }
 
+#pragma auto_inline off /* OSContext.c: other SDK files call this */
 void OSClearContext(OSContext* context) {
     context->mode = 0;
     context->state = 0;
@@ -2924,6 +2925,7 @@ void OSClearContext(OSContext* context) {
         __OSFPUContext = NULL;
     }
 }
+#pragma auto_inline reset
 
 #pragma dont_inline on
 void __OSContextInit(void) {
@@ -3932,6 +3934,69 @@ void fn_800457E0(void) {
     SelectThread(TRUE);
     OSRestoreInterrupts(enabled);
 }
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+BOOL fn_8004581C(OSThread* thread, void* (*func)(void*), void* param, void* stack, u32 stackSize, s32 priority, u16 attr) {
+    BOOL enabled;
+    u32 sp;
+    OSThread* prev;
+    s32 i;
+
+    if (priority < OS_PRIORITY_MIN || priority > OS_PRIORITY_MAX) {
+        return FALSE;
+    }
+
+    thread->state = OS_THREAD_STATE_READY;
+    thread->attr = attr & OS_THREAD_ATTR_DETACH;
+    thread->priority = thread->base = priority;
+    thread->suspend = 1;
+    thread->val = (void*)-1;
+    thread->mutex = NULL;
+    thread->queueJoin.head = thread->queueJoin.tail = NULL;
+    thread->queueMutex.head = thread->queueMutex.tail = NULL;
+
+    sp = (u32)stack & ~7;
+    sp -= 8;
+    ((u32*)sp)[0] = 0;
+    ((u32*)sp)[1] = 0;
+    fn_800419D8(&thread->context, (u32)func, sp);
+    thread->context.lr = (u32)fn_80045A04;
+    thread->context.gpr[3] = (u32)param;
+
+    thread->stackBase = stack;
+    thread->stackEnd = (u32*)((u32)stack - stackSize);
+    *thread->stackEnd = OS_THREAD_STACK_MAGIC;
+    thread->error = 0;
+    thread->specific[0] = NULL;
+    thread->specific[1] = NULL;
+
+    enabled = OSDisableInterrupts();
+    if (__OSErrorTable[OS_ERROR_FPE] != NULL) {
+        thread->context.srr1 |= MSR_FE0 | MSR_FE1;
+        thread->context.state |= OS_CONTEXT_STATE_FPSAVED;
+        thread->context.fpscr = (lbl_80539C10 & FPSCR_ENABLE_BITS) | FPSCR_NI;
+        for (i = 0; i < 32; i++) {
+            *(u64*)&thread->context.fpr[i] = 0xFFFFFFFFFFFFFFFFLL;
+            *(u64*)&thread->context.psf[i] = 0xFFFFFFFFFFFFFFFFLL;
+        }
+    }
+
+    prev = __OSActiveThreadQueue.tail;
+    if (prev == NULL) {
+        __OSActiveThreadQueue.head = thread;
+    } else {
+        prev->linkActiveNext = thread;
+    }
+    thread->linkActivePrev = prev;
+    thread->linkActiveNext = NULL;
+    __OSActiveThreadQueue.tail = thread;
+
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 void fn_80045A04(void* val) {
     BOOL enabled = OSDisableInterrupts();

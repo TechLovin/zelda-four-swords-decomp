@@ -208,8 +208,8 @@ static inline JAUStreamPathMgr* JAUStreamPathMgr_ct(JAUStreamPathMgr* self) {
 }
 
 /* JAUStreamFileTable::JAUStreamFileTable */
-static inline JAUStreamFileTable* JAUStreamFileTable_ct(JAUStreamFileTable* self, const void* data) {
-    self = (JAUStreamFileTable*)JAIStreamDataMgr_ct(self);
+static inline JAUStreamFileTable* JAUStreamFileTable_ct(JAUStreamFileTable* mem, const void* data) {
+    JAUStreamFileTable* self = (JAUStreamFileTable*)JAIStreamDataMgr_ct(mem);
     self->vtbl = lbl_80495594;
     JAUStreamPathTable table;
     fn_8003C7A0(&table, data);
@@ -675,7 +675,10 @@ extern "C" JAIStreamDataMgr* fn_8003D7F4(JAUSection* self, const void* bsft, boo
                 dataMgr = fileTable;
             }
         } else {
-            JAUStreamPathMgr* pathMgr = new JAUStreamPathMgr();
+            JAUStreamPathMgr* pathMgr = (JAUStreamPathMgr*)fn_80084370(sizeof(JAUStreamPathMgr));
+            if (pathMgr != NULL) {
+                JAUStreamPathMgr_ct(pathMgr);
+            }
             fn_8003C7A0(&pathMgr->mTable, bsft);
             if (pathMgr->isValid()) {
                 dataMgr = pathMgr;
@@ -988,6 +991,22 @@ extern "C" s32 fn_8003E94C(JAUSectionHeap* self, JAISoundID id, JAISeqData* seqD
 
 extern "C" s32 fn_8003E9FC(void) {
     return 0;
+}
+
+extern "C" JAUSectionHeap* fn_8003EA04(JAUSectionHeap* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_80495540;
+        self->seqDataMgrVtable = lbl_80495540 + 0x10;
+        JAUSectionHeapData_dt(self);
+        JSUList_dt(&self->mSectionList);
+        fn_80024B98(&self->seqDataMgrVtable, 0);
+        JAUSectionHeapInstance_dt(&self->seqDataMgrVtable);
+        JAUSection_dt((JAUSection*)self);
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
 }
 
 extern "C" void* fn_8003EBD4(void** self, s16 flag) {

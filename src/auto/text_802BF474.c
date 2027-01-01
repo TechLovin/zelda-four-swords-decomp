@@ -93,7 +93,7 @@ static inline u8 getLayerOffset(int layer) {
     return offset;
 }
 
-static inline u16 getUpperTileAttribute(UnkActor_802BF7CC* self, int layer) {
+static inline u16 getUpperTileAttribute(UnkActor_802BF7CC* self, s32 layer) {
     return fn_802D7B34(fn_802D6A9C(), layer + 1, self->unk_0x250);
 }
 
@@ -118,9 +118,8 @@ extern "C" void fn_802BF474(UnkActor_802BF7CC* self) {
                     fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer, self->mTileIndex, lbl_8046D470[self->unk_0x23C]);
                     break;
                 case 2: {
-                    int layer = self->mLayer;
-                    u8 layerOffset = getLayerOffset(layer);
-                    u16 attribute = fn_802D7B34(fn_802D6A9C(), layer + 1, self->unk_0x250);
+                    u8 layerOffset = getLayerOffset(self->mLayer);
+                    u16 attribute = getUpperTileAttribute(self, self->mLayer);
                     int index = self->mTileIndex;
 
                     if (attribute == 0) {

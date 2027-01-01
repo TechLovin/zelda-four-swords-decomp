@@ -167,7 +167,7 @@ struct JAISoundID {
 
 /* JAUAudibleParam */
 struct UnkAudibleParam {
-    UnkAudibleParam() { mRaw = 0xFFFFFFFF; }
+    UnkAudibleParam() {}
     UnkAudibleParam(u16 flags) {
         mHalf.mFlags = flags;
         mHalf.unk_0x2 = 0xFFFF;

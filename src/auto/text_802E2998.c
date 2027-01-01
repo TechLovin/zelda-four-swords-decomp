@@ -60,7 +60,7 @@ struct UnkDrawParams {
     /* 0x00 */ UnkPaletteMap mPaletteMap;
     /* 0x18 */ Mtx* mMtx;
     /* 0x1C */ u8 unk_0x1C;
-    /* 0x1D */ u8 unk_0x1D;
+    /* 0x1D */ s8 unk_0x1D;
     /* 0x1E */ u8 unk_0x1E;
     /* 0x1F */ u8 unk_0x1F;
     /* 0x20 */ u8 unk_0x20;
@@ -140,4 +140,39 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_802E2998(UnkActor_802E2998* self) {
+    if (self->unk_0x230 <= 3) {
+        f32 x = self->mPos.x;
+        f32 y = self->mPos.y;
+        f32 z = self->mPos.z;
+        s32 i;
+
+        for (i = 0; i < 4; i++) {
+            Vec3f_copy(&self->mPos, &self->mPartPos[i]);
+            if (self->mPartState[i] == 1) {
+                fn_801F06F0(self, lbl_8046F090, 0x25A, lbl_805411C8, lbl_805411C8, 0, 7);
+            } else {
+                fn_801F06F0(self, lbl_8046F090, 0x25B, lbl_805411C8, lbl_805411C8, 0, 7);
+            }
+        }
+        Vec3f_set(&self->mPos, x, y, z);
+    }
+
+    if (self->unk_0x238 == 5) {
+        UnkDrawParams params;
+        Vec3f pos;
+        void* texture;
+        f32 z;
+
+        UnkDrawParams_init(&params);
+        params.unk_0x1D = -2;
+        texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_8046F0A4);
+        z = self->mPos.z;
+        Vec3f_set(&pos, lbl_805411D0 + self->mPos.x, lbl_805411CC + self->mPos.y, z);
+        if (self->mLayer < 8) {
+            fn_802F745C(lbl_8053AB10->unk_0x20, &pos, texture, &params);
+        }
+    }
 }

@@ -26,6 +26,8 @@ public:
 
 /* A layout pane and its movement (see fn_80402E08). */
 struct UnkPaneAnm {
+    f32 getInitPosY() { return mInitPosY; }
+
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ J2DPane* mPane;
     /* 0x08 */ f32 mInitPosX;
@@ -162,7 +164,7 @@ extern "C" void fn_803BF004(UnkStruct_803CE370* self) {
     self->unk_0x020->unk_0x20 = 0;
     self->unk_0x020->unk_0x26 = 0;
 
-    fn_80402E08(self->unk_0x038[self->unk_0x0A4], lbl_80543458,
+    fn_80402E08(self->unk_0x038[self->unk_0x0A4], 0.0f,
                 self->unk_0x038[0]->mInitPosY - self->unk_0x038[self->unk_0x0A4]->mInitPosY);
     self->unk_0x038[self->unk_0x0A4]->unk_0x22 = 0;
     self->unk_0x038[self->unk_0x0A4]->unk_0x26 = 0;

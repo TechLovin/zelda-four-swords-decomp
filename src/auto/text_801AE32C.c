@@ -114,3 +114,66 @@ static inline void UnkActor_setAnimation(UnkActor* self, s32 animation) {
         }
     }
 }
+
+void fn_801AE32C(UnkActor* self) {
+    self->unk_0x060 = lbl_8053E828;
+    self->unk_0x064 = lbl_8053E828;
+    self->unk_0x068 = lbl_8053E82C;
+    self->unk_0x06C = lbl_8053E82C;
+    self->unk_0x080 = lbl_8053E828;
+    self->unk_0x084 = lbl_8053E828;
+    self->unk_0x088 = lbl_8053E82C;
+    self->unk_0x08C = lbl_8053E82C;
+    self->unk_0x234 = self->mParams & 0xF;
+    self->unk_0x294 = (self->mParams >> 4) & 0xF;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x29C[0] = NULL;
+    self->unk_0x29C[1] = NULL;
+    self->unk_0x274.x = lbl_8053E7D0;
+    self->unk_0x274.y = lbl_8053E7D0;
+    self->unk_0x274.z = lbl_8053E7D0;
+    self->unk_0x280.x = lbl_8053E7D0;
+    self->unk_0x280.y = lbl_8053E7D0;
+    self->unk_0x280.z = lbl_8053E7D0;
+    self->unk_0x264 = -1;
+    self->unk_0x28C = 0;
+    self->unk_0x290 = -1;
+    self->unk_0x260 = -1;
+    self->unk_0x298 = FALSE;
+    self->unk_0x098 = lbl_8053E830 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->unk_0x098 &= 3;
+    UnkActor_setAnimation(self, 0);
+    fn_801AE5AC(self);
+    self->unk_0x268.x = self->unk_0x268.y = self->unk_0x268.z = lbl_8053E7D8;
+    self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053E7D8;
+    self->unk_0x108 = 10000;
+    self->unk_0x25C = 3;
+    if (self->unk_0x234 == 0 || self->unk_0x234 == 2) {
+        self->unk_0x0B8 = 1;
+        self->unk_0x0B0 = 0xA040004;
+    }
+    switch (self->unk_0x234) {
+    case 0:
+        self->unk_0x230 = 1;
+        break;
+    case 1:
+        self->unk_0x230 = 12;
+        break;
+    case 2:
+        if (lbl_8053ABE0 == 0) {
+            fn_80458F9C(lbl_8053AF80, 60);
+            self->unk_0x230 = 0;
+            lbl_8053ABE0++;
+        } else {
+            self->unk_0x230 = 1;
+        }
+        break;
+    }
+}

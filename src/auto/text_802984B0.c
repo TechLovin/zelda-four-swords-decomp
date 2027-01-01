@@ -48,3 +48,79 @@ static inline void Rect_moveToActor(Rect* rect, const UnkActor* actor) {
     rect->right += actor->mPosX;
     rect->bottom += actor->mPosY;
 }
+
+void fn_802984B0(UnkActor* self) {
+    Rect topLeft;
+    Rect topRight;
+    Rect bottomLeft;
+    Rect bottomRight;
+    Rect bottomDoor;
+    Rect topDoor;
+
+    switch (self->unk_0x2B0) {
+    case 0:
+        topLeft.left = self->mRect.left;
+        topLeft.top = self->mRect.top;
+        topLeft.right = self->mRect.right;
+        topLeft.bottom = self->mRect.bottom;
+        Rect_moveToActor(&topLeft, self);
+        topLeft.bottom -= 40.0f;
+        fn_80239914(&topLeft, self->mLayer, self->mId);
+        break;
+    case 1:
+        Rect_set(&topLeft, self->mRect.left, self->mRect.top, self->mRect.left + 42.0f, self->mRect.top + 42.0f);
+        Rect_moveToActor(&topLeft, self);
+        fn_80239914(&topLeft, self->mLayer, self->mId);
+        Rect_set(&topRight, self->mRect.right - 42.0f, self->mRect.top, self->mRect.right, self->mRect.top + 42.0f);
+        Rect_moveToActor(&topRight, self);
+        fn_80239914(&topRight, self->mLayer, self->mId);
+        break;
+    case 2:
+        Rect_set(&topLeft, self->mRect.left, self->mRect.top, self->mRect.left + 42.0f, self->mRect.bottom - 40.0f);
+        Rect_moveToActor(&topLeft, self);
+        fn_80239914(&topLeft, self->mLayer, self->mId);
+        Rect_set(&topRight, self->mRect.right - 42.0f, self->mRect.top, self->mRect.right, self->mRect.bottom - 40.0f);
+        Rect_moveToActor(&topRight, self);
+        fn_80239914(&topRight, self->mLayer, self->mId);
+        break;
+    }
+
+    switch (self->unk_0x244) {
+    case 0:
+    case 1:
+        Rect_set(&bottomLeft, self->mRect.left, self->mRect.bottom - 42.0f, self->mRect.left + 42.0f,
+                 self->mRect.bottom);
+        Rect_moveToActor(&bottomLeft, self);
+        fn_80239914(&bottomLeft, self->mLayer, self->mId);
+        Rect_set(&bottomRight, self->mRect.right - 42.0f, self->mRect.bottom - 42.0f, self->mRect.right,
+                 self->mRect.bottom);
+        Rect_moveToActor(&bottomRight, self);
+        fn_80239914(&bottomRight, self->mLayer, self->mId);
+        break;
+    case 2:
+        Rect_set(&bottomLeft, self->mRect.left, self->mRect.bottom - 42.0f, self->mRect.left + 58.0f,
+                 self->mRect.bottom);
+        Rect_moveToActor(&bottomLeft, self);
+        fn_80239914(&bottomLeft, self->mLayer, self->mId);
+        Rect_set(&bottomRight, self->mRect.right - 26.0f, self->mRect.bottom - 42.0f, self->mRect.right,
+                 self->mRect.bottom);
+        Rect_moveToActor(&bottomRight, self);
+        fn_80239914(&bottomRight, self->mLayer, self->mId);
+        break;
+    }
+
+    if (self->mRiderCount > 0) {
+        if (!self->unk_0x2B6) {
+            Rect_set(&bottomDoor, self->mRect.left + 40.0f, self->mRect.bottom - 16.0f, self->mRect.right - 40.0f,
+                     self->mRect.bottom);
+            Rect_moveToActor(&bottomDoor, self);
+            fn_80239914(&bottomDoor, self->mLayer, self->mId);
+        }
+        if (!self->unk_0x2B7) {
+            Rect_set(&topDoor, self->mRect.left + 40.0f, self->mRect.top, self->mRect.right - 40.0f,
+                     self->mRect.top + 16.0f);
+            Rect_moveToActor(&topDoor, self);
+            fn_80239914(&topDoor, self->mLayer, self->mId);
+        }
+    }
+}

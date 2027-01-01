@@ -58,14 +58,6 @@ u16 fn_8023CBC0(s32 player);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 UnkScene* fn_802D6A9C(void);
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
-}
-
 #pragma cplusplus on
 /* moves value to target in `remaining` equal steps */
 static inline void approach(f32* value, f32 target, f32 remaining) {

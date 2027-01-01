@@ -36,7 +36,7 @@ struct OSContext {
     /* 0x1C8 */ f64 psf[32];
 }; // size 0x2C8
 
-#define __OSFPUContext (*(OSContext* volatile*)0x800000D8)
+#define __OSFPUContext (*(OSContext**)0x800000D8)
 
 typedef struct DVDDriveInfo {
     /* 0x00 */ u16 revisionLevel;
@@ -3821,6 +3821,98 @@ OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler) {
     OSRestoreInterrupts(enabled);
     return oldHandler;
 }
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsisr, u32 dar) {
+    s64 now;
+    u32 msr;
+    u32 fpscr;
+
+    now = OSGetTime();
+
+    if (!(context->srr1 & MSR_RI)) {
+        OSReport("Non-recoverable Exception %d", exception);
+    } else {
+        if (exception == 6 && (context->srr1 & SRR1_PROGRAM_FPE) && __OSErrorTable[OS_ERROR_FPE] != NULL) {
+            exception = OS_ERROR_FPE;
+
+            msr = PPCMfmsr();
+            PPCMtmsr(msr | MSR_FP);
+            if (__OSFPUContext != NULL) {
+                OSSaveFPUContext(__OSFPUContext);
+            }
+            fpscr = PPCMffpscr();
+            fpscr &= ~FPSCR_EXCEPTION_BITS;
+            PPCMtfpscr(fpscr);
+            PPCMtmsr(msr);
+
+            if (__OSFPUContext == context) {
+                OSDisableScheduler();
+                __OSErrorTable[OS_ERROR_FPE](OS_ERROR_FPE, context, dsisr, dar);
+                context->srr1 &= ~MSR_FP;
+                __OSFPUContext = NULL;
+                context->fpscr &= ~FPSCR_EXCEPTION_BITS;
+                OSEnableScheduler();
+                __OSReschedule();
+            } else {
+                context->srr1 &= ~MSR_FP;
+                __OSFPUContext = NULL;
+            }
+            OSLoadContext(context);
+        }
+
+        if (__OSErrorTable[exception] != NULL) {
+            OSDisableScheduler();
+            __OSErrorTable[exception](exception, context, dsisr, dar);
+            OSEnableScheduler();
+            __OSReschedule();
+            OSLoadContext(context);
+        }
+
+        if (exception == OS_EXCEPTION_DECREMENTER) {
+            OSLoadContext(context);
+        }
+
+        OSReport("Unhandled Exception %d", exception);
+    }
+
+    OSReport("\n");
+    OSDumpContext(context);
+    OSReport("\nDSISR = 0x%08x                   DAR  = 0x%08x\n", dsisr, dar);
+    OSReport("TB = 0x%016llx\n", now);
+
+    switch (exception) {
+    case 2: // DSI
+        OSReport("\nInstruction at 0x%x (read from SRR0) attempted to access invalid address 0x%x (read from DAR)\n",
+                 context->srr0, dar);
+        break;
+    case 3: // ISI
+        OSReport("\nAttempted to fetch instruction from invalid address 0x%x (read from SRR0)\n", context->srr0);
+        break;
+    case 5: // alignment
+        OSReport("\nInstruction at 0x%x (read from SRR0) attempted to access unaligned address 0x%x (read from DAR)\n",
+                 context->srr0, dar);
+        break;
+    case 6: // program
+        OSReport("\nProgram exception : Possible illegal instruction/operation at or around 0x%x (read from SRR0)\n",
+                 context->srr0, dar);
+        break;
+    case OS_ERROR_PROTECTION:
+        OSReport("\n");
+        OSReport("AI DMA Address =   0x%04x%04x\n", __DSPRegs[24], __DSPRegs[25]);
+        OSReport("ARAM DMA Address = 0x%04x%04x\n", __DSPRegs[16], __DSPRegs[17]);
+        OSReport("DI DMA Address =   0x%08x\n", __DIRegs[5]);
+        break;
+    }
+
+    OSReport("\nLast interrupt (%d): SRR0 = 0x%08x  TB = 0x%016llx\n", __OSLastInterrupt, __OSLastInterruptSrr0,
+             __OSLastInterruptTime);
+    PPCHalt();
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 

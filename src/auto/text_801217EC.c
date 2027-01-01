@@ -108,11 +108,7 @@ static inline void setLimtAmount(UnkActor* self, UnkLimt* limt, s32 amount) {
     limt->unk_0x24C = amount;
 }
 
-static inline void UnkLimt_set(UnkLimt* limt, s32 amount, s32 id, f32 offset) {
-    limt->unk_0x250 = id;
-    limt->unk_0x254 = offset;
-    limt->unk_0x24C = amount;
-}
+
 
 void fn_801217EC(UnkActor* self, bool arg1) {
     if (self->unk_0x332 != 0) {

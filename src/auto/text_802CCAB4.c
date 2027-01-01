@@ -41,9 +41,6 @@ typedef struct UnkActor_802CCAB4 {
 } UnkActor_802CCAB4;
 
 extern void* lbl_8053AC98;
-extern const f32 lbl_80540DD4; /* 8.0f */
-extern const f32 lbl_80540DD8; /* 1.0f */
-extern const f32 lbl_80540DDC; /* -8.0f */
 
 UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_802A3948(void* self, Vec3f* pos, s32 arg2, s32 layer, u16 tile);

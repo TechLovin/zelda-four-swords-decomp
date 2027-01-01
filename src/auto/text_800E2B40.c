@@ -2107,11 +2107,7 @@ static inline void JFWDisplay_endGX(JFWDisplay* self) {
     fn_8005BA0C();
 }
 
-static inline void JFWDisplay_copyXfb(JFWDisplay* self, JUTXfb* xfb) {
-    JFWDisplay_prepareCopyDisp(self);
-    fn_8005CE08(JUTXfb_getDrawingXfb(xfb), 1);
-    fn_8005BE5C();
-}
+
 #pragma cplusplus reset
 
 /* JFWDisplay::endRender (name inferred from JFramework) */

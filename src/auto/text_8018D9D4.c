@@ -160,6 +160,32 @@ static inline f32 fabsf(f32 x) {
     return __fabs(x);
 }
 
+static inline void clampMin(f32* value, f32 min) {
+    if (*value < min) {
+        *value = min;
+    }
+}
+
+#pragma cplusplus on
+/* calls unk_vt24 on the fires just below the actor */
+static inline void hitFires(UnkStruct_8018D9D4* self) {
+    UnkFireActor* fires[1024];
+    s32 count = findFires(self->mLayer, fires);
+    UnkFireActor** it = fires;
+
+    for (s32 i = 0; i < count; it++, i++) {
+        UnkFireActor* fire = *it;
+
+        if (fire != NULL && ((fire->mParams >> 6) & 3) == 0 &&
+            fabsf(fire->mPos.x - self->mPos.x) < lbl_8053E0EC &&
+            self->mPos.y - lbl_8053E0CC < fire->mPos.y &&
+            fabsf(fire->mPos.y - self->mPos.y) < lbl_8053E100) {
+            fire->unk_vt24();
+        }
+    }
+}
+#pragma cplusplus reset
+
 static inline BOOL isPlayerLayer(s32 layer, s32 player) {
     return layer == fn_8023DE58(player);
 }
@@ -237,7 +263,8 @@ s32 fn_8018DA6C(UnkStruct_8018D9D4* self) {
 }
 
 #pragma use_lmw_stmw on
-void fn_8018DC70(UnkStruct_8018D9D4* self, s32 mode) {
+#pragma cplusplus on
+extern "C" void fn_8018DC70(UnkStruct_8018D9D4* self, s32 mode) {
     if (self->unk_0x26C != 1 && self->unk_0x27A == 1) {
         Vec3f velocity;
         s32 i;
@@ -249,14 +276,12 @@ void fn_8018DC70(UnkStruct_8018D9D4* self, s32 mode) {
                     (mode == 3 || fn_8023E724(i)->y > self->mPos.y)) {
                     f32 x = self->mPos.x;
                     f32 y = self->mPos.y;
-                    f32 dx;
-                    f32 dy;
-                    u16 angle;
 
                     y -= lbl_8053E11C;
-                    dx = fn_8023E724(i)->x - x;
-                    dy = fn_8023E724(i)->y - y;
-                    angle = atan2Angle(dx, dy);
+                    f32 dx = fn_8023E724(i)->x - x;
+                    f32 dy = fn_8023E724(i)->y - y;
+                    u16 angle = atan2Angle(dx, dy);
+
                     if (mode == 1 || angle < 0x2000 || angle >= 0xE000) {
                         switch (mode) {
                         case 3:
@@ -276,19 +301,18 @@ void fn_8018DC70(UnkStruct_8018D9D4* self, s32 mode) {
                             break;
                         }
                         if (mode == 0 || mode == 1) {
-                            UnkFire* fires[1024];
-                            s32 count = fn_801F7818(fn_801F856C(), 'FIRE', self->mLayer, fires, -1);
-                            UnkFire** it = fires;
-                            s32 j;
+                            UnkFireActor* fires[1024];
+                            s32 count = findFires(self->mLayer, fires);
+                            UnkFireActor** it = fires;
 
-                            for (j = 0; j < count; it++, j++) {
-                                UnkFire* fire = *it;
+                            for (s32 j = 0; j < count; it++, j++) {
+                                UnkFireActor* fire = *it;
 
                                 if (fire != NULL && ((fire->mParams >> 6) & 3) == 0 &&
                                     fabsf(fire->mPos.x - self->mPos.x) < lbl_8053E0EC &&
                                     self->mPos.y - lbl_8053E0CC < fire->mPos.y &&
                                     fabsf(fire->mPos.y - self->mPos.y) < lbl_8053E100) {
-                                    fire->vtable->unk_0x24(fire);
+                                    fire->unk_vt24();
                                 }
                             }
                         }
@@ -313,6 +337,7 @@ void fn_8018DC70(UnkStruct_8018D9D4* self, s32 mode) {
         }
     }
 }
+#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
 void fn_8018E890(void) {

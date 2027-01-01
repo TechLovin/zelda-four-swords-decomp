@@ -282,6 +282,28 @@ public:
     /* 0x18 */ virtual void unkVirtual_0x18();
     /* 0x1C */ virtual void unkVirtual_0x1C();
     /* 0x20 */ virtual s32 countDLSize();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x4C */ virtual void unkVirtual_0x4C();
+    /* 0x50 */ virtual void unkVirtual_0x50();
+    /* 0x54 */ virtual void unkVirtual_0x54();
+    /* 0x58 */ virtual void unkVirtual_0x58();
+    /* 0x5C */ virtual void unkVirtual_0x5C();
+    /* 0x60 */ virtual void unkVirtual_0x60();
+    /* 0x64 */ virtual void unkVirtual_0x64();
+    /* 0x68 */ virtual void unkVirtual_0x68();
+    /* 0x6C */ virtual void unkVirtual_0x6C();
+    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x74 */ virtual void unkVirtual_0x74();
+    /* 0x78 */ virtual ~J3DPEBlock();
 };
 
 typedef struct J3DMaterial {
@@ -1778,6 +1800,29 @@ u8 fn_800C176C(void* reg) {
 u16 fn_800C1790(void *arg0) {
     return (u16) M2C_FIELD(arg0, s32 *, 1);
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C179C(u32 texMap, const u16* texNo) {
+    ResTIMG* timg = lbl_80536C50.mTexture->getResTIMG(*texNo);
+
+    lbl_80536E3C[texMap].mScaleS = timg->width;
+    lbl_80536E3C[texMap].mScaleT = timg->height;
+
+    GDOverflowCheck(0x14);
+    fn_800D1D24(texMap, (u8*)timg + timg->imageOffset);
+    fn_800D1C7C(texMap, timg->width, timg->height, timg->format & 0xF);
+    fn_800D1AD0(texMap, timg->wrapS, timg->wrapT, timg->minFilter, timg->magFilter, timg->minLOD * 0.125f,
+                timg->maxLOD * 0.125f, timg->LODBias * 0.01f, timg->biasClamp, timg->doEdgeLOD, timg->maxAnisotropy);
+
+    if (timg->indexTexture == 1) {
+        u32 tlutSize = timg->numColors > 16 ? 16 : 1;
+        GDOverflowCheck(0x14);
+        u32 tmemAddr = (texMap << 13) + 0xF0000;
+        fn_800D1F20((u8*)timg + timg->paletteOffset, tmemAddr, tlutSize);
+        fn_800D1E88(texMap, tmemAddr, timg->colorFormat);
+    }
+}
+#pragma cplusplus reset
 
 void fn_800C1954(u32 texMap, const u16* texNo) {
     fn_800D1DB4(texMap, *texNo);

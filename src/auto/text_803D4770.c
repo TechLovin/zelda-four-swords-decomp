@@ -76,10 +76,18 @@ u8 fn_8040271C(UnkPaneMove* self, s16 duration, f32 start, f32 end);
 u8 fn_80402940(UnkPaneMove* self, s16 duration, u8 easing, f32 start, f32 end);
 void fn_803D49A4(UnkStruct_803D4770* self);
 
+static inline u8 fadeIn(UnkPaneMove* pane, s16 duration) {
+    return fn_80402628(pane, duration, 0, pane->mAlpha);
+}
+
+static inline void showPane(UnkPaneHolder_803D4770* holder) {
+    holder->unk_0x04->unk_0xB0 = TRUE;
+}
+
 static inline void finishMove(UnkStruct_803D4770* self) {
     self->unk_0x216F = 3;
     self->unk_0x80 = 30;
-    self->unk_0x28->unk_0x04->unk_0xB0 = TRUE;
+    showPane(self->unk_0x28);
     self->mState = self->mNextState;
 }
 

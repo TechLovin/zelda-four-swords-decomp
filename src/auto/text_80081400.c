@@ -778,6 +778,107 @@ extern "C" void fn_8008262C(JKRExpHeap* self, CMemBlock* block) {
         fn_800823C8(self, block, block->mPrev, next->mNext);
     }
 }
+
+void fn_8008918C(const char* message); /* JUTWarningConsole */
+u8 fn_80082734(JKRExpHeap* self) {
+    CMemBlock* block;
+    u32 totalSize;
+    u8 ok;
+
+    fn_80043568(self->mMutex);
+    totalSize = 0;
+    ok = TRUE;
+    for (block = self->mHeadUsedList; block != NULL; block = block->mNext) {
+        if (block->mMagic != 'HM') {
+            ok = FALSE;
+            fn_800890B0(lbl_8045E37C, block, (u8)(block->mMagic >> 8), (u8)block->mMagic);
+        }
+        if (block->mNext != NULL) {
+            if (block->mNext->mMagic != 'HM') {
+                ok = FALSE;
+                fn_800890B0(lbl_8045E3A8, block, block->mNext);
+                break;
+            }
+            if (block->mNext->mPrev != block) {
+                ok = FALSE;
+                fn_800890B0(lbl_8045E3D8, block->mNext, block->mNext->mPrev);
+            }
+        } else if (self->mTailUsedList != block) {
+            ok = FALSE;
+            fn_800890B0(lbl_8045E404, block, self->mTailUsedList);
+        }
+        totalSize += block->mSize + (block->mFlags & 0x7F) + sizeof(CMemBlock);
+    }
+    for (block = self->mHead; block != NULL; block = block->mNext) {
+        totalSize += block->mSize + sizeof(CMemBlock);
+        if (block->mNext != NULL) {
+            if (block->mNext->mPrev != block) {
+                ok = FALSE;
+                fn_800890B0(lbl_8045E3D8, block->mNext, block->mNext->mPrev);
+            }
+            if ((u32)block + (block->mSize + sizeof(CMemBlock)) > (u32)block->mNext) {
+                ok = FALSE;
+                fn_800890B0(lbl_8045E430, block, block->mSize);
+            }
+        } else if (self->mTail != block) {
+            ok = FALSE;
+            fn_800890B0(lbl_8045E404, block, self->mTail);
+        }
+    }
+    if (totalSize != self->mSize) {
+        ok = FALSE;
+        fn_800890B0(lbl_8045E458, self->mSize, totalSize);
+    }
+    if (!ok) {
+        fn_8008918C(lbl_8045E488);
+    }
+    fn_80043644(self->mMutex);
+    return ok;
+}
+
+#pragma cplusplus on
+extern "C" bool fn_80082914(JKRExpHeap* self) {
+    fn_80043568(self->mMutex);
+    bool result = ((JKRHeap*)self)->check();
+    u32 usedBytes = 0;
+    int usedCount = 0;
+    int freeCount = 0;
+    CMemBlock* block;
+
+    fn_80089084(lbl_8045E4B0);
+    fn_80089084(lbl_8045E4E8);
+    if (self->mHeadUsedList == 0) {
+        fn_80089084(lbl_8053B70C);
+    }
+    for (block = self->mHeadUsedList; block != 0; block = block->mNext) {
+        if (block->mMagic != 'HM') {
+            fn_80088FA8(lbl_8045E4F8, block);
+            break;
+        }
+        int alignment = block->mFlags & 0x7F;
+        void* content = block + 1;
+        const char* type = (block->mFlags & 0x80) ? lbl_8053B714 : lbl_8053B71C;
+        fn_80088FA8(lbl_8045E534, type, content, block->mSize, block->mGroupId, alignment, block->mPrev,
+                    block->mNext);
+        usedBytes += sizeof(CMemBlock) + block->mSize + (block->mFlags & 0x7F);
+        usedCount++;
+    }
+    fn_80089084(lbl_8045E55C);
+    if (self->mHead == 0) {
+        fn_80089084(lbl_8053B70C);
+    }
+    for (block = self->mHead; block != 0; block = block->mNext) {
+        fn_80088FA8(lbl_8045E534, lbl_8053B724, block + 1, block->mSize, block->mGroupId, block->mFlags & 0x7F,
+                    block->mPrev, block->mNext);
+        freeCount++;
+    }
+    fn_80088FA8(lbl_8045E56C, usedBytes, self->mSize, (f32)usedBytes / (f32)self->mSize * 100.0f, usedCount,
+                freeCount);
+    fn_80043644(self->mMutex);
+    return result;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 void fn_80082CD4(CMemBlock* self, CMemBlock* prev, CMemBlock* next, u32 size, u8 groupId, u8 flags) {

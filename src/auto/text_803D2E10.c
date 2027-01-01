@@ -65,3 +65,45 @@ static inline SaveSlot* getCurrentSlot(void) {
     return &lbl_8050EC80.mSlots[lbl_8050EC80.mIndex];
 }
 
+void fn_803D2E10(UnkStruct_803D2E10* self) {
+    if (fn_80309C4C(lbl_8053AD30, 1, -1)) {
+        if (self->mCursor != 0) {
+            self->mCursor--;
+            self->unk_0x2171 = self->mCursor;
+            self->unk_0x82 = 1;
+            fn_80458880(lbl_8053AF80, 0x26, -1);
+        }
+    } else if (fn_80309C4C(lbl_8053AD30, 2, -1)) {
+        if (self->mCursor < 1) {
+            self->mCursor++;
+            self->unk_0x2171 = self->mCursor;
+            self->unk_0x82 = 1;
+            fn_80458880(lbl_8053AF80, 0x26, -1);
+        }
+    } else if (fn_80309C4C(lbl_8053AD30, 0x100, -1)) {
+        self->unk_0x2171 = self->mCursor;
+        if (self->mCursor == 0) {
+            memcpy(self->unk_0x420, lbl_8050EC80.unk_0x280, sizeof(self->unk_0x420));
+            setSaveTime(OSGetTime());
+            if (!(getSlotFlags() & 1)) {
+                getCurrentSlot()->mFlags |= 1;
+            }
+            if (getCurrentSlot()->unk_0x08 & 1) {
+                getCurrentSlot()->mFlags |= 2;
+            }
+            self->unk_0x54 = 0x7E;
+            self->unk_0x2177 = 0;
+            self->unk_0x216D = 0x12;
+            self->unk_0x216E = 1;
+            lbl_80529DEC.unk_0x24C = 1;
+            fn_80458880(lbl_8053AF80, 0xB, -1);
+        } else {
+            self->mCursor = 0;
+            self->unk_0x54 = 0x7B;
+            self->unk_0x2177 = 0;
+            self->unk_0x216D = 2;
+            fn_80458880(lbl_8053AF80, 0xC, -1);
+        }
+        self->unk_0x82 = 1;
+    }
+}

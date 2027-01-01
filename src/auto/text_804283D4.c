@@ -298,6 +298,21 @@ void fn_8005B6BC(s32 dstCoord, s32 func, s32 srcParam, u32 mtx, u8 normalize, u3
 
 #define GX_PTIDENTITY 125
 
+typedef struct GXTexObj {
+    /* 0x00 */ u32 dummy[8];
+} GXTexObj; // size 0x20
+
+/* GXInitTexObj */
+void fn_8005D6E0(GXTexObj* obj, void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap);
+/* GXInitTexObjLOD */
+void fn_8005D974(GXTexObj* obj, s32 minFilter, s32 magFilter, f32 minLod, f32 maxLod, f32 lodBias, u8 biasClamp,
+                 u8 doEdgeLod, s32 maxAniso);
+void fn_8005DC74(GXTexObj* obj, s32 id);         // GXLoadTexObj
+void fn_8005C24C(s32 type, s32 fmt, u16 count);  // GXBegin
+void fn_80429DE0(void);                          // GXEnd
+void fn_80429DE4(s16 s, s16 t);                  // GXTexCoord2s16
+void fn_80429DF4(s16 x, s16 y, s16 z);           // GXPosition3s16
+
 typedef union PPCWGPipe {
     u8 u8;
     u16 u16;
@@ -1357,6 +1372,100 @@ u8 fn_8042B148(void) {
     return TRUE;
 }
 
+void fn_8042BD84(THPFileInfo* info, s16* block) {
+    s32 k;
+    s32 t;
+    s16 diff;
+
+    __dcbz(block, 0);
+    t = fn_8042BF54(info, lbl_8053AE28);
+    __dcbz(block, 32);
+    diff = 0;
+    __dcbz(block, 64);
+
+    if (t != 0) {
+        s32 cnt = info->cnt;
+        s32 cnt33 = 33 - cnt;
+        u32 cb = info->currByte;
+        s32 over = t - cnt33;
+        s32 cnt1 = cnt - 1;
+        u32 v;
+
+        if (over <= 0) {
+            info->cnt = cnt + t;
+            v = cb << cnt1;
+            diff = v >> (32 - t);
+        } else {
+            u32* file;
+
+            v = cb << cnt1;
+            file = (u32*)info->file;
+            cb = *++file;
+            info->currByte = cb;
+            v = (cb >> cnt33) + v;
+            info->file = (u8*)file;
+            info->cnt = over + 1;
+            diff = v >> (32 - t);
+        }
+
+        if (__cntlzw(diff) > 32 - t) {
+            diff = (-1 << t) + diff + 1;
+        }
+    }
+
+    __dcbz(block, 96);
+    block[0] = info->components[2].predDC += diff;
+
+    for (k = 1; k < 64; k++) {
+        s32 rs = fn_8042BF54(info, lbl_8053AE34);
+        s32 ssss = rs & 15;
+        s32 rrrr = rs >> 4;
+
+        if (ssss != 0) {
+            s32 cnt;
+            s32 cnt33;
+            u32 cb;
+            s32 over;
+            s32 cnt1;
+            u32 v;
+
+            k += rrrr;
+            cnt = info->cnt;
+            cnt33 = 33 - cnt;
+            cb = info->currByte;
+            over = ssss - cnt33;
+            cnt1 = cnt - 1;
+
+            if (over <= 0) {
+                info->cnt = cnt + ssss;
+                v = cb << cnt1;
+                rrrr = v >> (32 - ssss);
+            } else {
+                u32* file;
+
+                v = cb << cnt1;
+                file = (u32*)info->file;
+                cb = *++file;
+                info->currByte = cb;
+                v = (cb >> cnt33) + v;
+                info->file = (u8*)file;
+                info->cnt = over + 1;
+                rrrr = v >> (32 - ssss);
+            }
+
+            if (__cntlzw(rrrr) > 32 - ssss) {
+                rrrr = (-1 << ssss) + rrrr + 1;
+            }
+            block[lbl_8048F270[k]] = rrrr;
+        } else {
+            if (rrrr != 15) {
+                break;
+            }
+            k += 15;
+        }
+    }
+}
+
 void fn_8042CC50(u8* tileY, u8* tileU, u8* tileV) {
     u16 currentY;
     u16 targetY;
@@ -1447,6 +1556,44 @@ void fn_8042D144(void) {
         }
     }
     lbl_8053AE3C[p] = 0;
+}
+
+u8 fn_8042D20C(void) {
+    u8 t_class, id, i, tab_index;
+    u16 length, num;
+
+    lbl_8053AE3C = lbl_8053AE70;
+    lbl_8053AE40 = (u16*)((u32)lbl_8053AE70 + 256 + 1);
+    length = (u16)(lbl_8053AE74->file[0] << 8 | lbl_8053AE74->file[1]);
+    lbl_8053AE74->file += 2;
+    length -= 2;
+
+    for (;;) {
+        i = *(lbl_8053AE74->file)++;
+        id = (u8)(i & 15);
+        t_class = (u8)(i >> 4);
+        tab_index = (u8)((id << 1) + t_class);
+        lbl_8053AE38 = lbl_8053AE74->file;
+        num = 0;
+
+        for (i = 0; i < 16; i++) {
+            num += *(lbl_8053AE74->file)++;
+        }
+
+        lbl_8053AE74->huffmanTabs[tab_index].Vij = lbl_8053AE74->file;
+        lbl_8053AE74->file += num;
+        fn_8042D144();
+        fn_8042D0E0();
+        fn_8042CFF0(tab_index);
+        lbl_8053AE74->validHuffmanTabs |= 1 << tab_index;
+        length = (u16)(length - (17 + num));
+
+        if (length == 0) {
+            break;
+        }
+    }
+
+    return 0;
 }
 
 u8 fn_8042D7B8(void) {

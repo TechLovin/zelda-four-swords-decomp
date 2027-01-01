@@ -3288,7 +3288,7 @@ extern "C" bool fn_800A3EC0(const J2DWindowEx* self, JUTColor black, JUTColor wh
         return true;
     }
     for (int i = 0; i < 4; i++) {
-        if (self->mFrameMaterial[i]->mTevBlock->getTevStageNum() == 1) {
+        if (self->mFrameMaterial[i]->mTevBlock->getMaxStage() == 1) {
             return false;
         }
     }

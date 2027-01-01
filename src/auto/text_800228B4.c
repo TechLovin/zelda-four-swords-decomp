@@ -249,6 +249,44 @@ static inline void JAISeCategoryMgr_mixOut(JAISeCategoryMgr* self, const JASSoun
     }
 }
 
+struct JASGenericMemPool;
+
+extern u8 lbl_804916C0[];                    /* JAISe's vtables */
+extern struct JASGenericMemPool lbl_804B222C; /* JAISe's pool */
+
+JASTrack* fn_8003626C(JASTrack* self, s16 flag);                       /* JASTrack::~JASTrack */
+JSUPtrLink* fn_80086E44(JSUPtrLink* self, s16 flag);                   /* JSUPtrLink::~JSUPtrLink */
+void fn_80028AD8(struct JASGenericMemPool* self, void* ptr, u32 size); /* JASGenericMemPool::free */
+
+static inline void JAISe_delete(JAISe* se) {
+    if (se != NULL) {
+        se->vtbl = lbl_804916C0;
+        se->mSound.vtbl = lbl_804916C0 + 0x8;
+        if (&se->unk_0xAC != NULL) {
+            fn_8003626C(&se->mTrack, -1);
+        }
+        if (&se->mLink != NULL) {
+            fn_80086E44(&se->mLink, 0);
+        }
+        fn_80028AD8(&lbl_804B222C, se, sizeof(JAISe));
+    }
+}
+
+/* JAISeCategoryMgr::freeDeadSe_ */
+static inline void JAISeCategoryMgr_freeDeadSe(JAISeCategoryMgr* self) {
+    JSUPtrLink* link = self->mSeList.mHead;
+
+    while (link != NULL) {
+        JSUPtrLink* next = link->mNext;
+
+        if (((JAISe*)link->mObject)->mSound.mState == 6) {
+            fn_80087298(&self->mSeList, link);
+            JAISe_delete((JAISe*)link->mObject);
+        }
+        link = next;
+    }
+}
+
 struct UnkStruct_800232F8;
 
 #pragma cplusplus on

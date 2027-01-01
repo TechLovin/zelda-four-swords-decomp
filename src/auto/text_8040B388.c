@@ -49,3 +49,67 @@ u32 fn_80309C4C(void* self, u32 mask, s32 playerCount);
 BOOL fn_8042EBEC(void* self);
 BOOL fn_8042EC7C(void* self);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
+
+static inline BOOL isInRange(s32 value, s32 min, s32 max) {
+    return value >= min && value <= max;
+}
+
+static inline void hidePanes(UnkStruct_8040B388* self) {
+    int i;
+
+    if (!self->unk_0x65D) {
+        for (i = 0; i < 15; i++) {
+            self->unk_0x278[i]->unk_0x26 = 0;
+            self->unk_0x65D = 1;
+        }
+    }
+}
+
+void fn_8040B388(UnkStruct_8040B388* self) {
+    s32 i;
+
+    switch (self->unk_0x428) {
+        case 0:
+            if (fn_8042EC7C(lbl_8053AEC4)) {
+                self->unk_0x428 = 1;
+                fn_80458880(lbl_8053AF80, 0x57, -1);
+            }
+            break;
+        case 1:
+            if (fn_80309C4C(lbl_8053AD30, 0x1300, -1)) {
+                if (self->unk_0x340 == 0 || (self->unk_0x340 >= 1 && self->unk_0x340 <= 5) || self->unk_0x340 == 6) {
+                    self->unk_0x348 = 2;
+                } else {
+                    self->unk_0x348 = 1;
+                }
+                self->unk_0x34C = self->unk_0x348;
+                if (self->unk_0x65E == 1) {
+                    self->unk_0x120->unk_0x22 = 0;
+                    self->unk_0x120->unk_0x26 = 0;
+                    self->unk_0x124->unk_0x26 = 0;
+                    self->unk_0x65E = 0;
+                }
+                self->unk_0x394 = lbl_8048C95C[self->unk_0x340][self->unk_0x348].x;
+                self->unk_0x398 = lbl_8048C95C[self->unk_0x340][self->unk_0x348].y;
+                self->unk_0x428 = 2;
+            }
+            break;
+        case 2:
+            if (fn_8042EBEC(lbl_8053AEC4)) {
+                self->unk_0x428 = 0;
+                if (self->unk_0x658) {
+                    self->unk_0x658 = 0;
+                    self->unk_0x350 = 0x15;
+                } else {
+                    if (!self->unk_0x65D) {
+                        for (i = 0; i < 15; i++) {
+                            self->unk_0x278[i]->unk_0x26 = 0;
+                            self->unk_0x65D = 1;
+                        }
+                    }
+                    self->unk_0x350 = 0xF;
+                }
+            }
+            break;
+    }
+}

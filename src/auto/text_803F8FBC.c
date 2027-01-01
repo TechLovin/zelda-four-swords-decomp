@@ -208,15 +208,15 @@ extern "C" void fn_803F8FBC(UnkStruct_803F8FBC* self) {
             } else if (self->unk_0x210[i] == 36) {
                 Vec3f pos1;
                 Vec3f pos2;
+                J2DPane* pane;
 
-                self->unk_0x088.x = lbl_805437A0 *
-                                    (self->mScreen->search(lbl_80479238[i])->getWidth() * lbl_80543720 +
-                                     self->mScreen->search(lbl_80479238[i])->mGlobalBounds.x0) /
-                                    lbl_8053A980->getFbWidth();
-                self->unk_0x088.y = lbl_805437A4 *
-                                    (lbl_80543728 + (self->mScreen->search(lbl_80479238[i])->getHeight() * lbl_80543720 +
-                                                     self->mScreen->search(lbl_80479238[i])->mGlobalBounds.y0)) /
-                                    lbl_8053A980->getEfbHeight();
+                f32 width = self->mScreen->search(lbl_80479238[i])->getWidth();
+                pane = self->mScreen->search(lbl_80479238[i]);
+                self->unk_0x088.x = lbl_805437A0 * (width * lbl_80543720 + pane->mGlobalBounds.x0) / lbl_8053A980->getFbWidth();
+                f32 height = self->mScreen->search(lbl_80479238[i])->getHeight();
+                pane = self->mScreen->search(lbl_80479238[i]);
+                self->unk_0x088.y =
+                    lbl_805437A4 * (lbl_80543728 + (height * lbl_80543720 + pane->mGlobalBounds.y0)) / lbl_8053A980->getEfbHeight();
                 self->unk_0x088.z = lbl_8054372C;
                 self->unk_0x078[i]->unk_0x44 = 0;
                 self->unk_0x078[i]->unk_0x45 = 0;

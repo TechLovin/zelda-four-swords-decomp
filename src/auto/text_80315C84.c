@@ -56,21 +56,12 @@ u8 fn_80388CAC(s32 player, s32 id);
 // pos is a by-value copy in the original
 u8 fn_8038AD24(s32 player, s32 message, s32 id, s32 layer, Vec3f* pos, s32 flags);
 
-#pragma pack(push, 4)
-typedef struct PairedVec3f {
-    /* 0x0 */ __vec2x32float__ xy;
-    /* 0x8 */ f32 z;
-} PairedVec3f; // size 0xC
-#pragma pack(pop)
-
 static inline Vec3f* Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    const PairedVec3f* from = (const PairedVec3f*)src;
-    PairedVec3f* to = (PairedVec3f*)dst;
-    __vec2x32float__ xy = from->xy;
-    f32 z = from->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)src;
+    f32 z = src->z;
 
-    to->z = z;
-    to->xy = xy;
+    dst->z = z;
+    *(__vec2x32float__*)dst = xy;
     return dst;
 }
 

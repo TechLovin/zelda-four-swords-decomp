@@ -1321,6 +1321,54 @@ extern "C" J2DPane* fn_80096668(J2DPane* self) {
     return self->mPaneTree.getParent()->getObject();
 }
 
+extern "C" void fn_80096684(J2DPane* self, J2DPane* parent, JSURandomInputStream* stream) {
+    J2DScrnBlockPaneParameter info;
+
+    stream->getPosition();
+    fn_80086AF8(stream, &info, sizeof(info));
+    self->unk_0x04 = info.unk_0x0A;
+    self->mVisible = info.mVisible != 0;
+    self->mInfoTag = info.mInfoTag;
+    self->mUserInfoTag = info.mUserInfoTag;
+    self->mScaleX = info.mScaleX;
+    self->mScaleY = info.mScaleY;
+    self->mRotateX = info.mRotateX;
+    self->mRotateY = info.mRotateY;
+    self->mRotateZ = info.mRotateZ;
+    self->mTranslateX = info.mTranslateX;
+    self->mTranslateY = info.mTranslateY;
+    self->mRotateAxis = ROTATE_Z;
+
+    if (info.mBasePosition % 3 == 0) {
+        self->mRotateOffsetX = 0.0f;
+    } else if (info.mBasePosition % 3 == 1) {
+        self->mRotateOffsetX = info.mWidth / 2;
+    } else {
+        self->mRotateOffsetX = info.mWidth;
+    }
+
+    if (info.mBasePosition / 3 == 0) {
+        self->mRotateOffsetY = 0.0f;
+    } else if (info.mBasePosition / 3 == 1) {
+        self->mRotateOffsetY = info.mHeight / 2;
+    } else {
+        self->mRotateOffsetY = info.mHeight;
+    }
+
+    self->mBounds.set(-self->mRotateOffsetX, -self->mRotateOffsetY, info.mWidth - self->mRotateOffsetX,
+                      info.mHeight - self->mRotateOffsetY);
+    self->mBasePosition = info.mBasePosition;
+    self->mAlpha = 255;
+    self->mIsInfluencedAlpha = FALSE;
+    if (parent != 0) {
+        parent->mPaneTree.appendChild(&self->mPaneTree);
+    }
+    self->mCullMode = GX_CULL_NONE;
+    self->mColorAlpha = 255;
+    self->mConnected = FALSE;
+    self->calcMtx();
+}
+
 /* J2DCast_F32_TO_S16: to fixed point with fracBits fractional bits, clamped */
 extern "C" s16 fn_80096890(f32 value, u8 fracBits) {
     if (fracBits >= 15) {

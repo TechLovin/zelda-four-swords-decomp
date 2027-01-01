@@ -65,19 +65,16 @@ static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 
-static inline u8 UnkActor_canBeHit(UnkActor* self) {
+static inline u8 isState3Or5Or6Or8(UnkActor* self) {
     u8 result = FALSE;
 
     switch (self->mState) {
-    case 4:
-    case 7:
-        break;
-    case 3:
-    case 5:
-    case 6:
-    case 8:
-        result = TRUE;
-        break;
+        case 3:
+        case 5:
+        case 6:
+        case 8:
+            result = TRUE;
+            break;
     }
     return result;
 }

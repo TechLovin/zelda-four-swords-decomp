@@ -1312,13 +1312,15 @@ extern "C" void fn_800BD40C(const J3DShape* self) {
     lbl_8053A9DC = self->mHasPNMTXIdx;
     lbl_8053AA14 = self->mFlags & 0xF000;
 
-    if (!J3DShape_checkFlag(self, J3DShpFlag_NoMtx)) {
+    if (!(self->mFlags & J3DShpFlag_NoMtx)) {
         if (lbl_8053AA11) {
             fn_800E1318();
         }
+        u16 i;
+        u32 mtxGroupNum = self->mMtxGroupNum;
         J3DShapeMtx** shapeMtx = self->mShapeMtx;
         void** shapeDraw = self->mShapeDraw;
-        for (u16 n = self->mMtxGroupNum, i = 0; i < n; i++) {
+        for (i = 0; i < mtxGroupNum; i++) {
             if (shapeMtx[i] != NULL) {
                 shapeMtx[i]->load();
             }
@@ -1329,8 +1331,10 @@ extern "C" void fn_800BD40C(const J3DShape* self) {
     } else {
         fn_800D3168((f32 (*)[4])lbl_80536C50.mShapePacket->mpBaseMtxPtr, 0);
         fn_800D31E8((f32 (*)[4])lbl_80536C50.mShapePacket->mpBaseMtxPtr, 0);
+        u32 mtxGroupNum = self->mMtxGroupNum;
+        u16 i;
         void** shapeDraw = self->mShapeDraw;
-        for (u16 n = self->mMtxGroupNum, i = 0; i < n; i++) {
+        for (i = 0; i < mtxGroupNum; i++) {
             if (shapeDraw[i] != NULL) {
                 fn_800E3968(shapeDraw[i]);
             }

@@ -93,6 +93,7 @@ struct JAUSoundNameTable {
 struct JSUPtrLink {
     JSUPtrLink() {}
     JSUPtrLink(void* object); /* fn_80086E2C */
+    ~JSUPtrLink();            /* fn_80086E44 */
 
     /* 0x0 */ void* mObject;
     /* 0x4 */ struct JSUPtrList* mList;
@@ -949,9 +950,10 @@ extern "C" bool fn_8003E2BC(JAUSection* self, u32 id, u32 count) {
         TPushCurrentHeap push(self->mSectionHeap->mHeap);
         JASBank** banks = new JASBank*[count];
         if (banks != NULL) {
-            bankTable = new JAUBankTableLink(id, banks, count);
-            if (bankTable != NULL) {
-                self->mBuildingBankTable = bankTable;
+            JAUBankTableLink* link = new JAUBankTableLink(id, banks, count);
+            bankTable = link;
+            if (link != NULL) {
+                self->mBuildingBankTable = link;
             }
         }
     }

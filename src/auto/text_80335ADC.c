@@ -37,7 +37,7 @@ struct UnkStruct_80335D4C {
     /* 0x090 */ u32 mParams;
     /* 0x094 */ u8 unk_0x094[0x230 - 0x94];
     /* 0x230 */ Vec3f unk_0x230;
-    /* 0x23C */ f32 unk_0x23C; /* chance of the next ball being shifted up */
+    /* 0x23C */ f32 unk_0x23C; /* chance of the next ball being shifted towards +x / +y */
     /* 0x240 */ s32 mTimer;
     /* 0x244 */ u8 unk_0x244; /* shortest delay */
     /* 0x245 */ u8 unk_0x245; /* random part of the delay */

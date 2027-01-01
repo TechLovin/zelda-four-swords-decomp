@@ -83,21 +83,21 @@ void fn_801EFD34(UnkActor* self, void* texture, UnkDrawParams* params, s32 arg3,
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_8053F5A0;
-    mtx[1][3] = lbl_8053F5A0;
-    mtx[2][3] = lbl_8053F5A0;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8053F5A0;
-    mtx[0][2] = lbl_8053F5A0;
-    mtx[1][0] = lbl_8053F5A0;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_8053F5A0;
-    mtx[2][0] = lbl_8053F5A0;
-    mtx[2][1] = lbl_8053F5A0;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -136,3 +136,23 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
+void fn_801E5FC8(UnkActor* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    s32 shade;
+    void* texture = fn_804032E8('ICEB', fn_801DA938(&self->mAnim));
+
+    if (texture != NULL) {
+        UnkDrawParams_init(&params);
+        if ((self->mFlags & 0x2000) && fn_801DA904(&self->mAnim)) {
+            Mtx_clearTranslation(mtx);
+            Mtx_setScale(mtx, lbl_8053F5A4, lbl_8053F5A8, lbl_8053F5A8);
+            params.mMtx = &mtx;
+        }
+        shade = fn_801DAD2C(fn_801DAC6C());
+        params.mPaletteMap.unk_0x14.rgba.r += shade;
+        params.mPaletteMap.unk_0x14.rgba.g += shade;
+        params.mPaletteMap.unk_0x14.rgba.b += shade;
+        fn_801EFD34(self, texture, &params, -1, lbl_8053F5A0, self->mState < 8 ? lbl_8053F5A0 : lbl_8053F5AC, lbl_8053F5A0);
+    }
+}

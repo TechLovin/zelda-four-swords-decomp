@@ -430,34 +430,36 @@ s32 fn_80085FF4(JKRUnitHeap* self, s32 direction, u32 count) {
     return fn_800861C4(self, count);
 }
 
-s32 fn_8008603C(JKRUnitHeap* self, u32 count) {
-    u8 inRun = FALSE;
-    s32 start = -1;
-    s32 bestStart = -1;
-    s32 length;
-    s32 bestLength = count == 0 ? 0 : 0xFFFF;
+#pragma cplusplus on
+extern "C" s32 fn_8008603C(JKRUnitHeap* self, u32 count) {
     u32* bitmap = (u32*)self->mBitmap;
     u32* end = bitmap + (self->mUnitCount + 31) / 32;
+    bool inRun = false;
+    s32 start = -1;
+    s32 length = 0xFFFF;
+    s32 bestStart = -1;
+    s32 bestLength = count == 0 ? 0 : 0xFFFF;
     u32* word;
+    u32 used;
     s32 bit;
 
     for (word = bitmap; word <= end; word++) {
-        u32 used = word != end ? *word : 0xFFFFFFFF;
+        used = word != end ? *word : 0xFFFFFFFF;
 
         if (used == 0) {
             if (!inRun) {
                 start = (word - bitmap) * 32;
                 length = 0;
-                inRun = TRUE;
+                inRun = true;
             }
             length += 32;
         } else if (used != 0xFFFFFFFF || inRun) {
             for (bit = 0; bit < 32; bit++) {
-                if (!(used & (0x80000000 >> bit))) {
+                if ((used & (0x80000000 >> bit)) == 0) {
                     if (!inRun) {
                         start = (word - bitmap) * 32 + bit;
                         length = 0;
-                        inRun = TRUE;
+                        inRun = true;
                     }
                     length++;
                 } else if (inRun) {
@@ -477,12 +479,74 @@ s32 fn_8008603C(JKRUnitHeap* self, u32 count) {
                             bestLength = length;
                         }
                     }
-                    inRun = FALSE;
+                    inRun = false;
                 }
             }
         }
     }
     return count == 0 ? bestLength : bestStart;
+}
+#pragma cplusplus reset
+s32 fn_800861C4(JKRUnitHeap* self, u32 count) {
+    s32 bestLast;
+    s32 length;
+    s32 bestLength;
+    u32* word;
+    u32 used;
+    u32* end;
+    u8 inRun;
+    s32 last;
+    s32 bit;
+
+    length = 0xFFFF;
+    inRun = FALSE;
+    last = -1;
+    bestLength = 0xFFFF;
+    bestLast = -1;
+    word = (u32*)self->mBitmap + (self->mUnitCount + 31) / 32 - 1;
+    end = (u32*)self->mBitmap - 1;
+
+    for (; word >= end; word--) {
+        used = word != end ? *word : 0xFFFFFFFF;
+
+        if (used == 0) {
+            if (!inRun) {
+                length = 0;
+                inRun = TRUE;
+                last = (word - (u32*)self->mBitmap) * 32 + 31;
+            }
+            length += 32;
+        } else if (used != 0xFFFFFFFF || inRun) {
+            for (bit = 31; bit >= 0; bit--) {
+                if ((used & (0x80000000 >> bit)) == 0) {
+                    if (!inRun) {
+                        length = 0;
+                        inRun = TRUE;
+                        last = bit + (word - (u32*)self->mBitmap) * 32;
+                    }
+                    length++;
+                } else if (inRun) {
+                    if (length == count) {
+                        return last - length + 1;
+                    }
+                    if (length > count) {
+                        if (self->mAllocMode == 1) {
+                            return last - count + 1;
+                        }
+                        if (length < bestLength) {
+                            bestLast = last;
+                            bestLength = length;
+                        }
+                    }
+                    inRun = FALSE;
+                }
+            }
+        }
+    }
+    if (bestLast == -1) {
+        return -1;
+    }
+    return bestLast - count + 1;
 }
 
 void fn_800863C0(JKRUnitHeap* self, void* ptr) {

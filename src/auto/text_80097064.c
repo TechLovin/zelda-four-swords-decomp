@@ -2898,6 +2898,59 @@ extern "C" J2DTextBox* fn_8009E648(J2DTextBox* self, u64 tag, const TBox2* bound
     fn_8009E6DC(self, fn_8009DB08(fontName), string, length, hBinding, vBinding);
     return self;
 }
+
+#pragma cplusplus on
+extern "C" JUTFont* fn_80090DF0(JUTFont* self, const void* resFont, void* heap); /* JUTResFont::JUTResFont */
+extern "C" u32 strlen(const char* str);
+extern "C" char* fn_8006D97C(char* dst, const char* src, u32 n); /* strncpy */
+extern "C" void fn_8009E6DC(J2DTextBox* self, const void* resFont, const char* string, s16 length, s32 hBinding, s32 vBinding) {
+    if (resFont != 0) {
+        JUTFont* font = (JUTFont*)fn_80084370(0x70);
+        if (font != 0) {
+            font = fn_80090DF0(font, resFont, 0);
+        }
+        self->mFont = font;
+    }
+    self->mCharColor = 0xFFFFFFFF;
+    self->mGradientColor = 0xFFFFFFFF;
+    *(JUTColor*)&self->mBlack = JUTColor(0);
+    *(JUTColor*)&self->mWhite = JUTColor(0xFFFFFFFF);
+    self->mBinding = (hBinding << 2) | vBinding;
+    self->mStringLength = 0;
+    self->mStringPtr = 0;
+    if (string != 0 && length != 0) {
+        u32 stringLength = strlen(string);
+        u16 size = length;
+        if (length == -1) {
+            if (stringLength >= 0xFFFF) {
+                stringLength = 0xFFFE;
+            }
+            size = stringLength + 1;
+        }
+        self->mStringPtr = (char*)fn_80084478(size);
+        if (size != 0 && self->mStringPtr != 0) {
+            fn_8006D97C(self->mStringPtr, string, size - 1);
+            self->mStringPtr[size - 1] = 0;
+            self->mStringLength = size;
+        }
+    }
+    self->unk_0x10C[0] = 0.0f;
+    self->unk_0x10C[1] = 0.0f;
+    self->mCharSpacing = 0.0f;
+    if (self->mFont == 0) {
+        self->mLineSpacing = 0.0f;
+        self->mFontSizeX = 0.0f;
+        self->mFontSizeY = 0.0f;
+    } else {
+        self->mLineSpacing = ((JUTFont*)self->mFont)->getLeading();
+        self->mFontSizeX = ((JUTFont*)self->mFont)->getWidth();
+        self->mFontSizeY = ((JUTFont*)self->mFont)->getHeight();
+    }
+    ((J2DPane*)self)->mKind = 'TBX1';
+    self->mFontOwned = true;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

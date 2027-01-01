@@ -1889,6 +1889,7 @@ extern "C" void fn_800996D0(J2DPicture* self, f32 x, f32 y, f32 width, f32 heigh
 
         f32 x1 = x + width;
         f32 y1 = y + height;
+        f32 z = 0.0f;
         fn_8005B93C(self->mTextureNum);
 
         JUTColor color[4];
@@ -1906,16 +1907,16 @@ extern "C" void fn_800996D0(J2DPicture* self, f32 x, f32 y, f32 width, f32 heigh
         fn_8005ADB4(0, 9, 1, 4, 0);    /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
         fn_8005ADB4(0, 13, 1, 3, 8);   /* GX_VA_TEX0, GX_TEX_ST, GX_S16 */
         fn_8005C24C(0x80, 0, 4);       /* GX_QUADS */
-        GXPosition3f32(x, y, 0.0f);
+        GXPosition3f32(x, y, z);
         GXColor1u32(color[0]);
         GXTexCoord2s16(s0, t0);
-        GXPosition3f32(x1, y, 0.0f);
+        GXPosition3f32(x1, y, z);
         GXColor1u32(color[1]);
         GXTexCoord2s16(s1, t1);
-        GXPosition3f32(x1, y1, 0.0f);
+        GXPosition3f32(x1, y1, z);
         GXColor1u32(color[3]);
         GXTexCoord2s16(s3, t3);
-        GXPosition3f32(x, y1, 0.0f);
+        GXPosition3f32(x, y1, z);
         GXColor1u32(color[2]);
         GXTexCoord2s16(s2, t2);
         fn_8005ADB4(0, 13, 1, 2, 15);  /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
@@ -3318,13 +3319,13 @@ extern "C" void fn_800A01A4(J2DWindow* self) {
         return;
     }
     self->unk_0x145[0] = 0;
-    if (!(*self->mFrameTexture[1] == *self->mFrameTexture[0])) {
+    if (*self->mFrameTexture[1] != *self->mFrameTexture[0]) {
         self->unk_0x145[0] |= 1;
     }
-    if (!(*self->mFrameTexture[3] == *self->mFrameTexture[1])) {
+    if (*self->mFrameTexture[3] != *self->mFrameTexture[1]) {
         self->unk_0x145[0] |= 2;
     }
-    if (!(*self->mFrameTexture[2] == *self->mFrameTexture[3])) {
+    if (*self->mFrameTexture[2] != *self->mFrameTexture[3]) {
         self->unk_0x145[0] |= 4;
     }
 }
@@ -3766,8 +3767,8 @@ extern "C" void fn_800A302C(J2DWindowEx* self, f32 x, f32 y, f32 width, f32 heig
 
         JUTColor color(0xFFFFFFFF);
         J2DPane* parent = fn_80096668(self);
-        if ((material->getColorBlock()->mColorChan[1] & 1) == 1) {
-            if (material->mMaterialAlphaCalc == 1) {
+        if (material->getColorBlock()->getMatSrc(1) == 1) {
+            if (material->getMaterialAlphaCalc() == 1) {
                 u8 alpha = 0xFF;
                 if (material->getColorBlock() != 0) {
                     alpha = material->getColorBlock()->getMatColor(0)->a;
@@ -3775,10 +3776,12 @@ extern "C" void fn_800A302C(J2DWindowEx* self, f32 x, f32 y, f32 width, f32 heig
                 if (parent != 0 && self->mInfluencedAlpha) {
                     alpha = (alpha * parent->mColorAlpha) / 0xFF;
                 }
-                color = JUTColor(0xFF, 0xFF, 0xFF, alpha);
+                u32 rgba = 0xFFFFFF00;
+                rgba |= alpha;
+                color = JUTColor(rgba);
             }
         } else if (parent != 0 && self->mInfluencedAlpha && load) {
-            u8 alpha = (material->getColorBlock()->getMatColor(0)->a * parent->mColorAlpha) / 0xFF;
+            u8 alpha = (parent->mColorAlpha * material->getColorBlock()->getMatColor(0)->a) / 0xFF;
             fn_8005D2D8(2, JUTColor(alpha)); /* GX_ALPHA0 */
         }
 

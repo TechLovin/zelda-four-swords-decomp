@@ -47,9 +47,7 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
-static inline u16 getTile(s32 layer, UnkVec2_80226AE0* pos) {
-    return fn_802F9908(lbl_8053AB10->unk_0x20, layer, fn_80226BC4(pos, layer)) & 0x3FF;
-}
+
 
 void fn_8036D924(UnkActor* self) {
     s32 x;

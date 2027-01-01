@@ -85,52 +85,6 @@ static inline s32 getNextIconLineCode(UnkStruct_8039D0DC* self, s32 base) {
            self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
 }
 
-static inline BOOL isNextIconOnFirstLineA(UnkStruct_8039D0DC* self) {
-    s32 pageLine = getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C);
-    u8 line = getIconLine(&self->unk_0x038, self->unk_0x2D4);
-    return line - pageLine - 1 == 0;
-}
-
-static inline BOOL isNextIconOnFirstLineB(UnkStruct_8039D0DC* self) {
-    u8 line = getIconLine(&self->unk_0x038, self->unk_0x2D4);
-    s32 pageLine = getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C);
-    return line - pageLine - 1 == 0;
-}
-
-static inline BOOL isFirstLineC(u8 line, s8 pageLine) {
-    return line - pageLine - 1 == 0;
-}
-
-static inline BOOL isFirstLineD(u8 line, s32 pageLine) {
-    return line - (pageLine + 1) == 0;
-}
-
-static inline BOOL isFirstLineE(u8 line, s32 pageLine) {
-    s32 row = line;
-    row -= pageLine;
-    return row - 1 == 0;
-}
-
-static inline s8 getPageLineF(UnkStruct_8039A510* self, s32 page) {
-    return self->unk_0x202[page];
-}
-
-static inline BOOL isFirstLineF(s8 line, s8 pageLine) {
-    return (u8)line - pageLine - 1 == 0;
-}
-
-static inline u8 getPageLineG(UnkStruct_8039A510* self, s32 page) {
-    return self->unk_0x202[page];
-}
-
-static inline BOOL isFirstLineG(u8 line, s8 pageLine) {
-    return line - pageLine - 1 == 0;
-}
-
-static inline BOOL isFirstLineH(u8 line, s32 pageLine) {
-    return -pageLine + line - 1 == 0;
-}
-
 /* appends the position of the next icon: each icon has its own range of codes */
 static inline void addIconPos(UnkStruct_8039D0DC* self, s32 offset, s32 base) {
     self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;

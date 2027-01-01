@@ -86,28 +86,30 @@ static inline s32 getId(const UnkActor* actor) {
     return actor->unk_0x198;
 }
 
-static inline f32 fastInvSqrt(f32 x) {
-    f32 guess;
-
-    if (x <= lbl_8053F578) {
-        return x;
-    }
-    guess = __frsqrte(x);
-    return lbl_8053F584 * guess * (lbl_8053F588 - x * (guess * guess));
+static inline void Vec2f_Set(Vec2f* v, f32 x, f32 y) {
+    v->x = x;
+    v->y = y;
 }
 
-void fn_801E5BA8(void* actor, UnkActor* other, const Vec2f* direction, u8 arg3) {
+void fn_801E5BA8(UnkActor* self, UnkActor* other, const Vec2f* direction, u8 arg3) {
     s32 i;
-    UnkActor* self = actor;
-    s32 id = other->unk_0x198;
-    Vec2f velocity;
+    s32 id = getId(other);
 
     for (i = 0; i < 16; i++) {
         if (self->unk_0x308[i].unk_0x04 && self->unk_0x308[i].unk_0x00 == id) {
+            Vec2f velocity;
+
             if (!arg3) {
+                f32 length;
+
                 velocity.x = direction->x;
                 velocity.y = direction->y;
-                Vec2f_Normalize(&velocity);
+                length = velocity.x * velocity.x + velocity.y * velocity.y;
+                if (!(length <= lbl_8053F580 * lbl_80539D44[0])) {
+                    length = fastInvSqrt(length);
+                    velocity.x *= length;
+                    velocity.y *= length;
+                }
                 velocity.x *= lbl_8053F58C;
                 velocity.y *= lbl_8053F58C;
                 self->unk_0x308[i].mVelocity.x = velocity.x;

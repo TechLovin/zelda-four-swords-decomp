@@ -125,21 +125,19 @@ void fn_8010F7EC(UnkActor_8010F7EC* self, s32 index) {
     params.unk_0x1D = self->unk_0x24C;
     if (self->unk_0x238 == 0x2F) {
         f32 sin;
-        f32 scale;
 
         self->mAngle += 600;
         if (self->mAngle >= 0x10000) {
             self->mAngle -= 0x10000;
         }
         sin = lbl_8052EBC0[(u16)self->mAngle >> 5].sin;
-        scale = lbl_8053C550;
-        Mtx_setTranslation(mtx, lbl_8053C55C, lbl_8053C55C, lbl_8053C560 * sin);
-        Mtx_setScale(mtx, scale, scale, scale);
+        Mtx_setTranslation(mtx, 0.0f, 0.0f, 2.0f * sin);
+        Mtx_setScale(mtx, 1.0f, 1.0f, 1.0f);
         params.mMtx = &mtx;
     }
     if (index == 0x21B) {
-        fn_801F02BC(self, lbl_8046464C, index + self->unk_0x304, lbl_8053C550, lbl_8053C550, &params, 0x407, 0, 0);
+        fn_801F02BC(self, lbl_8046464C, index + self->unk_0x304, 1.0f, 1.0f, &params, 0x407, 0, 0);
     } else {
-        fn_801F02BC(self, lbl_80464660, index + self->unk_0x304, lbl_8053C550, lbl_8053C550, &params, 0x407, 0, 0);
+        fn_801F02BC(self, lbl_80464660, index + self->unk_0x304, 1.0f, 1.0f, &params, 0x407, 0, 0);
     }
 }

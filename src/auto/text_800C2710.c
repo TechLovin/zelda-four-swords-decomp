@@ -5181,6 +5181,105 @@ extern "C" void fn_800C7BB4(J3DDeformer* self, J3DVertexBuffer* buffer, J3DClust
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800C7E20(J3DDeformer* self, J3DVertexBuffer* buffer, J3DCluster* cluster, J3DClusterKey* key, f32* weightList) {
+    f32* dstArray = (f32*)buffer->mVtxNrmArray[0];
+    f32* srcArray = self->mDeformData->mVtxNrm;
+    f32* nrmList = self->mNrmList;
+    u16 keyNum = cluster->mKeyNum;
+    int vertexNum = cluster->mVertexNum;
+
+    for (u16 i = 0; i < cluster->mNrmNum; i++) {
+        int nrmIdx = i * 3;
+        f32* nrm = &nrmList[nrmIdx];
+
+        nrm[0] = 0.0f;
+        nrm[1] = 0.0f;
+        nrm[2] = 0.0f;
+
+        for (u16 j = 0; j < keyNum; j++) {
+            u32 idx = key[j].mNrmIdx[i];
+            f32 x;
+            f32 y;
+            f32 z;
+
+            if (idx & 0x8000) {
+                x = -srcArray[(idx & ~0xE000) * 3 + 0];
+            } else {
+                x = srcArray[(idx & ~0xE000) * 3 + 0];
+            }
+            if (idx & 0x4000) {
+                y = -srcArray[(idx & ~0xE000) * 3 + 1];
+            } else {
+                y = srcArray[(idx & ~0xE000) * 3 + 1];
+            }
+            if (idx & 0x2000) {
+                z = -srcArray[(idx & ~0xE000) * 3 + 2];
+            } else {
+                z = srcArray[(idx & ~0xE000) * 3 + 2];
+            }
+
+            nrm[0] += x * weightList[j];
+            nrm[1] += y * weightList[j];
+            nrm[2] += z * weightList[j];
+        }
+
+        fn_8004704C((Vec3f*)nrm, (Vec3f*)nrm);
+    }
+
+    for (u16 i = 0; i < vertexNum; i++) {
+        J3DClusterVertex* vertex = &cluster->mClusterVertex[i];
+        Vec3f average;
+
+        average.x = 0.0f;
+        average.y = 0.0f;
+        average.z = 0.0f;
+
+        f32 scale = 1.0f / vertex->mNum;
+        for (u16 j = 0; j < vertex->mNum; j++) {
+            int srcIdx = vertex->mSrcIdx[j] * 3;
+            f32* src = &nrmList[srcIdx];
+
+            average.x += scale * src[0];
+            average.y += scale * src[1];
+            average.z += scale * src[2];
+        }
+
+        fn_8004704C(&average, &average);
+
+        for (u16 j = 0; j < vertex->mNum; j++) {
+            u16 dstNrm = vertex->mDstIdx[j];
+
+            if (dstNrm != 0xFFFF) {
+                int dstIdx = dstNrm * 3;
+                u16 srcNrm = vertex->mSrcIdx[j];
+                int srcIdx = srcNrm * 3;
+                f32* src = &nrmList[srcIdx];
+                f32 angle = acosDegree(average.x * src[0] + average.y * src[1] + average.z * src[2]);
+
+                if (angle <= cluster->mMinAngle) {
+                    dstArray[dstIdx + 0] = average.x;
+                    dstArray[dstIdx + 1] = average.y;
+                    dstArray[dstIdx + 2] = average.z;
+                } else if (angle > cluster->mMaxAngle) {
+                    dstArray[dstIdx + 0] = nrmList[srcNrm * 3 + 0];
+                    dstArray[dstIdx + 1] = nrmList[srcNrm * 3 + 1];
+                    dstArray[dstIdx + 2] = nrmList[srcNrm * 3 + 2];
+                } else {
+                    f32 ratio = (angle - cluster->mMinAngle) / (cluster->mMaxAngle - cluster->mMinAngle);
+                    f32 invRatio = 1.0f - ratio;
+
+                    dstArray[dstIdx + 0] = ratio * src[0] + invRatio * average.x;
+                    dstArray[dstIdx + 1] = ratio * src[1] + invRatio * average.y;
+                    dstArray[dstIdx + 2] = ratio * src[2] + invRatio * average.z;
+                }
+            }
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -9213,10 +9312,10 @@ extern "C" void fn_800D6580(J3DColorBlockLightOn* self) {
 
     GDOverflowCheck(lbl_80539E18);
     GDWriteXFCmdHdr(0x100E, 4);
-    self->mColorChan[0].load();
-    self->mColorChan[2].load();
-    self->mColorChan[1].load();
-    self->mColorChan[3].load();
+    loadColorChan(&self->mColorChan[0]);
+    loadColorChan(&self->mColorChan[2]);
+    loadColorChan(&self->mColorChan[1]);
+    loadColorChan(&self->mColorChan[3]);
     for (i = 0; i < 8; i++) {
         if (self->mLight[i] != 0) {
             fn_800BFF38(self->mLight[i], i);

@@ -134,7 +134,7 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     UnkPaletteMap_init(&self->mPaletteMap);
     self->mPaletteMap.unk_0x10.value = -1;
     self->mPaletteMap.unk_0x14.value = 0;
-    self->mMtx = NULL;
+    self->mMtx = 0;
     self->unk_0x1C = 0;
     self->unk_0x1D = 0;
     self->unk_0x1E = 0;

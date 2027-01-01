@@ -95,3 +95,69 @@ void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitte
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_80427D94(UnkObject* self);
 }
+
+extern "C" UnkStruct_803A56C4* fn_803A56C4(UnkStruct_803A56C4* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AF820;
+        fn_80083A68(lbl_80529DEC.unk_0x008);
+        for (s32 i = 0; i < 4; i++) {
+            if (self->unk_0x090[i].unk_0x18 != NULL) {
+                delete self->unk_0x090[i].unk_0x18;
+            }
+        }
+        if (self->unk_0x06C != 0) {
+            fn_80427D94(self->unk_0x048);
+            self->unk_0x06C = 0;
+        }
+        for (s32 i = 0; i < 3; i++) {
+            if (self->unk_0x028[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+
+                fn_800EC240(manager, self->unk_0x028[i]);
+                self->unk_0x028[i] = 0;
+            }
+        }
+        for (s32 i = 0; i < 4; i++) {
+            if (self->unk_0x034[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+
+                fn_800EC240(manager, self->unk_0x034[i]);
+                self->unk_0x034[i] = 0;
+            }
+        }
+        if (self->unk_0x044 != NULL) {
+            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+
+            fn_800EC240(manager, self->unk_0x044);
+            self->unk_0x044 = 0;
+        }
+        fn_800EC188(fn_8013C824()->unk_0x0C);
+        fn_8008383C(self->mHeap);
+        delete self->unk_0x004;
+        self->unk_0x004 = 0;
+        delete self->unk_0x024;
+        self->unk_0x024 = 0;
+        delete self->unk_0x008;
+        self->unk_0x008 = 0;
+        delete self->unk_0x048;
+        self->unk_0x048 = 0;
+        delete self->unk_0x00C;
+        self->unk_0x00C = 0;
+        delete self->unk_0x010;
+        self->unk_0x010 = 0;
+        delete self->unk_0x014;
+        self->unk_0x014 = 0;
+        delete self->unk_0x018;
+        self->unk_0x018 = 0;
+        delete self->unk_0x01C;
+        self->unk_0x01C = 0;
+        delete self->unk_0x020;
+        self->unk_0x020 = 0;
+        lbl_80529DEC.unk_0x024->unkVirtual_0x24();
+        lbl_8053AD88 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

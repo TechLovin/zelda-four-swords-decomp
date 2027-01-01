@@ -150,3 +150,47 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80172900(UnkActor_80172900* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    Mtx_clearTranslation(mtx);
+    if (lbl_8053AB60 != 1) {
+        if (self->getKind() == 7 || self->getKind() == 8) {
+            fn_80172BC8(self);
+            return;
+        }
+
+        BOOL isLarge = FALSE;
+        params.mPaletteMap.mEntries[1] = self->mPalette;
+        if (self->unk_0x230 == 6 && self->unk_0x264 >= 3) {
+            params.unk_0x30 = 0x11;
+        }
+        if (self->mLayer >= 8) {
+            if (self->unk_0x23C == 1) {
+                Mtx_setScale(mtx, 2.0f, 2.0f, 2.0f);
+                params.mMtx = &mtx;
+                isLarge = TRUE;
+            }
+
+            UnkBox box = fn_802D6A9C()->unk_0xCC;
+            Vec3f pos;
+
+            pos.x = self->mPos.x;
+            pos.y = self->mPos.y;
+            pos.z = self->mPos.z;
+            pos.x += box.from.x;
+            pos.y += box.from.y;
+            if (self->getKind() != 6) {
+                fn_801EF574(lbl_80466808, self->unk_0x280 + 0x226, &pos, &params);
+            }
+            fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x280 + 0x318, isLarge, 2, -1, 0, 0, 0);
+        } else {
+            fn_801F02BC(self, lbl_80466808, self->unk_0x280 + 0x226, 1.0f, 1.0f, &params, 7, 0, 0);
+        }
+    }
+}
+#pragma cplusplus reset

@@ -90,7 +90,7 @@ void dtor_800C78DC(void);
 void dtor_800C7918(void);
 }
 
-inline void* operator new(u32 size, JKRHeap* heap, s32 alignment) { return fn_8008440C(size, heap, alignment); }
+void* operator new(u32 size, JKRHeap* heap, int alignment); /* fn_8008440C */
 
 struct J3DMatColorAnm {
     J3DMatColorAnm();  /* fn_800DFA80 */

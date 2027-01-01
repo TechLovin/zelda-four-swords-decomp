@@ -71,7 +71,6 @@ static inline f32 invSqrt(f32 x) {
 
 // Point of the curve at step / 16 of a segment. The curve's end points count twice.
 static inline void getCurvePoint(UnkActor* self, u8 segment, u8 step, f32* x, f32* y) {
-    f32 t;
     f32 x2, y2;
     f32 x1, y1;
     f32 x0, y0;

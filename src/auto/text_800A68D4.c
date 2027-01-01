@@ -5674,10 +5674,15 @@ extern "C" void fn_800B6818(J2DTextBoxEx* self, f32 x, f32 y) {
 extern "C" void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 height, int hBinding, int vBinding, f32 x, f32 y, u8 alpha); /* J2DPrint::printReturn */
 extern "C" void fn_800B6A58(J2DTextBoxEx* self, f32 x, f32 y, f32 width, int hBinding) {
     if (self->mVisible) {
+        JUTFont* font = 0;
+        if (self->mMaterial != 0 && self->mMaterial->mTevBlock != 0) {
+            font = self->mMaterial->mTevBlock->getFont();
+        }
+
         J2DPrint print;
         Mtx mtx;
 
-        fn_8009AB8C(&print, J2DTextBoxEx_getFont(self), self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
+        fn_8009AB8C(&print, font, self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
                     *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
         print.setFontSize(self->mFontSizeX, self->mFontSizeY);
         self->mColorAlpha = self->mAlpha;

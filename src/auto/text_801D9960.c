@@ -61,6 +61,12 @@ static inline f32 fabsf(f32 x) {
     return __fabsf(x);
 }
 
+static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
+    self->x = x;
+    self->y = y;
+    self->z = z;
+}
+
 /* The player in front of the actor, or -1 */
 static inline s32 findTarget(UnkClass_801DA504* self) {
     Vec3f pos;

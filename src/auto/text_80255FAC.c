@@ -102,12 +102,12 @@ static inline void Mtx_clearTranslation(Mtx mtx) {
 
 /* sets the 3x3 part to a rotation around x, y, then z, scaled */
 static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scale) {
-    f32 cosX = lbl_8052EBC0[(u16)x >> 5].cos;
-    f32 cosY = lbl_8052EBC0[(u16)y >> 5].cos;
-    f32 cosZ = lbl_8052EBC0[(u16)z >> 5].cos;
     f32 sinX = lbl_8052EBC0[(u16)x >> 5].sin;
     f32 sinY = lbl_8052EBC0[(u16)y >> 5].sin;
     f32 sinZ = lbl_8052EBC0[(u16)z >> 5].sin;
+    f32 cosX = lbl_8052EBC0[(u16)x >> 5].cos;
+    f32 cosY = lbl_8052EBC0[(u16)y >> 5].cos;
+    f32 cosZ = lbl_8052EBC0[(u16)z >> 5].cos;
     f32 cosXcosZ;
     f32 sinXsinY;
     f32 cosXsinZ;

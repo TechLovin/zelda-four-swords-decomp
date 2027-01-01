@@ -168,33 +168,36 @@ static inline f32 getHeightScale(const Vec3f* pos) {
     return scale * ratio;
 }
 
-static inline f32 getScale(f32 angle) {
-    return fn_802F5FF4(angle);
+static inline void Mtx_initScale(Mtx mtx, f32 x, f32 y, f32 z) {
+    Mtx_clearTranslation(mtx);
+    Mtx_setScale(mtx, x, y, z);
 }
 
-void fn_801EDD0C(UnkObject_801EDC0C* self) {
+extern const f32 lbl_8053F720; /* 0.001f */
+void fn_801EDD0C(UnkObject_801EDC0C* __restrict self) {
     UnkDrawParams params;
     Mtx mtx;
-    s32 priority;
     void* texture = fn_804032E8('TIMG', lbl_804A5760[self->mTextureIndex]);
 
     UnkDrawParams_init(&params);
     params.unk_0x1F = 0;
     params.unk_0x1C = 1;
     params.unk_0x1D = 1;
-    priority = 7;
+    s32 priority = 7;
     if (self->unk_0x5D1) {
         priority = 0x407;
         params.mPaletteMap.unk_0x10.rgba.a = 0;
     }
+    f32 scaleZ = 1.0f + self->unk_0x554;
+    scaleZ = maxf(scaleZ, 0.001f);
     Mtx_clearTranslation(mtx);
-    Mtx_setScale(mtx, 1.0f, 1.0f, maxf(1.0f + self->unk_0x554, 0.001f));
+    Mtx_setScale(mtx, 1.0f, 1.0f, scaleZ);
     params.mMtx = &mtx;
     if (self->mState == 5) {
         if (self->unk_0x138 == 0) {
             fn_801EF830(self->mLayer, &self->mPos, &params, priority, 0, 0, texture);
         }
-        Mtx_scaleAll(mtx, getScale(self->mPos.z));
+        Mtx_scaleAll(mtx, getHeightScale(&self->mPos));
         params.mMtx = &mtx;
         fn_801EFD34(self, texture, &params, -1, 0.0f, -12.0f * lbl_8053F0BC, 0.0f);
     } else {

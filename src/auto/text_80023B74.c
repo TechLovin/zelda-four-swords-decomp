@@ -53,9 +53,9 @@ struct JASSoundParams {
 
 struct JAITransition {
     void zero() {
-        mIncrement = lbl_8053AFC4;
+        mIncrement = 0.0f;
         mRemainingSteps = 0;
-        mTarget = lbl_8053AFC4;
+        mTarget = 0.0f;
     }
 
     f32 apply(f32 value) {
@@ -78,7 +78,7 @@ struct JAISoundFader {
     f32 getIntensity() const { return mIntensity; }
 
     void forceOut() {
-        mIntensity = lbl_8053AFC4;
+        mIntensity = 0.0f;
         mTransition.zero();
     }
 

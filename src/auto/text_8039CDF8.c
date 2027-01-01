@@ -111,8 +111,8 @@ static inline s32 getLineOffset(UnkStruct_8039D0DC* self, s32 line) {
 
 /* line of a symbol in its page */
 static inline s32 getSymbolLine(UnkStruct_8039A510* self, u8 index, s32 page) {
-    u8 line = self->unk_0x1F1[index];
-    s8 pageLine = self->unk_0x202[page];
+    s32 pageLine = self->unk_0x202[page];
+    s32 line = self->unk_0x1F1[index];
     return line - pageLine - 1;
 }
 
@@ -156,6 +156,6 @@ extern "C" void fn_8039CDF8(UnkStruct_8039D0DC* self, u8 symbol) {
     }
     UnkActor_addSymbol(
         self->unk_0x2D8, offset + self->unk_0x038.unk_0x1A8[self->unk_0x2D5],
-        self->unk_0x038.unk_0x1F1[self->unk_0x2D5] - (self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C] + 1), symbol);
+        getSymbolLine(&self->unk_0x038, self->unk_0x2D5, self->unk_0x2D8->unk_0x15C), symbol);
     self->unk_0x2D5++;
 }

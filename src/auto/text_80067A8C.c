@@ -828,6 +828,10 @@ static inline JKRAramBlock* JKRAllocFromAram(u32 size, s32 allocMode) {
     return fn_8007B030(lbl_8053A7A0->mAramHeap, size, allocMode);
 }
 
+static inline BOOL JKRAramPcs(s32 direction, u32 source, u32 destination, u32 length, JKRAramBlock* block) {
+    return fn_8007B268(direction, source, destination, length, block);
+}
+
 /* JKRAram::decideAramGroupId */
 static inline u8 decideAramGroupId(s32 groupId) {
     if (groupId < 0) {
@@ -7379,7 +7383,7 @@ extern "C" JKRAramBlock* fn_80079358(u8* buffer, u32 address, u32 size, s32 expa
                                      u32* outSize) {
     JKRAramBlock* block = 0;
 
-    checkOkAddress(buffer, address);
+    checkOkAddress(buffer, address, 0, 0);
     if (expandSwitch == 1) {
         expandSwitch = checkCompressed_noASR(buffer) != 0 ? 1 : 0;
     }
@@ -7394,7 +7398,7 @@ extern "C" JKRAramBlock* fn_80079358(u8* buffer, u32 address, u32 size, s32 expa
             if (block == 0) {
                 return 0;
             }
-            block->newGroupID(decideAramGroupId(id));
+            block->newGroupID(id < 0 ? lbl_8053A7A0->mAramHeap->getGroupID() : (u8)id);
             address = block->getAddress();
         }
         if (size == 0 || size > expandSize) {
@@ -7403,42 +7407,40 @@ extern "C" JKRAramBlock* fn_80079358(u8* buffer, u32 address, u32 size, s32 expa
         if (size > fileSize) {
             size = fileSize;
         }
-        u8* expandBuffer = (u8*)JKRAllocFromHeap(heap, fileSize, -0x20);
+        u8* expandBuffer = (u8*)fn_80083868(fileSize, -0x20, heap);
         if (expandBuffer == 0) {
             if (block != 0) {
                 delete block;
             }
-            block = 0;
-        } else {
-            fn_8007E23C(buffer, expandBuffer, fileSize, 0);
-            fn_8007B268(0, (u32)expandBuffer, address, size, block);
-            JKRFreeToHeap(heap, expandBuffer);
-
-            block = block == 0 ? (JKRAramBlock*)-1 : block;
-            if (outSize != 0) {
-                *outSize = size;
-            }
+            return 0;
         }
-    } else {
-        if (fileSize != 0 && size > fileSize) {
-            size = fileSize;
-        }
-        if (address == 0) {
-            block = JKRAllocFromAram(size, 0);
-            block->newGroupID(decideAramGroupId(id));
-            if (block == 0) {
-                return 0;
-            }
-            address = block->getAddress();
-        }
-        fn_8007B268(0, (u32)buffer, address, size, block);
-
-        block = block == 0 ? (JKRAramBlock*)-1 : block;
+        fn_8007E23C(buffer, expandBuffer, fileSize, 0);
+        fn_8007B268(0, (u32)expandBuffer, address, size, block);
+        fn_800838F4(expandBuffer, heap);
+        JKRAramBlock* result = block == 0 ? (JKRAramBlock*)-1 : block;
         if (outSize != 0) {
             *outSize = size;
         }
+        return result;
     }
-    return block;
+
+    if (fileSize != 0 && size > fileSize) {
+        size = fileSize;
+    }
+    if (address == 0) {
+        block = JKRAllocFromAram(size, 0);
+        block->newGroupID(id < 0 ? lbl_8053A7A0->mAramHeap->getGroupID() : (u8)id);
+        if (block == 0) {
+            return 0;
+        }
+        address = block->getAddress();
+    }
+    fn_8007B268(0, (u32)buffer, address, size, block);
+    JKRAramBlock* result = block == 0 ? (JKRAramBlock*)-1 : block;
+    if (outSize != 0) {
+        *outSize = size;
+    }
+    return result;
 }
 #pragma cplusplus reset
 

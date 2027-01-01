@@ -39,6 +39,11 @@ struct JPABaseEmitter {
     /* 0x24 */ s32 unk_0x24;
     /* 0x28 */ u8 unk_0x28[0xF4 - 0x28];
     /* 0xF4 */ u32 mFlags;
+
+    void becomeInvalidEmitter() {
+        mFlags |= 1;
+        unk_0x24 = 1;
+    }
 }; /* only the start is known */
 
 class UnkStruct_803B6D04 {
@@ -90,3 +95,51 @@ static inline void deleteEmitter(JPABaseEmitter** emitter) {
     }
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_803B6D04* fn_803B6D04(UnkStruct_803B6D04* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804AF9A0;
+        for (s32 i = 0; i < 30; i++) {
+            if (self->unk_0x1C8[i] != NULL) {
+                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                fn_800EC240(manager, self->unk_0x1C8[i]);
+                self->unk_0x1C8[i] = 0;
+            }
+        }
+        for (s32 i = 0; i < 4; i++) {
+            deleteEmitter(&self->unk_0x1A8[i]);
+            deleteEmitter(&self->unk_0x188[i]);
+            deleteEmitter(&self->unk_0x198[i]);
+            deleteEmitter(&self->unk_0x1B8[i]);
+        }
+        fn_80083A68(lbl_80529DEC.unk_0x08);
+        for (s32 i = 0; i < 3; i++) {
+            delete self->unk_0x004[i];
+            self->unk_0x004[i] = 0;
+            delete self->unk_0x010[i];
+            self->unk_0x010[i] = 0;
+        }
+        delete self->unk_0x020;
+        self->unk_0x020 = 0;
+        delete self->unk_0x01C;
+        self->unk_0x01C = 0;
+        for (s32 i = 0; i < 3; i++) {
+            delete self->unk_0x024[i];
+            self->unk_0x024[i] = 0;
+        }
+        delete self->unk_0x170;
+        self->unk_0x170 = 0;
+        for (s32 i = 0; i < 4; i++) {
+            delete self->unk_0x174[i];
+            self->unk_0x174[i] = 0;
+        }
+        delete self->unk_0x184;
+        self->unk_0x184 = 0;
+        lbl_8053ADA0 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}

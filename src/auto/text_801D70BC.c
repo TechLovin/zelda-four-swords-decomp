@@ -46,7 +46,7 @@ extern const f32 lbl_8053F170;
 extern const f32 lbl_8053F174;
 extern const f32 lbl_8053F188;
 
-#define FLT_TOLERANCE (lbl_8053F158 * lbl_80539D44[0])
+#define FLT_TOLERANCE (32.0f * lbl_80539D44[0])
 
 u8 fn_801CD2F8(s32 layer);
 s32 fn_801CD664(s32 max); /* random integer in [0, max) */

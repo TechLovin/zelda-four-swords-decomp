@@ -129,6 +129,10 @@ static inline void addToCurrentList(s32 id) {
     fn_8020D7D0(&manager->mLists[manager->unk_0x0], id);
 }
 
+static inline void setSceneSwitch(void* scene, s32 index, u8 value) {
+    fn_802D78B4(scene, index, value);
+}
+
 static inline void turnOn(UnkActor* self) {
     self->unkVirtual_0x30(0xFF, 1);
     fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0x35);
@@ -139,5 +143,87 @@ static inline void turnOn(UnkActor* self) {
 static inline void turnOff(UnkActor* self) {
     self->unkVirtual_0x30(0xFF, 0);
     fn_802A3884(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0xAC);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803759C4(UnkActor* self) {
+    Vec2f pos;
+    pos.set(self->mPos.x, self->mPos.y);
+    Rect rect(self->mRect);
+
+    rect.move(pos.x, pos.y);
+    fn_80239914(&rect, self->mLayer, self->mId);
+    addToCurrentList(self->mId);
+
+    s32 arrowId = self->mArrowId;
+    if (arrowId != -1) {
+        UnkActor* arrow = (UnkActor*)fn_801F666C(fn_801F856C(), arrowId);
+        if (arrow != NULL && arrow->mType == 'ARRW') {
+            return;
+        }
+        self->mArrowId = -1;
+    }
+
+    switch (self->mState) {
+    case 0:
+        if (self->mTimer != 0) {
+            self->mTimer--;
+        } else {
+            fn_8023BA68(&rect, self->mLayer, &pos, 1);
+            s32 id = fn_801F8108(self, lbl_80542F24, 'ARRW', -1);
+            if (id >= 0) {
+                UnkActor* arrow = (UnkActor*)fn_801F666C(fn_801F856C(), id);
+                if (arrow != NULL && arrow->mType == 'ARRW') {
+                    self->mIsOn ^= 1;
+                    self->mArrowId = id;
+                    if (self->mKind >= 3) {
+                        fn_802D78B4(fn_802D6A9C(), self->mSwitch, self->mIsOn);
+                    }
+                    if (self->mKind == 0 || self->mKind == 4) {
+                        turnOn(self);
+                        self->mState = 2;
+                    } else {
+                        if (self->mKind == 2) {
+                            self->mState = 1;
+                            self->mTimer = self->mOnTime;
+                        } else {
+                            self->mTimer = 25;
+                        }
+                        if (self->mIsOn == 0) {
+                            turnOff(self);
+                        } else {
+                            turnOn(self);
+                        }
+                    }
+                }
+            }
+        }
+        break;
+    case 1:
+        if (self->mTimer != 0) {
+            self->mTimer--;
+            if (self->mTimer == 0) {
+                self->mState = 0;
+                turnOff(self);
+                self->mIsOn = 0;
+            }
+        }
+        break;
+    case 2:
+        self->mIsOn = 1;
+        break;
+    }
+
+    if (self->mIsOn == 1) {
+        if (self->mEmitter == NULL) {
+            self->mEmitter = fn_8013CC50(self->mLayer, &self->mPos, 0x182, 0, 0, NULL, NULL, 1, lbl_80542F20);
+        }
+    } else if (self->mEmitter != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+
+        fn_800EC240(manager, self->mEmitter);
+        self->mEmitter = 0;
+    }
 }
 #pragma cplusplus reset

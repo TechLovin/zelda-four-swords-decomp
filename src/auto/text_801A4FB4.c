@@ -152,6 +152,10 @@ static inline f32 getRandomSigned(void) {
     return lbl_8053E5D0 - lbl_8053E5E8 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
 }
 
+static inline bool isPlayerInLayer(s32 player, s32 layer) {
+    return layer == fn_8023DE58(player);
+}
+
 static inline void react(UnkActor* self, s32 player) {
     if (player >= 0) {
         lbl_8053A100 = player;

@@ -221,15 +221,6 @@ static inline void UnkStruct_803CE370_resetButtonAlphas(UnkStruct_803CE370* self
     }
 }
 
-static inline void UnkStruct_803CE370_slideButtonsOut(UnkStruct_803CE370* self, s16 delay, s16 duration, s16 interval) {
-    for (s32 i = 0; i < 2; i++) {
-        if (self->unk_0x0D8 > delay + i * interval) {
-            fn_80402940(self->unk_0x024[i], duration, 0, lbl_80543458, lbl_8054349C);
-            fn_80402628(self->unk_0x024[i], duration, self->unk_0x024[i]->mInitAlpha, 0);
-            UnkStruct_803CE370_resetButtonAlphas(self, i);
-        }
-    }
-}
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on

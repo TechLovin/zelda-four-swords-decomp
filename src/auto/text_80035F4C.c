@@ -335,6 +335,28 @@ static inline void JASMemPool_free(JASGenericMemPool* pool, void* ptr, u32 size)
     fn_80028AD8(pool, ptr, size);
 }
 
+/* JASMemPool<TChannelMgr>::free */
+extern "C" inline void fn_80039830(JASGenericMemPool* pool, void* ptr, u32 size) {
+    JASCriticalSection cs;
+    fn_80028AD8(pool, ptr, size);
+}
+
+/* JASMemPool<JASTrack>::free */
+extern "C" inline void fn_800397D0(JASGenericMemPool* pool, void* ptr, u32 size) {
+    JASCriticalSection cs;
+    fn_80028AD8(pool, ptr, size);
+}
+
+/* TChannelMgr::operator delete */
+extern "C" inline void fn_800398E8(void* ptr, u32 size) {
+    fn_80039830(&lbl_804B21AC, ptr, size);
+}
+
+/* JASTrack::operator delete */
+extern "C" inline void fn_80039890(void* ptr, u32 size) {
+    fn_800397D0(&lbl_804B21BC, ptr, size);
+}
+
 /* TChannelMgr::operator delete */
 static inline void freeChannelMgr(TChannelMgr* mgr) {
     JASMemPool_free(&lbl_804B21AC, mgr, sizeof(TChannelMgr));

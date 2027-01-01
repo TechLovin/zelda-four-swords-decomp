@@ -87,21 +87,14 @@ static inline s32 getNextIconLineCode(UnkStruct_8039D0DC* self, s32 base) {
 
 /* appends the position of the next icon: each icon has its own range of codes */
 static inline void addIconPos(UnkStruct_8039D0DC* self, s32 offset, s32 base) {
-    s32 column;
-
     self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-    column = offset + self->unk_0x038.unk_0x1FE[self->unk_0x2D4];
-    self->unk_0x2C0[self->unk_0x2D0++] = column + base;
+    self->unk_0x2C0[self->unk_0x2D0++] = getNextIconColumn(self, offset) + base;
     self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
     if (self->unk_0x2D8->unk_0x1A1 && isFirstLine(getIconLine(&self->unk_0x038, self->unk_0x2D4),
                                                   getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C))) {
-        u8 line = getIconLine(&self->unk_0x038, self->unk_0x2D4);
-        s32 pageLine = getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C);
-        self->unk_0x2C0[self->unk_0x2D0++] = base + 0x20 + line - pageLine;
+        self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, base + 0x20);
     } else {
-        u8 line = getIconLine(&self->unk_0x038, self->unk_0x2D4);
-        s32 pageLine = getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C);
-        self->unk_0x2C0[self->unk_0x2D0++] = base + 0x1F + line - pageLine;
+        self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, base + 0x1F);
     }
 }
 

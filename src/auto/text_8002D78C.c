@@ -76,10 +76,34 @@ void fn_8002D9D4(JASOscillator* self);
 void fn_8002DBB4(JASOscillator* self, f32 time);
 
 void fn_80027B18(void* ptr, u32 size);
-void* fn_8002DD34(UnkStruct_8002DCD0* self, s32 arg1);
-void* fn_8002DF5C(UnkStruct_8002DCD0* self, s32 arg1);
+void* fn_8002DD34(const void* stream, s32 heap); /* JASWSParser::createBasicWaveBank */
+void* fn_8002DF5C(const void* stream, s32 heap); /* JASWSParser::createSimpleWaveBank */
 u8* fn_8002E200(u8* base, u32 offset);
 Handler* fn_8002E2F0(HandlerTable* self, s32 index);
+
+/* JAudio2's JASWSParser file layout */
+#pragma cplusplus on
+struct TCtrlGroup {
+    /* 0x0 */ u8 unk_0x0[0x8];
+    /* 0x8 */ u32 mGroupCount;
+};
+
+/* JASWSParser::TOffset<TCtrlGroup> */
+class TCtrlGroupOffset {
+public:
+    const TCtrlGroup* ptr(const void* base) const {
+        return (const TCtrlGroup*)fn_8002E200((u8*)base, mOffset);
+    }
+
+private:
+    /* 0x0 */ u32 mOffset;
+};
+
+struct THeader {
+    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x14 */ TCtrlGroupOffset mCtrlGroupOffset;
+};
+#pragma cplusplus reset
 
 void fn_8002D78C(JASOscillator* self) {
     self->mData = NULL;

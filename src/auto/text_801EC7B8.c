@@ -119,7 +119,7 @@ static inline s32 findFirst(const u8* crossed, const f32* times, s32 count) {
     return first;
 }
 
-static inline u8 UnkEntryList_isComplete(UnkEntryList* self) {
+static inline bool UnkEntryList_isComplete(UnkEntryList* self) {
     return self->mCount == fn_80215E98(self);
 }
 

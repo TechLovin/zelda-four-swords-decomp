@@ -6962,8 +6962,6 @@ void fn_8004FBF4(void) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma dont_inline reset
-
 u32 fn_8004FE1C(void) {
     BOOL enabled;
     u32 val;

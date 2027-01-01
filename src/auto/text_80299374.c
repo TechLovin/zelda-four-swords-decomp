@@ -158,12 +158,6 @@ static inline void UnkActor_scrollTowards(UnkActor* self, s32 direction) {
     fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
 }
 
-static inline void setFlag(s32 flag, u8 set) {
-    if (flag > 0) {
-        fn_802D8050(fn_802D6A9C(), flag, set, 0xFF);
-    }
-}
-
 #pragma cplusplus reset
 
 #pragma cplusplus on

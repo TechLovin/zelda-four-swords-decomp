@@ -31,6 +31,16 @@ struct UnkScene {
 
 struct UnkActor_8013FA08 {
     s32 getFrameIndex(s32 frame) const { return mDirection * 4 + frame; }
+    s32 getTimerBit(s32 shift) const { return (mTimer >> shift) & 1; }
+    s32 getFrame() const {
+        if (mState == 2 || mState == 1) {
+            return unk_0x24C + 2;
+        }
+        if (mParams == 1) {
+            return getTimerBit(3);
+        }
+        return getTimerBit(2);
+    }
 
     /* 0x000 */ u8 unk_0x000[0x4];
     /* 0x004 */ s32 mLayer;
@@ -160,11 +170,13 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
     UnkDrawParams params;
     Mtx mtx;
-    s32 frame;
 
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
     params.mPaletteMap.mEntries[3] = self->mPalette;
+
+    s32 base;
+    s32 frame;
     if (self->mState == 2 || self->mState == 1) {
         frame = self->unk_0x24C + 2;
     } else if (self->mParams == 1) {
@@ -175,7 +187,7 @@ extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
     Mtx_setScale(mtx, self->mScale, self->mScale, self->mScale);
     params.mMtx = &mtx;
     if (self->mLayer == 8) {
-        s32 base = 0;
+        base = 0;
         UnkBox box = fn_802D6A9C()->unk_0xCC;
         Vec3f pos;
 
@@ -187,19 +199,19 @@ extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
         if (self->mParams == 1) {
             base = 0x446;
         }
-        fn_801EF574(lbl_80465A80, base + (self->mDirection * 4 + frame), &pos, &params);
+        fn_801EF574(lbl_80465A80, base + self->getFrameIndex(frame), &pos, &params);
 
         s32 icon;
         if (self->mState == 2 || self->mState == 1) {
             icon = lbl_8049F1E0[self->unk_0x258];
         } else {
-            icon = 0;
+            icon = lbl_8049F1C0[self->mDirection * 2 + ((self->mTimer >> 3) & 1)];
         }
         fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, icon + 0x158, false, 2, -1, 0, 0, 0);
     } else if (self->mParams == 1) {
-        fn_801F02BC(self, lbl_80465A80, self->mDirection * 4 + frame + 0x446, lbl_8053CE2C, lbl_8053CE2C, &params, 7, 0, 0);
+        fn_801F02BC(self, lbl_80465A80, self->getFrameIndex(frame) + 0x446, lbl_8053CE2C, lbl_8053CE2C, &params, 7, 0, 0);
     } else {
-        fn_801F02BC(self, lbl_80465A80, self->mDirection * 4 + frame, lbl_8053CE2C, lbl_8053CE2C, &params, 7, 0, 0);
+        fn_801F02BC(self, lbl_80465A80, self->getFrameIndex(frame), lbl_8053CE2C, lbl_8053CE2C, &params, 7, 0, 0);
     }
 }
 #pragma cplusplus reset

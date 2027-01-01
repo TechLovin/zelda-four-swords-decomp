@@ -159,6 +159,32 @@ static inline void UnkActor_updateLeader(UnkActor* self) {
     }
 }
 
+static inline void UnkActor_spawnImages(UnkActor* self) {
+    s32 params;
+    s32 layer;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        Vec3f playerPos;
+        Vec3f pos;
+
+        Vec3f_copy(&playerPos, fn_8023E724(i));
+        Vec3f_copy(&pos, &playerPos);
+        Vec3f_set(&pos, lbl_805413B0 + playerPos.x, playerPos.y - lbl_805413B4, playerPos.z);
+        if (fn_8022F514(i) == TRUE) {
+            if (i == self->mPlayer) {
+                params = self->mType + (i << 24) + ((self->mPlayer << 26) + 0x80000000);
+                layer = fn_8023DE58(i);
+                self->mSpawnedIds[i] = fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
+            }
+        } else if (i == self->mPlayer) {
+            params = self->mType + (i << 24) + ((self->mPlayer << 26) + 0x80000000);
+            layer = fn_8023DE58(i);
+            self->mSpawnedIds[i] = fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
+        }
+    }
+}
+
 void fn_802EB90C(UnkActor* self) {
     s32 params;
     s32 playerLayer;

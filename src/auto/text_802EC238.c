@@ -109,13 +109,7 @@ extern "C" void fn_802EC238(UnkSpawner* self) {
                         }
                     }
                 }
-
-                s32 layer = self->mLayer;
-                if (layer >= 8) {
-                    fn_801F9484(fn_801F856C(), 'KMRI', layer, &self->mPos, 3, -1, -1);
-                } else {
-                    fn_8013CC50(layer, &self->mPos, 0x35C, 1, 1, NULL, NULL, 1, lbl_805413F0);
-                }
+                spawnAppearEffect(self->mLayer, &self->mPos);
             }
             self->mState = 2;
             self->mTimer = 2;
@@ -123,9 +117,7 @@ extern "C" void fn_802EC238(UnkSpawner* self) {
         case 2:
             self->mTimer--;
             if (self->mTimer == 0) {
-                s32 params = lbl_8046F450[self->mParamsIndex];
-
-                fn_801F9484(fn_801F856C(), self->mSpawnName, self->mLayer, &self->mPos, params, -1, -1);
+                spawnActor(self, lbl_8046F450[self->mParamsIndex]);
                 if (lbl_8053AF80->unk_0x58 != 0x01000021 && lbl_8053AAF8->unk_0x7F == 1 && self->unk_0x244 == 0) {
                     fn_80458FF0(lbl_8053AF80, 0x01000021, 1, 0);
                 }

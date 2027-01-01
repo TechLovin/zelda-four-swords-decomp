@@ -5,7 +5,7 @@
 #pragma exceptions on
 #pragma gen_fsel on
 
-#define MAX(a, b) ((a) >= (b) ? (a) : (b))
+#define MAX(a, b) ((a) < (b) ? (b) : (a))
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;

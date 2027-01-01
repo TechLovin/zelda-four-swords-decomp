@@ -517,8 +517,11 @@ static inline void copyTexts(const char* const* first, const char* const* last, 
 
 /* replaces the stack of texts to return to */
 static inline void TProcessor_setStack(TProcessor* self, const u32& size, const char* const* stack) {
+    const char** dest = self->mStack;
+
     self->mStackSize = size;
-    copyTexts(stack, stack + size, self->mStack);
+    const char* const* last = stack + size;
+    copyTexts(stack, last, dest);
 }
 
 static inline const u32* TProcessor_getMessageEntry(const TProcessor* self, u16 groupID, u16 index) {
@@ -4643,6 +4646,39 @@ void* dtor_8007734C(void** self, s16 flag) {
     }
     return self;
 }
+
+#pragma cplusplus on
+extern "C" BOOL fn_800773AC(TParseResource* self, const void** data, u32* blockNum, u32 flags) {
+    const TResourceHeader* header = (const TResourceHeader*)*data;
+
+    *data = header + 1;
+    *blockNum = header->mBlockNum;
+    if (fn_8006AEE4(header, lbl_8053B6B8, sizeof(lbl_8053B6B8)) != 0) {
+        return FALSE;
+    }
+    if (header->mType != 'bmg1') {
+        return FALSE;
+    }
+    u8 encoding = header->unk_0x10[0];
+    if (encoding != 0) {
+        if (!TResourceContainer_isEncodingSettable(self->mContainer, encoding)) {
+            return FALSE;
+        }
+        TResourceContainer_setEncoding(self->mContainer, encoding);
+    }
+    if (flags & 0x10) {
+        return TRUE;
+    }
+    TResourceLinkList_factory& resources = *(TResourceLinkList_factory*)&self->mContainer->mResources;
+    self->mResource = resources.do_create();
+    if (self->mResource == 0) {
+        return (flags >> 5) & 1;
+    }
+    resources.Push_back(self->mResource);
+    self->mResource->mHeader = header;
+    return TRUE;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" BOOL fn_80077538(TParseResource* self, const void** data, u32* size, u32 flags) {

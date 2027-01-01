@@ -43,7 +43,7 @@ extern const f32 lbl_8053F48C; /* 0.15f */
 extern const f32 lbl_8053F490; /* 0.3f */
 extern const f32 lbl_8053F494; /* -0.1f */
 
-u8 fn_801CCF7C(void);
+u8 fn_801CCF7C();
 void fn_801D00B4(UnkActor_801DE7AC* self, s32 player, f32 maxSpeed, Vec2f* out);
 void fn_801D01A0(UnkActor_801DE7AC* self, const Vec2f* target, Vec2f* out, f32 maxSpeed);
 void* fn_801F666C(void* manager, s32 id);
@@ -127,13 +127,8 @@ static inline void updateVelocityZ(UnkActor_801DE7AC* self, u8 stopped) {
 }
 
 void fn_801DE7AC(UnkActor_801DE7AC* self) {
-    Vec2f velocity;
-    f32 minSpeed;
-    UnkActor_801DE7AC* target;
-    s32 id;
-    u8 stopped;
+    u8 stopped = fn_801CCF7C();
 
-    stopped = fn_801CCF7C();
     self->mVelocity.x = lbl_8053F480;
     self->mVelocity.y = lbl_8053F480;
     if (self->mState != 10) {
@@ -142,68 +137,8 @@ void fn_801DE7AC(UnkActor_801DE7AC* self) {
     if (self->mState == 0) {
         return;
     }
-
     if (lbl_8053F480 != self->mSpeed && !stopped) {
-        velocity.x = lbl_8053F480;
-        velocity.y = lbl_8053F480;
-        if (self->mFlags & 0x4000) {
-            fn_801D01A0(self, &self->mTargetPos, &velocity, self->mSpeed);
-        } else if (self->mFlags & 0x20000) {
-            if (self->mPlayer >= 0) {
-                fn_801D00B4(self, self->mPlayer, self->mSpeed, &velocity);
-            }
-        } else {
-            target = NULL;
-            id = self->mTargetIds[0];
-            if (id >= 0) {
-                target = fn_801F666C(fn_801F856C(), id);
-            }
-            if (target == NULL) {
-                id = self->mTargetIds[1];
-                if (id >= 0) {
-                    target = fn_801F666C(fn_801F856C(), id);
-                }
-            }
-            if (target == NULL) {
-                id = self->mTargetIds[2];
-                if (id >= 0) {
-                    target = fn_801F666C(fn_801F856C(), id);
-                }
-            }
-            if (target != NULL) {
-                fn_801D01A0(self, (Vec2f*)&target->mPos, &velocity, self->mSpeed);
-            }
-        }
-        self->mVelocity.x = velocity.x;
-        self->mVelocity.y = velocity.y;
+        updateVelocityXY(self);
     }
-
-    switch (self->mState) {
-        case 2:
-            if (!stopped) {
-                self->mVelocity.z = lbl_8053F484;
-            }
-            break;
-        case 4:
-            if (!stopped) {
-                if (self->mFlags & 0x80000) {
-                    self->mVelocity.z = lbl_8053F488;
-                } else {
-                    self->mVelocity.z = self->mActorId >= 0 ? lbl_8053F48C : lbl_8053F490;
-                }
-            }
-            break;
-        case 10:
-            minSpeed = -lbl_8053EFBC;
-            self->mVelocity.z += lbl_8053F494;
-            if (self->mVelocity.z < minSpeed) {
-                self->mVelocity.z = minSpeed;
-            }
-            break;
-        case 18:
-            if (!stopped) {
-                self->mVelocity.z = lbl_8053F494;
-            }
-            break;
-    }
+    updateVelocityZ(self, stopped);
 }

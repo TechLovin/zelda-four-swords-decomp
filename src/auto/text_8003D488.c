@@ -563,23 +563,6 @@ static inline void JAUSectionHeapData_dt(JAUSectionHeapData* self) {
     }
 }
 
-/* JASGlobalInstance<JAUSectionHeap>::~JASGlobalInstance, self is the base at 0xD4 */
-static inline void JAUSectionHeapInstance_dt(void** self) {
-    if (self != NULL) {
-        JAUSectionHeap* sectionHeap = self != NULL ? (JAUSectionHeap*)((u8*)self - 0xD4) : 0;
-        if (lbl_8053A280 == sectionHeap) {
-            lbl_8053A280 = 0;
-        }
-    }
-}
-
-/* JAUSectionHeap::TSectionHeapData::~TSectionHeapData */
-static inline void JAUSectionHeapData_dt(JAUSectionHeap* self) {
-    if (&self->mWaveBanks != NULL) {
-        JAUDynamicSeqDataMgr_dt(&self->mSeqDataMgr);
-    }
-}
-
 extern "C" {
 extern JKRHeap* lbl_8053A2C0; /* JASDram */
 

@@ -748,8 +748,7 @@ static inline void loadBlend(const J3DBlendInfo* blend, u8 dither) {
 }
 
 static inline void loadZMode(const J3DZMode* zMode) {
-    J3DGDSetZMode(lbl_80539AB4[zMode->mZModeID * 3 + 0], lbl_80539AB4[zMode->mZModeID * 3 + 1],
-                  lbl_80539AB4[zMode->mZModeID * 3 + 2]);
+    J3DGDSetZMode(zMode->getCompareEnable(), zMode->getFunc(), zMode->getUpdateEnable());
 }
 #pragma cplusplus reset
 
@@ -8003,9 +8002,12 @@ extern "C" void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp) {
     reg0 = m00 | m10 << 11 | (scaleExp & 3) << 22;
     reg1 = m01 | m11 << 11 | ((scaleExp >> 2) & 3) << 22;
     reg2 = m02 | m12 << 11 | ((scaleExp >> 4) & 3) << 22;
-    GDWriteBPCmd(reg0 | (id * 3 + 6) << 24);
-    GDWriteBPCmd(reg1 | (id * 3 + 7) << 24);
-    GDWriteBPCmd(reg2 | (id * 3 + 8) << 24);
+    reg0 |= (id * 3 + 6) << 24;
+    reg1 |= (id * 3 + 7) << 24;
+    reg2 |= (id * 3 + 8) << 24;
+    GDWriteBPCmd(reg0);
+    GDWriteBPCmd(reg1);
+    GDWriteBPCmd(reg2);
 }
 #pragma auto_inline reset
 

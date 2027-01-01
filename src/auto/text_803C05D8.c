@@ -99,9 +99,9 @@ static inline void UnkStruct_803CE370_resetPaneAlphas(UnkStruct_803CE370* self) 
 extern "C" void fn_803C05D8(UnkStruct_803CE370* self) {
     for (s32 i = 0; i < 8; i++) {
         if (fn_803B90E4(self->unk_0x0A0, i)) {
-            self->unk_0x004->search(lbl_80476980[i + 2])->mVisible = FALSE;
+            self->unk_0x004->search(lbl_80476980[i + 2])->hide();
         } else {
-            self->unk_0x004->search(lbl_80476980[i + 2])->mVisible = TRUE;
+            self->unk_0x004->search(lbl_80476980[i + 2])->show();
         }
     }
 
@@ -140,7 +140,7 @@ extern "C" void fn_803C05D8(UnkStruct_803CE370* self) {
     self->unk_0x034->unk_0x26 = 0;
 
     if (self->unk_0x115 & (u8)(1 << self->unk_0x0A0)) {
-        self->unk_0x020->mPane->mVisible = TRUE;
+        self->unk_0x020->mPane->show();
         fn_80402E08(self->unk_0x020, lbl_80543498, lbl_80543458);
         self->unk_0x020->unk_0x20 = 0;
         self->unk_0x020->mPane->setAlpha(0);

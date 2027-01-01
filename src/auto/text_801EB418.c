@@ -91,7 +91,7 @@ static inline void deleteEffect(JPABaseEmitter** effect) {
     JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
 
     fn_800EC240(manager, *effect);
-    *effect = NULL;
+    *effect = 0;
 }
 
 static inline u8 isFadedOut(const UnkStruct_801EB950* self) {
@@ -103,9 +103,8 @@ static inline u8 isFadedOut(const UnkStruct_801EB950* self) {
     return result;
 }
 
-void fn_801EB418(UnkStruct_801EB950* self, const Vec3f* __restrict pos) {
-    Vec3f* __restrict dst = &self->mPos;
-    BOOL isFinished;
+void fn_801EB418(UnkStruct_801EB950* __restrict self, const Vec3f* __restrict pos) {
+    u32 isFinished;
     u8 alpha;
     s32 i;
     f32 x;
@@ -114,9 +113,9 @@ void fn_801EB418(UnkStruct_801EB950* self, const Vec3f* __restrict pos) {
     f32 z;
     f32 offsetX;
 
-    dst->x = pos->x;
-    dst->y = pos->y;
-    dst->z = pos->z;
+    self->mPos.x = pos->x;
+    self->mPos.y = pos->y;
+    self->mPos.z = pos->z;
     self->mAngle += 0x16A;
     if (self->mAlpha != self->mTargetAlpha) {
         f32 step = lbl_8053F690;
@@ -127,7 +126,7 @@ void fn_801EB418(UnkStruct_801EB950* self, const Vec3f* __restrict pos) {
         fn_801CD950(&self->mAlpha, self->mTargetAlpha, step);
     }
 
-    isFinished = isFadedOut(self) ? TRUE : FALSE;
+    isFinished = isFadedOut(self) ? 1u : 0u;
     alpha = (s32)self->mAlpha;
     offsetX = lbl_8053F678;
     z = pos->z;
@@ -147,21 +146,17 @@ void fn_801EB418(UnkStruct_801EB950* self, const Vec3f* __restrict pos) {
 
         if (self->mEffects[i] != NULL) {
             if (isFinished) {
-                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-                fn_800EC240(manager, self->mEffects[i]);
-                self->mEffects[i] = NULL;
+                deleteEffect(&self->mEffects[i]);
             } else {
-                fn_8013CB44(self->mEffects[i], &effectPos, self->unk_0x0C, self->unk_0x10, 1);
+                updateEffect(&self->mEffects[i], &effectPos, self->unk_0x0C, self->unk_0x10);
                 self->mEffects[i]->mAlpha = alpha;
             }
         }
         if (i == 0 && self->mCenterEffect != NULL) {
             if (isFinished) {
-                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-                fn_800EC240(manager, self->mCenterEffect);
-                self->mCenterEffect = NULL;
+                deleteEffect(&self->mCenterEffect);
             } else {
-                fn_8013CB44(self->mCenterEffect, &effectPos, self->unk_0x0C, self->unk_0x10, 1);
+                updateEffect(&self->mCenterEffect, &effectPos, self->unk_0x0C, self->unk_0x10);
                 self->mCenterEffect->mAlpha = alpha;
             }
         }

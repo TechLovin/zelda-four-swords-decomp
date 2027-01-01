@@ -108,10 +108,12 @@ s32 fn_8018DA6C(UnkStruct_8018D9D4* self) {
     if (self->unk_0x27B == 1) {
         return 0;
     }
-    if (fn_802D800C(fn_802D6A9C(), self->mSwitch0) && fn_802D800C(fn_802D6A9C(), self->mSwitch1) &&
-        fn_802D800C(fn_802D6A9C(), self->mSwitch2) && fn_802D800C(fn_802D6A9C(), self->mSwitch3)) {
+    if (fn_802D800C(fn_802D6A9C(), (self->mParams >> 12) & 0x1F) &&
+        fn_802D800C(fn_802D6A9C(), (self->mParams >> 17) & 0x1F) &&
+        fn_802D800C(fn_802D6A9C(), (self->mParams >> 22) & 0x1F) &&
+        fn_802D800C(fn_802D6A9C(), (self->mParams >> 27) & 0x1F)) {
         for (i = 0; i < 4; i++) {
-            if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i) && !fn_8022F478(i) && fn_80230188(i) &&
+            if (fn_8023F264(i) && isPlayerLayer(self->mLayer, i) && !fn_8022F478(i) && fn_80230188(i) &&
                 self->unk_0x29C == 1) {
                 fn_8023061C(i, 0);
                 self->unk_0x29C = 0;

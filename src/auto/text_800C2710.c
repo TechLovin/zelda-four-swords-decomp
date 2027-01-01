@@ -2741,7 +2741,7 @@ extern "C" void fn_800C2710(J3DModel* self) {
     self->mModelData = 0;
     self->mFlags = 0;
     self->mDiffFlag = 0;
-    self->mCalcCallBack = NULL;
+    self->mCalcCallBack = 0;
     self->mUserArea = 0;
     self->mBaseScale.x = 1.0f;
     self->mBaseScale.y = 1.0f;
@@ -3708,30 +3708,30 @@ void fn_800C73EC(J3DMaterialAnm* self) {
 extern "C" void fn_800C745C(const J3DMaterialAnm* self, J3DMaterial* material) {
     for (u32 i = 0; i < 2; i++) {
         if (self->mMatColorAnm[i].mAnmFlag != 0) {
-            J3DMatColorAnm_calc(&self->mMatColorAnm[i], material->mColorBlock->getMatColor(i));
+            J3DMatColorAnm_calc(&self->mMatColorAnm[i], material->getMatColor(i));
         }
     }
     for (u32 i = 0; i < 8; i++) {
         if (self->mTexNoAnm[i].mAnmFlag != 0) {
             u16 texNo;
             ((const J3DTexNoAnmVirtual*)&self->mTexNoAnm[i])->calc(&texNo);
-            material->mTevBlock->setTexNo(i, texNo);
+            material->getTevBlock()->setTexNo(i, texNo);
         }
     }
     for (u32 i = 0; i < 3; i++) {
         if (self->mTevColorAnm[i].mAnmFlag != 0) {
-            J3DTevColorAnm_calc(&self->mTevColorAnm[i], material->mTevBlock->getTevColor(i));
+            J3DTevColorAnm_calc(&self->mTevColorAnm[i], material->getTevColor(i));
         }
     }
     for (u32 i = 0; i < 4; i++) {
         if (self->mTevKColorAnm[i].mAnmFlag != 0) {
-            J3DTevKColorAnm_calc(&self->mTevKColorAnm[i], material->mTevBlock->getTevKColor(i));
+            J3DTevKColorAnm_calc(&self->mTevKColorAnm[i], material->getTevKColor(i));
         }
     }
     for (u32 i = 0; i < 8; i++) {
         if (self->mTexMtxAnm[i].mAnmFlag != 0) {
             J3DTexMtxAnm_calc(&self->mTexMtxAnm[i],
-                              (J3DTextureSRTInfo*)material->mTexGenBlock->getTexMtx(i)->mScale);
+                              (J3DTextureSRTInfo*)material->getTexGenBlock()->getTexMtx(i)->mScale);
         }
     }
 }

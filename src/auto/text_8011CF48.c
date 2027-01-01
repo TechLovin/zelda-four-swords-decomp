@@ -81,8 +81,7 @@ void fn_8011CF48(UnkActor_8011CF48* self) {
             fn_801CD950(&self->mSpeed, lbl_8053C874, lbl_8053C878);
         }
         fn_801CD950(&self->mCenter.y, self->unk_0x24.y - lbl_8053C864, self->mSpeed);
-        center.x = self->mCenter.x;
-        center.y = self->mCenter.y;
+        Vec2f_set(&center, self->mCenter.x, self->mCenter.y);
         center.y = self->mCenter.y;
         fn_8030C7C4(lbl_8053AB10->unk_0x24, &center, self->mViewWidth);
         break;
@@ -93,8 +92,7 @@ void fn_8011CF48(UnkActor_8011CF48* self) {
     case 5: {
         Vec2f center;
 
-        center.x = self->mCenter.x;
-        center.y = self->mCenter.y;
+        Vec2f_set(&center, self->mCenter.x, self->mCenter.y);
         fn_8030C7C4(lbl_8053AB10->unk_0x24, &center, self->mViewWidth);
         break;
     }
@@ -103,15 +101,15 @@ void fn_8011CF48(UnkActor_8011CF48* self) {
 
         if (fn_8011921C()->unk_0x8 >= lbl_80464BBC[6] + 20) {
             f32 remaining = lbl_80464BBC[7] - 75 - fn_8011921C()->unk_0x8;
+            f32 targetY = self->unk_0x24.y;
 
             if (remaining < lbl_80539D44[0]) {
-                self->mCenter.y = self->unk_0x24.y;
+                self->mCenter.y = targetY;
             } else {
-                self->mCenter.y += lbl_8053C87C / remaining * (self->unk_0x24.y - self->mCenter.y);
+                self->mCenter.y += lbl_8053C87C / remaining * (targetY - self->mCenter.y);
             }
         }
-        center.x = self->mCenter.x;
-        center.y = self->mCenter.y;
+        Vec2f_set(&center, self->mCenter.x, self->mCenter.y);
         center.y = self->mCenter.y;
         fn_8030C7C4(lbl_8053AB10->unk_0x24, &center, self->mViewWidth);
         break;
@@ -119,8 +117,7 @@ void fn_8011CF48(UnkActor_8011CF48* self) {
     case 7: {
         Vec2f center;
 
-        center.x = self->mCenter.x;
-        center.y = self->mCenter.y;
+        Vec2f_set(&center, self->mCenter.x, self->mCenter.y);
         center.y = self->mCenter.y;
         fn_8030C7C4(lbl_8053AB10->unk_0x24, &center, self->mViewWidth);
         break;
@@ -141,8 +138,7 @@ void fn_8011CF48(UnkActor_8011CF48* self) {
             target = &(*it)->mPos;
         }
         fn_801CD950(&self->mCenter.y, lbl_8053C880 + target->y, lbl_8053C884);
-        center.x = self->mCenter.x;
-        center.y = self->mCenter.y;
+        Vec2f_set(&center, self->mCenter.x, self->mCenter.y);
         fn_8030C7C4(lbl_8053AB10->unk_0x24, &center, self->mViewWidth);
         break;
     }

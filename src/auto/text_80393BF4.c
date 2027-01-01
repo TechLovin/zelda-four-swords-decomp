@@ -57,3 +57,57 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->y = y;
     self->z = z;
 }
+
+void fn_80393BF4(UnkStruct_80393BF4* self) {
+    self->unk_0x23C = (u16)self->mParams;
+    self->mPlayer = (u8)(self->mParams >> 16);
+    self->mType = self->mParams >> 24;
+    self->unk_0x248 = self->mPos.x - fn_8023E724(self->mPlayer)->x;
+    self->unk_0x24C = self->mPos.y - fn_8023E724(self->mPlayer)->y - lbl_805431C8;
+    self->unk_0x240 = self->unk_0x23C;
+    self->unk_0x244 = lbl_80529DEC.unk_0x1F4[self->mPlayer];
+
+    if (self->mType == 0 || self->mType == 4) {
+        if (lbl_8053AAF8->unk_0x7F == 0 || fn_802DE814()) {
+            self->unk_0x11C = 0;
+        }
+        if (self->unk_0x23C == 0) {
+            self->unk_0x11C = 0;
+        } else if (self->unk_0x23C >= 100) {
+            self->unk_0x23C = 100;
+        }
+        if (self->mType == 0) {
+            Vec3f_set(&self->mVelocity, lbl_805431BC, lbl_805431CC, lbl_805431BC);
+        } else {
+            Vec3f_set(&self->mVelocity, lbl_805431BC, lbl_805431BC, lbl_805431BC);
+        }
+        self->mTimer = 90;
+        lbl_80529DEC.unk_0x1F4[self->mPlayer] = self->unk_0x240;
+    } else if (self->mType == 1) {
+        Vec3f_set(&self->mVelocity, lbl_805431BC, lbl_805431C0, lbl_805431BC);
+        self->mTimer = 90;
+        fn_801F0D20(self, 0x41);
+    } else if (self->mType == 2) {
+        if (self->unk_0x23C >= 12) {
+            self->unk_0x11C = 0;
+        }
+        Vec3f_set(&self->mVelocity, lbl_805431BC, lbl_805431CC, lbl_805431BC);
+        self->mTimer = 90;
+    } else if (self->mType == 3) {
+        self->mTimer = 599;
+        Vec3f_set(&self->mPos, fn_8023E724(self->mPlayer)->x, fn_8023E724(self->mPlayer)->y - lbl_805431C4,
+                  fn_8023E724(self->mPlayer)->z);
+    } else if (self->mType == 5) {
+        self->mTimer = 419;
+        Vec3f_set(&self->mPos, fn_8023E724(self->mPlayer)->x, fn_8023E724(self->mPlayer)->y - lbl_805431C4,
+                  fn_8023E724(self->mPlayer)->z);
+    } else if (self->mType == 6) {
+        self->mTimer = 299;
+        Vec3f_set(&self->mPos, fn_8023E724(self->mPlayer)->x, fn_8023E724(self->mPlayer)->y - lbl_805431C4,
+                  fn_8023E724(self->mPlayer)->z);
+    } else if (self->mType == 7) {
+        self->mTimer = 179;
+        Vec3f_set(&self->mPos, fn_8023E724(self->mPlayer)->x, fn_8023E724(self->mPlayer)->y - lbl_805431C4,
+                  fn_8023E724(self->mPlayer)->z);
+    }
+}

@@ -109,11 +109,7 @@ void fn_801EF830(s32 layer, Vec3f* pos, UnkDrawParams* params, s32 arg3, const c
 void fn_801F06F0(UnkActor_803683AC* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
-
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+    *dst = *src;
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {

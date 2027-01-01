@@ -3881,7 +3881,10 @@ typedef struct SIPacket {
 
 extern SIControl Si_80498424;
 extern SIPacket Packet_804B9898[4];
+extern u32 Type_80498438[4];
+extern s64 TypeTime_804B99B8[4];
 extern s64 lbl_804B99D8[4]; /* XferTime */
+s64 __OSGetSystemTime(void);
 extern const char* __SIVersion;
 void SIInterruptHandler(s16 interrupt, OSContext* context);
 

@@ -2881,9 +2881,11 @@ void PPCMtfpscr(u32 newFPSCR) {
     __setflm(m.f);
 }
 
+#pragma auto_inline off /* PPCArch.c: OS.c, a separate file, calls this */
 void PPCDisableSpeculation(void) {
     fn_8003F628(PPCMfhid0() | 0x200);
 }
+#pragma auto_inline reset
 
 void DBInit(void) {
     __DBInterface = (DBInterface*)OSPhysicalToCached(0x40);

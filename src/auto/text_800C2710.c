@@ -3132,7 +3132,7 @@ typedef struct J3DCluster {
     /* 0x14 */ u16 mNrmNum;
     /* 0x16 */ u16 mVertexNum;
     /* 0x18 */ u16* mPosDstIdx;
-    /* 0x1C */ void* mClusterVertex; /* J3DClusterVertex */
+    /* 0x1C */ J3DClusterVertex* mClusterVertex;
     /* 0x20 */ J3DDeformer* mDeformer;
 } J3DCluster; /* size = 0x24 */
 

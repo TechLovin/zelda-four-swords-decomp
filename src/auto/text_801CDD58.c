@@ -60,14 +60,6 @@ public:
     BOOL isFlag(u32 flag) const { return (mFlags & flag) != 0; }
     void onFlag(u32 flag) { mFlags |= flag; }
 
-    u8 isMovable() const {
-        u8 result = TRUE;
-        if (isFlag(0x80)) {
-            result = FALSE;
-        }
-        return result;
-    }
-
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0x4];
     /* 0x00C */ Vec3f mPos;

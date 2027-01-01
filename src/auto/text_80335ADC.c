@@ -32,9 +32,6 @@ struct UnkStruct_80335D4C {
     /* 0x30 */ virtual void unk_vf30();
     /* 0x34 */ virtual u8 unk_vf34();
 
-    void onParam(u32 flag) { mParams |= flag; }
-    void offParam(u32 flag) { mParams &= (s32)flag ^ 0xFFFFFFFFLL; }
-
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0x90 - 0x8];
     /* 0x090 */ u32 mParams;
@@ -93,10 +90,10 @@ void fn_80335ADC(UnkStruct_80335D4C* self) {
             if (self->unk_0x247) {
                 if (self->unk_0x246 == 0) {
                     self->unk_0x246 = 5;
-                    self->onParam(1);
+                    self->mParams |= 1;
                 } else {
                     self->unk_0x246--;
-                    self->offParam(1);
+                    self->mParams &= ~1LL;
                     if (self->mDirection < 2) {
                         if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) <= self->unk_0x23C) {
                             pos.x += lbl_80542000;

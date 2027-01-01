@@ -135,24 +135,20 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scale)
     f32 cosXcosZ;
     f32 sinXsinY;
     f32 cosXsinZ;
-    f32 sinXcosZ;
-    f32 sinXsinZ;
 
     sinXsinY = sinX * sinY;
     cosXcosZ = cosX * cosZ;
     cosXsinZ = cosX * sinZ;
-    sinXcosZ = sinX * cosZ;
-    sinXsinZ = sinX * sinZ;
 
     mtx[0][0] = scale * (cosY * cosZ);
     mtx[1][0] = scale * (cosY * sinZ);
     mtx[2][0] = scale * -sinY;
     mtx[0][1] = scale * (sinXsinY * cosZ - cosXsinZ);
     mtx[1][1] = scale * (sinXsinY * sinZ + cosXcosZ);
-    mtx[2][1] = scale * (sinX * cosY);
-    mtx[0][2] = scale * (cosXcosZ * sinY + sinXsinZ);
-    mtx[1][2] = scale * (cosXsinZ * sinY - sinXcosZ);
-    mtx[2][2] = scale * (cosX * cosY);
+    mtx[2][1] = scale * (cosY * sinX);
+    mtx[0][2] = scale * (cosXcosZ * sinY + sinX * sinZ);
+    mtx[1][2] = scale * (cosXsinZ * sinY - sinX * cosZ);
+    mtx[2][2] = scale * (cosY * cosX);
 }
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
@@ -220,10 +216,10 @@ extern "C" void fn_80359E18(UnkActor_80359E18* self) {
         params.unk_0x1C = -1;
         params.unk_0x1D = -2;
         Mtx_clearTranslation(mtx);
-        Mtx_setScale(mtx, lbl_805428B8, lbl_805428B8, lbl_805428B8);
+        Mtx_setScale(mtx, 1.5f, 1.5f, 1.5f);
         params.mMtx = &mtx;
         void* texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804724E0);
-        Vec3f pos(self->mPos.x, self->mPos.y, lbl_8054286C);
+        Vec3f pos(self->mPos.x, self->mPos.y, 0.0f);
         if (self->mLayer < 8) {
             fn_802F745C(lbl_8053AB10->unk_0x20, &pos, texture, &params);
         }

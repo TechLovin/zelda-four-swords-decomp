@@ -2099,33 +2099,10 @@ static inline void JFWDisplay_endGX(JFWDisplay* self) {
     fn_8005BA0C();
 }
 
-static inline void JFWDisplay_exchangeXfb(JFWDisplay* self) {
-    JUTXfb* xfb = lbl_8053A998;
-
-    switch (xfb->mBufferNum) {
-        case 1:
-            if (xfb->mDrawingXfbIndex >= 0) {
-                JFWDisplay_prepareCopyDisp(self);
-                fn_800E6224();
-                fn_8005BA0C();
-                JUTXfb_setDrawnXfbIndex(xfb, JUTXfb_getDrawingXfbIndex(xfb));
-            }
-            break;
-        case 2:
-            break;
-        case 3:
-            if (xfb->mDrawingXfbIndex >= 0) {
-                if (self->unk_0x44 != 0) {
-                    self->unk_0x44();
-                }
-                JFWDisplay_prepareCopyDisp(self);
-                fn_8005CE08(JUTXfb_getDrawingXfb(xfb), 1);
-                fn_8005BE5C();
-            }
-            break;
-        default:
-            break;
-    }
+static inline void JFWDisplay_copyXfb(JFWDisplay* self, JUTXfb* xfb) {
+    JFWDisplay_prepareCopyDisp(self);
+    fn_8005CE08(JUTXfb_getDrawingXfb(xfb), 1);
+    fn_8005BE5C();
 }
 #pragma cplusplus reset
 
@@ -2135,9 +2112,37 @@ static inline void JFWDisplay_exchangeXfb(JFWDisplay* self) {
 #pragma use_lmw_stmw on
 extern "C" void fn_800E53E8(JFWDisplay* self) {
     JFWDisplay_endGX(self);
+
     if (self->unk_0x40) {
-        JFWDisplay_exchangeXfb(self);
+        JUTXfb* xfb = lbl_8053A998;
+
+        switch (xfb->mBufferNum) {
+            case 1:
+                if (xfb->mDrawingXfbIndex >= 0) {
+                    JFWDisplay_prepareCopyDisp(self);
+                    fn_800E6224();
+                    fn_8005BA0C();
+                    xfb->mDrawnXfbIndex = xfb->mDrawingXfbIndex;
+                }
+                break;
+            case 2:
+                break;
+            case 3:
+                if (xfb->mDrawingXfbIndex >= 0) {
+                    void (*callback)(void) = self->unk_0x44;
+                    if (callback != 0) {
+                        callback();
+                    }
+                    JFWDisplay_prepareCopyDisp(self);
+                    fn_8005CE08(JUTXfb_getDrawingXfb(xfb), 1);
+                    fn_8005BE5C();
+                }
+                break;
+            default:
+                break;
+        }
     }
+
     JUTProcBar_cpuStart(lbl_8053A968);
     fn_800E6198(self);
 }

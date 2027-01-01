@@ -152,6 +152,14 @@ static inline void setCameraRange(UnkStruct_8053AB10_24* camera, f32 x0, f32 y0,
         camera->unk_0x1D8 = -1.0f;
     }
 }
+
+static inline void setCameraCenter(f32 x, f32 y, f32 halfHeight) {
+    f32 top = y - halfHeight;
+    f32 bottom = y + halfHeight;
+
+    lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+    setCameraRange(lbl_8053AB10->unk_0x24, x, top, x, bottom);
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on

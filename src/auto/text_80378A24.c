@@ -182,14 +182,7 @@ void fn_80378A24(UnkActor* self) {
             if (self->mHeight < lbl_80542FEC) {
                 self->mHeight = 0.01f;
                 if (fn_8023077C()) {
-                    s32 i = 0;
-
-                    self->mFadeTimer = 50;
-                    self->mFadeState = 4;
-                    self->mFadeFrame = 0;
-                    for (; i < 4; i++) {
-                        fn_80230498(i, fn_8023E724(i), 0xE8, 0xFF, -0x80, -0x80, 1);
-                    }
+                    UnkActor_startFade(self);
                 }
                 UnkActor_deleteEffect(self);
             }

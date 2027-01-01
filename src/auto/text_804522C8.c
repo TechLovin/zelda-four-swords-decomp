@@ -175,34 +175,7 @@ extern "C" UnkClass_8045270C* fn_8045270C(UnkClass_8045270C* self, s16 shouldDel
     if (self != NULL) {
         self->vtable = lbl_804B1D58;
         fn_80459274(lbl_8053AF80);
-        for (int i = 0; i < 7; i++) {
-            if (self->unk_0x6C[i] != NULL) {
-                self->unk_0x6C[i]->becomeInvalidEmitter();
-                self->unk_0x6C[i] = 0;
-            }
-            if (self->unk_0x88[i] != NULL) {
-                self->unk_0x88[i]->becomeInvalidEmitter();
-                self->unk_0x88[i] = 0;
-            }
-        }
-        for (int i = 0; i < 4; i++) {
-            if (self->unk_0xB0[i] != NULL) {
-                self->unk_0xB0[i]->becomeInvalidEmitter();
-                self->unk_0xB0[i] = 0;
-            }
-        }
-        for (int i = 0; i < 3; i++) {
-            if (self->unk_0xA4[i] != NULL) {
-                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-                fn_800EC240(manager, self->unk_0xA4[i]);
-                self->unk_0xA4[i] = 0;
-            }
-            if (self->unk_0xC0[i] != NULL) {
-                JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-                fn_800EC240(manager, self->unk_0xC0[i]);
-                self->unk_0xC0[i] = 0;
-            }
-        }
+        deleteEmitters(self);
         delete self->unk_0x04;
         self->unk_0x04 = 0;
         for (s32 i = 0; i < 4; i++) {

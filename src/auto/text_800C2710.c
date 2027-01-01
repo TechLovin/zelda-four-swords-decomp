@@ -2300,6 +2300,63 @@ typedef struct J3DMaterialAnm {
     /* 0xD4 */ J3DMaterialValueAnm mTevKColorAnm[4];
 } J3DMaterialAnm; /* size = 0xF4 */
 
+#pragma cplusplus on
+/* J3DAnmColor, for its virtual functions */
+struct J3DAnmColorVirtual {
+    /* 0x08 */ virtual ~J3DAnmColorVirtual();
+    /* 0x0C */ virtual s32 getKind() const;
+    /* 0x10 */ virtual void getColor(u16 idx, J3DGXColor* color) const;
+};
+
+/* J3DTexNoAnm, for its virtual functions */
+struct J3DTexNoAnmVirtual {
+    /* 0x08 */ virtual void calc(u16* texNo) const;
+};
+
+typedef struct J3DTextureSRTInfo {
+    /* 0x00 */ f32 mScaleX;
+    /* 0x04 */ f32 mScaleY;
+    /* 0x08 */ s16 mRotation;
+    /* 0x0C */ f32 mTranslationX;
+    /* 0x10 */ f32 mTranslationY;
+} J3DTextureSRTInfo; /* size = 0x14 */
+
+extern "C" {
+/* J3DAnmTextureSRTKey::calcTransform */
+void fn_800C5134(const J3DAnmTextureSRTKey* self, f32 frame, u16 idx, J3DTextureSRTInfo* srt);
+/* J3DAnmTevRegKey::getTevColorReg */
+void fn_800C6334(const J3DAnmTevRegKey* self, u16 idx, J3DGXColorS10* color);
+/* J3DAnmTevRegKey::getTevKonstReg */
+void fn_800C6600(const J3DAnmTevRegKey* self, u16 idx, J3DGXColor* color);
+}
+
+/* J3DMatColorAnm::calc */
+static inline void J3DMatColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColor* color) {
+    ((const J3DAnmColorVirtual*)anm->mAnmData)->getColor(anm->mAnmIndex, color);
+}
+
+/* J3DTevColorAnm::calc */
+static inline void J3DTevColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColorS10* color) {
+    fn_800C6334((const J3DAnmTevRegKey*)anm->mAnmData, anm->mAnmIndex, color);
+}
+
+/* J3DTevKColorAnm::calc */
+static inline void J3DTevKColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColor* color) {
+    fn_800C6600((const J3DAnmTevRegKey*)anm->mAnmData, anm->mAnmIndex, color);
+}
+
+/* J3DAnmTextureSRTKey::getTransform */
+static inline void J3DAnmTextureSRTKey_getTransform(const J3DAnmTextureSRTKey* anm, u16 idx,
+                                                    J3DTextureSRTInfo* srt) {
+    fn_800C5134(anm, anm->mFrame, idx, srt);
+}
+
+/* J3DTexMtxAnm::calc */
+static inline void J3DTexMtxAnm_calc(const J3DMaterialValueAnm* anm, J3DTextureSRTInfo* srt) {
+    J3DAnmTextureSRTKey_getTransform((const J3DAnmTextureSRTKey*)anm->mAnmData, anm->mAnmIndex, srt);
+}
+#pragma cplusplus reset
+
 typedef struct J3DVertexData {
     /* 0x0 */ u32 mVtxNum;
     /* 0x4 */ u32 mNrmNum;

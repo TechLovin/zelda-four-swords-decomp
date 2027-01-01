@@ -63,16 +63,6 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_80543DFC;
 void fn_8013B490(UnkStruct_8053AB10*);
 void fn_8009D340(s32, s32, f32, f32);
-void fn_804522C8(UnkStruct_804522C8* self) {
-    if (self->unk_0xFA == 7 || self->unk_0xFA == 8 || self->unk_0xFA == 9) {
-        fn_804316EC(lbl_8053AEC0);
-    }
-}
-
-void fn_80452308(UnkStruct_80440EE8* arg0) {
-    fn_8013B490(lbl_8053AB10);
-    fn_8009D340(arg0->unk_0x04, lbl_8053AB10->unk_0x10, lbl_80543DFC, lbl_80543DFC);
-}
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -137,6 +127,17 @@ UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitterManager::forceDeleteEmitter */
 }
 #pragma cplusplus reset
+
+void fn_804522C8(UnkStruct_804522C8* self) {
+    if (self->unk_0xFA == 7 || self->unk_0xFA == 8 || self->unk_0xFA == 9) {
+        fn_804316EC(lbl_8053AEC0);
+    }
+}
+
+void fn_80452308(UnkStruct_80440EE8* arg0) {
+    fn_8013B490(lbl_8053AB10);
+    fn_8009D340(arg0->unk_0x04, lbl_8053AB10->unk_0x10, lbl_80543DFC, lbl_80543DFC);
+}
 
 void fn_80453830(UnkStruct_803B7B90* self) {
     self->unk_0x0 = -1;

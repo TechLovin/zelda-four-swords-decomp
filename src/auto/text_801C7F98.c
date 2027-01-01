@@ -191,12 +191,19 @@ void fn_801C7F98(UnkActor* self) {
     } else {
         Vec3f nextPos(fn_800FE294(fn_80214244(&self->route), next));
         Vec3f prevPos(fn_800FE294(fn_80214244(&self->route), prev));
-        f32 nextY = nextPos.y - self->unk_0x32C.y;
-        f32 nextX = nextPos.x - self->unk_0x32C.x;
-        f32 prevY = prevPos.y - self->unk_0x32C.y;
-        f32 prevX = prevPos.x - self->unk_0x32C.x;
-        f32 prevTurn = fabsf((s16)(angle - atan2Angle(prevX, prevY)));
-        f32 nextTurn = fabsf((s16)(angle - atan2Angle(nextX, nextY)));
+        f32 nextX;
+        f32 nextY;
+        f32 prevX;
+        f32 prevY;
+        f32 prevTurn;
+        f32 nextTurn;
+
+        nextY = nextPos.y - self->unk_0x32C.y;
+        nextX = nextPos.x - self->unk_0x32C.x;
+        prevY = prevPos.y - self->unk_0x32C.y;
+        prevX = prevPos.x - self->unk_0x32C.x;
+        prevTurn = fabsf((s16)(angle - atan2Angle(prevX, prevY)));
+        nextTurn = fabsf((s16)(angle - atan2Angle(nextX, nextY)));
 
         if (lbl_8053EEE0 * nextTurn < lbl_8053EEE0 * prevTurn) {
             if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), prev)) {

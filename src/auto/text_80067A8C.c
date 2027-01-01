@@ -7398,7 +7398,7 @@ extern "C" JKRAramBlock* fn_80079358(u8* buffer, u32 address, u32 size, s32 expa
             if (block == 0) {
                 return 0;
             }
-            block->newGroupID(id < 0 ? lbl_8053A7A0->mAramHeap->getGroupID() : (u8)id);
+            block->newGroupID(decideAramGroupId(id));
             address = block->getAddress();
         }
         if (size == 0 || size > expandSize) {
@@ -7412,35 +7412,35 @@ extern "C" JKRAramBlock* fn_80079358(u8* buffer, u32 address, u32 size, s32 expa
             if (block != 0) {
                 delete block;
             }
-            return 0;
+            block = 0;
+        } else {
+            fn_8007E23C(buffer, expandBuffer, fileSize, 0);
+            JKRAramPcs(0, (u32)expandBuffer, address, size, block);
+            JKRFreeToHeap(heap, expandBuffer);
+            block = block == 0 ? (JKRAramBlock*)-1 : block;
+            if (outSize != 0) {
+                *outSize = size;
+            }
         }
-        fn_8007E23C(buffer, expandBuffer, fileSize, 0);
-        fn_8007B268(0, (u32)expandBuffer, address, size, block);
-        fn_800838F4(expandBuffer, heap);
-        JKRAramBlock* result = block == 0 ? (JKRAramBlock*)-1 : block;
+    } else {
+        if (fileSize != 0 && size > fileSize) {
+            size = fileSize;
+        }
+        if (address == 0) {
+            block = JKRAllocFromAram(size, 0);
+            block->newGroupID(decideAramGroupId(id));
+            if (block == 0) {
+                return 0;
+            }
+            address = block->getAddress();
+        }
+        JKRAramPcs(0, (u32)buffer, address, size, block);
+        block = block == 0 ? (JKRAramBlock*)-1 : block;
         if (outSize != 0) {
             *outSize = size;
         }
-        return result;
     }
-
-    if (fileSize != 0 && size > fileSize) {
-        size = fileSize;
-    }
-    if (address == 0) {
-        block = JKRAllocFromAram(size, 0);
-        block->newGroupID(id < 0 ? lbl_8053A7A0->mAramHeap->getGroupID() : (u8)id);
-        if (block == 0) {
-            return 0;
-        }
-        address = block->getAddress();
-    }
-    fn_8007B268(0, (u32)buffer, address, size, block);
-    JKRAramBlock* result = block == 0 ? (JKRAramBlock*)-1 : block;
-    if (outSize != 0) {
-        *outSize = size;
-    }
-    return result;
+    return block;
 }
 #pragma cplusplus reset
 

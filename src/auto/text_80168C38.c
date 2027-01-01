@@ -82,11 +82,6 @@ struct Vec2 {
         return *this;
     }
 
-    Vec2& sub(f32 dx, f32 dy) {
-        x -= dx;
-        y -= dy;
-        return *this;
-    }
 }; // size 0x8
 #pragma cplusplus reset
 

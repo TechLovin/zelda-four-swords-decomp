@@ -30,7 +30,7 @@ typedef struct UnkActor_800FCCCC {
     /* 0x254 */ u8 unk_0x254; /* step in the current state */
     /* 0x255 */ u8 unk_0x255[0x25C - 0x255];
     /* 0x25C */ f32 unk_0x25C; /* height the actor bobs around */
-    /* 0x260 */ s16 unk_0x260; /* bobbing angle */
+    /* 0x260 */ u16 unk_0x260; /* bobbing angle */
     /* 0x262 */ u8 unk_0x262[0x27C - 0x262];
     /* 0x27C */ s32 mAnim;
 } UnkActor_800FCCCC;
@@ -146,7 +146,7 @@ void fn_800FCCCC(UnkActor_800FCCCC* self) {
     case 3:
         startFade(lbl_8053AB10->unk_0x30, lbl_8053C074);
         requestUnk7F8(lbl_8053AB10->unk_0x24, 4, self->mPos.x, self->mPos.y - lbl_8053BFF8, lbl_8053BFAC);
-        addCalc(&self->unk_0x25C, lbl_8053BFFC, lbl_8053C00C);
+        addCalc(&self->unk_0x25C, lbl_8053C00C, lbl_8053BFFC);
         self->unk_0x260 += 0x200;
         self->mPos.z = self->unk_0x25C + lbl_8053BFF4 * JMASSin(self->unk_0x260);
         if (self->unk_0x234 > 150) {

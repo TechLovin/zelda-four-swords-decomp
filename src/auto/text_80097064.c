@@ -2871,6 +2871,39 @@ extern "C" J2DResReference* fn_8009D6E4(J2DScreen* self, JSURandomInputStream* s
     return resReference;
 }
 
+/* The name table of a resource block */
+struct ResNTAB {
+    struct Entry {
+        /* 0x0 */ u16 mKeyCode;
+        /* 0x2 */ u16 mOffs;
+    };
+
+    /* 0x0 */ u16 mEntryNum;
+    /* 0x2 */ u16 unk_0x02;
+    /* 0x4 */ Entry mEntries[1];
+
+    const char* getName(u16 index) const { return (const char*)this + mEntries[index].mOffs; }
+};
+
+/* The fields are only used by the factory's own functions (text_800A68D4.c) */
+struct J2DMaterialFactory {
+    /* 0x00 */ u32 unk_0x00[0x5C / 4];
+}; // size 0x5C
+
+extern "C" {
+void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* __construct_new_array */
+J2DMaterial* fn_800AEF1C(J2DMaterial* self);                                 /* J2DMaterial::J2DMaterial */
+J2DMaterialFactory* fn_800B014C(J2DMaterialFactory* self, const void* block); /* J2DMaterialFactory::J2DMaterialFactory */
+void fn_800B0310(const J2DMaterialFactory* self, J2DMaterial* material, s32 index, u32 flags, J2DResReference* texRes,
+                 J2DResReference* fontRes, JKRArchive* archive);             /* J2DMaterialFactory::create */
+JUTNameTabCpp* fn_8008E97C(JUTNameTabCpp* self, const ResNTAB* nameTable);   /* JUTNameTab::JUTNameTab */
+}
+
+/* J2DScreen::createMaterial */
+extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive) {
+    return false;
+}
+
 /* J2DScreen::isUsed(const ResTIMG*) */
 extern "C" bool fn_8009DAC8(J2DScreen* self, const ResTIMG* img) {
     return fn_80096328(self, img);

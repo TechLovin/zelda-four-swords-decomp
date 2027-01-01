@@ -308,16 +308,23 @@ extern "C" void fn_8018DC70(UnkStruct_8018D9D4* self, s32 mode) {
                                 }
                             }
                         }
+                        /* the further away the player is, the slower */
                         if (mode != 1) {
-                            f32 distX = fn_8023E724(i)->x - x;
+                            const Vec3f* playerPos;
+                            f32 distance;
+                            f32 rate;
 
-                            distX = fabsf(distX);
-                            velocity.x -= 0.03f * distX;
+                            playerPos = fn_8023E724(i);
+                            rate = lbl_8053E1BC;
+                            distance = fabsf(playerPos->x - x);
+                            velocity.x -= rate * distance;
                             if (velocity.x < 0.2f) {
                                 velocity.x = 0.2f;
                             }
-                            dy = fn_8023E724(i)->y - y;
-                            velocity.y -= 0.005f * fabsf(dy);
+                            playerPos = fn_8023E724(i);
+                            rate = lbl_8053E1C0;
+                            distance = fabsf(playerPos->y - y);
+                            velocity.y -= rate * distance;
                             if (velocity.y < 0.2f) {
                                 velocity.y = 0.2f;
                             }

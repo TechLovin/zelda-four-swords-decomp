@@ -159,7 +159,7 @@ inline void UnkActor_80207830::pickRandomBits() {
     s32 remaining;
     s32 i;
 
-    unk_0x2A8 = TRUE;
+    setFlag(&unk_0x2A8);
     switch (fn_80138A30(lbl_8053AAF8)) {
         case 3:
             pickCount = 2;

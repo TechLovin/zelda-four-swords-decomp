@@ -544,6 +544,95 @@ void fn_8003BA9C(JAUDynamicSeqDataMgr* self, void* arg1);
 s32 fn_8003BAA4(JAUDynamicSeqDataMgr* self, JAISoundID id, JAISeqDataUser* user, JAISeqData* seqData, bool releaseIdle);
 /* JAUSectionHeap::JAUSectionHeap */
 JAUSectionHeap* fn_8003E4F8(JAUSectionHeap* self, JKRHeap* heap, bool setInstance, s32 freeSize);
+
+extern const char lbl_8045D3D0[]; /* "index out of range of bitset::reset" */
+extern u8 lbl_80491790[];         /* JAISeqDataMgr's vtable */
+
+void* fn_8007E6F4(void* self);                                 /* JKRDisposer::JKRDisposer */
+void fn_80086F44(JSUPtrList* self);                            /* JSUPtrList::initiate */
+JAUDynamicSeqDataMgr* fn_8003BA54(JAUDynamicSeqDataMgr* self); /* JAUDynamicSeqDataMgr::JAUDynamicSeqDataMgr */
+void fn_8003EC9C(BitSet256* self, u32 index);
+BitSet256* fn_8003ECE4(BitSet256* self);
+}
+
+/* std::bitset<255>::reset */
+static inline void resetBit(BitSet256* self, u32 index) {
+    if (index >= 255) {
+        fn_8006B5F4(&__files[2], lbl_8045D3D0);
+        fn_80067C9C();
+    }
+    fn_8003EC9C(self, index);
+}
+
+static inline void resetAllBits(BitSet256* self) {
+    for (u32 i = 0; i < 255; i++) {
+        resetBit(self, i);
+    }
+}
+
+/* JAUSection::TSectionData::TSectionData */
+static inline void JAUSectionData_ct(JAUSectionData* self) {
+    fn_8003BA54(&self->mSeqDataMgr);
+    fn_80086F44(&self->unk_0x60);
+    fn_8003ECE4(&self->mRegisteredWaveBanks);
+    fn_8003ECE4(&self->mRegisteredBanks);
+    fn_80086F44(&self->mBankTables);
+    fn_80086F44(&self->unk_0xC4);
+    resetAllBits(&self->mRegisteredWaveBanks);
+    resetAllBits(&self->mRegisteredBanks);
+    self->mBst = 0;
+    self->mBstn = 0;
+    self->mSeqCollection = 0;
+}
+
+/* JAUSection::JAUSection */
+static inline JAUSection* JAUSection_ct(JAUSection* self, JAUSectionHeap* sectionHeap, u32 sectionID, s32 freeSize) {
+    fn_8007E6F4(self);
+    fn_80086E2C(&self->mLink, self);
+    self->vtable = lbl_804955A4;
+    self->mSectionID = sectionID;
+    self->mSectionHeap = sectionHeap;
+    JAUSectionData_ct(&static_cast<JAUSectionData&>(*self));
+    self->mBuildingBankTable = 0;
+    self->mIsBuilding = true;
+    self->mFreeSize = freeSize;
+    if ((JAUSectionHeap*)self != self->mSectionHeap) {
+        fn_8003BA9C(&self->mSeqDataMgr, self->mSectionHeap->mSeqDataMgr.unk_0x24);
+    }
+    return self;
+}
+
+/* JASGlobalInstance<JAUSectionHeap>::JASGlobalInstance */
+static inline void JAUSectionHeapInstance_ct(JAUSectionHeapInstance* self, bool setInstance) {
+    if (setInstance) {
+        lbl_8053A280 = static_cast<JAUSectionHeap*>(self);
+    }
+}
+
+/* JASPtrTable<JASWaveBank>::JASPtrTable */
+static inline void JASWaveBankTable_ct(JASWaveBankTable* self, JASWaveBank** table, u32 size) {
+    self->mTable = table;
+    self->mSize = size;
+    memset(self->mTable, 0, size * sizeof(JASWaveBank*));
+}
+
+/* JAUSectionHeap::TSectionHeapData::TSectionHeapData */
+static inline void JAUSectionHeapData_ct(JAUSectionHeapData* self) {
+    JASWaveBankTable_ct(&self->mWaveBanks, self->mWaveBankTable, 255);
+    fn_8003BA54(&self->mSeqDataMgr);
+    self->mSeqCollection = 0;
+    self->mStreamDataMgr = 0;
+    self->mSoundTable = 0;
+    self->mSoundNameTable = 0;
+}
+
+/* A section as the link it derives from */
+static inline JSUPtrLink* JAUSection_getLink(JAUSection* self) {
+    JSUPtrLink* link = (JSUPtrLink*)self;
+    if (self != NULL) {
+        link = &self->mLink;
+    }
+    return link;
 }
 
 /* Makes a heap current for the enclosing scope */
@@ -1040,7 +1129,16 @@ extern "C" JAUSectionHeap* fn_8003EA04(JAUSectionHeap* self, s16 shouldDelete) {
         JSUList_dt(&self->mSectionList);
         fn_80024B98(&self->seqDataMgrVtable, 0);
         JAUSectionHeapInstance_dt(&static_cast<JAUSectionHeapInstance&>(*self));
-        JAUSection_dt((JAUSection*)self);
+
+        /* JAUSection::~JAUSection */
+        if (self != NULL) {
+            self->vtable = lbl_804955A4;
+            JAUSectionData_dt(&static_cast<JAUSectionData&>(*(JAUSection*)self));
+            if (&((JAUSection*)self)->mLink != NULL) {
+                fn_80086E44(&((JAUSection*)self)->mLink, 0);
+            }
+            fn_8007E75C(self, 0);
+        }
         if (shouldDelete > 0) {
             dtor_80084580(self);
         }

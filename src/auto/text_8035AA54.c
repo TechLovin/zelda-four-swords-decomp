@@ -50,14 +50,11 @@ static inline u8 isTouchedByAll(const UnkActor_8035A860* self) {
     return result;
 }
 
-/* returns whether the push is to be cleared */
-static inline BOOL updateAngleSpeed(UnkActor_8035A860* self) {
-    u8 balanced;
-    BOOL resetPush;
+void fn_8035AA54(UnkActor_8035A860* self) {
+    u8 balanced = FALSE;
+    BOOL resetPush = FALSE;
     u8 stop;
 
-    resetPush = FALSE;
-    balanced = FALSE;
     if (isTouchedByAll(self) && fabsf(self->unk_0x240) < 33.0f) {
         balanced = TRUE;
     }

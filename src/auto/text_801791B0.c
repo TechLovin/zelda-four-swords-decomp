@@ -72,10 +72,27 @@ extern const char lbl_80466868[]; /* "enemy_gc_sob.bin" */
 extern const f32 lbl_8053DC20; /* 1.0f */
 extern const f32 lbl_8053DC24; /* 0.7f */
 
-void fn_80158624(void* self, Vec* from, Vec* to, f32 radius, UnkColor color);
+/* The original is C++: the colors are temporaries built in the calls. */
+#pragma cplusplus on
+
+/* JUtility::TColor */
+struct JUTColor {
+    JUTColor(u32 color) { set(color); }
+
+    void set(u32 color) { *(u32*)&r = color; }
+
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+}; // size 0x4
+
+extern "C" {
+void fn_80158624(void* self, Vec* from, Vec* to, f32 radius, JUTColor color);
 void fn_801F06F0(UnkActor_801791B0* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 void fn_801F02BC(UnkActor_801791B0* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6,
                  s32 arg7, s32 arg8);
+}
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;

@@ -152,7 +152,12 @@ void fn_80101B48(UnkActor_80101B48* self) {
         self->unk_0x010 = self->unk_0x250 + self->unk_0x258;
         fn_801F06F0(self, lbl_80463BA0, getSpriteIndex(self) + 0x311, 1.0f, 1.0f, NULL, 0);
         if (self->unk_0x230 == 5 || (self->unk_0x230 == 6 || self->unk_0x230 == 7) || self->unk_0x230 == 8) {
-            UnkGeldmanScreen_setFrames(self->unk_0x23C);
+            s32 frames = self->unk_0x23C;
+            s32 seconds = frames / 60;
+
+            lbl_8053AF18->unk_0x30 = seconds;
+            lbl_8053AF18->unk_0x31 = (f32)(frames - seconds * 60) / 0.6f;
+            lbl_8053AF18->unk_0x32 |= 0x10;
             showCounts(self);
         }
     }

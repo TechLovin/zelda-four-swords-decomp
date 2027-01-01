@@ -3933,6 +3933,8 @@ BOOL EXIUnlock(s32 chan) {
     return TRUE;
 }
 
+#pragma auto_inline reset
+
 u32 fn_80073200(s32 chan) {
     EXIControl* exi = &Ecb_804B97D8[chan];
 

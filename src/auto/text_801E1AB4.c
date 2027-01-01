@@ -79,6 +79,14 @@ void fn_8021FDB8(UnkActor* self);
 s32 fn_8032D564(void* self, s32 index);
 }
 
+static inline BOOL isState1Or2(s32 state) {
+    return state == 1 || state == 2;
+}
+
+static inline BOOL isState15Or16(s32 state) {
+    return state == 15 || state == 16;
+}
+
 // The first of the three actors that still exists.
 static inline UnkActor* findTarget(UnkActor* self) {
     UnkActor* actor = 0;

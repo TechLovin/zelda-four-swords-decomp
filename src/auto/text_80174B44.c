@@ -144,3 +144,136 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
     self->right = right;
     self->bottom = bottom;
 }
+
+void fn_80174B44(UnkActor* self) {
+    s32 kind;
+
+    UnkBox_set(&self->unk_0x060, lbl_8053DB20, lbl_8053DB24, lbl_8053DB28, lbl_8053DB2C);
+    UnkBox_set(&self->unk_0x080, lbl_8053DAD0, lbl_8053DAD0, lbl_8053DACC, lbl_8053DACC);
+    self->mFrameIndex = 0;
+    self->unk_0x268 = 0;
+    self->unk_0x26C = 0;
+    self->unk_0x270 = 0;
+    self->unk_0x274 = 0;
+    self->unk_0x278 = 0;
+    self->unk_0x27C = 0;
+    self->mFrameTimer = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x258 = 0;
+    self->unk_0x25C = 0;
+    self->unk_0x260 = 0;
+    self->unk_0x2C0 = -1;
+    self->unk_0x2C4 = -1;
+    self->unk_0x2C8 = -1;
+    self->unk_0x2CC = -1;
+    self->unk_0x278 = 3;
+    self->unk_0x298 = ((self->mParams >> 8) & 0xF) * 20;
+    self->unk_0x294 = ((self->mParams >> 12) & 0xF) * 20;
+    self->unk_0x2A5 = 0;
+    self->mState = 0;
+    self->mPrevState = 0;
+    self->unk_0x23C = (self->mParams >> 16) & 0xFF;
+    if (self->unk_0x23C != 0) {
+        self->unk_0x196 = 1;
+        self->unk_0x190 = 0;
+    }
+    self->mAnimDone = 0;
+    self->mDirection = (s32)(lbl_8053DB30 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) & 3;
+    self->mHomePos.x = self->mPos.x;
+    self->mHomePos.y = self->mPos.y;
+    self->mHomePos.z = self->mPos.z;
+    self->mMaxHealth = 10000;
+    self->mChildId = -1;
+
+    kind = (u8)self->mParams;
+    if (kind != 7 && kind != 8 && kind != 6) {
+        s32 parentLayer;
+        s32 layer;
+        s32 type;
+        s32 id;
+
+        if (kind != 2 && kind != 3 && self->unk_0x23C == 0 && lbl_8053AAF8->unk_0x7F == 1) {
+            fn_80458FF0(lbl_8053AF80, 0x01000021, 0, 0);
+        }
+        self->mHealth = lbl_804A0AF8[self->mParams & 0xFF] * 2;
+        if (fn_802DE814() == 1) {
+            self->mHealth = lbl_804A0AF8[self->mParams & 0xFF];
+        }
+
+        parentLayer = self->mLayer;
+        type = 7;
+        layer = parentLayer;
+        if (parentLayer >= 8) {
+            type = 8;
+            layer = 0;
+        }
+        self->mChildId = fn_801F9484(fn_801F856C(), 'SLR4', layer, &self->mPos, type, -1, -1);
+        id = self->mChildId;
+        if (id >= 0) {
+            UnkActor* child = fn_801F666C(fn_801F856C(), id);
+
+            if (child != NULL) {
+                child->unk_0x114 = self->unk_0x114;
+                child->mChildId = self->unk_0x198;
+                child->unk_0x23C = self->unk_0x23C;
+            }
+        }
+    }
+
+    kind = (u8)self->mParams;
+    if (kind != 7 && kind != 8 && kind != 6 && self->mLayer >= 8) {
+        self->mHealth = 50;
+        if (self->unk_0x23C == 1) {
+            UnkBox_set(&self->unk_0x060, lbl_8053DB00, lbl_8053DB00, lbl_8053DB04, lbl_8053DB04);
+        } else {
+            self->mHealth = 25;
+            UnkBox_set(&self->unk_0x060, lbl_8053DB34, lbl_8053DB34, lbl_8053DB38, lbl_8053DB38);
+            UnkBox_set(&self->unk_0x080, lbl_8053DB34, lbl_8053DB34, lbl_8053DB38, lbl_8053DB38);
+        }
+    }
+    self->mMaxHealth = self->mHealth;
+
+    kind = (u8)self->mParams;
+    if (kind != 6 && self->mLayer >= 8 && self->unk_0x23C == 1) {
+        self->mHealth = 10000;
+    }
+    self->mFrame = 0;
+    self->unk_0x288 = 0;
+    self->unk_0x28C = self->mParams >> 24;
+    if (self->unk_0x28C == 0) {
+        self->unk_0x28C = -1;
+    }
+    self->mParams &= 0xFF;
+    self->unk_0x234 = lbl_80539F78[self->mParams >> 1];
+    self->unk_0x2A8.x = self->unk_0x2A8.y = self->unk_0x2A8.z = lbl_8053DAB8;
+    self->unk_0x290 = 0;
+    self->unk_0x244 = 10;
+    self->unk_0x236 = 0;
+    self->unk_0x0B0 = 0x0A042209;
+    self->unk_0x0B8 = 1;
+    if (self->mParams == 2 || self->mParams == 3) {
+        self->mDirection = 3;
+    }
+    self->unk_0x230 = 0;
+    fn_801746DC(self);
+    self->unk_0x0C0 = 3;
+    self->unk_0x0BC = 3;
+    if (self->mParams == 4 || self->mParams == 5 || self->mParams == 6) {
+        self->unk_0x230 = 2;
+    }
+
+    kind = (u8)self->mParams;
+    if (kind == 7 || kind == 8) {
+        self->unk_0x1A8 = 0;
+        self->unk_0x0B0 = 0x0A040004;
+        self->mHealth = 10000;
+        self->unk_0x0B8 = 0;
+        UnkBox_set(&self->unk_0x060, lbl_8053DB3C, lbl_8053DB3C, lbl_8053DB40, lbl_8053DB40);
+        UnkBox_set(&self->unk_0x080, lbl_8053DAC0, lbl_8053DAC0, lbl_8053DB44, lbl_8053DB44);
+        self->unk_0x230 = 10;
+    }
+}

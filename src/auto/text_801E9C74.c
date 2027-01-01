@@ -76,24 +76,36 @@ u8 fn_802DCD0C(void* scene);
 static inline u8 hasEntries(const UnkStruct_804CA358* self) {
     return self->mLists[0].count > 0 || self->mLists[1].count > 0;
 }
+
+static inline u8 hasActors(const UnkStruct_804CA358* self, bool drawEntries) {
+    return drawEntries || self->mLists[0].mActorIdCount > 0 || self->mLists[1].mActorIdCount > 0;
+}
+
+static inline u8 UnkList_801EA75C_hasEntries(const UnkList_801EA75C* self) {
+    return self->count > 0;
+}
+
+static inline u8 UnkList_801EA75C_hasActors(const UnkList_801EA75C* self, bool drawEntries) {
+    return drawEntries || self->mActorIdCount > 0;
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
     u8 drawBoth = fn_802DCD0C(fn_802D6A9C());
-    u8 hasActors;
-    u8 hasEntries;
+    bool drawActors;
+    u8 drawEntries;
 
     if (drawBoth) {
-        hasEntries = self->mLists[0].count > 0 || self->mLists[1].count > 0;
-        hasActors = hasEntries || self->mLists[0].mActorIdCount > 0 || self->mLists[1].mActorIdCount > 0;
+        drawEntries = (self->mLists[0].count > 0 || self->mLists[1].count > 0) ? true : false;
+        drawActors = (drawEntries || self->mLists[0].mActorIdCount > 0 || self->mLists[1].mActorIdCount > 0) ? true : false;
     } else {
         UnkList_801EA75C* list = &self->mLists[self->mCurrent];
-        hasEntries = list->count > 0;
-        hasActors = hasEntries || list->mActorIdCount > 0;
+        drawEntries = list->count > 0 ? true : false;
+        drawActors = (drawEntries || list->mActorIdCount > 0) ? true : false;
     }
 
-    if (hasEntries || hasActors) {
+    if (drawEntries || drawActors) {
         fn_8013B438(lbl_8053AB10);
         fn_8005AD7C();
         fn_8005A464(9, 1);
@@ -116,7 +128,7 @@ extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
         fn_8005F56C(TRUE);
         fn_8005EEB0(2, 0xFF, 0, 7, 0);
 
-        if (hasEntries) {
+        if (drawEntries) {
             if (drawBoth) {
                 s32 count = self->mLists[0].count;
                 for (s32 i = 0; i < count; i++) {
@@ -140,7 +152,7 @@ extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
             }
         }
 
-        if (hasActors) {
+        if (drawActors) {
             fn_8005F48C(1, 4, 5, 5);
             fn_8005F56C(FALSE);
             fn_8005EEB0(4, 0, 0, 7, 0);

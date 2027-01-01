@@ -53,18 +53,19 @@ extern const f32 lbl_8054318C;   /* 0.5f */
 extern const f32 lbl_80543190;   /* 10.0f */
 
 s32 fn_8023BC38(s32 player);
-void fn_80455770(UnkClass_80455770* self, s32 type, TVec3f pos, JUTColor color, f32 scale);
+void fn_80455770(UnkClass_80455770* self, s32 type, TVec3f pos, GXColor color, f32 scale);
+}
+
+static inline void addNumber(s32 type, TVec3f pos, const GXColor& color, f32 scale) {
+    fn_80455770(lbl_8053AF50, type, pos, color, scale);
 }
 
 struct UnkActor_80391D44 {
-    void drawDigitAt(s32 digit, TVec3f pos) {
-        JUTColor color(lbl_8054317C[mPlayer], lbl_80543180[mPlayer], lbl_80543184[mPlayer], 255);
-
-        fn_80455770(lbl_8053AF50, digit, pos, color, lbl_8054318C);
-    }
     void drawDigit(s32 digit, const TVec3f& pos) {
         if (mLayer < 8) {
-            drawDigitAt(digit, pos);
+            addNumber(digit, pos,
+                      JUTColor(lbl_8054317C[mPlayer], lbl_80543180[mPlayer], lbl_80543184[mPlayer], 255),
+                      lbl_8054318C);
         }
     }
 
@@ -79,19 +80,24 @@ struct UnkActor_80391D44 {
 };
 
 extern "C" void fn_80391D44(UnkActor_80391D44* self) {
+    TVec3f pos;
     s32 seconds = fn_8023BC38(self->mPlayer) / 60 + 1;
 
     if (seconds < 10) {
-        TVec3f pos(self->mPosX, self->mPosY, self->mPosZ);
-
+        pos.x = self->mPosX;
+        pos.y = self->mPosY;
+        pos.z = self->mPosZ;
         self->drawDigit(seconds, pos);
     } else {
-        TVec3f pos(self->mPosX, self->mPosY, self->mPosZ);
-
+        pos.x = self->mPosX;
+        pos.y = self->mPosY;
+        pos.z = self->mPosZ;
         pos.x -= lbl_80543190;
         self->drawDigit(1, pos);
 
-        pos = TVec3f(self->mPosX, self->mPosY, self->mPosZ);
+        pos.x = self->mPosX;
+        pos.y = self->mPosY;
+        pos.z = self->mPosZ;
         pos.x += lbl_80543190;
         self->drawDigit(0, pos);
     }

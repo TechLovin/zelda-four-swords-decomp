@@ -749,12 +749,12 @@ public:
     const ResTIMG* getTexInfo() const { return mTexInfo; }
 
     /* The original compares mMinLOD twice and never mMaxLOD */
-    bool operator==(const JUTTexture& other) const {
-        return mTexInfo == other.mTexInfo && mPalette == other.mPalette && mWrapS == other.mWrapS &&
-               mWrapT == other.mWrapT && mMinFilter == other.mMinFilter && mMagFilter == other.mMagFilter &&
-               mMinLOD == other.mMinLOD && mMinLOD == other.mMinLOD && mLODBias == other.mLODBias;
+    friend bool operator==(const JUTTexture& a, const JUTTexture& b) {
+        return a.mTexInfo == b.mTexInfo && a.mPalette == b.mPalette && a.mWrapS == b.mWrapS &&
+               a.mWrapT == b.mWrapT && a.mMinFilter == b.mMinFilter && a.mMagFilter == b.mMagFilter &&
+               a.mMinLOD == b.mMinLOD && a.mMinLOD == b.mMinLOD && a.mLODBias == b.mLODBias;
     }
-    bool operator!=(const JUTTexture& other) const { return !operator==(other); }
+    friend bool operator!=(const JUTTexture& a, const JUTTexture& b) { return !(a == b); }
 
     /* 0x00 */ u8 unk_0x00[0x20];
     /* 0x20 */ const ResTIMG* mTexInfo;
@@ -1877,6 +1877,49 @@ extern "C" void fn_80099254(J2DPicture* self, u8 index) {
 extern "C" void fn_80099288(J2DPicture* self, s32 texMapID, u8 index) {
     if (index < self->mTextureNum && index < 4 && self->mTexture[index] != 0) {
         fn_80092984(self->mTexture[index], texMapID);
+    }
+}
+
+extern "C" void fn_800996D0(J2DPicture* self, f32 x, f32 y, f32 width, f32 height, s16 s0, s16 t0, s16 s1, s16 t1,
+                            s16 s2, s16 t2, s16 s3, s16 t3, Mtx* mtx) {
+    if (self->mTextureNum != 0) {
+        for (u8 i = 0; i < self->mTextureNum; i++) {
+            self->load(i);
+        }
+
+        f32 x1 = x + width;
+        f32 y1 = y + height;
+        fn_8005B93C(self->mTextureNum);
+
+        JUTColor color[4];
+        fn_8009A0AC(self, color);
+        fn_8009990C(self);
+
+        Mtx drawMtx;
+        fn_800468F8(*mtx, self->mGlobalMtx, drawMtx);
+        fn_8005FDF4(drawMtx, 0);
+
+        fn_8005AD7C();
+        fn_8005A464(9, 1);             /* GX_VA_POS, GX_DIRECT */
+        fn_8005A464(11, 1);            /* GX_VA_CLR0, GX_DIRECT */
+        fn_8005A464(13, 1);            /* GX_VA_TEX0, GX_DIRECT */
+        fn_8005ADB4(0, 9, 1, 4, 0);    /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+        fn_8005ADB4(0, 13, 1, 3, 8);   /* GX_VA_TEX0, GX_TEX_ST, GX_S16 */
+        fn_8005C24C(0x80, 0, 4);       /* GX_QUADS */
+        GXPosition3f32(x, y, 0.0f);
+        GXColor1u32(color[0]);
+        GXTexCoord2s16(s0, t0);
+        GXPosition3f32(x1, y, 0.0f);
+        GXColor1u32(color[1]);
+        GXTexCoord2s16(s1, t1);
+        GXPosition3f32(x1, y1, 0.0f);
+        GXColor1u32(color[3]);
+        GXTexCoord2s16(s3, t3);
+        GXPosition3f32(x, y1, 0.0f);
+        GXColor1u32(color[2]);
+        GXTexCoord2s16(s2, t2);
+        fn_8005ADB4(0, 13, 1, 2, 15);  /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
+        fn_8005ADB4(0, 9, 1, 3, 0);    /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
     }
 }
 
@@ -3432,30 +3475,32 @@ extern "C" void fn_800A122C(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
 extern "C" void fn_800A13AC(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, bool mirrorX, bool mirrorY, bool load) {
     f32 x1 = x + texture->getWidth();
     f32 y1 = y + texture->getHeight();
-    f32 z = 0.0f;
 
     if (load) {
         fn_80092984(texture, 0);
         fn_800A1938(self, texture, self->mBlack, self->mWhite);
     }
 
-    u32 rgba = 0xFFFFFF00;
-    rgba |= self->mColorAlpha;
-    JUTColor color(rgba);
+    JUTColor color(self->mColorAlpha | 0xFFFFFF00);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
+    f32 z = 0.0f;
+    u16 s0 = mirrorX ? 0x8000 : 0;
+    u16 t0 = mirrorY ? 0x8000 : 0;
+    u16 s1 = mirrorX ? 0 : 0x8000;
+    u16 t1 = mirrorY ? 0 : 0x8000;
     GXPosition3f32(x, y, z);
     GXColor1u32(color);
-    GXTexCoord2u16(mirrorX ? 0x8000 : 0, mirrorY ? 0x8000 : 0);
+    GXTexCoord2u16(s0, t0);
     GXPosition3f32(x1, y, z);
     GXColor1u32(color);
-    GXTexCoord2u16(mirrorX ? 0 : 0x8000, mirrorY ? 0x8000 : 0);
+    GXTexCoord2u16(s1, t0);
     GXPosition3f32(x1, y1, z);
     GXColor1u32(color);
-    GXTexCoord2u16(mirrorX ? 0 : 0x8000, mirrorY ? 0 : 0x8000);
+    GXTexCoord2u16(s1, t1);
     GXPosition3f32(x, y1, z);
     GXColor1u32(color);
-    GXTexCoord2u16(mirrorX ? 0x8000 : 0, mirrorY ? 0 : 0x8000);
+    GXTexCoord2u16(s0, t1);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
 

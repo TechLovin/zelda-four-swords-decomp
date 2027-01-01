@@ -137,3 +137,86 @@ static inline u8 isActiveState(const UnkActor_801BC9DC* self) {
     }
     return result;
 }
+
+void fn_801BC554(UnkActor_801BC9DC* self, s32 state) {
+    switch (state) {
+        case 0:
+            self->unk_0x230 &= ~0x2000;
+            self->unk_0x2B8 = -1;
+            self->unk_0x2BC = 0;
+            setBox(self, lbl_8053EC08, lbl_8053EC08, lbl_8053EC68, lbl_8053EC68);
+            self->unk_0x98 = 2;
+            self->unk_0x250 = fn_801CD664(121) + 60;
+            Vec3f_set(&self->mPos, self->mHomePos.x, self->mHomePos.y, lbl_8053EC00);
+            self->mLayer = self->mHomeLayer;
+            break;
+        case 1:
+            self->unk_0x2BC = 0;
+            setBox(self, lbl_8053EC44, lbl_8053EC48, lbl_8053EC4C, lbl_8053EC3C);
+            fn_801D22DC(&self->mAnim, 0, 0, 0);
+            if (self->unk_0x248 != 5) {
+                Vec3f_set(&self->mPos, self->mHomePos.x, self->mHomePos.y, lbl_8053EC00);
+                self->mLayer = self->mHomeLayer;
+            }
+            break;
+        case 3:
+            self->unk_0x2BC = 0;
+            setBox(self, lbl_8053EC44, lbl_8053EC48, lbl_8053EC4C, lbl_8053EC3C);
+            fn_801D22DC(&self->mAnim, 2, 0, 0);
+            break;
+        case 4:
+        case 6:
+        case 7:
+        case 8:
+            self->unk_0x230 |= 0x2000;
+            self->unk_0x2BC = 0;
+            setBox(self, lbl_8053EC44, lbl_8053EC48, lbl_8053EC4C, lbl_8053EC3C);
+            fn_801D22DC(&self->mAnim, 1, 0, 0);
+            if (state == 4 && (self->unk_0x230 & 0x4000)) {
+                Vec3f* target = fn_8023E604(self->unk_0x2B8);
+                self->unk_0x2B0.x = target->x;
+                self->unk_0x2B0.y = target->y;
+            }
+            break;
+        case 5:
+            self->unk_0x2B8 = -1;
+            self->unk_0x2BC = 0;
+            setBox(self, lbl_8053EC44, lbl_8053EC48, lbl_8053EC4C, lbl_8053EC3C);
+            fn_801D22DC(&self->mAnim, 0, 0, 0);
+            break;
+        case 9:
+            self->unk_0x230 &= ~0x2000;
+            self->unk_0x2B8 = -1;
+            self->unk_0x2BC = 0;
+            setBox(self, lbl_8053EC08, lbl_8053EC08, lbl_8053EC68, lbl_8053EC68);
+            self->unk_0x98 = 2;
+            self->unk_0x250 = fn_801CD664(181) + 180;
+            self->unk_0x254 = lbl_8053EC0C;
+            self->unk_0x258 = lbl_8053EC0C;
+            self->mPos.x = self->mHomePos.x;
+            self->mPos.y = self->mHomePos.y;
+            self->mPos.z = self->mHomePos.z;
+            self->mLayer = self->mHomeLayer;
+            break;
+        case 10:
+            self->unk_0x230 &= ~0x2000;
+            self->unk_0x2B8 = -1;
+            self->unk_0x2BC = 0;
+            setBox(self, lbl_8053EC44, lbl_8053EC48, lbl_8053EC4C, lbl_8053EC3C);
+            self->unk_0x254 = lbl_8053EC6C;
+            self->unk_0x258 = lbl_8053EC6C;
+            UnkDirState_reset(&self->unk_0x2C8);
+            fn_801D22A0(&self->mAnim, 4, 2);
+            break;
+    }
+    self->unk_0x24C = 0;
+    self->unk_0x248 = state;
+    if (!isState6To8(self)) {
+        self->unk_0x2C0 = 0;
+    }
+    if (isActiveState(self)) {
+        self->unk_0xB0 = 0x40004;
+    } else {
+        self->unk_0xB0 = 0x41101;
+    }
+}

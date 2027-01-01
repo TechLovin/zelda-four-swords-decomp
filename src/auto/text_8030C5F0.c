@@ -59,9 +59,9 @@ void fn_8030C5F0(UnkView_8030C5F0* self, const Vec3f* pos, u8 useScissor, u8 nor
     Vec3f viewPos;
     f32 x;
     f32 y;
-    f32 vx;
-    f32 vy;
     f32 vz;
+    f32 vy;
+    f32 vx;
 
     fn_80046E84(self->mViewMtx, pos, &viewPos);
     vx = viewPos.x;

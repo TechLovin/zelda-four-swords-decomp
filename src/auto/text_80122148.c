@@ -110,21 +110,6 @@ static inline s32 findCarrier(UnkActor* self, s32 player) {
     return -1;
 }
 
-static inline s32 findOwnCarrier(UnkActor* self) {
-    s32 i;
-    s32 player = getPlayerIndex(self);
-
-    if (!fn_8023E98C(player)) {
-        return -1;
-    }
-    for (i = 0; i < 4; i++) {
-        if (fn_8023ED8C(i) && player == fn_8023ECF0(i) && fn_8022D75C(i)) {
-            return i;
-        }
-    }
-    return -1;
-}
-
 /* fn_80122730 with useAltAnim = FALSE, delayed = TRUE */
 static inline void setDirection(UnkActor* self, s32 direction) {
     if (direction < 0) {

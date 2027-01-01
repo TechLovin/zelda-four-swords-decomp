@@ -84,6 +84,18 @@ static inline void showPane(UnkPaneHolder_803D4770* holder) {
     holder->unk_0x04->unk_0xB0 = TRUE;
 }
 
+static inline u8 openPanes(UnkStruct_803D4770* self, s16 duration) {
+    u8 arrived;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        arrived = fn_8040271C(self->unk_0x2C[i], duration, lbl_805434D0, lbl_805434CC);
+        fn_80402628(self->unk_0x2C[i], duration, 0, self->unk_0x2C[i]->mAlpha);
+    }
+    fn_803D49A4(self);
+    return arrived;
+}
+
 static inline void finishMove(UnkStruct_803D4770* self) {
     self->unk_0x216F = 3;
     self->unk_0x80 = 30;

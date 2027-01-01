@@ -111,12 +111,12 @@ extern "C" void fn_80432750(UnkStruct_80432750* self, bool arg1, f32 x, f32 y, f
     fn_8013B490(lbl_8053AB10);
 
     if (self->unk_0xA4 == 0) {
-        f32 scaleX = width / self->unk_0x18[2]->mWidth;
-        f32 scaleY = height / self->unk_0x18[2]->mHeight;
+        f32 scaleX = width / self->unk_0x18[2]->getWidth();
+        f32 scaleY = height / self->unk_0x18[2]->getHeight();
         f32 posX = x + width * lbl_80543BB8 -
-                   (self->unk_0x18[2]->mCenterX + fn_80095FB4(self->unk_0x04->search('Ndata01'))->x1);
+                   (self->unk_0x18[2]->getCenterX() + fn_80095FB4(self->unk_0x04->search('Ndata01'))->x1);
         f32 posY = y + height * lbl_80543BB8 -
-                   (self->unk_0x18[2]->mCenterY + fn_80095FB4(self->unk_0x04->search('Ndata01'))->y1);
+                   (self->unk_0x18[2]->getCenterY() + fn_80095FB4(self->unk_0x04->search('Ndata01'))->y1);
 
         for (s32 i = 0; i < 4; i++) {
             fn_80402E08(self->unk_0x18[i], posX, posY);
@@ -149,12 +149,12 @@ extern "C" void fn_80432750(UnkStruct_80432750* self, bool arg1, f32 x, f32 y, f
 
         fn_8009D340(self->unk_0x04, lbl_80543BA8, lbl_80543BA8, lbl_8053AB10->mGrafContext);
     } else {
-        f32 scaleX = width / self->unk_0x28[1]->mWidth;
-        f32 scaleY = height / self->unk_0x28[1]->mHeight;
+        f32 scaleX = width / self->unk_0x28[1]->getWidth();
+        f32 scaleY = height / self->unk_0x28[1]->getHeight();
         f32 posX = x + width * lbl_80543BB8 -
-                   (self->unk_0x28[1]->mCenterX + fn_80095FB4(self->unk_0x08->search('Ndata01'))->x1);
+                   (self->unk_0x28[1]->getCenterX() + fn_80095FB4(self->unk_0x08->search('Ndata01'))->x1);
         f32 posY = y + height * lbl_80543BB8 -
-                   (self->unk_0x28[1]->mCenterY + fn_80095FB4(self->unk_0x08->search('Ndata01'))->y1);
+                   (self->unk_0x28[1]->getCenterY() + fn_80095FB4(self->unk_0x08->search('Ndata01'))->y1);
 
         for (s32 i = 0; i < 3; i++) {
             fn_80402E08(self->unk_0x28[i], posX, posY);

@@ -1164,8 +1164,26 @@ typedef struct GXVtxAttrFmtList {
     /* 0xC */ u8 frac;
 } GXVtxAttrFmtList; // size 0x10
 
+#define GX_VA_PNMTXIDX 0
+#define GX_VA_TEX0MTXIDX 1
+#define GX_VA_TEX1MTXIDX 2
+#define GX_VA_TEX2MTXIDX 3
+#define GX_VA_TEX3MTXIDX 4
+#define GX_VA_TEX4MTXIDX 5
+#define GX_VA_TEX5MTXIDX 6
+#define GX_VA_TEX6MTXIDX 7
+#define GX_VA_TEX7MTXIDX 8
 #define GX_VA_POS 9
 #define GX_VA_NRM 10
+#define GX_VA_CLR0 11
+#define GX_VA_CLR1 12
+#define GX_VA_TEX0 13
+#define GX_VA_TEX1 14
+#define GX_VA_TEX2 15
+#define GX_VA_TEX3 16
+#define GX_VA_TEX4 17
+#define GX_VA_TEX5 18
+#define GX_VA_TEX6 19
 #define GX_VA_TEX7 20
 #define GX_VA_NBT 25
 #define GX_VA_NULL 0xFF
@@ -7955,6 +7973,24 @@ s32 fn_80054F50(s32 chan, CARDCallback callback) {
     card->eraseCallback = callback;
     addr = ((u32)dir - (u32)card->workArea) / CARD_SYSTEM_BLOCK_SIZE * card->sectorSize;
     return fn_80053048(chan, addr, fn_80054E88);
+}
+
+void fn_80055014(void* ptr, s32 length, u16* checkSum, u16* checkSumInv) {
+    u16* p;
+    s32 i;
+
+    length /= 2;
+    *checkSum = *checkSumInv = 0;
+    for (i = 0, p = ptr; i < length; i++, p++) {
+        *checkSum += *p;
+        *checkSumInv += ~*p;
+    }
+    if (*checkSum == 0xffff) {
+        *checkSum = 0;
+    }
+    if (*checkSumInv == 0xffff) {
+        *checkSumInv = 0;
+    }
 }
 
 s32 fn_8005590C(CARDControl* card) {

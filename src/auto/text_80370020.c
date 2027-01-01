@@ -16,7 +16,9 @@ static inline void setVec3f(const f32* src, f32* dst) {
 
 struct TVec3f {
     TVec3f(const TVec3f& other) {
-        setVec3f(&other.x, &x);
+        x = other.x;
+        y = other.y;
+        z = other.z;
     }
 
     /* 0x0 */ f32 x;
@@ -95,7 +97,6 @@ static inline void tryStartTalking(UnkActor* self) {
 }
 
 void fn_80370020(UnkActor* self) {
-    s32 player;
     Rect rect;
 
     if (!self->mIsTalking) {
@@ -103,17 +104,7 @@ void fn_80370020(UnkActor* self) {
             rect.set(self->mRect);
             rect.move(self->unk_0x324.x, self->unk_0x324.y);
             fn_8022FEB8(&rect, self->mLayer, self->mId, 1, 0);
-
-            player = fn_8022FD8C(self->mId);
-            if (player >= 0 && fn_802300EC(player) &&
-                fn_80047204(&self->mPlayerPos[player], &self->unk_0x324) <= lbl_80542DDC) {
-                if (fn_8038BD08(player, 0x510, self->mLayer, self->unk_0x324, 0x22)) {
-                    self->mTalkingPlayer = player;
-                    self->mIsTalking = TRUE;
-                    self->unk_0x3A0 = 4;
-                    fn_8023077C();
-                }
-            }
+            tryStartTalking(self);
         }
     } else if (self->unk_0x3A0 == 4) {
         rect.set(self->mRect);

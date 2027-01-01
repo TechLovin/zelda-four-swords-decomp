@@ -1077,6 +1077,44 @@ static inline u32 JPABaseShape_getTilingT(const JPABaseShape* self) {
     return (self->mData->mFlags >> 26) & 1;
 }
 
+static inline u32 JPABaseShape_getType(const JPABaseShape* self) {
+    return self->mData->mFlags & 0xF;
+}
+
+static inline u32 JPABaseShape_getBasePlaneType(const JPABaseShape* self) {
+    return (self->mData->mFlags >> 10) & 1;
+}
+
+static inline BOOL JPABaseShape_isClipOn(const JPABaseShape* self) {
+    return self->mData->mFlags & 0x800000;
+}
+
+static inline u32 JPAExtraShape_getScaleCenterX(const JPAExtraShape* self) {
+    return (self->mData->mFlags >> 12) & 3;
+}
+
+static inline u32 JPAExtraShape_getScaleCenterY(const JPAExtraShape* self) {
+    return (self->mData->mFlags >> 14) & 3;
+}
+
+static inline BOOL JPAExTexShape_isUseIndirect(const JPAExTexShape* self) {
+    return self->mData->mFlags & 1;
+}
+
+static inline BOOL JPAExTexShape_isUseSecondTex(const JPAExTexShape* self) {
+    return self->mData->mFlags & 0x100;
+}
+
+static inline s8 JPAExTexShape_getExpScale(const JPAExTexShape* self) {
+    return self->mData->mIndTexMtxExp;
+}
+
+void fn_8005E4A4(s32 tevStage, s32 indStage, s32 format, s32 biasSel, s32 mtxSel, s32 wrapS, s32 wrapT, u8 addPrev,
+                 u8 utcLod, s32 alphaSel);                        // GXSetTevIndirect
+void fn_8005E510(s32 mtxID, const f32 offset[2][3], s8 scaleExp); // GXSetIndTexMtx
+void fn_8005E688(s32 indStage, s32 scaleS, s32 scaleT);           // GXSetIndTexCoordScale
+void fn_8005E7CC(s32 indStage, s32 texCoord, s32 texMap);         // GXSetIndTexOrder
+
 static inline f32 JPABaseShape_getInitTransX(const JPABaseShape* self) {
     return self->mTexCrdMtxAnm->mInitTransX;
 }
@@ -3047,6 +3085,20 @@ void fn_800ED614(JPAFieldVortex* self, JPAEmitterWorkData* work, JPAFieldBlock* 
     self->mInvSqRadius = 1.0f / self->mSqRadius;
 }
 
+void fn_800EDA24(JPAFieldConvection* self, JPAEmitterWorkData* work, JPAFieldBlock* block) {
+    TVec3f axisX;
+    TVec3f axisZ;
+
+    fn_800470F4(&block->mPos, &block->mDir, &axisZ); /* PSVECCrossProduct */
+    fn_800470F4(&block->mDir, &axisZ, &axisX);
+    fn_80046ED8(work->mGlobalRot, &axisX, &self->mAxisX);
+    fn_80046ED8(work->mGlobalRot, &block->mDir, &self->mAxisY);
+    fn_80046ED8(work->mGlobalRot, &axisZ, &self->mAxisZ);
+    TVec3f_normalize(&self->mAxisX);
+    TVec3f_normalize(&self->mAxisY);
+    TVec3f_normalize(&self->mAxisZ);
+}
+
 void fn_800EE044(JPAFieldBase* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
     if (ptcl->mAge == 0 || (block->mData->mCycle != 0 && ptcl->mAge % block->mData->mCycle == 0)) {
         JPABaseEmitter* emitter = work->mEmitter;
@@ -3463,6 +3515,45 @@ void* fn_800EF320(void* self, s16 flag) {
 void fn_800F059C(void) {
 
 }
+
+#pragma cplusplus on
+extern "C" BOOL fn_800F05A0(JPABaseParticle* self, JPAEmitterWorkData* work) {
+    if (++self->mAge >= self->mLifeTime) {
+        return TRUE;
+    }
+    self->mTime = (f32)self->mAge / (f32)self->mLifeTime;
+    if (self->mAge != 0) {
+        if (self->mStatus & 0x20) {
+            self->mOffsetPosition.x = work->mGlobalPos.x;
+            self->mOffsetPosition.y = work->mGlobalPos.y;
+            self->mOffsetPosition.z = work->mGlobalPos.z;
+        }
+        self->mVelType1.y -= work->mResource->mChildShape->mData->mGravity;
+        self->mVelType2.x = self->mVelType2.y = self->mVelType2.z = 0.0f;
+        if (!(self->mStatus & 0x40)) {
+            fn_800F2F60(work->mResource, work, self);
+        }
+        TVec3f_add(&self->mVelType2, &self->mVelType0);
+        TVec3f_scaleSelf(&self->mVelType1, work->mEmitter->mAirResist);
+        f32 scale = self->mMoment * self->mDrag;
+        TVec3f_set(&self->mVelocity, scale * (self->mVelType1.x + self->mVelType2.x),
+                   scale * (self->mVelType1.y + self->mVelType2.y), scale * (self->mVelType1.z + self->mVelType2.z));
+    }
+    if (work->mEmitter->mParticleCallBack != 0) {
+        work->mEmitter->mParticleCallBack->execute(work->mEmitter, self);
+    }
+    if (self->mStatus & 2) {
+        return TRUE;
+    }
+    fn_800F2EEC(work->mResource, work, self);
+    self->mRotateAngle += self->mRotateSpeed;
+    TVec3f_add(&self->mLocalPosition, &self->mVelocity);
+    TVec3f_set(&self->mPosition, self->mLocalPosition.x * work->mGlobalScl.x + self->mOffsetPosition.x,
+               self->mLocalPosition.y * work->mGlobalScl.y + self->mOffsetPosition.y,
+               self->mLocalPosition.z * work->mGlobalScl.z + self->mOffsetPosition.z);
+    return FALSE;
+}
+#pragma cplusplus reset
 
 BOOL fn_800F07FC(JPABaseParticle* self, JPAEmitterWorkData* work) {
     JPAChildShape* shape = work->mResource->mChildShape;

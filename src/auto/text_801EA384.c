@@ -40,6 +40,14 @@ extern const char* lbl_804A5610[3]; /* texture names */
 
 f32 fn_801CB270(const char* name, GXTexObj* texObj, GXTlutObj* tlutObj);
 
+static inline void UnkStruct_804CA358_loadTextures(UnkStruct_804CA358* self) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        self->mAspects[i] = fn_801CB270(lbl_804A5610[i], &self->mTexObjs[i], &self->mTlutObjs[i]);
+    }
+}
+
 static inline void UnkList_801EA75C_reset(UnkList_801EA75C* self) {
     s32 i;
 
@@ -53,4 +61,20 @@ static inline void UnkList_801EA75C_reset(UnkList_801EA75C* self) {
         self->unk_0x64[i] = -1;
     }
     self->unk_0x74 = 0;
+}
+
+void fn_801EA384(UnkStruct_804CA358* self, u8 init) {
+    s32 i;
+
+    if (init) {
+        for (i = 0; i < 3; i++) {
+            self->mAspects[i] = fn_801CB270(lbl_804A5610[i], &self->mTexObjs[i], &self->mTlutObjs[i]);
+        }
+        self->mCurrent = 0;
+        UnkList_801EA75C_reset(&self->mLists[0]);
+        UnkList_801EA75C_reset(&self->mLists[1]);
+    } else {
+        self->mCurrent ^= 1;
+        UnkList_801EA75C_reset(&self->mLists[self->mCurrent]);
+    }
 }

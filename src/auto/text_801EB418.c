@@ -49,10 +49,12 @@ extern const f32 lbl_8053F690;
 extern const f32 lbl_8053F694;
 extern const f32 lbl_8053F698; /* 14.0f */
 
+extern "C" {
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); // JPAEmitterManager::forceDeleteEmitter
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 u8 fn_8013CB44(JPABaseEmitter* emitter, const Vec3f* pos, s32 layer, s32 priority, u8 checkHeight);
 s32 fn_801CD950(f32* value, f32 target, f32 step);
+}
 
 static inline f32 sinShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;

@@ -39,13 +39,6 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
-static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
-    self->left = left;
-    self->top = top;
-    self->right = right;
-    self->bottom = bottom;
-}
-
 static inline u8 testPoint(f32 x, f32 y) {
     Vec3f pos;
 

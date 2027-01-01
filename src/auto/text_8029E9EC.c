@@ -39,7 +39,7 @@ static inline void Vec2_set(UnkVec2_80226AE0* self, f32 x, f32 y) {
 }
 
 /* the same code as fn_8029E928 */
-static inline void setTile(UnkClass_8029E888* self, const UnkVec2_80226AE0* pos, s32 layer, s32 tile) {
+static inline void setTile(UnkClass_8029E888* self, const UnkVec2_80226AE0* pos, s32 layer, u16 tile) {
     UnkVec2_80226AE0 tilePos;
     s32 index;
     s32 slot;

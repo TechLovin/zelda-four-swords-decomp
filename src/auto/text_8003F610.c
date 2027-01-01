@@ -2362,6 +2362,28 @@ extern void (*lbl_80539C8C)(s32 chan, PADStatus* status, u32 data[2]); // MakeSt
 
 extern u32 lbl_80539C80; // XPatchBits
 
+static inline s8 ClampS8(s8 var, s8 org) {
+    if (0 < org) {
+        s8 min = (s8)(-128 + org);
+        if (var < min) {
+            var = min;
+        }
+    } else if (org < 0) {
+        s8 max = (s8)(127 + org);
+        if (max < var) {
+            var = max;
+        }
+    }
+    return var -= org;
+}
+
+static inline u8 ClampU8(u8 var, u8 org) {
+    if (var < org) {
+        var = org;
+    }
+    return var -= org;
+}
+
 #define SI_GC_CONTROLLER 0x09000000
 #define SI_GC_WIRELESS 0x80000000
 #define SI_WIRELESS_RECEIVED 0x40000000
@@ -3048,6 +3070,125 @@ void InquiryCallback(s32 result, DVDCommandBlock* block) {
     default:
         __OSDeviceCode = 1;
         break;
+    }
+}
+
+void OSInit(void) {
+    u32 consoleType;
+    void* bi2StartAddr;
+
+    if (AreWeInitialized_8053A3F0 == FALSE) {
+        AreWeInitialized_8053A3F0 = TRUE;
+
+        __OSStartTime = __OSGetSystemTime();
+        OSDisableInterrupts();
+
+        PPCMtmmcr0(0);
+        PPCMtmmcr1(0);
+        PPCMtpmc1(0);
+        PPCMtpmc2(0);
+        PPCMtpmc3(0);
+        PPCMtpmc4(0);
+        PPCDisableSpeculation();
+        PPCSetFpNonIEEEMode();
+
+        BI2DebugFlag_8053A3D4 = NULL;
+        BootInfo_8053A3D0 = (OSBootInfo*)OSPhysicalToCached(0);
+        __DVDLongFileNameFlag = 0;
+
+        bi2StartAddr = *(void**)OSPhysicalToCached(0xF4);
+        if (bi2StartAddr != NULL) {
+            BI2DebugFlag_8053A3D4 = (u32*)((u8*)bi2StartAddr + OS_BI2_DEBUGFLAG_OFFSET);
+            __PADSpec = *(u32*)((u8*)bi2StartAddr + OS_BI2_PADSPEC_OFFSET);
+            *(u8*)OSPhysicalToCached(0x30E8) = *BI2DebugFlag_8053A3D4;
+            *(u8*)OSPhysicalToCached(0x30E9) = __PADSpec;
+        } else if (((OSBootInfo*)OSPhysicalToCached(0))->arenaHi != NULL) {
+            BI2DebugFlagHolder_8053A3D8 = *(u8*)OSPhysicalToCached(0x30E8);
+            BI2DebugFlag_8053A3D4 = &BI2DebugFlagHolder_8053A3D8;
+            __PADSpec = *(u8*)OSPhysicalToCached(0x30E9);
+        }
+
+        __DVDLongFileNameFlag = 1;
+
+        OSSetArenaLo((s32)(BootInfo_8053A3D0->arenaLo == NULL ? __ArenaLo : BootInfo_8053A3D0->arenaLo));
+        if (BootInfo_8053A3D0->arenaLo == NULL && BI2DebugFlag_8053A3D4 != NULL && *BI2DebugFlag_8053A3D4 < 2) {
+            OSSetArenaLo(ROUND_UP_32(_stack_addr));
+        }
+        OSSetArenaHi((s32)(BootInfo_8053A3D0->arenaHi == NULL ? __ArenaHi : BootInfo_8053A3D0->arenaHi));
+
+        OSExceptionInit();
+        __OSInitSystemCall();
+        OSInitAlarm();
+        __OSModuleInit();
+        __OSInterruptInit();
+        __OSSetInterruptHandler(22, __OSResetSWInterruptHandler);
+        __OSContextInit();
+        __OSCacheInit();
+        EXIInit();
+        SIInit();
+        __OSInitSram();
+        __OSThreadInit();
+        __OSInitAudioSystem();
+
+        PPCMthid2(PPCMfhid2() & ~0x40000000);
+        if (!__OSInIPL) {
+            __OSInitMemoryProtection();
+        }
+
+        OSReport("\nDolphin OS\n");
+        OSReport("Kernel built : %s %s\n", "Jul 23 2003", "11:27:16");
+        OSReport("Console Type : ");
+
+        consoleType = fn_8003F938();
+        switch (consoleType & 0xF0000000) {
+        case 0x00000000:
+            OSReport("Retail %d\n", consoleType);
+            break;
+        case 0x10000000:
+        case 0x20000000:
+            switch (consoleType & 0x0FFFFFFF) {
+            case 0x10000000:
+                OSReport("Mac Emulator\n");
+                break;
+            case 0x10000001:
+                OSReport("PC Emulator\n");
+                break;
+            case 0x10000002:
+                OSReport("EPPC Arthur\n");
+                break;
+            case 0x10000003:
+                OSReport("EPPC Minnow\n");
+                break;
+            default:
+                OSReport("Development HW%d (%08x)\n", (consoleType & 0x0FFFFFFF) - 3, consoleType);
+                break;
+            }
+            break;
+        default:
+            OSReport("%08x\n", consoleType);
+            break;
+        }
+
+        OSReport("Memory %d MB\n", BootInfo_8053A3D0->memorySize >> 20);
+        OSReport("Arena : 0x%x - 0x%x\n", OSGetArenaLo(), OSGetArenaHi());
+        OSRegisterVersion(__OSVersion);
+
+        if (BI2DebugFlag_8053A3D4 != NULL && *BI2DebugFlag_8053A3D4 >= 2) {
+            EnableMetroTRKInterrupts();
+        }
+
+        ClearArena();
+        OSEnableInterrupts();
+
+        if (!__OSInIPL) {
+            DVDInit();
+            if (__OSIsGcam) {
+                __OSDeviceCode = 0x9000;
+            } else {
+                DCInvalidateRange(&DriveInfo_804B4D00, sizeof(DVDDriveInfo));
+                DVDInquiryAsync(&OS_DRIVE_BSS->DriveBlock, &DriveInfo_804B4D00, InquiryCallback);
+            }
+        }
     }
 }
 
@@ -11471,6 +11612,125 @@ s32 fn_80056080(s32 chan, s32* memSize, s32* sectorSize) {
     OSRestoreInterrupts(enabled);
     return result;
 }
+
+extern u32 lbl_80496C80[8];
+extern s32 fn_800538DC(s32 chan, u8* flashID);
+#pragma dont_inline on
+s32 fn_800561FC(s32 chan) {
+    CARDControl* card;
+    u32 id;
+    u8 status;
+    s32 result;
+    OSSramEx* sram;
+    int i;
+    u8 checkSum;
+    int step;
+
+    card = &lbl_804B5BA0[chan];
+
+    if (card->mountStep == 0) {
+        if (EXIGetID(chan, 0, &id) == 0) {
+            result = CARD_RESULT_NOCARD;
+        } else if (fn_80055F7C(id)) {
+            result = CARD_RESULT_READY;
+        } else {
+            result = CARD_RESULT_WRONGDEVICE;
+        }
+        if (result < 0) {
+            goto error;
+        }
+
+        card->unk_0x108 = id;
+        card->size = (u16)(id & 0xFC);
+        card->sectorSize = lbl_80496C60[(id & 0x3800) >> 11];
+        card->cBlock = (u16)((card->size * 1024 * 1024 / 8) / card->sectorSize);
+        card->latency = lbl_80496C80[(id & 0x700) >> 8];
+
+        result = fn_800527B8(chan);
+        if (result < 0) {
+            goto error;
+        }
+        result = fn_800526C8(chan, &status);
+        if (result < 0) {
+            goto error;
+        }
+        if (!fn_80072574(chan)) {
+            result = CARD_RESULT_NOCARD;
+            goto error;
+        }
+
+        if (!(status & 0x40)) {
+            result = fn_800538DC(chan, card->unk_0x18);
+            if (result < 0) {
+                goto error;
+            }
+
+            checkSum = 0;
+            sram = __OSLockSramEx();
+            for (i = 0; i < 12; i++) {
+                sram->flashID[chan][i] = card->unk_0x18[i];
+                checkSum += card->unk_0x18[i];
+            }
+            sram->flashIDCheckSum[chan] = (u8)~checkSum;
+            __OSUnlockSramEx(TRUE);
+            return result;
+        } else {
+            card->mountStep = 1;
+
+            checkSum = 0;
+            sram = __OSLockSramEx();
+            for (i = 0; i < 12; i++) {
+                checkSum += sram->flashID[chan][i];
+            }
+            __OSUnlockSramEx(FALSE);
+            if (sram->flashIDCheckSum[chan] != (u8)~checkSum) {
+                result = CARD_RESULT_IOERROR;
+                goto error;
+            }
+        }
+    }
+
+    if (card->mountStep == 1) {
+        if (card->unk_0x108 == 0x80000004) {
+            u16 vendorID;
+
+            sram = __OSLockSramEx();
+            vendorID = *(u16*)sram->flashID[chan];
+            __OSUnlockSramEx(FALSE);
+
+            if (lbl_80539CC8 == 0xFFFF || vendorID != lbl_80539CC8) {
+                result = CARD_RESULT_WRONGDEVICE;
+                goto error;
+            }
+        }
+
+        card->mountStep = 2;
+
+        result = fn_80052608(chan, TRUE);
+        if (result < 0) {
+            goto error;
+        }
+
+        fn_80072384(chan, fn_800523C4);
+        EXIUnlock(chan);
+        DCInvalidateRange(card->workArea, CARD_NUM_SYSTEM_BLOCK * CARD_SYSTEM_BLOCK_SIZE);
+    }
+
+    step = card->mountStep - 2;
+    result = fn_800548A4(chan, (u32)card->sectorSize * step, CARD_SYSTEM_BLOCK_SIZE,
+                         (u8*)card->workArea + (CARD_SYSTEM_BLOCK_SIZE * step), fn_8005660C);
+    if (result < 0) {
+        fn_800532CC(card, result);
+    }
+    return result;
+
+error:
+    EXIUnlock(chan);
+    fn_8005692C(chan, result);
+    return result;
+}
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 #pragma dont_inline on

@@ -12,19 +12,6 @@ typedef struct UnkClass_8011921C {
     /* 0x8 */ s32 unk_0x8; // frame counter
 } UnkClass_8011921C;
 
-struct UnkActor_80114860;
-
-typedef struct UnkActorVtable_80114860 {
-    /* 0x00 */ u8 unk_0x00[0x60];
-    /* 0x60 */ void (*setState)(struct UnkActor_80114860* self, s32 state);
-} UnkActorVtable_80114860;
-
-typedef struct UnkActor_80114860 {
-    /* 0x000 */ const UnkActorVtable_80114860* vtable;
-    /* 0x004 */ u8 unk_0x004[0x238 - 0x4];
-    /* 0x238 */ s32 mType;
-} UnkActor_80114860;
-
 #pragma cplusplus on
 class UnkClass_80114860 {
 public:

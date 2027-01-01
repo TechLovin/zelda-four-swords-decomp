@@ -71,6 +71,10 @@ static inline u8 canTouchPlayer(UnkActor* self, s32 state) {
     return result;
 }
 
+static inline f32 lengthSquared(f32 x, f32 y) {
+    return x * x + y * y;
+}
+
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 

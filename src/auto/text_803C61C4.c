@@ -201,7 +201,7 @@ extern "C" void fn_803C61C4(UnkStruct_803CE370* self) {
     if (inDelay < outDelay + outInterval + outDuration + 1) {
         inDelay = outDelay + outInterval + outDuration + 1;
     }
-    end = getMoveEnd(inDelay, inDuration, inInterval);
+    end = inDelay + inDuration + inInterval;
 
     self->unk_0x0D8++;
     if (self->mPrevState != 5) {

@@ -63,10 +63,76 @@ s32 fn_8043D67C(UnkClass_8053AED0* self, u32 messageIndex, s32 player, s32 arg3)
 void fn_8043EDE8(UnkClass_8053AED0* self, s32 arg1);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 
+static inline f32 getViewX(const UnkCamera* camera) {
+    f32 x = -camera->mViewMtx[0][3];
+    return x;
+}
+
+static inline f32 getViewY(const UnkCamera* camera) {
+    f32 y = -camera->mViewMtx[1][3];
+    return y;
+}
+
 static inline void getViewPos(Vec3f* pos) {
     UnkCamera* camera = lbl_8053AB10->unk_0x24;
 
-    pos->x = -camera->mViewMtx[0][3];
-    pos->y = -camera->mViewMtx[1][3];
+    pos->x = getViewX(camera);
+    pos->y = getViewY(camera);
     pos->z = lbl_8054111C;
+}
+
+void fn_802D3A18(UnkScene* self) {
+    u8 paused = lbl_8053AAF8->unk_0x94;
+
+    if (lbl_8053AAF8->unk_0x96 != 0) {
+        paused = TRUE;
+    }
+    if (lbl_8053AAF8->unk_0x7E == 0 && fn_8037F1E4(0)) {
+        paused = TRUE;
+    }
+
+    if (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x131F0 == 1 && self->mTimeLimit != 0 && !paused) {
+        self->mTimeLimit--;
+        if (self->mTimeLimit == 1800) {
+            if (lbl_8053AAF8->unk_0x7F != 0) {
+                fn_8043D67C(lbl_8053AED0, 0x146, 0, 0);
+            } else {
+                fn_8043D67C(lbl_8053AED0, 0x195, 0, 0);
+            }
+            fn_80458880(lbl_8053AF80, 0x30, -1);
+        } else if (self->mTimeLimit == 660) {
+            if (lbl_8053AAF8->unk_0x7F != 0) {
+                fn_8043D67C(lbl_8053AED0, 0x147, 0, 0);
+            } else {
+                fn_8043D67C(lbl_8053AED0, 0x196, 0, 0);
+            }
+            fn_80458880(lbl_8053AF80, 0x30, -1);
+        } else if (self->mTimeLimit == 300) {
+            fn_8043EDE8(lbl_8053AED0, self->mTimeLimit / 60);
+            fn_80458880(lbl_8053AF80, 0x31, -1);
+        } else if (self->mTimeLimit == 240) {
+            fn_8043EDE8(lbl_8053AED0, self->mTimeLimit / 60);
+            fn_80458880(lbl_8053AF80, 0x32, -1);
+        } else if (self->mTimeLimit == 180) {
+            fn_8043EDE8(lbl_8053AED0, self->mTimeLimit / 60);
+            fn_80458880(lbl_8053AF80, 0x33, -1);
+        } else if (self->mTimeLimit == 120) {
+            fn_8043EDE8(lbl_8053AED0, self->mTimeLimit / 60);
+            fn_80458880(lbl_8053AF80, 0x34, -1);
+        } else if (self->mTimeLimit == 60) {
+            fn_8043EDE8(lbl_8053AED0, self->mTimeLimit / 60);
+            fn_80458880(lbl_8053AF80, 0x35, -1);
+        } else if (self->mTimeLimit == 0) {
+            Vec3f pos;
+
+            getViewPos(&pos);
+            pos.z = lbl_8054111C;
+            if (lbl_8053AAF8->unk_0x7F != 0) {
+                fn_801F9484(fn_801F856C(), 'TUTM', 0, &pos, 0, -1, -1);
+                self->mTimeLimit = 36000;
+            } else {
+                fn_801F9484(fn_801F856C(), 'TUGF', 0, &pos, 0, -1, -1);
+            }
+        }
+    }
 }

@@ -21,6 +21,13 @@ struct Vec2f {
         x = other.x;
         y = other.y;
     }
+    // a - b
+    Vec2f(const Vec2f& a, const Vec3f& b) {
+        x = a.x;
+        y = a.y;
+        x -= b.x;
+        y -= b.y;
+    }
 
     Vec2f& operator+=(const Vec2f& other) {
         x += other.x;
@@ -108,5 +115,35 @@ static inline const Vec3f& getPlayerPos(s32 index) {
         return lbl_804CF460;
     }
     return lbl_8053AC90->unk_0x4[index]->mPos;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" u8 fn_80238548(s32 index, s32 amount, const Vec2f& hitPos, s32 kind) {
+    if (lbl_8053AC90 == NULL) {
+        return 0;
+    }
+    if (!isPlayerActive(index)) {
+        return 0;
+    }
+
+    BOOL result = FALSE;
+    for (s32 i = 0; i < 4; i++) {
+        if (fn_8022E438(i, index)) {
+            if (fn_802710C8(lbl_8053AC90->unk_0x4[i], index, amount,
+                            getPlayerPos(i) + (Vec2f(hitPos) -= getPlayerPos(index)), kind)) {
+                fn_80248FF0(lbl_8053AC90->unk_0x4[i]);
+                if (i == index) {
+                    result = TRUE;
+                }
+            }
+        }
+    }
+    for (s32 j = 0; j < 4; j++) {
+        if (hasLeader(j)) {
+            fn_80270D34(lbl_8053AC90->unk_0x4[j], amount);
+        }
+    }
+    return result;
 }
 #pragma cplusplus reset

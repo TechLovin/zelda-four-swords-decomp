@@ -62,3 +62,11 @@ u8 fn_8037F1E4(s32 arg0);
 s32 fn_8043D67C(UnkClass_8053AED0* self, u32 messageIndex, s32 player, s32 arg3);
 void fn_8043EDE8(UnkClass_8053AED0* self, s32 arg1);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
+
+static inline void getViewPos(Vec3f* pos) {
+    UnkCamera* camera = lbl_8053AB10->unk_0x24;
+
+    pos->x = -camera->mViewMtx[0][3];
+    pos->y = -camera->mViewMtx[1][3];
+    pos->z = lbl_8054111C;
+}

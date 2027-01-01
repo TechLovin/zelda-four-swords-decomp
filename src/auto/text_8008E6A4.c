@@ -1817,4 +1817,7 @@ void fn_800932D4(const f32 (*src)[4], f32 (*dst)[4], f32 xScale, f32 yScale, f32
 void fn_80093338(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
-
+/* JMath::TAtanTable::get_: y / x is in 0..1 */
+static inline f32 TAtanTable_get(const f32* table, f32 y, f32 x) {
+    return 0.0f == x ? 0.0f : table[(int)(0.5f + 1024.0f * y / x)];
+}

@@ -55,3 +55,156 @@ typedef struct UnkPlayer {
 
 UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitterManager::forceDeleteEmitter */
+
+void fn_80241E64(UnkPlayer* player) {
+    if (player->unk_0x1274 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1274);
+        player->unk_0x1274 = NULL;
+    }
+    if (player->unk_0x128C != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x128C);
+        player->unk_0x128C = NULL;
+    }
+    if (player->unk_0x12B0 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x12B0);
+        player->unk_0x12B0 = NULL;
+    }
+    if (player->unk_0x12B4 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x12B4);
+        player->unk_0x12B4 = NULL;
+    }
+    if (player->unk_0x12B8 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x12B8);
+        player->unk_0x12B8 = NULL;
+    }
+    if (player->unk_0x12BC != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x12BC);
+        player->unk_0x12BC = NULL;
+    }
+    if (player->unk_0x12C4 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x12C4);
+        player->unk_0x12C4 = NULL;
+    }
+    if (player->unk_0x12C8 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x12C8);
+        player->unk_0x12C8 = NULL;
+    }
+    if (player->unk_0x12CC != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x12CC);
+        player->unk_0x12CC = NULL;
+    }
+    if (player->unk_0x12E4 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x12E4);
+        player->unk_0x12E4 = NULL;
+    }
+    if (player->unk_0x1308 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1308);
+        player->unk_0x1308 = NULL;
+    }
+    if (player->unk_0x132C != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x132C);
+        player->unk_0x132C = NULL;
+    }
+    if (player->unk_0x1350 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1350);
+        player->unk_0x1350 = NULL;
+    }
+    if (player->unk_0x1354 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1354);
+        player->unk_0x1354 = NULL;
+    }
+    if (player->unk_0x1358 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1358);
+        player->unk_0x1358 = NULL;
+    }
+    if (player->unk_0x136C != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x136C);
+        player->unk_0x136C = NULL;
+    }
+    if (player->unk_0x1370 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1370);
+        player->unk_0x1370 = NULL;
+    }
+    if (player->unk_0x135C != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x135C);
+        player->unk_0x135C = NULL;
+    }
+    if (player->unk_0x1368 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1368);
+        player->unk_0x1368 = NULL;
+    }
+    if (player->unk_0x1360 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1360);
+        player->unk_0x1360 = NULL;
+    }
+    if (player->unk_0x1364 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1364);
+        player->unk_0x1364 = NULL;
+    }
+    if (player->unk_0x1374 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1374);
+        player->unk_0x1374 = NULL;
+    }
+    if (player->unk_0x1378 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1378);
+        player->unk_0x1378 = NULL;
+    }
+    if (player->unk_0x137C != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x137C);
+        player->unk_0x137C = NULL;
+    }
+    if (player->unk_0x1380 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1380);
+        player->unk_0x1380 = NULL;
+    }
+    if (player->unk_0x1384 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1384);
+        player->unk_0x1384 = NULL;
+    }
+    if (player->unk_0x1388 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1388);
+        player->unk_0x1388 = NULL;
+    }
+    if (player->unk_0x138C != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x138C);
+        player->unk_0x138C = NULL;
+    }
+    if (player->unk_0x1390 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1390);
+        player->unk_0x1390 = NULL;
+    }
+    if (player->unk_0x1394 != NULL) {
+        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+        fn_800EC240(manager, player->unk_0x1394);
+        player->unk_0x1394 = NULL;
+    }
+}

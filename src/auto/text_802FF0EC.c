@@ -59,30 +59,15 @@ static inline u32 getFadeTimer(s32 player) {
     return lbl_8053ACF0[player];
 }
 
-static inline void* getUnk11C(UnkStruct_802FF0EC* self, s32 player) {
-    return self->unk_0x011C[player];
-}
-
-static inline BOOL isAllPlayers(UnkStruct_802FF0EC* self) {
-    return self->unk_0x0230 == -1;
-}
-
-static inline void drawUnkFC(UnkStruct_802FF0EC* self, bool isAll, const UnkRect* rect) {
-    fn_80432750(self->unk_0x00FC, isAll, rect->x, rect->y, rect->width, rect->height);
-}
-
-static inline void drawPlayerScreen(UnkStruct_802FF0EC* self, s32 i, u8 arg2, s32 size, u8 alpha) {
-    fn_802FB69C(self, i, self->unk_0x011C[i], &self->unk_0x0150[i], &self->unk_0x0190[i], arg2, size, alpha);
-}
-
 /* draws every player's screen; returns whether fn_80432750 was called */
 static inline bool drawPlayerScreens(UnkStruct_802FF0EC* self) {
+    s32 player;
     bool drawn = false;
 
     for (s32 i = 0; i < 4; i++) {
         if (self->unk_0x0148[i] != 0 && lbl_8053AAF8->unk_0x4C != 0xC) {
-            if (self->unk_0x0214 != 0 && (i == self->unk_0x0230 || self->unk_0x0230 == -1)) {
-                fn_80432750(self->unk_0x00FC, isAllPlayers(self), self->unk_0x021C.x, self->unk_0x021C.y,
+            if (self->unk_0x0214 != 0 && (i == (player = self->unk_0x0230) || player == -1)) {
+                fn_80432750(self->unk_0x00FC, player == -1, self->unk_0x021C.x, self->unk_0x021C.y,
                             self->unk_0x021C.width, self->unk_0x021C.height);
                 drawn = true;
             }

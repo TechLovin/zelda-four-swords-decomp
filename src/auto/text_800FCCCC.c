@@ -74,6 +74,18 @@ s32 fn_801F68E0(void* self);
 void* fn_801F856C(void);     /* actor manager */
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 
+static inline f32 JMASSin(u16 angle) {
+    return lbl_8052EBC0[angle >> 5].sin;
+}
+
+/* adds step to value, up to max */
+static inline void addCalc(f32* value, f32 max, f32 step) {
+    *value += step;
+    if (*value >= max) {
+        *value = max;
+    }
+}
+
 static inline void startFade(UnkStruct_8053AB10_30* fade, f32 speed) {
     if (fade->unk_0x284 == 0) {
         fade->unk_0x284 = 1;
@@ -135,7 +147,7 @@ void fn_800FCCCC(UnkActor_800FCCCC* self) {
             self->unk_0x25C = lbl_8053BFFC;
         }
         self->unk_0x260 += 0x200;
-        self->mPos.z = lbl_8053BFF4 * lbl_8052EBC0[self->unk_0x260 >> 5].sin + self->unk_0x25C;
+        self->mPos.z = self->unk_0x25C + lbl_8053BFF4 * lbl_8052EBC0[self->unk_0x260 >> 5].sin;
         if (self->unk_0x234 > 150) {
             self->unk_0x230 = 1;
             self->unk_0x254 = 0;

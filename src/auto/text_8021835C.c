@@ -74,23 +74,26 @@ static inline void Vec3f_addX(Vec3f* self, const f32* x) {
     self->x += *x;
 }
 
-static inline f32 UnkBox_getWidth(const UnkBox* self) {
-    return self->right - self->left;
+#pragma cplusplus on
+static inline bool isWiderThan(const UnkActor* self, f32 width) {
+    return self->mRight - self->mLeft > width;
 }
+#pragma cplusplus reset
 
-void fn_8021835C(UnkActor* self) {
+#pragma cplusplus on
+extern "C" void fn_8021835C(UnkActor* self) {
     if (self->unk_0x248 == 1) {
-        Vec3f pos;
-        Vec3f left;
-        Vec3f right;
         u8 isInside = FALSE;
+        Vec3f pos;
 
         fn_801CE010(self, &pos);
-        Vec3f_copy(&left, &pos);
-        Vec3f_copy(&right, &pos);
-        if (self->mRight - self->mLeft > 0.0f) {
-            Vec3f_addX(&left, &self->mLeft);
-            Vec3f_addX(&right, &self->mRight);
+
+        Vec3f left(pos);
+        Vec3f right(pos);
+
+        if (self->mRight - self->mLeft > lbl_8053FC40) {
+            left.addX(self->mLeft);
+            right.addX(self->mRight);
         }
         if (fn_801CD2F8(self->mLayer)) {
             if (fn_8022BA58(self->mLayer, &left) && fn_8022BA58(self->mLayer, &right)) {
@@ -123,3 +126,4 @@ void fn_8021835C(UnkActor* self) {
         }
     }
 }
+#pragma cplusplus reset

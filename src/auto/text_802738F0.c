@@ -73,16 +73,16 @@ static inline u8 UnkRect_intersects(const UnkRect* a, const UnkRect* b) {
 
     UnkRect_copy(&rect, a);
 
-    if (rect.x1 <= b->x1) {
+    if (a->x1 <= b->x1) {
         rect.x1 = b->x1;
     }
-    if (rect.y1 <= b->y1) {
+    if (a->y1 <= b->y1) {
         rect.y1 = b->y1;
     }
-    if (rect.x2 >= b->x2) {
+    if (a->x2 >= b->x2) {
         rect.x2 = b->x2;
     }
-    if (rect.y2 >= b->y2) {
+    if (a->y2 >= b->y2) {
         rect.y2 = b->y2;
     }
     result = FALSE;

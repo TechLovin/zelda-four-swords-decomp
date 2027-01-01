@@ -332,7 +332,7 @@ struct JAUBankTable : public JASBankList {
 
 /* JSULink<JAUBankTable> */
 struct JAUBankTableListLink : public JSUPtrLink {
-    JAUBankTableListLink(JAUBankTable* table) { fn_80086E2C(this, table); }
+    JAUBankTableListLink(JAUBankTable* table) : JSUPtrLink(table) {}
 }; // size 0x10
 
 /* vtable lbl_80495574, its pointer is at 0x20 */

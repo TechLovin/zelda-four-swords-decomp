@@ -87,6 +87,39 @@ static inline void UnkActor_chooseDirection(UnkActor* self) {
     }
 }
 
+static inline BOOL UnkActor_isAnimFacing(const UnkActor* self) {
+    s32 animDirection = 0;
+    s32 direction = self->mDirection;
+
+    switch (self->mAnim.mAnimIndex) {
+        case 0:
+        case 4:
+        case 12:
+        case 14:
+            animDirection = 0;
+            break;
+        case 1:
+        case 5:
+        case 13:
+        case 15:
+            animDirection = 1;
+            break;
+        case 2:
+        case 6:
+        case 8:
+        case 10:
+            animDirection = 2;
+            break;
+        case 3:
+        case 7:
+        case 9:
+        case 11:
+            animDirection = 3;
+            break;
+    }
+    return direction == animDirection;
+}
+
 static inline s32 AnimPlayer_getDirection(const AnimPlayer* anim) {
     s32 direction = 0;
 
@@ -117,4 +150,89 @@ static inline s32 AnimPlayer_getDirection(const AnimPlayer* anim) {
             break;
     }
     return direction;
+}
+
+void fn_801B9A5C(UnkActor* self, u8 arg1) {
+    switch (self->mState) {
+        case 0:
+            if (UnkActor_checkFlags(self, 0x8000) && self->mTimer >= 5) {
+                UnkActor_clearFlags(self, 0x8000);
+            }
+            if (arg1) {
+                s32 direction = fn_801CF1B0(self, TRUE, lbl_8053EB74, lbl_8053EB78);
+
+                if (direction == self->mDirection) {
+                    self->unk_0x250 += 10;
+                } else if (fn_801D05F8(self, &self->mPos, lbl_8053EB74) < 0) {
+                    UnkActor_setFlags(self, 0x2000);
+                    fn_801B9DD4(self, 1);
+                } else {
+                    self->mDirection = direction;
+                    fn_801B9DD4(self, 2);
+                }
+            } else if (self->mTimer >= self->unk_0x250) {
+                if (fn_801D05F8(self, &self->mPos, lbl_8053EB74) < 0) {
+                    fn_801B9DD4(self, 1);
+                } else {
+                    UnkActor_chooseDirection(self);
+                }
+            }
+            break;
+        case 1:
+            if (self->mTimer > 1 && fn_801D21F0(&self->mAnim)) {
+                UnkActor_chooseDirection(self);
+            }
+            break;
+        case 2:
+            if (self->mTimer > 1 && fn_801D21F0(&self->mAnim)) {
+                s32 direction = self->mDirection;
+                s32 animDirection = AnimPlayer_getDirection(&self->mAnim);
+
+                if (direction != animDirection) {
+                    fn_801B9DD4(self, 2);
+                } else {
+                    fn_801B9DD4(self, 0);
+                }
+            }
+            break;
+        case 3:
+            if (self->mTimer >= 180) {
+                Vec3f pos;
+                s32 id;
+
+                fn_801CD150(&self->mPos, &pos);
+                id = fn_801F9484(fn_801F856C(), 'STAL', 8, &pos, 3, self->unk_0x16C, -1);
+                if (id >= 0) {
+                    UnkActor* actor = fn_801F666C(fn_801F856C(), id);
+
+                    if (actor != NULL) {
+                        actor->mDirection = 2;
+                    }
+                }
+                self->unk_0x11C = 0;
+            }
+            break;
+    }
+
+    if (self->mState != 0 || UnkActor_checkFlags(self, 0x8000)) {
+        self->unk_0x258 = lbl_8053EB7C;
+    } else {
+        switch (self->mAnim.mPatternIndex) {
+            case 1:
+            case 2:
+            case 6:
+            case 7:
+            case 11:
+            case 12:
+            case 16:
+            case 17:
+                self->unk_0x258 = lbl_8053EB7C;
+                self->unk_0x25C = lbl_8053EB80;
+                break;
+            default:
+                self->unk_0x258 = lbl_8053EB84;
+                self->unk_0x25C = lbl_8053EB88;
+                break;
+        }
+    }
 }

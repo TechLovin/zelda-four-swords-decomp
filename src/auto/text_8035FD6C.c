@@ -80,6 +80,12 @@ static inline u8 updateSequence(UnkClass_8035FD6C* self, s32 sequence) {
     return FALSE;
 }
 
+static inline void startSequence(UnkClass_8035FD6C* self, s32 sequence) {
+    self->mStepTimer = 0;
+    self->mStepIndex = 0;
+    updateSequence(self, sequence);
+}
+
 static inline void updateDirection(UnkClass_8035FD6C* self) {
     u16 angle = self->mAngle;
 
@@ -91,5 +97,20 @@ static inline void updateDirection(UnkClass_8035FD6C* self) {
         self->mDirection = 2;
     } else {
         self->mDirection = 0;
+    }
+}
+
+void fn_8035FD6C(UnkClass_8035FD6C* self) {
+    if (updateSequence(self, self->mSequence) == TRUE) {
+        self->unk_0x278 = 0;
+        self->unk_0x27C = 0;
+        self->mAngle = atan2s(self->mTargetPos.y - self->mPos.y, self->mTargetPos.x - self->mPos.x);
+        self->mVelocity.x = self->mSpeed * cosShort(self->mAngle);
+        self->mVelocity.y = self->mSpeed * sinShort(self->mAngle);
+        updateDirection(self);
+        self->mSequence = lbl_80474020[self->mDirection];
+        self->mStepTimer = 0;
+        self->mStepIndex = 0;
+        updateSequence(self, self->mSequence);
     }
 }

@@ -99,8 +99,7 @@ static inline f32 getLength(f32 x, f32 y) {
 }
 
 static inline s16 atan2s(f32 y, f32 x) {
-    f32 radians = fn_80093340(lbl_80534C00, y, x);
-    return radians * (32768.0f / 3.1415927f);
+    return fn_80093340(lbl_80534C00, y, x) * (32768.0f / 3.1415927f);
 }
 
 static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
@@ -116,4 +115,63 @@ static inline void UnkActor_drop(UnkActor* self) {
     self->mVelocity.z = 3.0f;
     fn_801F0E34(self, 0x3004D, 0);
     self->mState = 19;
+}
+
+void fn_801A0BE4(UnkActor* self) {
+    s32 i;
+
+    Vec3f_add(&self->mPos, &self->mVelocity);
+    fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+
+    switch (self->mState) {
+    case 18: {
+        s32 parentId = self->mParentId;
+        UnkActor* parent;
+
+        if (parentId < 0) {
+            UnkActor_drop(self);
+            break;
+        }
+        parent = fn_801F666C(fn_801F856C(), parentId);
+        if (parent == NULL) {
+            UnkActor_drop(self);
+            break;
+        }
+        for (i = 0; i < 4; i++) {
+            if (self->unk_0x27C[i] >= 0) {
+                f32 dx = self->mPos.x - fn_8023E724(i)->x;
+                f32 dy = self->mPos.y - fn_8023E724(i)->y;
+
+                if (getLength(dx, dy) > 16.0f) {
+                    s16 angle = atan2s(-dx, -dy);
+
+                    self->mVelocity.x = 10.0f * lbl_8052EBC0[(u16)angle >> 5].sin;
+                    self->mVelocity.y = 10.0f * lbl_8052EBC0[(u16)angle >> 5].cos;
+                } else {
+                    parent->unk_0x2AC[i] = 1;
+                    self->mTimers[2] = 50;
+                    self->mVelocity.x *= -0.5f;
+                    self->mVelocity.y *= -0.5f;
+                    self->mVelocity.z = 3.0f;
+                    fn_801F0E34(self, 0x3004D, 0);
+                    self->mState = 19;
+                }
+            }
+        }
+        break;
+    }
+    case 19:
+        fn_801F71A4(&self->mScale, 0.0f, 0.5f, 5.0f);
+        if (self->mPos.z <= 0.0f) {
+            fn_801F0E34(self, 0x3004C, 0);
+            self->mPos.z = 0.0f;
+            self->mVelocity.z = 3.0f;
+        } else {
+            self->mVelocity.z -= 0.5f;
+        }
+        if (self->mTimers[2] == 0 || self->mScale < 1.0f) {
+            self->unk_0x11C = 0;
+        }
+        break;
+    }
 }

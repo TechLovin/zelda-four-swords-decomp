@@ -138,23 +138,6 @@ extern "C" void fn_8036F5BC(UnkActor* self) {
     Vec3f center(512.0f * (s32)(self->mPos.x / 512.0f) + 256.0f, 384.0f * (s32)(self->mPos.y / 384.0f) + 192.0f, 0.0f);
     self->unk_0x2A8 = fn_8013CC50(self->mLayer, &center, 0x274, 0, 0, NULL, NULL, 1, 1.0f);
 
-    s32 count = getCount(fn_801F856C());
-    for (int i = 0; i < count; i++) {
-        UnkActor* actor = getActor(fn_801F856C(), i);
-
-        if (actor != NULL && actor->mName == 'EOWL' && actor->unk_0x11C == 1) {
-            self->mOwl = actor;
-            break;
-        }
-    }
-
-    count = getCount(fn_801F856C());
-    for (int i = 0; i < count; i++) {
-        UnkActor* actor = getActor(fn_801F856C(), i);
-
-        if (actor != NULL && actor->mName == 'ENDM' && actor->unk_0x11C == 1) {
-            self->mEndm = actor;
-            break;
-        }
-    }
+    findOwl(self);
+    findEndm(self);
 }

@@ -2729,10 +2729,9 @@ extern "C" void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 h
         lbl_8053A9AC = true;
     }
     u16 lineOffsets[256 + 1]; // one per line and the 0xFFFF terminator
-    u16* offset;
     TVec2 size;
     f32 textHeight = fn_8009B3AC(self, (const u8*)string, length, (int)width, lineOffsets, &size, alpha, false);
-    f32 ascent = self->mFontSizeY / self->mFont->getCellHeight() * self->mFont->getAscent();
+    f32 ascent = self->mFont->getAscent() * (self->mFontSizeY / self->mFont->getCellHeight());
     textHeight += ascent;
     switch (vBinding) {
         case 2:
@@ -2744,16 +2743,16 @@ extern "C" void fn_8009B090(J2DPrint* self, const char* string, f32 width, f32 h
             y += (int)(height - textHeight - 0.5f) / 2;
             break;
     }
-    for (offset = lineOffsets; *offset != 0xFFFF; offset++) {
+    for (int i = 0; lineOffsets[i] != 0xFFFF; i++) {
         switch (hBinding) {
             case 2:
-                *offset = 0;
+                lineOffsets[i] = 0;
                 break;
             case 1:
-                *offset = width - *offset;
+                lineOffsets[i] = width - lineOffsets[i];
                 break;
             case 0:
-                *offset = (width - *offset) / 2.0f;
+                lineOffsets[i] = (width - lineOffsets[i]) / 2.0f;
                 break;
         }
     }

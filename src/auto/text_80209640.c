@@ -3,6 +3,23 @@
 
 #pragma cplusplus on
 struct Vec2f {
+    void set(const Vec2f& other) {
+        x = other.x;
+        y = other.y;
+    }
+    void add(const Vec2f& other) {
+        x += other.x;
+        y += other.y;
+    }
+    void sub(const Vec2f& other) {
+        x -= other.x;
+        y -= other.y;
+    }
+    void scale(f32 factor) {
+        x *= factor;
+        y *= factor;
+    }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
 };
@@ -101,8 +118,10 @@ static inline bool moveAround(UnkStruct_80209640* self, bool aroundRight) {
 
 #pragma cplusplus on
 extern "C" void fn_80209640(UnkStruct_80209640* self, Vec2f* delta) {
-    f32 oldX = self->mPos.x;
-    f32 oldY = self->mPos.y;
+    Vec2f old;
+
+    old.x = self->mPos.x;
+    old.y = self->mPos.y;
 
     switch (self->mState) {
         case 0:
@@ -137,8 +156,8 @@ extern "C" void fn_80209640(UnkStruct_80209640* self, Vec2f* delta) {
     if (delta != NULL) {
         delta->x = self->mPos.x;
         delta->y = self->mPos.y;
-        delta->x -= oldX;
-        delta->y -= oldY;
+        delta->x -= old.x;
+        delta->y -= old.y;
     }
 }
 #pragma cplusplus reset

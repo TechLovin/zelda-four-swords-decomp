@@ -106,25 +106,35 @@ static inline Vec3f* getUnk1C4(s32 index) {
     return &lbl_80529DEC.unk_0x1C4[index];
 }
 
-// Same copies as fn_80402FBC.
-static inline void setUnk1C4(s32 index, const Vec3f* pos) {
-    Vec3f copy;
+static inline void storeUnk1C4(s32 index, const Vec3f* pos) {
     Vec3f value;
 
-    Vec3f_copy(&copy, pos);
-    Vec3f_copy(&value, &copy);
+    Vec3f_copy(&value, pos);
     lbl_80529DEC.unk_0x1C4[index].x = value.x;
     lbl_80529DEC.unk_0x1C4[index].y = value.y;
     lbl_80529DEC.unk_0x1C4[index].z = value.z;
 }
 
-static inline void showAt(const Vec3f* pos) {
+// Same copies as fn_80402FBC.
+static inline void setUnk1C4(s32 index, const Vec3f* pos) {
     Vec3f copy;
-    Vec3f value;
 
     Vec3f_copy(&copy, pos);
-    Vec3f_copy(&value, &copy);
+    storeUnk1C4(index, &copy);
+}
+
+static inline void showAtValue(const Vec3f* pos) {
+    Vec3f value;
+
+    Vec3f_copy(&value, pos);
     fn_8043E7CC(lbl_8053AED0, &value);
+}
+
+static inline void showAt(const Vec3f* pos) {
+    Vec3f copy;
+
+    Vec3f_copy(&copy, pos);
+    showAtValue(&copy);
 }
 
 void fn_80437F78(UnkActor_80437F78* self) {
@@ -140,8 +150,8 @@ void fn_80437F78(UnkActor_80437F78* self) {
             Vec3f pos;
             Vec3f screenPos;
 
-            Vec3f_copy(&pos, &lbl_80529DEC.unk_0x1C4[i]);
-            fn_8030C5F0(lbl_8053AB10->unk_0x24, &lbl_80529DEC.unk_0x1C4[i], 0, 0, &screenPos);
+            Vec3f_copy(&pos, getUnk1C4(i));
+            fn_8030C5F0(lbl_8053AB10->unk_0x24, getUnk1C4(i), 0, 0, &screenPos);
             if (self->mDirections[i] == 0xFF) {
                 if (screenPos.y > lbl_80543C0C * JUTVideo_getEfbHeight(lbl_8053A980)) {
                     self->mDirections[i] = 0;
@@ -159,16 +169,16 @@ void fn_80437F78(UnkActor_80437F78* self) {
             }
             setUnk1C4(i, &pos);
             if (self->mLayer < 8) {
-                fn_8030C210(lbl_8053AB10->unk_0x24, &lbl_80529DEC.unk_0x1C4[i]);
+                fn_8030C210(lbl_8053AB10->unk_0x24, getUnk1C4(i));
             }
             if (self->mEmitters[i] == NULL) {
-                self->mEmitters[i] = fn_8013CC50(self->mLayer, &lbl_80529DEC.unk_0x1C4[i], lbl_80543C00[i], 1, 1, NULL,
-                                                 NULL, 1, lbl_8050DB0C.unk_0x30);
+                self->mEmitters[i] = fn_8013CC50(self->mLayer, getUnk1C4(i), lbl_80543C00[i], 1, 1, NULL, NULL, 1,
+                                                 lbl_8050DB0C.unk_0x30);
                 self->mEmitters[i]->mStatus |= 0x40;
             } else {
-                fn_8013CB44(self->mEmitters[i], &lbl_80529DEC.unk_0x1C4[i], 1, 1, 1);
+                fn_8013CB44(self->mEmitters[i], getUnk1C4(i), 1, 1, 1);
             }
-            showAt(&lbl_80529DEC.unk_0x1C4[i]);
+            showAt(getUnk1C4(i));
         } else if (self->mEmitters[i] != NULL) {
             JPAEmitterManager* manager = fn_8013C824()->mEmitterManager;
             fn_800EC240(manager, self->mEmitters[i]);

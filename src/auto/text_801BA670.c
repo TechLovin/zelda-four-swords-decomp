@@ -58,9 +58,12 @@ void fn_801F06F0(UnkActor_801BA670* self, const char* fileName, s32 index, f32 s
 
 static inline f32 Vec3f_LengthSq(const Vec3f* v) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&v->x;
-    __vec2x32float__ z = __ps_madd(v->z, v->z, xy * xy);
+    __vec2x32float__ z = v->z;
+    f32 sum[2];
 
-    return __ps_sum0(z, xy * xy, xy * xy);
+    xy = xy * xy;
+    *(__vec2x32float__*)sum = z * z + xy;
+    return sum[0] + sum[1];
 }
 
 static inline BOOL Vec3f_isZero(const Vec3f* v) {

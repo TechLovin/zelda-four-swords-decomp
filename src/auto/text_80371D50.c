@@ -20,11 +20,8 @@ struct Vec3f {
     }
 
     void copy(const Vec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
-        f32 otherZ = other.z;
-
-        *(__vec2x32float__*)&x = xy;
-        z = otherZ;
+        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+        z = other.z;
     }
 
     void add(const Vec3f& other) {
@@ -82,5 +79,58 @@ static inline void UnkActor_movePart(UnkActor_80371D50* self, s32 i, const Vec3f
     self->mPartHome[i] = self->mPos + offset;
     self->mPartVelocity[i] = Vec3f((self->mPartHome[i].x - self->mPartPos[i].x) / lbl_80542E48,
                                    (self->mPartHome[i].y - self->mPartPos[i].y) / lbl_80542E48, lbl_80542DC4);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80371D50(UnkActor_80371D50* self, s32 formation) {
+    s32 i;
+
+    self->unk_0x238 = 0x80;
+    self->unk_0x398 = 0;
+    switch (formation) {
+    case 3:
+        if (!lbl_8053AD61) {
+            lbl_8050C870[0] = Vec3f(lbl_80542DC4, lbl_80542DC4, lbl_80542DC4);
+            lbl_8050C870[1] = Vec3f(lbl_80542E44, lbl_80542DC8, lbl_80542DC4);
+            lbl_8050C870[2] = Vec3f(lbl_80542DC8, lbl_80542DC8, lbl_80542DC4);
+            lbl_8050C870[3] = Vec3f(lbl_80542DC4, lbl_80542DCC, lbl_80542DC4);
+            lbl_8053AD61 = 1;
+        }
+        for (i = 0; i < 4; i++) {
+            UnkActor_movePart(self, i, lbl_8050C870[i]);
+            self->unk_0x350[i] = lbl_80474EE0[i];
+            self->unk_0x340[i] = lbl_80474EF0[i];
+        }
+        break;
+    case 1:
+        for (i = 0; i < 4; i++) {
+            UnkActor_movePart(self, i, Vec3f(lbl_80542DC8 * i, lbl_80542DC4, lbl_80542DC4));
+            self->unk_0x350[i] = 0x388;
+            self->unk_0x340[i] = 0;
+        }
+        break;
+    case 2:
+        for (i = 0; i < 4; i++) {
+            UnkActor_movePart(self, i, Vec3f(lbl_80542DC4, lbl_80542DC8 * i, lbl_80542DC4));
+            self->unk_0x350[i] = 0x38E;
+            self->unk_0x340[i] = 2;
+        }
+        break;
+    case 0:
+        if (!lbl_8053AD62) {
+            lbl_8050C8A0[0] = Vec3f(lbl_80542DC4, lbl_80542DC4, lbl_80542DC4);
+            lbl_8050C8A0[1] = Vec3f(lbl_80542DC8, lbl_80542DC4, lbl_80542DC4);
+            lbl_8050C8A0[2] = Vec3f(lbl_80542DC4, lbl_80542DC8, lbl_80542DC4);
+            lbl_8050C8A0[3] = Vec3f(lbl_80542DC8, lbl_80542DC8, lbl_80542DC4);
+            lbl_8053AD62 = 1;
+        }
+        for (i = 0; i < 4; i++) {
+            UnkActor_movePart(self, i, lbl_8050C8A0[i]);
+            self->unk_0x350[i] = 0x391;
+            self->unk_0x340[i] = 3;
+        }
+        break;
+    }
 }
 #pragma cplusplus reset

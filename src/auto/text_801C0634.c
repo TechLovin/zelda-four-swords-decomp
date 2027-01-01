@@ -121,52 +121,15 @@ static inline f32 invSqrt(f32 x) {
     return x;
 }
 
-static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
-    v->x = x;
-    v->y = y;
-}
-
-static inline void Vec2f_addTo(Vec2f* v, const Vec2f* other) {
-    v->x += other->x;
-    v->y += other->y;
-}
-
-static inline void Vec2f_subFrom(Vec2f* v, const Vec2f* other) {
-    v->x -= other->x;
-    v->y -= other->y;
-}
-
-static inline Vec2f Vec2f_add(const Vec2f* a, const Vec2f* b) {
-    Vec2f result;
-
-    result.x = a->x;
-    result.y = a->y;
-    result.x += b->x;
-    result.y += b->y;
-    return result;
-}
-
-static inline Vec2f Vec2f_sub(const Vec2f* a, const Vec2f* b) {
-    Vec2f result;
-
-    result.x = a->x;
-    result.y = a->y;
-    result.x -= b->x;
-    result.y -= b->y;
-    return result;
-}
-
 extern "C" void fn_801C0634(UnkActor* self) {
     Vec2f dir = Vec2f(self->mTargetPos) -= self->mCenter;
     f32 length = lengthSquared(dir.x, dir.y);
 
     if (!(length <= lbl_8053ED6C * lbl_80539D44[0])) {
         length = invSqrt(length);
-        dir.x *= length;
-        dir.y *= length;
+        scale(dir, length);
     }
-    dir.x *= self->mRadius;
-    dir.y *= self->mRadius;
+    scale(dir, self->mRadius);
 
     Vec2f center;
     if (self->unk_0x2A8 >= 0) {
@@ -184,7 +147,8 @@ extern "C" void fn_801C0634(UnkActor* self) {
     fn_801CD8E4(&self->mTargetPos.x, pos.x, lbl_8053ED78, lbl_8053ED34);
     fn_801CD8E4(&self->mTargetPos.y, pos.y, lbl_8053ED78, lbl_8053ED34);
 
-    Vec2f offset = Vec2f(self->mTargetPos) -= self->mCenter;
+    const Vec2f& offset = Vec2f(self->mTargetPos) -= self->mCenter;
+    f32 offsetY = offset.y;
     f32 distance;
     if (self->unk_0x2A8 >= 0) {
         distance = fastSqrt(fn_801D0DA0(self, self->unk_0x2A8, &self->mPos));
@@ -204,15 +168,18 @@ extern "C" void fn_801C0634(UnkActor* self) {
         turn = speed;
     }
     if (self->mState == 5) {
-        turn = (lbl_8053ED30 - lbl_8053ED78 * (20 - self->unk_0x24C)) * turn;
+        f32 fadingTurn = turn;
+        fadingTurn *= lbl_8053ED30 - lbl_8053ED78 * (20 - self->unk_0x24C);
+        turn = fadingTurn;
     }
     if (self->mFlags & 0x2000) {
         turn = -turn;
     }
 
+    f32 offsetX = offset.x;
     Vec2f rotated;
-    rotated.x = offset.x * cosShort(-turn) - offset.y * sinShort(-turn);
-    rotated.y = offset.x * sinShort(-turn) + offset.y * cosShort(-turn);
+    rotated.x = offsetX * cosShort(-turn) - offsetY * sinShort(-turn);
+    rotated.y = offsetX * sinShort(-turn) + offsetY * cosShort(-turn);
     Vec2f newPos = Vec2f(self->mCenter) += rotated;
     self->mTargetPos.x = newPos.x;
     self->mTargetPos.y = newPos.y;

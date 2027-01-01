@@ -59,12 +59,22 @@ void fn_801F3668(UnkActor* actor);
 void fn_801F4694(UnkActor* actor);
 void* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 UnkActorManager* fn_801F856C(void);
+
+static inline s32 UnkActorManager_getCount(const UnkActorManager* manager) {
+    return manager->mCount;
+}
+
+static inline UnkActor* UnkActorManager_get(const UnkActorManager* manager, s32 index) {
+    return manager->mActors[index];
+}
+
 s32 fn_801F8544(UnkActorManager* manager, s32 type, s32 layer, const Vec3f* pos, s32 params);
 s32 fn_801F9484(UnkActorManager* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
 
 void fn_8019DC5C(UnkActor_8019DF7C* self) {
     s32 count = fn_801F856C()->mCount;
     s32 i;
+    s32 j;
 
     for (i = 0; i < count; i++) {
         UnkActor* actor = fn_801F856C()->mActors[i];
@@ -78,13 +88,13 @@ void fn_8019DC5C(UnkActor_8019DF7C* self) {
 
             switch (self->mState) {
             case 0:
-                fn_8013CC50(actor->mLayer, &actor->mPos, 0x172, 1, 1, NULL, NULL, 1, fn_801EE4F0(actor));
-                fn_8013CC50(actor->mLayer, &actor->mPos, 0x173, 1, 1, NULL, NULL, 1, fn_801EE4F0(actor));
+                fn_8013CC50(UnkActor_getLayer(actor), &actor->mPos, 0x172, 1, 1, NULL, NULL, 1, fn_801EE4F0(actor));
+                fn_8013CC50(UnkActor_getLayer(actor), &actor->mPos, 0x173, 1, 1, NULL, NULL, 1, fn_801EE4F0(actor));
                 fn_801F4694(actor);
                 fn_801F3668(actor);
                 break;
             case 1:
-                fn_8013CC50(actor->mLayer, &actor->mPos, 0x35C, 1, 1, NULL, NULL, 1, fn_801EE4F0(actor));
+                fn_8013CC50(UnkActor_getLayer(actor), &actor->mPos, 0x35C, 1, 1, NULL, NULL, 1, fn_801EE4F0(actor));
                 actor->unk_0x11C = 0;
                 break;
             case 2:
@@ -97,14 +107,14 @@ void fn_8019DC5C(UnkActor_8019DF7C* self) {
         }
     }
 
-    for (i = 0; i < count; i++) {
-        if (lbl_804C5E30[i] == 1) {
+    for (j = 0; j < count; j++) {
+        if (lbl_804C5E30[j] == 1) {
             switch (self->mState) {
             case 0:
-                fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &lbl_804C1E30[i], 2);
+                fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &lbl_804C1E30[j], 2);
                 break;
             case 1:
-                fn_801F9484(fn_801F856C(), 'ZASL', self->mLayer, &lbl_804C1E30[i], 0, lbl_804C4E30[i], -1);
+                fn_801F9484(fn_801F856C(), 'ZASL', self->mLayer, &lbl_804C1E30[j], 0, lbl_804C4E30[j], -1);
                 break;
             }
         }

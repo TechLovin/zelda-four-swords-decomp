@@ -95,3 +95,35 @@ static inline f32 getLength(f32 x, f32 y) {
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" s32 fn_80346330(UnkActor* self) {
+    self->mTargetDistance = 0.0f;
+    self->mTargetAngle = 0;
+    self->mTargetDirection = -1;
+    self->mTargetPlayer = -1;
+    fn_801EEC98(self, self->mId, &self->mTargetAngle, &self->mTargetDirection, &self->mTargetDistance, &self->mTargetPlayer, 0, 0);
+
+    if (self->mTargetDirection >= 0 && self->mTargetDistance < 32.0f && self->mTargetPlayer >= 0 &&
+        (fn_80233E40(self->mTargetPlayer) == TRUE || fn_8022B7C4(self->mTargetPlayer) == TRUE)) {
+        return TRUE;
+    }
+
+    for (s32 i = 0; i < 4; i++) {
+        if (fn_8022CAF8(i) != 4 && fn_8022CAF8(i) != 5 && self->mTargetPlayer != i && self->getLayer() == fn_8023DE58(i) &&
+            (fn_80233E40(i) == TRUE || fn_8022B7C4(i) == TRUE)) {
+            f32 dx = self->mPos.x - fn_8023E724(i)->x;
+            f32 dy = self->mPos.y - fn_8023E724(i)->y;
+
+            if (getLength(dx, dy) < 32.0f) {
+                self->mTargetDistance = getLength(dx, dy);
+                self->mTargetAngle = atan2Angle(-dx, -dy);
+                self->mTargetPlayer = i;
+                self->mTargetDirection = fn_801F681C(self->mTargetAngle);
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+#pragma cplusplus reset

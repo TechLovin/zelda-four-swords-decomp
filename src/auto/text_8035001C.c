@@ -25,3 +25,35 @@ static inline void Vec3f_Set(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->y = y;
     vec->z = z;
 }
+
+void fn_8035001C(UnkActor* self, u32 direction) {
+    switch (direction) {
+        case 0:
+            Vec3f_Set(&self->mVelocity, lbl_80542600 * self->unk_0x260, lbl_805425D8, lbl_805425D8);
+            break;
+        case 1:
+            Vec3f_Set(&self->mVelocity, lbl_80542600 * -(f32)self->unk_0x260, lbl_805425D8, lbl_805425D8);
+            break;
+        case 2:
+            Vec3f_Set(&self->mVelocity, lbl_805425D8, lbl_80542600 * self->unk_0x260, lbl_805425D8);
+            break;
+        case 3:
+            Vec3f_Set(&self->mVelocity, lbl_805425D8, lbl_80542600 * -(f32)self->unk_0x260, lbl_805425D8);
+            break;
+        case 4:
+            Vec3f_Set(&self->mVelocity, lbl_80542600 * self->unk_0x260, lbl_80542600 * self->unk_0x260, lbl_805425D8);
+            break;
+        case 5:
+            Vec3f_Set(&self->mVelocity, lbl_80542600 * -(f32)self->unk_0x260, lbl_80542600 * self->unk_0x260, lbl_805425D8);
+            break;
+        case 6:
+            Vec3f_Set(&self->mVelocity, lbl_80542600 * self->unk_0x260, lbl_80542600 * -(f32)self->unk_0x260, lbl_805425D8);
+            break;
+        case 7:
+            Vec3f_Set(&self->mVelocity, lbl_80542600 * -(f32)self->unk_0x260, lbl_80542600 * -(f32)self->unk_0x260, lbl_805425D8);
+            break;
+        default:
+            self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_805425D8;
+            break;
+    }
+}

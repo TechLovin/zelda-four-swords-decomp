@@ -74,21 +74,21 @@ void fn_801F02BC(UnkActor_800F6AB4* self, const char* fileName, s32 index, f32 s
                  s32 arg7, s32 arg8);
 
 static inline void Mtx_clearTranslation(Mtx mtx) {
-    mtx[0][3] = lbl_8053BF48;
-    mtx[1][3] = lbl_8053BF48;
-    mtx[2][3] = lbl_8053BF48;
+    mtx[0][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[2][3] = 0.0f;
 }
 
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_8053BF48;
-    mtx[0][2] = lbl_8053BF48;
-    mtx[1][0] = lbl_8053BF48;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_8053BF48;
-    mtx[2][0] = lbl_8053BF48;
-    mtx[2][1] = lbl_8053BF48;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -127,3 +127,35 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
+void fn_800F6AB4(UnkActor_800F6AB4* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    f32 scale;
+
+    UnkDrawParams_init(&params);
+    switch (self->unk_0x230) {
+        case 0:
+            fn_801F02BC(self, lbl_80463710, self->unk_0x235 + sBaseFrames0[self->unk_0x234], lbl_8053BF30, lbl_8053BF30, &params, 0, 0, 0);
+            break;
+        case 2:
+            self->mPos.x += self->unk_0x260;
+            self->mPos.y += self->unk_0x264;
+            fn_801F02BC(self, lbl_80463724, self->unk_0x235 + sBaseFrames2[self->unk_0x234], lbl_8053BF30, lbl_8053BF30, &params, 7, 0, 0);
+            self->mPos.x -= self->unk_0x260;
+            self->mPos.y -= self->unk_0x264;
+            break;
+        default:
+            // the more rupees, the wider
+            scale = lbl_8053BF3C * (self->mRupees / lbl_8053BF40) + lbl_8053BF30;
+            if (scale > lbl_8053BF44) {
+                scale = lbl_8053BF44;
+            }
+            Mtx_clearTranslation(mtx);
+            Mtx_setScale(mtx, scale, lbl_8053BF30, scale);
+            params.mMtx = &mtx;
+            fn_801F02BC(self, lbl_80463724, self->unk_0x235 + sBaseFramesDefault[self->unk_0x234], lbl_8053BF30, lbl_8053BF30, &params, 7, 0, 0);
+            break;
+        case 4:
+            break;
+    }
+}

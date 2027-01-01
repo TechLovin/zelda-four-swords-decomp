@@ -62,7 +62,9 @@ typedef struct UnkStruct_8016B248 {
 
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
+extern const f32 lbl_8053D938; /* 0.125f */
 extern const f32 lbl_8053D93C; /* 1.0f */
+extern const f32 lbl_8053D940; /* 0.5f */
 extern const f32 lbl_8053D944; /* 0.0f */
 extern const f32 lbl_8053D950; /* 1.5f */
 extern const f32 lbl_8053D978; /* 0.375f */
@@ -102,4 +104,52 @@ static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
 static inline void GXTexCoord2f32(f32 s, f32 t) {
     GXWGFifo.f32 = s;
     GXWGFifo.f32 = t;
+}
+
+void fn_8016B248(UnkStruct_8016B248* self) {
+    if (self->mTexture != NULL && self->unk_0x1CE != 0) {
+        Vec3f center;
+        Vec3f half;
+        Vec3f centerScale;
+        Vec3f halfScale;
+        f32 width;
+        f32 height;
+        f32 zoom;
+        f32 scaleY;
+        f32 scaleX;
+
+        width = getFbWidth(lbl_8053A980);
+        height = getEfbHeight(lbl_8053A980);
+        scaleX = 0.125f / lbl_8053AB10->unk_0x20->unk_0x2380;
+        scaleY = 0.125f / lbl_8053AB10->unk_0x20->unk_0x2384;
+        zoom = lbl_8053D93C / lbl_8053AB10->unk_0x24->unk_0x858;
+        Vec3f_set(&half, zoom * (0.5f * (scaleX * getFbWidth(lbl_8053A980))),
+                  zoom * (0.5f * (scaleY * getEfbHeight(lbl_8053A980))), lbl_8053D944);
+        Vec3f_set(&center, -lbl_8053AB10->unk_0x24->mViewMtx[0][3] * scaleX,
+                  -lbl_8053AB10->unk_0x24->mViewMtx[1][3] * scaleY, lbl_8053D944);
+
+        center.x -= lbl_8053D950;
+        center.y -= 0.5f;
+        Vec3f_set(&centerScale, 0.5f, 0.5f, lbl_8053D93C);
+        Vec3f_mul(&center, &centerScale);
+        center.x += 0.5f;
+        center.y += lbl_8053D978;
+        Vec3f_set(&halfScale, lbl_8053D93C, lbl_8053D97C, lbl_8053D93C);
+        Vec3f_mul(&half, &halfScale);
+
+        fn_8013B460(lbl_8053AB10);
+        fn_8013B1E8(lbl_8053AB10);
+        fn_80092984(self->mTexture, 0);
+        fn_8005F538(0, 3, 0);
+
+        fn_8005C24C(0x80, 0, 4);
+        GXPosition3f32(lbl_8053D944, lbl_8053D944, lbl_8053D944);
+        GXTexCoord2f32(center.x - half.x, center.y - half.y);
+        GXPosition3f32(width, lbl_8053D944, lbl_8053D944);
+        GXTexCoord2f32(center.x + half.x, center.y - half.y);
+        GXPosition3f32(width, height, lbl_8053D944);
+        GXTexCoord2f32(center.x + half.x, center.y + half.y);
+        GXPosition3f32(lbl_8053D944, height, lbl_8053D944);
+        GXTexCoord2f32(center.x - half.x, center.y + half.y);
+    }
 }

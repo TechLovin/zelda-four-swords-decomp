@@ -54,3 +54,38 @@ u8 fn_8023B0F4(s32 index, const Box2f* box, s32 layer, f32 arg3, u8 arg4);
 u8 fn_80251AEC(UnkPlayer* player, s32 state); /* requests a state change */
 void* fn_801F856C(void); /* actor manager */
 s32 fn_801F9484(void* manager, s32 type, s32 layer, const Vec3f* pos, s32 params, s32 arg5, s32 arg6);
+
+void fn_802857F0(UnkPlayer* self) {
+    u16 type;
+    s32 i;
+
+    if (self->mPos.z > 0.0f && self->unk_0x434 == 0) {
+        self->mPos.z = 0.0f;
+    }
+
+    type = fn_8022461C(&self->mPos, self->mLayer);
+    if (type == 3 || type == 0xE || type == 0x3A) {
+        fn_8013CC50(self->mLayer, &self->mPos, 0x503, 1, 1, NULL, NULL, 1, 1.0f);
+        self->mLayer = 0;
+        self->mPos.x = self->unk_0x2C4.x;
+        self->mPos.y = self->unk_0x2C4.y;
+        self->mPos.z = self->unk_0x2C4.z;
+        fn_8013CC50(self->mLayer, &self->mPos, 0x503, 1, 1, NULL, NULL, 1, 1.0f);
+    }
+
+    fn_8027E7E0(self);
+    fn_80268B3C(self);
+
+    for (i = 0; i < 4; i++) {
+        if (i != self->mIndex && (lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) && !fn_8023EA28(i) && fn_802300EC(i) &&
+            fn_8023B0F4(i, &self->unk_0x4C0, self->mLayer, 1.0f, 0) && self->unk_0xD60 < 0) {
+            self->unk_0xD60 = i;
+            if (fn_80251AEC(self, 0)) {
+                self->unk_0x11EC = i;
+                fn_801F9484(fn_801F856C(), 'TSNO', self->mLayer, &self->mPos, i & 3, -1, self->mIndex);
+                break;
+            }
+            self->unk_0xD60 = -1;
+        }
+    }
+}

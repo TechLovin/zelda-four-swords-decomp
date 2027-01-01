@@ -74,6 +74,70 @@ void fn_80452308(UnkStruct_80440EE8* arg0) {
     fn_8009D340(arg0->unk_0x04, lbl_8053AB10->unk_0x10, lbl_80543DFC, lbl_80543DFC);
 }
 
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+/* A layout object; the class is a guess: only the virtual destructor is known */
+class UnkPane {
+public:
+    /* vtable pointer at 0x00 */
+    /* 0x08 */ virtual ~UnkPane();
+};
+
+struct JPAEmitterManager;
+
+struct JPABaseEmitter {
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ s32 mMaxFrame;
+    /* 0x28 */ u8 unk_0x28[0xF4 - 0x28];
+    /* 0xF4 */ u32 mStatus;
+
+    void becomeInvalidEmitter() {
+        mStatus |= 1;
+        mMaxFrame = 1;
+    }
+}; /* only the start is known */
+
+struct UnkStruct_8053AB10_0x28 {
+    /* 0x00 */ u8 unk_0x00[0xC];
+    /* 0x0C */ JPAEmitterManager* unk_0x0C;
+}; /* only the start is known */
+
+/* The object lbl_8053AF40 points to; it's larger than this */
+struct UnkClass_8045270C {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ UnkPane* unk_0x04;
+    /* 0x08 */ UnkPane* unk_0x08;
+    /* 0x0C */ UnkPane* unk_0x0C[15];
+    /* 0x48 */ UnkPane* unk_0x48[3];
+    /* 0x54 */ UnkPane* unk_0x54[3];
+    /* 0x60 */ UnkPane* unk_0x60[3];
+    /* 0x6C */ JPABaseEmitter* unk_0x6C[7];
+    /* 0x88 */ JPABaseEmitter* unk_0x88[7];
+    /* 0xA4 */ JPABaseEmitter* unk_0xA4[3];
+    /* 0xB0 */ JPABaseEmitter* unk_0xB0[4];
+    /* 0xC0 */ JPABaseEmitter* unk_0xC0[3];
+    /* 0xCC */ u8 unk_0xCC[0xD0 - 0xCC];
+    /* 0xD0 */ UnkPane* unk_0xD0;
+    /* 0xD4 */ u8 unk_0xD4[0xD8 - 0xD4];
+    /* 0xD8 */ UnkPane* unk_0xD8[4];
+    /* 0xE8 */ u8 unk_0xE8[0xEC - 0xE8];
+    /* 0xEC */ UnkPane* unk_0xEC;
+    /* 0xF0 */ u8 unk_0xF0[0xF4 - 0xF0];
+    /* 0xF4 */ UnkPane* unk_0xF4;
+};
+
+extern "C" {
+extern u8 lbl_804B1D58[]; /* UnkClass_8045270C vtable */
+extern UnkClass_8045270C* lbl_8053AF40; /* the only instance */
+extern void* lbl_8053AF80; /* sound manager */
+
+void fn_80459274(void* self);
+void dtor_80084580(void* ptr); /* operator delete */
+UnkStruct_8053AB10_0x28* fn_8013C824(void);
+void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitterManager::forceDeleteEmitter */
+}
+#pragma cplusplus reset
+
 void fn_80453830(UnkStruct_803B7B90* self) {
     self->unk_0x0 = -1;
     self->unk_0x4 = -1;
@@ -96,7 +160,7 @@ void fn_80453874(Vec3f* vec, f32 x, f32 y, f32 z) {
     vec->z = z;
 }
 
-void fn_80453884(J2DWindow* window, JUTColor* colors) {
+void fn_80453884(J2DWindow* window, const JUTColor* __restrict colors) {
     fn_800A0CE4(window, colors[0], colors[1], colors[2], colors[3]);
 }
 

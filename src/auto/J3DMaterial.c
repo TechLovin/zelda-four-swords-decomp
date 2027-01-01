@@ -289,7 +289,7 @@ public:
     /* 0x10 */ virtual void calc(const f32 (*mtx)[4]);
     /* 0x14 */ virtual void unkVirtual_0x14(const f32 (*mtx)[4]);
     /* 0x18 */ virtual void calcPostTexMtx(const f32 (*mtx)[4]);
-    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x1C */ virtual void load();
     /* 0x20 */ virtual void unkVirtual_0x20();
     /* 0x24 */ virtual void diff(u32 diffFlags);
     /* 0x28 */ virtual void unkVirtual_0x28();

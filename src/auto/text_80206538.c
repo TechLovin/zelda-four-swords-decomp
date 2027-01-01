@@ -111,11 +111,49 @@ static inline void Rect_copy(Rect* self, const Rect* other) {
 
 // fn_802064E0
 static inline u8 isUnk354Set(UnkActor_80206538* self) {
-    u8 result = FALSE;
     s32 value = self->unk_0x354;
+    u8 result = FALSE;
 
     if (value != 0 && fn_802D7F40(fn_802D6A9C(), value)) {
         result = TRUE;
     }
     return result;
+}
+
+void fn_80206538(UnkActor_80206538* self) {
+    fn_801D0ED0(self);
+    self->unk_0x34A = minU32(self->unk_0x090 & 0xF, 9);
+    self->unk_0x34B = maxU32(3, (self->unk_0x090 >> 8) & 0xFF);
+    self->unk_0x34C = maxU32(3, (self->unk_0x090 >> 16) & 0xFF);
+    if (self->unk_0x34C <= self->unk_0x34B) {
+        self->unk_0x34C = self->unk_0x34B + 1;
+    }
+    self->unk_0x350 = minS32((self->unk_0x090 >> 24) & 3, 3);
+    self->unk_0x354 = self->unk_0x090 >> 27;
+    fn_802072E4(self);
+    Rect_set(&self->unk_0x080, lbl_8053F89C, lbl_8053F89C, lbl_8053F8A0, lbl_8053F8A0);
+    self->unk_0x0B0 = 0x51303;
+    self->unk_0x230 |= 0x200;
+    self->unk_0x108 = 1000;
+    self->unk_0x244 = self->unk_0x108;
+    self->unk_0x32C.x = self->mPos.x;
+    self->unk_0x32C.y = self->mPos.y;
+    self->unk_0x32C.z = self->mPos.z;
+    self->mAngle = fn_801F6874(self->mDirection);
+    self->mState = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x250 = -1;
+    self->unk_0x254 = lbl_8053F860;
+    self->unk_0x258 = lbl_8053F860;
+    fn_801D2608(&self->mAnim, lbl_804A59B0[self->unk_0x350], 8);
+    fn_801D22DC(&self->mAnim, self->mDirection, 2, 0);
+    fn_801D1D60(&self->mAnim);
+    fn_80204A20(fn_80204638(), self);
+    if (isUnk354Set(self)) {
+        Rect_set(&self->unk_0x060, lbl_8053F870, lbl_8053F870, lbl_8053F8A4, lbl_8053F8A4);
+        Rect_copy(&self->unk_0x070, &self->unk_0x060);
+        self->unk_0x0B0 = 0;
+        self->unk_0x11C = 0;
+        fn_80204834(fn_80204638());
+    }
 }

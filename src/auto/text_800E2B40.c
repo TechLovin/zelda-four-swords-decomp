@@ -520,7 +520,7 @@ typedef struct JFWDisplay {
     /* 0x38 */ s32 unk_0x38;
     /* 0x3C */ s32 unk_0x3C;
     /* 0x40 */ u8 unk_0x40;
-    /* 0x44 */ s32 unk_0x44;
+    /* 0x44 */ void (*unk_0x44)(void); /* called before the copy to the XFB */
     /* 0x48 */ s16 unk_0x48;
     /* 0x4A */ u8 unk_0x4A;
 } JFWDisplay; /* size = 0x4C; the names are inferred from JFramework */

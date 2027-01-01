@@ -51,7 +51,10 @@ struct UnkStruct_8053AD78 {
     /* at least 1 */
     s32 getSeconds() const {
         s32 seconds = unk_0x44 / 60 % 60;
-        return seconds != 0 ? seconds : 1;
+        if (seconds == 0) {
+            seconds = 1;
+        }
+        return seconds;
     }
 
     /* 0x00 */ u8 unk_0x00[0x44];

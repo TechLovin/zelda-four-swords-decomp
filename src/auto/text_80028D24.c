@@ -514,6 +514,11 @@ s32 fn_8002A20C(void);                       // JASDriver::getFrameSamples
 void fn_80040F90(void* addr, u32 size);      // DCStoreRange
 void fn_8004F538(u32 startAddr, u32 length); // AIInitDMA
 
+typedef void (*JASSubFrameCallback)(s16* buffer, u32 count);
+
+extern JASSubFrameCallback lbl_8053A2F0; // called after each DSP frame
+void fn_8002CE0C(s16* left, s16* right); // JASDsp::syncFrame's buffers
+
 extern JASMixCallback lbl_8053A2FC; // sMixCallback
 extern s32 lbl_80539BC4;            // sMixMode
 extern f32 lbl_80539BC8;

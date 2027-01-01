@@ -127,17 +127,24 @@ static inline u32 makeEntryId(s32 arg0, s32 roomX, s32 roomY, s32 layer) {
     return (arg0 << 24) | ((roomX & 0xFF) << 16) | ((roomY & 0xFF) << 8) | (layer & 0xFF);
 }
 
-/* identifies the actor's entry in the scene: 0x244, room and layer */
-static inline u32 UnkActor_makeEntryId(UnkActor* self) {
-    s32 roomY = fn_802D6A9C()->unk_0x18;
-    s32 roomX = fn_802D6A9C()->unk_0x14;
+/* x and y in halves */
+static inline void Vec3f_setSideVelocity(Vec3f* self, s32 x, s32 z) {
+    self->x = lbl_80540C6C * x;
+    self->y = lbl_80540C40;
+    self->z = z;
+}
 
-    return (self->unk_0x244 << 24) | ((roomX & 0xFF) << 16) | ((roomY & 0xFF) << 8) | (self->mLayer & 0xFF);
+static inline void Vec3f_setVelocity(Vec3f* self, s32 x, s32 y, s32 z) {
+    self->x = lbl_80540C6C * x;
+    self->y = lbl_80540C6C * y;
+    self->z = z;
 }
 
 void fn_802C0F20(UnkActor* self) {
     Vec3f normal;
     s32 layer;
+    s32 roomX;
+    s32 roomY;
 
     self->unk_0x238 = self->mParams & 0x7F;
     if (self->unk_0x238 == 11 || self->unk_0x238 == 22) {
@@ -158,7 +165,9 @@ void fn_802C0F20(UnkActor* self) {
     self->unk_0xB0 = 0x20000;
     self->unk_0x264 = self->mParams;
     Vec2f_set(&self->unk_0x268, self->mPos.x, self->mPos.y);
-    self->unk_0x270 = UnkActor_makeEntryId(self);
+    roomY = fn_802D6A9C()->unk_0x18;
+    roomX = fn_802D6A9C()->unk_0x14;
+    self->unk_0x270 = makeEntryId(self->unk_0x244, roomX, roomY, self->mLayer);
     UnkRect_set(&self->mRect, lbl_80540C50, lbl_80540C50, lbl_80540C54, lbl_80540C54);
     UnkRect_set(&self->unk_0x80, lbl_80540C48, lbl_80540C48, lbl_80540C4C, lbl_80540C4C);
 
@@ -173,30 +182,34 @@ void fn_802C0F20(UnkActor* self) {
                 Vec3f velocity;
 
                 Vec3f_set(&velocity, lbl_80540C40, -(f32)randomRange(1, 2), lbl_80540C40);
-                Vec3f_copy(&self->mVelocity, &velocity);
+                Vec3f_assign(&self->mVelocity, &velocity);
             } else {
                 Vec3f velocity;
 
                 Vec3f_set(&velocity, lbl_80540C40, lbl_80540C40, randomRange(1, 3));
-                Vec3f_copy(&self->mVelocity, &velocity);
+                Vec3f_assign(&self->mVelocity, &velocity);
             }
         } else {
+            s32 x;
+            s32 y;
+            s32 z;
+
             layer = self->mLayer;
             if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
                 Vec3f velocity;
-                s32 z = randomRange(1, 3);
-                s32 x = randomRange(-2, 2);
 
+                z = randomRange(1, 3);
+                x = randomRange(-2, 2);
                 Vec3f_set(&velocity, lbl_80540C6C * x, lbl_80540C40, z);
-                Vec3f_copy(&self->mVelocity, &velocity);
+                Vec3f_assign(&self->mVelocity, &velocity);
             } else {
                 Vec3f velocity;
-                s32 z = randomRange(2, 4);
-                s32 y = randomRange(-2, 2);
-                s32 x = randomRange(-2, 2);
 
+                z = randomRange(2, 4);
+                y = randomRange(-2, 2);
+                x = randomRange(-2, 2);
                 Vec3f_set(&velocity, lbl_80540C6C * x, lbl_80540C6C * y, z);
-                Vec3f_copy(&self->mVelocity, &velocity);
+                Vec3f_assign(&self->mVelocity, &velocity);
             }
         }
         if (fn_801F2618(self, &normal, 0)) {
@@ -208,10 +221,14 @@ void fn_802C0F20(UnkActor* self) {
             }
         }
         if (self->unk_0x234 == 0) {
-            u32 id = UnkActor_makeEntryId(self);
-            u32 params = self->mParams;
+            u32 params;
+            u32 id;
             Vec2f pos;
 
+            roomY = fn_802D6A9C()->unk_0x18;
+            roomX = fn_802D6A9C()->unk_0x14;
+            id = makeEntryId(self->unk_0x244, roomX, roomY, self->mLayer);
+            params = self->mParams;
             pos.x = self->mPos.x;
             pos.y = self->mPos.y;
             fn_802D6F38(fn_802D6A9C(), params, pos, id, TRUE);

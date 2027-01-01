@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 #define FP_NAN 1
 #define FP_INFINITE 2
@@ -116,15 +117,16 @@ static inline f32 getLength(f32 x, f32 y) {
 }
 
 void fn_801B5228(UnkActor* self) {
+    const UnkActorData* data = &lbl_804A37E0;
     int i;
 
     fn_801F71A4(&self->mPos.z, self->mTargetZ, lbl_8053EA28, self->mMaxStep);
 
     switch (self->mState) {
     case 8:
-        self->mAnimation = lbl_804A37E0.mAnimations[self->unk_0x250 - 1];
+        self->mAnimation = data->mAnimations[self->unk_0x250 - 1];
         for (i = 0; i < 4; i++) {
-            if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i)) {
+            if (fn_8023F264(i) && isPlayerOnLayer(i, self->mLayer)) {
                 Vec3f* pos = fn_8023E724(i);
 
                 self->mPlayerPos[i].x = pos->x;
@@ -163,7 +165,7 @@ void fn_801B5228(UnkActor* self) {
         if (getLength(dx, dz) < lbl_8053EA10) {
             if (--lbl_8053A118 == 0) {
                 for (i = 0; i < 4; i++) {
-                    if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i)) {
+                    if (fn_8023F264(i) && isPlayerOnLayer(i, self->mLayer)) {
                         fn_80230498(i, &self->mPlayerPos[i], 0x3E, 0xFF, -0x80, -0x80, 1);
                     }
                 }
@@ -182,7 +184,7 @@ void fn_801B5228(UnkActor* self) {
                 f32 z = self->mPos.z;
 
                 for (i = 0; i < 4; i++) {
-                    if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i)) {
+                    if (fn_8023F264(i) && isPlayerOnLayer(i, self->mLayer)) {
                         fn_801F71A4(&self->mPlayerPos[i].z, z, lbl_8053EA28, self->mMaxStep);
                         fn_80230498(i, &self->mPlayerPos[i], 0xB0, 0xFF, -0x80, -0x80, 1);
                     }
@@ -196,8 +198,8 @@ void fn_801B5228(UnkActor* self) {
     }
 
     if (self->mFrameTimer == 0) {
-        self->mFrame = lbl_804A37E0.mFrames[self->mAnimation * 4 + self->mFrameIndex];
-        self->mFrameTimer = lbl_804A37E0.mFrameTimes[self->mAnimation * 4 + self->mFrameIndex];
+        self->mFrame = data->mFrames[self->mAnimation * 4 + self->mFrameIndex];
+        self->mFrameTimer = data->mFrameTimes[self->mAnimation * 4 + self->mFrameIndex];
         self->mFrameIndex++;
         self->mFrameIndex &= 3;
     }

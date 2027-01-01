@@ -4,6 +4,7 @@
 
 #pragma exceptions on
 #pragma use_lmw_stmw on
+#pragma cplusplus on
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
@@ -154,16 +155,8 @@ void fn_801EC7B8(UnkActor* self) {
         fn_801F0D20(self, 0x3A);
         place = fn_80215E98(&self->mResults);
         while (count > 0) {
-            f32 minTime = lbl_80539D40[0];
-            s32 first = -1;
-            s32 j;
+            s32 first = findFirst(crossed, times, self->mPlayerCount);
 
-            for (j = 0; j < self->mPlayerCount; j++) {
-                if (crossed[j] && times[j] <= minTime) {
-                    first = j;
-                    minTime = times[j];
-                }
-            }
             fn_80215FB8(&self->mResults, first, place, times[first]);
             fn_80215D8C(&self->mResults, first);
             if (place == 0 && fn_80215C6C(&self->mResults, first)) {

@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct DestructorChain {
     /* 0x0 */ struct DestructorChain* next;
@@ -132,8 +133,7 @@ static inline UnkStruct_8050EC80* initSaveData(UnkStruct_8050EC80* self) {
 }
 
 void fn_803B961C(void) {
-    initSaveData(&lbl_8050EC80);
-    __register_global_object(&lbl_8050EC80, fn_803B94C4, &lbl_8050EC60);
+    __register_global_object(initSaveData(&lbl_8050EC80), fn_803B94C4, &lbl_8050EC60);
     __register_global_object(fn_803B9160(&lbl_80510C6C), fn_803B95D4, &lbl_80510C60);
     if (!lbl_8053A2AC) {
         fn_80028974(&lbl_804B21AC);

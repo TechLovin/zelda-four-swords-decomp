@@ -74,7 +74,7 @@ public:
     /* 0x10C */ u8 unk_0x10C[0x230 - 0x10C];
     /* 0x230 */ u32 mFlags;
     /* 0x234 */ Vec3f mPrevVelocity;
-    /* 0x240 */ bool unk_0x240; /* result of unkVirtual_0x68 */
+    /* 0x240 */ u8 unk_0x240; /* result of unkVirtual_0x68 */
     /* 0x241 */ u8 unk_0x241[0x3];
     /* 0x244 */ s32 mFixedHealth; /* with flag 0x200 */
 };

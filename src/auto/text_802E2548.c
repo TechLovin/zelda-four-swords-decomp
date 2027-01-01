@@ -28,7 +28,7 @@ typedef struct UnkScene {
     /* 0x60 */ u8 mMapNumbers[100]; // 10 per row, 0xFF: none
 } UnkScene;
 
-extern s32 lbl_804D4768[2][40];
+extern s32 lbl_804D4768[8][10];
 extern s32 lbl_8053ACB0;
 extern const char lbl_8046E9F8[]; // "d_enemy_map%s_%d%d.bin"
 
@@ -41,4 +41,34 @@ static inline s32 UnkScene_getMapNumber(UnkScene* self, s32 x, s32 y) {
     s32 number = self->mMapNumbers[x + y * 10];
 
     return number == 0xFF ? 0 : number;
+}
+
+void fn_802E2548(UnkActor_802E2548* self) {
+    char path[40];
+    const char* name;
+    s32 number;
+    u32 type;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 40; j++) {
+            lbl_804D4768[i][j] = -1;
+        }
+    }
+    lbl_8053ACB0 = 0;
+    self->mMapX = (self->mParams >> 23) & 0xF;
+    self->mMapY = (self->mParams >> 19) & 0xF;
+    name = fn_802D9C7C(fn_802D6A9C(), fn_802D6A9C()->unk_0x04, fn_802D6A9C()->unk_0x08);
+    number = UnkScene_getMapNumber(fn_802D6A9C(), self->mMapX, self->mMapY);
+    type = 'B   ';
+    fn_8006B334(path, lbl_8046E9F8, name, number / 10, number % 10);
+    type += ((name[0] - ' ') << 16) + ((name[1] - ' ') << 8) + (name[2] - ' ');
+    self->mEnemyMap = fn_804032E8(type, path);
+    self->unk_0x248 = 0;
+    self->unk_0x23C = (self->mParams >> 16) & 7;
+    self->unk_0x24C = 0;
+    self->unk_0x24E = 8;
+    self->unk_0x240 = 0;
+    self->unk_0x230 = 2;
 }

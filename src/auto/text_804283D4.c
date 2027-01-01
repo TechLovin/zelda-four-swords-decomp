@@ -128,7 +128,8 @@ typedef struct THPTextureSet {
 
 typedef struct THPPlayer {
     /* 0x000 */ DVDFileInfo mFileInfo;
-    /* 0x03C */ u8 unk_0x3C[0x8];
+    /* 0x03C */ char mMagic[4]; // start of the file's header, size 0x30
+    /* 0x040 */ u32 mVersion;
     /* 0x044 */ u32 mBufSize;
     /* 0x048 */ u32 mAudioMaxSamples;
     /* 0x04C */ f32 mFrameRate;

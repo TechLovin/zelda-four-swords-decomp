@@ -5589,6 +5589,39 @@ void* fn_800CC2A0(void* self, s16 flag) {
     return self;
 }
 
+#pragma cplusplus on
+extern "C" {
+void fn_800DF700(J3DModelData* self);          /* J3DModelData::clear */
+J3DModelData* fn_800DF718(J3DModelData* self); /* J3DModelData::J3DModelData */
+void fn_800DF844(J3DModelData* self);          /* J3DModelData::indexToPtr */
+/* J3DJointTree::makeHierarchy */
+void fn_800E3550(J3DJointTree* self, J3DJoint* joint, const J3DModelHierarchy** hierarchy,
+                 J3DMaterialTable* materialTable, J3DShapeTable* shapeTable);
+void fn_800E36AC(J3DJointTree* self); /* J3DJointTree::findImportantMtxIndex */
+/* J3DShapeTable::initShapeNodes */
+void fn_800E4778(J3DShapeTable* self, J3DDrawMtxData* drawMtxData, J3DVertexData* vertexData);
+void fn_800E47DC(J3DShapeTable* self); /* J3DShapeTable::sortVcdVatCmd */
+
+/* J3DModelLoader's readers of the blocks */
+void fn_800CCAEC(J3DModelLoader* self, const J3DModelInfoBlock* block, u32 flags);
+void fn_800CCCB0(J3DModelLoader* self, const J3DVertexBlock* block);
+void fn_800CCEE8(J3DModelLoader* self, const J3DEnvelopeBlock* block);
+void fn_800CCF80(J3DModelLoader* self, const J3DDrawBlock* block);
+void fn_800CD038(J3DModelLoader* self, const J3DJointBlock* block);
+void fn_800CD648(J3DModelLoader* self, const J3DShapeBlock* block, u32 flags);
+void fn_800CD764(J3DModelLoader* __restrict const self, const J3DTextureBlock* __restrict const block);
+void fn_800CDB84(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags);
+void fn_800CDCD4(J3DModelLoader* self, const J3DMaterialDLBlock* block, u32 flags);
+void fn_800CDE90(J3DModelLoader* self, u32 flags);
+}
+
+/* J3DModelData::makeHierarchy */
+static inline void J3DModelData_makeHierarchy(J3DModelData* self, J3DJoint* joint, const J3DModelHierarchy** hierarchy) {
+    fn_800E3550(&self->mJointTree, joint, hierarchy, &self->mMaterialTable, &self->mShapeTable);
+    fn_800E4778(&self->mShapeTable, &self->mJointTree.mDrawMtxData, J3DModelData_getVertexData(self));
+}
+#pragma cplusplus reset
+
 void fn_800CC5A4(void) {
 
 }

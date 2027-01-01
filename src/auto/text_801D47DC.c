@@ -87,6 +87,7 @@ typedef struct UnkStruct_8053AB10 {
     /* 0x30 */ UnkStruct_8053AB10_30* unk_0x30;
 } UnkStruct_8053AB10;
 
+extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_8053F0C8; /* 0.0f */
 extern const f32 lbl_8053F0CC; /* 0.001f */
@@ -96,13 +97,12 @@ extern const f32 lbl_8053F0D8; /* 1.0f */
 extern const f32 lbl_8053F0DC; /* -1.0f */
 
 UnkScene* fn_802D6A9C(void);
-u8 fn_8030C210(void* self, Vec3f* pos);
-
-static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
-    self->x = x;
-    self->y = y;
-    self->z = z;
+u8 fn_8030C210(void* self, const Vec3f& pos);
+void fn_801D47DC(UnkActor* self);
 }
+
+static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) { self->set(x, y, z); }
+static inline u8 fn_8030C210(void* self, Vec3f* pos) { return fn_8030C210(self, *pos); }
 
 #pragma gen_fsel on
 

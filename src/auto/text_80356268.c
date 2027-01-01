@@ -68,3 +68,70 @@ static inline void Box2f_set(Box2f* box, f32 minX, f32 minY, f32 maxX, f32 maxY)
     box->maxX = maxX;
     box->maxY = maxY;
 }
+
+void fn_80356268(UnkActor_80356268* self) {
+    s32 i;
+
+    self->unk_0x2C0 = self->mParams & 1;
+    self->unk_0x2C4 = (self->mParams >> 4) & 1;
+    self->unk_0x2C8 = (self->mParams >> 8) & 1;
+    self->unk_0x1A4 = 2;
+
+    switch (self->unk_0x2C8) {
+        case 0:
+            switch (self->unk_0x2C0) {
+                case 0:
+                    switch (self->unk_0x2C4) {
+                        case 0:
+                            Box2f_set(&self->mBounds, lbl_805427B4, lbl_805427B8, lbl_805427BC, lbl_805427C0);
+                            Box2f_set(&self->unk_0x080, lbl_805427C4, lbl_805427B8, lbl_805427C8, lbl_805427C0);
+                            break;
+                        case 1:
+                            Box2f_set(&self->mBounds, lbl_805427B4, lbl_805427CC, lbl_805427BC, lbl_805427D0);
+                            Box2f_set(&self->unk_0x080, lbl_805427C4, lbl_805427D4, lbl_805427C8, lbl_805427D8);
+                            break;
+                    }
+                    break;
+                case 1:
+                    switch (self->unk_0x2C4) {
+                        case 0:
+                            Box2f_set(&self->mBounds, lbl_805427B8, lbl_805427B4, lbl_805427C0, lbl_805427BC);
+                            Box2f_set(&self->unk_0x080, lbl_805427B8, lbl_805427C4, lbl_805427C0, lbl_805427C8);
+                            break;
+                        case 1:
+                            Box2f_set(&self->mBounds, lbl_805427CC, lbl_805427B4, lbl_805427D0, lbl_805427BC);
+                            Box2f_set(&self->unk_0x080, lbl_805427D4, lbl_805427C4, lbl_805427D8, lbl_805427C8);
+                            break;
+                    }
+                    break;
+            }
+            break;
+        case 1:
+            Box2f_set(&self->mBounds, lbl_805427D4, lbl_805427DC, lbl_805427D8, lbl_805427C0);
+            Box2f_set(&self->unk_0x080, lbl_805427D4, lbl_805427DC, lbl_805427D8, lbl_805427C0);
+            Box2f_set(&self->unk_0x070, lbl_805427D4, lbl_805427DC, lbl_805427D8, lbl_805427C0);
+            break;
+    }
+
+    for (i = 0; i < 4; i++) {
+        self->unk_0x234[i] = -1;
+        self->unk_0x264[i] = 0;
+        self->unk_0x268[i].unk_0x00 = 1;
+        self->unk_0x268[i].unk_0x04.x = self->unk_0x268[i].unk_0x04.y = self->unk_0x268[i].unk_0x04.z = lbl_80542790;
+        self->unk_0x268[i].unk_0x10 = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x254[i] = -1;
+    }
+    for (i = 0; i < 4; i++) {
+        self->unk_0x244[i] = 0;
+    }
+    self->unk_0x0B8 = 2;
+    self->unk_0x230 = 0;
+    self->unk_0x2B8 = 0;
+    self->unk_0x2BC = 0;
+    self->unk_0x2D0 = -1;
+    self->unk_0x2D4.x = self->unk_0x2D4.y = self->unk_0x2D4.z = lbl_80542790;
+    self->unk_0x2CC = 0;
+    self->unk_0x2E0 = 0;
+}

@@ -36,8 +36,8 @@ static inline UnkActor_801C0DCC* getActor(s32 id) {
 }
 
 static inline u16 getReadyCount(UnkActorGroup_801C0DCC* self) {
+    s32 i;
     u16 readyCount = 0;
-    int i;
 
     for (i = 0; i < self->mCount; i++) {
         UnkActor_801C0DCC* actor = getActor(self->mIds[i]);
@@ -118,12 +118,6 @@ void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {
     }
 
     if (self->mFlags & 0x38) {
-        u32 allReady = getReadyCount(self) >= self->unk_0x2;
-
-        applyFlags(self, allReady);
-        self->mFlags &= ~0x28;
-        if (allReady) {
-            self->mFlags &= ~0x10;
-        }
+        updateActors(self);
     }
 }

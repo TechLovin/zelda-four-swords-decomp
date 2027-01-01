@@ -2671,7 +2671,6 @@ char* double2hex(f64 num, char* buff, print_format format) {
     u8 working_byte;
     char hex_digit;
 
-    p = buff;
     ld = num;
 
     if (format.precision > CONVERSION_BUFF_SIZE - 3) {
@@ -2684,38 +2683,38 @@ char* double2hex(f64 num, char* buff, print_format format) {
 
     if (*dec.sig.text == 'I') {
         if (*(s16*)&ld & 0x8000) {
-            p -= 5;
+            buff -= 5;
             if (format.conversion_char == 'A') {
-                fn_8006D9C0(p, "-INF");
+                fn_8006D9C0(buff, "\0-INF" + 1);
             } else {
-                fn_8006D9C0(p, "-inf");
+                fn_8006D9C0(buff, "-inf");
             }
         } else {
-            p -= 4;
+            buff -= 4;
             if (format.conversion_char == 'A') {
-                fn_8006D9C0(p, "INF");
+                fn_8006D9C0(buff, "INF");
             } else {
-                fn_8006D9C0(p, "inf");
+                fn_8006D9C0(buff, "inf");
             }
         }
-        return p;
+        return buff;
     } else if (*dec.sig.text == 'N') {
         if (*(u8*)&num & 0x80) {
-            p -= 5;
+            buff -= 5;
             if (format.conversion_char == 'A') {
-                fn_8006D9C0(p, "-NAN");
+                fn_8006D9C0(buff, "-NAN");
             } else {
-                fn_8006D9C0(p, "-nan");
+                fn_8006D9C0(buff, "-nan");
             }
         } else {
-            p -= 4;
+            buff -= 4;
             if (format.conversion_char == 'A') {
-                fn_8006D9C0(p, "NAN");
+                fn_8006D9C0(buff, "NAN");
             } else {
-                fn_8006D9C0(p, "nan");
+                fn_8006D9C0(buff, "nan");
             }
         }
-        return p;
+        return buff;
     }
 
     exp_format.justification_options = right_justification;
@@ -5077,6 +5076,7 @@ BOOL __EXIProbe(s32 chan) {
     return rc;
 }
 #pragma use_lmw_stmw reset
+#pragma auto_inline reset
 
 BOOL fn_80072574(s32 chan) {
     EXIControl* exi = &Ecb_804B97D8[chan];
@@ -5406,6 +5406,73 @@ void UnlockedHandler(s32 chan, OSContext* context) {
 
     EXIGetID(chan, 0, &id);
 }
+
+void UnlockedHandler(s32 chan, OSContext* context);
+#pragma use_lmw_stmw on
+s32 EXIGetID(s32 chan, u32 dev, u32* id) {
+    EXIControl* exi = &Ecb_804B97D8[chan];
+    BOOL err;
+    u32 cmd;
+    s32 startTime;
+    BOOL enabled;
+
+    if (chan == 0 && dev == 2 && IDSerialPort1_8053A768 != 0) {
+        *id = IDSerialPort1_8053A768;
+        return 1;
+    }
+
+    if (chan < 2 && dev == 0) {
+        if (!__EXIProbe(chan)) {
+            return 0;
+        }
+
+        if (exi->idTime == ((s32*)0x800030C0)[chan]) {
+            *id = exi->id;
+            return exi->idTime;
+        }
+
+        if (!__EXIAttach(chan, NULL)) {
+            return 0;
+        }
+
+        startTime = ((s32*)0x800030C0)[chan];
+    }
+
+    enabled = OSDisableInterrupts();
+
+    err = !EXILock(chan, dev, (chan < 2 && dev == 0) ? UnlockedHandler : NULL);
+    if (!err) {
+        err = !EXISelect(chan, dev, 0);
+        if (!err) {
+            cmd = 0;
+            err |= !EXIImm(chan, &cmd, 2, 1, NULL);
+            err |= !EXISync(chan);
+            err |= !EXIImm(chan, id, 4, 0, NULL);
+            err |= !EXISync(chan);
+            err |= !EXIDeselect(chan);
+        }
+        EXIUnlock(chan);
+    }
+
+    OSRestoreInterrupts(enabled);
+
+    if (chan < 2 && dev == 0) {
+        fn_800727B4(chan); /* EXIDetach */
+
+        enabled = OSDisableInterrupts();
+        err |= startTime != ((s32*)0x800030C0)[chan];
+        if (!err) {
+            exi->id = *id;
+            exi->idTime = startTime;
+        }
+        OSRestoreInterrupts(enabled);
+
+        return err ? 0 : exi->idTime;
+    }
+
+    return err ? 0 : 1;
+}
+#pragma use_lmw_stmw reset
 
 /* EXIUart.c */
 #define EXI_MAGIC 0xA5FF005A

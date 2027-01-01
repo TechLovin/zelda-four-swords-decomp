@@ -201,3 +201,87 @@ public:
     /* 0x00 */ u8 unk_0x00[0x24];
 }; // size 0x24
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_8053AB10* fn_8013BFEC(UnkStruct_8053AB10* self, JKRHeap* heap) {
+    J2DPrint* print;
+    JUTFont* font;
+
+    self->vtable = lbl_8049F108;
+    fn_80083A68(heap);
+    lbl_8053AB10 = self;
+
+    self->mHeap = fn_80084BAC(-1, heap, false);
+    fn_8008382C(self->mHeap);
+    self->unk_0x08 = new (self->mHeap, 0) J3DDrawBuffer(0x80);
+    self->unk_0x0C = new (self->mHeap, 0) J3DDrawBuffer(0x80);
+    fn_80084D84(self->mHeap);
+    fn_8008382C(heap);
+
+    J2DOrthoGraph* graph = (J2DOrthoGraph*)fn_8008440C(0xD4, heap, 0);
+    if (graph != NULL) {
+        graph = fn_800937B0(graph, 0.0f, 0.0f, lbl_8053A980->getFbWidth(), lbl_8053A980->getEfbHeight(), -10000.0f,
+                            10000.0f);
+    }
+    self->unk_0x10 = graph;
+
+    graph = (J2DOrthoGraph*)fn_8008440C(0xD4, heap, 0);
+    if (graph != NULL) {
+        graph = fn_800937B0(graph, 0.0f, 0.0f, lbl_8053A980->getFbWidth(), lbl_8053A980->getEfbHeight(), -10000.0f,
+                            10000.0f);
+    }
+    self->unk_0x14 = graph;
+
+    font = lbl_8053AD78->mFont;
+    print = (J2DPrint*)fn_8008440C(0x5C, heap, 0);
+    if (print != NULL) {
+        print = fn_8009AAFC(print, font, 0.0f, font->getHeight());
+    }
+    self->mPrint = print;
+
+    JUTTexture* texture = (JUTTexture*)fn_8008440C(0x40, heap, 0);
+    if (texture != NULL) {
+        texture = fn_80092270(texture, lbl_8053A980->getFbWidth(), lbl_8053A980->getEfbHeight(), 4);
+    }
+    self->mTexture = texture;
+
+    UnkStruct_802FFDEC* member20 = (UnkStruct_802FFDEC*)fn_8008440C(0xE464, heap, 0);
+    if (member20 != NULL) {
+        member20 = fn_802FFDEC(member20, heap);
+    }
+    self->unk_0x20 = member20;
+
+    UnkClass_8030E718* member24 = (UnkClass_8030E718*)fn_8008440C(0x85C, heap, 0);
+    if (member24 != NULL) {
+        member24 = fn_8030E718(member24);
+    }
+    self->unk_0x24 = member24;
+
+    UnkObject_8013F378* member28 = (UnkObject_8013F378*)fn_8008440C(0x411C, heap, 0);
+    if (member28 != NULL) {
+        member28 = fn_8013F3E4(member28, heap);
+    }
+    self->unk_0x28 = member28;
+
+    UnkObject_80159484* member2C = (UnkObject_80159484*)fn_8008440C(0x10, heap, 0);
+    if (member2C != NULL) {
+        member2C = fn_801594E8(member2C, heap);
+    }
+    self->unk_0x2C = member2C;
+
+    UnkStruct_80160278* member30 = (UnkStruct_80160278*)fn_8008440C(0x298, heap, 0);
+    if (member30 != NULL) {
+        member30 = fn_801602E8(member30, heap);
+    }
+    self->unk_0x30 = member30;
+
+    const ResTIMG* img = (const ResTIMG*)fn_804030C4('TIMG', lbl_80465970);
+    J2DPicture* picture = (J2DPicture*)fn_8008440C(sizeof(J2DPicture), heap, 0);
+    if (picture != NULL) {
+        picture = fn_80097800(picture, img);
+    }
+    self->mBlackPicture = picture;
+    self->mBlackPicture->setBlackWhite(JUTColor(0x000000FF), JUTColor(0));
+    return self;
+}
+#pragma cplusplus reset

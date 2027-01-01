@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma cplusplus on
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
@@ -91,7 +92,7 @@ void fn_802844F8(UnkPlayer* self) {
         rect.right -= lbl_80540408;
     }
 
-    if (!UnkRect_contains(&rect, &self->mPos) || self->unk_0x3FE >= 40) {
+    if (!UnkRect_containsPoint(&rect, self->mPos.x, self->mPos.y) || self->unk_0x3FE >= 40) {
         if (self->unk_0x3FD == 3) {
             fn_8027E5BC(self, lbl_80540380);
         } else {

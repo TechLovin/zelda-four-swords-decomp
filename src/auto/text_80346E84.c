@@ -144,3 +144,34 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_80346E84(UnkActor_80346E84* self) {
+    if (self->mState != 4 || self->unk_0x260 != 0) {
+        UnkDrawParams params;
+        Mtx mtx;
+        f32 rotationY;
+        f32 scale;
+
+        UnkDrawParams_init(&params);
+        s32 arg6 = 7;
+        params.unk_0x2D = 1;
+        fn_80046898(mtx);
+        rotationY = self->mRotationY;
+        scale = self->mScale;
+        Mtx_setRotationScale(mtx, lbl_80542438, rotationY, lbl_80542438, scale);
+        params.mMtx = &mtx;
+
+        if (self->mState == 3) {
+            arg6 = -1;
+        }
+        if (self->mState == 0 || self->mState == 3 || self->mState == 4) {
+            if (self->mTimer >= 0x100 || !(self->mTimer & 2)) {
+                if (self->mState == 4) {
+                    params.unk_0x1D = 3;
+                }
+                fn_801F06F0(self, lbl_804720A0, 0x2AA, lbl_8054243C, lbl_8054243C, &params, arg6);
+                fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, 0x2AA, 0, 2, -1, 0, 0, 0);
+            }
+        }
+    }
+}

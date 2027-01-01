@@ -77,38 +77,22 @@ static inline UnkActor_80208244* getActor(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
+static inline BOOL isChildActive(const UnkChild_80208244* child) {
+    return child->unk_0x04 == 0 && child->unk_0x20 == 0;
+}
+
 /* makes the remaining children move */
-static inline void moveChildren(UnkActor_80208244* self, s32 direction, u8 steps) {
+static inline void moveChildren(UnkActor_80208244* self, s32 direction, s32 steps) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
+        if (isChildActive(&self->mChildren[i])) {
             UnkActor_80208244* child = getActor(self->mChildren[i].mId);
 
             if (child != NULL) {
                 fn_80209D20(child, direction, steps);
             }
         }
-    }
-}
-
-/* sends the remaining children to their places in a new row */
-static inline void placeChildren(UnkActor_80208244* self) {
-    Vec2f pos;
-    Vec2f step;
-    s32 i;
-
-    fn_80208520(self, &pos, &step);
-    for (i = 0; i < 4; i++) {
-        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-            UnkActor_80208244* child = getActor(self->mChildren[i].mId);
-
-            if (child != NULL) {
-                fn_80209CF4(child, &pos);
-            }
-        }
-        pos.x += step.x;
-        pos.y += step.y;
     }
 }
 
@@ -184,6 +168,8 @@ static inline s32 chooseDirection(UnkActor_80208244* self) {
 }
 
 void fn_80208244(UnkActor_80208244* self, s32 state) {
+    Vec2f pos;
+    Vec2f step;
     s32 direction;
     u8 steps;
 
@@ -200,7 +186,8 @@ void fn_80208244(UnkActor_80208244* self, s32 state) {
         moveChildren(self, direction, steps);
         break;
     case 4:
-        placeChildren(self);
+        fn_80208520(self, &pos, &step);
+        arrangeChildren(self, &pos, &step);
         self->unk_0x230 |= 0x2000;
         break;
     case 5:

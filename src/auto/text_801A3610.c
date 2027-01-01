@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
@@ -68,4 +69,77 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
 
 static inline void setState(UnkActor801A3944* actor, s32 state) {
     actor->unk_0x230 = state;
+}
+
+void fn_801A3610(UnkActor801A3944* actor) {
+    s32 count;
+    s32 i;
+    u32 tag;
+    u32 id;
+    s32 index;
+    Vec3f pos;
+
+    switch (actor->unk_0x230) {
+        case 0:
+            if (actor->unk_0x280 != 0) {
+                break;
+            }
+            for (i = 0; i < actor->unk_0x240; i++) {
+                if (actor->unk_0x244[i] == -1) {
+                    tag = actor->mResTag;
+                    id = actor->mResId;
+                    if (tag == 0) {
+                        index = lbl_8053E5B0 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+                        tag = lbl_804A2C80[index];
+                        id = lbl_804A2C80[index + 1];
+                    }
+
+                    pos.x = actor->mPos.x;
+                    pos.y = actor->mPos.y;
+                    pos.z = actor->mPos.z;
+                    pos.x = (i & 1) ? pos.x - lbl_8053E5B8 * i : pos.x + lbl_8053E5B8 * i;
+                    pos.x += lbl_8053E5BC - lbl_8053E5B8 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+                    pos.y += lbl_8053E5BC - lbl_8053E5B8 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+
+                    actor->unk_0x244[i] = fn_801F9484(fn_801F856C(), tag, actor->mLayer, &pos, id, -1, -1);
+                    if (actor->unk_0x244[i] != 0) {
+                        fn_801F9484(fn_801F856C(), 'HBMB', actor->mLayer, &pos, 0xB, -1, -1);
+                    }
+                }
+            }
+            setState(actor, 1);
+            /* fallthrough */
+        case 1:
+            if (actor->unk_0x280 != 0) {
+                break;
+            }
+            count = 0;
+            for (i = 0; i < actor->unk_0x240; i++) {
+                if (fn_801F666C(fn_801F856C(), actor->unk_0x244[i]) == NULL) {
+                    actor->unk_0x244[i] = -1;
+                    if (actor->unk_0x23C == 0) {
+                        setState(actor, 0);
+                        actor->unk_0x280 = 1200;
+                        return;
+                    }
+                    count++;
+                }
+            }
+            actor->unk_0x280 = 8;
+            if (count == actor->unk_0x240 && actor->unk_0x23C == 1) {
+                actor->unk_0x280 = 1200;
+                setState(actor, 0);
+            }
+            break;
+    }
+
+    if (actor->unk_0x280 > 0) {
+        actor->unk_0x280--;
+    }
+    if (actor->unk_0x284 > 0) {
+        actor->unk_0x284--;
+    }
+    if (actor->unk_0x288 > 0) {
+        actor->unk_0x288--;
+    }
 }

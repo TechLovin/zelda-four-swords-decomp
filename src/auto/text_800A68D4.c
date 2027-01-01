@@ -492,7 +492,8 @@ typedef struct J2DTextBoxEx {
     /* 0x124 */ char* mStringPtr;
     /* 0x128 */ u32 mWhite; // JUtility::TColor
     /* 0x12C */ u32 mBlack; // JUtility::TColor
-    /* 0x130 */ u8 unk_0x130[0x138 - 0x130];
+    /* 0x130 */ u8 mBinding; // horizontal << 2 | vertical
+    /* 0x131 */ u8 unk_0x131[0x138 - 0x131];
     /* 0x138 */ J2DMaterial* mMaterial;
     /* 0x13C */ u16 mAnmVisibilityIndex;
     /* 0x13E */ u8 unk_0x13E[0x140 - 0x13E];

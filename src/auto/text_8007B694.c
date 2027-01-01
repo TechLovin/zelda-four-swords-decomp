@@ -1391,6 +1391,7 @@ BOOL fn_8007DDFC(JKRArchive* self, void* resource) {
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma cplusplus on
+/* JKRCompArchive::getExpandedResSize */
 extern "C" u32 fn_8007DE70(const JKRCompArchive* self, const void* resource) {
     if (self->mArchive.mExpandedSize == 0) {
         return ((const JKRArchiveBase*)self)->getResSize(resource);

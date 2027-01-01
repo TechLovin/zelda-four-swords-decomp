@@ -1,3 +1,144 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+#pragma cplusplus on
+
+struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+}; // size 0xC
+
+struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+
+    Vec2f(const Vec3f& v) {
+        x = v.x;
+        y = v.y;
+    }
+
+    Vec2f& operator-=(const Vec3f& v) {
+        x -= v.x;
+        y -= v.y;
+        return *this;
+    }
+}; // size 0x8
+
+struct Box2f {
+    /* 0x0 */ f32 minX;
+    /* 0x4 */ f32 minY;
+    /* 0x8 */ f32 maxX;
+    /* 0xC */ f32 maxY;
+}; // size 0x10
+
+class UnkActor {
+public:
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[0xC - 0x8];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x3C - 0x18];
+    /* 0x03C */ Vec3f mVelocity;
+    /* 0x048 */ u8 unk_0x048[0x60 - 0x48];
+    /* 0x060 */ Box2f mBox; // relative to mPos
+    /* 0x070 */ u8 unk_0x070[0x114 - 0x70];
+    /* 0x114 */ s32 unk_0x114;
+    /* 0x118 */ u8 unk_0x118[0x230 - 0x118];
+    /* 0x230 */ s32 mState; // 0: waiting, 1: hopping aside, 2: landed, 3: chasing mPlayer
+    /* 0x234 */ Vec3f mTargetVelocity;
+    /* 0x240 */ f32 mAcceleration;
+    /* 0x244 */ f32 mSpeed;
+    /* 0x248 */ s32 mTimer;
+    /* 0x24C */ s32 mPlayer;
+};
+
+extern "C" {
+extern f32 lbl_80539D44[]; // __float_epsilon
+extern const f32 lbl_80540A38; // 0.0f
+extern const f32 lbl_80540A3C;
+extern const f32 lbl_80540A40;
+extern const f32 lbl_80540A44;
+extern const f32 lbl_80540A48;
+extern const f32 lbl_80540A4C;
+extern const f32 lbl_80540A50;
+extern const f32 lbl_80540A54;
+extern const f32 lbl_80540A58; // 32.0f
+extern const f32 lbl_80540A5C; // 0.5f
+extern const f32 lbl_80540A60; // 3.0f
+extern const f32 lbl_80540A64;
+
+u8 fn_801F2618(UnkActor* actor, Vec3f* normal, s32 arg2);
+u8 fn_801F2B20(UnkActor* self, s32 arg1);
+u8 fn_801F2B7C(UnkActor* self, s32 arg1, s32 arg2, s32 arg3);
+u8 fn_801F305C(UnkActor* self);
+s32 fn_801F3D94(UnkActor* self, s32 arg1);
+void fn_801F71A4(f32* value, f32 target, f32 scale, f32 maxStep);
+s32 fn_8023AF14(const Box2f* box, s32 layer, f32 arg2, u8 arg3); /* index of the player in the box, or -1 */
+Vec3f* fn_8023E724(s32 player); /* the player's position */
+void fn_802B6394(UnkActor* self);
+}
+
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}
+
+static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
+    *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x + *(const __vec2x32float__*)&other->x;
+    self->z += other->z;
+}
+
+static inline void Box2f_move(Box2f* box, f32 x, f32 y) {
+    box->minX += x;
+    box->minY += y;
+    box->maxX += x;
+    box->maxY += y;
+}
+
+static inline void Box2f_setMoved(Box2f* box, const Box2f* src, f32 x, f32 y) {
+    box->minX = src->minX;
+    box->minY = src->minY;
+    box->maxX = src->maxX;
+    box->maxY = src->maxY;
+    Box2f_move(box, x, y);
+}
+
+static inline f32 lengthSquared(f32 x, f32 y) {
+    return x * x + y * y;
+}
+
+static inline f32 invSqrt(f32 x) {
+    f32 guess;
+
+    if (x <= lbl_80540A38) {
+        return x;
+    }
+    guess = __frsqrte(x);
+    return lbl_80540A5C * guess * (lbl_80540A60 - x * (guess * guess));
+}
+
+static inline void Vec2f_normalize(Vec2f* v) {
+    f32 squared = lengthSquared(v->x, v->y);
+
+    if (!(squared <= lbl_80540A58 * lbl_80539D44[0])) {
+        f32 scale = invSqrt(squared);
+
+        v->x *= scale;
+        v->y *= scale;
+    }
+}

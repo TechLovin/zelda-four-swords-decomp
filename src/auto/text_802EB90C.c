@@ -160,8 +160,12 @@ static inline void Box2f_setMoved(Box2f* box, const Box2f* src, f32 x, f32 y) {
     Box2f_move(box, x, y);
 }
 
+static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
+    return self->unk_0x131DF[layer];
+}
+
 static inline u8 isSideView(s32 layer) {
-    return fn_802D6A9C()->getUnk131DF(layer);
+    return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
 }
 
 static inline void UnkActor_updateLeader(UnkActor* self) {
@@ -171,20 +175,21 @@ static inline void UnkActor_updateLeader(UnkActor* self) {
     }
 }
 
-extern "C" void fn_802EB90C(UnkActor* self) {
+void fn_802EB90C(UnkActor* self) {
     s32 params;
-    s32 playerLayer;
+    s32 layer;
     s32 i;
+    u8 isFacing;
     Box2f box;
-    f32 x = self->mPos.x;
-    f32 y = self->mPos.y;
+    Vec2f offset;
 
+    Vec2f_set(&offset, self->mPos.x, self->mPos.y);
     if (isSideView(self->mLayer)) {
         Box2f_set(&self->mBox, lbl_805413C0, lbl_805413C4, lbl_805413C8, lbl_805413CC);
     } else {
         Box2f_set(&self->mBox, lbl_805413D0, lbl_805413BC, lbl_805413D4, lbl_805413CC);
     }
-    Box2f_setMoved(&box, &self->mBox, x, y);
+    Box2f_setMoved(&box, &self->mBox, offset.x, offset.y);
     self->mTouchingPlayer = fn_8023AF14(&box, self->mLayer, lbl_805413BC, 0);
 
     switch (self->mState) {
@@ -193,9 +198,8 @@ extern "C" void fn_802EB90C(UnkActor* self) {
                 self->mState = 1;
             }
             break;
-        case 1: {
-            u8 isFacing = FALSE;
-
+        case 1:
+            isFacing = FALSE;
             if (self->mTouchingPlayer >= 0) {
                 if (isSideView(self->mLayer)) {
                     if (fn_80230CFC(self->mTouchingPlayer) == 3 || fn_80230CFC(self->mTouchingPlayer) == 0 ||
@@ -208,19 +212,19 @@ extern "C" void fn_802EB90C(UnkActor* self) {
 
                 if (isFacing == TRUE) {
                     Box2f_set(&self->mBox, lbl_805413D8, lbl_805413DC, lbl_805413E0, lbl_805413E4);
-                    Box2f_setMoved(&box, &self->mBox, x, y);
+                    Box2f_setMoved(&box, &self->mBox, offset.x, offset.y);
                     fn_8022FEB8(&box, self->mLayer, self->mId, 1, 1);
                 }
 
                 UnkActor_updateLeader(self);
                 if (isFacing == TRUE && !fn_8023EFEC(self->mTouchingPlayer) &&
                     self->mTouchingPlayer == fn_8022EA0C(self->mTouchingPlayer) &&
-                    fn_80309D6C(lbl_8053AD30, fn_8030AAF4(self->mLeader), 0x100) != 0 && self->unkVirtual_0x54()) {
+                    fn_80309D6C(lbl_8053AD30, fn_8030AAF4(self->mLeader), 0x100) != 0 &&
+                    UnkActor_unkVirtual_0x54(self)) {
                     self->mIsActive = FALSE;
                 }
             }
             break;
-        }
         case 2:
             self->mTouchingPlayer = self->mPlayer;
             UnkActor_updateLeader(self);
@@ -234,14 +238,13 @@ extern "C" void fn_802EB90C(UnkActor* self) {
                 if (fn_8022F514(i) == TRUE) {
                     if (i == self->mPlayer) {
                         params = self->mType + (i << 24) + ((self->mPlayer << 26) + 0x80000000);
-                        playerLayer = fn_8023DE58(i);
-                        self->mSpawnedIds[i] =
-                            fn_801F9484(fn_801F856C(), 'IMUP', playerLayer, &pos, params, -1, -1);
+                        layer = fn_8023DE58(i);
+                        self->mSpawnedIds[i] = fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
                     }
                 } else if (i == self->mPlayer) {
                     params = self->mType + (i << 24) + ((self->mPlayer << 26) + 0x80000000);
-                    playerLayer = fn_8023DE58(i);
-                    self->mSpawnedIds[i] = fn_801F9484(fn_801F856C(), 'IMUP', playerLayer, &pos, params, -1, -1);
+                    layer = fn_8023DE58(i);
+                    self->mSpawnedIds[i] = fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
                 }
             }
             if (self->unk_0x238 != 1) {
@@ -253,7 +256,7 @@ extern "C" void fn_802EB90C(UnkActor* self) {
         case 3:
             self->mTouchingPlayer = self->mPlayer;
             UnkActor_updateLeader(self);
-            if (self->unkVirtual_0x54()) {
+            if (UnkActor_unkVirtual_0x54(self)) {
                 self->mIsActive = FALSE;
             }
             break;

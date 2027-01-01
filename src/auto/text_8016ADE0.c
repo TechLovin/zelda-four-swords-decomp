@@ -88,6 +88,13 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderObj->efbHeight;
 }
 
+static inline void setTevAlpha(u8 alpha) {
+    GXColor color = lbl_80543F38;
+
+    color.a = alpha;
+    fn_8005EBC4(1, color);
+}
+
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
@@ -97,4 +104,53 @@ static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
 static inline void GXTexCoord2f32(f32 s, f32 t) {
     GXWGFifo.f32 = s;
     GXWGFifo.f32 = t;
+}
+
+void fn_8016ADE0(UnkStruct_8016AD84* self) {
+    if (self->mAlpha != 0) {
+        f32 halfS;
+        f32 halfT;
+        f32 s;
+        f32 t;
+        f32 width;
+        f32 height;
+        f32 scroll;
+        f32 zoom;
+        f32 scaleY;
+        f32 scaleX;
+        GXColor color;
+
+        width = getFbWidth(lbl_8053A980);
+        height = getEfbHeight(lbl_8053A980);
+        scroll = lbl_8053D964 * (self->unk_0x1C0 & 0x7FF);
+        scaleX = lbl_8053D938 / lbl_8053AB10->unk_0x20->unk_0x2380;
+        scaleY = lbl_8053D938 / lbl_8053AB10->unk_0x20->unk_0x2384;
+        zoom = lbl_8053D93C / lbl_8053AB10->unk_0x24->unk_0x858;
+        halfS = zoom * (lbl_8053D940 * (scaleX * getFbWidth(lbl_8053A980)));
+        halfT = zoom * (lbl_8053D940 * (scaleY * getEfbHeight(lbl_8053A980)));
+        s = -lbl_8053AB10->unk_0x24->mViewMtx[0][3] * scaleX;
+        t = -lbl_8053AB10->unk_0x24->mViewMtx[1][3] * scaleY;
+        s -= scroll;
+        t -= scroll;
+
+        fn_8013B460(lbl_8053AB10);
+        fn_8013B1E8(lbl_8053AB10);
+        fn_80092984(self->mTexture, 0);
+
+        color = lbl_80543F38;
+        color.a = self->mAlpha;
+        fn_8005EBC4(1, color);
+        fn_8005F538(0, 3, 0);
+        fn_8005F56C(0);
+
+        fn_8005C24C(0x80, 0, 4);
+        GXPosition3f32(lbl_8053D944, lbl_8053D944, lbl_8053D944);
+        GXTexCoord2f32(s - halfS, t - halfT);
+        GXPosition3f32(width, lbl_8053D944, lbl_8053D944);
+        GXTexCoord2f32(s + halfS, t - halfT);
+        GXPosition3f32(width, height, lbl_8053D944);
+        GXTexCoord2f32(s + halfS, t + halfT);
+        GXPosition3f32(lbl_8053D944, height, lbl_8053D944);
+        GXTexCoord2f32(s - halfS, t + halfT);
+    }
 }

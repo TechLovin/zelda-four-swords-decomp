@@ -156,7 +156,7 @@ typedef struct JPABaseEmitter {
     /* 0x0EC */ JPAEmitterCallBack* mEmitterCallBack;
     /* 0x0F0 */ JPAParticleCallBack* mParticleCallBack;
     /* 0x0F4 */ u32 mStatus;
-    /* 0x0F8 */ u8 unk_0xF8[0x4];
+    /* 0x0F8 */ f32 mEmitCount; // particles still to create, with the fraction left over
     /* 0x0FC */ f32 mScaleOut;
     /* 0x100 */ u32 mTick;
     /* 0x104 */ s16 mWaitTime;

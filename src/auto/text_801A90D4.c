@@ -4,18 +4,18 @@
 
 #pragma exceptions on
 
+#pragma cplusplus on
+
 typedef f32 Mtx[3][4];
 
-typedef struct JKRArchive JKRArchive;
-
-/* Class and slot names follow JSystem (inferred) */
-typedef struct JKRArchiveVtbl {
-    /* 0x00 */ u8 unk_0x00[0x18];
-    /* 0x18 */ void* (*getResource)(JKRArchive* self, u32 type, const char* name);
-} JKRArchiveVtbl;
-
-struct JKRArchive {
-    /* 0x00 */ JKRArchiveVtbl* vtable;
+/* Class, slot and parameter names follow JSystem (inferred) */
+class JKRArchive {
+public:
+    /* 0x08 */ virtual ~JKRArchive();
+    /* 0x0C */ virtual void unmount();
+    /* 0x10 */ virtual bool becomeCurrent(const char* path);
+    /* 0x14 */ virtual void* getResource(const char* path);
+    /* 0x18 */ virtual void* getResource(u32 type, const char* name);
 };
 
 typedef struct UnkStruct_8053AAF8 {

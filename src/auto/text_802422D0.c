@@ -99,6 +99,29 @@ static inline bool UnkBox_contains(const UnkBox* box, const Vec3f* pos) {
     return pos->x >= box->x0 && pos->y >= box->y0 && pos->x < box->x1 && pos->y < box->y1;
 }
 
+/* same code as fn_80248604 */
+static inline void resetTrail(UnkPlayer* player) {
+    s32 i;
+
+    if (player->unk_0x1216 != 0) {
+        return;
+    }
+    if (player->unk_0x454 != 0) {
+        fn_8024B2E0(player);
+        return;
+    }
+    for (i = 0; i < TRAIL_LENGTH; i++) {
+        player->mTrail[i].x = player->mPos.x;
+        player->mTrail[i].y = player->mPos.y;
+        player->mTrail[i].z = player->mPos.z;
+        if (player->mPos.z > lbl_80540034) {
+            player->unk_0x284[i] = 1;
+        } else {
+            player->unk_0x284[i] = 0;
+        }
+    }
+}
+
 static inline UnkKey* getKey(s32 id) {
     return (UnkKey*)fn_801F666C(fn_801F856C(), id);
 }

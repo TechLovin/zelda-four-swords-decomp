@@ -143,8 +143,8 @@ static inline void setCameraRange(UnkStruct_8053AB10_24* camera, f32 x0, f32 y0,
 extern "C" void fn_803717CC(UnkActor* self) {
     fn_803721F4(self);
 
-    if (isInBox(self->mPlayerPos[self->unk_0x39C],
-                UnkBox(lbl_80542E1C, lbl_80542E28, lbl_80542E2C, lbl_80542E30))) {
+    UnkBox area = UnkBox(lbl_80542E1C, lbl_80542E28, lbl_80542E2C, lbl_80542E30);
+    if (area.contains(self->mPlayerPos[self->unk_0x39C])) {
         for (s32 i = 0; i < 4; i++) {
             if (fn_8023ED8C(i)) {
                 fn_80230C6C(i);
@@ -167,13 +167,17 @@ extern "C" void fn_803717CC(UnkActor* self) {
         self->unk_0x244.z = lbl_80542DC4;
         self->unk_0x250.x = (lbl_80542DF4 - self->unk_0x244.x) / lbl_80542E34;
         self->unk_0x250.y = (lbl_80542DF8 - self->unk_0x244.y) / lbl_80542E34;
-        self->unk_0x25C = getCameraHeight() * lbl_80542E04;
+
+        UnkBox box = lbl_8053AB10->unk_0x24->unk_0x164;
+        f32 height = box.getHeight();
+        self->unk_0x25C = height * lbl_80542E04;
         self->unk_0x260 = lbl_80542DFC - self->unk_0x25C;
 
-        f32 y = self->unk_0x244.y;
-        f32 bottom = y + self->unk_0x25C;
-        f32 top = y - self->unk_0x25C;
-        f32 x = self->unk_0x244.x;
+        f32 y, top, bottom, x;
+        y = self->unk_0x244.y;
+        bottom = y + self->unk_0x25C;
+        top = y - self->unk_0x25C;
+        x = self->unk_0x244.x;
 
         lbl_8053AB10->unk_0x24->unk_0x179 = 1;
         setCameraRange(lbl_8053AB10->unk_0x24, x, top, x, bottom);

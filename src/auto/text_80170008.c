@@ -197,7 +197,7 @@ extern "C" void fn_80170008(UnkActor_80170008* self) {
 
         // head
         params.mPaletteMap.mEntries[8] = self->mPalette;
-        fn_801F06F0(self, lbl_804667D8, self->mFrame + 0x7F, lbl_8053DA14, lbl_8053DA14, &params, 7);
+        fn_801F06F0(self, lbl_804667D8, self->mFrame + 0x7F, 1.0f, 1.0f, &params, 7);
 
         // body
         if (self->unk_0x244 == 0) {
@@ -212,7 +212,7 @@ extern "C" void fn_80170008(UnkActor_80170008* self) {
             self->mPos.x = self->mBodyPos[i].x;
             self->mPos.y = self->mBodyPos[i].y;
             self->mPos.z = self->mBodyPos[i].z;
-            fn_801F06F0(self, lbl_804667D8, 0x83, lbl_8053DA14, lbl_8053DA14, &params, 7);
+            fn_801F06F0(self, lbl_804667D8, 0x83, 1.0f, 1.0f, &params, 7);
         }
         self->mPos.x = x;
         self->mPos.y = y;
@@ -227,8 +227,8 @@ extern "C" void fn_80170008(UnkActor_80170008* self) {
         rotationY = self->mRotationY;
         scale = self->mScale;
         Mtx_setRotationScale(mtx, lbl_8053DA10, rotationY, lbl_8053DA10, scale);
-        params.mMtx = &mtx;
         params.unk_0x30 = 0x11;
+        params.mMtx = &mtx;
         if (self->unk_0x094 == 4) {
             params.mPaletteMap.mEntries[6] = self->mPalette;
             params.unk_0x1D = 0;
@@ -236,7 +236,7 @@ extern "C" void fn_80170008(UnkActor_80170008* self) {
         self->mPos.x = self->mTailPos.x;
         self->mPos.y = self->mTailPos.y;
         self->mPos.z = self->mTailPos.z;
-        fn_801F06F0(self, lbl_804667D8, 0x82, lbl_8053DA14, lbl_8053DA14, &params, 7);
+        fn_801F06F0(self, lbl_804667D8, 0x82, 1.0f, 1.0f, &params, 7);
         self->mPos.x = x;
         self->mPos.y = y;
         self->mPos.z = z;

@@ -787,9 +787,13 @@ extern "C" void fn_80093FA0(J2DGrafContext* self) {
 }
 
 #pragma cplusplus on
-u32 fn_80067334(f64 value);                                /* __cvt_fp2unsigned */
-f64 fn_8006FB68(f64 x);                                    /* ceil */
+extern "C" {
+u32 fn_80067334(f64 value);                                 /* __cvt_fp2unsigned */
+f64 fn_8006FB68(f64 x);                                     /* ceil */
 void fn_800600C0(u32 left, u32 top, u32 width, u32 height); /* GXSetScissor */
+}
+
+/* J2DGrafContext::setScissor */
 extern "C" void fn_8009417C(J2DGrafContext* self) {
     TBox2 screen(0.0f, 0.0f, 1024.0f, 1024.0f);
     TBox2 box(self->mScissorBounds);

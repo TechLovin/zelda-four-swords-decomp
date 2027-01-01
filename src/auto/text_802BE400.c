@@ -38,9 +38,6 @@ public:
 
 extern "C" {
 extern void* lbl_8053AAF8;
-extern const f32 lbl_80540C00; /* 0.0f */
-extern const f32 lbl_80540C04; /* 1.0f */
-extern const f32 lbl_80540C08; /* 5.0f */
 
 void fn_80134DE4(void* self, s32 arg1, s32 arg2);
 void fn_801F3518(UnkActor_802BE400* self);

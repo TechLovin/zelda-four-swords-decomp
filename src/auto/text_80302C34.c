@@ -114,7 +114,10 @@ static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     }
 }
 
-static inline s32 signExtend(s32 value, s32 highBits) {
+static inline s32 signExtend(s32 value, s32 bits) {
+    s32 highBits = -1;
+
+    highBits <<= bits;
     return value | highBits;
 }
 
@@ -162,16 +165,23 @@ void fn_80302C34(const UnkSprite* sprite, s32 screen, s32 player, u8 playerMask,
     UnkDrawParams_init(&params);
     x = (sprite->mXHigh << 8) | sprite->mXLow;
     y = sprite->mY;
-    if (x == SPRITE_X_HIDDEN || y == SPRITE_Y_HIDDEN || lbl_8053ACFC[player] >= 0x11) {
+    if (x == SPRITE_X_HIDDEN) {
+        return;
+    }
+    if (y == SPRITE_Y_HIDDEN) {
+        return;
+    }
+    if (lbl_8053ACFC[player] >= 0x11) {
         return;
     }
 
-    /* sign extension */
     if (x >= SPRITE_X_HIDDEN) {
-        x |= ~0xFF;
+        x = (x & 0xFF) | ~0xFF;
     }
     if (y >= SPRITE_Y_HIDDEN) {
-        y |= ~0xFF;
+        s32 highBits = ~0xFF;
+        highBits |= y;
+        y = highBits;
     }
     tile = (sprite->mTileHigh << 8) | sprite->mTileLow;
 
@@ -179,7 +189,9 @@ void fn_80302C34(const UnkSprite* sprite, s32 screen, s32 player, u8 playerMask,
         params.mPaletteMap.unk_0x10.rgba.a = 0xA0;
     }
     if ((playerMask >> player) & 1) {
-        UnkPaletteMap_fill(&params.mPaletteMap, 7);
+        for (int i = 0; i < 16; i++) {
+            params.mPaletteMap.mEntries[i] = 7;
+        }
     } else {
         params.mPaletteMap.mEntries[7] = player + 12;
     }
@@ -191,7 +203,7 @@ void fn_80302C34(const UnkSprite* sprite, s32 screen, s32 player, u8 playerMask,
     pos.y = y;
     pos.z = 0.0f;
     if (lbl_8053ACFC[player] != 0) {
-        fn_80046D7C(mtx, 1.0f - 0.75f * lbl_8053ACFC[player] * 0.0625f, 1.0f, 1.0f + lbl_8053ACFC[player] * 0.0625f);
+        fn_80046D7C(mtx, 1.0f - 0.75f * lbl_8053ACFC[player] / 16.0f, 1.0f, 1.0f + lbl_8053ACFC[player] / 16.0f);
     } else if (lbl_80506DB8[screen][player] == 1) {
         fn_80046D7C(mtx, 1.0f, 1.0f, 0.5f);
     } else {

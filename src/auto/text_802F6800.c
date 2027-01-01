@@ -92,6 +92,38 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const UnkDrawTables lbl_8046F940;
 extern const f32 lbl_80541518; // 1.0f
 
+// Tables of the timed sprites, indexed by UnkDrawParams::mAfterimage (0x80471060-0x804711C8).
+// colours are multiplied by this
+static const UnkColor sMulColors[18] = {
+    { 0xFF, 0xFF, 0xFF, 0xBF }, { 0xFF, 0xFF, 0xFF, 0xBF }, { 0xFF, 0xFF, 0xFF, 0xBF }, { 0xFF, 0xFF, 0xFF, 0xBF },
+    { 0xFF, 0xFF, 0xFF, 0xBF }, { 0xFF, 0xFF, 0xFF, 0xBF }, { 0xFF, 0xFF, 0xFF, 0xBF }, { 0xFF, 0xFF, 0xFF, 0xBF },
+    { 0xFF, 0xFF, 0xFF, 0xBF }, { 0xFF, 0xFF, 0xFF, 0xFF }, { 0xFF, 0xFF, 0xFF, 0x78 }, { 0xFF, 0xFF, 0xFF, 0x7F },
+    { 0xFF, 0xFF, 0xFF, 0xBF }, { 0xFF, 0xFF, 0xFF, 0xBF }, { 0x00, 0x00, 0x00, 0xBF }, { 0x96, 0x96, 0x96, 0xFF },
+    { 0xFF, 0x7F, 0x00, 0xFF }, { 0xFF, 0xFF, 0xFF, 0xBF },
+};
+
+// and this is added
+static const UnkColor sAddColors[18] = {
+    { 0x3F, 0x9F, 0x3F, 0x00 }, { 0x9F, 0x3F, 0x3F, 0x00 }, { 0x3F, 0x3F, 0x9F, 0x00 }, { 0x8F, 0x2F, 0x8F, 0x00 },
+    { 0x3F, 0x9F, 0x3F, 0x00 }, { 0x9F, 0x3F, 0x3F, 0x00 }, { 0x3F, 0x3F, 0x9F, 0x00 }, { 0x8F, 0x2F, 0x8F, 0x00 },
+    { 0x9F, 0x7F, 0x7F, 0x00 }, { 0x00, 0x7F, 0xFF, 0x00 }, { 0x32, 0x32, 0x32, 0x00 }, { 0x7F, 0x7F, 0x7F, 0x00 },
+    { 0x7F, 0x7F, 0x7F, 0x00 }, { 0x00, 0x00, 0x00, 0x00 }, { 0x00, 0x00, 0x00, 0x00 }, { 0x64, 0x64, 0x46, 0x00 },
+    { 0xFF, 0x27, 0x00, 0x00 }, { 0x7F, 0x7F, 0x7F, 0x00 },
+};
+
+static const s32 sDurations[18] = {
+    20, 20, 20, 20, 45, 45, 45, 45, 20, 30, 20, 20, 35, 45, 20, 10, 30, 20,
+};
+
+static const f32 sScales[18] = {
+    1.0f, 1.0f, 1.0f, 1.0f, 2.2f, 2.2f, 2.2f, 2.2f, 1.0f, 0.7f, 1.0f, 1.0f, 0.1f, 2.5f, 1.0f, 1.0f, 1.3f, 1.0f,
+};
+
+// frames between two sprites
+static const s32 sIntervals[18] = {
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 4, 4, 4, 4, 4, 1, 4, 4,
+};
+
 void fn_80046898(Mtx mtx); /* PSMTXIdentity */
 
 static inline s32 min(s32 a, s32 b) {
@@ -164,4 +196,54 @@ static inline void UnkDrawParams_copy(UnkDrawParams* self, const UnkDrawParams* 
 static inline void UnkDrawParams_setPriority(UnkDrawParams* self, u8 layer, u8 priority) {
     self->mLayer = layer;
     self->mPriority = priority;
+}
+
+s32 fn_802F6800(UnkDrawList* self, const Vec3f* pos, void* sob, s32 index, void* texture, void* arg5, const UnkDrawParams* params) {
+    u8 added = FALSE;
+    s32 kind = params->mAfterimage;
+    s32 interval = lbl_8046F940.mIntervals[kind];
+
+    if (self->unk_0xBF98 && ((u32)sob + ((u32)texture + (u32)arg5)) % interval == lbl_8053AAF8->unk_0x5C % interval) {
+        s32 i;
+
+        for (i = 0; i < 256; i++) {
+            UnkTimedSprite* sprite = &self->mTimedSprites[i];
+
+            if (sprite->mTimer == 0) {
+                const Mtx* mtx;
+
+                sprite->mTimer = lbl_8046F940.mDurations[kind];
+                sprite->mScale = lbl_8046F940.mScales[params->mAfterimage];
+                sprite->mDuration = sprite->mTimer;
+                sprite->mPos.x = pos->x;
+                sprite->mPos.y = pos->y;
+                sprite->mPos.z = pos->z;
+                sprite->mSob = sob;
+                sprite->mIndex = index;
+                sprite->mTexture = texture;
+                sprite->unk_0x24 = arg5;
+                UnkColor_mul(&sprite->unk_0x94, &params->unk_0x10, &lbl_8046F940.mMulColors[kind]);
+                UnkColor_add(&sprite->unk_0x98, &params->unk_0x14, &lbl_8046F940.mAddColors[kind]);
+
+                mtx = params->mMtx;
+                UnkDrawParams_copy(&sprite->mParams, params);
+                sprite->mParams.unk_0x2C = 0;
+                sprite->mParams.unk_0x2D = 1;
+                sprite->mParams.unk_0x2E = 0;
+                sprite->mParams.mAfterimage = -1;
+                sprite->mParams.unk_0x38 = 0;
+                UnkDrawParams_setPriority(&sprite->mParams, sprite->mParams.mLayer, sprite->mParams.mPriority - 1);
+                if (mtx != NULL) {
+                    Mtx_copy(*mtx, sprite->mMtx);
+                    sprite->mParams.mMtx = &sprite->mMtx;
+                } else if (lbl_80541518 != sprite->mScale) {
+                    fn_80046898(sprite->mMtx);
+                    sprite->mParams.mMtx = &sprite->mMtx;
+                }
+                added = TRUE;
+                break;
+            }
+        }
+    }
+    return added;
 }

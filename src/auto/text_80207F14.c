@@ -75,6 +75,9 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 
 /* is it time for the children to appear */
 static inline u8 UnkActor_shouldAppear(UnkActor_80207F14* self) {
+    s32 bit;
+    s32 j;
+    s32 i;
     u8 appear = FALSE;
     f32 range = lbl_8053F8E4 * self->unk_0x344;
 
@@ -82,9 +85,7 @@ static inline u8 UnkActor_shouldAppear(UnkActor_80207F14* self) {
     case 0:
         appear = TRUE;
         break;
-    case 1: {
-        s32 i;
-
+    case 1:
         for (i = 0; i < 4; i++) {
             if (fn_801D08B4(self, i, &self->mPos, range)) {
                 appear = TRUE;
@@ -92,24 +93,19 @@ static inline u8 UnkActor_shouldAppear(UnkActor_80207F14* self) {
             }
         }
         break;
-    }
-    case 2: {
-        s32 i;
-
-        for (i = 0; i < 4; i++) {
-            s32 bit = 1 << i;
-
+    case 2:
+        for (j = 0; j < 4; j++) {
+            bit = 1 << j;
             if (self->unk_0x345 & bit) {
-                if (fn_801D0B44(self, i) && !fn_801D0D50(self, i, &self->mPos, range)) {
+                if (fn_801D0B44(self, j) && !fn_801D0D50(self, j, &self->mPos, range)) {
                     appear = TRUE;
                     break;
                 }
-            } else if (fn_801D08B4(self, i, &self->mPos, range)) {
+            } else if (fn_801D08B4(self, j, &self->mPos, range)) {
                 self->unk_0x345 |= bit;
             }
         }
         break;
-    }
     case 3:
         if (self->unk_0x346 != fn_8022461C(&self->mPos, self->mLayer) ||
             self->unk_0x348 != fn_80226850(&self->mPos, self->mLayer)) {
@@ -165,55 +161,14 @@ static inline void UnkActor_spawnChildren(UnkActor_80207F14* self) {
 }
 
 void fn_80207F14(UnkActor_80207F14* self) {
-    u8 appear;
-    f32 range;
-    s32 i;
-
     fn_80207A60(self);
     switch (self->unk_0x248) {
     case 0:
-        appear = FALSE;
-        range = lbl_8053F8E4 * self->unk_0x344;
-        switch (self->unk_0x340) {
-        case 0:
-            appear = TRUE;
-            break;
-        case 1:
-            for (i = 0; i < 4; i++) {
-                if (fn_801D08B4(self, i, &self->mPos, range)) {
-                    appear = TRUE;
-                    break;
-                }
-            }
-            break;
-        case 2:
-            for (i = 0; i < 4; i++) {
-                s32 bit = 1 << i;
-
-                if (self->unk_0x345 & bit) {
-                    if (fn_801D0B44(self, i) && !fn_801D0D50(self, i, &self->mPos, range)) {
-                        appear = TRUE;
-                        break;
-                    }
-                } else if (fn_801D08B4(self, i, &self->mPos, range)) {
-                    self->unk_0x345 |= bit;
-                }
-            }
-            break;
-        case 3:
-            if (self->unk_0x346 != fn_8022461C(&self->mPos, self->mLayer) ||
-                self->unk_0x348 != fn_80226850(&self->mPos, self->mLayer)) {
-                appear = TRUE;
-            }
-            break;
-        }
-        if (appear) {
+        if (UnkActor_shouldAppear(self)) {
             fn_801F3604(self);
             UnkActor_spawnChildren(self);
             fn_80208244(self, 1);
         }
-        break;
-    case 1:
         break;
     case 2:
         if (self->unk_0x24C >= self->unk_0x250) {
@@ -223,6 +178,8 @@ void fn_80207F14(UnkActor_80207F14* self) {
                 fn_80208244(self, 3);
             }
         }
+        break;
+    case 3:
         break;
     }
 }

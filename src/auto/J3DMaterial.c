@@ -264,7 +264,7 @@ public:
     /* 0x44 */ virtual void unkVirtual_0x44();
     /* 0x48 */ virtual void unkVirtual_0x48();
     /* 0x4C */ virtual void unkVirtual_0x4C();
-    /* 0x50 */ virtual void unkVirtual_0x50();
+    /* 0x50 */ virtual u8 getColorChanNum();
     /* 0x54 */ virtual void unkVirtual_0x54();
     /* 0x58 */ virtual void unkVirtual_0x58();
     /* 0x5C */ virtual void unkVirtual_0x5C();
@@ -272,7 +272,7 @@ public:
     /* 0x64 */ virtual void unkVirtual_0x64();
     /* 0x68 */ virtual void unkVirtual_0x68();
     /* 0x6C */ virtual void unkVirtual_0x6C();
-    /* 0x70 */ virtual void unkVirtual_0x70();
+    /* 0x70 */ virtual u8 getCullMode();
     /* 0x74 */ virtual void unkVirtual_0x74();
     /* 0x78 */ virtual void unkVirtual_0x78();
     /* 0x7C */ virtual void unkVirtual_0x7C();
@@ -1119,11 +1119,7 @@ void fn_800BE458(J3DTevStage* __restrict self, const J3DTevStageInfo* __restrict
                               info->mTevColorReg);
     J3DTevStage_setTevColorAB(self, info->mTevColorA, info->mTevColorB);
     J3DTevStage_setTevColorCD(self, info->mTevColorC, info->mTevColorD);
-    self->mTevAlphaAB = (self->mTevAlphaAB & ~0xE0) | (info->mTevAlphaA << 5);
-    self->mTevAlphaAB = (self->mTevAlphaAB & ~0x1C) | (info->mTevAlphaB << 2);
-    self->mTevAlphaAB = (self->mTevAlphaAB & ~0x03) | (info->mTevAlphaC >> 1);
-    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x80) | (info->mTevAlphaC << 7);
-    self->mTevSwapModeInfo = (self->mTevSwapModeInfo & ~0x70) | (info->mTevAlphaD << 4);
+    J3DTevStage_setAlphaABCD(self, info->mTevAlphaA, info->mTevAlphaB, info->mTevAlphaC, info->mTevAlphaD);
     J3DTevStage_setTevAlphaOp(self, info->mTevAlphaOp, info->mTevAlphaBias, info->mTevAlphaScale, info->mTevAlphaClamp,
                               info->mTevAlphaReg);
 }

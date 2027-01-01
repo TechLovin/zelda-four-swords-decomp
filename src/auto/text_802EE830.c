@@ -89,3 +89,43 @@ static inline void UnkStruct_802EE830_init(UnkStruct_802EE830* self) {
     self->unk_0x10 = 0;
     self->unk_0x12 = 0;
 }
+
+void fn_802EE830(UnkActor* self) {
+    self->mEffect = NULL;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->mPos.x = (s32)self->mPos.x / 16 * 16 + 8;
+    self->unk_0x24C = 0;
+    self->unk_0x254 = (self->unk_0x90 >> 17) & 3;
+    self->unk_0x250 = 0;
+    self->unk_0x258 = (self->unk_0x90 >> 12) & 0x1F;
+    self->unk_0x25C = (self->unk_0x90 >> 7) & 0x1F;
+    self->unk_0x276 = 0;
+    self->unk_0x277 = 0;
+    self->unk_0x278 = 0;
+    self->unk_0x268.x = self->mPos.x;
+    self->unk_0x268.y = self->mPos.y;
+    self->unk_0x268.z = self->mPos.z;
+    self->unk_0x268.y -= lbl_80541404;
+    self->unk_0x260 = -1;
+    self->unk_0x264 = -1;
+    self->unk_0x275 = 0xFF;
+    self->unk_0x279 = 0;
+    if (self->unkVirtual_0x34() == TRUE) {
+        self->unk_0x11C = 0;
+        self->mTimg = NULL;
+        self->unk_0x24C = 16;
+    } else {
+        self->mTimg = fn_804032E8('TIMG', lbl_804AA330[self->unk_0x254]);
+        self->mEffect = fn_8013CC50(self->mLayer, &self->mPos, 0x4E, 0, 0, NULL, NULL, 1, lbl_80541418);
+    }
+    UnkStruct_802EE830_init(&self->unk_0x27C[0]);
+    UnkStruct_802EE830_init(&self->unk_0x27C[1]);
+    UnkStruct_802EE830_init(&self->unk_0x27C[2]);
+    UnkStruct_802EE830_init(&self->unk_0x27C[3]);
+    self->unk_0x11F = 1;
+}

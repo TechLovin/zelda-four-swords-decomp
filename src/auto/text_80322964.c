@@ -1,3 +1,67 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+#pragma use_lmw_stmw on
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; // size 0xC
+
+typedef struct UnkRect {
+    /* 0x0 */ f32 left;
+    /* 0x4 */ f32 top;
+    /* 0x8 */ f32 right;
+    /* 0xC */ f32 bottom;
+} UnkRect; // size 0x10
+
+typedef struct UnkActor {
+    /* 0x00 */ u8 unk_0x00[0x4];
+    /* 0x04 */ s32 mLayer;
+    /* 0x08 */ u8 unk_0x08[0xC - 0x8];
+    /* 0x0C */ Vec3f mPos;
+    /* 0x18 */ u8 unk_0x18[0x60 - 0x18];
+    /* 0x60 */ UnkRect mRect;
+} UnkActor;
+
+typedef struct UnkScene {
+    /* 0x00000 */ u8 unk_0x0[0x131DF];
+    /* 0x131DF */ u8 unk_0x131DF[0x10];
+} UnkScene;
+
+extern const f32 lbl_80541ADC;
+extern const f32 lbl_80541B3C;
+extern const f32 lbl_80541B40;
+extern const f32 lbl_80541B44;
+
+u8 fn_801F2618(UnkActor* actor, Vec3f* normal, s32 arg2);
+u8 fn_801F2740(UnkActor* self, s32 player); /* mask of the players touching the actor */
+s32 fn_80230CFC(s32 index);                 /* the player's direction */
+Vec3f* fn_8023E724(s32 player);             /* the player's position */
+UnkScene* fn_802D6A9C(void);
+
+static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
+    return self->unk_0x131DF[layer];
+}
+
+static inline f32 absf(f32 x) {
+    return (f32)__fabs(x);
+}
+
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}
+
+static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
+    self->left = left;
+    self->top = top;
+    self->right = right;
+    self->bottom = bottom;
+}

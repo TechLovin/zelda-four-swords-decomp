@@ -1019,7 +1019,15 @@ public:
 
     /* 0x0DC */ JSUPaneTree mPaneTree;
     /* 0x0F8 */ u8 unk_0x0F8[0x100 - 0x0F8];
-    /* 0x100 */ JUTTexture* mFrameTexture[4];
+    union {
+        /* 0x100 */ JUTTexture* mFrameTexture[4];
+        struct {
+            /* 0x100 */ JUTTexture* mFrameTexture0;
+            /* 0x104 */ JUTTexture* mFrameTexture1;
+            /* 0x108 */ JUTTexture* mFrameTexture2;
+            /* 0x10C */ JUTTexture* mFrameTexture3;
+        };
+    };
     /* 0x110 */ JUTTexture* mContentsTexture;
     /* 0x114 */ TBox2 mContentsBounds;
     /* 0x124 */ JUTPalette* mPalette;
@@ -3533,34 +3541,35 @@ extern "C" void fn_800A122C(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
 }
 
 extern "C" void fn_800A13AC(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, bool mirrorX, bool mirrorY, bool load) {
-    u32 rgba;
     f32 y1;
     f32 x1;
     x1 = x + texture->getWidth();
     y1 = y + texture->getHeight();
+    f32 z = 0.0f;
 
     if (load) {
         fn_80092984(texture, 0);
         fn_800A1938(self, texture, self->mBlack, self->mWhite);
     }
 
-    rgba = 0xFFFFFF00;
-    rgba |= self->mColorAlpha;
+    u32 alpha = self->mColorAlpha;
+    u32 rgba = 0xFFFFFF00;
+    rgba |= alpha;
+    JUTColor color(rgba);
     fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
-    f32 z = 0.0f;
     GXPosition3f32(x, y, z);
-    GXColor1u32(*(JUTColor*)&rgba);
-    GXTexCoord2u16(mirrorX ? 0x8000 : 0, mirrorY ? 0x8000 : 0);
+    GXColor1u32(color);
+    GXTexCoord2s16(mirrorX ? 0x8000 : 0, mirrorY ? 0x8000 : 0);
     GXPosition3f32(x1, y, z);
-    GXColor1u32(*(JUTColor*)&rgba);
-    GXTexCoord2u16(!mirrorX ? 0x8000 : 0, mirrorY ? 0x8000 : 0);
+    GXColor1u32(color);
+    GXTexCoord2s16(mirrorX ? 0 : 0x8000, mirrorY ? 0x8000 : 0);
     GXPosition3f32(x1, y1, z);
-    GXColor1u32(*(JUTColor*)&rgba);
-    GXTexCoord2u16(!mirrorX ? 0x8000 : 0, !mirrorY ? 0x8000 : 0);
+    GXColor1u32(color);
+    GXTexCoord2s16(mirrorX ? 0 : 0x8000, mirrorY ? 0 : 0x8000);
     GXPosition3f32(x, y1, z);
-    GXColor1u32(*(JUTColor*)&rgba);
-    GXTexCoord2u16(mirrorX ? 0x8000 : 0, !mirrorY ? 0x8000 : 0);
+    GXColor1u32(color);
+    GXTexCoord2s16(mirrorX ? 0x8000 : 0, mirrorY ? 0 : 0x8000);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
 

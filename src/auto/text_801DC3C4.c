@@ -94,6 +94,92 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
 
-    dst->z = z;
     *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}
+
+/* random number in [-1, 1) */
+static inline f32 UnkStruct_8053AAF8_getRandomSignedF(UnkStruct_8053AAF8* self) {
+    return lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(self) - lbl_8053F340;
+}
+
+/* thrown up the screen, for side view layers */
+static inline void UnkActor_setSideViewVelocity(UnkActor_801DC3C4* self) {
+    Vec3f velocity;
+
+    velocity.z = lbl_8053F344;
+    velocity.y = lbl_8053F350 - lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    velocity.x = lbl_8053F348 * UnkStruct_8053AAF8_getRandomSignedF(lbl_8053AAF8);
+    Vec3f_copy(&self->mVelocity, &velocity);
+}
+
+static inline void UnkActor_setRandomVelocity(UnkActor_801DC3C4* self) {
+    Vec3f velocity;
+
+    velocity.z = lbl_8053F358 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_8053F358;
+    velocity.y = lbl_8053F354 * UnkStruct_8053AAF8_getRandomSignedF(lbl_8053AAF8);
+    velocity.x = lbl_8053F354 * UnkStruct_8053AAF8_getRandomSignedF(lbl_8053AAF8);
+    Vec3f_copy(&self->mVelocity, &velocity);
+}
+
+static inline s32 spawnActor(s32 type, s32 layer, const Vec3f* pos, s32 params) {
+    return fn_801F8544(fn_801F856C(), type, layer, pos, params);
+}
+
+u8 fn_801DC3C4(UnkActor_801DC3C4* self) {
+    u8 isHit = FALSE;
+    s32 i;
+
+    if (self->mRect.right - self->mRect.left > lbl_8053F344 && self->mRect.bottom - self->mRect.top > lbl_8053F344) {
+        for (i = 0; i < 4; i++) {
+            s32 type;
+
+            if (i == fn_801F285C(self, NULL, &type, 1, i)) {
+                fn_8023B6CC(i);
+                if (fn_801F37AC(self, 0, fn_8023E724(i), 0, type, i)) {
+                    s32 layer;
+                    u8 isSideView;
+                    s32 id;
+
+                    isHit = TRUE;
+                    self->unk_0x2A8++;
+                    layer = self->mLayer;
+                    isSideView = UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+                    id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, 2);
+                    if (id >= 0) {
+                        UnkActor_801DC3C4* rupee = fn_801F666C(fn_801F856C(), id);
+
+                        if (rupee != NULL) {
+                            if (isSideView) {
+                                Vec3f velocity;
+
+                                velocity.z = lbl_8053F344;
+                                velocity.y = lbl_8053F350 - lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+                                velocity.x = lbl_8053F348 * (lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) - lbl_8053F340);
+                                Vec3f_copy(&rupee->mVelocity, &velocity);
+                            } else {
+                                Vec3f velocity;
+
+                                velocity.z = lbl_8053F358 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) + lbl_8053F358;
+                                velocity.y = lbl_8053F354 * (lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) - lbl_8053F340);
+                                velocity.x = lbl_8053F354 * (lbl_8053F34C * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) - lbl_8053F340);
+                                Vec3f_copy(&rupee->mVelocity, &velocity);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (isHit) {
+            self->unk_0xF8 = 0;
+            self->mVelocity.x = lbl_8053F344;
+            self->mVelocity.y = lbl_8053F344;
+            self->mVelocity.z = lbl_8053F344;
+            self->mPos.z = lbl_8053F344;
+            fn_801D22DC(&self->mAnim, 1, 0, 0);
+            fn_801F0E34(self, 0x40054, 0);
+            fn_801DADD0(fn_801DAC6C());
+        }
+    }
+    return isHit;
 }

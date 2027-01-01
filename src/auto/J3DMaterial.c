@@ -1416,6 +1416,31 @@ void fn_800BECFC(void) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+extern "C" void fn_800BED00(J3DMaterial* self) {
+    if (!lbl_80536C50.mMatPacket->checkFlag(J3DDrawPacket::LOCKED)) {
+        lbl_80536C50.mMatPacket->mDiffFlag = self->mDiffFlag;
+
+        J3DDisplayListObj* dlObj = lbl_80536C50.mMatPacket->mpDisplayListObj;
+
+        fn_800BC308(dlObj);
+        self->mTevBlock->load();
+        self->mIndBlock->load();
+        self->mPEBlock->load();
+        fn_800D06F0(self->mTexGenBlock->getTexGenNum(), self->mColorBlock->getColorChanNum(),
+                    self->mTevBlock->getTevStageNum(), self->mIndBlock->getIndTexStageNum(),
+                    self->mColorBlock->getCullMode());
+        self->mTexGenBlock->load();
+        self->mColorBlock->load();
+        J3DGDSetNumChans(self->mColorBlock->getColorChanNum());
+        J3DGDSetNumTexGens(self->mTexGenBlock->getTexGenNum());
+        fn_800BC368(dlObj);
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
 extern "C" void fn_800BEFF8(J3DMaterial* self) {
     J3DDisplayListObj* dlObj = self->mSharedDLObj;
 

@@ -109,9 +109,9 @@ public:
 /* Everyone is registered: picks one to three different bits by the number of players */
 static inline void pickRandomBits(UnkActor_80207830* self) {
     s32 values[4];
-    s32 i;
-    s32 remaining;
     s32 pickCount = 1;
+    s32 remaining;
+    s32 i;
 
     self->unk_0x2A8 = TRUE;
     switch (fn_80138A30(lbl_8053AAF8)) {
@@ -143,13 +143,16 @@ static inline void pickRandomBits(UnkActor_80207830* self) {
 #pragma cplusplus on
 extern "C" void fn_80207830(UnkActor_80207830* __restrict self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
     if (self->unk_0x2B0[index].unk_0x4 == 0) {
-        f32 x = pos->x;
-        f32 y = pos->y;
-        f32 z = pos->z;
+        f32 z;
+        f32 y;
+        f32 x;
         u8 isLast;
         u8 isFirst;
         s32 i;
 
+        x = pos->x;
+        y = pos->y;
+        z = pos->z;
         self->unk_0x2B0[index].unk_0x4 = TRUE;
         self->unk_0x2B0[index].unk_0x8 = arg2;
         self->unk_0x2B0[index].unk_0xC = arg3;
@@ -173,48 +176,7 @@ extern "C" void fn_80207830(UnkActor_80207830* __restrict self, u16 index, s32 a
         if (isFirst) {
             self->unk_0x2AA = lbl_8053F8C8[fn_80138A30(lbl_8053AAF8) - 1];
         } else if (isLast && self->unk_0x2AA != 0) {
-            s32 values[4];
-            s32 j;
-            s32 remaining;
-            s32 pickCount = 1;
-
-            self->unk_0x2A8 = TRUE;
-            switch (fn_80138A30(lbl_8053AAF8)) {
-                case 3:
-                    pickCount = 2;
-                    break;
-                case 4:
-                    pickCount = 3;
-                    break;
-            }
-
-            for (j = 0; j < 4; j++) {
-                values[j] = j;
-            }
-            remaining = 4;
-            for (j = 0; j < pickCount; j++) {
-                s32 value = values[fn_801CD664(remaining)];
-
-                self->unk_0x2A9 |= 1 << value;
-                if (remaining > 0) {
-                    u8 found = FALSE;
-                    s32 k;
-
-                    for (k = 0; k < remaining; k++) {
-                        if (!found) {
-                            if (value == values[k]) {
-                                found = TRUE;
-                            }
-                        } else {
-                            values[k - 1] = values[k];
-                        }
-                    }
-                    if (found) {
-                        remaining--;
-                    }
-                }
-            }
-            self->unkVirtual_0xA8();
+            pickRandomBits(self);
         }
     }
 }

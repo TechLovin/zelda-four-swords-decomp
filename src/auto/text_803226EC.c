@@ -50,3 +50,50 @@ static inline f32 bitsToFloat(u32 bits) {
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541AEC;
 }
+
+void fn_803226EC(UnkActor_803226EC* self) {
+    if (self->mState == 0 || self->mState == 5 || self->mState == 6 || self->mState == 7 || self->mState == 8 ||
+        self->unk_0x094 == 2) {
+        if (self->mFrameTimer <= 0) {
+            self->mFrame ^= 1;
+            self->mFrameTimer = 10;
+        }
+    } else if (self->mState == 2) {
+        if (self->mIsStarting == 1) {
+            if (self->mStartDelay > 0) {
+                if (self->mFrameTimer <= 0) {
+                    self->mFrame ^= 1;
+                    self->mFrameTimer = 10;
+                }
+                self->mStartDelay--;
+            } else {
+                self->mStepsLeft = (s32)(lbl_80541B38 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 40;
+                self->mStep = self->mTargetStep - self->mStepsLeft % 7;
+                if (self->mStep < 0) {
+                    self->mStep += 7;
+                }
+                self->mFrame = lbl_80471784[self->unk_0x288][self->mStep];
+                self->mFrameTimer = 5;
+                self->mIsStarting = 0;
+            }
+        } else if (self->mFrameTimer <= 0) {
+            if (self->mStepsLeft > 7) {
+                self->mFrameTimer = 5;
+            } else {
+                if (self->mStepsLeft < 0) {
+                    self->mStepsLeft = 0;
+                }
+                self->mFrameTimer = lbl_80471760[7 - self->mStepsLeft];
+            }
+            self->mStep++;
+            self->mStep %= 7;
+            self->mFrame = lbl_80471784[self->unk_0x288][self->mStep];
+            fn_801F0E34(self, 0x3006A, 0);
+            self->mStepsLeft--;
+        }
+    }
+
+    if (self->mFrameTimer >= 0) {
+        self->mFrameTimer--;
+    }
+}

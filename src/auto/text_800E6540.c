@@ -290,7 +290,8 @@ static inline u32 JPAChildShape_getTexIdx(const JPAChildShape* self) {
 typedef struct JPAExTexShapeData {
     /* 0x00 */ u8 unk_0x0[0x8];
     /* 0x08 */ u32 mFlags; // 0x1: indirect texture, 0x100: second texture
-    /* 0x0C */ u8 unk_0xC[0x19];
+    /* 0x0C */ f32 mIndTexMtx[2][3];
+    /* 0x24 */ s8 mIndTexMtxExp;
     /* 0x25 */ u8 mIndTexIdx;
     /* 0x26 */ u8 mSecondTexIdx;
 } JPAExTexShapeData;

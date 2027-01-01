@@ -169,10 +169,44 @@ f32 fn_803832BC(char* dst, u32 messageId, s32 arg2, char* dst2, char* dst3);
 class J2DScreen {
 public:
     J2DScreen() { fn_8009C4EC(this); }
-    void* operator new(u32 size) { return fn_80084370(size); }
 
     J2DPane* search(u64 tag) { return ((J2DPane*)this)->search(tag); }
 
     /* 0x000 */ u8 unk_0x000[0x118];
 }; // size 0x118
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkPrologueScreen* fn_8044C260(UnkPrologueScreen* self) {
+    self->mVtable = lbl_804B1D20;
+    lbl_8053AF38 = self;
+
+    self->mScreen = new J2DScreen();
+    fn_8009C69C(self->mScreen, lbl_80490FA0, 0x1100000, lbl_80529DEC.unk_0x10);
+    self->mTextScreen = new J2DScreen();
+    fn_8009C69C(self->mTextScreen, lbl_80490FB0, 0x1100000, lbl_80529DEC.unk_0x10);
+
+    JUTFont* font = lbl_8053AD78->mFont;
+    ((J2DTextBox*)self->mTextScreen->search('Tp01'))->setFont(font);
+    font = lbl_8053AD78->mFont;
+    ((J2DTextBox*)self->mTextScreen->search('Tp02'))->setFont(font);
+
+    fn_803832BC(fn_8009F0D0(self->mTextScreen->search('Tp01')), 0x14A, 0, 0, 0);
+    fn_803832BC(fn_8009F0D0(self->mTextScreen->search('Tp02')), 0x14A, 0, 0, 0);
+
+    self->unk_0x0C = lbl_80543DCC + fn_80095FB4(self->mTextScreen->search('Tp01'))->y0;
+    self->unk_0x10 = lbl_80543DCC + fn_80095FB4(self->mTextScreen->search('Tp02'))->y0;
+
+    f32 height = self->mTextScreen->search('Tp01')->mBounds.getHeight();
+    J2DPane* pane = self->mTextScreen->search('Tp01');
+    self->mTextScreen->search('Tp01')->resize(pane->mBounds.getWidth(), lbl_80543DD0 * height);
+    pane = self->mTextScreen->search('Tp02');
+    self->mTextScreen->search('Tp02')->resize(pane->mBounds.getWidth(), lbl_80543DD0 * height);
+
+    ((J2DPicture*)self->mTextScreen->search('Pblk01'))->setBlackWhite(JUTColor(0), JUTColor(0));
+
+    self->unk_0x18 = 0;
+    self->unk_0x14 = lbl_80543DC8;
+    return self;
+}
 #pragma cplusplus reset

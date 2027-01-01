@@ -1,6 +1,8 @@
 /* Functions from 0x800FE8C0 to 0x800FEB78, found by decomp-toolkit. */
 #include "common.h"
 
+#pragma exceptions on
+
 typedef struct UnkAnim {
     /* 0x00 */ s32 mAnim;
     /* 0x04 */ s32 mPrevAnim;

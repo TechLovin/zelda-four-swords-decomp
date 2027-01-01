@@ -483,7 +483,7 @@ static inline JAISe* JAISeMgr_newSe(JAISeMgr* self, s32 category, u32 priority) 
     if (se == 0) {
         return 0;
     }
-    fn_80086F58(&categoryMgr->mSeList, &se->mLink);
+    JSUPtrList_append(&categoryMgr->mSeList, &se->mLink);
     return se;
 }
 

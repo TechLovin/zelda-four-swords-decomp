@@ -52,9 +52,11 @@ void fn_802D6F38(void* self, u32 arg1, Vec2f pos, u32 arg3, u8 add);
 void fn_8037AE30(void* self);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
@@ -69,4 +71,67 @@ static inline s32 getLeader(s32 player) {
         leader = fn_8022F3DC(player);
     }
     return leader;
+}
+
+u8 fn_802BFF30(UnkActor_802BFF30* self, s32 player) {
+    s32 leader = getLeader(player);
+    s32 index;
+    s32 i;
+
+    if (lbl_8053AAF8->unk_0x7E == 1) {
+        if (!fn_802308E0(leader)) {
+            return FALSE;
+        }
+    } else {
+        if (!fn_8023077C()) {
+            return FALSE;
+        }
+        fn_8037AE30(lbl_8053AD70);
+    }
+
+    index = self->unk_0x238;
+    if (self->unk_0x23C == 2) {
+        index += 11;
+    }
+
+    for (i = 0; i < 4; i++) {
+        Vec3f playerPos;
+        Vec3f pos;
+
+        Vec3f_copy(&playerPos, fn_8023E724(i));
+        Vec3f_set(&pos, lbl_80540C38 + playerPos.x, playerPos.y - lbl_80540C3C, playerPos.z);
+
+        if (lbl_8053AAF8->unk_0x7E == 1) {
+            if (fn_8022F514(i) == TRUE) {
+                if (leader == fn_8022F3DC(i)) {
+                    if (i == player) {
+                        fn_801F9484(fn_801F856C(), 'IMUP', fn_8023DE58(i), &pos,
+                                    lbl_8046D4F0[index] + (player << 26) + (i << 24), -1, -1);
+                    } else {
+                        fn_801F9484(fn_801F856C(), 'IMUP', fn_8023DE58(i), &pos,
+                                    lbl_8046D4F0[index] + (player << 26) + 0x30000000 + (i << 24), -1, -1);
+                    }
+                }
+            } else if (i == leader) {
+                if (i == player) {
+                    fn_801F9484(fn_801F856C(), 'IMUP', fn_8023DE58(i), &pos,
+                                lbl_8046D4F0[index] + (player << 26) + (i << 24), -1, -1);
+                } else {
+                    fn_801F9484(fn_801F856C(), 'IMUP', fn_8023DE58(i), &pos,
+                                lbl_8046D4F0[index] + (player << 26) + 0x30000000 + (i << 24), -1, -1);
+                }
+            }
+        } else if (i == player) {
+            fn_801F9484(fn_801F856C(), 'IMUP', fn_8023DE58(i), &pos, lbl_8046D4F0[index] + (player << 26) + (i << 24),
+                        -1, -1);
+        } else {
+            fn_801F9484(fn_801F856C(), 'IMUP', fn_8023DE58(i), &pos,
+                        lbl_8046D4F0[index] + (player << 26) + 0x30000000 + (i << 24), -1, -1);
+        }
+    }
+
+    if (self->unk_0x244 >= 0) {
+        fn_802D6F38(fn_802D6A9C(), self->unk_0x264, self->unk_0x268, self->unk_0x270, FALSE);
+    }
+    return TRUE;
 }

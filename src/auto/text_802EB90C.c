@@ -107,6 +107,21 @@ UnkScene* fn_802D6A9C(void);
 s32 fn_802F9908(void* arg0, s32 layer, s32 index);
 u32 fn_80309D6C(void* self, s32 port, u32 mask); // pressed
 s32 fn_8030AAF4(s32 player);
+void fn_802EB90C(UnkActor* self);
+}
+
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f; // size 0x8
+
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
+static inline u8 UnkActor_unkVirtual_0x54(UnkActor* self) {
+    return self->unkVirtual_0x54();
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
@@ -159,12 +174,12 @@ static inline void UnkActor_updateLeader(UnkActor* self) {
 extern "C" void fn_802EB90C(UnkActor* self) {
     s32 params;
     s32 playerLayer;
+    s32 i;
     Box2f box;
-    f32 y = self->mPos.y;
     f32 x = self->mPos.x;
-    s32 layer = self->mLayer;
+    f32 y = self->mPos.y;
 
-    if (fn_802D6A9C()->getUnk131DF(layer)) {
+    if (isSideView(self->mLayer)) {
         Box2f_set(&self->mBox, lbl_805413C0, lbl_805413C4, lbl_805413C8, lbl_805413CC);
     } else {
         Box2f_set(&self->mBox, lbl_805413D0, lbl_805413BC, lbl_805413D4, lbl_805413CC);
@@ -182,9 +197,7 @@ extern "C" void fn_802EB90C(UnkActor* self) {
             u8 isFacing = FALSE;
 
             if (self->mTouchingPlayer >= 0) {
-                s32 layer = self->mLayer;
-
-                if (fn_802D6A9C()->getUnk131DF(layer)) {
+                if (isSideView(self->mLayer)) {
                     if (fn_80230CFC(self->mTouchingPlayer) == 3 || fn_80230CFC(self->mTouchingPlayer) == 0 ||
                         fn_80230CFC(self->mTouchingPlayer) == 1) {
                         isFacing = TRUE;
@@ -211,7 +224,7 @@ extern "C" void fn_802EB90C(UnkActor* self) {
         case 2:
             self->mTouchingPlayer = self->mPlayer;
             UnkActor_updateLeader(self);
-            for (s32 i = 0; i < 4; i++) {
+            for (i = 0; i < 4; i++) {
                 Vec3f playerPos;
                 Vec3f pos;
 

@@ -78,7 +78,7 @@ static inline bool drawPlayerScreens(UnkStruct_802FF0EC* self) {
             s32 size = 0;
             s32 alpha = 0xFF;
             if (fn_80301D30(i) == 1) {
-                size = lbl_8053ACF0[i] >> 1;
+                size = getFadeTimer(i) >> 1;
             } else if (fn_80301D30(i) == 2 &&
                        (fn_8030A364(lbl_8053AD30, fn_8030AAF4(i)) || lbl_80506D88[i] == lbl_80506D98[i])) {
                 alpha = (0x10 - lbl_8053ACF0[i]) * 0x10;

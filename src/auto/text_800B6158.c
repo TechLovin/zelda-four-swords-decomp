@@ -483,7 +483,8 @@ typedef struct J2DTextBoxEx {
     /* 0x0B2 */ u8 mAlpha;
     /* 0x0B3 */ u8 mColorAlpha;
     /* 0x0B4 */ bool mInfluencedAlpha;
-    /* 0x0B5 */ u8 unk_0x0B5[0x104 - 0xB5];
+    /* 0x0B5 */ u8 unk_0x0B5[0x100 - 0xB5];
+    /* 0x100 */ JUTFont* mFont;
     /* 0x104 */ u32 mCharColor;     // JUtility::TColor
     /* 0x108 */ u32 mGradientColor; // JUtility::TColor
     /* 0x10C */ f32 unk_0x10C[2];

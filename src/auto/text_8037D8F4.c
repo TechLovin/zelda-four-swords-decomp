@@ -143,12 +143,10 @@ void fn_8037D8F4(UnkActor* self) {
     }
 
     switch (self->mState) {
-        default:
+        case 2:
             break;
-        case 0: {
-            s32 layer = self->mLayer;
-
-            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
+        case 0:
+            if (UnkActor_getSceneUnk131DF(self)) {
                 self->mVelocity.y += lbl_80543098;
                 if (self->mVelocity.y > lbl_80543090) {
                     self->mState = 1;
@@ -160,15 +158,14 @@ void fn_8037D8F4(UnkActor* self) {
                 }
             }
             break;
-        }
-        case 1: {
-            s32 layer = self->mLayer;
+        case 1:
+            if (UnkActor_getSceneUnk131DF(self)) {
+                f32 offset;
 
-            if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
                 self->mVelocity.y += lbl_80543098;
-                Vec3f_set(&probe, self->mPos.x, self->mPos.y + (self->mParams == 0 ? lbl_8054309C : lbl_805430A0),
-                          self->mPos.z);
-                if (self->vtable->unk_0x4C(self, self->mLayer, &probe) == TRUE) {
+                offset = self->mParams == 0 ? lbl_8054309C : lbl_805430A0;
+                Vec3f_set(&probe, self->mPos.x, self->mPos.y + offset, self->mPos.z);
+                if (FALSE) {
                     self->mBounces--;
                     if (self->mBounces <= 0) {
                         self->mVelocity.y = lbl_80543090;
@@ -193,7 +190,6 @@ void fn_8037D8F4(UnkActor* self) {
                 }
             }
             break;
-        }
     }
 
     box.min.x = self->mHitBox.min.x;

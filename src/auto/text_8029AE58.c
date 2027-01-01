@@ -37,6 +37,15 @@ struct Vec3f {
 };
 
 struct TBox2 {
+    bool isInside(const Vec3f& pos) const { return pos.x >= x0 && pos.y >= y0 && pos.x < x1 && pos.y < y1; }
+
+    void move(const Vec3f& offset) {
+        x0 += offset.x;
+        y0 += offset.y;
+        x1 += offset.x;
+        y1 += offset.y;
+    }
+
     /* 0x0 */ f32 x0;
     /* 0x4 */ f32 y0;
     /* 0x8 */ f32 x1;

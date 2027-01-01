@@ -127,24 +127,16 @@ static inline u32 makeEntryId(s32 arg0, s32 roomX, s32 roomY, s32 layer) {
     return (arg0 << 24) | ((roomX & 0xFF) << 16) | ((roomY & 0xFF) << 8) | (layer & 0xFF);
 }
 
-/* x and y in halves */
-static inline void Vec3f_setSideVelocity(Vec3f* self, s32 x, s32 z) {
-    self->x = lbl_80540C6C * x;
-    self->y = lbl_80540C40;
-    self->z = z;
-}
 
-static inline void Vec3f_setVelocity(Vec3f* self, s32 x, s32 y, s32 z) {
-    self->x = lbl_80540C6C * x;
-    self->y = lbl_80540C6C * y;
-    self->z = z;
-}
 
 void fn_802C0F20(UnkActor* self) {
     Vec3f normal;
     s32 layer;
     s32 roomX;
     s32 roomY;
+    s32 x;
+    s32 y;
+    s32 z;
 
     self->unk_0x238 = self->mParams & 0x7F;
     if (self->unk_0x238 == 11 || self->unk_0x238 == 22) {
@@ -181,35 +173,33 @@ void fn_802C0F20(UnkActor* self) {
             if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
                 Vec3f velocity;
 
-                Vec3f_set(&velocity, lbl_80540C40, -(f32)randomRange(1, 2), lbl_80540C40);
-                Vec3f_assign(&self->mVelocity, &velocity);
+                y = fn_801CD664(2) + 1;
+                Vec3f_set(&velocity, lbl_80540C40, -(f32)y, lbl_80540C40);
+                Vec3f_copy(&self->mVelocity, &velocity);
             } else {
                 Vec3f velocity;
 
-                Vec3f_set(&velocity, lbl_80540C40, lbl_80540C40, randomRange(1, 3));
-                Vec3f_assign(&self->mVelocity, &velocity);
+                z = fn_801CD664(3) + 1;
+                Vec3f_set(&velocity, lbl_80540C40, lbl_80540C40, z);
+                Vec3f_copy(&self->mVelocity, &velocity);
             }
         } else {
-            s32 x;
-            s32 y;
-            s32 z;
-
             layer = self->mLayer;
             if (UnkScene_getUnk131DF(fn_802D6A9C(), layer)) {
                 Vec3f velocity;
 
-                z = randomRange(1, 3);
+                z = fn_801CD664(3) + 1;
                 x = randomRange(-2, 2);
                 Vec3f_set(&velocity, lbl_80540C6C * x, lbl_80540C40, z);
-                Vec3f_assign(&self->mVelocity, &velocity);
+                Vec3f_copy(&self->mVelocity, &velocity);
             } else {
                 Vec3f velocity;
 
-                z = randomRange(2, 4);
+                z = fn_801CD664(3) + 2;
                 y = randomRange(-2, 2);
                 x = randomRange(-2, 2);
                 Vec3f_set(&velocity, lbl_80540C6C * x, lbl_80540C6C * y, z);
-                Vec3f_assign(&self->mVelocity, &velocity);
+                Vec3f_copy(&self->mVelocity, &velocity);
             }
         }
         if (fn_801F2618(self, &normal, 0)) {

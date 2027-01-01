@@ -2335,17 +2335,17 @@ void fn_800C6600(const J3DAnmTevRegKey* self, u16 idx, GXColor* color);
 }
 
 /* J3DMatColorAnm::calc */
-static inline void J3DMatColorAnm_calc(const J3DMaterialValueAnm* anm, GXColor* color) {
+static inline void J3DMatColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColor* color) {
     ((const J3DAnmColorVirtual*)anm->mAnmData)->getColor(anm->mAnmIndex, color);
 }
 
 /* J3DTevColorAnm::calc */
-static inline void J3DTevColorAnm_calc(const J3DMaterialValueAnm* anm, GXColorS10* color) {
+static inline void J3DTevColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColorS10* color) {
     fn_800C6334((const J3DAnmTevRegKey*)anm->mAnmData, anm->mAnmIndex, color);
 }
 
 /* J3DTevKColorAnm::calc */
-static inline void J3DTevKColorAnm_calc(const J3DMaterialValueAnm* anm, GXColor* color) {
+static inline void J3DTevKColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColor* color) {
     fn_800C6600((const J3DAnmTevRegKey*)anm->mAnmData, anm->mAnmIndex, color);
 }
 

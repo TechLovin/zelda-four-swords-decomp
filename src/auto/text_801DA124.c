@@ -39,16 +39,31 @@ typedef struct UnkAnim_801DA7C0 {
 } UnkAnim_801DA7C0;
 
 typedef struct UnkList_801DAEAC UnkList_801DAEAC; /* see text_801DAEAC.c */
-typedef struct UnkClass_801DA504 UnkClass_801DA504;
 
-typedef struct UnkVtable_801DA504 {
-    /* 0x00 */ void* unk_0x00[0x4C / 4];
-    /* 0x4C */ u8 (*unk_0x4C)(UnkClass_801DA504* self, s32 layer, const Vec3f* pos); /* is the position blocked? */
-} UnkVtable_801DA504;
+#pragma cplusplus on
 
 /* See text_801DA504.c */
 struct UnkClass_801DA504 {
-    /* 0x000 */ UnkVtable_801DA504* vtable;
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual void unkVirtual_0x10();
+    /* 0x14 */ virtual void unkVirtual_0x14();
+    /* 0x18 */ virtual void unkVirtual_0x18();
+    /* 0x1C */ virtual void unkVirtual_0x1C();
+    /* 0x20 */ virtual void unkVirtual_0x20();
+    /* 0x24 */ virtual void unkVirtual_0x24();
+    /* 0x28 */ virtual void unkVirtual_0x28();
+    /* 0x2C */ virtual void unkVirtual_0x2C();
+    /* 0x30 */ virtual void unkVirtual_0x30();
+    /* 0x34 */ virtual void unkVirtual_0x34();
+    /* 0x38 */ virtual void unkVirtual_0x38();
+    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x40 */ virtual void unkVirtual_0x40();
+    /* 0x44 */ virtual void unkVirtual_0x44();
+    /* 0x48 */ virtual void unkVirtual_0x48();
+    /* 0x4C */ virtual u8 unkVirtual_0x4C(s32 layer, const Vec3f* pos); /* is the position blocked? */
+
+    /* 0x000 vtable */
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0xC - 0x8];
     /* 0x00C */ Vec3f mPos;

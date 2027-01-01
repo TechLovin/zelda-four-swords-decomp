@@ -3097,9 +3097,8 @@ extern "C" J2DPane* fn_8009CFDC(J2DScreen* self, const J2DScrnBlockHeader& heade
 }
 
 #pragma cplusplus on
-extern "C" J2DPane* fn_8009D00C(J2DScreen* self, const J2DScrnBlockHeader& __restrict header, JSURandomInputStream* stream,
-                                J2DPane* parent, u32 flags, JKRArchive* archive) {
-    s32 position;
+extern "C" J2DPane* fn_8009D00C(J2DScreen* self, const J2DScrnBlockHeader& header, JSURandomInputStream* stream, J2DPane* parent,
+                                u32 flags, JKRArchive* archive) {
     J2DPane* pane;
 
     switch ((s32)header.mTag) {
@@ -3190,8 +3189,7 @@ extern "C" J2DPane* fn_8009D00C(J2DScreen* self, const J2DScrnBlockHeader& __res
         break;
     default: {
         /* unknown block: make an empty pane of it and skip the rest */
-        position = stream->getPosition();
-        position = header.mSize + position;
+        s32 position = header.mSize + stream->getPosition();
         J2DPane* newPane = (J2DPane*)fn_80084370(0x100);
         if (newPane != 0) {
             newPane = fn_80094DB8(newPane, parent, stream, false);
@@ -3646,19 +3644,15 @@ extern "C" J2DTextBox* fn_8009E150(J2DTextBox* self, J2DPane* parent, JSURandomI
     *(JUTColor*)&self->mBlack = JUTColor(0);
     *(JUTColor*)&self->mWhite = JUTColor(0xFFFFFFFF);
     if (material != 0 && material->getTevBlock() != 0 && material->getTevBlock()->getTevStageNum() != 1) {
-        J2DGXColorS10* tevColor = material->getTevBlock()->getTevColor(0);
-        u8 blackR = tevColor->r;
-        u8 blackG = tevColor->g;
-        u8 blackB = tevColor->b;
-        u8 blackA = tevColor->a;
-        tevColor = material->getTevBlock()->getTevColor(1);
-        u8 whiteR = tevColor->r;
-        u8 whiteG = tevColor->g;
-        u8 whiteB = tevColor->b;
-        u8 whiteA = tevColor->a;
+        J2DGXColorS10* black = material->getTevBlock()->getTevColor(0);
+        s16 blackR = black->r;
+        s16 blackG = black->g;
+        s16 blackB = black->b;
+        s16 blackA = black->a;
+        J2DGXColorS10* white = material->getTevBlock()->getTevColor(1);
 
         *(JUTColor*)&self->mBlack = JUTColor(blackR, blackG, blackB, blackA);
-        *(JUTColor*)&self->mWhite = JUTColor(whiteR, whiteG, whiteB, whiteA);
+        *(JUTColor*)&self->mWhite = JUTColor(white->r, white->g, white->b, white->a);
     }
     self->unk_0x10C[0] = 0.0f;
     self->unk_0x10C[1] = 0.0f;
@@ -4236,7 +4230,7 @@ extern "C" void fn_800A0DF8(J2DWindow* self, f32 x, f32 y, Mtx* mtx) {
 }
 
 extern "C" void fn_8005D3C8(u8 numChans); /* GXSetNumChans */
-extern "C" void fn_800A0EF0(J2DWindow* __restrict self, const TBox2& __restrict box) {
+extern "C" void fn_800A0EF0(J2DWindow* self, const TBox2& box) {
     if (box.isValid()) {
         fn_8005D3C8(1);
         fn_8005B93C(0);
@@ -4272,11 +4266,11 @@ extern "C" void fn_800A0EF0(J2DWindow* __restrict self, const TBox2& __restrict 
             }
             fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
             fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
-            f32 y1 = box.f.y;
-            f32 y0 = box.i.y;
             f32 x0 = box.i.x;
+            f32 y0 = box.i.y;
             f32 z = 0.0f;
             f32 x1 = box.f.x;
+            f32 y1 = box.f.y;
             GXPosition3f32(x0, y0, z);
             GXColor1u32(color0);
             GXPosition3f32(x1, y0, z);
@@ -4370,26 +4364,21 @@ extern "C" void fn_800A13AC(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
 extern "C" void fn_800A15D8(J2DWindow* self, f32 x, f32 y, f32 width, f32 height) {
     f32 x1 = x + width;
     f32 y1 = y + height;
+    f32 z = 0.0f;
     f32 repeatS = width / self->mContentsTexture->getWidth();
-    f32 repeatT = height / self->mContentsTexture->getHeight();
     f32 s0 = -(repeatS - 1.0f) / 2.0f;
+    f32 repeatT = height / self->mContentsTexture->getHeight();
     f32 t0 = -(repeatT - 1.0f) / 2.0f;
     f32 s1 = s0 + repeatS;
     f32 t1 = t0 + repeatT;
 
-    JUTColor color3;
-    JUTColor color2;
-    JUTColor color1;
-    JUTColor color0;
-    color0 = self->mContentsColor[0];
-    color1 = self->mContentsColor[1];
-    color2 = self->mContentsColor[2];
-    color3 = self->mContentsColor[3];
+    JUTColor color[4];
+    self->getContentsColor(color[0], color[1], color[2], color[3]);
     if (self->mColorAlpha != 0xFF) {
-        color0.a = color0.a * self->mColorAlpha / 0xFF;
-        color1.a = color1.a * self->mColorAlpha / 0xFF;
-        color2.a = color2.a * self->mColorAlpha / 0xFF;
-        color3.a = color3.a * self->mColorAlpha / 0xFF;
+        color[0].a = color[0].a * self->mColorAlpha / 0xFF;
+        color[1].a = color[1].a * self->mColorAlpha / 0xFF;
+        color[2].a = color[2].a * self->mColorAlpha / 0xFF;
+        color[3].a = color[3].a * self->mColorAlpha / 0xFF;
     }
 
     fn_80092984(self->mContentsTexture, 0);
@@ -4397,17 +4386,17 @@ extern "C" void fn_800A15D8(J2DWindow* self, f32 x, f32 y, f32 width, f32 height
     fn_8005ADB4(0, 13, 1, 4, 0);  /* GX_VA_TEX0, GX_TEX_ST, GX_F32 */
     fn_8005ADB4(0, 9, 1, 4, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
     fn_8005C24C(0x80, 0, 4);      /* GX_QUADS */
-    GXPosition3f32(x, y, 0.0f);
-    GXColor1u32(color0);
+    GXPosition3f32(x, y, z);
+    GXColor1u32(color[0]);
     GXTexCoord2f32(s0, t0);
-    GXPosition3f32(x1, y, 0.0f);
-    GXColor1u32(color1);
+    GXPosition3f32(x1, y, z);
+    GXColor1u32(color[1]);
     GXTexCoord2f32(s1, t0);
-    GXPosition3f32(x1, y1, 0.0f);
-    GXColor1u32(color3);
+    GXPosition3f32(x1, y1, z);
+    GXColor1u32(color[3]);
     GXTexCoord2f32(s1, t1);
-    GXPosition3f32(x, y1, 0.0f);
-    GXColor1u32(color2);
+    GXPosition3f32(x, y1, z);
+    GXColor1u32(color[2]);
     GXTexCoord2f32(s0, t1);
     fn_8005ADB4(0, 13, 1, 2, 15); /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
     fn_8005ADB4(0, 9, 1, 3, 0);   /* GX_VA_POS, GX_POS_XYZ, GX_S16 */

@@ -42,19 +42,27 @@ typedef struct UnkActor {
     /* 0x2A4 */ u8 mAnimDone;
 } UnkActor;
 
-/* animation tables, the first index of the 2D ones is the direction */
-typedef struct UnkAnimTables {
-    /* 0x000 */ Vec2f effectOffsets[4];
-    /* 0x020 */ s32 frames0[4][4];
-    /* 0x060 */ s32 unk_0x060[4];
-    /* 0x070 */ s32 durations0[4];
-    /* 0x080 */ s32 frames1[4][8];
-    /* 0x100 */ s32 durations1[8];
-    /* 0x120 */ s32 frames2[4][6];
-    /* 0x180 */ s32 durations2[6];
-} UnkAnimTables;
+/* effect offset per direction */
+Vec2f lbl_804A08C0[4] = { { -20.0f, -44.0f }, { 20.0f, -46.0f }, { 4.0f, -42.0f }, { -8.0f, -10.0f } };
 
-extern UnkAnimTables lbl_804A08C0;
+/* state 0: 4 frames per direction */
+s32 lbl_804A08E0[16] = { 0, 1, 0, 2, 3, 4, 3, 5, 6, 7, 6, 8, 9, 10, 9, 11 };
+s32 lbl_804A0920[4] = { 6, 9, 3, 0 }; /* not used here */
+s32 lbl_804A0930[4] = { 8, 12, 8, 12 }; /* durations of state 0 */
+
+/* state 1: 8 frames per direction */
+s32 lbl_804A0940[32] = {
+    12, 13, 14, 13, 12, 15, 16, 15, 17, 18, 19, 18, 17, 20, 21, 20,
+    22, 23, 24, 23, 22, 25, 26, 25, 27, 28, 29, 28, 27, 30, 31, 30,
+};
+s32 lbl_804A09C0[8] = { 15, 5, 5, 3, 15, 5, 5, 3 }; /* not used here */
+
+/* states 2 and 3: 6 frames per direction */
+s32 lbl_804A09E0[24] = {
+    33, 32, 33, 34, 35, 36, 38, 37, 38, 39, 40, 41, 43, 42, 43, 44, 45, 46, 49, 47, 48, 49, 50, 51,
+};
+s32 lbl_804A0A40[6] = { 3, 30, 2, 2, 2, 5 }; /* durations of states 2 and 3 */
+
 extern const f32 lbl_8053DAB8;
 extern const f32 lbl_8053DAC0;
 extern const f32 lbl_8053DAC8;
@@ -67,4 +75,8 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
     self->z = z;
+}
+
+void fn_801746DC(UnkActor* self) {
+    self->mAnimDone = 0;
 }

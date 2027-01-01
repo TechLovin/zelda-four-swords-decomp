@@ -91,14 +91,7 @@ struct UnkStruct_8049C3B8 {
     /* 0x6 */ u8 unk_0x6[0x28 - 0x6];
 }; // size 0x28
 
-/* the .rodata of the original file, addressed from its start */
-struct UnkStruct_80463C30 {
-    /* 0x000 */ u8 unk_0x000[0x220];
-    /* 0x220 */ s32 unk_0x220[9];
-    /* 0x244 */ u8 unk_0x244[0x268 - 0x244];
-    /* 0x268 */ f32 unk_0x268[9];
-    /* 0x28C */ u32 unk_0x28C[9]; /* sound ids */
-};
+struct UnkStruct_80463C30;
 
 extern "C" {
 extern void* lbl_8053AAF8;
@@ -127,8 +120,8 @@ void fn_80458FF0(void* self, u32 soundId, u8 arg2, u8 arg3);
 #pragma cplusplus on
 extern "C" void fn_801045D8(UnkActor* self) {
     f32 y = lbl_8049C3B8.unk_0x4 +
-            (self->mPos.y + lbl_8053C1FC * (lbl_8049C3B8.unk_0x0 + lbl_80463C30.unk_0x220[self->unk_0x238]) +
-             lbl_80463C30.unk_0x268[self->unk_0x238]);
+            (self->mPos.y + lbl_8053C1FC * (lbl_8049C3B8.unk_0x0 + lbl_80463E50[self->unk_0x238]) +
+             lbl_80463E98[self->unk_0x238]);
 
     switch (self->unk_0x234) {
     case 0:
@@ -183,9 +176,9 @@ extern "C" void fn_801045D8(UnkActor* self) {
 
     if (self->unk_0x246 != 0) {
         if (self->unk_0x246 == 1) {
-            fn_80458FF0(lbl_8053AF80, lbl_80463C30.unk_0x28C[self->unk_0x238], 0, 0);
+            fn_80458FF0(lbl_8053AF80, lbl_80463EBC[self->unk_0x238], 0, 0);
         } else if (self->unk_0x246 == 2) {
-            fn_80458FF0(lbl_8053AF80, lbl_80463C30.unk_0x28C[self->unk_0x238], 1, 0);
+            fn_80458FF0(lbl_8053AF80, lbl_80463EBC[self->unk_0x238], 1, 0);
         }
         self->unk_0x246 = 0;
     }

@@ -88,13 +88,6 @@ static inline s32 getParamsLayer(const UnkActor* self) {
     return layer == 0 ? layer : layer + 7;
 }
 
-static inline void Rect_copy(Rect* dst, const Rect* src) {
-    dst->left = src->left;
-    dst->top = src->top;
-    dst->right = src->right;
-    dst->bottom = src->bottom;
-}
-
 static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }

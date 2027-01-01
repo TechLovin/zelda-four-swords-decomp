@@ -6041,6 +6041,115 @@ void fn_8004AAF4(void) {
     }
     OSRestoreInterrupts(enabled);
 }
+
+BOOL fn_8004AB44(DVDCommandBlock* block, DVDCBCallback callback) {
+    BOOL enabled;
+    DVDLowCallback old;
+
+    enabled = OSDisableInterrupts();
+
+    switch (block->state) {
+    case -1:
+    case 0:
+    case 10:
+        if (callback) {
+            (*callback)(0, block);
+        }
+        break;
+
+    case 1:
+        if (lbl_8053A528) {
+            OSRestoreInterrupts(enabled);
+            return FALSE;
+        }
+
+        lbl_8053A528 = TRUE;
+        lbl_8053A52C = callback;
+        if (block->command == 4 || block->command == 1) {
+            fn_80048028();
+        }
+        break;
+
+    case 2:
+        fn_8004B27C(block);
+        block->state = 10;
+        if (block->callback) {
+            (*block->callback)(-3, block);
+        }
+        if (callback) {
+            (*callback)(0, block);
+        }
+        break;
+
+    case 3:
+        switch ((s32)block->command) {
+        case 5:
+        case 4:
+        case 13:
+        case 15:
+            if (callback) {
+                (*callback)(0, block);
+            }
+            break;
+
+        default:
+            if (lbl_8053A528) {
+                OSRestoreInterrupts(enabled);
+                return FALSE;
+            }
+            lbl_8053A528 = TRUE;
+            lbl_8053A52C = callback;
+            break;
+        }
+        break;
+
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 11:
+        old = fn_8004803C();
+        if (old != cbForStateMotorStopped) {
+            OSRestoreInterrupts(enabled);
+            return FALSE;
+        }
+
+        if (block->state == 4) {
+            ResumeFromHere_8053A530 = 3;
+        }
+        if (block->state == 5) {
+            ResumeFromHere_8053A530 = 4;
+        }
+        if (block->state == 6) {
+            ResumeFromHere_8053A530 = 1;
+        }
+        if (block->state == 11) {
+            ResumeFromHere_8053A530 = 2;
+        }
+        if (block->state == 7) {
+            ResumeFromHere_8053A530 = 7;
+        }
+
+        executing_8053A508 = &DummyCommandBlock_804B5920;
+        block->state = 10;
+        if (block->callback) {
+            (*block->callback)(-3, block);
+        }
+        if (callback) {
+            (*callback)(0, block);
+        }
+        stateReady();
+        break;
+
+    case 8:
+    case 9:
+        break;
+    }
+
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
 #pragma auto_inline reset
 
 s32 fn_8004ADC0(DVDCommandBlock* block) {
@@ -6525,17 +6634,6 @@ void fn_8004BB78(VITVMode mode) {
     }
 }
 #pragma dont_inline reset
-
-static inline s32 cntlzd(u64 bit) {
-    u32 hi = (u32)(bit >> 32);
-    u32 lo = (u32)(bit & 0xFFFFFFFF);
-    s32 value = __cntlzw(hi);
-
-    if (value < 32) {
-        return value;
-    }
-    return 32 + __cntlzw(lo);
-}
 
 void fn_8004C228(void) {
     BOOL enabled;

@@ -971,6 +971,25 @@ static inline f32 J3DCalcZValue(const f32 (*mtx)[4], Vec v) {
 #pragma cplusplus reset
 
 extern u8 lbl_8049BA0C[];
+#pragma cplusplus on
+extern "C" J3DColorBlock* fn_800BDA0C(u32 flags) {
+    J3DColorBlock* block = 0;
+
+    switch ((s32)flags) {
+        case 0:
+            block = new J3DColorBlockLightOffObj;
+            break;
+        case 0x40000000:
+            block = new J3DColorBlockLightOnObj;
+            break;
+        case 0x80000000:
+            block = new J3DColorBlockAmbientOnObj;
+            break;
+    }
+    return block;
+}
+#pragma cplusplus reset
+
 HandlerTable* fn_800BDC0C(HandlerTable* self, s16 shouldDelete) {
     if (self != NULL) {
         self->vtable = lbl_8049BA0C;

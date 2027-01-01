@@ -146,7 +146,7 @@ extern "C" bool fn_80245238(UnkPlayer* self) {
     if (fn_80309D6C(lbl_8053AD30, fn_8030AAF4(self->unk_0x11EC), 0x20) != 0) {
         return true;
     }
-    if (fn_802D6A9C()->getUnk131DF(self->mLayer) &&
+    if (fn_802D6A9C()->getUnk131DF(self->getLayer()) &&
         fn_80309D6C(lbl_8053AD30, fn_8030AAF4(self->unk_0x11EC), 0x200) != 0) {
         return true;
     }

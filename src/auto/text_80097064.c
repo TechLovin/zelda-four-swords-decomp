@@ -2911,6 +2911,7 @@ JUTNameTabCpp* fn_8008E97C(JUTNameTabCpp* self, const ResNTAB* nameTable);   /* 
 extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 flags, JKRArchive* archive) {
     J2DScrnBlockHeader header;
     u16 materialNum;
+    u16 i;
 
     s32 position = stream->getPosition();
     fn_80086AF8(stream, &header, sizeof(header));
@@ -2934,7 +2935,7 @@ extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 f
 
         J2DMaterialFactory factory;
         fn_800B014C(&factory, buffer);
-        for (u16 i = 0; i < self->mMaterialNum; i++) {
+        for (i = 0; i < self->mMaterialNum; i++) {
             fn_800B0310(&factory, &self->mMaterials[i], i, flags, self->mTexRes, self->mFontRes, archive);
         }
 
@@ -2947,11 +2948,12 @@ extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 f
             while (nameTable[end] != '\0') {
                 end++;
             }
-            char* nameTableCopy = (char*)fn_80084478((u16)(end + 1));
+            u16 size = end + 1;
+            char* nameTableCopy = (char*)fn_80084478(size);
             if (nameTableCopy == 0) {
                 goto failed;
             }
-            for (u16 i = 0; i < (u16)(end + 1); i++) {
+            for (i = 0; i < size; i++) {
                 nameTableCopy[i] = nameTable[i];
             }
             JUTNameTabCpp* nameTab = (JUTNameTabCpp*)fn_80084370(sizeof(JUTNameTabCpp));
@@ -3668,7 +3670,7 @@ extern "C" void fn_800A122C(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
 
     if (load) {
         fn_80092984(texture, 0);
-        fn_800A1938(self, texture, self->mBlack, self->mWhite);
+        fn_800A1938(self, texture, JUTColor(self->mBlack), JUTColor(self->mWhite));
     }
 
     u32 rgba = 0xFFFFFF00;

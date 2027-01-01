@@ -57,8 +57,9 @@ void fn_80455770(UnkClass_80455770* self, s32 type, TVec3f pos, JUTColor color, 
 
 struct UnkActor_80391D44 {
     void drawDigitAt(s32 digit, TVec3f pos) {
-        fn_80455770(lbl_8053AF50, digit, pos,
-                    JUTColor(lbl_8054317C[mPlayer], lbl_80543180[mPlayer], lbl_80543184[mPlayer], 255), lbl_8054318C);
+        JUTColor color(lbl_8054317C[mPlayer], lbl_80543180[mPlayer], lbl_80543184[mPlayer], 255);
+
+        fn_80455770(lbl_8053AF50, digit, pos, color, lbl_8054318C);
     }
     void drawDigit(s32 digit, const TVec3f& pos) {
         if (mLayer < 8) {
@@ -75,3 +76,22 @@ struct UnkActor_80391D44 {
     /* 0x018 */ u8 unk_0x018[0x238 - 0x18];
     /* 0x238 */ s32 mPlayer;
 };
+
+extern "C" void fn_80391D44(UnkActor_80391D44* self) {
+    s32 seconds = fn_8023BC38(self->mPlayer) / 60 + 1;
+
+    if (seconds < 10) {
+        TVec3f pos(self->mPosX, self->mPosY, self->mPosZ);
+
+        self->drawDigit(seconds, pos);
+    } else {
+        TVec3f pos(self->mPosX, self->mPosY, self->mPosZ);
+
+        pos.x -= lbl_80543190;
+        self->drawDigit(1, pos);
+
+        pos = TVec3f(self->mPosX, self->mPosY, self->mPosZ);
+        pos.x += lbl_80543190;
+        self->drawDigit(0, pos);
+    }
+}

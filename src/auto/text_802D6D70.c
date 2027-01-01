@@ -293,6 +293,14 @@ static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
     v->y = y;
 }
 
+static inline void Vec2f_copy(Vec2f* dst, const Vec2f* src) {
+    f32 x = src->x;
+    f32 y = src->y;
+
+    dst->x = x;
+    dst->y = y;
+}
+
 static inline u8 Vec2f_isNear(const Vec2f* a, const Vec2f* b, f32 range) {
     u8 result = FALSE;
 
@@ -356,6 +364,48 @@ u8 fn_802D6D70(void* scene, const Vec2f* pos, const Vec2f* key, u32 params, u32 
     }
     return result;
 }
+
+void fn_802D6F38(UnkStruct_8053AAF8_04_0C* self, u32 params, const Vec2f* pos, u32 id, u8 add) {
+    s32 i = 0;
+    s32 j;
+
+    if (add == 1) {
+        while (self->unk_0x130C8[i] != -1) {
+            i++;
+            if (i >= 8) {
+                for (j = 0; j < 7; j++) {
+                    self->unk_0x13068[j] = self->unk_0x13068[j + 1];
+                    self->unk_0x13088[j].x = self->unk_0x13088[j + 1].x;
+                    self->unk_0x13088[j].y = self->unk_0x13088[j + 1].y;
+                    self->unk_0x130C8[j] = self->unk_0x130C8[j + 1];
+                }
+                i = 7;
+                break;
+            }
+        }
+        self->unk_0x13068[i] = params;
+        Vec2f_set(&self->unk_0x13088[i], pos->x, pos->y);
+        self->unk_0x130C8[i] = id;
+    } else {
+        for (i = 0; i < 8; i++) {
+            if ((self->unk_0x13068[i] & ~0xF80) == (params & ~0xF80)
+                && Vec2f_isNear(&self->unk_0x13088[i], pos, lbl_80541120 * lbl_80539D44[0])
+                && self->unk_0x130C8[i] == id) {
+                for (j = i; j < 7; j++) {
+                    self->unk_0x13068[j] = self->unk_0x13068[j + 1];
+                    self->unk_0x13088[j].x = self->unk_0x13088[j + 1].x;
+                    self->unk_0x13088[j].y = self->unk_0x13088[j + 1].y;
+                    self->unk_0x130C8[j] = self->unk_0x130C8[j + 1];
+                }
+                self->unk_0x13068[7] = 0;
+                Vec2f_set(&self->unk_0x13088[7], lbl_8054111C, lbl_8054111C);
+                self->unk_0x130C8[7] = -1;
+                break;
+            }
+        }
+    }
+}
+
 #pragma exceptions reset
 
 BOOL fn_802D72BC(void* self, s32 index) {

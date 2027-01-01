@@ -106,8 +106,8 @@ UnkStruct_804DB798 lbl_804DB798[4];
 
 static inline void setGameCode(UnkGbaProgram* program, const u8* gameCode) {
     u8* header = (u8*)program;
-    u8 checksum = 0xE7;
     s32 i;
+    u8 checksum = 0xE7;
 
     program->mGameCode[0] = gameCode[0];
     program->mGameCode[1] = gameCode[1];
@@ -131,5 +131,28 @@ static inline void initPort(UnkStruct_804DB798* self, s32 port, UnkGbaProgram* p
     self->unk_0xDD = 0;
     self->unk_0xDE = 0;
     fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803007D0(void) {
+    s32 i;
+
+    lbl_8053ACC4 = fn_8004AE90();
+    fn_80075580();
+
+    lbl_8053ACB8 = lbl_80529DEC.unk_0x58;
+    lbl_8053ACBC = (UnkGbaProgram*)lbl_8053ACB8->getResource('????', lbl_804711F0);
+    lbl_8053ACC0 = lbl_8053ACB8->getResSize(lbl_8053ACB8->getResource('????', lbl_804711F0));
+    lbl_8053ACC8 = OSGetTick();
+    lbl_8053ACBC->unk_0xC8 = lbl_8053ACC8;
+    setGameCode(lbl_8053ACBC, lbl_8053ACC4);
+
+    for (i = 0; i < 4; i++) {
+        initPort(&lbl_804DB798[i], i, lbl_8053ACBC, lbl_8053ACC0);
+        fn_8004581C(&lbl_804D6B38[i], fn_80300E1C, &lbl_804DB798[i], lbl_804D7798[i] + sizeof(lbl_804D7798[i]),
+                    sizeof(lbl_804D7798[i]), 8, 0);
+        fn_80045D44(&lbl_804D6B38[i]);
+    }
 }
 #pragma cplusplus reset

@@ -153,14 +153,6 @@ struct JAUStreamPathTable {
     /* 0x0 */ const void* mData;
 }; // size 0x4
 
-/* JAUStreamPathMgr's path table, constructed after its first base class */
-struct JAUStreamPathTableHolder {
-    void init(const void* data) { mTable.init(data); }
-    bool isValid() const { return mTable.isValid(); }
-
-    /* 0x0 */ JAUStreamPathTable mTable;
-}; // size 0x4
-
 /* vtable lbl_80491870 */
 class JAIStreamDataMgr {
 public:

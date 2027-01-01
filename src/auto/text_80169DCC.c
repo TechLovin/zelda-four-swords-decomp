@@ -122,13 +122,8 @@ static inline f32 TSinCosTable_cosShort(const SinCosEntry* table, s16 angle) {
     return table[(u16)angle >> 5].cos;
 }
 
-static inline f32 Vec2f_squared(const Vec2f* self) {
-    return self->x * self->x + self->y * self->y;
-}
-
-static inline void Vec2f_scale(Vec2f* self, f32 scale) {
-    self->x *= scale;
-    self->y *= scale;
+static inline f32 lengthSquared(f32 x, f32 y) {
+    return x * x + y * y;
 }
 
 static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {

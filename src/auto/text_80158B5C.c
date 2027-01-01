@@ -69,6 +69,16 @@ void fn_8005F50C(u8 updateEnable);                                              
 void fn_8005F538(u8 compareEnable, s32 func, u8 updateEnable);                              /* GXSetZMode */
 void fn_8005F56C(u8 beforeTex);                                                             /* GXSetZCompLoc */
 
+static inline void setTevColorAlpha(const GXColor* color, u8 alpha) {
+    GXColor tint;
+
+    tint.r = color->r;
+    tint.g = color->g;
+    tint.b = color->b;
+    tint.a = color->a * alpha / 255;
+    fn_8005EBC4(1, tint);
+}
+
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
@@ -78,4 +88,67 @@ static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
 static inline void GXTexCoord2f32(f32 s, f32 t) {
     GXWGFifo.f32 = s;
     GXWGFifo.f32 = t;
+}
+
+void fn_80158B5C(UnkStruct_80158B5C* self, s32 index, const Vec* pos, const GXColor* color, f32 size) {
+    if (index < 8 && (self->unk_0xC < 0xFF || self->unk_0x4 != 0xFFFFFF00)) {
+        f32 left;
+        f32 right;
+        f32 y;
+        f32 front;
+        f32 back;
+
+        fn_8013B438(lbl_8053AB10);
+        fn_8005AD7C();
+        fn_8005A464(9, 1);
+        fn_8005A464(13, 1);
+        fn_8005ADB4(0, 9, 1, 4, 0);
+        fn_8005ADB4(0, 13, 1, 4, 0);
+        fn_8005D404(4, FALSE, 0, 0, 0, 0, 2);
+        fn_8005D3C8(1);
+        fn_8005B6BC(0, 1, 4, 60, FALSE, 125);
+        fn_8005B93C(1);
+        if (self->mAlpha < 0xFF) {
+            GXColor tint;
+
+            tint.r = color->r;
+            tint.g = color->g;
+            tint.b = color->b;
+            tint.a = color->a * self->mAlpha / 255;
+            fn_8005EBC4(1, tint);
+        } else {
+            fn_8005EBC4(1, *color);
+        }
+        fn_8005EF80(0, 0, 0, 0xFF);
+        fn_8005EA6C(0, 15, 2, 8, 15);
+        fn_8005EAB0(0, 7, 1, 4, 7);
+        fn_8005EAF4(0, 0, 0, 0, TRUE, 0);
+        fn_8005EB5C(0, 0, 0, 1, TRUE, 0);
+        fn_8005EDE8(0, 0, 1);
+        fn_8005EE30(1, 0, 0, 0, 0);
+        fn_8005F11C(1);
+        fn_8005F48C(1, 1, 1, 15);
+        fn_8005F538(FALSE, 3, FALSE);
+        fn_8005F56C(TRUE);
+        fn_8005EEB0(7, 0, 0, 7, 0);
+        fn_8005F4E0(FALSE);
+        fn_8005F50C(TRUE);
+        fn_8005C46C(0);
+        fn_80092984(self->mTexture, 0);
+
+        fn_8005C24C(0x80, 0, 4);
+        left = pos->x - size;
+        right = pos->x + size;
+        y = pos->y;
+        front = pos->z + size;
+        back = pos->z - size;
+        GXPosition3f32(left, y, front);
+        GXTexCoord2f32(lbl_8053D450, lbl_8053D450);
+        GXPosition3f32(right, y, front);
+        GXTexCoord2f32(lbl_8053D43C, lbl_8053D450);
+        GXPosition3f32(right, y, back);
+        GXTexCoord2f32(lbl_8053D43C, lbl_8053D43C);
+        GXPosition3f32(left, y, back);
+        GXTexCoord2f32(lbl_8053D450, lbl_8053D43C);
+    }
 }

@@ -74,10 +74,11 @@ struct Rect {
     f32 getCenterX() const { return right + 0.5f * (left - right); }
     f32 getCenterY() const { return bottom + 0.5f * (top - bottom); }
     void getCenter(Vec3f* center) const {
-        f32 x = right + lbl_80540460 * (left - right);
-        f32 y = bottom + lbl_80540460 * (top - bottom);
+        center->z = 0.0f;
 
-        center->z = lbl_80540464;
+        f32 x = right + 0.5f * (left - right);
+        f32 y = bottom + 0.5f * (top - bottom);
+
         center->x = x;
         center->y = y;
     }
@@ -214,21 +215,21 @@ extern "C" void fn_80289A88(UnkStruct_80289F6C* self) {
 
     switch (self->getDirection()) {
     case 0:
-        self->mRect.set(0.0f, 3.0f, self->unk_0x238.x, self->unk_0x238.y - 3.0f);
+        self->mRect.set(lbl_80540464, lbl_80540480, self->unk_0x238.x, self->unk_0x238.y - lbl_80540480);
         break;
     case 1:
-        self->mRect.set(-self->unk_0x238.x, 3.0f, 0.0f, self->unk_0x238.y - 3.0f);
+        self->mRect.set(-self->unk_0x238.x, lbl_80540480, lbl_80540464, self->unk_0x238.y - lbl_80540480);
         break;
     case 2:
-        self->mRect.set(3.0f, 0.0f, self->unk_0x238.x - 3.0f, self->unk_0x238.y);
+        self->mRect.set(lbl_80540480, lbl_80540464, self->unk_0x238.x - lbl_80540480, self->unk_0x238.y);
         break;
     case 3:
-        self->mRect.set(3.0f, -self->unk_0x238.y, self->unk_0x238.x - 3.0f, 0.0f);
+        self->mRect.set(lbl_80540480, -self->unk_0x238.y, self->unk_0x238.x - lbl_80540480, lbl_80540464);
         break;
     }
 
-    self->unk_0x230.set(self->unk_0x238.x / self->unk_0x240->width, self->unk_0x238.y / self->unk_0x240->height);
     self->mRect.getCenter(&center);
+    self->unk_0x230.set(self->unk_0x238.x / self->unk_0x240->width, self->unk_0x238.y / self->unk_0x240->height);
 
     for (s32 i = 0; i < 4; i++) {
         if (isPlayerOn(self, i) && !isZero(center - prevCenter)) {

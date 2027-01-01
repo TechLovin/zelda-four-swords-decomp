@@ -216,10 +216,8 @@ extern "C" void fn_80161290(UnkActor_80160650* self) {
     self->unk_0x294 = fn_8013CC50(self->mLayer, &self->mPos, 0x184, 0, 0, NULL, NULL, 1, lbl_8053D670);
     if ((self->unk_0x230 == 0 || self->unk_0x230 == 5) && lbl_8053AAF8->unk_0x7F == 1) {
         if (!(getSlotFlags() & 1)) {
-            UnkStruct_80529DEC* gameData = &lbl_80529DEC;
-
-            getCurrentSlot()->unk_0x73 |= 1;
-            fn_8043D67C(lbl_8053AED0, 0x339, 0, gameData->unk_0x24F);
+            setSlotFlags(getCurrentSlot(), 1);
+            fn_8043D67C(lbl_8053AED0, 0x339, 0, lbl_80529DEC.unk_0x24F);
         }
     }
 }

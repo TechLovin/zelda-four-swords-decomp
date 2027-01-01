@@ -31,6 +31,7 @@ typedef struct {
     /* 0x0234 */ u8 unk_0x0234[0xBF98 - 0x234];
     /* 0xBF98 */ u8 unk_0xBF98;
 } UnkStruct_802FF0EC;
+#pragma cplusplus reset
 
 typedef struct {
     /* 0x00 */ u8 unk_0x00[0x4C];

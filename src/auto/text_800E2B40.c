@@ -873,10 +873,12 @@ extern "C" u32 fn_800E2DFC(J3DModelLoader* self, const J3DModelFileData* data, u
             size += fn_800E33FC(self, (const J3DMaterialDLBlock*)block, flags);
             break;
         case 'MAT3': {
-            u32 materialFlags = 0x50100000 | (flags & 0x3000000);
-            u32 materialType = flags & 0x3000;
+            u32 materialFlags = 0x50100000;
+            u32 materialType;
 
+            materialFlags |= flags & 0x3000000;
             self->mpMaterialBlock = (void*)block;
+            materialType = flags & 0x3000;
             if (materialType == 0) {
                 self->unk_0x18 = 1;
                 size += self->calcSizeMaterial((const J3DMaterialBlock*)block, materialFlags);
@@ -1648,6 +1650,42 @@ JFWDisplay* fn_800E4DAC(const GXRenderModeObj* mode, void* heap, s32 bufferNum, 
         lbl_8053AA48 = display;
     }
     return lbl_8053AA48;
+}
+
+void fn_800E5748(JFWDisplay* self) {
+    JUTProcBar_cpuEnd(lbl_8053A968);
+
+    if (self->unk_0x40) {
+        JUTProcBar_gpWaitStart(lbl_8053A968);
+        switch (lbl_8053A998->mBufferNum) {
+            case 1:
+                break;
+            case 2:
+                fn_800E6224();
+                fn_8005BA0C();
+                break;
+            case 3:
+                fn_800E6224();
+                fn_8005BA0C();
+                break;
+            default:
+                break;
+        }
+        JUTProcBar_gpWaitEnd(lbl_8053A968);
+        JUTProcBar_gpEnd(lbl_8053A968);
+    }
+
+    if (self->unk_0x40) {
+        u32 frame;
+
+        if (!lbl_8053AA50) {
+            lbl_8053AA4C = fn_8004D140();
+            lbl_8053AA50 = 1;
+        }
+        frame = fn_8004D140();
+        JUTProcBar_setCostFrame(lbl_8053A968, frame - lbl_8053AA4C);
+        lbl_8053AA4C = frame;
+    }
 }
 
 void fn_800E5904(JFWDisplay* self, s32 count) {

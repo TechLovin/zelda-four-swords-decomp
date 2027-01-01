@@ -25,6 +25,14 @@ extern u8 lbl_80539EA0[8];
 
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 
+static inline s32 getAnim(UnkActor* self) {
+    return self->mAnim;
+}
+
+static inline s32 getPrevAnim(UnkActor* self) {
+    return self->mPrevAnim;
+}
+
 void fn_800FA6B0(UnkActor* self) {
     if (self->mPrevAnim != self->mAnim) {
         self->mPrevAnim = self->mAnim;

@@ -125,8 +125,10 @@ static inline void Actor_getBox(const Actor* self, Box2f* box) {
     box->minY = self->unk_0x060.minY;
     box->maxX = self->unk_0x060.maxX;
     box->maxY = self->unk_0x060.maxY;
-    Box2f_moveX(box, self->mPos.x);
-    Box2f_moveY(box, self->mPos.y);
+    box->minX += self->mPos.x;
+    box->maxX += self->mPos.x;
+    box->minY += self->mPos.y;
+    box->maxY += self->mPos.y;
 }
 
 static inline void UnkStruct_801902C0_setUnk7A8(UnkStruct_801902C0* self, u8 value) {

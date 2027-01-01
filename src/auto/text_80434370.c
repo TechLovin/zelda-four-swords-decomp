@@ -91,7 +91,6 @@ public:
 
 extern "C" {
 extern UnkStruct_8053AD78* lbl_8053AD78;
-extern const f32 lbl_80543BC8; /* 0.5f */
 
 char* fn_8009F0D0(J2DPane* self); /* J2DTextBox::getStringPtr */
 f32 fn_803832BC(char* dst, u32 messageId, s32 number, char* line2, char* line3);

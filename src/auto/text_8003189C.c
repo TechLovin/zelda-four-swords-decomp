@@ -12,6 +12,47 @@ struct OSMessageQueue {
 
 struct JASTaskThread;
 
+/* JAudio2's JASWaveInfo */
+struct JASWaveInfo {
+    JASWaveInfo() { mBaseKey = 60; }
+
+    /* 0x00 */ u8 mFormat;
+    /* 0x01 */ u8 mBaseKey;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ s32 mOffsetStart;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ s32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ s32 unk_0x18;
+    /* 0x1C */ s32 unk_0x1C;
+    /* 0x20 */ s16 unk_0x20;
+    /* 0x22 */ s16 unk_0x22;
+    /* 0x24 */ const u32* unk_0x24;
+}; // size 0x28
+
+struct JASChannelParams {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mPitch;
+    /* 0x08 */ f32 unk_0x08;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 mFxMix;
+    /* 0x14 */ f32 mDolby;
+}; // size 0x18
+
+/* JAudio2's JASChannel */
+struct JASChannel {
+    /* 0x000 */ u8 unk_0x0[0x98];
+    /* 0x098 */ u16 mPriority;
+    /* 0x09C */ JASChannelParams mParams;
+    /* 0x0B4 */ f32 mSoundVolume;
+    /* 0x0B8 */ f32 unk_0xB8;
+    /* 0x0BC */ f32 mSoundPitch;
+    /* 0x0C0 */ u8 unk_0xC0[0x1C];
+    /* 0x0DC */ s32 mWaveType;
+    /* 0x0E0 */ JASWaveInfo mWaveInfo;
+    /* 0x108 */ u32 mWaveAddress;
+}; // size 0x10C
+
 struct JASAramStream {
     /* 0x000 */ OSMessageQueue mCommandQueue;
     /* 0x020 */ OSMessageQueue mLoadQueue;
@@ -138,6 +179,54 @@ extern "C" void fn_8003189C(u32 blockSize, u32 channelMax) {
         lbl_8053A374 = channelMax;
         lbl_8053A378 = false;
         lbl_8053A379 = false;
+    }
+}
+
+extern const f32 lbl_8053B200; /* 0.0f */
+extern const f32 lbl_8053B204; /* 1.0f */
+extern const f32 lbl_8053B208; /* 0.5f */
+extern "C" void fn_8003192C(JASAramStream* self) {
+    self->unk_0xA8 = 0;
+    self->mPrepared = false;
+    self->unk_0xAD = false;
+    self->mPauseFlags = 0;
+    self->unk_0xB0 = 0;
+    self->unk_0xB4 = 0;
+    self->unk_0xB8 = 0;
+    self->unk_0xBC = 0;
+    self->unk_0xC0 = 0;
+    self->unk_0xC4 = 0;
+    self->unk_0xC8 = 0.0f;
+    self->unk_0x108 = 0;
+    self->unk_0x10C = 0;
+    self->mBlock = 0;
+    self->mCancelled = false;
+    self->mPendingLoads = 0;
+    self->mUpdateFlags = 0;
+    self->mAramAddress = 0;
+    self->mAramSize = 0;
+    self->mCallback = 0;
+    self->mCallbackArg = NULL;
+    self->mFormat = 0;
+    self->mChannelNum = 0;
+    self->mBufCount = 0;
+    self->mAramBlocksPerChannel = 0;
+    self->mSampleRate = 0;
+    self->mLoop = false;
+    self->mLoopStart = 0;
+    self->mLoopEnd = 0;
+    self->mChannelVolume = 1.0f;
+    self->mPitch = 1.0f;
+    for (int i = 0; i < 6; i++) {
+        self->mChannels[i] = 0;
+        self->mLoopLast[i] = 0;
+        self->mLoopPenult[i] = 0;
+        self->mVolume[i] = 1.0f;
+        self->mPan[i] = 0.5f;
+        self->mDolby[i] = self->mFxMix[i] = 0.0f;
+    }
+    for (int i = 0; i < 6; i++) {
+        self->mMixConfig[i] = 0;
     }
 }
 

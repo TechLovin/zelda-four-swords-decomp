@@ -320,18 +320,46 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-/* JKRAramBlock's virtual destructor, for calls through the vtable. */
 class JKRAramBlock {
 public:
-    /* 0x08 */ virtual ~JKRAramBlock();
-};
+    /* 0x00 */ virtual ~JKRAramBlock();
+
+    u32 getAddress() const { return mAddress; }
+
+    /* 0x04 */ JSUPtrLink mBlockLink;
+    /* 0x14 */ u32 mAddress;
+    /* 0x18 */ u32 mSize;
+    /* 0x1C */ u32 mFreeSize;
+    /* 0x20 */ u8 mGroupID;
+    /* 0x21 */ u8 mIsTempMemory;
+}; // size 0x24
+
+inline s32 JKRConvertAttrToCompressionType(u32 attr) {
+    s32 compression;
+
+    if (!(attr & 0x04)) {
+        compression = 0;
+    } else if (attr & 0x80) {
+        compression = 2;
+    } else {
+        compression = 1;
+    }
+    return compression;
+}
+
+extern "C" {
+u32 fn_8007A9A8(u32 address, u32 size, JKRHeap* heap, s32 compression,
+                void** outBuffer); /* JKRAramArchive::fetchResource_subroutine */
+u32 fn_80080414(s32 entryNum, u32 offset, u32 size, JKRHeap* heap, s32 fileCompression, s32 archiveCompression,
+                void** outBuffer); /* JKRDvdArchive::fetchResource_subroutine */
+}
 
 /* JSystem's JKRCompArchive; member names from there */
 struct JKRCompArchive {
     /* 0x00 */ JKRArchive mArchive;
-    /* 0x64 */ s32 unk_0x64;
+    /* 0x64 */ u32 mMemPart; /* address of the part of the data kept in main memory */
     /* 0x68 */ JKRAramBlock* mAramPart;
-    /* 0x6C */ s32 unk_0x6C;
+    /* 0x6C */ u32 mDvdOffset; /* where the data left on the disc starts in the file */
     /* 0x70 */ JKRFile* mDvdFile;
     /* 0x74 */ u32 mSizeOfMemPart;
     /* 0x78 */ u32 mSizeOfAramPart;

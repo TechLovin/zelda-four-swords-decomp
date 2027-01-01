@@ -875,6 +875,7 @@ typedef union PPCWGPipe {
     u8 u8;
     u16 u16;
     u32 u32;
+    s16 s16;
     f32 f32;
 } PPCWGPipe;
 
@@ -3383,6 +3384,36 @@ extern "C" void fn_800A122C(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
     GXPosition3f32(x, y1, z);
     GXColor1u32(color);
     GXTexCoord2u16(s0, t1);
+    fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+}
+
+extern "C" void fn_800A13AC(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, bool mirrorX, bool mirrorY, bool load) {
+    f32 x1 = x + texture->getWidth();
+    f32 y1 = y + texture->getHeight();
+    f32 z = 0.0f;
+
+    if (load) {
+        fn_80092984(texture, 0);
+        fn_800A1938(self, texture, self->mBlack, self->mWhite);
+    }
+
+    u32 rgba = 0xFFFFFF00;
+    rgba |= self->mColorAlpha;
+    JUTColor color(rgba);
+    fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+    fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
+    GXPosition3f32(x, y, z);
+    GXColor1u32(color);
+    GXTexCoord2u16(mirrorX ? 0x8000 : 0, mirrorY ? 0x8000 : 0);
+    GXPosition3f32(x1, y, z);
+    GXColor1u32(color);
+    GXTexCoord2u16(mirrorX ? 0 : 0x8000, mirrorY ? 0x8000 : 0);
+    GXPosition3f32(x1, y1, z);
+    GXColor1u32(color);
+    GXTexCoord2u16(mirrorX ? 0 : 0x8000, mirrorY ? 0 : 0x8000);
+    GXPosition3f32(x, y1, z);
+    GXColor1u32(color);
+    GXTexCoord2u16(mirrorX ? 0x8000 : 0, mirrorY ? 0 : 0x8000);
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
 

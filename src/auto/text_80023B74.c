@@ -110,6 +110,34 @@ struct JASTrack {
     /* 0x244 */ u8 unk_0x244[0xC];
 }; // size 0x250
 
+struct JAISoundParamsProperty {
+    /* 0x0 */ f32 mVolume;
+    /* 0x4 */ f32 mFxMix;
+    /* 0x8 */ f32 mPitch;
+}; // size 0xC
+
+struct JAISoundParams {
+    /* 0x00 */ JAISoundParamsProperty mProperty;
+    /* 0x0C */ JAISoundParamsMove mMove;
+}; // size 0x5C
+
+struct JAISoundActivity {
+    /* 0x0 */ u8 mMute : 1;
+    /* 0x0 */ u8 mPaused : 1;
+    /* 0x0 */ u8 unk_0x0_2 : 6;
+}; // size 0x1
+
+struct JAIAudible;
+
+struct JAIAudience {
+    /* 0x08 */ virtual void unkVirtual_0x08();
+    /* 0x0C */ virtual void unkVirtual_0x0C();
+    /* 0x10 */ virtual s32 getMaxChannels();
+    /* 0x14 */ virtual void deleteAudible(JAIAudible* audible);
+    /* 0x18 */ virtual u32 calcPriority(JAIAudible* audible);
+    /* 0x1C */ virtual void mixChannelOut(const JASSoundParams& params, JAIAudible* audible, s32 index);
+};
+
 struct JAISound {
     /* 0x08 */ virtual s32 getNumChild();
     /* 0x0C */ virtual JAISoundChild* getChild(s32 index);

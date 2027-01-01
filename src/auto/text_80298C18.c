@@ -136,7 +136,36 @@ void fn_80298C18(UnkActor* self);
 }
 
 inline bool Vec3f::isZero() const {
-    return squared() <= 32.0f * lbl_80539D44[0];
+    return squared() <= lbl_805406A8 * lbl_80539D44[0];
+}
+
+/* six points along the leading edge, 16 apart */
+static inline void UnkActor_touchEdge(UnkActor* self, Vec3f* point) {
+    for (s32 i = 0; i < 6; i++) {
+        fn_802A20F0(lbl_8053AC98, point, -1, self->mLayer, 0, 1);
+        fn_802A1050(lbl_8053AC98, point);
+        point->y += lbl_8054067C;
+    }
+}
+
+/* direction: index into lbl_8046C238, reversed while the actor is pulled */
+static inline void UnkActor_scrollCamera(UnkActor* self, s32 direction) {
+    Vec3f offset;
+    Vec3f pos(self->mPos);
+
+    if (self->unk_0x2A4 > 0 && self->unk_0x2CC == -1) {
+        direction ^= 1;
+    }
+    const Vec& step = lbl_8046C238[direction];
+    offset.set(step.x, step.y, step.z);
+    pos += offset;
+    fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
+}
+
+static inline void UnkActor_setSwitch(s32 flag, u8 set) {
+    if (flag > 0) {
+        fn_802D8050(fn_802D6A9C(), flag, set, 0xFF);
+    }
 }
 
 /* direction: index into lbl_8046C238, reversed while the actor is pulled */
@@ -152,43 +181,37 @@ static inline void UnkActor_scrollTowards(UnkActor* self, Vec3f pos, s32 directi
 
 #pragma cplusplus on
 void fn_80298C18(UnkActor* self) {
-    if (self->mRemaining.x > lbl_80540674) {
+    if (self->mRemaining.x > 0.0f) {
         self->unk_0x248++;
 
         s32 player = (self->mParams >> 7) & 0x1F;
         s32 layer = player == 0 ? 0 : player + 7;
-        fn_802D79E8(fn_802D6A9C(), layer, 1, lbl_80540688, lbl_80540674);
+        fn_802D79E8(fn_802D6A9C(), layer, 1, 1.0f, 0.0f);
 
-        if (self->mRemaining.x > lbl_805406F0) {
-            self->mPos.x += lbl_805406F0;
-            self->mRemaining.x -= lbl_805406F0;
+        if (self->mRemaining.x > 0.32f) {
+            self->mPos.x += 0.32f;
+            self->mRemaining.x -= 0.32f;
         } else {
             self->mPos.x += self->mRemaining.x;
-            self->mRemaining.setAll(lbl_80540674);
+            self->mRemaining.setAll(0.0f);
         }
 
         Vec3f edge(self->mPos);
         edge.x += self->unk_0x060.right;
-        edge.x -= lbl_8054068C;
+        edge.x -= 2.0f;
         edge.y += self->unk_0x060.top;
-        edge.z = lbl_80540674;
-        edge.y += lbl_80540678;
+        edge.z = 0.0f;
+        edge.y += 8.0f;
         for (s32 i = 0; i < 6; i++) {
             fn_802A20F0(lbl_8053AC98, &edge, -1, self->mLayer, 0, 1);
             fn_802A1050(lbl_8053AC98, &edge);
-            edge.y += lbl_8054067C;
+            edge.y += 16.0f;
         }
 
-        Vec3f target(self->mPos);
-        s32 direction = 0;
-        if (self->unk_0x2A4 > 0 && self->unk_0x2CC == -1) {
-            direction ^= 1;
-        }
-        target += Vec3f(lbl_8046C238[direction]);
-        fn_8030C210(lbl_8053AB10->unk_0x24, &target);
+        UnkActor_scrollTowards(self, self->mPos, 0);
 
         if (self->mRemaining.isZero()) {
-            Vec3f offset(lbl_8054067C, lbl_80540674, lbl_80540674);
+            Vec3f offset(16.0f, 0.0f, 0.0f);
             for (s32 i = 0; i < self->mRiderCount; i++) {
                 UnkActor* rider = (UnkActor*)fn_801F666C(fn_801F856C(), self->mRiderIds[i]);
                 if (rider != NULL) {
@@ -199,8 +222,8 @@ void fn_80298C18(UnkActor* self) {
 
             self->unk_0x248 = 0;
             self->unk_0x2B8 = 0;
-            self->mVelocity.setAll(lbl_80540674);
-            self->mRemaining.setAll(lbl_80540674);
+            self->mVelocity.setAll(0.0f);
+            self->mRemaining.setAll(0.0f);
             if (self->unk_0x2CC == 1) {
                 s32 flag = (self->mParams >> 12) & 0x1F;
                 if (flag > 0) {

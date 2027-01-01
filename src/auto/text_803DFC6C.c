@@ -64,3 +64,54 @@ void dtor_80084580(void* ptr);  /* operator delete */
 void fn_80427D94(UnkMoviePlayer* self);
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_8053ADD0* fn_803DFC6C(UnkStruct_8053ADD0* self, s16 shouldDelete) {
+    if (self != NULL) {
+        self->vtable = lbl_804B0688;
+        fn_80083A68(lbl_80529DEC.unk_0x08);
+        if (self->mMovieState == 2) {
+            fn_80427D94(self->mMoviePlayer);
+            self->mMovieState = 0;
+        }
+        delete self->unk_0x60;
+        self->unk_0x60 = 0;
+        delete self->mMoviePlayer;
+        self->mMoviePlayer = 0;
+        delete self->unk_0x04;
+        self->unk_0x04 = 0;
+        delete self->unk_0x08;
+        self->unk_0x08 = 0;
+        for (s32 i = 0; i < 7; i++) {
+            delete self->unk_0x14[i];
+            self->unk_0x14[i] = 0;
+        }
+        delete self->unk_0x30;
+        self->unk_0x30 = 0;
+        for (s32 i = 0; i < 2; i++) {
+            delete self->unk_0x34[i];
+            self->unk_0x34[i] = 0;
+        }
+        delete self->unk_0x40;
+        self->unk_0x40 = 0;
+        for (s32 i = 0; i < 2; i++) {
+            delete self->unk_0x44[i];
+            self->unk_0x44[i] = 0;
+        }
+        for (s32 i = 0; i < 2; i++) {
+            delete self->unk_0x50[i];
+            self->unk_0x50[i] = 0;
+        }
+        delete self->unk_0x58;
+        self->unk_0x58 = 0;
+        delete self->mFadePicture;
+        self->mFadePicture = 0;
+        lbl_80529DEC.unk_0x2C->unkVirtual_0x0C();
+        lbl_8053ADD0 = 0;
+        if (shouldDelete > 0) {
+            dtor_80084580(self);
+        }
+    }
+    return self;
+}
+#pragma cplusplus reset

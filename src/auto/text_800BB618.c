@@ -529,6 +529,58 @@ static inline void J3DShape_setArrayAndBindPipeline(const J3DShape* self) {
 
 void fn_800E3968(const void* self); /* J3DShapeDraw::draw */
 
+void fn_800BB774(const J3DVertexBuffer* self); /* J3DVertexBuffer::setArray */
+void fn_800DF908(struct J3DModelData* self);   /* J3DModelData::syncJ3DSysFlags */
+extern u8 lbl_8053AA11;                     /* J3DShapeMtx::sLODFlag */
+extern struct J3DTexGenBlock* lbl_8053AA20; /* J3DDifferedTexMtx::sTexGenBlock */
+extern void* lbl_8053AA24;                  /* J3DDifferedTexMtx::sTexMtxObj */
+
+#define J3DMdlFlag_SkinPosCpu 0x4
+#define J3DMdlFlag_SkinNrmCpu 0x8
+#define J3DMdlFlag_EnableLOD 0x10
+
+#define J3DShpFlag_SkinPosCpu 0x4
+#define J3DShpFlag_SkinNrmCpu 0x8
+#define J3DShpFlag_EnableLod 0x100
+
+#define J3DPktFlag_Hidden 0x10
+
+#pragma cplusplus on
+static inline bool J3DShape_checkFlag(const J3DShape* self, u32 flag) {
+    return (self->mFlags & flag) != 0;
+}
+
+/* J3DShapePacket::prepareDraw */
+static inline void J3DShapePacket_prepareDraw(J3DShapePacket* self) {
+    fn_800BB774(&self->mpModel->mVertexBuffer);
+    lbl_80536C50.mModel = self->mpModel;
+    lbl_80536C50.mShapePacket = self;
+    lbl_8053AA11 = (self->mpModel->mFlags & J3DMdlFlag_EnableLOD) != 0;
+
+    if (self->mpModel->mFlags & J3DMdlFlag_SkinPosCpu) {
+        self->mpShape->mFlags |= J3DShpFlag_SkinPosCpu;
+    } else {
+        self->mpShape->mFlags &= ~J3DShpFlag_SkinPosCpu;
+    }
+
+    if ((self->mpModel->mFlags & J3DMdlFlag_SkinNrmCpu) && !J3DShape_checkFlag(self->mpShape, J3DShpFlag_EnableLod)) {
+        self->mpShape->mFlags |= J3DShpFlag_SkinNrmCpu;
+    } else {
+        self->mpShape->mFlags &= ~J3DShpFlag_SkinNrmCpu;
+    }
+
+    self->mpShape->mCurrentViewNo = &self->mpMtxBuffer->mCurrentViewNo;
+    self->mpShape->mScaleFlagArray = self->mpMtxBuffer->mpScaleFlagArr;
+    self->mpShape->mDrawMtx = self->mpMtxBuffer->mpDrawMtxArr[1];
+    if (!self->mpShape->mHasNBT) {
+        self->mpShape->mNrmMtx = self->mpMtxBuffer->mpNrmMtxArr[1];
+    } else {
+        self->mpShape->mNrmMtx = self->mpMtxBuffer->mpBumpMtxArr[1][self->mpShape->mBumpMtxOffset];
+    }
+    fn_800DF908(self->mpModel->mModelData);
+}
+#pragma cplusplus reset
+
 void fn_800BB618(J3DVertexData* self) {
     self->mVtxNum = 0;
     self->mNrmNum = 0;

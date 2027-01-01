@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma use_lmw_stmw on
 
 #pragma cplusplus on
 typedef f32 Mtx[3][4];
@@ -176,5 +177,69 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80170008(UnkActor_80170008* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    f32 x, y, z;
+
+    UnkDrawParams_init(&params);
+    Mtx_setTranslation(mtx, lbl_8053DA10, lbl_8053DA10, lbl_8053DA10);
+    x = self->mPos.x;
+    y = self->mPos.y;
+    z = self->mPos.z;
+    if (self->unk_0x094 != 5 && ((self->mParams >> 27) == 0 || self->unkVirtual_0x34())) {
+        f32 rotationY;
+        f32 scale;
+
+        // head
+        params.mPaletteMap.mEntries[8] = self->mPalette;
+        fn_801F06F0(self, lbl_804667D8, self->mFrame + 0x7F, lbl_8053DA14, lbl_8053DA14, &params, 7);
+
+        // body
+        if (self->unk_0x244 == 0) {
+            params.unk_0x1D = 1;
+        } else {
+            params.unk_0x20 = 0;
+        }
+        params.mPaletteMap.mEntries[6] = 6;
+        for (s32 i = 0; i < 10; i++) {
+            Mtx_setScale(mtx, lbl_8053DA18, lbl_8053DA18, lbl_8053DA18);
+            params.mMtx = &mtx;
+            self->mPos.x = self->mBodyPos[i].x;
+            self->mPos.y = self->mBodyPos[i].y;
+            self->mPos.z = self->mBodyPos[i].z;
+            fn_801F06F0(self, lbl_804667D8, 0x83, lbl_8053DA14, lbl_8053DA14, &params, 7);
+        }
+        self->mPos.x = x;
+        self->mPos.y = y;
+        self->mPos.z = z;
+
+        // tail
+        if (self->unk_0x244 == 0) {
+            params.unk_0x1D = 2;
+        } else {
+            params.unk_0x20 = 0;
+        }
+        rotationY = self->mRotationY;
+        scale = self->mScale;
+        Mtx_setRotationScale(mtx, lbl_8053DA10, rotationY, lbl_8053DA10, scale);
+        params.mMtx = &mtx;
+        params.unk_0x30 = 0x11;
+        if (self->unk_0x094 == 4) {
+            params.mPaletteMap.mEntries[6] = self->mPalette;
+            params.unk_0x1D = 0;
+        }
+        self->mPos.x = self->mTailPos.x;
+        self->mPos.y = self->mTailPos.y;
+        self->mPos.z = self->mTailPos.z;
+        fn_801F06F0(self, lbl_804667D8, 0x82, lbl_8053DA14, lbl_8053DA14, &params, 7);
+        self->mPos.x = x;
+        self->mPos.y = y;
+        self->mPos.z = z;
+    }
 }
 #pragma cplusplus reset

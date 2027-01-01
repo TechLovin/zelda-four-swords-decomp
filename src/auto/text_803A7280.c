@@ -98,9 +98,8 @@ extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const f32 lbl_80543350; /* 11.0f */
 extern const f32 lbl_80543354; /* 1.0f */
-extern const f32 lbl_80543358;
-extern const f32 lbl_80543370;
-extern const f32 lbl_80543374;
+extern const f32 lbl_80543370; /* 0.0f */
+extern const f32 lbl_80543374; /* -448.0f */
 
 void fn_80096094(J2DPane* self, f32 offsetX, f32 offsetY, J2DRotateAxis axis, f32 angle); /* J2DPane::rotate */
 char* fn_8009F0D0(J2DPane* self); /* J2DTextBox::getStringPtr */

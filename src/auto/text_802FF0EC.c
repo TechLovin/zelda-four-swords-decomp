@@ -63,7 +63,7 @@ static inline void* getUnk11C(UnkStruct_802FF0EC* self, s32 player) {
     return self->unk_0x011C[player];
 }
 
-static inline bool isAllPlayers(UnkStruct_802FF0EC* self) {
+static inline BOOL isAllPlayers(UnkStruct_802FF0EC* self) {
     return self->unk_0x0230 == -1;
 }
 

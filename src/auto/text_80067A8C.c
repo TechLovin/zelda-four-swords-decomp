@@ -290,6 +290,41 @@ public:
         }
     }
 
+    /* 0x1A, size, 24-bit tag code, data */
+    void processTag() {
+        const u8* tagText = (const u8*)mCurrent;
+        u32 size = tagText[1];
+        const void* data = tagText + 5;
+        u32 tag = (tagText[2] << 16) | (tagText[3] << 8) | tagText[4];
+
+        mCurrent = (const char*)tagText + size;
+        if (!do_tag(tag, data, size - 5)) {
+            do_tag_(tag, data, size - 5);
+        }
+    }
+
+    /* handles the next character or tag */
+    TProcessResult processCharacter() {
+        int character = *(const u8*)mCurrent;
+
+        switch (character) {
+            case 0:
+                return mOnEnd(this);
+            case 0x1A:
+                processTag();
+                break;
+            default:
+                if (mReference->mContainer->mIsLeadByte(character)) {
+                    mCurrent++;
+                    character = (character << 8) | *(const u8*)mCurrent;
+                }
+                mCurrent++;
+                do_character(character);
+                break;
+        }
+        return true;
+    }
+
     const TReference* getReference() const { return mReference; }
     TResource* getResourceCache() const { return mResourceCache; }
     void setReference(const TReference* reference) {

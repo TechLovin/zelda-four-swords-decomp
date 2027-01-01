@@ -220,3 +220,48 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 
 #pragma cplusplus on
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80421A34(UnkScreen_80421A34* self, s32 player, u8 force) {
+    f32 oldFade = self->mFade[player];
+
+    if (!(self->unk_0x25D & (u8)(1 << player))) {
+        if (self->mFade[player] > 0.0f) {
+            self->mFade[player] -= 0.1f;
+        } else {
+            self->mFade[player] = 0.0f;
+        }
+        lbl_8053AB10->unk_0x20->unk_0x217[player] = 1;
+    } else if (lbl_80529DEC.unk_0xD8[player] == 0) {
+        if (self->mFade[player] > 0.6f) {
+            self->mFade[player] -= 0.1f;
+            if (self->mFade[player] <= 0.6f) {
+                self->mFade[player] = 0.6f;
+            }
+        } else if (self->mFade[player] < 0.6f) {
+            self->mFade[player] += 0.1f;
+            if (self->mFade[player] >= 0.6f) {
+                self->mFade[player] = 0.6f;
+            }
+        }
+    } else {
+        if (self->mFade[player] < 1.0f) {
+            self->mFade[player] += 0.1f;
+        } else {
+            self->mFade[player] = 1.0f;
+        }
+    }
+
+    if (oldFade != self->mFade[player] || force) {
+        for (s32 i = 0; i < 8; i++) {
+            self->unk_0x008[player]->search(lbl_8048EE20[i])->setAlpha(self->unk_0x21C[0] * self->mFade[player]);
+            self->unk_0x008[player]->search(lbl_8048EEA0[i])->setAlpha(self->unk_0x21C[1] * self->mFade[player]);
+            self->unk_0x008[player]->search(lbl_8048EE60[i])->setAlpha(self->unk_0x21C[2] * self->mFade[player]);
+            self->unk_0x008[player]->search(lbl_8048EEE0[i])->setAlpha(self->unk_0x21C[3] * self->mFade[player]);
+        }
+        for (s32 i = 0; i < 6; i++) {
+            self->unk_0x02C[player]->search(lbl_8048F158[i])->setAlpha(self->unk_0x247[i] * self->mFade[player]);
+        }
+    }
+}
+#pragma cplusplus reset

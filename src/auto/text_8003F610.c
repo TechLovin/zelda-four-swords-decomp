@@ -691,6 +691,9 @@ extern void fn_80050124(void);       // __ARChecksize
 
 #define VI_VERT_COUNT 22
 #define VI_HORIZ_COUNT 23
+#define VI_CLOCK_SEL 54
+
+#define VI_BITMASK(index) (1ULL << (63 - (index)))
 
 extern VIData lbl_804963E8;
 extern VIBss lbl_804B5A08;
@@ -4066,6 +4069,27 @@ s64 __OSGetSystemTime(void) {
     return result;
 }
 
+void fn_80046464(s32 days, OSCalendarTime* td) {
+    s32 year;
+    s32 n;
+    s32 month;
+    s32* md;
+
+    td->wday = (days + 6) % 7;
+
+    for (year = days / 365; days < (n = year * 365 + GetLeapDays(year)); year--) {
+    }
+    days -= n;
+    td->year = year;
+    td->yday = days;
+
+    md = IsLeapYear(year) ? lbl_80496018 : lbl_80495FE8;
+    for (month = 12; days < md[--month];) {
+    }
+    td->mon = month;
+    td->mday = days - md[month] + 1;
+}
+
 extern void (*_ctors[])(void);
 void __init_cpp(void) {
     void (**constructor)(void);
@@ -6691,6 +6715,70 @@ void fn_80051D40(void) {
 #pragma dont_inline reset
 void fn_80051E04(char* str, ...) {
 }
+
+#pragma dont_inline on
+void fn_80051E54(DSPTaskInfo* curr, DSPTaskInfo* next) {
+    if (curr != NULL) {
+        fn_80051CEC((u32)curr->dram_mmem_addr);
+        while (fn_80051CB4() != 0) {
+        }
+        fn_80051CEC(curr->dram_length);
+        while (fn_80051CB4() != 0) {
+        }
+        fn_80051CEC(curr->dram_addr);
+        while (fn_80051CB4() != 0) {
+        }
+    } else {
+        fn_80051CEC(0);
+        while (fn_80051CB4() != 0) {
+        }
+        fn_80051CEC(0);
+        while (fn_80051CB4() != 0) {
+        }
+        fn_80051CEC(0);
+        while (fn_80051CB4() != 0) {
+        }
+    }
+
+    fn_80051CEC((u32)next->iram_mmem_addr);
+    while (fn_80051CB4() != 0) {
+    }
+    fn_80051CEC(next->iram_length);
+    while (fn_80051CB4() != 0) {
+    }
+    fn_80051CEC(next->iram_addr);
+    while (fn_80051CB4() != 0) {
+    }
+
+    if (next->state == 0) {
+        fn_80051CEC(next->dsp_init_vector);
+        while (fn_80051CB4() != 0) {
+        }
+        fn_80051CEC(0);
+        while (fn_80051CB4() != 0) {
+        }
+        fn_80051CEC(0);
+        while (fn_80051CB4() != 0) {
+        }
+        fn_80051CEC(0);
+        while (fn_80051CB4() != 0) {
+        }
+    } else {
+        fn_80051CEC(next->dsp_resume_vector);
+        while (fn_80051CB4() != 0) {
+        }
+        fn_80051CEC((u32)next->dram_mmem_addr);
+        while (fn_80051CB4() != 0) {
+        }
+        fn_80051CEC(next->dram_length);
+        while (fn_80051CB4() != 0) {
+        }
+        fn_80051CEC(next->dram_addr);
+        while (fn_80051CB4() != 0) {
+        }
+    }
+}
+#pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_80051FF4(DSPTaskInfo* task) {

@@ -127,10 +127,13 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
 
 /* adds the rect to the current hit list */
 static inline void UnkActor_addHitRect(UnkActor* self, const UnkRect* rect) {
-    s32 id = self->mId;
-    s32 layer = self->mLayer;
-    UnkStruct_804CB8B0* manager = fn_8020D58C();
+    UnkStruct_804CB8B0* manager;
+    s32 layer;
+    s32 id;
 
+    id = self->mId;
+    layer = self->mLayer;
+    manager = fn_8020D58C();
     fn_8020D8C0(&manager->mLists[manager->unk_0x0], rect, layer, id);
 }
 
@@ -178,8 +181,7 @@ void fn_8031E640(UnkActor* self) {
     rect.top = self->unk_0x060.top;
     rect.right = self->unk_0x060.right;
     rect.bottom = self->unk_0x060.bottom;
-    pos.x = self->mPos.x;
-    pos.y = self->mPos.y;
+    Vec2f_set(&pos, self->mPos.x, self->mPos.y);
     rect.left += pos.x;
     rect.top += pos.y;
     rect.right += pos.x;
@@ -188,7 +190,7 @@ void fn_8031E640(UnkActor* self) {
     switch (self->mState) {
         case 0:
             fn_80239914(&rect, self->mLayer, self->mId);
-            addHitRect(&rect, self->mLayer, self->mId);
+            UnkActor_addHitRect(self, &rect);
             if (fn_8023AB94(&rect, self->mLayer, &pos) >= 0 || fn_801F26CC(self, lbl_80471708) >= 0) {
                 if (self->unk_0x248 == 0) {
                     fn_801F0E34(self, 0x30005, 0);
@@ -206,13 +208,13 @@ void fn_8031E640(UnkActor* self) {
             fn_80239914(&rect, self->mLayer, self->mId);
             self->unk_0x25C--;
             if (self->unk_0x25C <= 0) {
-                s32 type;
                 s32 id;
+                s32 type = self->unk_0x258;
 
-                if (self->unk_0x258 == 4 || self->unk_0x258 == 5) {
-                    type = self->unk_0x258 - 4;
+                if (type == 4 || type == 5) {
+                    type -= 4;
                 } else {
-                    type = self->unk_0x258 + 4;
+                    type += 4;
                 }
                 id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, type);
                 setFlag(self->unk_0x260);
@@ -228,11 +230,12 @@ void fn_8031E640(UnkActor* self) {
                 fn_801F3668(self);
             }
             break;
-        case 2:
         case 3:
             if (self->mState == 3) {
                 deleteEmitter(&self->unk_0x268);
             }
+            /* fallthrough */
+        case 2:
             self->unk_0x23C += lbl_80541A30;
             self->unk_0x238 -= lbl_80541A34;
             if (self->unk_0x238 < lbl_80541A30) {

@@ -105,6 +105,13 @@ static inline void GXTexCoord2f32(f32 s, f32 t) {
 #pragma cplusplus on
 extern "C" void fn_80158B5C(UnkStruct_80158B5C* self, s32 layer, const Vec* pos, JUTColor color, f32 size) {
     if (layer < 8 && (self->unk_0xC < 0xFF || self->unk_0x4 != 0xFFFFFF00)) {
+        f32 right;
+        f32 uvMin;
+        f32 left;
+        f32 z;
+        f32 y;
+        f32 front;
+
         fn_8013B438(lbl_8053AB10);
         fn_8005AD7C();
         fn_8005A464(9, 1);
@@ -138,17 +145,21 @@ extern "C" void fn_80158B5C(UnkStruct_80158B5C* self, s32 layer, const Vec* pos,
         fn_80092984(self->mTexture, 0);
 
         fn_8005C24C(0x80, 0, 4);
-        f32 x = pos->x;
-        f32 y = pos->y;
-        f32 z = pos->z;
-        GXPosition3f32(x - size, y, z + size);
-        GXTexCoord2f32(lbl_8053D450, lbl_8053D450);
-        GXPosition3f32(x + size, y, z + size);
-        GXTexCoord2f32(lbl_8053D43C, lbl_8053D450);
-        GXPosition3f32(x + size, y, z - size);
+        left = pos->x - size;
+        right = pos->x + size;
+        y = pos->y;
+        z = pos->z;
+        front = z + size;
+        z -= size;
+        uvMin = lbl_8053D450;
+        GXPosition3f32(left, y, front);
+        GXTexCoord2f32(uvMin, uvMin);
+        GXPosition3f32(right, y, front);
+        GXTexCoord2f32(lbl_8053D43C, uvMin);
+        GXPosition3f32(right, y, z);
         GXTexCoord2f32(lbl_8053D43C, lbl_8053D43C);
-        GXPosition3f32(x - size, y, z - size);
-        GXTexCoord2f32(lbl_8053D450, lbl_8053D43C);
+        GXPosition3f32(left, y, z);
+        GXTexCoord2f32(uvMin, lbl_8053D43C);
     }
 }
 #pragma cplusplus reset

@@ -155,10 +155,9 @@ extern "C" void fn_801D4ED4(UnkActor* self) {
     switch (self->mState) {
         case 6:
             if (self->unk_0x230 & 1) {
-                self->mPos.z = self->unk_0x018.z;
-                self->mVelocityZ = self->unk_0x23C;
-                isMoving = true;
+                UnkActor_restoreZ(self);
             }
+            isMoving = true;
             break;
         case 7:
             self->mPos.z = lbl_8053F108;
@@ -175,7 +174,7 @@ extern "C" void fn_801D4ED4(UnkActor* self) {
             Vec3f pos;
             bool isTurning;
 
-            Vec2f_set(&oldTarget, self->mTarget.x, self->mTarget.y);
+            Vec2f_copy(&oldTarget, &self->mTarget);
             switch (self->mDirection) {
                 case 0:
                     self->mTarget.x += lbl_8053F10C;
@@ -194,8 +193,7 @@ extern "C" void fn_801D4ED4(UnkActor* self) {
             Vec3f_set(&pos, self->mTarget.x, self->mTarget.y, lbl_8053F0C8);
             isTurning = false;
             if (self->unkVirtual_0x4C(self->mLayer, &pos)) {
-                self->mTarget.x = oldTarget.x;
-                self->mTarget.y = oldTarget.y;
+                Vec2f_copy(&self->mTarget, &oldTarget);
                 isTurning = true;
             } else {
                 self->unk_0x5B4++;
@@ -219,14 +217,11 @@ extern "C" void fn_801D4ED4(UnkActor* self) {
     }
 
     switch (self->mState) {
-        case 1: {
-            f32 z = self->mPos.z;
-
-            if (z < lbl_8053F0EC) {
-                self->mPos.z = lbl_8053F0EC;
+        case 1:
+            if (self->mPos.z < 90.0f) {
+                self->mPos.z = 90.0f;
             }
             break;
-        }
         default:
             if (!fn_801CD2F8(self->mLayer)) {
                 f32 z = self->mPos.z;

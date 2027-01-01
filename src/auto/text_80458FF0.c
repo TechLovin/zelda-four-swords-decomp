@@ -11,6 +11,7 @@ struct Vec;
 
 struct JAISoundID {
     JAISoundID(u32 id) { mFull = id; }
+    JAISoundID(const JAISoundID& other) { mFull = other.mFull; }
 
     /* 0x0 */ u32 mFull;
 }; // size 0x4
@@ -160,4 +161,68 @@ inline void setTrackPause(UnkStruct_8053AF80* self, s32 soundId, u8 enabled) {
         }
         }
     }
+}
+
+extern "C" void fn_80458FF0(UnkStruct_8053AF80* self, u32 soundId, u8 arg2, u8 arg3) {
+    if (self->unk_0x04) {
+        return;
+    }
+    if (soundId == 0xFFFFFFFF) {
+        return;
+    }
+
+    switch (soundId) {
+    case 0x1000028:
+        self->unk_0x89 = 1;
+    case 0x1000019:
+        arg2 = 1;
+        break;
+    case 0x100000C:
+    case 0x100001C:
+        self->unk_0x70 = 0;
+        break;
+    }
+
+    if (self->unk_0x68 == 1 && !arg2 && self->unk_0x80.isSoundAttached()) {
+        if (soundId == self->unk_0x58 && self->unk_0x64 == -1) {
+            return;
+        }
+        if (soundId == self->unk_0x5C) {
+            return;
+        }
+        if (self->unk_0x80.isSoundAttached()) {
+            fn_800256C8(self->unk_0x80.mSound, lbl_8053A25C);
+            self->unk_0x64 = 0;
+        }
+        self->unk_0x5C = soundId;
+        self->unk_0x60 = soundId;
+        self->unk_0x8D = arg3;
+    } else {
+        self->mStarter->startSound(soundId, &self->unk_0x80, 0);
+        fn_8045815C(self, self->unk_0x8B);
+
+        switch (self->unk_0x5C) {
+        case 0x100001A:
+            setTrackPause(self, self->unk_0x5C, FALSE);
+            break;
+        case 0x100000D:
+        case 0x100001C:
+        case 0x1000021:
+        case 0x1000024:
+            self->unk_0x4C = lbl_80543EB4;
+            break;
+        }
+
+        if (self->unk_0x80.isSoundAttached()) {
+            fn_800262AC(&self->unk_0x80->mMove, self->unk_0x4C * self->unk_0x54, 0);
+            if (arg3) {
+                fn_800380C4(self->unk_0x80->getTrack(), 0, 1);
+            }
+        }
+        self->unk_0x58 = soundId;
+        self->unk_0x60 = soundId;
+        self->unk_0x5C = 0;
+        self->unk_0x64 = -1;
+    }
+    self->unk_0x68 = 1;
 }

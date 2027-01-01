@@ -984,7 +984,10 @@ void fn_800BC468(J3DPacket* self, J3DPacket* packet); /* J3DPacket::addChildPack
 void fn_800BC764(J3DMatPacket* self, J3DPacket* packet);           /* J3DMatPacket::addShapePacket */
 void fn_800BC784(J3DMatPacket* self);                 /* J3DMatPacket::beginDiff */
 u32 fn_800BC7E8(J3DMatPacket* self);                  /* J3DMatPacket::endDiff */
-void fn_800D0860(u8 texGenNum, u8 tevStageNum, u8 indTexStageNum); /* J3DGDSetGenMode */
+void fn_800BC308(J3DDisplayListObj* self);            /* J3DDisplayListObj::beginDL */
+u32 fn_800BC368(J3DDisplayListObj* self);             /* J3DDisplayListObj::endDL */
+void fn_800D06F0(u8 texGenNum, u8 colorChanNum, u8 tevStageNum, u8 indTexStageNum, s32 cullMode); /* J3DGDSetGenMode */
+void fn_800D0860(u8 texGenNum, u8 tevStageNum, u8 indTexStageNum); /* J3DGDSetGenMode_3Param */
 bool fn_800BC848(const J3DMatPacket* self, const J3DMatPacket* other); /* J3DMatPacket::isSame */
 void* fn_800844C4(u32 size, s32 alignment);           /* operator new[] */
 void fn_800C1EA4(J3DDrawBuffer* self);                /* J3DDrawBuffer::frameInit */

@@ -109,7 +109,7 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     UnkPaletteMap_init(&self->mPaletteMap);
     self->mPaletteMap.unk_0x10 = -1;
     self->mPaletteMap.unk_0x14 = 0;
-    self->mMtx = NULL;
+    self->mMtx = 0;
     self->unk_0x1C = 0;
     self->unk_0x1D = 0;
     self->unk_0x1E = 0;
@@ -133,8 +133,6 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 void fn_8028AB7C(UnkActor_8028AB7C* self) {
     UnkDrawParams params;
     Mtx mtx;
-    f32 scale;
-    f32 angle;
 
     if (self->mScale <= 0.0f) {
         return;
@@ -142,10 +140,8 @@ void fn_8028AB7C(UnkActor_8028AB7C* self) {
 
     UnkDrawParams_init(&params);
     params.unk_0x1D = -1;
-    scale = self->mScale;
-    angle = lbl_805404C4 * (lbl_805404C8 * (lbl_805404CC - scale));
-    Mtx_setRotationScale(mtx, lbl_805404C0, angle, lbl_805404C0, scale);
-    Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
+    Mtx_setRotationScale(mtx, lbl_805404C0, lbl_805404C4 * (lbl_805404C8 * (lbl_805404CC - self->mScale)), lbl_805404C0, self->mScale);
+    mtx[0][3] = mtx[1][3] = mtx[2][3] = 0.0f;
     params.mMtx = &mtx;
     fn_801F06F0(self, lbl_8046C10C, self->unk_0x25C + 0x129, lbl_805404CC, lbl_805404CC, &params, -1);
 }

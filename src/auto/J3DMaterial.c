@@ -447,18 +447,6 @@ typedef struct J3DMaterial {
     /* 0x48 */ J3DDisplayListObj* mSharedDLObj;
 } J3DMaterial;
 
-static inline u8 J3DTexCoord_getTexGenMtx(J3DTexCoord* self) {
-    return self->mInfo.mTexGenMtx;
-}
-
-static inline u16 J3DTexCoord_getTexMtxReg(J3DTexCoord* self) {
-    return self->mTexMtxReg & 0xFF;
-}
-
-static inline J3DTexCoord* J3DMaterial_getTexCoord(J3DMaterial* self, u32 index) {
-    return self->mTexGenBlock->getTexCoord(index);
-}
-
 static inline void J3DMaterial_copy(J3DMaterial* self, J3DMaterial* other) {
     self->mColorBlock->reset(other->mColorBlock);
     self->mTexGenBlock->reset(other->mTexGenBlock);

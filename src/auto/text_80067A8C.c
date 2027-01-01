@@ -589,7 +589,12 @@ static inline const char* TSequenceProcessor_getEntry_code(const TSequenceProces
     return TSequenceProcessor_getEntry(self, code >> 16, code);
 }
 
-extern "C" const char* fn_800780AC(TProcessor* self, const char* end);         /* TSequenceProcessor: process */
+extern "C" const char* fn_800780AC(TSequenceProcessor* self, const char* end); /* TSequenceProcessor: process */
+extern "C" bool fn_80078340(TProcessor* self);                                 /* isReady */
+extern "C" bool fn_8007836C(TProcessor* self);                                 /* on_jump_isReady */
+extern "C" void fn_80078398(TProcessor* self, const void* entry, const char* text); /* on_jump */
+extern "C" u32 fn_80078420(TProcessor* self);                                  /* on_branch_queryResult */
+extern "C" void fn_8007844C(TSequenceProcessor* self, const void* entry, const char* text); /* on_branch */
 extern "C" TResource* fn_80077944(const TProcessor* self, u16 groupID); /* getResource_groupID */
 
 static inline bool TControl_isReady_update(const TControl* self) {
@@ -2608,7 +2613,7 @@ f64 fn_8006F950(f64 x) {
         }
         id = -1;
     } else {
-        x = __fabs(x);
+        x = fabs(x);
         if (ix < 0x3ff30000) {     /* |x| < 1.1875 */
             if (ix < 0x3fe60000) { /* 7/16 <= |x| < 11/16 */
                 id = 0;

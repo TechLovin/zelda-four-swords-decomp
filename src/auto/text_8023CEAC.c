@@ -98,9 +98,9 @@ static inline UnkBox* getLayerBox(s32 layer) {
     return &scene->unk_0xDC;
 }
 
-/* y on the ground (without the height) in the box */
-static inline s32 getYInBox(Vec3f* height, Vec3f* pos, UnkBox* box) {
-    return pos->y - height->z - box->top;
+/* y in the box, relative to the scroll of player screenIndex */
+static inline s32 getScreenY(s32 screenIndex, Vec3f* height, Vec3f* pos, UnkBox* box) {
+    return (s32)(pos->y - height->z - box->top) - getPlayerScrollY(screenIndex);
 }
 
 u16 fn_8023CEAC(s32 playerIndex, s32 screenIndex) {
@@ -115,7 +115,8 @@ u16 fn_8023CEAC(s32 playerIndex, s32 screenIndex) {
     if (!isPlayerActive(screenIndex)) {
         return 0xE0;
     }
-    y = getPlayerYInBox(playerIndex, screenIndex, getLayerBox(getPlayerLayer(playerIndex)));
+    y = getYInBox(getPlayerPos(playerIndex), getPlayerPos(playerIndex), getLayerBox(getPlayerLayer(playerIndex))) -
+        getPlayerScrollY(screenIndex);
     if (y >= -0x30 && y < 0xD0) {
         return y;
     }

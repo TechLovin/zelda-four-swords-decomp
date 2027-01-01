@@ -3581,6 +3581,36 @@ s64 OSGetTime(void);
 #define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
 volatile u32 __SIRegs[64] : 0xCC006400;
 
+extern u8 lbl_80539D48;                                     /* SendCount */
+extern BOOL fn_80070B9C(u32 addr, void* buffer, s32 count); /* DBGWrite */
+
+/* the body of fn_80070AF0 (DBGReadStatus), for the callers above it */
+static inline BOOL DBGReadStatus(u32* status) {
+    BOOL total = FALSE;
+    u32 v;
+
+    DBGEXISelect(4);
+    v = 0x40000000;
+    total |= !fn_80070E00(&v, 2, 1);
+    total |= !DBGEXISync();
+    total |= !fn_80070E00(status, 4, 0);
+    total |= !DBGEXISync();
+    DBGEXIDeselect();
+    return !total;
+}
+
+static inline BOOL DBGWriteMailbox(u32 mail) {
+    BOOL total = FALSE;
+    u32 v;
+
+    DBGEXISelect(4);
+    v = (mail & 0x1FFFFFFF) | 0xC0000000;
+    total |= !fn_80070E00(&v, 4, 1);
+    total |= !DBGEXISync();
+    DBGEXIDeselect();
+    return !total;
+}
+
 /* sinf */
 f32 fn_80070578(f32 x) {
     return (f32)fn_8007023C(x);

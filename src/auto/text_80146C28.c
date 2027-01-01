@@ -150,3 +150,47 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_80146C28(UnkActor_80146C28* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    params.mPaletteMap.unk_0x10.rgba.a = self->mAlpha;
+    switch (self->mKind) {
+        case 0:
+            if (self->mLayer == 8) {
+                UnkBox box = fn_802D6A9C()->unk_0xCC;
+                Vec3f pos;
+
+                pos.x = self->mPos.x;
+                pos.y = self->mPos.y;
+                pos.z = self->mPos.z;
+                pos.x += box.from.x;
+                pos.y += box.from.y;
+                fn_801EF574(lbl_80465BD8, 0x25, &pos, &params);
+                fn_801F02BC(self, lbl_80465BEC, 0x317, lbl_8053D078, lbl_8053D078, &params, 1, 0, 0);
+            } else {
+                fn_801F02BC(self, lbl_80465BD8, 0x25, lbl_8053D078, lbl_8053D078, &params, 1, 0, 0);
+            }
+            break;
+        case 4:
+            params.unk_0x30 = 0x11;
+            fn_801F06F0(self, lbl_80465BD8, self->unk_0x24C + 0xE5, lbl_8053D078, lbl_8053D078, &params, -1);
+            break;
+        case 1:
+        case 5: {
+            s32 index = self->unk_0x24C + 0x4C;
+            if (self->mLayer < 8) {
+                void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80465BEC);
+                fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_8053D078, lbl_8053D078, &params);
+            }
+            break;
+        }
+        case 2:
+            fn_801F02BC(self, lbl_80465BEC, self->unk_0x24C + 0x170, lbl_8053D078, lbl_8053D078, &params, 7, 0, 0);
+            break;
+        case 3:
+            fn_801F02BC(self, lbl_80465BEC, 0x1BA, lbl_8053D078, lbl_8053D078, 0, 0, 0, 0);
+            break;
+    }
+}

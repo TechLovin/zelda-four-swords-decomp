@@ -92,6 +92,18 @@ static inline void UnkActor_80201D00_updateVelocity(UnkActor_80201D00* self) {
     self->unk_0x27C.y = self->mSpeed * JMASCos(4000.0f * self->mDirection);
 }
 
+/* puts a point 6 units from the actor, turned from its direction by offset (16 directions) */
+static inline void UnkActor_80201D00_updatePoint(UnkActor_80201D00* self, s32 index, s32 offset) {
+    s32 angle;
+
+    self->unk_0x288[index].x = self->mPos.x;
+    self->unk_0x288[index].y = self->mPos.y;
+    self->unk_0x288[index].z = self->mPos.z;
+    angle = 4000.0f * ((self->mDirection + offset) & 0xF);
+    self->unk_0x288[index].x += 6.0f * JMASSin(angle);
+    self->unk_0x288[index].y += 6.0f * JMASCos(angle);
+}
+
 /* puts a point 6 units from the actor, in one of 16 directions */
 static inline void UnkActor_80201D00_setPoint(UnkActor_80201D00* self, Vec3f* point, s32 direction) {
     s32 angle;
@@ -114,16 +126,15 @@ extern const f32 lbl_8053E200; /* 0.3f */
 extern const f32 lbl_8053E204; /* 1.3f */
 void fn_8018FBB8(UnkActor_80201D00* self) {
     int i;
-    s32 angle;
 
-    self->unk_0x080.left = lbl_8053E1F8;
-    self->unk_0x080.top = lbl_8053E1F8;
-    self->unk_0x080.right = lbl_8053E1CC;
-    self->unk_0x080.bottom = lbl_8053E1CC;
-    self->unk_0x060.left = lbl_8053E1F8;
-    self->unk_0x060.top = lbl_8053E1F8;
-    self->unk_0x060.right = lbl_8053E1CC;
-    self->unk_0x060.bottom = lbl_8053E1CC;
+    self->unk_0x080.left = -6.0f;
+    self->unk_0x080.top = -6.0f;
+    self->unk_0x080.right = 6.0f;
+    self->unk_0x080.bottom = 6.0f;
+    self->unk_0x060.left = -6.0f;
+    self->unk_0x060.top = -6.0f;
+    self->unk_0x060.right = 6.0f;
+    self->unk_0x060.bottom = 6.0f;
 
     for (i = 0; i < 3; i++) {
         self->unk_0x248[i] = 0;
@@ -145,20 +156,19 @@ void fn_8018FBB8(UnkActor_80201D00* self) {
         self->unk_0x3C0[i] = NULL;
     }
 
-    self->mDirection = lbl_8053E1FC * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
+    self->mDirection = 15.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8);
     self->unk_0x25C = self->mDirection;
     self->unk_0x260 = self->mDirection;
     self->unk_0x264 = -1;
-    self->unk_0x27C.x = self->mSpeed * JMASSin(lbl_8053E1C8 * self->mDirection);
-    self->unk_0x27C.y = self->mSpeed * JMASCos(lbl_8053E1C8 * self->mDirection);
-    self->unk_0x27C.z = lbl_8053E1D8;
+    UnkActor_80201D00_updateVelocity(self);
+    self->unk_0x27C.z = 0.0f;
     self->mTimers[2] = 8;
-    self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_8053E1D8;
-    self->unk_0x268 = lbl_8053E200;
-    self->unk_0x26C = lbl_8053E1E0;
-    self->unk_0x270 = lbl_8053E1E0;
-    self->unk_0x274 = lbl_8053E1D8;
-    self->mSpeed = lbl_8053E204;
+    self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = 0.0f;
+    self->unk_0x268 = 0.3f;
+    self->unk_0x26C = 1.0f;
+    self->unk_0x270 = 1.0f;
+    self->unk_0x274 = 0.0f;
+    self->mSpeed = 1.3f;
     if ((lbl_8053AB88 & 1) == 0) {
         self->mTurnDirection = 1;
     } else {
@@ -168,20 +178,7 @@ void fn_8018FBB8(UnkActor_80201D00* self) {
     lbl_8053AB88 &= 1;
     self->unk_0x0B0 = 0x12202;
     self->mState = 0;
-    self->unk_0x27C.x = self->mSpeed * JMASSin(lbl_8053E1C8 * self->mDirection);
-    self->unk_0x27C.y = self->mSpeed * JMASCos(lbl_8053E1C8 * self->mDirection);
-
-    self->unk_0x288[3].x = self->mPos.x;
-    self->unk_0x288[3].y = self->mPos.y;
-    self->unk_0x288[3].z = self->mPos.z;
-    angle = lbl_8053E1C8 * ((self->mDirection - 2) & 0xF);
-    self->unk_0x288[3].x += lbl_8053E1CC * JMASSin(angle);
-    self->unk_0x288[3].y += lbl_8053E1CC * JMASCos(angle);
-
-    self->unk_0x288[4].x = self->mPos.x;
-    self->unk_0x288[4].y = self->mPos.y;
-    self->unk_0x288[4].z = self->mPos.z;
-    angle = lbl_8053E1C8 * ((self->mDirection + 2) & 0xF);
-    self->unk_0x288[4].x += lbl_8053E1CC * JMASSin(angle);
-    self->unk_0x288[4].y += lbl_8053E1CC * JMASCos(angle);
+    UnkActor_80201D00_updateVelocity(self);
+    UnkActor_80201D00_setPoint(self, &self->unk_0x288[3], self->mDirection - 2);
+    UnkActor_80201D00_setPoint(self, &self->unk_0x288[4], self->mDirection + 2);
 }

@@ -104,4 +104,4 @@ void fn_80318B84(UnkActor* self) {
         self->mAnimFrame ^= 1;
     }
 }
-#pragma cplusplus reset
+

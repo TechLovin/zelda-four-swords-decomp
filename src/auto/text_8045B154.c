@@ -105,12 +105,11 @@ static inline f32 Random_getFloatMax(Random* self, f32 max) {
     return max * (value.f - 1.0f);
 }
 
-/* largest value below 1 */
-static inline f32 Random_getLimit(void) { return 1.0f - FLT_EPSILON; }
-
 /* about -max to max */
 static inline f32 Random_getFloatRange(Random* self, f32 max) {
-    return Random_getFloatMax(self, 2.0f * max) - max * Random_getLimit();
+    f32 limit = 1.0f - FLT_EPSILON;
+
+    return Random_getFloatMax(self, 2.0f * max) - max * limit;
 }
 
 extern "C" JAISoundHandle* fn_8045B154(UnkSoundObject* self, JAISoundID id) {

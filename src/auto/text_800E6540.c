@@ -440,7 +440,7 @@ typedef struct JPABaseParticle {
     /* 0x30 */ TVec3f mVelType1; // sums of the fields' accelerations, by JPAFieldBlock_getAddType
     /* 0x3C */ TVec3f mVelType0;
     /* 0x48 */ TVec3f mVelType2;
-    /* 0x54 */ u8 unk_0x54[0xC];
+    /* 0x54 */ TVec3f mAxis; // kept perpendicular to the direction the particle is drawn in
     /* 0x60 */ f32 mParticleScaleX;
     /* 0x64 */ f32 mParticleScaleY;
     /* 0x68 */ f32 mScaleOut;

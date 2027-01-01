@@ -4189,33 +4189,7 @@ f64 fn_8006FDA8(f64 x) {
 
 #pragma auto_inline reset
 
-#define FP_NAN 1
-#define FP_INFINITE 2
-#define FP_ZERO 3
-#define FP_NORMAL 4
-#define FP_SUBNORMAL 5
-
-static inline int __fpclassifyd(f64 x) {
-    switch (*(s32*)&x & 0x7ff00000) {
-        case 0x7ff00000:
-            if ((*(s32*)&x & 0x000fffff) || (*(1 + (s32*)&x) & 0xffffffff)) {
-                return FP_NAN;
-            } else {
-                return FP_INFINITE;
-            }
-            break;
-        case 0:
-            if ((*(s32*)&x & 0x000fffff) || (*(1 + (s32*)&x) & 0xffffffff)) {
-                return FP_SUBNORMAL;
-            } else {
-                return FP_ZERO;
-            }
-            break;
-    }
-    return FP_NORMAL;
-}
-
-#define isfinite(x) (__fpclassifyd(x) > FP_INFINITE)
+#define isfinite(x) (fpclassify(x) > FP_INFINITE)
 
 extern const f64 lbl_8053B678; /* 2^54 */
 extern const f64 lbl_8053B680; /* 0.0 */

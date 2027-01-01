@@ -18,8 +18,8 @@ struct Vec3f {
         z = z_;
     }
     Vec3f& operator=(const Vec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
         f32 otherZ = other.z;
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
 
         z = otherZ;
         *(__vec2x32float__*)&x = xy;
@@ -111,4 +111,48 @@ static inline void defeat(UnkActor* self, s32 player) {
     }
     lbl_8053A100 = player;
     self->unkVirtual_0x44();
+}
+
+s32 fn_801A4D74(UnkActor* self, const f32* rect, f32* outCenter) {
+    s32 reaction = (self->unk_0x0B0 >> 8) & 0xF;
+    s32 player;
+
+    if (reaction == 0) {
+        return 0;
+    }
+    if (!fn_802D6A9C()->getUnk131DF(self->mLayer) && self->mPos.z > lbl_8053E5DC) {
+        return 0;
+    }
+    player = fn_8023AA18(rect, self->mLayer, outCenter);
+    if (player < 0) {
+        return 0;
+    }
+    if (reaction != 3) {
+        if (self->unk_0x0D8 == 0) {
+            s32 health = self->mHealth;
+
+            health -= fn_8023B520(player);
+            self->unk_0x10C = player;
+            if (health <= 0) {
+                health = 0;
+                if (self->unk_0x0BC != 3) {
+                    defeat(self, player);
+                    return 0x28;
+                }
+            }
+            self->mHealth = health;
+            fn_801F37AC(self, 0, fn_8023E724(player), 0, 4, -1);
+            if (self->unk_0x0BC == 3) {
+                self->mVelocity = Vec3f(lbl_8053E5D4, lbl_8053E5D4, lbl_8053E5D4);
+            }
+            if (player >= 0) {
+                lbl_8053A100 = player;
+            }
+            self->unkVirtual_0x44();
+        }
+    } else {
+        return 0xFF;
+    }
+    fn_801F0E34(self, 0x4001E, 0);
+    return 0x1E;
 }

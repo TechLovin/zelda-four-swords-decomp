@@ -19,13 +19,26 @@ struct Vec3f {
     }
 }; // size 0xC
 
-struct UnkBox {
-    /* 0x0 */ f32 left;
-    /* 0x4 */ f32 top;
-    /* 0x8 */ f32 right;
-    /* 0xC */ f32 bottom;
+struct UnkVec2 {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
 
-    UnkBox(f32 l, f32 t, f32 r, f32 b) : left(l), top(t), right(r), bottom(b) {}
+    UnkVec2() {}
+
+    void set(f32 x_, f32 y_) {
+        x = x_;
+        y = y_;
+    }
+}; // size 0x8
+
+struct UnkBox {
+    /* 0x0 */ UnkVec2 min;
+    /* 0x8 */ UnkVec2 max;
+
+    UnkBox(f32 x0, f32 y0, f32 x1, f32 y1) {
+        min.set(x0, y0);
+        max.set(x1, y1);
+    }
 }; // size 0x10
 
 struct UnkActor {
@@ -87,4 +100,54 @@ static inline UnkActor* findTarget(UnkActor* self) {
         }
     }
     return actor;
+}
+
+void fn_801E1AB4(UnkActor* self, u8 arg1) {
+    Vec3f pos;
+    s32 params;
+    u8 spawn = FALSE;
+
+    if (arg1) {
+        pos.set(self->mPos);
+        params = 2;
+        spawn = TRUE;
+    } else {
+        UnkActor* target = findTarget(self);
+        s32 state;
+
+        pos.set(target->mPos);
+        params = target->mParams;
+        state = target->unk_0x230;
+        if (state == 0 || state == 15 || state == 16 || state == 1 || state == 2 || state == 9 || state == 13) {
+            fn_801F3668(target);
+        }
+        if (!target->unk_0x11C) {
+            spawn = TRUE;
+        }
+    }
+
+    if (spawn) {
+        self->unk_0x230 &= ~0x8000;
+        self->mChildId = fn_801F9484(fn_801F856C(), 'RUPY', self->mLayer, &pos, (params & 0xFFFF) | 0x10000, -1, -1);
+        if (self->mChildId >= 0) {
+            UnkActor* child;
+
+            if (!arg1 && self->unk_0x2B0 >= 0) {
+                self->unk_0x230 |= 0x8000;
+            }
+            child = fn_801F666C(fn_801F856C(), self->mChildId);
+            if (child != 0) {
+                child->unk_0x194 = 1;
+                self->unk_0x2C0 = fn_8032D564(child, (u8)child->mParams);
+                if (arg1) {
+                    fn_8021FDB8(self);
+                    child->unk_0x060 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
+                    child->unk_0x070 = UnkBox(lbl_8053F4C0, lbl_8053F4C0, lbl_8053F4C4, lbl_8053F4C4);
+                }
+            }
+        }
+        self->unk_0x2AC = -1;
+        self->unk_0x2B0 = -1;
+        self->unk_0x2B4 = -1;
+    }
 }

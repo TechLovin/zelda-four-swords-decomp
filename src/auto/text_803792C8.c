@@ -95,3 +95,67 @@ static inline void UnkRect_move(UnkRect* self, f32 x, f32 y) {
     self->mBottom += y;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_803792C8(UnkActor* self) {
+    UnkRect rect;
+    rect.mLeft = self->mRect.mLeft;
+    rect.mTop = self->mRect.mTop;
+    rect.mRight = self->mRect.mRight;
+    rect.mBottom = self->mRect.mBottom;
+    rect.mLeft += self->mPosX;
+    rect.mTop += self->mPosY;
+    rect.mRight += self->mPosX;
+    rect.mBottom += self->mPosY;
+    fn_80239914(&rect, self->mLayer, self->mId);
+
+    s32 id = self->mId;
+    UnkStruct_804CB8B0* manager = fn_8020D58C();
+    fn_8020D7D0(&manager->mLists[manager->unk_0x0], id);
+
+    switch (self->mState) {
+    case 0:
+        if (fn_80239108(self->mId) >= 1) {
+            s32 player = fn_80238BC4(self->mId);
+            if (self->unk_0x240 == player && player >= 0 && player < 4) {
+                self->mTimer++;
+                if (self->mTimer >= 20) {
+                    if (!((self->unk_0x090 >> 4) & 1)) {
+                        fn_802D7584(fn_802D6A9C(), self->unk_0x16C, player + 1);
+                    }
+                    fn_80238E08(self->mId);
+                    self->mCount++;
+                    if (lbl_80475248[self->mStep] < self->mCount) {
+                        self->mStep++;
+                        fn_801F0E34(self, 0x3004B, 0);
+                    }
+                    UnkRect_set(&self->mRect, lbl_80543020, lbl_80543020, lbl_8054301C - self->mCount / 4,
+                                lbl_80543024);
+                    if (self->mStep == 3) {
+                        UnkRect_set(&self->mRect, lbl_80543020, lbl_80543020, lbl_80543014, lbl_80543024);
+                        self->unkVirtual_0x30(0xFF, 1);
+                        self->mState = 2;
+                    }
+                }
+                break;
+            }
+        }
+        self->mTimer = 0;
+        break;
+    case 1:
+        self->mStep++;
+        self->mTimer = 0;
+        UnkRect_set(&self->mRect, lbl_804751F8[self->mStep].mLeft, lbl_804751F8[self->mStep].mTop,
+                    lbl_804751F8[self->mStep].mRight, lbl_804751F8[self->mStep].mBottom);
+        if (self->mStep == 4) {
+            self->unkVirtual_0x30(0xFF, 1);
+            self->mState = 2;
+        } else {
+            self->mState = 0;
+        }
+        break;
+    case 2:
+        break;
+    }
+}
+#pragma cplusplus reset

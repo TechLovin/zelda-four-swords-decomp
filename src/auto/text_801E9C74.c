@@ -162,22 +162,16 @@ static inline void drawActorIds(const s32* ids, s32 count) {
     }
 }
 
-static inline void drawAllShadows(const UnkStruct_804CA358* self) {
-    s32 count = self->mLists[0].count;
-    drawEntryShadows(self->mLists[0].entries, count);
-    count = self->mLists[1].count;
-    drawEntryShadows(self->mLists[1].entries, count);
+static inline s32 getCount(const UnkList_801EA75C* list) {
+    return list->count;
 }
 
-static inline void drawAll(const UnkStruct_804CA358* self) {
-    s32 count = self->mLists[0].count;
-    drawEntries(self->mLists[0].entries, count);
-    count = self->mLists[0].mActorIdCount;
-    drawActorIds(self->mLists[0].mActorIds, count);
-    count = self->mLists[1].count;
-    drawEntries(self->mLists[1].entries, count);
-    count = self->mLists[1].mActorIdCount;
-    drawActorIds(self->mLists[1].mActorIds, count);
+static inline s32 getActorIdCount(const UnkList_801EA75C* list) {
+    return list->mActorIdCount;
+}
+
+static inline const UnkList_801EA75C* getCurrentList(const UnkStruct_804CA358* self) {
+    return &self->mLists[self->mCurrent];
 }
 
 static inline void drawList(const UnkList_801EA75C* list) {

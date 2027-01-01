@@ -86,12 +86,6 @@ static inline s32 toLayer(u32 params) {
     return layer == 0 ? layer : layer + 7;
 }
 
-static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 static inline void setTile(const Vec3f& pos, s32 player, s32 layer, s32 tile) {
     fn_802A3948(lbl_8053AC98, pos, player, layer, tile);
 }

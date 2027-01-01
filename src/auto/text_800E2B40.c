@@ -1817,8 +1817,8 @@ static inline u8* getVFilter(const JUTVideo* video) {
 }
 
 static inline void JFWDisplay_prepareCopyDisp(JFWDisplay* self) {
-    u16 width = lbl_8053A980->mRenderMode->fbWidth;
-    u16 height = lbl_8053A980->mRenderMode->efbHeight;
+    u16 height = getEfbHeight(lbl_8053A980);
+    u16 width = getFbWidth(lbl_8053A980);
     f32 yScale = fn_8005C870(height, getXfbHeight(lbl_8053A980));
     u16 lines = fn_8005C7E0(height, yScale);
 
@@ -1852,45 +1852,12 @@ static inline void JFWDisplay_preGX(JFWDisplay* self) {
 }
 
 void fn_800E5FC4(JFWDisplay* self) {
-    u16 width;
-    u16 efbHeight;
-    f32 yScale;
-    u16 lines;
     s32 bufferNum;
     s32 i;
 
-    efbHeight = lbl_8053A980->mRenderMode->efbHeight;
-    width = lbl_8053A980->mRenderMode->fbWidth;
-    yScale = fn_8005C870(efbHeight, lbl_8053A980->mRenderMode->xfbHeight);
-    lines = fn_8005C7E0(efbHeight, yScale);
-
-    fn_8005CB74(self->mClearColor, self->mZClear);
-    fn_8005C508(0, 0, width, efbHeight);
-    fn_8005C600(width, lines);
-    fn_8005CAA8(yScale);
-    fn_8004CF18();
-    fn_8005CBEC(lbl_8053A980->mRenderMode->aa, lbl_8053A980->mRenderMode->sample_pattern, 1,
-                lbl_8053A980->mRenderMode->vfilter);
-    fn_8005C788(self->mClamp);
-    fn_8005CDF4(self->mGamma);
-    fn_8005F538(1, 3, 1); /* GX_LEQUAL */
-    if (self->mEnableAlpha) {
-        fn_8005F50C(1);
-    }
+    JFWDisplay_prepareCopyDisp(self);
     fn_800E5BE4(self);
-    fn_8005DEC4();
-    fn_8005B6AC();
-
-    if (lbl_8053A980->mRenderMode->aa) {
-        fn_8005F5A0(2, 0); /* GX_PF_RGB565_Z16 */
-        fn_8005F674(1);
-    } else if (self->mEnableAlpha) {
-        fn_8005F5A0(1, 0); /* GX_PF_RGBA6_Z24 */
-        fn_8005F674(1);
-    } else {
-        fn_8005F5A0(0, 0); /* GX_PF_RGB8_Z24 */
-        fn_8005F674(0);
-    }
+    JFWDisplay_preGX(self);
 
     bufferNum = lbl_8053A998->mBufferNum;
     for (i = 0; i < bufferNum; i++) {

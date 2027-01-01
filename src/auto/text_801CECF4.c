@@ -165,10 +165,7 @@ static inline void Vec2f_scale(Vec2f* self, f32 scale) {
 
 static inline void Vec2f_normalize(Vec2f* self) {
     if (!Vec2f_isZero(self)) {
-        f32 scale = lengthSquared(self->x, self->y);
-
-        scale = invSqrt(scale);
-        Vec2f_scale(self, scale);
+        Vec2f_scale(self, invSqrt(lengthSquared(self->x, self->y)));
     }
 }
 
@@ -191,7 +188,7 @@ u8 fn_801CECF4(UnkActor* self, s32 actorId, f32 speed, f32 range) {
             Vec2f velocity;
 
             Vec2f_set(&velocity, target->x - self->mPos.x, target->y - self->mPos.y);
-            if (velocity.x * velocity.x + velocity.y * velocity.y <= lbl_8053EFE0 * lbl_80539D44[0]) {
+            if (Vec2f_isZero(&velocity)) {
                 Vec2f_set(&velocity, lbl_8053EFC4, speed);
             } else {
                 Vec2f_normalize(&velocity);

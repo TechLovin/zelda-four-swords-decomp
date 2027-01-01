@@ -2360,15 +2360,20 @@ extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* black, JUTColor*
     return true;
 }
 
-extern "C" bool fn_800B7578(const J2DTextBoxEx* self, JUTColor black, JUTColor white) {
-    if (*(u32*)&black == 0 && *(u32*)&white == 0xFFFFFFFF) {
-        return true;
+s32 fn_800B7578(void *arg0, u32 *arg1, s32 *arg2) {
+    void **temp_r3;
+    void **temp_r3_2;
+
+    if (((u32) *arg1 == 0U) && ((u32) (*arg2 + 0x10000) == -1U)) {
+        return 1;
     }
-    u8 tevStageNum = self->mMaterial->mTevBlock->getTevStageNum();
-    if (self->mMaterial->mTevBlock->getMaxStage() == 1) {
-        return false;
+    temp_r3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x138), void ***, 0x70);
+    M2C_FIELD(*temp_r3, M2C_UNK (**)(void **), 0x58)(temp_r3);
+    temp_r3_2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x138), void ***, 0x70);
+    if (M2C_FIELD(*temp_r3_2, u8 (**)(void **), 0x18)(temp_r3_2) == 1) {
+        return 0;
     }
-    return true;
+    return 1;
 }
 
 extern "C" JUTColor fn_800B760C(const J2DTextBoxEx* self) {

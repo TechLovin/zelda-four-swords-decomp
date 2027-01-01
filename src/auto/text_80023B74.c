@@ -427,6 +427,19 @@ static inline void JAISeq_playSeqData(JAISeq* self, const JASSoundParams& params
     fn_800367F8(&self->mTrack);
 }
 
+static inline void JAISeq_startSeqData(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity) {
+    self->mState = 5;
+    fn_800367D8(&self->mTrack, self->mSeqData.mBase, self->mSeqData.mOffset);
+    if (self->mAudible != 0) {
+        fn_80025BCC(self, &self->mTrack);
+    } else {
+        fn_80036310(&self->mTrack, 1);
+        fn_800367C4(&self->mTrack, 0, &self->mParams);
+    }
+    fn_800244F0(self, params, activity);
+    fn_800367F8(&self->mTrack);
+}
+
 extern "C" bool fn_80023E8C(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity) {
     switch (self->mState) {
         case 2:

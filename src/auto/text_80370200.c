@@ -21,6 +21,11 @@ typedef struct UnkActor {
     /* 0x39C */ s32 mPlayer;
 } UnkActor;
 
+typedef struct TargetFlags {
+    /* 0x0 */ u8 mFlags[4];
+} TargetFlags; // size 0x4
+
+extern const TargetFlags lbl_80543F68; // all FALSE
 extern f32 lbl_80534C00[];          // atan table
 extern const s32 lbl_80474F4C[4];   // opposite of each direction: 1, 0, 3, 2
 extern const f32 lbl_80542DE0;      // 100000.0f

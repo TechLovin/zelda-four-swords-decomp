@@ -123,11 +123,10 @@ static inline u8 UnkActor_getNearestEntry(UnkActor* self) {
 
 /* Indices of the entries before and after the current one. */
 static inline void UnkRoute_getNeighbours(UnkRoute* self, u8* prev, u8* next) {
-    u8 index = 0;
-    u8 nextIndex = 0;
-    u8 prevIndex = 0;
+    u8 index = RingIndex_getIndex(fn_80214244(self));
+    u8 nextIndex;
+    u8 prevIndex;
 
-    index = RingIndex_getIndex(fn_80214244(self));
     fn_800FD818(fn_80214244(self), 1);
     nextIndex = RingIndex_getIndex(fn_80214244(self));
     RingIndex_setIndex(fn_80214244(self), index);
@@ -165,9 +164,7 @@ static inline u8 UnkActor_pickNeighbour(UnkActor* self) {
 }
 
 void fn_801C844C(UnkActor* self) {
-    Vec3f pos(self->mPos);
-
-    fn_800FE2E4(fn_80214244(&self->route), &pos, self->mLayer);
+    UnkActor_getNearestEntry(self);
     if (!(self->flags & 0x2000000)) {
         if ((self->unk_0x524 & 0x100) &&
             fn_800FD5E8(fn_80214244(&self->route), fn_80214244(&self->route)->index)) {

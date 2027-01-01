@@ -98,7 +98,9 @@ static inline bool isOutsideLayerBox(const UnkActor* self) {
 }
 
 static inline bool isPlayerOnLayer(s32 player, s32 layer) {
-    return layer == fn_8023DE58(player);
+    s32 playerLayer = fn_8023DE58(player);
+
+    return playerLayer == layer;
 }
 
 void fn_802051AC(UnkActor* self, s32 arg1) {

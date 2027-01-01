@@ -3,12 +3,14 @@
 #include "common.h"
 
 #pragma exceptions on
-u8 lbl_8053ACE8[4];
-u8 lbl_8053ACEC[4];
-u8 lbl_8053ACF0[4];
-u8 lbl_8053ACF4[4];
-u8 lbl_8053ACF8[4];
-s32 fn_8022EA0C(s32 player);
+
+extern u8 lbl_8053ACE8[4];
+extern u8 lbl_8053ACEC[4];
+extern u8 lbl_8053ACF0[4];
+extern u8 lbl_8053ACF4[4];
+extern u8 lbl_8053ACF8[4];
+
+s32 fn_8022EA0C(s32 player); /* the player whose turn it is in this player's group */
 s32 fn_8022F340(s32 index);
 s32 fn_8023ECF0(s32 index);
 u8 fn_8023ED8C(s32 index);

@@ -5,11 +5,6 @@
 #pragma cplusplus on
 #pragma exceptions on
 
-struct Vec2f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-}; // size 0x8
-
 struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;

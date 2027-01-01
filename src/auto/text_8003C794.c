@@ -160,6 +160,87 @@ void* fn_80021D60(void* self, s16 shouldDelete);
 void* fn_80027654(void* self, s16 flag);
 void fn_80028AD8(JASGenericMemPool* self, void* ptr, u32 size); /* JASGenericMemPool::free */
 
+#pragma cplusplus on
+struct JAISoundID {
+    /* 0x0 */ u32 mId;
+};
+
+/* JAUAudibleParam */
+struct UnkAudibleParam {
+    UnkAudibleParam() { mRaw = 0xFFFFFFFF; }
+    UnkAudibleParam(u16 flags) {
+        mHalf.mFlags = flags;
+        mHalf.unk_0x2 = 0xFFFF;
+    }
+
+    union {
+        struct {
+            /* 0x0 */ u16 mFlags;
+            /* 0x2 */ u16 unk_0x2;
+        } mHalf;
+        /* 0x0 */ u32 mRaw;
+    };
+};
+
+/* JAUSoundInfo */
+class UnkSoundInfo {
+public:
+    /* 0x08 */ virtual u16 getAudibleSw(JAISoundID id) = 0;
+};
+
+/* JAUAudible<1> */
+struct UnkAudible {
+    void setParam(UnkAudibleParam param) { mParam.mRaw = param.mRaw; }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ Vec3f mPos;
+    /* 0x10 */ UnkAudibleParam mParam;
+    /* 0x14 */ u8 unk_0x14[4];
+    /* 0x18 */ AudibleChannel* mChannels[1]; /* NULL: the player doesn't hear it */
+    /* 0x1C */ AudibleChannel mChannelData[1];
+}; // size 0x40
+
+extern "C" {
+extern void* lbl_80491880[];
+extern UnkSoundInfo* lbl_8053A28C; /* JASGlobalInstance<JAUSoundInfo>::sInstance */
+
+void* fn_80028A8C(JASGenericMemPool* self, u32 size);                         /* JASGenericMemPool::alloc */
+void fn_8003B0B0(JASSoundParams* self);                                       /* JASSoundParams::JASSoundParams */
+void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+}
+
+static inline void JASSoundParams_init(JASSoundParams* self) {
+    self->mVolume = 1.0f;
+    self->mPitch = 1.0f;
+    self->mFxMix = 0.0f;
+    self->mPan = 0.5f;
+    self->mDolby = 0.0f;
+}
+
+static inline void UnkAudibleBase_ct(UnkAudible* self, const Vec3f* pos, u32 dropMask) {
+    self->vtable = lbl_80491880;
+    self->vtable = lbl_80495518;
+    fn_80066FFC(self->mChannelData, (void*)fn_8003B0B0, 0, sizeof(AudibleChannel), 1);
+    self->mParam.mRaw = 0xFFFFFFFF;
+    self->mPos.x = pos->x;
+    self->mPos.y = pos->y;
+    self->mPos.z = pos->z;
+    for (int i = 0; i < 1; i++) {
+        if (!(dropMask & (1 << i))) {
+            JASSoundParams_init(&self->mChannelData[i].mParams);
+            self->mChannels[i] = &self->mChannelData[i];
+        } else {
+            self->mChannels[i] = 0;
+        }
+    }
+}
+
+static inline void UnkAudible_ct(UnkAudible* self, const Vec3f* pos, u32 dropMask) {
+    UnkAudibleBase_ct(self, pos, dropMask);
+    self->vtable = lbl_8049552C;
+}
+#pragma cplusplus reset
+
 void fn_8003C794(s32 *arg0) {
     *arg0 = 0;
 }

@@ -896,6 +896,7 @@ extern "C" bool fn_80082734(JKRExpHeap* self) {
     fn_80043644(self->mMutex);
     return ok;
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" bool fn_80082914(JKRExpHeap* self) {

@@ -73,6 +73,14 @@ static inline f32 distanceXY(const Vec3f* a, const Vec3f* b) {
     return fastSqrt(square(dx) + square(dy));
 }
 
+static inline void Vec3f_copyPaired(Vec3f* dst, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}
+
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->x = src->x;
     dst->y = src->y;

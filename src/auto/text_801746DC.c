@@ -78,5 +78,111 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 void fn_801746DC(UnkActor* self) {
-    self->mAnimDone = 0;
+    if (self->mState != self->mPrevState) {
+        self->mPrevState = self->mState;
+        self->mAnimDone = 0;
+        self->mFrameTimer = 0;
+        self->mFrameIndex = 0;
+        self->unk_0x274 = 0;
+        self->unk_0x25C = 0;
+        if (self->mState == 3) {
+            self->mFrameIndex = 5;
+        }
+    }
+
+    switch (self->mState) {
+    case 0:
+        if (self->mFrameTimer == 0) {
+            self->mFrameTimer = lbl_804A0930[self->mFrameIndex];
+            self->mFrame = lbl_804A08E0[self->mFrameIndex + self->mDirection * 4];
+            self->mFrameIndex++;
+            self->mFrameIndex &= 3;
+        }
+        break;
+    case 9:
+        break;
+    case 1:
+        if (self->mFrameTimer == 0) {
+            /* the original takes the duration from the frame table, not from lbl_804A09C0 */
+            self->mFrameTimer = lbl_804A0940[self->mFrameIndex];
+            self->mFrame = lbl_804A0940[self->mDirection * 8 + self->mFrameIndex];
+            self->mFrameIndex++;
+            self->mFrameIndex &= 7;
+            if (self->mFrameIndex == 0) {
+                self->mAnimDone = 1;
+            }
+        }
+        break;
+    case 2:
+        if (self->mFrameTimer == 0) {
+            if (self->mFrameIndex >= 6) {
+                self->mAnimDone = 1;
+                break;
+            }
+            self->mFrameTimer = lbl_804A0A40[self->mFrameIndex];
+            if (self->mLayer >= 8 && self->unk_0x23C == 1) {
+                self->mFrameTimer = lbl_8053DAC8 * self->mFrameTimer;
+            }
+            if (self->mFrameIndex == 1) {
+                Vec3f pos;
+
+                self->mFrameTimer += 10;
+                pos.x = self->mPos.x;
+                pos.y = self->mPos.y;
+                pos.z = self->mPos.z;
+                pos.x += lbl_804A08C0[self->mDirection].x;
+                pos.y += lbl_804A08C0[self->mDirection].y;
+                fn_8013CC50(self->mLayer, &pos, 0xCB, 0, 3, NULL, NULL, 1, lbl_8053DAC0);
+                fn_8013CC50(self->mLayer, &pos, 0xCC, 0, 3, NULL, NULL, 1, lbl_8053DAC0);
+            }
+            self->mFrame = lbl_804A09E0[self->mDirection * 6 + self->mFrameIndex];
+            self->mFrameIndex++;
+            if (self->mFrameIndex == 6) {
+                self->mFrameTimer += 15;
+            }
+            if (self->mFrameIndex == 4) {
+                fn_801F0E34(self, 0x4008B, 0);
+                switch (self->mDirection) {
+                case 0:
+                    Vec3f_set(&self->mVelocity, lbl_8053DB10, lbl_8053DAB8, lbl_8053DAB8);
+                    break;
+                case 1:
+                    Vec3f_set(&self->mVelocity, -lbl_8053DB10, lbl_8053DAB8, lbl_8053DAB8);
+                    break;
+                case 2:
+                    Vec3f_set(&self->mVelocity, lbl_8053DAB8, lbl_8053DB10, lbl_8053DAB8);
+                    break;
+                case 3:
+                    Vec3f_set(&self->mVelocity, lbl_8053DAB8, -lbl_8053DB10, lbl_8053DAB8);
+                    break;
+                }
+            }
+        }
+        if (self->unk_0x25C == 0) {
+            self->unk_0x25C = 4;
+            self->unk_0x274++;
+            if (self->unk_0x274 > 5) {
+                self->unk_0x274 = 0;
+            }
+        }
+        break;
+    case 3:
+        if (self->mFrameTimer == 0) {
+            if (self->mFrameIndex <= 0) {
+                self->mAnimDone = 1;
+                break;
+            }
+            self->mFrameTimer = lbl_804A0A40[self->mFrameIndex];
+            self->mFrame = lbl_804A09E0[self->mDirection * 6 + self->mFrameIndex];
+            self->mFrameIndex--;
+        }
+        if (self->unk_0x25C == 0) {
+            self->unk_0x25C = (6 - self->mFrameIndex) * 2;
+            self->unk_0x274++;
+            if (self->unk_0x274 > 5) {
+                self->unk_0x274 = 0;
+            }
+        }
+        break;
+    }
 }

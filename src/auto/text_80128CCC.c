@@ -115,6 +115,10 @@ static inline BOOL setCameraRange(f32 x0, f32 y0, f32 x1, f32 y1, f32 arg4) {
     return result;
 }
 
+static inline void UnkStruct_80119E5C_setUnk1(UnkStruct_80119E5C* self, u8 value) {
+    self->unk_0x1 = value;
+}
+
 static inline BOOL setUnk28C(f32 value) {
     UnkStruct_8053AB10_30* self = lbl_8053AB10->unk_0x30;
     u8 result = FALSE;
@@ -124,4 +128,69 @@ static inline BOOL setUnk28C(f32 value) {
         self->unk_0x28C = value;
     }
     return result;
+}
+
+void fn_80128CCC(UnkStruct_80128F10* self) {
+    fn_8010DF78(self);
+
+    lbl_8053AB10->unk_0x24->unk_0x179 = 1;
+    setCameraRange(self->mPos.x, self->mPos.y - lbl_8053CAF8, self->mPos.x, lbl_8053CAF8 + self->mPos.y,
+                   lbl_8053CAE8);
+
+    if (self->mState <= 9) {
+        setUnk28C(lbl_8053CB00);
+    }
+    if (self->mState >= 1 && self->mState <= 3) {
+        fn_8044C028(lbl_8053AF38, self->unk_0x238);
+    }
+
+    switch (self->mState) {
+    case 0:
+        if (!fn_8011921C()->unk_0x0) {
+            fn_80458F9C(lbl_8053AF80, 60);
+            fn_801186B0(fn_8011921C(), 12);
+        }
+        break;
+    case 1:
+        fn_801CD950(&self->unk_0x238, lbl_8053CB04, lbl_8053CB08);
+        if (!fn_80119DD0()->unk_0x0) {
+            fn_80128728(self, 2);
+        }
+        break;
+    case 2:
+        if (fn_801CD950(&self->unk_0x238, lbl_8053CB0C, lbl_8053CB08) == 0) {
+            fn_80128728(self, 3);
+        }
+        break;
+    case 3:
+        fn_801CD950(&self->unk_0x238, lbl_8053CB10, lbl_8053CB08);
+        if (fn_80119DD0()->unk_0x4 >= 179) {
+            fn_801183BC(fn_8011921C());
+            fn_80119DD0()->unk_0x1 = 1;
+        }
+        break;
+    case 4:
+        break;
+    case 5:
+        fn_8022FE80(0, self->mLayer, self->mId, 1, 0);
+        if (fn_803865B8(0)) {
+            fn_80388EEC(0);
+            fn_801183BC(fn_8011921C());
+        }
+        break;
+    case 6:
+        fn_801CD950(&self->unk_0x234, lbl_8053CB14, lbl_8053CB18);
+        break;
+    case 7:
+        fn_8022FE80(0, self->mLayer, self->mId, 1, 0);
+        if (fn_803865B8(0)) {
+            fn_80388EEC(0);
+            fn_801183BC(fn_8011921C());
+        }
+        break;
+    case 8:
+    case 9:
+    case 10:
+        break;
+    }
 }

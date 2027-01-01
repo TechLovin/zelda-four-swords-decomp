@@ -144,11 +144,11 @@ void fn_80361424(UnkActor* self) {
     UnkDrawParams_init(&params);
     isHidden = FALSE;
     if (self->unk_0x250 == 1) {
-        if (self->mPos.y >= lbl_80542A4C && self->mPos.y < lbl_80542A50) {
+        if (self->mPos.y >= 580.0f && self->mPos.y < 740.0f) {
             params.unk_0x1C = 0;
             params.unk_0x1D = 1;
             isHidden = FALSE;
-        } else if (self->mPos.y >= lbl_80542A50 && self->mPos.y < lbl_80542A54) {
+        } else if (self->mPos.y >= 740.0f && self->mPos.y < 952.0f) {
             params.unk_0x1C = 1;
             params.unk_0x1D = 2;
             isHidden = TRUE;
@@ -168,9 +168,9 @@ void fn_80361424(UnkActor* self) {
     Mtx_clearTranslation(mtx);
     params.mMtx = &mtx;
     if (!isHidden) {
-        fn_801F06F0(self, lbl_804742F4, self->unk_0x23C + 0x3E0, lbl_80542A40, lbl_80542A40, &params, 7);
+        fn_801F06F0(self, lbl_804742F4, self->unk_0x23C + 0x3E0, 1.0f, 1.0f, &params, 7);
     } else {
-        fn_801F06F0(self, lbl_804742F4, self->unk_0x23C + 0x3E0, lbl_80542A40, lbl_80542A40, &params, -1);
+        fn_801F06F0(self, lbl_804742F4, self->unk_0x23C + 0x3E0, 1.0f, 1.0f, &params, -1);
         params.unk_0x1C = 0;
         params.unk_0x1D = -1;
         index = self->unk_0x23C + 0x3E0;

@@ -4,13 +4,6 @@
 
 #pragma exceptions on
 
-typedef struct GXColor {
-    /* 0x0 */ u8 r;
-    /* 0x1 */ u8 g;
-    /* 0x2 */ u8 b;
-    /* 0x3 */ u8 a;
-} GXColor;
-
 typedef union PPCWGPipe {
     u8 u8;
     u16 u16;

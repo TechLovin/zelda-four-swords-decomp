@@ -24,19 +24,19 @@ u8 fn_8023F264(s32 player);
 }
 
 static inline f32 invSqrt(f32 x) {
-    if (x <= lbl_8053F740) {
+    if (x <= 0.0f) {
         return x;
     }
     f32 guess = __frsqrte(x);
-    return lbl_8053F74C * guess * (lbl_8053F750 - x * (guess * guess));
+    return 0.5f * guess * (3.0f - x * (guess * guess));
 }
 
 static inline f32 squareRoot(f32 x) {
-    if (x <= lbl_8053F740) {
+    if (x <= 0.0f) {
         return x;
     }
     f32 guess = __frsqrte(x);
-    return x * (lbl_8053F74C * guess * (lbl_8053F750 - x * (guess * guess)));
+    return x * (0.5f * guess * (3.0f - x * (guess * guess)));
 }
 
 struct Vec3f {
@@ -116,4 +116,54 @@ struct UnkActor {
     /* 0x018 */ u8 unk_0x018[0x1AC - 0x18];
     /* 0x1AC */ Vec3f mPlayerPos[4];
 };
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801EE8F4(UnkActor* self, Vec3f* direction, f32* distance, s32 player) {
+    Vec3f nearest;
+    Vec3f pos;
+    Vec3f diff;
+    f32 nearestSq;
+    bool isFirst = true;
+
+    pos.set(self->mPos);
+    nearest.set(0.0f, 0.0f, 0.0f);
+    pos.y -= pos.z;
+
+    for (s32 i = 0; i < 4; i++) {
+        if (player != 0) {
+            i = player - 1;
+        }
+        if (fn_8023F264(i) && self->canReach(i) && !fn_80230188(i) && !fn_8022DCD8(i) && !fn_8022F478(i) &&
+            !fn_80236B50(i) && !fn_8022D534(i)) {
+            diff.sub(self->mPlayerPos[i], pos);
+            if (isFirst) {
+                isFirst = false;
+                nearestSq = diff.squared();
+                nearest.set(diff);
+            } else {
+                f32 distanceSq = diff.squared();
+
+                if (distanceSq < nearestSq) {
+                    nearestSq = distanceSq;
+                    nearest.set(diff);
+                }
+            }
+        }
+        if (player != 0) {
+            break;
+        }
+    }
+
+    if (direction != 0) {
+        nearest.z = 0.0f;
+        if (distance != 0) {
+            *distance = direction->normalize(nearest);
+        } else {
+            direction->normalize(nearest);
+        }
+    } else if (distance != 0) {
+        *distance = squareRoot(nearestSq);
+    }
+}
 #pragma cplusplus reset

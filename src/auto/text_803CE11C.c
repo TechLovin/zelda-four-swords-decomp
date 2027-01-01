@@ -104,9 +104,7 @@ extern "C" void fn_803CE11C(UnkStruct_803CE11C* self) {
     if (self->unk_0x020->getGlobalPosX() - self->unk_0x020->getInitPosX() < lbl_80543498) {
         fn_80402B10(self->unk_0x020, lbl_8050DB0C.unk_0x1D2, 0, lbl_80543458, lbl_80543498);
         fn_80402628(self->unk_0x020, lbl_8050DB0C.unk_0x1D2, self->unk_0x020->mAlpha, 0);
-        for (int i = 0; i < 9; i++) {
-            fn_804023D0(self->unk_0x020, self->mScreen->search(lbl_80476938[i]), self->mPaneAlpha[i]);
-        }
+        UnkStruct_803CE11C_resetPaneAlphas(self);
         self->unk_0x117 = 0;
     } else {
         switch (cardState) {

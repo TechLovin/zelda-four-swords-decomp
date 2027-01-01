@@ -96,9 +96,17 @@ static inline f32 Vec3f_lengthSq(const Vec3f* v) {
 static inline void Vec3f_normalize(Vec3f* self) {
     f32 lengthSq = Vec3f_lengthSq(self);
 
-    if (!(lengthSq <= lbl_8053F158 * lbl_80539D44[0])) {
-        Vec3f_scale(self, invSqrt(lengthSq));
+    if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
+        lengthSq = invSqrt(lengthSq);
+        Vec3f_scale(self, lengthSq);
     }
+}
+
+static inline void Vec3f_rotate(Vec3f* dst, const Vec3f* center, f32 x, f32 y, s16 angle) {
+    f32 sin = sinS(angle);
+    f32 cos = cosS(angle);
+
+    Vec3f_set(dst, center->x + (x * cos - y * sin), center->y + (x * sin + y * cos), center->z);
 }
 
 void fn_801D72C0(UnkStruct_801D72C0* self, const Vec3f* pos) {

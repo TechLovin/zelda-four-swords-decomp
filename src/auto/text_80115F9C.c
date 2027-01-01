@@ -103,11 +103,6 @@ static inline void* findActor(u32 type) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
-static inline void setStage(s32 index, s32 bit) {
-    lbl_80529DEC.unk_0x118 = index;
-    lbl_80529DEC.unk_0x11C = bit;
-}
-
 static inline int getFbWidth(JUTVideo* video) {
     return video->mRenderObj->fbWidth;
 }

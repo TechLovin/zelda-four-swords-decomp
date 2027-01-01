@@ -53,6 +53,14 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
+static inline void Vec3f_addX(Vec3f* self, const f32* x) {
+    self->x += *x;
+}
+
+static inline f32 UnkBox_getWidth(const UnkBox* self) {
+    return self->right - self->left;
+}
+
 void fn_8021835C(UnkActor* self) {
     if (self->unk_0x248 == 1) {
         Vec3f pos;

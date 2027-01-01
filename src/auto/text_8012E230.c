@@ -177,7 +177,5 @@ void fn_8012E230(UnkActor* self) {
             break;
     }
 
-    self->mScale.x = self->mSize;
-    self->mScale.y = self->mSize;
-    self->mScale.z = self->mSize;
+    Vec3f_set(&self->mScale, self->mSize, self->mSize, self->mSize);
 }

@@ -152,7 +152,7 @@ extern "C" void fn_80157FB0(UnkActor* self) {
     setVec2f(&self->unk_0x70, lbl_8053D414, lbl_8053D414);
     setVec2f(&self->unk_0x78, lbl_8053D3C0, lbl_8053D3C0);
 
-    self->unk_0x94 = (self->mType >> 16) & 0xFF;
+    self->unk_0x94 = (u8)(self->mType >> 16);
     self->unk_0x280 = self->mType >> 24;
     self->unk_0x28C = 0;
     if (self->unk_0x280 == 0) {

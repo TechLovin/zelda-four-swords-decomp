@@ -4807,6 +4807,38 @@ extern "C" void* fn_800B193C(const void* base, u32 offset) {
     return (u8*)base + offset;
 }
 
+struct JSURandomInputStream : public JSUInputStream {
+    /* 0x18 */ virtual s32 getLength() const;
+    /* 0x1C */ virtual s32 getPosition() const;
+    /* 0x20 */ virtual s32 seekPos(s32 offset, s32 whence);
+};
+
+/* The header of a block in a screen resource */
+struct J2DScrnBlockHeader {
+    /* 0x0 */ u32 mTag;
+    /* 0x4 */ s32 mSize;
+}; // size 0x8
+
+/* A J2DPictureEx's data in a screen resource, after its pane block */
+struct J2DPictureExInfo {
+    /* 0x00 */ u16 unk_0x00;
+    /* 0x02 */ u16 mAnmVisibilityIndex;
+    /* 0x04 */ u16 mMaterialIndex;
+    /* 0x06 */ u16 unk_0x06;
+    /* 0x08 */ u16 mVtxColorIndex[4];
+    /* 0x10 */ TVec2S16 mTexCoord[4];
+    /* 0x20 */ u32 mCornerColor[4];
+}; // size 0x30
+
+extern "C" {
+void fn_80097064(J2DPictureEx* self); /* J2DPicture::J2DPicture() */
+void fn_80097128(void);               /* JGeometry::TVec2<s16>::TVec2 */
+s32 fn_80086CC0(JSURandomInputStream* self, void* buffer, s32 length); /* JSURandomInputStream::peek */
+s32 fn_80086D7C(JSURandomInputStream* self, s32 offset, s32 whence);   /* JSURandomInputStream::seek */
+/* J2DPane::makePaneExStream */
+void fn_80096684(struct J2DPane* self, struct J2DPane* parent, JSURandomInputStream* stream);
+}
+
 extern "C" bool fn_800B1954(J2DPictureEx* self, const ResTIMG* img, f32 blend) {
     return self->append(img, 0, blend);
 }

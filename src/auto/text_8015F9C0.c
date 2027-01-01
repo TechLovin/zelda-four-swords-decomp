@@ -107,6 +107,8 @@ struct UnkStruct_80160278 {
 };
 
 extern "C" {
+void fn_80093BD0(f32 x, f32 y, f32 width, f32 height, TColor color); /* J2DFillBox */
+void fn_8013B460(UnkStruct_8053AB10* self);
 extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const f32 lbl_8053D628; /* 0.0f */
@@ -217,6 +219,7 @@ extern "C" void fn_8015F9C0(UnkStruct_80160278* self) {
     if (self->unk_0x288 > 0.0f) {
         f32 ratio = self->unk_0x288 * self->unk_0x288;
         TColor color(0, 0, 0, 255.0f * ratio);
+        TColor pad(0);
         f32 barHeight;
 
         fn_8013B460(lbl_8053AB10);

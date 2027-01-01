@@ -102,14 +102,14 @@ static inline void Mtx_clearTranslation(Mtx mtx) {
 
 /* sets the 3x3 part to a rotation around x, y, then z, scaled */
 static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scale) {
-    f32 sinX = lbl_8052EBC0[(u16)x >> 5].sin;
     f32 cosX = lbl_8052EBC0[(u16)x >> 5].cos;
-    f32 sinY = lbl_8052EBC0[(u16)y >> 5].sin;
     f32 cosY = lbl_8052EBC0[(u16)y >> 5].cos;
-    f32 sinZ = lbl_8052EBC0[(u16)z >> 5].sin;
     f32 cosZ = lbl_8052EBC0[(u16)z >> 5].cos;
-    f32 sinXsinZ = sinX * sinZ;
+    f32 sinX = lbl_8052EBC0[(u16)x >> 5].sin;
+    f32 sinY = lbl_8052EBC0[(u16)y >> 5].sin;
+    f32 sinZ = lbl_8052EBC0[(u16)z >> 5].sin;
     f32 cosXcosZ = cosX * cosZ;
+    f32 sinXsinZ = sinX * sinZ;
     f32 sinXsinY = sinX * sinY;
     f32 cosXsinZ = cosX * sinZ;
 
@@ -165,7 +165,7 @@ extern "C" void fn_80255FAC(UnkActor_80255FAC* self) {
 
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
-    Mtx_setRotationScale(mtx, 0, self->mRotationY, 0, lbl_805400A4);
+    Mtx_setRotationScale(mtx, 0, self->mRotationY, 0, 1.0f);
     params.mMtx = &mtx;
     params.unk_0x21 = 1;
     params.unk_0x1D = -2;

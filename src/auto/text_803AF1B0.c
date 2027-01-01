@@ -39,6 +39,41 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 void fn_803AF1B0(UnkStruct_803AF1B0* self);
 }
 
+/* Gives the best players without a rank yet the bonus of rank, returns how many there are */
+static inline s32 rankBestPlayers(UnkStruct_803AF1B0* self, s32* isRanked, s32* points, s32 rank) {
+    s32 max = -1;
+
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (!isRanked[i] && max < points[i]) {
+            max = points[i];
+        }
+    }
+
+    s32 tied = 0;
+    for (s32 i = 0; i < self->mPlayerCount; i++) {
+        if (!isRanked[i] && max == points[i]) {
+            if (points[i] == 0) {
+                self->mBonus[i] = 0;
+            } else {
+                switch (self->unk_0x450) {
+                    case 0:
+                        self->mBonus[i] = lbl_804763A4[rank];
+                        break;
+                    case 1:
+                        self->mBonus[i] = lbl_804763B4[rank];
+                        break;
+                    case 2:
+                        self->mBonus[i] = lbl_80543380[rank];
+                        break;
+                }
+            }
+            tied++;
+            isRanked[i] = TRUE;
+        }
+    }
+    return tied;
+}
+
 /* Most points among the players without a rank yet */
 static inline s32 getMaxPoints(UnkStruct_803AF1B0* self, s32* isRanked, s32* points) {
     s32 max = -1;
@@ -103,37 +138,8 @@ void fn_803AF1B0(UnkStruct_803AF1B0* self) {
         }
 
         do {
-            s32 max = -1;
-            s32 tied = 0;
-
-            for (s32 i = 0; i < self->mPlayerCount; i++) {
-                if (!isRanked[i] && max < points[i]) {
-                    max = points[i];
-                }
-            }
-
-            for (s32 i = 0; i < self->mPlayerCount; i++) {
-                if (!isRanked[i] && max == points[i]) {
-                    if (points[i] == 0) {
-                        self->mBonus[i] = 0;
-                    } else {
-                        switch (self->unk_0x450) {
-                            case 0:
-                                self->mBonus[i] = lbl_804763A4[rank];
-                                break;
-                            case 1:
-                                self->mBonus[i] = lbl_804763B4[rank];
-                                break;
-                            case 2:
-                                self->mBonus[i] = lbl_80543380[rank];
-                                break;
-                        }
-                    }
-                    tied++;
-                    isRanked[i] = TRUE;
-                }
-            }
-            rank += tied;
+            s32 max = getMaxPoints(self, isRanked, points);
+            rank += setRankBonus(self, isRanked, points, max, rank);
         } while (rank < self->mPlayerCount);
     } else {
         for (s32 i = 0; i < self->mPlayerCount; i++) {

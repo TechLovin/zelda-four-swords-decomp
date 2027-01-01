@@ -73,8 +73,8 @@ static inline const UnkBox* getLayerBox(s32 layer) {
     return layer < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
 }
 
-static inline bool UnkEntryList_hasId(UnkEntryList* self, s32 index) {
-    return fn_80215E48(self, index) >= 0;
+static inline u8 UnkEntryList_hasId(UnkEntryList* self, s32 index) {
+    return fn_80215E48(self, index) >= 0 ? TRUE : FALSE;
 }
 
 static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {

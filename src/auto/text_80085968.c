@@ -2681,7 +2681,8 @@ void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code) {
             s32 cb = (data & 0x40000000) ? self->mCharColorCb2 : 0x40;
             s32 cbPrev = (data & 0x80000000) ? self->mCharColorCb4 : 0x20;
             s32 cbNext = (data & 0x20000000) ? self->mCharColorCb4 : 0x20;
-            u16 value = ((data & 0x40000000) ? self->mCharColorY : 0) | (cbPrev + (cb + cbNext));
+            s32 luma = (data & 0x40000000) ? self->mCharColorY : 0;
+            u16 value = luma | (cbPrev + (cb + cbNext));
             s32 cr;
             s32 crPrev;
             s32 crNext;
@@ -2694,7 +2695,8 @@ void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code) {
             cr = (data & 0x20000000) ? self->mCharColorCr2 : 0x40;
             crPrev = (data & 0x40000000) ? self->mCharColorCr4 : 0x20;
             crNext = (data & 0x10000000) ? self->mCharColorCr4 : 0x20;
-            value = ((data & 0x20000000) ? self->mCharColorY : 0) | (crPrev + (cr + crNext));
+            luma = (data & 0x20000000) ? self->mCharColorY : 0;
+            value = luma | (crPrev + (cr + crNext));
             pixel[1] = value;
             if (scaleY > 1) {
                 pixel[self->mStride + 1] = value;
@@ -2977,7 +2979,7 @@ static inline int fpclassifyf(f32 x) {
 }
 
 /* JUTException::showFloatSub */
-static inline void JUTException_showFloatSub(int index, f32 value) {
+static void JUTException_showFloatSub(int index, f32 value) {
     if (fpclassifyf(value) == FP_NAN) {
         fn_80088684(lbl_8053A914, "F%02d: Nan      ", index);
     } else if (fpclassifyf(value) == FP_INFINITE) {

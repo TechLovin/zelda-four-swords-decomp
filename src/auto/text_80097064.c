@@ -4071,6 +4071,35 @@ extern "C" bool fn_800A392C(J2DWindowEx* self, JUTColor black) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+extern "C" bool fn_800A3EC0(const J2DWindowEx* self, JUTColor black, JUTColor white); /* J2DWindowEx::isSetBlackWhite */
+
+/* J2DWindowEx::setTevOrder */
+static inline void J2DWindowEx_setTevOrder(J2DWindowEx* self, bool twoStages) {
+    /* high byte: texture coordinate and map, low byte: color channel */
+    u16 tevOrder[2];
+
+    if (!twoStages) {
+        tevOrder[0] = 0x0004;
+        tevOrder[1] = 0xFFFF;
+    } else {
+        tevOrder[0] = 0x00FF;
+        tevOrder[1] = 0xFF04;
+    }
+    for (u8 i = 0; i < 2; i++) {
+        s32 orderInfo = tevOrder[i];
+        u8 texID = orderInfo >> 8;
+        J2DTevOrder order;
+        order.mTexCoordID = texID;
+        order.mTexMapID = texID;
+        order.mColorChannelID = orderInfo;
+        for (int j = 0; j < 4; j++) {
+            if (self->mFrameMaterial[j]->getTevBlock()->getMaxStage() > i) {
+                self->mFrameMaterial[j]->getTevBlock()->setTevOrder(i, order);
+            }
+        }
+    }
+}
+
 extern "C" bool fn_800A39B4(J2DWindowEx* self, JUTColor white) {
     JUTColor black;
     JUTColor oldWhite;

@@ -1294,7 +1294,9 @@ void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTra
 void fn_800A56A8(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
 void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKeyData* data);
 void fn_800A59D0(J3DAnmKeyLoader* self, J3DAnmVtxColorKey* __restrict anm, const J3DAnmVtxColorKeyData* __restrict data);
-void fn_800A6040(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTransformKeyData* data);
+void fn_800A6040(J3DAnmKeyLoader* self, J3DAnmTevRegKey* __restrict anm, const J3DAnmTevRegKeyData* __restrict data);
+void* fn_800A640C(const void* base, u32 offset);
+void* fn_800A6424(const void* base, u32 offset);
 void fn_800A55BC(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data); /* readAnmTransform */
 void fn_800A5680(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data); /* readAnmTextureSRT */
 void fn_800A5894(J3DAnmKeyLoader* self, const J3DAnmColorKeyData* data);     /* readAnmColor */
@@ -2651,6 +2653,41 @@ extern "C" void fn_8009ECEC(J2DTextBox* self, JUTFont* font) {
         self->mFontOwned = false;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8005B93C(u8 numTexGens); /* GXSetNumTexGens */
+extern "C" void fn_8005B6BC(s32 dst, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); /* GXSetTexCoordGen2 */
+#pragma auto_inline off
+extern "C" void fn_8009ED5C(J2DTextBox* self, f32 x, f32 y) {
+    J2DPane* pane = (J2DPane*)self;
+
+    if (pane->unk_0xB0) {
+        J2DPrint print;
+        Mtx mtx;
+
+        fn_8009AB8C(&print, (JUTFont*)self->mFont, self->mCharSpacing, self->mLineSpacing, JUTColor(self->mCharColor),
+                    JUTColor(self->mGradientColor), JUTColor(self->mBlack), JUTColor(self->mWhite));
+        print.setFontSize(self->mFontSizeX, self->mFontSizeY);
+        pane->makeMatrix(x, y, 0.0f, 0.0f);
+        fn_8005FDF4(pane->mPositionMtx, 0);
+        fn_8005FE94(0); /* GX_PNMTX0 */
+        fn_8005E8B8(0);
+        for (int i = 0; i < 16; i++) {
+            fn_8005E8DC(i);
+        }
+        fn_8005B93C(1);
+        fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
+        if (self->mStringPtr != 0) {
+            fn_8009AF70(&print, 0.0f, 0.0f, pane->mAlpha, "%s", self->mStringPtr);
+        }
+        fn_80046898(mtx);
+        fn_8005FDF4(mtx, 0);
+        fn_8009AC20(&print, -1);
+    }
+}
+#pragma auto_inline reset
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 s32 fn_8009F0D0(void *arg0) {

@@ -407,8 +407,6 @@ struct JAUSectionData {
 }; // size 0x98
 
 struct JAUSection : public JAUSectionBase, public JAUSectionData {
-    inline JAUSection(JAUSectionHeap* sectionHeap, u32 sectionID, s32 freeSize);
-
     /* 0xD0 */ s32 mFreeSize;
 }; // size 0xD4
 

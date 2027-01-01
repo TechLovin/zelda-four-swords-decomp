@@ -63,7 +63,6 @@ extern const f32 lbl_8053EA58;
 extern const f32 lbl_8053EA7C;
 extern const f32 lbl_8053EA80;
 extern const f32 lbl_8053EA84;
-extern const f32 lbl_8053EA88;
 extern const f32 lbl_8053EA8C;
 extern const f32 lbl_8053EA90;
 

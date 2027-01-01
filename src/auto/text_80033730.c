@@ -96,6 +96,14 @@ typedef struct JASTrack {
     /* 0x244 */ u8 unk_0x244[0xC];
 } JASTrack; /* size: 0x250 */
 
+/* counter of the innermost loop */
+static inline u16 JASTrack_getLoopCount(JASTrack* track) {
+    if (track->mReader.mStackDepth == 0) {
+        return 0;
+    }
+    return track->mReader.mLoopTimer[track->mReader.mStackDepth - 1];
+}
+
 extern void fn_8003875C(JASTrack* track, u16 timebase);
 
 extern u8 fn_80039A44(JASTrackPort* port, u32 index);

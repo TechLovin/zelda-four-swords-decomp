@@ -603,7 +603,7 @@ static inline TProcessor* TControl_getProcessor(const TControl* self) {
 static inline void TProcessor_setBegin(TProcessor* self, TResource* resource, const void* entry, const char* text) {
     self->mResourceCache = resource;
     self->mCurrent = text;
-    self->mStackSize = 0;
+    self->clearStack();
     self->mOnEnd = fn_80077E68;
     self->do_reset(text);
     self->unkVirtual_0x38(entry, text);
@@ -4557,6 +4557,7 @@ void fn_80075D94(s32 chan, s32 ret) {
     GBAControlBlock* gba = &lbl_804B9BA0[chan];
     GBABootInfo* bootInfo = &gba->bootInfo;
     GBACallback callback;
+    s32 headerLength;
 
     if (ret == 0) {
         bootInfo->keyA = ((GBASecParam*)gba->param)->keyA;
@@ -4568,11 +4569,12 @@ void fn_80075D94(s32 chan, s32 ret) {
             ret = 3;
         } else {
             bootInfo->i = ~lbl_804985A0[0x24] & (bootInfo->length + lbl_804985A0[0x24]);
-            if (bootInfo->i < lbl_804985A0[0x14] << lbl_804985A0[0x21]) {
-                bootInfo->i = lbl_804985A0[0x14] << lbl_804985A0[0x21];
+            headerLength = lbl_804985A0[0x14] << lbl_804985A0[0x21];
+            if (bootInfo->i < headerLength) {
+                bootInfo->i = headerLength;
             }
             bootInfo->unk_0x64 = bootInfo->i;
-            bootInfo->i -= lbl_804985A0[0x14] << lbl_804985A0[0x21];
+            bootInfo->i -= headerLength;
             bootInfo->i >>= lbl_804985A0[0x20];
 
             bootInfo->unk_0x1C[0] = bootInfo->keyB;

@@ -10,6 +10,12 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
+/* Vec3f as the paired-single copies see it */
+typedef struct Vec3fPair {
+    /* 0x0 */ __vec2x32float__ xy;
+    /* 0x8 */ f32 z;
+} Vec3fPair;
+
 typedef struct SinCosEntry {
     /* 0x0 */ f32 sin;
     /* 0x4 */ f32 cos;
@@ -102,14 +108,12 @@ void fn_8035CAF8(UnkClass_8035E394* self) {
               self->mCenterY + self->mRadiusY * sinShort(self->mAngle), self->mPos.z);
     Vec3f_copy(&target, &temp);
     Vec3f_copy(&dest, &target);
-    delta.x = dest.x - self->mPos.x;
-    delta.y = dest.y - self->mPos.y;
-    delta.z = lbl_80542930;
+    Vec3f_subXY(&delta, &dest, &self->mPos);
     length = fn_80093280(&delta);
     self->mPos.x += delta.x * self->mSpeed / length;
     self->mPos.y += delta.y * self->mSpeed / length;
 
-    if (__fabsf(self->mPos.x - target.x) + __fabsf(self->mPos.y - target.y) < lbl_80542934) {
+    if (absf(self->mPos.x - target.x) + absf(self->mPos.y - target.y) < lbl_80542934) {
         self->mSpeed = lbl_80542930;
         self->mPos.x = self->mCenterX + self->mRadiusX * cosShort(self->mAngle);
         self->mPos.y = self->mCenterY + self->mRadiusY * sinShort(self->mAngle);

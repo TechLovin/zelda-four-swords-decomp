@@ -5676,7 +5676,7 @@ extern "C" TControl* fn_80078B20(TControl* self) {
     self->unk_0x18 = 0;
     self->unk_0x1C = NULL;
     self->unk_0x20 = 0;
-    self->unk_0x24 = 0;
+    self->clearStack();
     return self;
 }
 #pragma cplusplus reset

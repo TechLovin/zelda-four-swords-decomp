@@ -49,3 +49,36 @@ extern const f32 lbl_80543868; /* 0.5f */
 #pragma cplusplus reset
 
 #pragma exceptions on
+
+#pragma cplusplus on
+extern "C" u8 fn_80402940(UnkPane* self, s16 duration, u8 easing, f32 start, f32 end) {
+    if (self->mTimerY < duration - 1) {
+        f32 ratio;
+        f32 y;
+
+        self->mTimerY++;
+        if (easing == 0) {
+            ratio = (f32)(self->mTimerY * self->mTimerY) / (f32)(duration * duration);
+        } else if (easing == 1) {
+            ratio = (f32)self->mTimerY / (f32)duration;
+        } else {
+            s32 time = duration - self->mTimerY;
+            f32 temp = start;
+            start = end;
+            end = temp;
+            ratio = (f32)(time * time) / (f32)(duration * duration);
+        }
+
+        y = self->mCenterY + (ratio * (end - start) + start) - lbl_80543868 * self->mPane->getHeight();
+        self->mPane->move(self->getPosX(), y);
+    } else {
+        f32 y;
+
+        self->mTimerY = duration;
+        y = self->mCenterY + end - lbl_80543868 * self->mPane->getHeight();
+        self->mPane->move(self->getPosX(), y);
+        return TRUE;
+    }
+    return FALSE;
+}
+#pragma cplusplus reset

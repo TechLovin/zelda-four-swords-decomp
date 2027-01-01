@@ -207,10 +207,6 @@ void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment); // operator new
 void fn_80027844(const void* src, void* dst, u32 size);    // JASCalc::bcopy
 
 #pragma cplusplus on
-inline void* operator new(u32 size, JKRHeap* heap, s32 alignment) {
-    return fn_8008440C(size, heap, alignment);
-}
-
 inline void* operator new(u32 size, void* ptr) {
     return ptr;
 }

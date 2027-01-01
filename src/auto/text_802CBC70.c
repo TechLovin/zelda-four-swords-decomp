@@ -78,3 +78,75 @@ static inline void UnkBox_set(UnkBox* self, f32 left, f32 top, f32 right, f32 bo
     self->right = right;
     self->bottom = bottom;
 }
+
+void fn_802CBC70(UnkActor* self) {
+    u8 playerCount;
+    BOOL enabled;
+
+    self->mPos.x += lbl_80540DB0;
+    self->mPos.y += lbl_80540DB0;
+    self->unk_0x244 = self->mParams >> 27;
+    self->unk_0x24C = self->mParams & 0xFFF;
+    self->unk_0x240 = (self->mParams >> 12) & 7;
+    self->unk_0x248 = (self->mParams >> 25) & 3;
+    self->unk_0x23C = 0;
+    self->unk_0x254 = 0;
+    self->unk_0x230 = 0;
+    self->unk_0x234 = 0;
+
+    playerCount = fn_80138A30(lbl_8053AAF8);
+    enabled = FALSE;
+    if (self->unk_0x248 == 0) {
+        enabled = TRUE;
+    } else if (self->unk_0x248 == 1) {
+        if (playerCount != 2) {
+            enabled = TRUE;
+        }
+    } else if (self->unk_0x248 == 2) {
+        if (!(playerCount == 2 || playerCount == 3)) {
+            enabled = TRUE;
+        }
+    } else if (self->unk_0x248 == 3) {
+        enabled = TRUE;
+    }
+
+    if (enabled == TRUE) {
+        if (self->unk_0x240 == 3 || self->unk_0x240 == 4) {
+            if (fn_802D7888(fn_802D6A9C(), self->unk_0x244) == 1) {
+                fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0xBE);
+                if (self->unk_0x230 == 0) {
+                    self->unk_0x230 = fn_8013CC50(self->mLayer, &self->mPos, 0x428, 1, 0, 0, 0, 1, lbl_80540DC0);
+                }
+                if (self->unk_0x234 == 0) {
+                    self->unk_0x234 = fn_8013CC50(self->mLayer, &self->mPos, 0x429, 1, 0, 0, 0, 1, lbl_80540DC0);
+                }
+                self->unkVirtual_0x30(0xFF, 1);
+                if (self->unk_0x240 == 3) {
+                    self->unk_0x238 = 2;
+                } else {
+                    self->unk_0x238 = 4;
+                }
+            } else {
+                fn_802A3884(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0xBF);
+                self->unkVirtual_0x30(0xFF, 0);
+                self->unk_0x238 = 0;
+            }
+        } else {
+            fn_802A3884(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0xBF);
+            self->unkVirtual_0x30(0xFF, 0);
+            self->unk_0x238 = 0;
+        }
+    } else {
+        fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0xBE);
+        if (self->unk_0x230 == 0) {
+            self->unk_0x230 = fn_8013CC50(self->mLayer, &self->mPos, 0x428, 1, 0, 0, 0, 1, lbl_80540DC0);
+        }
+        if (self->unk_0x234 == 0) {
+            self->unk_0x234 = fn_8013CC50(self->mLayer, &self->mPos, 0x429, 1, 0, 0, 0, 1, lbl_80540DC0);
+        }
+        self->unkVirtual_0x30(0xFF, 1);
+        self->unk_0x238 = 4;
+    }
+
+    UnkBox_set(&self->unk_0x060, lbl_80540DC4, lbl_80540DC4, lbl_80540DC8, lbl_80540DC8);
+}

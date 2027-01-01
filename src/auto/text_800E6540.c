@@ -960,6 +960,11 @@ static inline BOOL JPABaseShape_isDrawParentAhead(const JPABaseShape* self) {
 }
 
 /* The settings, as indices into the GX value tables */
+/* draws the newest particles first */
+static inline BOOL JPABaseShape_isDrawFwdAhead(const JPABaseShape* self) {
+    return self->mData->mFlags & 0x200000;
+}
+
 static inline u32 JPABaseShape_getBlendModeIdx(const JPABaseShape* self) {
     return self->mData->mBlendModeCfg & 3;
 }

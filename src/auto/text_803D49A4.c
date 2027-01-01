@@ -21,11 +21,6 @@ public:
 /* A layout pane and its movement (see fn_80402E08). */
 class UnkPane {
 public:
-    f32 getWidth() const { return mPane->getWidth(); }
-    f32 getHeight() const { return mPane->getHeight(); }
-    f32 getInitWidth() const { return mWidth; }
-    f32 getInitHeight() const { return mHeight; }
-
     /* 0x00 */ u8 unk_0x00[0x04];
     /* 0x04 */ J2DPane* mPane;
     /* 0x08 */ u8 unk_0x08[0x18 - 0x08];

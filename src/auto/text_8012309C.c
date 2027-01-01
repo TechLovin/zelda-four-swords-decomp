@@ -113,13 +113,13 @@ static inline int fpclassifyf(f32 x) {
 }
 
 static inline f32 sqrtf(f32 x) {
-    if (x > lbl_8053C9B4) {
+    if (x > 0.0f) {
         f64 guess = __frsqrte(x);
-        guess = lbl_8053CA08 * guess * (lbl_8053CA10 - guess * guess * x);
-        guess = lbl_8053CA08 * guess * (lbl_8053CA10 - guess * guess * x);
-        guess = lbl_8053CA08 * guess * (lbl_8053CA10 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
         return x * guess;
-    } else if (x < lbl_8053CA18) {
+    } else if (x < 0.0) {
         return lbl_80539D38[0];
     } else if (fpclassifyf(x) == FP_NAN) {
         return lbl_80539D38[0];
@@ -181,15 +181,14 @@ extern "C" void fn_8012309C(UnkActor* self, u16* angle, s32* direction, f32* dis
         fn_801EEC98(self, self->unk_0x198, angle, direction, distance, outPlayer, player, 2);
         self->unk_0x334 = 0;
     } else {
-        s32 found = player;
-        s32 target = found;
+        s32 target = player;
+        s32 found = target;
         f32 offsetX = lbl_8053C9B4;
         f32 offsetY = lbl_8053C9B4;
         f32 dx;
         f32 dy;
-        f32 length;
 
-        switch (fn_8022CAF8(found)) {
+        switch (fn_8022CAF8(target)) {
         case 0:
             self->unkVirtual_0xA4(&offsetX, &offsetY, &target);
             break;
@@ -212,9 +211,7 @@ extern "C" void fn_8012309C(UnkActor* self, u16* angle, s32* direction, f32* dis
 
         dx = self->mPos.x - (offsetX + fn_8023E724(target)->x);
         dy = self->mPos.y - (offsetY + fn_8023E724(target)->y);
-        length = dx * dx + dy * dy;
-        length = sqrtf(length);
-        *distance = length;
+        *distance = getLength(dx, dy);
         *angle = atan2Angle(-dx, -dy);
         *direction = fn_801F681C(*angle);
         *outPlayer = found;

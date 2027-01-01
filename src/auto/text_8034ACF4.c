@@ -54,8 +54,15 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}
+
+static inline u8 isNearGround(const Vec3f* pos) {
+    return pos->z <= lbl_80542518;
 }
 
 static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 bottom) {
@@ -128,7 +135,7 @@ void fn_8034ACF4(UnkActor_8034ACF4* self) {
         }
 
         Vec3f_copy(&pos, fn_8023E724(i));
-        if (pos.z <= lbl_80542518 && UnkRect_containsPos(&rect, &pos) == TRUE) {
+        if (pos.z <= 1.0f && UnkRect_containsPos(&rect, &pos) == TRUE) {
             fn_8043D67C(lbl_8053AED0, 0x410, 0, 0);
             switch (self->unk_0x260[i]) {
                 case 0:

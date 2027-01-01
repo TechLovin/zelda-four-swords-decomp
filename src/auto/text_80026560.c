@@ -349,6 +349,7 @@ bool fn_800266C0(JAIStream* self) {
     }
     return false;
 }
+#pragma auto_inline reset
 
 #pragma use_lmw_stmw on
 void fn_80026874(JAIStream* self, const JASSoundParams& params, JAISoundActivity activity) {

@@ -110,16 +110,6 @@ static inline f32 getCrossingTime(s32 player, f32 goalX) {
     return time;
 }
 
-/* gives the player this place; the first one sets a flag */
-static inline void finishPlayer(UnkActor* self, u8* crossed, const f32* times, int player, int place) {
-    fn_80215FB8(&self->mResults, player, place, times[player]);
-    fn_80215D8C(&self->mResults, player);
-    if (place == 0 && fn_80215C6C(&self->mResults, player)) {
-        self->unk_0x230 |= 0x2000;
-    }
-    crossed[player] = FALSE;
-}
-
 static inline bool UnkEntryList_isComplete(UnkEntryList* self) {
     return self->mCount == fn_80215E98(self);
 }

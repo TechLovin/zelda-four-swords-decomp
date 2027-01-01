@@ -59,15 +59,18 @@ typedef struct UnkDrawParams {
     /* 0x38 */ s32 unk_0x38;
 } UnkDrawParams;
 
+extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const char* lbl_804A2F2C[]; /* texture names */
 extern const f32 lbl_8053E6E0; /* 0.0f */
-extern const f32 lbl_8053E6E4;
-extern const f32 lbl_8053E6E8;
+extern const f32 lbl_8053E6E4; /* -10430.2f, binary angle to radians */
+extern const f32 lbl_8053E6E8; /* 1.0f */
 
 f64 fn_8006FCD4(f64 x); /* cos */
 f64 fn_8007023C(f64 x); /* sin */
 void fn_801EFD34(UnkActor_801A90D4* self, void* texture, UnkDrawParams* params, s32 arg3, f32 offsetX, f32 offsetY, f32 offsetZ);
+void fn_801A90D4(UnkActor_801A90D4* self);
+}
 
 static inline f32 cosf(f32 x) {
     return (f32)fn_8006FCD4(x);

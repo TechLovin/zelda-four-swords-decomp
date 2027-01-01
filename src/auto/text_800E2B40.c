@@ -1799,6 +1799,58 @@ void fn_8005F50C(u8 updateEnable);                               /* GXSetAlphaUp
 void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable); /* GXSetZMode */
 void fn_8005F5A0(s32 pixFmt, s32 zFmt);                          /* GXSetPixelFmt */
 void fn_8005F674(u8 dither);                                     /* GXSetDither */
+
+static inline u16 getXfbHeight(const JUTVideo* video) {
+    return video->mRenderMode->xfbHeight;
+}
+
+static inline u8 isAntiAliasing(const JUTVideo* video) {
+    return video->mRenderMode->aa;
+}
+
+static inline u8 (*getSamplePattern(const JUTVideo* video))[2] {
+    return video->mRenderMode->sample_pattern;
+}
+
+static inline u8* getVFilter(const JUTVideo* video) {
+    return video->mRenderMode->vfilter;
+}
+
+static inline void JFWDisplay_prepareCopyDisp(JFWDisplay* self) {
+    u16 width = lbl_8053A980->mRenderMode->fbWidth;
+    u16 height = lbl_8053A980->mRenderMode->efbHeight;
+    f32 yScale = fn_8005C870(height, getXfbHeight(lbl_8053A980));
+    u16 lines = fn_8005C7E0(height, yScale);
+
+    fn_8005CB74(self->mClearColor, self->mZClear);
+    fn_8005C508(0, 0, width, height);
+    fn_8005C600(width, lines);
+    fn_8005CAA8(yScale);
+    fn_8004CF18();
+    fn_8005CBEC(isAntiAliasing(lbl_8053A980), getSamplePattern(lbl_8053A980), 1, getVFilter(lbl_8053A980));
+    fn_8005C788(self->mClamp);
+    fn_8005CDF4(self->mGamma);
+    fn_8005F538(1, 3, 1); /* GX_LEQUAL */
+    if (self->mEnableAlpha) {
+        fn_8005F50C(1);
+    }
+}
+
+static inline void JFWDisplay_preGX(JFWDisplay* self) {
+    fn_8005DEC4();
+    fn_8005B6AC();
+    if (isAntiAliasing(lbl_8053A980)) {
+        fn_8005F5A0(2, 0); /* GX_PF_RGB565_Z16 */
+        fn_8005F674(1);
+    } else if (self->mEnableAlpha) {
+        fn_8005F5A0(1, 0); /* GX_PF_RGBA6_Z24 */
+        fn_8005F674(1);
+    } else {
+        fn_8005F5A0(0, 0); /* GX_PF_RGB8_Z24 */
+        fn_8005F674(0);
+    }
+}
+
 void fn_800E5FC4(JFWDisplay* self) {
     u16 width;
     u16 efbHeight;

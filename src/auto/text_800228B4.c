@@ -30,28 +30,40 @@ typedef struct JAISoundID {
 } JAISoundID; // size 0x4
 
 typedef struct JAISound {
-    /* 0x00 */ u8 unk_0x0[0x18];
+    /* 0x00 */ void* vtbl;
+    /* 0x04 */ u8 unk_0x4[0x14];
     /* 0x18 */ JAISoundID mSoundID;
     /* 0x1C */ u8 mStatus_0x80 : 1;
     /* 0x1C */ u8 mPaused : 1;
-    /* 0x1D */ u8 unk_0x1D[0x83];
-} JAISound; // size 0xA0
+    /* 0x1D */ u8 unk_0x1D;
+    /* 0x1E */ u8 mState;
+    /* 0x1F */ u8 unk_0x1F[0x79];
+} JAISound; // size 0x98
+
+typedef struct JASTrack {
+    /* 0x000 */ u8 unk_0x0[0x250];
+} JASTrack; // size 0x250
 
 typedef struct JAISeq {
     /* 0x000 */ u8 unk_0x0[0x10];
     /* 0x010 */ JAISound mSound;
+    /* 0x0A8 */ u8 unk_0xA8[0x8];
     /* 0x0B0 */ u32 unk_0xB0;
     /* 0x0B4 */ u8 unk_0xB4[0x264];
     /* 0x318 */ JAISeqData mSeqData;
 } JAISeq;
 
 typedef struct JAISe {
-    /* 0x000 */ u8 unk_0x0[0x10];
+    /* 0x000 */ JSUPtrLink mLink;
     /* 0x010 */ JAISound mSound;
+    /* 0x0A8 */ void* vtbl;
+    /* 0x0AC */ s32 unk_0xAC; /* start of the member that holds the priority and the track */
     /* 0x0B0 */ u32 mPriority;
-    /* 0x0B4 */ u8 unk_0xB4[0x264];
+    /* 0x0B4 */ u8 unk_0xB4[0x14];
+    /* 0x0C8 */ JASTrack mTrack;
     /* 0x318 */ JAISeqData mSeqData;
-} JAISe;
+    /* 0x320 */ u8 unk_0x320[0x20];
+} JAISe; // size 0x340
 
 typedef struct JASSoundParams {
     /* 0x00 */ f32 mVolume;

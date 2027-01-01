@@ -51,6 +51,14 @@ typedef struct UnkTables_80472718 {
 } UnkTables_80472718;
 
 extern const UnkTables_80472718 lbl_80472718;
+const s32 lbl_80472730[6] = { 0x1D0, 0x1E2, 0x1D6, 0x1DC, 0x1E8, 0x1EE };
+const s16 lbl_80472748[6] = { -0x800, -0x1C00, -0x7800, -0x2C00, -0x6400, -0x5400 };
+const u16 lbl_80472754[6] = { 0x24, 0x28, 0x20, 0x26, 0x2A, 0x22 }; /* effect ids */
+const u16 lbl_80472760[6] = { 0x25, 0x29, 0x21, 0x27, 0x2B, 0x23 }; /* effect ids */
+const u8 lbl_8047276C[6][3] = { /* emitter colors */
+    { 0x4B, 0xFF, 0x2D }, { 0xFF, 0x41, 0x37 }, { 0x2D, 0x78, 0xFF },
+    { 0xDC, 0x1E, 0xDC }, { 0xC8, 0xA0, 0x28 }, { 0x1E, 0xA0, 0xBE },
+};
 extern const f32 lbl_80542954;
 extern const f32 lbl_80542968;
 extern const f32 lbl_8054296C;
@@ -85,5 +93,43 @@ static inline void updateEmitters(UnkClass_8035E394* self) {
     }
     if (fn_8035C15C(self, 10) == TRUE) {
         fn_8035C1C4(self, 10, lbl_80472718.unk_0x18[self->mParams & 7]);
+    }
+}
+
+void fn_8035D1CC(UnkClass_8035E394* self) {
+    if (self->unk_0x234 <= 0x128) {
+        if (self->unk_0x234 == 0x128) {
+            Vec3f savedPos;
+
+            self->unk_0x240 = 3;
+            Vec3f_copy(&savedPos, &self->mPos);
+            self->mPos.z += lbl_80542968;
+            fn_8013CC50(self->mLayer, &self->mPos, lbl_80472718.unk_0x3C[self->mParams & 7], 0, 0, NULL, NULL, 1, lbl_80542954);
+            self->mPos.z += lbl_8054296C;
+            fn_8013CC50(self->mLayer, &self->mPos, lbl_80472718.unk_0x48[self->mParams & 7], 0, 0, NULL, NULL, 1, lbl_80542954);
+            Vec3f_copy(&self->mPos, &savedPos);
+            fn_801F0E34(self, 0x400D9, 0);
+        } else if (self->unk_0x234 < 0x100) {
+            if (self->unk_0x234 == 0xFF) {
+                self->unk_0x240 = 2;
+                updateEmitters(self);
+                self->mPos.z = lbl_80542970;
+                self->mEmitter1 = fn_8013CC50(self->mLayer, &self->mPos, 0x32C, -1, -1, NULL, NULL, 1, lbl_80542954);
+                self->mEmitter2 = fn_8013CC50(self->mLayer, &self->mPos, 0x184, -1, -1, NULL, NULL, 1, lbl_80542954);
+                if (self->mEmitter1 != NULL) {
+                    const u8* color = lbl_80472718.unk_0x54[self->mParams & 7];
+                    JPABaseEmitter_setColor(self->mEmitter1, color[0], color[1], color[2]);
+                }
+                self->mStepValue = 0;
+                self->unk_0x250 = lbl_80472718.unk_0x18[self->mParams & 7];
+            } else {
+                updateEmitters(self);
+                if (self->mSubState == 1) {
+                    self->mState = 3;
+                    self->unk_0x234 = 0xA0;
+                    self->mSubState = 0;
+                }
+            }
+        }
     }
 }

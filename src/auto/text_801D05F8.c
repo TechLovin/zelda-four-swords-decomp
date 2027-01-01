@@ -90,3 +90,28 @@ static inline u8 canTargetPlayer(UnkActor* self, s32 player) {
 static inline f32 square(f32 x) {
     return x * x;
 }
+
+static inline f32 distanceSquared(const Vec3f* a, const Vec3f* b) {
+    return square(a->x - b->x) + square(a->y - b->y);
+}
+
+s32 fn_801D05F8(UnkActor* self, const Vec3f* pos, f32 range) {
+    s32 closest = -1;
+    f32 minDistance = lbl_80539D40[0];
+    f32 maxDistance = square(range);
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (canTargetPlayer(self, i)) {
+            const Vec3f* target = &self->mPlayerPos[i];
+            f32 distance = square(target->x - pos->x) + square(target->y - pos->y);
+
+            if (distance < minDistance && (lbl_8053EFC4 == range || distance <= maxDistance)) {
+                minDistance = distance;
+                closest = i;
+            }
+        }
+    }
+
+    return closest;
+}

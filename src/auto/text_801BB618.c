@@ -75,9 +75,7 @@ void fn_801F02BC(UnkActor_801BB618* self, const char* fileName, s32 index, f32 s
                  s32 arg7, s32 arg8);
 void fn_801BB618(UnkActor_801BB618* self);
 
-#ifdef __cplusplus
 }
-#endif
 
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;

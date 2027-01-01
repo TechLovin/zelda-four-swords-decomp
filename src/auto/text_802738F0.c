@@ -124,14 +124,14 @@ u8 fn_802738F0(UnkPlayer* player, const UnkRect* area, UnkVec2f* pos, u8 checkOu
         UnkRect_toScreen(&outer, UnkScene_getRect(fn_802D6A9C(), outerLayer));
 
         if (UnkRect_intersects(&inner, area)) {
-            pos->x = lbl_805402B8 * (inner.x1 + inner.x2 + outer.x1 + outer.x2);
-            pos->y = lbl_805402B8 * (inner.y1 + inner.y2 + outer.y1 + outer.y2);
+            pos->x = average4(inner.x1, inner.x2, outer.x1, outer.x2);
+            pos->y = average4(inner.y1, inner.y2, outer.y1, outer.y2);
             return TRUE;
         }
         if (checkOuter && UnkRect_intersects(&outer, area)) {
             if (useAverage) {
-                pos->x = lbl_805402B8 * (inner.x1 + inner.x2 + outer.x1 + outer.x2);
-                pos->y = lbl_805402B8 * (inner.y1 + inner.y2 + outer.y1 + outer.y2);
+                pos->x = average4(inner.x1, inner.x2, outer.x1, outer.x2);
+                pos->y = average4(inner.y1, inner.y2, outer.y1, outer.y2);
                 return TRUE;
             }
             pos->x = lbl_8054029C * (outer.x1 - outer.x2) + outer.x2;

@@ -32,6 +32,11 @@ public:
 
 /* A layout pane and its movement (see fn_80402E08). */
 struct UnkPaneAnm {
+    void setUnk20(s16 value) { unk_0x20 = value; }
+    void setUnk22(s16 value) { unk_0x22 = value; }
+    void setUnk24(s16 value) { unk_0x24 = value; }
+    void setUnk26(s16 value) { unk_0x26 = value; }
+
     /* 0x00 */ u8 unk_0x00[0x4];
     /* 0x04 */ J2DPane* mPane;
     /* 0x08 */ u8 unk_0x08[0x20 - 0x8];
@@ -84,6 +89,20 @@ void fn_80458880(void* self, u32 arg1, s8 arg2);
 #pragma cplusplus on
 extern "C" void fn_804049DC(UnkStruct_8040B388* self) {
     if (self->unk_0x38C & 0x10) {
+        for (int i = 0; i < 3; i++) {
+            self->unk_0x0C8[i]->unk_0x20 = 0;
+            self->unk_0x0C8[i]->unk_0x22 = 0;
+            self->unk_0x0C8[i]->unk_0x24 = 0;
+            self->unk_0x0C8[i]->unk_0x26 = 0;
+        }
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 6; j++) {
+                self->unk_0x0D4[i][j]->unk_0x20 = 0;
+                self->unk_0x0D4[i][j]->unk_0x22 = 0;
+                self->unk_0x0D4[i][j]->unk_0x24 = 0;
+                self->unk_0x0D4[i][j]->unk_0x26 = 0;
+            }
+        }
         for (int i = 0; i < 6; i++) {
             self->unk_0x228[i]->unk_0x22 = 0;
         }

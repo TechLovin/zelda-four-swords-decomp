@@ -30,14 +30,6 @@ static inline u32 JASSeqReader_get24(JASSeqReader* reader, s32 offset) {
     return *(u32*)(reader->mBase + offset - 1) & 0xFFFFFF;
 }
 
-/* counter of the innermost loop */
-static inline u16 JASSeqReader_getLoopCount(const JASSeqReader* reader) {
-    if (reader->mStackDepth == 0) {
-        return 0;
-    }
-    return reader->mLoopTimer[reader->mStackDepth - 1];
-}
-
 extern u32 fn_800331CC(u16* registers, s32 index);
 extern u32 fn_80067334(f64 value); /* __cvt_fp2unsigned */
 
@@ -251,6 +243,111 @@ void fn_80033778(void* unused, JASTrack* track, u32 index, u32 value) {
         track->mTremDelay = value;
         break;
     }
+}
+
+s32 fn_80033984(void* unused, JASTrack* track, u32 index) {
+    u32 value;
+
+    if (index < 0x40) {
+        return fn_800331CC(track->mRegisters, index);
+    }
+
+    value = 0;
+    switch (index) {
+    case 0x40:
+    case 0x41:
+    case 0x42:
+    case 0x43:
+    case 0x44:
+    case 0x45:
+    case 0x46:
+    case 0x47:
+    case 0x48:
+    case 0x49:
+    case 0x4A:
+    case 0x4B:
+    case 0x4C:
+    case 0x4D:
+    case 0x4E:
+    case 0x4F:
+        value = track->mPort.mValues[index - 0x40];
+        break;
+    case 0x60: {
+        u16 mask = 1;
+        s32 i;
+
+        for (i = 0; i < 16; i++) {
+            JASTrack* child = track->mChildren[i];
+
+            if (child != NULL && child->unk_0x240 == 1) {
+                value |= mask;
+            }
+            mask <<= 1;
+        }
+        break;
+    }
+    case 0x61:
+        value = JASSeqReader_getLoopCount(&track->mReader);
+        break;
+    case 0x62:
+        value = track->mTimebase;
+        break;
+    case 0x63:
+        value = track->unk_0x22A;
+        break;
+    case 0x64:
+        value = track->unk_0x230;
+        break;
+    case 0x65:
+        value = track->mGateRate;
+        break;
+    case 0x66:
+        value = track->mSkipSamples;
+        break;
+    case 0x67:
+        value = track->unk_0x22C;
+        break;
+    case 0x68:
+        value = track->unk_0x22E;
+        break;
+    case 0x69:
+        value = fn_80067334(32767.0f * track->unk_0x218);
+        break;
+    case 0x6A:
+        value = track->mReleasePrio | track->mNoteOnPrio;
+        break;
+    case 0x6B:
+        value = track->mNoteOnPrio;
+        break;
+    case 0x6C:
+        value = track->mReleasePrio;
+        break;
+    case 0x6D:
+        value = track->mDirectRelease;
+        break;
+    case 0x6E:
+        value = fn_80067334(1524.0f * track->mVibDepth);
+        break;
+    case 0x6F:
+        value = fn_80067334(12192.0f * track->mVibDepth);
+        break;
+    case 0x70:
+        value = fn_80067334(256.0f * track->mTremDepth);
+        break;
+    case 0x71:
+        value = fn_80067334(64.0f * track->mVibPitch);
+        break;
+    case 0x72:
+        value = fn_80067334(64.0f * track->mTremPitch);
+        break;
+    case 0x73:
+        value = track->mVibDelay;
+        break;
+    case 0x74:
+        value = track->mTremDelay;
+        break;
+    }
+    return value;
 }
 
 /* JASSeqParser::conditionCheck: tests register 3 for the conditional commands */

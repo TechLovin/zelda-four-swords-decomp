@@ -622,7 +622,7 @@ static inline J3DPEBlockFogOff* J3DPEBlockFogOff_ct(J3DPEBlockFogOff* self) {
 static inline J3DPEBlockFull* J3DPEBlockFull_ct(J3DPEBlockFull* self) {
     J3DPEBlock_ct(&self->base);
     self->base.vtbl = lbl_8049AFD8;
-    fn_800E4910(&self->mFog, &lbl_80463510);
+    J3DFog_ct(&self->mFog);
     J3DAlphaComp_ct(&self->mAlphaComp);
     self->mBlend = lbl_8053BBD4;
     self->mZMode.mZModeID = lbl_8053BBE4;

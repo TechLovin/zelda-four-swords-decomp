@@ -46,7 +46,7 @@ struct UnkStruct_8040B388 {
     /* 0x010 */ J2DPane* mScreen;
     /* 0x014 */ u8 unk_0x014[0x28 - 0x14];
     /* 0x028 */ UnkPaneAnm* unk_0x028[8][5];
-    /* 0x0C8 */ UnkPaneAnm* unk_0x0C8[21];
+    /* 0x0C8 */ UnkPaneAnm* unk_0x0C8[7][3];
     /* 0x11C */ u8 unk_0x11C[0x128 - 0x11C];
     /* 0x128 */ UnkPaneAnm* unk_0x128[32]; /* 4 per index */
     /* 0x1A8 */ UnkPaneAnm* unk_0x1A8[24]; /* 3 per index */

@@ -100,6 +100,8 @@ extern const f32 lbl_80541518; // 1.0f
 
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab); /* PSMTXConcat */
 bool fn_802F58A8(UnkStruct_8053AB10_20* self, const Vec3f* pos, Mtx* mtx);
+void fn_802F5570(UnkStruct_8053AB10_20* self, const Vec3f* __restrict pos, UnkDrawParams* params, Vec3f* __restrict outPos,
+                 UnkDrawParams** outParams, Mtx* mtx, UnkDrawParams* paramsBuffer);
 }
 
 // Same as fn_802F5E9C.

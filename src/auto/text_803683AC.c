@@ -75,6 +75,43 @@ typedef struct UnkRodata_80474C38 {
 } UnkRodata_80474C38;
 
 extern const UnkRodata_80474C38 lbl_80474C38;
+
+/* the actor's constant tables (0x80474C38-0x80474E70), shared with the functions after this one */
+const s32 lbl_80474C48[8] = { 0x199, 0x1E7, 0x17F, 0x201, 0x1CD, 0x1B3, 0x21B, 0x21B };
+const s32 lbl_80474C68[9] = { 0x837, 0x838, 0x839, 0x83B, 0x83C, 0x83D, 0x83E, 0x83F, 0x849 };
+const s32 sAnimStartFrames[3] = { 0, 201, 401 };
+const s32 sAnimEndFrames[3] = { 200, 400, 600 };
+const s16 lbl_80474CA4[6] = { -0x1555, 0x1555, 0x4000, 0x6AAB, -0x6AAB, 0 };
+const s32 lbl_80474CB0[5] = { 30, 55, 10, 45, 60 };
+const s32 sModelIndices[7] = { 1, 4, 0, 5, 3, 2, 6 };
+const s16 lbl_80474CE0[5] = { 0x105, 0x106, 0x107, 0x108, 0x109 };
+const s32 lbl_80474CEC[5] = { 2, 0, 0, 0, 0 };
+const s16 lbl_80474D00[8] = { 0x2AB, 0x2AC, 0x2AD, 0x2C4, 0x2C5, 0x2C7, 0x2C6, 0 };
+const s16 lbl_80474D10[8] = { 0x2C8, 0x2CD, 0x2CA, 0x2C9, 0x2CC, 0x2CB, 0x2CE, 0 };
+const s16 lbl_80474D20[8] = { 0x30B, 0x310, 0x30D, 0x30C, 0x30F, 0x30E, 0x311, 0 };
+const s16 lbl_80474D30[8] = { 0x2AF, 0x2BE, 0x2B5, 0x2B2, 0x2BB, 0x2B8, 0x2C1, 0 };
+const s16 lbl_80474D40[8] = { 0x2B0, 0x2BF, 0x2B6, 0x2B3, 0x2BC, 0x2B9, 0x2C2, 0 };
+const s16 lbl_80474D50[8] = { 0x2B1, 0x2C0, 0x2B7, 0x2B4, 0x2BD, 0x2BA, 0x2C3, 0 };
+const s16 lbl_80474D60[6] = { 0x53A, 0x53B, 0x53C, 0x53D, 0x53E, 0x53F };
+const s16 lbl_80474D6C[6] = { 0x335, 0x32F, 0x331, 0x337, 0x32D, 0 };
+const s16 lbl_80474D78[6] = { 0x336, 0x330, 0x332, 0x338, 0x32E, 0 };
+const u8 lbl_80474D84[5][3] = {
+    { 0xFF, 0x41, 0x37 }, { 0x1E, 0xA0, 0xBE }, { 0x4B, 0xFF, 0x2D }, { 0xC8, 0xA0, 0x28 }, { 0x2D, 0x78, 0xFF },
+};
+const s32 lbl_80474D94[6] = { 150, 100, 70, 120, 85, 60 };
+const s32 lbl_80474DAC[6] = { 85, 120, 70, 100, 150, 60 };
+const s32 lbl_80474DC4[5] = { 0x1CD, 0x201, 0x17F, 0x1E7, 0x199 };
+const s32 lbl_80474DD8[5] = { 0x1E2, 0x1EE, 0x1D0, 0x1E8, 0x1D6 };
+const s32 sIdleSprites[6] = { 0x1CD, 0x201, 0x17F, 0x1E7, 0x199, 0x1B3 };      /* parts in state 0 */
+const s32 sAnimatedSprites[6] = { 0x1E2, 0x1EE, 0x1D0, 0x1E8, 0x1D6, 0x1DC }; /* first frames, other states */
+const s16 lbl_80474E1C[12] = { 0x28, 0x22, 0x24, 0x2A, 0x20, 0x26, 0x29, 0x23, 0x25, 0x2B, 0x21, 0x27 };
+const u8 lbl_80474E34[6][3] = {
+    { 0xFF, 0x41, 0x37 }, { 0x1E, 0xA0, 0xBE }, { 0x4B, 0xFF, 0x2D },
+    { 0xC8, 0xA0, 0x28 }, { 0x2D, 0x78, 0xFF }, { 0xDC, 0x1E, 0xDC },
+};
+const char lbl_80474E48[] = "enemy_gc_sob.bin";
+const char lbl_80474E5C[] = "enemy_both2_sob.bin";
+
 extern const f32 lbl_80542C58; /* 1.0f */
 extern const f32 lbl_80542C68; /* 255.0f */
 
@@ -122,4 +159,46 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_803683AC(UnkActor_803683AC* self) {
+    UnkDrawParams params;
+    Vec3f pos;
+    s32 i;
+
+    UnkDrawParams_init(&params);
+    Vec3f_copy(&pos, &self->mPos);
+
+    if (self->mFrameTimer != 0) {
+        self->mFrameTimer--;
+    }
+    if (self->mFrameTimer == 0) {
+        self->mFrame++;
+        if (self->mFrame >= 6) {
+            self->mFrame = 0;
+        }
+        self->mFrameTimer = 1;
+    }
+
+    for (i = 0; i < 6; i++) {
+        if (self->mPartState[i] == 0) {
+            Vec3f_copy(&self->mPos, &self->mPartPos[i]);
+            params.mPaletteMap.mColor.rgba.a = 255;
+            fn_801F06F0(self, lbl_80474C38.unk_0x210, lbl_80474C38.unk_0x1B4[i] + 8, lbl_80542C58, lbl_80542C58, &params, 7);
+        } else if (self->mPartState[i] != 1 && self->mPartState[i] != 4) {
+            Vec3f_copy(&self->mPos, &self->mPartPos[i]);
+            params.mPaletteMap.mColor.rgba.a = 255;
+            fn_801F06F0(self, lbl_80474C38.unk_0x224, self->mFrame + lbl_80474C38.unk_0x1CC[i], lbl_80542C58, lbl_80542C58, &params, -1);
+            // The second sprite fades out with the part's height.
+            if (self->mPartPos[i].z < lbl_80542C68) {
+                params.mPaletteMap.mColor.rgba.a = 255 - (s32)self->mPartPos[i].z;
+            } else {
+                params.mPaletteMap.mColor.rgba.a = 0;
+            }
+            if (self->unk_0x138 == NULL) {
+                fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_80474C38.unk_0x224, self->mFrame + lbl_80474C38.unk_0x1CC[i], 0);
+            }
+        }
+    }
+    Vec3f_copy(&self->mPos, &pos);
 }

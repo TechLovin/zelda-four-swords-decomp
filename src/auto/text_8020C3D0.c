@@ -101,3 +101,55 @@ static inline void startWalking(UnkActor_8020C6E8* self) {
     self->unk_0x24C = 0;
     self->mState = 1;
 }
+
+void fn_8020C3D0(UnkActor_8020C6E8* self, u8 isBlocked) {
+    fn_8020C6E8(self);
+
+    switch (self->mState) {
+    case 0:
+        if (self->unk_0x24C >= self->unk_0x250) {
+            startWalking(self);
+        }
+        break;
+    case 1:
+        if (isBlocked) {
+            if (fn_801CF144(self)) {
+                if (self->mDirection == 3) {
+                    self->mDirection = fn_801CF720(self, 3);
+                } else {
+                    self->mDirection = fn_801CF798(self, 3, self->mDirection);
+                }
+            } else {
+                self->mDirection = fn_801CF720(self, self->mDirection);
+            }
+            self->unk_0x250 += 10;
+        } else if (self->unk_0x24C >= self->unk_0x250) {
+            if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053F9F0) {
+                startWaiting(self);
+            } else {
+                startWalking(self);
+            }
+        }
+        self->mAngle = fn_801F6874(self->mDirection);
+        break;
+    case 2: {
+        s32 layer;
+
+        self->mAngle = fn_801D0280(self, self->mTargetPlayer) - 0x8000;
+        layer = self->mLayer;
+        if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) != 0 &&
+            (!fn_801D0DD4(self) || !fn_801CC9F8(&self->mPos, self->mLayer))) {
+            if (self->mAngle > 0) {
+                self->mAngle = 0x4000;
+            } else {
+                self->mAngle = -0x4000;
+            }
+        }
+        break;
+    }
+    }
+
+    if (fn_801D0DD4(self) && self->mState != 0 && fn_801D217C(self->unk_0x270)) {
+        fn_801F0E34(self, 0x5004F, 0);
+    }
+}

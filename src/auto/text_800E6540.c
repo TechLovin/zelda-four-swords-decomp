@@ -1181,6 +1181,23 @@ static inline BOOL JPABaseShape_isClipOn(const JPABaseShape* self) {
     return self->mData->mFlags & 0x800000;
 }
 
+static inline u32 JPABaseShape_getDirType(const JPABaseShape* self) {
+    return (self->mData->mFlags >> 4) & 7;
+}
+
+static inline u32 JPABaseShape_getRotType(const JPABaseShape* self) {
+    return (self->mData->mFlags >> 7) & 7;
+}
+
+/* 0: no texture projection */
+static inline u32 JPABaseShape_getPrjType(const JPABaseShape* self) {
+    return (self->mData->mFlags & 0x100000) ? ((self->mData->mFlags >> 24) & 1) + 1 : 0;
+}
+
+static inline BOOL JPAExtraShape_isEnableScale(const JPAExtraShape* self) {
+    return self->mData->mFlags & 1;
+}
+
 static inline u32 JPAExtraShape_getScaleCenterX(const JPAExtraShape* self) {
     return (self->mData->mFlags >> 12) & 3;
 }
@@ -3221,6 +3238,45 @@ void fn_800ED614(JPAFieldVortex* self, JPAEmitterWorkData* work, JPAFieldBlock* 
     TVec3f_normalize(&self->mAxis);
     self->mSqRadius = block->mPos.z * block->mPos.z;
     self->mInvSqRadius = 1.0f / self->mSqRadius;
+}
+
+void fn_800ED718(JPAFieldVortex* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
+    TVec3f dir; // from the axis to the particle
+    TVec3f accel;
+    f32 mag;
+
+    TVec3f_scale(&dir, &self->mAxis, TVec3f_dot(&self->mAxis, &ptcl->mLocalPosition));
+    TVec3f_subTo(&dir, &ptcl->mLocalPosition, &dir);
+    mag = TVec3f_squared(&dir);
+    if (mag > self->mSqRadius) {
+        mag = block->mData->mMagRndm;
+    } else {
+        mag *= self->mInvSqRadius;
+        mag = (1.0f - mag) * block->mMag + mag * block->mData->mMagRndm;
+    }
+    TVec3f_normalize(&dir);
+    fn_800470F4(&dir, &self->mAxis, &self->base.mAccel); /* PSVECCrossProduct */
+    TVec3f_scaleSelf(&self->base.mAccel, mag);
+
+    *(__vec2x32float__*)&accel.x = *(const __vec2x32float__*)&self->base.mAccel.x;
+    accel.z = self->base.mAccel.z;
+    if (!(ptcl->mStatus & 4) && (JPAFieldBlock_getStatus(block) & 0x78)) {
+        f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
+
+        *(__vec2x32float__*)&accel.x = *(__vec2x32float__*)&accel.x * affect;
+        accel.z *= affect;
+    }
+    switch (JPAFieldBlock_getAddType(block)) {
+    case 0:
+        TVec3f_add(&ptcl->mVelType0, &accel);
+        break;
+    case 1:
+        TVec3f_add(&ptcl->mVelType1, &accel);
+        break;
+    case 2:
+        TVec3f_add(&ptcl->mVelType2, &accel);
+        break;
+    }
 }
 
 void fn_800EDA24(JPAFieldConvection* self, JPAEmitterWorkData* work, JPAFieldBlock* block) {

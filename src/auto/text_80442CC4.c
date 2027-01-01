@@ -26,7 +26,7 @@ struct TVec3f {
 
 struct UnkActor_80442CC4 {
     s32 getPlayer() const {
-        return mPlayerIndex;
+        return mParams >> 28;
     }
 
     /* 0x000 */ u8 unk_0x000[0x4];
@@ -34,8 +34,7 @@ struct UnkActor_80442CC4 {
     /* 0x008 */ u8 unk_0x008[0xC - 0x8];
     /* 0x00C */ TVec3f mPos;
     /* 0x018 */ u8 unk_0x018[0x90 - 0x18];
-    /* 0x090 */ u32 mPlayerIndex : 4;
-    /* 0x090 */ u32 unk_0x090 : 28;
+    /* 0x090 */ u32 mParams; // top 4 bits: player index
     /* 0x094 */ u8 unk_0x094[0x11C - 0x94];
     /* 0x11C */ u8 unk_0x11C;
     /* 0x11D */ u8 unk_0x11D[0x198 - 0x11D];

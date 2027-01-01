@@ -199,3 +199,40 @@ static inline BOOL reset(UnkClass_801192AC* self, u8 resetInstance) {
     return TRUE;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80118E20(UnkClass_801192AC* self) {
+    if (self->unk_0x00) {
+        lbl_8053AED0->unk_0xDD &= ~1;
+        lbl_8053AED0->unk_0xDD &= ~2;
+        lbl_8053AED0->unk_0xDD &= ~4;
+        lbl_8053AED0->unk_0xDD &= ~8;
+
+        if (self->unk_0x02) {
+            UnkStruct_8053AB10_0x30* obj = lbl_8053AB10->unk_0x30;
+            if (!obj->unk_0x284) {
+                obj->unk_0x284 = 1;
+                obj->unk_0x28C = lbl_8053C79C;
+            }
+        }
+
+        if (!self->unk_0x01) {
+            u8 allDone = TRUE;
+
+            for (UnkActor** it = self->mActors.begin(); it != self->mActors.end(); ++it) {
+                UnkActor* actor = *it;
+                if (actor != NULL) {
+                    actor->vfunc_0x54();
+                    if (!actor->vfunc_0x5C()) {
+                        allDone = FALSE;
+                    }
+                }
+            }
+            if (allDone && self->unk_0x04 < 14) {
+                reset(self, TRUE);
+            }
+            self->unk_0x08++;
+        }
+    }
+}
+#pragma cplusplus reset

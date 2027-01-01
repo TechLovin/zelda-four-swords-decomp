@@ -65,10 +65,6 @@ static inline f32 cosShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
-typedef struct SAngle {
-    /* 0x0 */ s16 value; /* 0x8000 is half a turn */
-} SAngle;
-
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 

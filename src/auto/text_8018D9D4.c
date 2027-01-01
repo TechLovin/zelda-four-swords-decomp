@@ -80,6 +80,13 @@ extern const f32 lbl_8053E130;
 extern const f32 lbl_8053E140;
 extern const f32 lbl_8053E1B4;
 
+extern const f32 lbl_8053E128; /* 60.0f */
+extern const f32 lbl_8053E190; /* 4.0f */
+extern const f32 lbl_8053E1C4;
+
+extern s32 lbl_804A1B70[]; /* frames of all animations */
+
+void fn_8018E30C(UnkStruct_8018D9D4* self, s32 anim); /* starts an animation */
 void fn_801F0E34(UnkStruct_8018D9D4* actor, u32 soundId, s32 arg2);
 u8 fn_8022F478(s32 player);
 u8 fn_80230188(s32 player);

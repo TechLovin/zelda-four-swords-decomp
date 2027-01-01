@@ -2241,8 +2241,6 @@ extern "C" void fn_8009AC68(J2DPrint* self, JUTFont* font, f32 charSpacing, f32 
 }
 #pragma cplusplus reset
 
-#pragma auto_inline reset
-
 char* fn_8009AE50(u32 size) {
     char* prev = lbl_8053A9A0;
 
@@ -2254,6 +2252,8 @@ char* fn_8009AE50(u32 size) {
     lbl_8053A9A4 = TRUE;
     return prev;
 }
+
+#pragma auto_inline reset
 
 #pragma cplusplus on
 extern "C" void fn_8009AEBC(J2DPrint* self) {

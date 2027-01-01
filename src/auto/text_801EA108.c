@@ -25,9 +25,7 @@ static inline f32 sinShort(s16 angle) {
 }
 
 static inline f32 cosShort(s16 angle) {
-    const f32* cosTable = &lbl_8052EBC0[0].cos;
-
-    return cosTable[((u16)angle >> 5) * 2];
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
 static inline f32 rotateX(f32 x, f32 y, s16 angle) {

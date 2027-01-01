@@ -116,9 +116,10 @@ static inline void updateVelocityZ(UnkActor_801DE7AC* self, u8 stopped) {
             }
             break;
         case 10: {
-            f32 minSpeed = -lbl_8053EFBC;
+            f32 minSpeed;
 
             self->mVelocity.z += lbl_8053F494;
+            minSpeed = -lbl_8053EFBC;
             if (self->mVelocity.z < minSpeed) {
                 self->mVelocity.z = minSpeed;
             }

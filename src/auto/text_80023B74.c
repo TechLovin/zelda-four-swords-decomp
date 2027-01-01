@@ -75,6 +75,8 @@ struct JAITransition {
 }; // size 0xC
 
 struct JAISoundFader {
+    f32 getIntensity() const { return mIntensity; }
+
     void forceOut() {
         mIntensity = lbl_8053AFC4;
         mTransition.zero();
@@ -436,6 +438,43 @@ JASCriticalSection* dtor_8002449C(JASCriticalSection* self, s16 shouldDelete) {
         }
     }
     return self;
+}
+
+void fn_800244F0(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity) {
+    fn_80038744(&self->mTrack, self->mTempoMgr.mTempo);
+    fn_80037F1C(&self->mTrack, activity.mMute || self->mActivity.mMute);
+    fn_800383D4(&self->mTrack, activity.mPaused || self->mActivity.mPaused);
+
+    JASSoundParams mix;
+    mix.init();
+    fn_800254FC(&self->mSoundParams, params, &mix, self->mFader.mIntensity);
+    if (self->mStrategy != 0) {
+        self->mStrategy->mixOut(self, mix);
+    }
+
+    if (self->mAudible != 0) {
+        s32 channelCount = self->mAudience->getMaxChannels();
+        for (s32 i = 0; i < channelCount; i++) {
+            self->mAudience->mixChannelOut(mix, self->mAudible, i);
+        }
+    } else {
+        self->mParams.set(mix);
+        for (s32 i = 0; i < 32; i++) {
+            if (self->mChildren[i] != 0) {
+                JASTrack* track = fn_800249C8(self, i);
+                if (track != 0) {
+                    fn_80025DE0(self->mChildren[i], track);
+                }
+            }
+        }
+    }
+}
+
+extern "C" bool fn_80023E8C(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity); /* JAISeq::prepare_ */
+extern "C" void fn_800246A8(JAISeq* self, const JASSoundParams& params, JAISoundActivity activity) {
+    if (fn_80023E8C(self, params, activity) && self->mTrack.mTrackStatus == 1) {
+        fn_800244F0(self, params, activity);
+    }
 }
 
 s32 fn_8002488C(void) {

@@ -4,11 +4,25 @@
 
 #pragma exceptions on
 
-typedef struct Vec3f {
+#pragma cplusplus on
+
+struct Vec3f {
+    Vec3f() {}
+    Vec3f(const Vec3f& other) {
+        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
+        z = other.z;
+    }
+
+    void addX(const f32& offset) { x += offset; }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-} Vec3f; // size 0xC
+}; // size 0xC
+
+#pragma cplusplus reset
+
+typedef struct Vec3f Vec3f;
 
 typedef struct UnkBox {
     /* 0x0 */ f32 left;
@@ -74,7 +88,7 @@ void fn_8021835C(UnkActor* self) {
         fn_801CE010(self, &pos);
         Vec3f_copy(&left, &pos);
         Vec3f_copy(&right, &pos);
-        if (self->mRight - self->mLeft > lbl_8053FC40) {
+        if (self->mRight - self->mLeft > 0.0f) {
             Vec3f_addX(&left, &self->mLeft);
             Vec3f_addX(&right, &self->mRight);
         }

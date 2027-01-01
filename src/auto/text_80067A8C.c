@@ -2845,6 +2845,98 @@ f64 fn_8006E100(f64 x) {
         return -t;
     }
 }
+
+#pragma auto_inline off
+f64 fn_8006E338(f64 y, f64 x) {
+    f64 z;
+    s32 k, m, hx, hy, ix, iy;
+    u32 lx, ly;
+
+    hx = *(s32*)&x;
+    ix = hx & 0x7fffffff;
+    lx = *(1 + (s32*)&x);
+    hy = *(s32*)&y;
+    iy = hy & 0x7fffffff;
+    ly = *(1 + (s32*)&y);
+    if (((ix | ((lx | -lx) >> 31)) > 0x7ff00000) || ((iy | ((ly | -ly) >> 31)) > 0x7ff00000)) {
+        return x + y; /* x or y is NaN */
+    }
+    if (((hx - 0x3ff00000) | lx) == 0) {
+        return fn_8006F950(y); /* x = 1.0 */
+    }
+    m = ((hy >> 31) & 1) | ((hx >> 30) & 2); /* 2 * sign(x) + sign(y) */
+
+    /* when y = 0 */
+    if ((iy | ly) == 0) {
+        switch (m) {
+            case 0:
+            case 1:
+                return y; /* atan(+-0, +anything) = +-0 */
+            case 2:
+                return pi + tiny; /* atan(+0, -anything) = pi */
+            case 3:
+                return -pi - tiny; /* atan(-0, -anything) = -pi */
+        }
+    }
+    /* when x = 0 */
+    if ((ix | lx) == 0) {
+        return (hy < 0) ? -pi_o_2 - tiny : pi_o_2 + tiny;
+    }
+
+    /* when x is INF */
+    if (ix == 0x7ff00000) {
+        if (iy == 0x7ff00000) {
+            switch (m) {
+                case 0:
+                    return pi_o_4 + tiny; /* atan(+INF, +INF) */
+                case 1:
+                    return -pi_o_4 - tiny; /* atan(-INF, +INF) */
+                case 2:
+                    return 3.0 * pi_o_4 + tiny; /* atan(+INF, -INF) */
+                case 3:
+                    return -3.0 * pi_o_4 - tiny; /* atan(-INF, -INF) */
+            }
+        } else {
+            switch (m) {
+                case 0:
+                    return zero; /* atan(+..., +INF) */
+                case 1:
+                    return -zero; /* atan(-..., +INF) */
+                case 2:
+                    return pi + tiny; /* atan(+..., -INF) */
+                case 3:
+                    return -pi - tiny; /* atan(-..., -INF) */
+            }
+        }
+    }
+    /* when y is INF */
+    if (iy == 0x7ff00000) {
+        return (hy < 0) ? -pi_o_2 - tiny : pi_o_2 + tiny;
+    }
+
+    /* compute y / x */
+    k = (iy - ix) >> 20;
+    if (k > 60) {
+        z = pi_o_2 + 0.5 * pi_lo; /* |y / x| > 2^60 */
+    } else if (hx < 0 && k < -60) {
+        z = 0.0; /* |y| / x < -2^60 */
+    } else {
+        z = fn_8006F950(fabs(y / x)); /* safe to do y / x */
+    }
+    switch (m) {
+        case 0:
+            return z; /* atan(+, +) */
+        case 1:
+            *(s32*)&z ^= 0x80000000;
+            return z; /* atan(-, +) */
+        case 2:
+            return pi - (z - pi_lo); /* atan(+, -) */
+        default:
+            return (z - pi_lo) - pi; /* atan(-, -) */
+    }
+}
+#pragma auto_inline reset
+
 #pragma auto_inline reset
 
 /* the math functions were separate files: their callers don't inline them */

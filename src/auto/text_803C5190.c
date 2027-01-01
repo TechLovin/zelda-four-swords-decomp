@@ -235,9 +235,9 @@ static inline void UnkStruct_803CE370_slideButtonsOut(UnkStruct_803CE370* self, 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void fn_803C5190(UnkStruct_803CE370* self) {
-    s32 outDelay = lbl_8050DB0C.unk_0x21C;
+    s16 outDelay = lbl_8050DB0C.unk_0x21C;
     s16 outDuration = lbl_8050DB0C.unk_0x21E;
-    s32 buttonDelay = lbl_8050DB0C.unk_0x220;
+    s16 buttonDelay = lbl_8050DB0C.unk_0x220;
     s16 buttonDuration = lbl_8050DB0C.unk_0x222;
     s16 buttonInterval = lbl_8050DB0C.unk_0x224;
     s16 inDelay = lbl_8050DB0C.unk_0x226;

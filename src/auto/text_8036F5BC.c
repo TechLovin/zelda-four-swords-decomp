@@ -69,6 +69,7 @@ u8 fn_8023077C(void);
 static inline s32 getCount(const UnkActorManager* self) { return self->mCount; }
 static inline UnkActor* getActor(const UnkActorManager* self, s32 index) { return self->mActors[index]; }
 
+/* stores the first 'EOWL' actor whose 0x11C is 1 */
 static inline void findOwl(UnkActor* self) {
     s32 count = getCount(fn_801F856C());
 

@@ -191,7 +191,11 @@ s32 fn_801D95F4(UnkClass_801DA504* self) {
                 Vec2f_rotate(&dir, -facing);
             }
             angle = fn_801CD664(0xE39) - 0x71C;
-            shoot(actor, &dir, -angle);
+            Vec2f_rotate(&dir, -angle);
+            dir.x *= lbl_8053F220;
+            dir.y *= lbl_8053F220;
+            Vec3f_set(&velocity, dir.x, dir.y, lbl_8053F1CC);
+            Vec3f_copy(&actor->mVelocity, &velocity);
             result = TRUE;
         }
     }

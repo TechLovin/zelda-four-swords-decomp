@@ -76,11 +76,16 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 static inline void Vec3f_copy(Vec3f* self, const Vec3f* other) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&other->x;
-    f32 z = other->z;
+    *(__vec2x32float__*)&self->x = *(const __vec2x32float__*)&other->x;
+    self->z = other->z;
+}
 
-    *(__vec2x32float__*)&self->x = xy;
-    self->z = z;
+static inline s32 getDropTable(const UnkActor* self) {
+    return self->unk_0x18C;
+}
+
+static inline f32 getX(const UnkActor* self) {
+    return self->mPos.x;
 }
 
 /* does the actor drop something? */
@@ -125,15 +130,16 @@ static inline void spawnDrops(UnkActor* self, const u32* types, u32* params, con
 void fn_801F52A4(UnkActor* self) {
     s32 table = self->unk_0x18C;
 
-    if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_80469D48[table]) {
+    if (rollDropChance(table)) {
         u32 types[2] = { 'NULL', 'NULL' };
         u32 params[2] = { 0, 0 };
         u32 counts[2] = { 0, 0 };
-        Vec3f origin;
+        f32 x;
+        f32 y;
         s32 i;
         u32 j;
 
-        switch (lbl_80469D78[table][(s32)(8.0f * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8))]) {
+        switch (rollDrop(table)) {
         case 0:
             break;
         case 1:
@@ -200,16 +206,18 @@ void fn_801F52A4(UnkActor* self) {
             break;
         }
 
-        Vec3f_set(&origin, self->mPos.x, self->mPos.y - self->mPos.z, 0.0f);
+        x = self->mPos.x;
+        y = self->mPos.y - self->mPos.z;
         for (i = 0; i < 2 && types[i] != 'NULL'; i++) {
-            f32 baseAngle = 360.0f * i;
+            f32 baseAngle;
 
             params[i] |= 0x261E00;
+            baseAngle = 360.0f * i;
             for (j = 0; j < counts[i]; j++) {
                 Vec3f pos;
                 s32 id;
 
-                Vec3f_set(&pos, origin.x, origin.y, origin.z);
+                Vec3f_set(&pos, x, y, 0.0f);
                 id = fn_801F9484(fn_801F856C(), types[i], self->mLayer, &pos, params[i], -1, -1);
                 if (id >= 0 && counts[i] > 1) {
                     UnkActor* item = fn_801F666C(fn_801F856C(), id);

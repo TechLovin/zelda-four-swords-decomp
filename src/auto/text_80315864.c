@@ -83,3 +83,135 @@ static inline u8 UnkActor_nextMessage(UnkActor* self, s32 message) {
     }
     return FALSE;
 }
+
+/* sorts the players by score, best first */
+static inline void UnkActor_sortRanking(UnkActor* self) {
+    s32 i;
+    s32 last;
+
+    for (last = fn_80138A30(lbl_8053AAF8) - 1; last > 0; last--) {
+        for (i = 0; i < last; i++) {
+            if (fn_80236228(self->mRanking[i]) < fn_80236228(self->mRanking[i + 1])) {
+                s32 player = self->mRanking[i];
+
+                self->mRanking[i] = self->mRanking[i + 1];
+                self->mRanking[i + 1] = player;
+            }
+        }
+    }
+}
+
+/* number of players with a better score */
+static inline s32 countBetterPlayers(s32 player) {
+    s32 score = fn_80236228(player);
+    s32 i;
+    s32 better = 0;
+
+    for (i = 0; i < 4; i++) {
+        if (i != player && (lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) && score < fn_80236228(i)) {
+            better++;
+        }
+    }
+    return better;
+}
+
+void fn_80315864(UnkActor* self) {
+    Rect rect;
+
+    rect.min.x = self->mTalkRect.min.x;
+    rect.min.y = self->mTalkRect.min.y;
+    rect.max.x = self->mTalkRect.max.x;
+    rect.max.y = self->mTalkRect.max.y;
+    Rect_move(&rect, &self->mPos);
+    fn_8022FF8C(self->mPlayerIndex, &rect, self->mLayer, self->mId, 1, 0);
+
+    if (self->mState == 0) {
+        switch (self->mStep) {
+            case 0:
+                if (UnkActor_nextMessage(self, 0x486)) {
+                    s32 last;
+                    s32 i;
+
+                    for (last = fn_80138A30(lbl_8053AAF8) - 1; last > 0; last--) {
+                        for (i = 0; i < last; i++) {
+                            if (fn_80236228(self->mRanking[i]) < fn_80236228(self->mRanking[i + 1])) {
+                                s32 player = self->mRanking[i];
+
+                                self->mRanking[i] = self->mRanking[i + 1];
+                                self->mRanking[i + 1] = player;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 1:
+            case 2:
+            case 3:
+            case 4: {
+                s32 player = self->mRanking[4 - self->mStep];
+                s32 score = fn_80236228(player);
+                s32 better = 0;
+                s32 i;
+
+                for (i = 0; i < 4; i++) {
+                    if (i != player && (lbl_8053AAF8->unk_0x82 & (u8)(1 << i)) && score < fn_80236228(i)) {
+                        better++;
+                    }
+                }
+                fn_803894BC(self->mPlayerIndex, better + 1);
+                fn_8038938C(self->mPlayerIndex, fn_80236228(self->mRanking[4 - self->mStep]));
+                if (better != 0) {
+                    UnkActor_nextMessage(self, self->mRanking[4 - self->mStep] + 0x48B);
+                } else if (UnkActor_nextMessage(self, self->mRanking[4 - self->mStep] + 0x48F)) {
+                    fn_80458F04(lbl_8053AF80, 0x01000027);
+                }
+                break;
+            }
+            case 5:
+            default: {
+                s32 count = fn_80138A30(lbl_8053AAF8);
+                s32 total = 0;
+                s32 bonus;
+                s32 i;
+
+                for (i = 0; i < count; i++) {
+                    total += fn_80236228(i);
+                }
+                fn_80389254(self->mPlayerIndex, total);
+
+                bonus = total / 999;
+                if (bonus != 0) {
+                    for (i = 0; i < bonus; i++) {
+                        if (lbl_80529DEC.unk_0x24F < 99) {
+                            lbl_80529DEC.unk_0x24F++;
+                        } else {
+                            lbl_80529DEC.unk_0x24F = 99;
+                        }
+                    }
+                    fn_8038911C(self->mPlayerIndex, bonus);
+                    UnkActor_nextMessage(self, 0x493);
+                } else {
+                    UnkActor_nextMessage(self, 0x495);
+                }
+                break;
+            }
+        }
+    } else if (self->mState == 1) {
+        fn_8022FF8C(self->mPlayerIndex, &rect, self->mLayer, self->mId, 1, 0);
+        if (fn_803865B8(self->mPlayerIndex)) {
+            if (self->mStep < 5) {
+                if (self->mStep == 0) {
+                    self->mStep = 5 - fn_80138A30(lbl_8053AAF8);
+                } else {
+                    self->mStep++;
+                }
+                self->mState = 0;
+            } else {
+                fn_80384C58(self->mPlayerIndex, self->mId);
+                fn_803B8C74(lbl_80529DEC.unk_0x24F);
+                fn_8013665C(lbl_8053AAF8, 10, 2);
+                self->mState = 2;
+            }
+        }
+    }
+}

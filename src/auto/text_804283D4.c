@@ -1571,6 +1571,71 @@ u8 fn_8042B148(void) {
     return TRUE;
 }
 
+#pragma use_lmw_stmw on
+void fn_8042B1DC(void) {
+    u8 cl_num;
+    u32 x_pos;
+    THPComponent* comp;
+    u32 x;
+
+    x = lbl_8053AE74->xPixelSize;
+    fn_80041298(3);
+
+    for (cl_num = 0; cl_num < lbl_8053AE74->unk_0x696; cl_num++) {
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[0]);
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[1]);
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[2]);
+        fn_8042C39C(lbl_8053AE74, lbl_8052AAB8[3]);
+        fn_8042C1CC(lbl_8053AE74, lbl_8052AAB8[4]);
+        fn_8042BD84(lbl_8053AE74, lbl_8052AAB8[5]);
+
+        comp = &lbl_8053AE74->components[0];
+        lbl_8053AE44 = lbl_8052AAAC[0];
+        lbl_8053AE60 = x;
+        lbl_8053AE64 = lbl_8053AE74->quantTabs[comp->quantizationTableSelector];
+        x_pos = (u32)(cl_num * 16);
+        fn_8042B8DC(lbl_8052AAB8[0], x_pos);
+        fn_8042B8DC(lbl_8052AAB8[1], x_pos + 8);
+        fn_8042B430(lbl_8052AAB8[2], x_pos);
+        fn_8042B430(lbl_8052AAB8[3], x_pos + 8);
+
+        comp = &lbl_8053AE74->components[1];
+        lbl_8053AE44 = lbl_8052AAAC[1];
+        lbl_8053AE60 = x / 2;
+        lbl_8053AE64 = lbl_8053AE74->quantTabs[comp->quantizationTableSelector];
+        x_pos /= 2;
+        fn_8042B8DC(lbl_8052AAB8[4], x_pos);
+
+        comp = &lbl_8053AE74->components[2];
+        lbl_8053AE44 = lbl_8052AAAC[2];
+        lbl_8053AE64 = lbl_8053AE74->quantTabs[comp->quantizationTableSelector];
+        fn_8042B8DC(lbl_8052AAB8[5], x_pos);
+
+        if (lbl_8053AE74->RST) {
+            lbl_8053AE74->currMCU--;
+            if (lbl_8053AE74->currMCU == 0) {
+                lbl_8053AE74->currMCU = lbl_8053AE74->nMCU;
+                lbl_8053AE74->cnt = 1 + ((lbl_8053AE74->cnt + 6) & 0xFFFFFFF8);
+                if (lbl_8053AE74->cnt > 32) {
+                    lbl_8053AE74->cnt = 33;
+                }
+                lbl_8053AE74->components[0].predDC = 0;
+                lbl_8053AE74->components[1].predDC = 0;
+                lbl_8053AE74->components[2].predDC = 0;
+            }
+        }
+    }
+
+    fn_800411EC(lbl_8053AE74->dLC[0], lbl_8052AAAC[0], (4 * 64) * (x / 16));
+    fn_800411EC(lbl_8053AE74->dLC[1], lbl_8052AAAC[1], 64 * (x / 16));
+    fn_800411EC(lbl_8053AE74->dLC[2], lbl_8052AAAC[2], 64 * (x / 16));
+
+    lbl_8053AE74->dLC[0] += (4 * 64) * (x / 16);
+    lbl_8053AE74->dLC[1] += 64 * (x / 16);
+    lbl_8053AE74->dLC[2] += 64 * (x / 16);
+}
+#pragma use_lmw_stmw reset
+
 void fn_8042BD84(THPFileInfo* info, s16* block) {
     s32 k;
     s32 t;

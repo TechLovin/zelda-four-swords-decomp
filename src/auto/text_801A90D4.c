@@ -4,39 +4,39 @@
 
 #pragma exceptions on
 
-#pragma cplusplus on
-
 typedef f32 Mtx[3][4];
 
-/* Class, slot and parameter names follow JSystem (inferred) */
-class JKRArchive {
-public:
-    /* 0x08 */ virtual ~JKRArchive();
-    /* 0x0C */ virtual void unmount();
-    /* 0x10 */ virtual bool becomeCurrent(const char* path);
-    /* 0x14 */ virtual void* getResource(const char* path);
-    /* 0x18 */ virtual void* getResource(u32 type, const char* name);
+typedef struct JKRArchive JKRArchive;
+
+/* Class and slot names follow JSystem (inferred) */
+typedef struct JKRArchiveVtbl {
+    /* 0x00 */ u8 unk_0x00[0x18];
+    /* 0x18 */ void* (*getResource)(JKRArchive* self, u32 type, const char* name);
+} JKRArchiveVtbl;
+
+struct JKRArchive {
+    /* 0x00 */ JKRArchiveVtbl* vtable;
 };
 
-struct UnkStruct_8053AAF8 {
+typedef struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[0xA4];
     /* 0xA4 */ JKRArchive* unk_0xA4;
-};
+} UnkStruct_8053AAF8;
 
-struct UnkActor_801A90D4 {
+typedef struct UnkActor_801A90D4 {
     /* 0x000 */ u8 unk_0x000[0x2B4];
     /* 0x2B4 */ f32 mRotationY;
-};
+} UnkActor_801A90D4;
 
 // Palette remapping: entry i is the palette drawn in place of palette i.
-struct UnkPaletteMap {
+typedef struct UnkPaletteMap {
     /* 0x00 */ u8 mEntries[16];
     /* 0x10 */ s32 unk_0x10;
     /* 0x14 */ s32 unk_0x14;
-};
+} UnkPaletteMap;
 
 // Optional draw parameters of fn_801EFD34.
-struct UnkDrawParams {
+typedef struct UnkDrawParams {
     /* 0x00 */ UnkPaletteMap mPaletteMap;
     /* 0x18 */ Mtx* mMtx;
     /* 0x1C */ u8 unk_0x1C;
@@ -57,9 +57,8 @@ struct UnkDrawParams {
     /* 0x30 */ s32 unk_0x30;
     /* 0x34 */ s32 unk_0x34;
     /* 0x38 */ s32 unk_0x38;
-};
+} UnkDrawParams;
 
-extern "C" {
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const char* lbl_804A2F2C[]; /* texture names */
 extern const f32 lbl_8053E6E0; /* 0.0f */
@@ -69,8 +68,6 @@ extern const f32 lbl_8053E6E8;
 f64 fn_8006FCD4(f64 x); /* cos */
 f64 fn_8007023C(f64 x); /* sin */
 void fn_801EFD34(UnkActor_801A90D4* self, void* texture, UnkDrawParams* params, s32 arg3, f32 offsetX, f32 offsetY, f32 offsetZ);
-void fn_801A90D4(UnkActor_801A90D4* self);
-}
 
 static inline f32 cosf(f32 x) {
     return (f32)fn_8006FCD4(x);

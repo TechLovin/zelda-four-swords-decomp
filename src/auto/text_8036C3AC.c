@@ -138,3 +138,65 @@ static inline f32 cosShort(s16 angle) {
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8036C3AC(Actor* self) {
+    fn_8010DF98(self);
+    self->mType = self->mParams & 0x1F;
+    self->mFlag = (self->mParams >> 22) & 0x1F;
+    if (self->mType != 4 && self->mType != 5) {
+        fn_801F3668(self);
+        return;
+    }
+    if (self->mType == 5) {
+        self->mState = 0x13;
+        self->unk_0x268 = 5;
+    } else {
+        self->unk_0x268 = 0;
+    }
+    self->unk_0x310 = lbl_8053AAF8->unk_0xA4->getResource('????', lbl_8053A1C8);
+    fn_801D2608((AnimPlayer*)self->anim, lbl_8053A1C0, 2);
+    switch (self->mType) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            fn_801D22DC((AnimPlayer*)self->anim, 0, 2, 0);
+            break;
+        case 6:
+        default:
+            fn_801D22DC((AnimPlayer*)self->anim, 1, 2, 0);
+            break;
+    }
+    fn_801D1F14((AnimPlayer*)self->anim, lbl_80542C6C);
+    self->mPos.y -= lbl_80542C84;
+
+    Vec3f pos[5];
+    Vec3f bottomRight;
+    Vec3f bottomLeft;
+    Vec3f topRight;
+    Vec3f topLeft;
+
+    for (s32 i = 0; i < 5; i++) {
+        self->mEmitters[i] = fn_8013CC50(self->mLayer, &pos[i], lbl_80474CE0[i], 0, lbl_80474CEC[i], NULL, NULL, 1, lbl_80542C58);
+    }
+    fn_802D7440(fn_802D6A9C(), 0);
+
+    for (s32 i = 0; i < 5; i++) {
+        self->mPartPos[i].set(self->mPos.x + lbl_80542CD4 * cosShort(lbl_80474CA4[i]),
+                              lbl_80542C84 + (self->mPos.y + lbl_80542CD0 * sinShort(lbl_80474CA4[i])), lbl_80542C6C);
+    }
+    self->mPartPos[5] = self->mPos;
+
+    s32 count = fn_801F856C()->getCount();
+    for (s32 i = 0; i < count; i++) {
+        Actor* actor = fn_801F856C()->getActor(i);
+        if (actor != NULL && actor->mName == 'GOL2') {
+            self->unk_0x2F4 = actor;
+            break;
+        }
+    }
+}
+#pragma cplusplus reset

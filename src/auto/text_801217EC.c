@@ -66,15 +66,20 @@ static inline UnkLimt* getLimt(s32 id) {
     return (UnkLimt*)fn_801F666C(fn_801F856C(), id);
 }
 
+static inline s32 spawnLimt(UnkActor* self, s32 index, const Vec3f* pos) {
+    self->ids[index] = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, pos, 0, -1, -1);
+    return self->ids[index];
+}
+
 static inline void createLimt(UnkActor* self, s32 index) {
     if (self->unk_0x332 != 0 && index < self->count && index >= 0) {
         Vec3f pos;
 
         Vec3f_copy(&pos, &self->mPos);
         pos.x -= 8.0f * index + 16.0f;
-        self->ids[index] = fn_801F9484(fn_801F856C(), 'LIMT', self->mLayer, &pos, 0, -1, -1);
-        if (self->ids[index] >= 0) {
-            UnkLimt* limt = getLimt(self->ids[index]);
+        s32 id = spawnLimt(self, index, &pos);
+        if (id >= 0) {
+            UnkLimt* limt = getLimt(id);
             if (limt != NULL) {
                 limt->unk_0x11D = FALSE;
             }

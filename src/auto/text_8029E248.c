@@ -25,7 +25,7 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 extern UnkClass_8029E888* lbl_8053AC98;
 extern const f32 lbl_80540780; /* 16.0f, the size of a tile */
 
-s32 fn_80226BC4(UnkVec2_80226AE0* pos, s32 layer);
+s32 fn_80226BC4(UnkVec2_80226AE0* pos, u32 layer);
 void fn_80230FD0(s32 index, s32 arg1);
 s32 fn_802D4C10(void* self, s32 layer, u16 index);
 void* fn_802D6A9C(void);

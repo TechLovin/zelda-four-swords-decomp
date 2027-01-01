@@ -1092,7 +1092,7 @@ public:
     void setVtxColorIndex(u32 corner, u16 index) { mVtxColorIndex[corner] = index; }
     u16& frameMaterialIndex(u32 frame) { return mFrameMaterialIndex[frame]; }
     J2DMaterial*& frameMaterial(u32 frame) { return mFrameMaterial[frame]; }
-    u16& vtxColorIndex(u32 corner) { return mVtxColorIndex[corner]; }
+    u16& vtxColorIndex(int corner) { return mVtxColorIndex[corner]; }
 
     /* The preset a TEV stage is set to */
     enum stage_enum {
@@ -3734,28 +3734,14 @@ void fn_8005EAB0(s32 stage, s32 a, s32 b, s32 c, s32 d);                        
 void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevColorOp */
 void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); /* GXSetTevAlphaOp */
 void fn_8005EBC4(s32 reg, GXColor color);                                       /* GXSetTevColor */
-void fn_800A1938(void *arg1, u32 *arg2, u32 *arg3) {
-    M2C_UNK fn_8005EA6C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EAB0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EAF4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EB5C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_8005EBC4(M2C_UNK, u32 *);
-    u32 sp1C;
-    s32 sp18;
-    u32 sp14;
-    u32 sp10;
-    u32 spC;
-    s32 sp8;
-
-    if (((u32) *arg2 == 0U) && ((u32) (*arg3 + 0x10000) == -1U)) {
+extern "C" void fn_800A1938(J2DWindow* __restrict self, JUTTexture* __restrict texture, JUTColor black, JUTColor white) {
+    if (black.toUInt32() == 0 && white.toUInt32() == 0xFFFFFFFF) {
         fn_8005EF80(0, 0, 0, 4);
         fn_8005EA6C(0, 0xF, 8, 0xA, 0xF);
-        if ((s32) M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), u8 *, 1) != 0) {
+        if (texture->getTransparency() != 0) {
             fn_8005EAB0(0, 7, 4, 5, 7);
         } else {
-            sp18 = -1;
-            sp1C = -1U;
-            fn_8005EBC4(3, &sp1C);
+            fn_8005EBC4(3, JUTColor(0xFFFFFFFF));
             fn_8005EAB0(0, 7, 3, 5, 7);
         }
         fn_8005EAF4(0, 0, 0, 0, 1, 0);
@@ -3764,17 +3750,13 @@ void fn_800A1938(void *arg1, u32 *arg2, u32 *arg3) {
         fn_8005F48C(1, 4, 5, 0xF);
     } else {
         fn_8005EF80(0, 0, 0, 0xFF);
-        sp14 = *arg2;
-        fn_8005EBC4(1, &sp14);
-        sp10 = *arg3;
-        fn_8005EBC4(2, &sp10);
+        fn_8005EBC4(1, black);
+        fn_8005EBC4(2, white);
         fn_8005EA6C(0, 2, 4, 8, 0xF);
-        if ((s32) M2C_FIELD(M2C_FIELD(arg1, void **, 0x20), u8 *, 1) != 0) {
+        if (texture->getTransparency() != 0) {
             fn_8005EAB0(0, 1, 2, 4, 7);
         } else {
-            sp8 = -1;
-            spC = -1U;
-            fn_8005EBC4(3, &spC);
+            fn_8005EBC4(3, JUTColor(0xFFFFFFFF));
             fn_8005EAB0(0, 1, 2, 3, 7);
         }
         fn_8005EAF4(0, 0, 0, 0, 1, 0);
@@ -3927,13 +3909,13 @@ extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURando
     JUTColor* contentsColor[4] = { &self->mContentsColor[0], &self->mContentsColor[1], &self->mContentsColor[2],
                                    &self->mContentsColor[3] };
     for (int i = 0; i < 4; i++) {
-        self->setFrameMaterialIndex(i, info.mFrameMaterialIndex[i]);
-        self->setFrameMaterial(i, 0);
-        if (self->getFrameMaterialIndex(i) != 0xFFFF) {
-            self->setFrameMaterial(i, &materials[self->getFrameMaterialIndex(i)]);
-            materials[self->getFrameMaterialIndex(i)].mPane = self;
+        self->frameMaterialIndex(i) = info.mFrameMaterialIndex[i];
+        self->frameMaterial(i) = 0;
+        if (self->frameMaterialIndex(i) != 0xFFFF) {
+            self->frameMaterial(i) = &materials[self->frameMaterialIndex(i)];
+            materials[self->frameMaterialIndex(i)].mPane = self;
         }
-        self->setVtxColorIndex(i, info.mVtxColorIndex[i]);
+        self->vtxColorIndex(i) = info.mVtxColorIndex[i];
         *contentsColor[i] = JUTColor(info.mContentsColor[i]);
     }
     self->unk_0x144 = info.unk_0x18;

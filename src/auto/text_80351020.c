@@ -94,33 +94,31 @@ static inline bool isInside(const Vec3f* pos, f32 left, f32 top, f32 right, f32 
     return pos->x >= left && pos->y >= top && pos->x < right && pos->y < bottom;
 }
 
-static inline bool Rect_containsPoint(const Rect* rect, const Vec3f* pos, f32 margin) {
-    f32 left = rect->left - margin;
-    f32 top = rect->top - margin;
-    f32 right = rect->right + margin;
-    f32 bottom = rect->bottom + margin;
-
-    return isInside(pos, left, top, right, bottom);
-}
-
-BOOL fn_80351020(UnkActor* self, s32 player) {
+extern "C" BOOL fn_80351020(UnkActor* self, s32 player) {
     s32 i;
 
-    if (!isPlayerInLayer(player, self->mLayer)) {
+    if (!isPlayerLayer(self->mLayer, player)) {
         return FALSE;
     }
     for (i = 0; i < 8; i++) {
         Vec3f pos;
-        s16 angle;
-        f32 length;
 
         fn_8022E088(player, i, &pos);
         Vec3f_Sub(&pos, &self->mPos);
-        pos.z = 0.0f;
-        angle = atan2s(pos.y, pos.x);
-        length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
-        Vec3f_Set(&pos, length * coss(angle), length * sins(angle), 0.0f);
-        if (Rect_containsPoint(&self->mRect, &pos, -2.0f)) {
+        pos.z = lbl_805425D8;
+        s16 angle = atan2s(pos.y, pos.x);
+        f32 length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
+        Vec3f_Set(&pos, length * coss(angle), length * sins(angle), lbl_805425D8);
+
+        f32 left = self->mRect.left;
+        f32 top = self->mRect.top;
+        f32 right = self->mRect.right;
+        f32 bottom = self->mRect.bottom;
+        left -= lbl_8054262C;
+        top -= lbl_8054262C;
+        right += lbl_8054262C;
+        bottom += lbl_8054262C;
+        if (isInside(&pos, left, top, right, bottom)) {
             fn_8022DF48(player);
             return TRUE;
         }

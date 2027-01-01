@@ -83,3 +83,48 @@ inline void UnkPlayer::fallToTarget() {
     mPos.y = unk_0x324.y;
 }
 
+void fn_80263078(UnkPlayer* player) {
+    fn_8028414C(player);
+
+    if (player->unk_0xD6C == 'NIWA' && player->unk_0x441 == 0) {
+        UnkActor* actor = fn_801F666C(fn_801F856C(), player->unk_0xD68);
+
+        if (actor != NULL && actor->getUnk2A1() == 1) {
+            // Look for a landing spot past two tiles of kind 0x10-0x17
+            s32 count = 2;
+            Vec2f pos;
+
+            pos.x = player->mPos.x;
+            pos.y = player->mPos.y;
+            do {
+                pos.x = player->mVelocity.x > lbl_80540150 ? pos.x + lbl_80540154 : pos.x - lbl_80540154;
+                if (!fn_802D6A9C()->getLayerBox(player->mLayer).isInside(pos)) {
+                    break;
+                }
+                u16 tile = fn_802265FC(&pos, player->mLayer);
+                if (tile >= 0x10 && tile <= 0x17) {
+                    count--;
+                }
+            } while (count > 0);
+
+            if (count == 0) {
+                pos.x = player->mVelocity.x > lbl_80540150 ? pos.x + lbl_80540154 : pos.x - lbl_80540154;
+                player->unk_0x324.x = pos.x;
+                player->unk_0x324.y = pos.y;
+                player->mVelocity.z = lbl_80540180;
+            } else {
+                player->fallToTarget();
+            }
+        } else {
+            player->fallToTarget();
+        }
+
+        if (player->mVelocity.x > lbl_80540150) {
+            player->mDirection = 0;
+            player->unk_0x3E8 = 0;
+        } else if (player->mVelocity.x < lbl_80540150) {
+            player->mDirection = 1;
+            player->unk_0x3E8 = 1;
+        }
+    }
+}

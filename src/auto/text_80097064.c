@@ -2332,9 +2332,8 @@ extern "C" void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTextu
         left = 1.0f - width / texWidth;
         right = 1.0f;
     } else {
-        f32 half = 0.5f * (width / texWidth);
-        left = 0.5f - half;
-        right = 0.5f + half;
+        left = 0.5f - width / texWidth / 2.0f;
+        right = 0.5f + width / texWidth / 2.0f;
     }
 
     if (bindTop) {
@@ -2348,9 +2347,8 @@ extern "C" void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTextu
         top = 1.0f - height / texHeight;
         bottom = 1.0f;
     } else {
-        f32 half = 0.5f * (height / texHeight);
-        top = 0.5f - half;
-        bottom = 0.5f + half;
+        top = 0.5f - height / texHeight / 2.0f;
+        bottom = 0.5f + height / texHeight / 2.0f;
     }
 
     if (mirror & 2) {
@@ -3577,7 +3575,6 @@ extern "C" J2DTextBox* fn_8009E0BC(J2DTextBox* self, J2DPane* parent, JSURandomI
     return self;
 }
 
-#pragma cplusplus on
 extern "C" J2DTextBox* fn_8009E150(J2DTextBox* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
                                    J2DMaterial* materials) {
     fn_800948E0(self);
@@ -3649,11 +3646,19 @@ extern "C" J2DTextBox* fn_8009E150(J2DTextBox* self, J2DPane* parent, JSURandomI
     *(JUTColor*)&self->mBlack = JUTColor(0);
     *(JUTColor*)&self->mWhite = JUTColor(0xFFFFFFFF);
     if (material != 0 && material->getTevBlock() != 0 && material->getTevBlock()->getTevStageNum() != 1) {
-        J2DGXColorS10 color0 = *material->getTevBlock()->getTevColor(0);
-        J2DGXColorS10 color1 = *material->getTevBlock()->getTevColor(1);
+        J2DGXColorS10* tevColor = material->getTevBlock()->getTevColor(0);
+        u8 blackR = tevColor->r;
+        u8 blackG = tevColor->g;
+        u8 blackB = tevColor->b;
+        u8 blackA = tevColor->a;
+        tevColor = material->getTevBlock()->getTevColor(1);
+        u8 whiteR = tevColor->r;
+        u8 whiteG = tevColor->g;
+        u8 whiteB = tevColor->b;
+        u8 whiteA = tevColor->a;
 
-        *(JUTColor*)&self->mBlack = JUTColor(color0.r, color0.g, color0.b, color0.a);
-        *(JUTColor*)&self->mWhite = JUTColor(color1.r, color1.g, color1.b, color1.a);
+        *(JUTColor*)&self->mBlack = JUTColor(blackR, blackG, blackB, blackA);
+        *(JUTColor*)&self->mWhite = JUTColor(whiteR, whiteG, whiteB, whiteA);
     }
     self->unk_0x10C[0] = 0.0f;
     self->unk_0x10C[1] = 0.0f;

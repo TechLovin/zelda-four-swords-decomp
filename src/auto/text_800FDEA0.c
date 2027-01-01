@@ -58,11 +58,6 @@ static inline u8 UnkEntry_canTurnFreely(const UnkEntry_800FD498* entry) {
     return ((entry->mFlags >> 2) & 1) ^ 1;
 }
 
-static inline s16 atan2s(f32 y, f32 x) {
-    f32 radians = fn_80093340(lbl_80534C00, y, x);
-    return radians * lbl_8053C0D0;
-}
-
 static inline s32 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_8053C0D0;
@@ -143,7 +138,9 @@ extern "C" s32 fn_800FDEA0(UnkStruct_800FD498* self, Vec3f* pos, Vec3f* velocity
     if (lbl_8053C0B8 == velocity->x && lbl_8053C0B8 == velocity->y && UnkEntry_canTurnFreely(self->mEntries[self->mNearest])) {
         newAngle = targetAngle;
     } else {
-        newAngle = turnTowards(atan2Angle(velocity->x, velocity->y), targetAngle, maxTurn);
+        s32 oldAngle = atan2Angle(velocity->x, velocity->y);
+
+        newAngle = turnTowards(oldAngle, targetAngle, maxTurn);
     }
     velocity->x = speed * sins(newAngle);
     velocity->y = speed * coss(newAngle);

@@ -125,7 +125,7 @@ extern const f32 lbl_8053F7A0; /* 2.0f */
 
 void fn_800468F8(const Mtx a, const Mtx b, Mtx ab); /* PSMTXConcat */
 void fn_80046D7C(Mtx m, f32 x, f32 y, f32 z);       /* PSMTXScale */
-void fn_801F06F0(UnkActor* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, const UnkDrawParams* params, s32 arg6);
+void fn_801F06F0(const UnkActor* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, const UnkDrawParams* params, s32 arg6);
 s32 fn_803075AC(s32 arg0, s32 layer, Vec3f* pos, s32 tile, u8 arg4, s32 priority, s32 player, s32 arg7, u8 arg8, u8 arg9);
 void fn_80307AC8(s32 arg0, s32 layer, Vec3f* pos, s32 index, s32 arg4, s32 arg5, s32 arg6);
 }
@@ -174,7 +174,7 @@ extern "C" void fn_801F02BC(UnkActor* self, const char* fileName, s32 index, f32
     if (self->mLayer >= 8) {
         Vec3f pos(self->mPos);
         bool isVisible = true;
-        s32 flag = 0;
+        u8 flag = 0;
 
         if (self->unk_0xD8 > 0) {
             if (self->unk_0xD8 > self->unk_0xDC - 25 || self->unk_0xDC < 25) {

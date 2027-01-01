@@ -66,3 +66,54 @@ extern const char lbl_8048FBD0[]; /* "gc_four_swords_text_e.bmg" */
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AD78* lbl_8053AD78;
 }
+
+static inline char digitToChar(s32 digit) {
+    return digit + '0';
+}
+
+extern "C" void fn_80443B0C(void* self, char* buffer, s32 index, s32 value) {
+    BmgInfoBlock* info = (BmgInfoBlock*)((u8*)lbl_8053AAF8->unk_0xA8->getResource('????', lbl_8048FBD0) + 0x20);
+    char* data = (char*)info + info->size; // "DAT1" block
+    char* text = data + info->entries[index].offset + 8;
+    s32 pos = 0;
+    s32 length = 0;
+
+    while (text[pos] != '\0') {
+        if (text[pos] == 0x1A) {
+            if (text[pos + 2] == 3 &&
+                ((text[pos + 3] == 0 && text[pos + 4] == 3) || (text[pos + 3] == 0 && text[pos + 4] == 4))) {
+                s32 rest = value;
+                s32 digit;
+
+                if (value >= 10000) {
+                    digit = rest / 10000;
+                    buffer[length++] = digit + '0';
+                    rest %= 10000;
+                }
+                if (value >= 1000) {
+                    digit = rest / 1000;
+                    buffer[length++] = digit + '0';
+                    rest %= 1000;
+                }
+                if (value >= 100) {
+                    digit = rest / 100;
+                    buffer[length++] = digit + '0';
+                    rest %= 100;
+                }
+                if (value >= 10) {
+                    digit = rest / 10;
+                    buffer[length++] = digit + '0';
+                    rest %= 10;
+                }
+                buffer[length++] = rest + '0';
+            }
+            pos += text[pos + 1];
+        } else {
+            buffer[length++] = text[pos];
+            if (lbl_8053AD78->mFont->isLeadByte((u8)text[pos++])) {
+                buffer[length++] = text[pos++];
+            }
+        }
+    }
+    buffer[length] = text[pos];
+}

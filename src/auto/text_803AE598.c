@@ -89,7 +89,7 @@ static inline BOOL updateVanish(UnkActor_803AE598* self) {
         }
         self->mTimer++;
     }
-    for (i = 0; i < self->mLastSelected + 1; i++) {
+    for (s32 i = 0; i < self->mLastSelected + 1; i++) {
         s32 sprite = lbl_804AF888[self->mFrame];
         if (sprite == -1) {
             self->unk_0x3C0[i] = 0x3E;

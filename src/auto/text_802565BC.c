@@ -105,7 +105,12 @@ static inline void Vec3f_Sub(Vec3f* self, const Vec3f* other) {
 }
 
 static inline bool Rect_Contains(const Rect* rect, const Vec3f* pos) {
-    return pos->x >= rect->left && pos->y >= rect->top && pos->x < rect->right && pos->y < rect->bottom;
+    f32 left = rect->left;
+    f32 top = rect->top;
+    f32 right = rect->right;
+    f32 bottom = rect->bottom;
+
+    return pos->x >= left && pos->y >= top && pos->x < right && pos->y < bottom;
 }
 
 /* Is the texel at (x, y) fully opaque? Only 4-bit paletted textures (8x8 texel blocks) are supported */
@@ -140,5 +145,34 @@ static inline bool ResTIMG_isOpaque(const ResTIMG* timg, s32 x, s32 y) {
         }
     }
     return opaque;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" BOOL fn_802565BC(UnkActor* self, s32 player) {
+    s32 layer = self->mLayer;
+
+    if (fn_8023DE58(player) != layer) {
+        return FALSE;
+    }
+    for (s32 i = 0; i < 8; i++) {
+        Vec3f pos;
+
+        fn_8022E088(player, i, &pos);
+        Vec3f_Sub(&pos, &self->mPos);
+        pos.z = lbl_805400A0;
+        s16 angle = atan2Angle(pos.y, pos.x) - self->unk_0x238;
+        f32 length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
+        Vec3f_Set(&pos, length * coss(angle), length * sins(angle), lbl_805400A0);
+        if (Rect_Contains(&self->mRect, &pos)) {
+            const ResTIMG* texture = self->mTexture;
+
+            if (ResTIMG_isOpaque(texture, (s32)pos.x + (texture->width >> 1), (s32)pos.y + (texture->height >> 1))) {
+                fn_8022DF48(player);
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
 }
 #pragma cplusplus reset

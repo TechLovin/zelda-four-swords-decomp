@@ -3174,7 +3174,7 @@ struct J3DDeformer {
     /* 0x00 */ J3DDeformData* mDeformData;
     /* 0x04 */ struct J3DAnmCluster* mAnmCluster;
     /* 0x08 */ f32* mWeightList;
-    /* 0x0C */ void* unk_0x0C;
+    /* 0x0C */ f32* mNrmList;
     /* 0x10 */ u32 mFlags;
 }; /* the rest isn't known yet */
 

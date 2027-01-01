@@ -133,7 +133,13 @@ static inline void UnkActor_hitGround(UnkActor* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+static inline void UnkActor_updateState(UnkActor* self);
+
 extern "C" void fn_80221C4C(UnkActor* self) {
+    UnkActor_updateState(self);
+}
+
+static inline void UnkActor_updateState(UnkActor* self) {
     switch (self->mState) {
         case 0:
             fn_80221408(self);
@@ -164,11 +170,7 @@ extern "C" void fn_80221C4C(UnkActor* self) {
         case 5:
             if (self->mTimer > 1 && fn_801D21F0(&self->mAnim)) {
                 fn_801D22DC(&self->mAnim, 0x19, 0, 0);
-
-                Vec3f pos(self->mPos);
-                pos.y -= lbl_8053FEA4;
-                fn_8013CC50(self->mLayer, pos, 0xCB, 0, 1, 0, 0, 1, lbl_8053FEA8);
-                fn_8013CC50(self->mLayer, pos, 0xCC, 0, 1, 0, 0, 1, lbl_8053FEA8);
+                UnkActor_spawnJumpEffects(self);
                 fn_801F0E34(self, 0x400C4, 0);
                 self->setState(6);
             }
@@ -191,36 +193,7 @@ extern "C" void fn_80221C4C(UnkActor* self) {
                     self->setState(3);
                 }
             } else if (self->mTimer == 3) {
-                Vec3f pos(self->mPos.x, self->mPos.y, lbl_8053FEA0);
-
-                switch (self->mDirection) {
-                    case 0:
-                        pos.x += lbl_8053FEAC;
-                        break;
-                    case 1:
-                        pos.x -= lbl_8053FEAC;
-                        break;
-                    case 2:
-                        pos.y += lbl_8053FEAC;
-                        break;
-                    case 3:
-                        pos.y -= lbl_8053FEAC;
-                        break;
-                }
-                fn_800F8210(&self->unk_0x2BC, self->mLayer, Vec3f(pos), 2);
-                fn_8013CC50(self->mLayer, pos, 0x23B, 0, 0, 0, 0, 1, lbl_8053FEA8);
-                fn_8013CC50(self->mLayer, pos, 0x23C, 0, 0, 0, 0, 1, lbl_8053FEA8);
-                fn_8013CC50(self->mLayer, pos, 0x23D, 0, 0, 0, 0, 1, lbl_8053FEB0);
-                fn_8013CC50(self->mLayer, pos, 0x23E, 0, 0, 0, 0, 1, lbl_8053FEB4);
-                fn_8013CC50(self->mLayer, pos, 0x23F, 0, 0, 0, 0, 1, lbl_8053FEB4);
-                if (fn_802258D4(&pos, self->mLayer) || fn_80225614(&pos, self->mLayer)) {
-                    fn_8013CC50(self->mLayer, pos, 0x3D0, 0, 0, 0, 0, 1, lbl_8053FEB4);
-                } else {
-                    fn_8013CC50(self->mLayer, pos, 0x3CF, 0, 0, 0, 0, 1, lbl_8053FEB4);
-                }
-                fn_801F0E34(self, 0x400E6, 0);
-                fn_802D79E8(fn_802D6A9C(), self->mLayer, 0, lbl_8053FEB8, lbl_8053FEA0);
-                fn_80134DE4(lbl_8053AAF8, 1, 0);
+                UnkActor_hitGround(self);
             }
             break;
         case 8:

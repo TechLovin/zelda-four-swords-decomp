@@ -34,10 +34,90 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
-    f32 z = src->z;
+static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
+}
 
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+static inline UnkActor_8021FDB8* getActor(s32 id) {
+    if (id < 0) {
+        return NULL;
+    }
+    return fn_801F666C(fn_801F856C(), id);
+}
+
+void fn_8021FDB8(UnkActor_8021FDB8* self) {
+    s32 id = self->mActorId;
+    UnkActor_8021FDB8* actor;
+    Vec3f pos;
+    f32 offsetZ;
+
+    if (id >= 0) {
+        actor = fn_801F666C(fn_801F856C(), id);
+        if (actor != NULL) {
+            offsetZ = 0.0f;
+            switch (self->unk_0x280) {
+                case 0:
+                case 3:
+                case 6:
+                    offsetZ = 1.0f;
+                    break;
+                case 2:
+                case 5:
+                    offsetZ = -1.0f;
+                    break;
+                case 1:
+                case 4:
+                    break;
+            }
+            Vec3f_set(&pos, self->mPos.x, self->mPos.y, self->mPos.z + offsetZ);
+            switch ((u8)actor->unk_0x90) {
+                case 0:
+                case 1:
+                    pos.z -= 3.0f;
+                    if (!fn_801E1D9C(self)) {
+                        switch (self->unk_0x98) {
+                            case 0:
+                                pos.x += 3.0f;
+                                break;
+                            case 1:
+                                pos.x -= 3.0f;
+                                break;
+                        }
+                    }
+                    break;
+                case 2:
+                case 3:
+                    pos.z -= 5.0f;
+                    if (!fn_801E1D9C(self)) {
+                        switch (self->unk_0x98) {
+                            case 0:
+                                pos.x += 3.0f;
+                                break;
+                            case 1:
+                                pos.x -= 3.0f;
+                                break;
+                        }
+                    }
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                    pos.z -= 13.0f;
+                    if (!fn_801E1D9C(self)) {
+                        switch (self->unk_0x98) {
+                            case 0:
+                                pos.x += 3.0f;
+                                break;
+                            case 1:
+                                pos.x -= 3.0f;
+                                break;
+                        }
+                    }
+                    break;
+            }
+            Vec3f_copy(&actor->mPos, &pos);
+        }
+    }
 }

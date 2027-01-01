@@ -98,7 +98,7 @@ static inline u32 getParam(const UnkActor_801BD348* self, s32 shift, u32 mask) {
 }
 
 /* speed, reversed while the switch is on */
-static inline s16 applySwitch(s16 speed, s32 bit) {
+static inline s16 applySwitch(s32 bit, s16 speed) {
     if (bit != 0 && fn_802D800C(fn_802D6A9C(), bit)) {
         speed = -speed;
     }

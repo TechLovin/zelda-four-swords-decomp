@@ -20,6 +20,7 @@ struct JASTrack;
 struct JAISoundID {
     JAISoundID(u32 id) { mFull = id; }
     JAISoundID(const JAISoundID& other) { mFull = other.mFull; }
+    operator u32() const { return mFull; }
 
     /* 0x0 */ union {
         u32 mFull;

@@ -844,6 +844,16 @@ static inline void JPAList_push_back(JPAList* self, JPANode* node) {
     self->mNum++;
 }
 
+void* fn_8008440C(u32 size, struct JKRHeap* heap, s32 alignment);            /* operator new */
+void* fn_80084514(u32 size, struct JKRHeap* heap, s32 alignment);            /* operator new[] */
+void* fn_800671B0(void* block, void* ctor, void* dtor, u32 size, u32 count); /* __construct_new_array */
+JSUPtrList* fn_800EBC94(JSUPtrList* self);
+JKRDecompCommand* fn_800EBCC4(JKRDecompCommand* self, s16 shouldDelete);
+void fn_800EBD00(UnkStruct_8002C54C* self);
+JPABaseEmitter* fn_800EBD10(JPABaseEmitter* self, s16 shouldDelete);
+JPABaseEmitter* fn_800EBD70(JPABaseEmitter* self);
+void* fn_800EBDC8(GlobalObject* object, s16 flag);
+
 void fn_800EC1E0(JPAEmitterManager* self, u8 groupID); // JPAEmitterManager::forceDeleteGroupEmitter
 
 void fn_800EA2C0(JPABaseShape* self, JPAEmitterWorkData* work); // JPABaseShape::setGX
@@ -3320,6 +3330,43 @@ void fn_800F2FD4(JPAResource* self, JPAEmitterWorkData* work) {
         }
     }
 }
+
+#pragma dont_inline on
+void fn_800F310C(JPAResource* self, JPAEmitterWorkData* work) {
+    Mtx scaleMtx;
+    Mtx rotMtx;
+    Mtx mtx;
+
+    work->mVolumeSize = work->mEmitter->mVolumeSize;
+    work->mVolumeMinRad = work->mEmitter->mVolumeMinRad;
+    work->mVolumeSweep = work->mEmitter->mVolumeSweep;
+    work->mDivNumCount = 0;
+    work->mVolumeEmitAngleCount = 0;
+    work->mVolumeEmitAngleMax = 1;
+    work->mDivNum = self->mDynamicsBlock->mData->mDivNumber * 2 + 1;
+    fn_80046D7C(scaleMtx, work->mEmitter->mLocalScl.x, work->mEmitter->mLocalScl.y, work->mEmitter->mLocalScl.z);
+    fn_800EF008(work->mEmitter->mLocalRot.x * 0xB6, work->mEmitter->mLocalRot.y * 0xB6, work->mEmitter->mLocalRot.z * 0xB6, rotMtx);
+    fn_80046D7C(mtx, work->mEmitter->mGlobalScl.x, work->mEmitter->mGlobalScl.y, work->mEmitter->mGlobalScl.z);
+    fn_800468F8(work->mEmitter->mGlobalRot, mtx, mtx);
+    mtx[0][3] = work->mEmitter->mGlobalTrans.x;
+    mtx[1][3] = work->mEmitter->mGlobalTrans.y;
+    mtx[2][3] = work->mEmitter->mGlobalTrans.z;
+    fn_800468C4(work->mEmitter->mGlobalRot, work->mGlobalSR);
+    fn_800468F8(work->mGlobalSR, rotMtx, work->mGlobalRot);
+    fn_800468F8(work->mGlobalRot, scaleMtx, work->mEmitterMtx);
+    work->mEmitterPos.x = work->mEmitter->mLocalTrans.x;
+    work->mEmitterPos.y = work->mEmitter->mLocalTrans.y;
+    work->mEmitterPos.z = work->mEmitter->mLocalTrans.z;
+    *(__vec2x32float__*)&work->mPublicScale.x =
+        *(const __vec2x32float__*)&work->mEmitter->mGlobalScl.x * *(const __vec2x32float__*)&work->mEmitter->mLocalScl.x;
+    work->mPublicScale.z = work->mEmitter->mGlobalScl.z * work->mEmitter->mLocalScl.z;
+    fn_800EEE60(&work->mEmitter->mLocalDir, work->mDirectionMtx);
+    work->mGlobalScl.x = work->mEmitter->mGlobalScl.x;
+    work->mGlobalScl.y = work->mEmitter->mGlobalScl.y;
+    work->mGlobalScl.z = work->mEmitter->mGlobalScl.z;
+    fn_80046E84(mtx, &work->mEmitter->mLocalTrans, &work->mGlobalPos);
+}
+#pragma dont_inline reset
 
 void fn_800F32D8(JPAResource* self, JPAEmitterWorkData* work) {
     Mtx mtx;

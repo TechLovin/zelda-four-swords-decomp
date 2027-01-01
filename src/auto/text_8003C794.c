@@ -157,6 +157,71 @@ static inline u32 UnkAudienceParam_calcPriority(const UnkAudienceParam* self, f3
     return fn_80067334(self->unk_0x48 * (distance - self->unk_0x8));
 }
 
+extern f32 lbl_80539D44[]; // __float_epsilon
+
+static inline void JASSoundParams_init(JASSoundParams* params) {
+    params->mVolume = 1.0f;
+    params->mPitch = 1.0f;
+    params->mFxMix = 0.0f;
+    params->mPan = 0.5f;
+    params->mDolby = 0.0f;
+}
+
+static inline f32 clamp01(f32 value) {
+    if (value < 0.0f) {
+        return 0.0f;
+    }
+    if (value > 1.0f) {
+        return 1.0f;
+    }
+    return value;
+}
+
+static inline f32 UnkAudienceParam_calcVolume(const UnkAudienceParam* self, f32 distance) {
+    if (distance > self->unk_0x4) {
+        return self->unk_0xC;
+    }
+    if (distance < self->unk_0x8) {
+        return 1.0f;
+    }
+    return clamp01(1.0f + self->unk_0x44 * (distance - self->unk_0x8));
+}
+
+static inline f32 UnkAudienceParam_calcDolby(const UnkAudienceParam* self, f32 z) {
+    if (z > self->unk_0x14) {
+        return self->unk_0x18;
+    }
+    if (z < self->unk_0x10) {
+        return self->unk_0x20;
+    }
+    if (z < 0.0f) {
+        return self->unk_0x1C + self->unk_0x3C * z;
+    }
+    return self->unk_0x1C + self->unk_0x40 * z;
+}
+
+static inline f32 UnkAudienceParam_calcPan(const UnkAudienceParam* self, const AudibleChannel* channel) {
+    f32 distance = channel->mDistance;
+    f32 ratio;
+
+    if (distance <= 32.0f * lbl_80539D44[0]) {
+        ratio = 0.0f;
+    } else {
+        ratio = channel->mRelPos.x / distance;
+    }
+    return 0.5f + ratio * self->unk_0x2C;
+}
+
+static inline f32 UnkAudienceParam_calcFxMix(const UnkAudienceParam* self, f32 distance) {
+    if (distance > self->unk_0x4) {
+        return self->unk_0x28;
+    }
+    if (distance < self->unk_0x8) {
+        return self->unk_0x24;
+    }
+    return self->unk_0x24 + self->unk_0x4C * (distance - self->unk_0x8);
+}
+
 extern void* lbl_80495450[];
 extern void* lbl_80495480[];
 extern void* lbl_804954F8[];

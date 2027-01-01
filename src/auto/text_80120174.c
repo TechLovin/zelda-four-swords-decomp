@@ -100,11 +100,13 @@ static inline u8 UnkScene_getUnk131DF(const UnkScene* self, s32 layer) {
 }
 
 static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src) {
-    f32 z = src->z;
-    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = src->z;
+}
 
-    *(__vec2x32float__*)&dst->x = xy;
-    dst->z = z;
+// Same as in text_8011F5C0.c
+static inline void setFlag(s32 flag, u8 set) {
+    fn_802D8050(fn_802D6A9C(), flag, set, 0xFF);
 }
 
 static inline f32 square(f32 x) {
@@ -164,7 +166,8 @@ extern "C" void fn_80120174(UnkActor* self, s32 state) {
             break;
         case 8: {
             fn_801F3668(self);
-            u32 params = self->mParams | 4;
+            u32 params = self->mParams;
+            params |= 4;
             params |= fn_8012285C(self) << 3;
             fn_801F9484(fn_801F856C(), 'FAZR', self->mLayer, &self->mPos, params, -1, -1);
             break;
@@ -183,8 +186,8 @@ extern "C" void fn_80120174(UnkActor* self, s32 state) {
             fn_801D22DC((AnimPlayer*)self->anim, fn_80230CFC(fn_8012285C(self)), 2, 0);
             break;
         case 13: {
-            Vec3f railPos;
             Vec3f otherRailPos;
+            Vec3f railPos;
 
             Vec3f_copy(&railPos, &self->mPos);
             Vec3f_copy(&otherRailPos, &self->mPos);

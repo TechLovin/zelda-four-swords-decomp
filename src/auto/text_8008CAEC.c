@@ -79,9 +79,8 @@ static inline u8 CRumble_getStatus(int port) {
 }
 
 /* Bit `index` of a rumble pattern, most significant bit first */
-static inline bool getNumBit(u8* data, int index) {
-    u8 bit = (0x80 >> (index & 7)) & data[index >> 3];
-    return bit ? TRUE : FALSE;
+static inline u8 getNumBit(u8* data, int index) {
+    return (0x80 >> (index & 7)) & data[index >> 3];
 }
 #pragma cplusplus reset
 
@@ -665,18 +664,15 @@ extern "C" void fn_8008DFA0(CRumble* self, s16 port) {
         }
         return;
     } else {
-        int frame = self->mFrame % self->mFrameCount;
+        bool isOn = getNumBit(self->mData, self->mFrame % self->mFrameCount);
         bool isRumbling = CRumble_getStatus(port) ? TRUE : FALSE;
-        bool isOn = getNumBit(self->mData, frame);
 
         if (isOn && !isRumbling) {
             fn_8008DED8(port);
         } else if (!isOn) {
-            bool stopHard = false;
+            bool stopHard =
+                self->unk_0x10 != 0 ? getNumBit(self->unk_0x10, self->mFrame % self->mFrameCount) : false;
 
-            if (self->unk_0x10 != 0) {
-                stopHard = getNumBit(self->unk_0x10, frame);
-            }
             if (isRumbling) {
                 fn_8008DF30(port, stopHard);
             } else if (stopHard) {

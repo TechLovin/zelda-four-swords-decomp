@@ -17,3 +17,57 @@ s32 fn_8022CAF8(s32 player);
 u8 fn_8022F514(s32 player);
 s32 fn_8023DE58(s32 player); /* the player's layer */
 
+static inline s32 UnkActor_getLayer(const UnkActor* self) {
+    return self->mLayer;
+}
+
+u8 fn_801D0B44(UnkActor* self, s32 player) {
+    u8 result = FALSE;
+
+    if (fn_801CCFE4(player)) {
+        u8 sameLayer = FALSE;
+
+        switch (self->mType) {
+            case 'FALL':
+            case 'FBGE':
+            case 'FLOR':
+            case 'HRMN':
+            case 'KEPO':
+            case 'NAVI':
+            case 'SLK2':
+            case 'TINK':
+            case 'TZOK':
+                if (self->mLayer == fn_8023DE58(player)) {
+                    sameLayer = TRUE;
+                }
+                break;
+            default:
+                sameLayer = fn_801F320C(self, player);
+                break;
+        }
+
+        if (sameLayer) {
+            switch (self->mType) {
+                case 'FALL':
+                case 'FLOR':
+                case 'HRMN':
+                case 'KEPO':
+                case 'NAVI':
+                case 'TINK':
+                case 'TNDR':
+                case 'TZOK':
+                    if (fn_8022CAF8(player) == 4) {
+                        result = TRUE;
+                    } else if (!fn_8022F514(player)) {
+                        result = TRUE;
+                    }
+                    break;
+                default:
+                    result = TRUE;
+                    break;
+            }
+        }
+    }
+
+    return result;
+}

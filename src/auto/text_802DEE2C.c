@@ -6,7 +6,7 @@ typedef struct UnkData {
     /* 0x00178 */ s32 unk_0x178[10][10];
     /* 0x00308 */ u8 unk_0x308[32];
     /* 0x00328 */ u8 unk_0x328[32];
-    /* 0x00348 */ s32 unk_0x348[4][8];
+    /* 0x00348 */ s32 unk_0x348[8][4];
     /* 0x003C8 */ s64 unk_0x3C8[10][10];
     /* 0x006E8 */ s64 unk_0x6E8[10][10];
     /* 0x00A08 */ s64 unk_0xA08[10][10];
@@ -36,10 +36,6 @@ void fn_802DEE2C(void) {
     s32 j;
     s32 k;
     s32 l;
-    s32 m;
-    s32 x;
-    s32 y;
-    s32 z;
 
     for (i = 0; i < 10; i++) {
         for (j = 0; j < 10; j++) {
@@ -51,4 +47,30 @@ void fn_802DEE2C(void) {
         }
     }
 
+    for (i = 0, j = 0; i < 32; i++, j++) {
+        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x308[i] = 0;
+        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x328[i] = 0xFF;
+        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x12F68[j] = 0;
+        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x12FE8[j] = 0;
+    }
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 8; j++) {
+            lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x348[i][j] = 0;
+        }
+    }
+
+    for (i = 0; i < 8; i++) {
+        lbl_8053AAF8->unk_0x4->unk_0xC->unk_0x6748[i] = 0;
+    }
+
+    for (i = 0; i < 10; i++) {
+        for (j = 0; j < 10; j++) {
+            for (k = 0; k < 4; k++) {
+                for (l = 0; l < 8; l++) {
+                    lbl_8053AAF8->unk_0x4->unk_0xC->unk_0xFD68[i][j][k][l] = 0;
+                }
+            }
+        }
+    }
 }

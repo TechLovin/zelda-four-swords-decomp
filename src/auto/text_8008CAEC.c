@@ -320,7 +320,20 @@ struct JUTGamePadRecordBase {
 static inline JUTGamePad* getPadObject(JSUPtrLink* link) {
     return (JUTGamePad*)link->mObject;
 }
+
+/* JSUListIterator<JUTGamePadLongPress>::getObject */
+static inline JUTGamePadLongPress* getLongPressObject(JSUPtrLink* link) {
+    return (JUTGamePadLongPress*)link->mObject;
+}
 #pragma cplusplus reset
+
+extern JSUPtrList lbl_8052EB98; /* JUTGamePadLongPress::sPatternList */
+extern u32 lbl_80539DA8;        /* C3ButtonReset::sResetPattern */
+extern u32 lbl_80539DAC;        /* C3ButtonReset::sResetMaskPattern */
+
+s64 OSGetTime(void);
+void fn_8008DFA0(CRumble* self, s16 port);                               /* JUTGamePad::CRumble::update */
+void fn_8008E530(JUTGamePadLongPress* self, s32 port, u32 holdTime);     /* JUTGamePadLongPress::checkCallback */
 
 BOOL fn_80044474(void);     /* OSGetResetSwitchState */
 void fn_8008E364(u32 mask); /* JUTGamePad::CRumble::setEnabled */

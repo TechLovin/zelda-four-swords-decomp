@@ -115,19 +115,26 @@ static inline f32 sinShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
-void fn_80262BAC(UnkPlayer* self) {
+#pragma cplusplus on
+static inline f32 approachRef(f32& value, const f32& target, f32 step) {
+    f32 goal = target;
+    f32 diff = goal - value;
+
+    if (diff >= step) {
+        value += step;
+    } else if (diff <= -step) {
+        value -= step;
+    } else if (0.0f != diff) {
+        value = goal;
+    }
+    return diff;
+}
+
+extern "C" void fn_80262BAC(UnkPlayer* self) {
     const UnkStruct_8046B7B0* entry;
 
     if (self->mActorName == 'NIWA' && self->unk_0x441 == 0) {
-        f32 diff = self->unk_0x324.x - self->mPos.x;
-
-        if (diff >= 0.5f) {
-            self->mPos.x += 0.5f;
-        } else if (diff <= -0.5f) {
-            self->mPos.x -= 0.5f;
-        } else if (0.0f != diff) {
-            self->mPos.x = self->unk_0x324.x;
-        }
+        f32 diff = approach(&self->mPos.x, self->unk_0x324.x, 0.5f);
 
         if (0.0f != diff) {
             self->unk_0x344.z -= 0.25f;

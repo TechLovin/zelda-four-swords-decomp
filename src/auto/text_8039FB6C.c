@@ -139,11 +139,11 @@ struct UnkActor_8039FB28 {
 /* goes through the text first and finds its lines and pages (role inferred) */
 class UnkMeasureProcessor : public TProcessor {
 public:
-    void setParams(s32 arg0, s32 arg1, s16 arg2, s16 arg3) {
-        unk_0x1EA = arg2;
-        unk_0x1EC = arg3;
-        unk_0x1E0 = arg0;
-        unk_0x1E4 = arg1;
+    void setParams(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
+        unk_0x1EA = arg0;
+        unk_0x1EC = arg1;
+        unk_0x1E0 = arg2;
+        unk_0x1E4 = arg3;
     }
 
     void setTime(s32 minutes, s32 seconds) {
@@ -182,4 +182,55 @@ public:
     /* 0x2D7 */ u8 unk_0x2D7;
     /* 0x2D8 */ UnkActor_8039FB28* unk_0x2D8;
 };
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8039FB6C(UnkStruct_8039FB28* self, const void* entry, const char* text) {
+    s32 frames;
+    s32 seconds;
+
+    self->unk_0x2D8->resetFlags();
+    self->unk_0x2C0[0] = 0;
+    self->unk_0x2C4[0] = 0;
+    self->unk_0x2CC = 0;
+    self->unk_0x2D0 = 0;
+    self->unk_0x2D4 = 0;
+    self->unk_0x2D5 = 0;
+    self->unk_0x2D8->unk_0x3B2 = 0;
+    self->unk_0x2D8->unk_0x3B3 = 0;
+    self->unk_0x2D8->unk_0x3B4 = 0;
+    self->unk_0x2D8->unk_0x154 = -1;
+    self->unk_0x2D6 = 1;
+
+    self->mMeasure.unk_0x38 = self->unk_0x2BC;
+    self->mMeasure.setParams(self->unk_0x2D8->unk_0x178, self->unk_0x2D8->unk_0x17C, self->unk_0x2D8->unk_0x190,
+                             self->unk_0x2D8->unk_0x192);
+
+    frames = lbl_8053AD78->unk_0x44;
+    seconds = frames / 60 % 60;
+    if (seconds == 0) {
+        seconds = 1;
+    }
+    self->mMeasure.setTime(frames / 3600, seconds);
+    TProcessor_setBegin(&self->mMeasure, self->getResourceCache(), entry, text);
+    fn_8007891C(&self->mMeasure, 0);
+
+    self->unk_0x2D8->mLineNum = self->mMeasure.mPageLines[self->unk_0x2D8->mPage + 1] -
+                                self->mMeasure.mPageLines[self->unk_0x2D8->mPage];
+    self->unk_0x2D8->unk_0x170 = 0;
+    if (self->mMeasure.unk_0x257[self->unk_0x2D8->mPage] != 0) {
+        self->unk_0x2D8->unk_0x19E = 0;
+    }
+
+    if (self->unk_0x2D8->unk_0x1AA == 0) {
+        self->unk_0x2D8->showPanes();
+    } else {
+        self->pushCode(-1);
+        self->pushCode(-1);
+        if (self->unk_0x2D8->mLineNum < 3) {
+            self->pushCode(-1);
+            self->pushCode(self->unk_0x2D8->mLineNum + 0xC0);
+        }
+    }
+}
 #pragma cplusplus reset

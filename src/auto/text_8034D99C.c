@@ -69,11 +69,23 @@ typedef struct UnkActorManager {
 UnkActorManager* fn_801F856C(void);
 u16 fn_80226850(const Vec3f* pos, s32 layer); /* the tile at a position */
 
+static inline s32 getCount(const UnkActorManager* self) {
+    return self->mCount;
+}
+
+static inline UnkActor_8034D99C* getActor(const UnkActorManager* self, s32 index) {
+    return self->mActors[index];
+}
+
 static inline u8 isInside(const Vec3f* pos, f32 left, f32 top, f32 right, f32 bottom) {
     u8 result = FALSE;
 
-    if (pos->x >= left && pos->y >= top && pos->x < right && pos->y < bottom) {
-        result = TRUE;
+    if (pos->x >= left) {
+        f32 y = pos->y;
+
+        if (y >= top && pos->x < right && y < bottom) {
+            result = TRUE;
+        }
     }
     return result;
 }
@@ -84,4 +96,46 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+}
+
+void fn_8034D99C(UnkActor_8034D99C* self) {
+    s32 tile = fn_80226850(&self->mPos, self->mLayer);
+
+    if ((tile >= 0x64 && tile <= 0x67) || (tile >= 0x2C2 && tile <= 0x2C3) || tile == 0x2D2 || tile == 0x2D3) {
+        self->unk_0x380 = 1;
+        self->unk_0x385 = 1;
+    }
+
+    if (self->unk_0x370 == 1) {
+        f32 left = self->unk_0x080.left + self->mPos.x;
+        f32 top = self->unk_0x080.top + self->mPos.y;
+        f32 right = self->unk_0x080.right + self->mPos.x;
+        f32 bottom = self->unk_0x080.bottom + self->mPos.y;
+        s32 count = fn_801F856C()->mCount;
+        s32 i;
+
+        for (i = 0; i < count; i++) {
+            UnkActor_8034D99C* actor = fn_801F856C()->mActors[i];
+
+            if (actor != NULL && self->mId != actor->mId && actor->unk_0x11C == 1 && self->mLayer == actor->mLayer &&
+                isInside(&actor->unk_0x024, left, top, right, bottom) == TRUE) {
+                if (self->mEntryCount >= 8) {
+                    break;
+                }
+                if (actor->unk_0x1A8 == 1) {
+                    self->unk_0x380 = 1;
+                    self->unk_0x381 = 1;
+                } else if (actor->mName == 'FTGL') {
+                    self->unk_0x380 = 1;
+                }
+                self->unk_0x384 = 1;
+                self->mEntries[self->mEntryCount].mName = actor->mName;
+                Vec3f_copy(&self->mEntries[self->mEntryCount].mPos, &actor->unk_0x024);
+                self->mEntries[self->mEntryCount].mParams = actor->mParams;
+                self->mEntries[self->mEntryCount].unk_0x14 = actor->unk_0x16C;
+                actor->unk_0x11C = 0;
+                self->mEntryCount++;
+            }
+        }
+    }
 }

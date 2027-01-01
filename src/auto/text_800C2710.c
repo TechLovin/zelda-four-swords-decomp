@@ -1650,8 +1650,23 @@ typedef struct J3DTransformInfo {
 /* J3DAnmTransformKey::calcTransform */
 void fn_800C4C5C(const J3DAnmTransformKey* self, f32 frame, u16 idx, J3DTransformInfo* info);
 
+extern void* lbl_8049A428[]; /* J3DShape vtable */
+void* fn_80084370(u32 size); /* operator new */
+
 #pragma cplusplus on
+struct J3DShape;
+extern "C" void fn_800BCD7C(J3DShape* self); /* J3DShape::initialize */
+
 typedef struct J3DShape {
+    J3DShape() {
+        vtable = lbl_8049A428;
+        mCurrentMtx[0] = 0x3CF3CF00;
+        mCurrentMtx[1] = 0x00F3CF3C;
+        fn_800BCD7C(this);
+    }
+
+    void* operator new(u32 size) { return fn_80084370(size); }
+
     struct J3DMaterial* getMaterial() const { return mMaterial; }
     u16 getIndex() const { return mIndex; }
 

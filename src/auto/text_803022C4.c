@@ -107,10 +107,112 @@ static inline s32 getPlayerPriority(const UnkPacket_803022C4* packet, s32 screen
     return lbl_80506DA8[screen][player];
 }
 
+static inline s32 getPriority(s32 mask, s32 screen, s32 player) {
+    if (((mask >> player) & 1) != ((mask >> lbl_80506DD8[screen]) & 1)) {
+        return -1;
+    }
+    return lbl_80506DA8[screen][player];
+}
+
+/* sorts the players from front to back */
+static inline void sortPlayers(const UnkPacket_803022C4* packet, s32 screen, s32* order) {
+    s32 mask = packet->mPlayerMask;
+    s32 n;
+    s32 i;
+
+    for (n = PLAYER_COUNT - 1; n > 0; n--) {
+        for (i = 0; i < n; i++) {
+            if (getPriority(mask, screen, order[i]) < getPriority(mask, screen, order[i + 1]) ||
+                (getPriority(mask, screen, order[i]) == getPriority(mask, screen, order[i + 1]) &&
+                 packet->mSprites[order[i]].mY < packet->mSprites[order[i + 1]].mY)) {
+                s32 player = order[i];
+                order[i] = order[i + 1];
+                order[i + 1] = player;
+            }
+        }
+    }
+}
+
+static inline BOOL isHidden(const UnkSprite* sprite) {
+    return sprite->mXHigh == 1 && sprite->mXLow == 0x80;
+}
+
 static inline s32 getTile(const UnkSprite* sprite) {
     return (sprite->mTileHigh << 8) | sprite->mTileLow;
 }
 
 static inline s32 getSpritePriority(const UnkSprite* sprite) {
     return fn_803074A4(sprite->mKind, getTile(sprite));
+}
+
+void fn_803022C4(const UnkPacket_803022C4* packet, s32 screen, u8 arg2, u8 arg3) {
+    UnkSprite(*sprites)[SPRITE_COUNT];
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 order[PLAYER_COUNT];
+    s32 n;
+
+    for (n = 0; n < PLAYER_COUNT; n++) {
+        order[n] = n;
+    }
+    for (n = PLAYER_COUNT - 1; n > 0; n--) {
+        for (k = 0; k < n; k++) {
+            if (getPlayerPriority(packet, screen, order[k]) < getPlayerPriority(packet, screen, order[k + 1]) ||
+                (getPlayerPriority(packet, screen, order[k]) == getPlayerPriority(packet, screen, order[k + 1]) &&
+                 packet->mSprites[order[k]].mY < packet->mSprites[order[k + 1]].mY)) {
+                s32 player = order[k];
+                order[k] = order[k + 1];
+                order[k + 1] = player;
+            }
+        }
+    }
+
+    sprites = lbl_80506F88[screen];
+    i = SPRITE_COUNT - 1;
+    j = SPRITE_COUNT - 1;
+    k = PLAYER_COUNT - 1;
+    while (i >= 0 && sprites[0][i].mXHigh == 1 && sprites[0][i].mXLow == 0x80) {
+        i--;
+    }
+    while (j >= 0 && sprites[1][j].mXHigh == 1 && sprites[1][j].mXLow == 0x80) {
+        j--;
+    }
+    if (packet->mState <= 1) {
+        arg3 = 1;
+    }
+
+    while (i >= 0 || j >= 0 || k >= 0) {
+        s32 playerPriority = k >= 0 ? getPlayerPriority(packet, screen, order[k]) : 0xFF;
+        s32 priority0 = i >= 0 ? getSpritePriority(&sprites[0][i]) : 0xFF;
+        s32 priority1 = j >= 0 ? getSpritePriority(&sprites[1][j]) : 0xFF;
+
+        if (j >= 0 &&
+            (k < 0 || priority1 < playerPriority ||
+             (priority1 == playerPriority && packet->mSprites[order[k]].mY >= sprites[1][j].mY)) &&
+            (i < 0 || priority0 > priority1 ||
+             (priority0 == priority1 && sprites[0][i].mY >= sprites[1][j].mY))) {
+            if (priority1 >= 2) {
+                fn_80302F9C(&sprites[1][j], arg2, arg3, lbl_80506D78[screen]);
+            }
+            j--;
+            while (j >= 0 && sprites[1][j].mXHigh == 1 && sprites[1][j].mXLow == 0x80) {
+                j--;
+            }
+        } else if (i >= 0 && (k < 0 || priority0 < playerPriority ||
+                              (priority0 == playerPriority && packet->mSprites[order[k]].mY >= sprites[0][i].mY))) {
+            if (priority0 >= 2) {
+                fn_80302F9C(&sprites[0][i], arg2, arg3, lbl_80506D78[screen]);
+            }
+            i--;
+            while (i >= 0 && sprites[0][i].mXHigh == 1 && sprites[0][i].mXLow == 0x80) {
+                i--;
+            }
+        } else {
+            if (getPlayerPriority(packet, screen, order[k]) >= 2) {
+                fn_80302C34(&packet->mSprites[order[k]], screen, order[k], packet->mPlayerMask, arg2);
+            }
+            k--;
+        }
+    }
 }

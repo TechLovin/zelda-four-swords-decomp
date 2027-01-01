@@ -365,6 +365,7 @@ public:
         }
     }
     virtual ~JAUAudibleChannels();
+    JAUChannel* getChannel(int index) { return mChannels[index]; }
     void setParam(UnkAudibleParam param) { mParam.mRaw = param.mRaw; }
 
     JAUVec3 mPos;

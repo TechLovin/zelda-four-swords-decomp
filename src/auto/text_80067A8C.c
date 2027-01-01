@@ -2258,12 +2258,12 @@ void fn_8006C628(decimal* dec, int new_length) {
 }
 
 char* long2str_8006CDA0(s32 num, char* buff, print_format format) {
+    u8 conversion_char;
+    int precision;
     u32 unsigned_num, base;
     char* p;
-    int n, digits;
+    int digits;
     int minus = 0;
-    int precision;
-    int conversion_char;
 
     unsigned_num = num;
     p = buff;
@@ -2300,14 +2300,17 @@ char* long2str_8006CDA0(s32 num, char* buff, print_format format) {
 
     conversion_char = format.conversion_char;
     do {
-        n = unsigned_num % base;
+        int n = unsigned_num % base;
         unsigned_num /= base;
         if (n < 10) {
             n += '0';
-        } else if (conversion_char == 'x') {
-            n += 'a' - 10;
         } else {
-            n += 'A' - 10;
+            n -= 10;
+            if (conversion_char == 'x') {
+                n += 'a';
+            } else {
+                n += 'A';
+            }
         }
         *--p = n;
         ++digits;
@@ -2766,6 +2769,16 @@ static const f64 qS1 = -2.40339491173441421878e+00;
 static const f64 qS2 = 2.02094576023350569471e+00;
 static const f64 qS3 = -6.88283971605453293030e-01;
 static const f64 qS4 = 7.70381505559019352791e-02;
+
+/* e_atan2.c */
+static const f64 tiny = 1.0e-300;
+static const f64 zero = 0.0;
+static const f64 pi_o_4 = 7.8539816339744827900E-01;
+static const f64 pi_o_2 = 1.5707963267948965580E+00;
+static const f64 pi = 3.1415926535897931160E+00;
+static const f64 pi_lo = 1.2246467991473531772E-16;
+
+extern f64 fn_8006F950(f64 x); /* atan */
 
 
 /* __write_console */

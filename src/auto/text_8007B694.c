@@ -171,7 +171,7 @@ typedef struct JKRArchive {
     /* 0x48 */ SDIDirEntry* mNodes;
     /* 0x4C */ SDIFileEntry* mFiles;
     /* 0x50 */ s32* mExpandedSize;
-    /* 0x54 */ const char* const mStringTable;
+    /* 0x54 */ const char* mStringTable;
     /* 0x58 */ u32 unk_0x58;
     /* 0x5C */ s32 mCompression;
     /* 0x60 */ s32 mMountDirection;
@@ -783,7 +783,7 @@ extern "C" SDIFileEntry* fn_8007C140(JKRArchive* self, u32 type, const char* nam
 }
 
 #pragma cplusplus on
-extern "C" SDIFileEntry* fn_8007C234(JKRArchive* self, const char* path, u32 directoryId) {
+extern "C" SDIFileEntry* fn_8007C234(JKRArchive* __restrict self, const char* path, u32 directoryId) {
     if (path != 0) {
         JKRArcName arcName;
         fn_8007C0EC(&arcName, &path, '/');

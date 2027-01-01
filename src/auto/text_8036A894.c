@@ -79,13 +79,13 @@ void fn_802F745C(void* arg0, const Vec3f* pos, void* texture, UnkDrawParams* par
 /* sets the 3x3 part to a scale */
 static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[0][0] = x;
-    mtx[0][1] = lbl_80542C6C;
-    mtx[0][2] = lbl_80542C6C;
-    mtx[1][0] = lbl_80542C6C;
+    mtx[0][1] = 0.0f;
+    mtx[0][2] = 0.0f;
+    mtx[1][0] = 0.0f;
     mtx[1][1] = y;
-    mtx[1][2] = lbl_80542C6C;
-    mtx[2][0] = lbl_80542C6C;
-    mtx[2][1] = lbl_80542C6C;
+    mtx[1][2] = 0.0f;
+    mtx[2][0] = 0.0f;
+    mtx[2][1] = 0.0f;
     mtx[2][2] = z;
 }
 
@@ -137,4 +137,37 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_8036A894(UnkActor_8036A894* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    Vec3f pos;
+    void* texture;
+    s32 layer;
+
+    if (self->mAlpha > 0) {
+        UnkDrawParams_init(&params);
+        fn_80046CFC(mtx, 0.0f, 0.0f, 0.0f);
+        mtx[0][0] = 96.0f;
+        mtx[0][1] = 0.0f;
+        mtx[0][2] = 0.0f;
+        mtx[1][0] = 0.0f;
+        mtx[1][1] = 1.0f;
+        mtx[1][2] = 0.0f;
+        mtx[2][0] = 0.0f;
+        mtx[2][1] = 0.0f;
+        mtx[2][2] = 96.0f;
+        UnkColor_set(&params.mPaletteMap.unk_0x14.color, 0, 0, 0, self->mAlpha);
+        params.mMtx = &mtx;
+        params.unk_0x1D = -1;
+        params.unk_0x2D = 1;
+        Vec3f_copy(&pos, &self->mPos);
+        pos.z = 0.0f;
+        texture = self->mTexture;
+        layer = self->mLayer;
+        if (layer < 8) {
+            fn_802F745C(lbl_8053AB10->unk_0x20, &pos, texture, &params);
+        }
+    }
 }

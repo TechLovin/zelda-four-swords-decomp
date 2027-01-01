@@ -146,13 +146,11 @@ static inline s16 getTurnSpeed(f32 distance, f32 radius, s16 turn) {
 }
 
 static inline void rotate(f32* outX, f32* outY, f32 x, f32 y, s16 angle) {
-    f32 sin = sinShort(angle);
     f32 cos = cosShort(angle);
-    f32 rotatedX = x * cos - y * sin;
-    f32 rotatedY = x * sin + y * cos;
+    f32 sin = sinShort(angle);
 
-    *outX = rotatedX;
-    *outY = rotatedY;
+    *outX = x * cos - y * sin;
+    *outY = x * sin + y * cos;
 }
 
 /* angle per frame on the circle: slower the further away, never more than turn; state 7 turns the other way */
@@ -227,14 +225,9 @@ extern "C" void fn_8021E4F8(UnkActor* self) {
     f32 distance = lengthSquared(offset.y, offset.x);
     distance = sqrtf(distance);
 
-    s16 turn = getTurnSpeed(distance, self->mRadius, 0x622);
-    if (self->mState == 7) {
-        turn = -turn;
-    }
-
+    s16 turn = calcTurnSpeed(self, distance, 0x622);
     Vec2f rotated;
-    rotated.x = offset.x * cosShort(-turn) - offsetY * sinShort(-turn);
-    rotated.y = offset.x * sinShort(-turn) + offsetY * cosShort(-turn);
+    rotate(&rotated.x, &rotated.y, offset.x, offsetY, -turn);
     Vec2f newPos = Vec2f(self->mCenter) += rotated;
     self->mTargetPos.x = newPos.x;
     self->mTargetPos.y = newPos.y;

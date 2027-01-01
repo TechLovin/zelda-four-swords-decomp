@@ -3522,6 +3522,22 @@ static const f64 pi_lo = 1.2246467991473531772E-16;
 
 extern f64 fn_8006F950(f64 x); /* atan */
 
+/* e_rem_pio2.c */
+extern const s32 lbl_8045DE58[66]; /* two_over_pi */
+extern const s32 lbl_8045DF60[32]; /* npio2_hw */
+
+static const f64 half = 5.00000000000000000000e-01;
+static const f64 two24 = 1.67772160000000000000e+07;
+static const f64 invpio2 = 6.36619772367581382433e-01; /* 53 bits of 2/pi */
+static const f64 pio2_1 = 1.57079632673412561417e+00;  /* first 33 bits of pi/2 */
+static const f64 pio2_1t = 6.07710050650619224932e-11; /* pi/2 - pio2_1 */
+static const f64 pio2_2 = 6.07710050630396597660e-11;  /* second 33 bits of pi/2 */
+static const f64 pio2_2t = 2.02226624879595063154e-21; /* pi/2 - (pio2_1 + pio2_2) */
+static const f64 pio2_3 = 2.02226624871116645580e-21;  /* third 33 bits of pi/2 */
+static const f64 pio2_3t = 8.47842766036889956997e-32; /* pi/2 - (pio2_1 + pio2_2 + pio2_3) */
+
+/* __kernel_rem_pio2 */
+s32 fn_8006EA5C(f64* x, f64* y, s32 e0, s32 nx, s32 prec, const s32* ipio2);
 
 /* __write_console */
 s32 fn_8006E030(__file_handle handle, u8* buffer, u32* count, void* ref_con) {

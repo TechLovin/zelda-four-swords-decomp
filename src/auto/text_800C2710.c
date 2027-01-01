@@ -994,10 +994,26 @@ static inline u8 getColorChanLightMask(const J3DColorChan* chan) {
     return ((chan->mColorChanID >> 2) & 0x0F) | ((chan->mColorChanID >> 11) & 0x0F) << 4;
 }
 
+static inline u8 getColorChanEnable(const J3DColorChan* chan) {
+    return (chan->mColorChanID & 0x0002) >> 1;
+}
+
+static inline u8 getColorChanMatSrc(const J3DColorChan* chan) {
+    return chan->mColorChanID & 0x0001;
+}
+
+static inline u8 getColorChanAmbSrc(const J3DColorChan* chan) {
+    return (chan->mColorChanID & 0x0040) >> 6;
+}
+
+static inline u8 getColorChanDiffuseFn(const J3DColorChan* chan) {
+    return (chan->mColorChanID & 0x0180) >> 7;
+}
+
 static inline void loadColorChan(const J3DColorChan* chan) {
-    GDWrite_u32(calcChanCtrl((chan->mColorChanID >> 1) & 1, (GXColorSrc)((chan->mColorChanID >> 6) & 1),
-                             (GXColorSrc)(chan->mColorChanID & 1), getColorChanLightMask(chan),
-                             (GXDiffuseFn)((chan->mColorChanID >> 7) & 3), (GXAttnFn)getColorChanAttnFn(chan)));
+    GDWrite_u32(calcChanCtrl(getColorChanEnable(chan), (GXColorSrc)getColorChanAmbSrc(chan),
+                             (GXColorSrc)getColorChanMatSrc(chan), getColorChanLightMask(chan),
+                             (GXDiffuseFn)getColorChanDiffuseFn(chan), (GXAttnFn)getColorChanAttnFn(chan)));
 }
 #pragma cplusplus reset
 

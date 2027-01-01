@@ -2769,24 +2769,6 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
     return 0;
 }
 
-extern "C" {
-void fn_800BC69C(void);                                       /* J3DMatPacket::J3DMatPacket */
-void fn_800BC6F8(void);                                       /* J3DMatPacket::~J3DMatPacket */
-void fn_800BC764(J3DMatPacket* self, J3DShapePacket* packet); /* J3DMatPacket::addShapePacket */
-s32 fn_800BC254(void* self);                                  /* J3DDisplayListObj::single_To_Double */
-s32 fn_800BC530(J3DMatPacket* self, u32 size);                /* J3DDrawPacket::newDisplayList */
-s32 fn_800BC5D4(J3DMatPacket* self, u32 size);                /* J3DDrawPacket::newSingleDisplayList */
-u32 fn_800BEBFC(J3DMaterial* self);                           /* J3DMaterial::countDLSize */
-s32 fn_800BFACC(J3DMaterial* self, u32 maxSize);              /* J3DMaterial::newSharedDisplayList */
-s32 fn_800BFB60(J3DMaterial* self, u32 maxSize);              /* J3DMaterial::newSingleSharedDisplayList */
-}
-
-/* new J3DMatPacket[count] */
-static inline J3DMatPacket* J3DMatPacket_newArray(u32 count) {
-    return (J3DMatPacket*)fn_800671B0(fn_80084478(count * sizeof(J3DMatPacket) + 0x10), (void*)fn_800BC69C,
-                                      (void*)fn_800BC6F8, sizeof(J3DMatPacket), count);
-}
-
 #pragma cplusplus on
 extern "C" void fn_800C2B8C(J3DModel* self) {
     lbl_80536C50.setModel(self);

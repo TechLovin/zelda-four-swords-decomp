@@ -676,9 +676,10 @@ typedef struct J3DAnmTevRegKey {
 #pragma cplusplus on
 typedef struct J3DAnmTextureSRTKey {
     u16 getUpdateMaterialNum() const { return mTrackNum / 3; }
-    u16 getUpdateMaterialID(int idx) const { return mUpdateMaterialID[idx]; }
-    u8 getUpdateTexMtxID(int idx) const { return mUpdateTexMtxID[idx]; }
-    Vec& getSRTCenter(int idx) { return mSRTCenter[idx]; }
+    u16 getUpdateMaterialID(u16 idx) const { return mUpdateMaterialID[idx]; }
+    bool isValidUpdateMaterialID(u16 idx) const { return mUpdateMaterialID[idx] != 0xFFFF; }
+    u8 getUpdateTexMtxID(u16 idx) const { return mUpdateTexMtxID[idx]; }
+    Vec& getSRTCenter(u16 idx) { return mSRTCenter[idx]; }
     u32 getTexMtxCalcType() const { return mTexMtxCalcType; }
 
     /* 0x00 */ u8 unk_0x00[0x14];

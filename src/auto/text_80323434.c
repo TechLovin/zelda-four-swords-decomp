@@ -106,7 +106,6 @@ public:
     /* 0x2C8 */ s32 unk_0x2C8;
 };
 
-#pragma cplusplus on
 extern "C" {
 extern const f32 lbl_80541ADC; /* 8.0f */
 extern const f32 lbl_80541AE0; /* 0.0f */

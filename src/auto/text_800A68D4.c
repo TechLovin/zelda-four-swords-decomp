@@ -5921,33 +5921,6 @@ extern "C" void fn_8005E7CC(s32 indStage, s32 texCoord, s32 texMap);
 /* J2DTextBoxEx::getBlackWhite */
 extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* black, JUTColor* white);
 
-#ifndef J2D_DECLS_AT_TOP
-/* J2DTextBoxEx::setTevOrder */
-static inline void J2DTextBoxEx_setTevOrder(J2DTextBoxEx* self, bool twoStages) {
-    /* high byte: texture coordinate and map, low byte: color channel */
-    u16 tevOrder[2];
-
-    if (!twoStages) {
-        tevOrder[0] = 0x0004;
-        tevOrder[1] = 0xFFFF;
-    } else {
-        tevOrder[0] = 0x00FF;
-        tevOrder[1] = 0xFF04;
-    }
-    for (u8 i = 0; i < 2; i++) {
-        if (self->mMaterial->getTevBlock()->getMaxStage() > i) {
-            s32 orderInfo = tevOrder[i];
-            u8 texID = orderInfo >> 8;
-            J2DTevOrder order;
-            order.mTexCoordID = texID;
-            order.mTexMapID = texID;
-            order.mColorChannelID = orderInfo;
-            self->mMaterial->getTevBlock()->setTevOrder(i, order);
-        }
-    }
-}
-#endif
-
 /* J2DTextBoxEx::setWhite */
 
 extern "C" bool fn_800B7578(const J2DTextBoxEx* self, JUTColor black, JUTColor white);

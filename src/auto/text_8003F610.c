@@ -264,6 +264,7 @@ extern OSErrorHandler __OSErrorTable[];
 
 // Dolphin SDK OSThread.c (OSCreateThread)
 #define OS_CONTEXT_STATE_FPSAVED 1
+#define OS_CONTEXT_STATE_EXC 2
 #define MSR_FE0 0x0800
 #define MSR_FE1 0x0100
 #define FPSCR_ENABLE_BITS 0xF8

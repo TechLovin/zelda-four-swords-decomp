@@ -64,3 +64,77 @@ void fn_80223AD8(UnkActor* self, s32 state);
 u16 fn_8022461C(Vec3f* pos, s32 layer); /* the tile type at a position */
 u8 fn_80224B88(Vec3f* pos, s32 layer);
 u8 fn_80224E88(Vec3f* pos, s32 layer);
+
+void fn_80223664(UnkActor* self, u8 arg1) {
+    switch (self->mState) {
+        case 0:
+            fn_80221408(self);
+            break;
+        case 1:
+            fn_80221334(self);
+            break;
+        case 2:
+            fn_802212AC(self);
+            break;
+        case 3:
+            if (self->mTimer >= 120) {
+                fn_80223AD8(self, 5);
+            }
+            break;
+        case 4:
+            fn_802216E8(self, 120);
+            if (self->mPos.z <= lbl_8053FF1C) {
+                if (self->mFlags & 0x2000) {
+                    fn_80223AD8(self, 5);
+                } else {
+                    self->unk_0x3C.z = lbl_8053FE70;
+                }
+            }
+            break;
+        case 5: {
+            u32 soundId = 0x400E7;
+
+            if (fn_8022461C(&self->mPos, self->mLayer) == 0x39) {
+                soundId = 0x400E8;
+            } else if (fn_80224B88(&self->mPos, self->mLayer)) {
+                soundId = 0x400E9;
+            } else if (fn_80224E88(&self->mPos, self->mLayer)) {
+                soundId = 0x400EA;
+            }
+            fn_801F0E34(self, soundId, 0);
+            fn_802238CC(self);
+            if (self->mTimer > 1 && arg1) {
+                fn_801EE434(self->unk_0x2BC);
+                fn_801EE434(self->unk_0x2C0);
+                self->unk_0x2BC = NULL;
+                self->unk_0x2C0 = NULL;
+                fn_80223AD8(self, 6);
+            }
+            break;
+        }
+        case 6:
+            if (self->mTimer > 1 && self->mPos.z <= lbl_8053FF1C) {
+                fn_80223AD8(self, 7);
+            }
+            break;
+        case 7:
+            if (self->mTimer >= 123) {
+                if (self->unk_0x2B8 != NULL) {
+                    JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+                    fn_800EC240(manager, self->unk_0x2B8);
+                    self->unk_0x2B8 = NULL;
+                }
+                fn_801CDC8C(self, 0x4000E);
+                fn_80223AD8(self, 8);
+            } else if (self->mTimer % 6 == 0) {
+                self->mDirection = fn_801CD30C(self->mDirection);
+                fn_801D22DC(&self->mAnim, self->mDirection, 0, 0);
+            }
+            break;
+        case 8:
+            if (self->mTimer >= 30) {
+                fn_8022149C(self, 1);
+            }
+            break;
+    }
+}

@@ -78,5 +78,108 @@ static inline void UnkModel_8034821C_show(UnkModel_8034821C* self, const Vec3f* 
     }
 }
 
-void fn_8034821C(UnkActor_8034821C* self) {
+#pragma cplusplus on
+extern "C" void fn_8034821C(UnkActor_8034821C* self) {
+    switch (self->mState) {
+        case 0:
+            if (self->isSwitchOn() == TRUE) {
+                self->mFrame = 0;
+                self->mState = 1;
+                switch (self->mType) {
+                    case 0:
+                        if (!fn_802DEBA0()) {
+                            fn_801F0E34(self, 0x30043, 0);
+                        }
+                        break;
+                    case 1:
+                        if (!fn_802DEBA0()) {
+                            fn_801F0E34(self, 0x30044, 0);
+                        }
+                        break;
+                }
+            }
+            break;
+        case 1:
+            switch (self->mType) {
+                case 0:
+                    if (self->mFrame >= 120) {
+                        if (!fn_802D800C(fn_802D6A9C(), self->mSetSwitch)) {
+                            fn_802D8050(fn_802D6A9C(), self->mSetSwitch, 1, 0xFF);
+                        }
+                        self->mFrame = 120;
+                    }
+                    if (self->mFrame < 120) {
+                        self->mFrame++;
+                        if (self->mFrame == 120 && !fn_802DEBA0()) {
+                            fn_801F0D20(self, 3);
+                        }
+                    }
+                    break;
+                case 1:
+                    if (self->mFrame >= 30) {
+                        if (!fn_802D800C(fn_802D6A9C(), self->mSetSwitch)) {
+                            fn_802D8050(fn_802D6A9C(), self->mSetSwitch, 1, 0xFF);
+                        }
+                        self->mFrame = 30;
+                    }
+                    if (self->mFrame < 30) {
+                        self->mFrame++;
+                        if (self->mFrame == 30 && !fn_802DEBA0()) {
+                            fn_801F0D20(self, 3);
+                        }
+                    }
+                    break;
+                case 2:
+                    if (self->isSwitchOn() == TRUE) {
+                        if (self->mFrame < 120) {
+                            if (self->mDirection != 1) {
+                                fn_801F0E34(self, 0x30045, 0);
+                                self->mDirection = 1;
+                            }
+                            self->mFrame++;
+                            if (self->mFrame >= 60 && !self->unk_0x248) {
+                                fn_801F0D20(self, 3);
+                                self->unk_0x248 = TRUE;
+                            }
+                            if (self->mFrame >= 120) {
+                                self->mFrame = 120;
+                                self->mDirection = 0;
+                            }
+                        }
+                    } else if (self->mFrame > 0) {
+                        if (self->mDirection != -1) {
+                            fn_801F0E34(self, 0x30046, 0);
+                            self->mDirection = -1;
+                        }
+                        self->mFrame -= 4;
+                        if (self->mFrame <= 0) {
+                            self->mState = 0;
+                            self->mFrame = 0;
+                            self->mDirection = 0;
+                        }
+                    }
+                    break;
+            }
+            break;
+    }
+
+    switch (self->mType) {
+        case 0: {
+            f32 ratio = self->mFrame / lbl_80542470;
+            UnkModel_8034821C_show(&fn_801902C0()->unk_0x2E0, &self->mPos, ratio);
+            break;
+        }
+        case 1:
+            if (!fn_802D800C(fn_802D6A9C(), self->mHideSwitch)) {
+                f32 ratio = self->mFrame / lbl_80542474;
+                UnkModel_8034821C_show(&fn_801902C0()->unk_0x300, &self->mPos, ratio);
+            }
+            break;
+        case 2: {
+            f32 ratio = self->mFrame / lbl_80542470;
+            UnkModel_8034821C_show(&fn_801902C0()->unk_0x320, &self->mPos, ratio);
+            break;
+        }
+    }
 }
+#pragma cplusplus reset

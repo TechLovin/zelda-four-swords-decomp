@@ -697,6 +697,7 @@ extern "C" void fn_80093F10(J2DGrafContext* self) {
 }
 
 #pragma cplusplus on
+extern "C" {
 void fn_8005A464(s32 attr, s32 type);                                  /* GXSetVtxDesc */
 void fn_8005AD7C(void);                                                /* GXClearVtxDesc */
 void fn_8005B6BC(s32 coord, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); /* GXSetTexCoordGen2 */
@@ -714,6 +715,9 @@ void fn_8005F538(u8 enable, s32 func, u8 update);                      /* GXSetZ
 void fn_8005F56C(u8 beforeTex);                                        /* GXSetZCompLoc */
 void fn_8005FE94(u32 id);                                              /* GXSetCurrentMtx */
 void fn_8005FEC8(const Mtx mtx, u32 id, s32 type);                     /* GXLoadTexMtxImm */
+}
+
+/* J2DGrafContext::setup2D */
 extern "C" void fn_80093FA0(J2DGrafContext* self) {
     fn_8005E8B8(0);
     for (int i = 0; i < 16; i++) {

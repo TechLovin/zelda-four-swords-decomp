@@ -121,17 +121,15 @@ UnkScene* fn_802D6A9C(void);
 
 /* remembers the 6 x 6 tiles under the actor, and chooses the ones to put there */
 static inline void UnkActor_initTiles(UnkActor* self) {
-    Vec3f pos;
-    Vec3f start;
+    Vec3f start(self->mPos);
 
-    start = self->mPos;
     start.x += self->mBox.x0;
     start.y += self->mBox.y0;
     start.x += lbl_80540678;
     start.y += lbl_80540678;
     start.z = lbl_80540674;
 
-    pos = start;
+    Vec3f pos(start);
     for (int i = 0; i < 6; i++) {
         pos.y = start.y;
         for (int j = 0; j < 6; j++) {
@@ -158,35 +156,7 @@ static inline bool isInside(const Vec3f& pos, f32 left, f32 top, f32 right, f32 
 
 #pragma cplusplus on
 extern "C" void fn_8029AE58(UnkActor* self) {
-    Vec3f warpPos;
-    Vec3f pos;
-    Vec3f start;
-
-    start = self->mPos;
-    start.x += self->mBox.x0;
-    start.y += self->mBox.y0;
-    start.x += lbl_80540678;
-    start.y += lbl_80540678;
-    start.z = lbl_80540674;
-
-    pos = start;
-    for (int i = 0; i < 6; i++) {
-        pos.y = start.y;
-        for (int j = 0; j < 6; j++) {
-            self->unk_0x320[0][i * 6 + j] = fn_80226850(&pos, 1);
-            self->unk_0x368[0][i * 6 + j] = fn_80226850(&pos, 0);
-            if (self->unk_0x2B5 == 0) {
-                if (self->unk_0x244 == 0 || self->unk_0x244 == 2) {
-                    self->unk_0x3B0[0][i * 6 + j] = 0x78;
-                } else {
-                    self->unk_0x3B0[0][i * 6 + j] = 0x360;
-                }
-            }
-            pos.y += lbl_8054067C;
-        }
-        pos.x += lbl_8054067C;
-    }
-    self->unk_0x2B5 = 1;
+    UnkActor_initTiles(self);
 
     s32 warpId = -1;
     s32 flameId = -1;
@@ -215,7 +185,7 @@ extern "C" void fn_8029AE58(UnkActor* self) {
                     self->mExitWarpIds[self->mExitWarpCount] = warpId;
                     self->mExitWarpCount++;
 
-                    warpPos = warp->mPos;
+                    Vec3f warpPos(warp->mPos);
                     switch ((s32)(warp->mParams & 0x7F)) {
                         case 0:
                         case 3:

@@ -108,9 +108,6 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const UnkStruct_8046A238 lbl_8046A238[4];
 extern const char lbl_8046A448[]; /* "kage_sob.bin" (shadow) */
 extern const char lbl_8046A458[]; /* "enemy_both_sob.bin" */
-extern const f32 lbl_8053FA90; /* 0.0f */
-extern const f32 lbl_8053FA94; /* 1.0f */
-extern const f32 lbl_8053FA98; /* -1.0f */
 
 void fn_801CD0D0(const Vec3f* pos, Vec3f* result);
 void fn_801EF574(const char* fileName, s32 index, const Vec3f* pos, const UnkDrawParams* baseParams);

@@ -115,8 +115,8 @@ typedef struct JAISeCategoryMgr {
     /* 0x04 */ void* unk_0x4; /* audience, the manager's if NULL */
     /* 0x08 */ JAISoundParamsMove mParams;
     /* 0x58 */ JSUPtrList mSeList;
-    /* 0x64 */ u32 unk_0x64;
-    /* 0x68 */ u32 unk_0x68;
+    /* 0x64 */ s32 unk_0x64;
+    /* 0x68 */ s32 unk_0x68;
 } JAISeCategoryMgr; // size 0x6C
 
 typedef struct JAISoundActivity {

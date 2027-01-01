@@ -126,7 +126,7 @@ static inline f32 getEffectScale(const UnkActor* self) {
     return lbl_8046A00C[self->unk_0xC0];
 }
 
-static inline UnkEffect* spawnEffect(UnkActor* self, u16 id) {
+static inline void* spawnEffect(UnkActor* self, u16 id) {
     return fn_8013CC50(self->mLayer, &self->mPos, id, 1, 1, NULL, NULL, 1, getEffectScale(self));
 }
 
@@ -141,4 +141,46 @@ static inline void setDefeatedFlag(UnkActor* self) {
     } else {
         fn_802D766C(fn_802D6A9C(), self->unk_0x1A8, self->mLayer);
     }
+}
+
+void fn_801F4F28(UnkActor* self) {
+    UnkEffect* effect;
+    s32 player;
+
+    if (lbl_8053AAF8->unk_0x7E != 0 && self->unk_0x1A8 == 1 && fn_801F7A6C(fn_801F856C()) == 1) {
+        fn_801CB434(self->mLayer, &self->mPos, 0);
+    } else if (self->unk_0x18C != 0 && lbl_8053AAF8->unk_0x7E != 0 && lbl_8053AAF8->unk_0x7F != 0 && !fn_802DE814() &&
+               isStageBitSet(lbl_80529DEC.unk_0x118, lbl_80529DEC.unk_0x11C) &&
+               UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053F7D8 && self->mPlayer >= 0 && self->mPlayer < 4 &&
+               fn_8022F340(self->mPlayer) == fn_801CCDA4() && fn_801F7A08(fn_801F856C(), 'CRTL') < 0) {
+        fn_801F9484(fn_801F856C(), 'CRTL', self->mLayer, &self->mPos, 0, -1, -1);
+    } else if (self->unk_0x18C != 0) {
+        fn_801F52A4(self);
+    }
+
+    effect = spawnEffect(self, 0x172);
+    spawnEffect(self, 0x173);
+
+    player = self->mPlayer;
+    if (player >= 0 && player < 4) {
+        fn_8013C830(fn_8013C824(), player, effect);
+        if (fn_8022F514(self->mPlayer)) {
+            self->mPlayer = fn_8022F3DC(self->mPlayer);
+        }
+        if (self->unk_0xFC == 1) {
+            s32 amount;
+
+            fn_802359A4(self->mPlayer, fn_802357E0(self->mPlayer));
+            amount = fn_802357E0(self->mPlayer);
+            fn_801F6718(fn_801F856C(), self->mPlayer, self->mLayer, &self->mPos, amount, 0);
+        }
+        fn_80235B68(self->mPlayer, self->unk_0x198);
+    }
+
+    if (self->unk_0xBC == 3 || self->unk_0xBC == 4) {
+        fn_801F0E34(self, 0x400F0, 0);
+    } else {
+        fn_801F0E34(self, 0x40003, 0);
+    }
+    setDefeatedFlag(self);
 }

@@ -1,3 +1,198 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#pragma exceptions on
+#pragma cplusplus on
+
+typedef f32 Mtx[3][4];
+
+struct GXColor {
+    /* 0x0 */ u8 r;
+    /* 0x1 */ u8 g;
+    /* 0x2 */ u8 b;
+    /* 0x3 */ u8 a;
+};
+
+struct GXRenderModeObj {
+    /* 0x00 */ s32 viTVmode;
+    /* 0x04 */ u16 fbWidth;
+    /* 0x06 */ u16 efbHeight;
+};
+
+struct JUTVideo {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ GXRenderModeObj* mRenderObj;
+};
+
+/* Class, slot and parameter names follow JSystem (inferred) */
+class JKRArchive {
+public:
+    /* 0x08 */ virtual ~JKRArchive();
+    /* 0x0C */ virtual void unmount();
+    /* 0x10 */ virtual bool becomeCurrent(const char* path);
+    /* 0x14 */ virtual void* getResource(const char* path);
+    /* 0x18 */ virtual void* getResource(u32 type, const char* name);
+};
+
+struct JPABaseEmitter {
+    /* 0x00 */ u8 unk_0x00[0xBC];
+    /* 0xBC */ GXColor mGlobalPrmColor;
+};
+
+struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+}; // size 0xC
+
+struct UnkStruct_8053AAF8 {
+    /* 0x00 */ u8 unk_0x00[0xA4];
+    /* 0xA4 */ JKRArchive* unk_0xA4;
+};
+
+struct UnkStruct_8053AB10 {
+    /* 0x00 */ u8 unk_0x00[0x20];
+    /* 0x20 */ void* unk_0x20;
+};
+
+struct UnkStruct_80405B10 {
+    /* 0x000 */ u8 unk_0x000[0x308];
+    /* 0x308 */ JPABaseEmitter* unk_0x308;
+    /* 0x30C */ JPABaseEmitter* unk_0x30C;
+    /* 0x310 */ u8 unk_0x310[0x340 - 0x310];
+    /* 0x340 */ s32 unk_0x340; /* row of the tables */
+    /* 0x344 */ u8 unk_0x344[0x348 - 0x344];
+    /* 0x348 */ s32 unk_0x348; /* point of the row */
+    /* 0x34C */ u8 unk_0x34C[0x3A0 - 0x34C];
+    /* 0x3A0 */ f32 unk_0x3A0; /* scroll offset */
+    /* 0x3A4 */ f32 unk_0x3A4;
+    /* 0x3A8 */ u8 unk_0x3A8[0x400 - 0x3A8];
+    /* 0x400 */ f32 mAlpha;
+    /* 0x404 */ u8 unk_0x404[0x432 - 0x404];
+    /* 0x432 */ s16 unk_0x432; /* animation timer */
+};
+
+union UnkColor {
+    s32 value;
+    GXColor rgba;
+};
+
+// Palette remapping: entry i is the palette drawn in place of palette i.
+struct UnkPaletteMap {
+    /* 0x00 */ u8 mEntries[16];
+    /* 0x10 */ UnkColor unk_0x10;
+    /* 0x14 */ UnkColor unk_0x14;
+};
+
+// Optional draw parameters of fn_802F86CC.
+struct UnkDrawParams {
+    /* 0x00 */ UnkPaletteMap mPaletteMap;
+    /* 0x18 */ Mtx* mMtx;
+    /* 0x1C */ u8 unk_0x1C;
+    /* 0x1D */ u8 unk_0x1D;
+    /* 0x1E */ u8 unk_0x1E;
+    /* 0x1F */ u8 unk_0x1F;
+    /* 0x20 */ u8 unk_0x20;
+    /* 0x21 */ u8 unk_0x21;
+    /* 0x22 */ u8 unk_0x22;
+    /* 0x23 */ u8 unk_0x23;
+    /* 0x24 */ u8 unk_0x24;
+    /* 0x25 */ u8 unk_0x25;
+    /* 0x26 */ u8 unk_0x26;
+    /* 0x28 */ s32 unk_0x28;
+    /* 0x2C */ u8 unk_0x2C;
+    /* 0x2D */ u8 unk_0x2D;
+    /* 0x2E */ u8 unk_0x2E;
+    /* 0x30 */ s32 unk_0x30;
+    /* 0x34 */ s32 unk_0x34;
+    /* 0x38 */ s32 unk_0x38;
+};
+
+struct UnkPoint {
+    /* 0x0 */ s16 x;
+    /* 0x2 */ s16 y;
+};
+
+/* Constants of the original file; text_80405B10.c defines the first ones */
+struct UnkStruct_8048C1F8 {
+    /* 0x000 */ u8 unk_0x000[0x764];
+    /* 0x764 */ UnkPoint mPoints[8][4];
+    /* 0x7E4 */ u8 unk_0x7E4[0x970 - 0x7E4];
+    /* 0x970 */ s32 mSprites[6];
+    /* 0x988 */ u8 mColors[8][3];
+    /* 0x9A0 */ u8 unk_0x9A0[0xA34 - 0x9A0];
+    /* 0xA34 */ char mFileName[0x14]; /* "enemy_both2_sob.bin" */
+};
+
+extern "C" {
+extern const UnkStruct_8048C1F8 lbl_8048C1F8;
+extern JUTVideo* lbl_8053A980; /* JUTVideo::sManager */
+extern UnkStruct_8053AAF8* lbl_8053AAF8;
+extern UnkStruct_8053AB10* lbl_8053AB10;
+extern const f32 lbl_80543898;
+extern const f32 lbl_805438BC;
+extern const f32 lbl_805438C4;
+extern const f32 lbl_805438CC;
+extern const f32 lbl_805438D8;
+extern const f32 lbl_805438DC;
+
+void fn_8005E8DC(s32 tevStage); /* GXSetTevDirect */
+u8 fn_8013CB44(JPABaseEmitter* emitter, const Vec3f* pos, s32 layer, s32 priority, u8 checkHeight);
+JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+void fn_802F86CC(void* arg0, Vec3f* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params);
+void fn_80406634(UnkStruct_80405B10* self, s32 kind, u8 arg2);
+}
+
+static inline int getFbWidth(JUTVideo* video) {
+    return video->mRenderObj->fbWidth;
+}
+
+static inline int getEfbHeight(JUTVideo* video) {
+    return video->mRenderObj->efbHeight;
+}
+
+static inline void setGlobalPrmColor(JPABaseEmitter* emitter, u8 r, u8 g, u8 b) {
+    emitter->mGlobalPrmColor.r = r;
+    emitter->mGlobalPrmColor.g = g;
+    emitter->mGlobalPrmColor.b = b;
+}
+
+static inline void drawSprite(Vec3f* pos, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params) {
+    void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', fileName);
+    fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, scaleX, scaleY, params);
+}
+
+static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
+    u8 i;
+
+    self->unk_0x10.value = -1;
+    self->unk_0x14.value = -1;
+    for (i = 0; i < 16; i++) {
+        self->mEntries[i] = i;
+    }
+}
+
+static inline void UnkDrawParams_init(UnkDrawParams* self) {
+    UnkPaletteMap_init(&self->mPaletteMap);
+    self->mPaletteMap.unk_0x10.value = -1;
+    self->mPaletteMap.unk_0x14.value = 0;
+    self->mMtx = 0;
+    self->unk_0x1C = 0;
+    self->unk_0x1D = 0;
+    self->unk_0x1E = 0;
+    self->unk_0x1F = 1;
+    self->unk_0x20 = 1;
+    self->unk_0x21 = 0;
+    self->unk_0x22 = 0;
+    self->unk_0x23 = 0;
+    self->unk_0x24 = 0;
+    self->unk_0x25 = 0;
+    self->unk_0x26 = 1;
+    self->unk_0x28 = 3;
+    self->unk_0x2C = 1;
+    self->unk_0x2D = 0;
+    self->unk_0x2E = 0;
+    self->unk_0x30 = -1;
+    self->unk_0x34 = 0;
+    self->unk_0x38 = 2;
+}

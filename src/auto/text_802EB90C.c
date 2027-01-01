@@ -2,59 +2,47 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
-#pragma cplusplus on
 #pragma exceptions on
 #pragma use_lmw_stmw on
 
-struct Vec3f {
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f; // size 0x8
+
+typedef struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-}; // size 0xC
+} Vec3f; // size 0xC
 
-struct Box2f {
+typedef struct Box2f {
     /* 0x0 */ f32 minX;
     /* 0x4 */ f32 minY;
     /* 0x8 */ f32 maxX;
     /* 0xC */ f32 maxY;
-}; // size 0x10
+} Box2f; // size 0x10
 
-struct UnkScene {
-    u8 getUnk131DF(s32 layer) const { return unk_0x131DF[layer]; }
-
+typedef struct UnkScene {
     /* 0x00000 */ u8 unk_0x0[0x131DF];
     /* 0x131DF */ u8 unk_0x131DF[0x10]; // by layer
-};
+} UnkScene;
 
-struct UnkStruct_8053AB10 {
+typedef struct UnkStruct_8053AB10 {
     /* 0x00 */ u8 unk_0x00[0x20];
     /* 0x20 */ void* unk_0x20;
-};
+} UnkStruct_8053AB10;
+
+typedef struct UnkActor UnkActor;
+
+typedef struct UnkActorVtable {
+    /* 0x00 */ u8 unk_0x00[0x54];
+    /* 0x54 */ u8 (*unk_0x54)(UnkActor* self);
+} UnkActorVtable;
 
 /* same actor as in text_802EBDCC.c (init) */
-class UnkActor {
-public:
-    /* 0x08 */ virtual void unkVirtual_0x08();
-    /* 0x0C */ virtual void unkVirtual_0x0C();
-    /* 0x10 */ virtual void unkVirtual_0x10();
-    /* 0x14 */ virtual void unkVirtual_0x14();
-    /* 0x18 */ virtual void unkVirtual_0x18();
-    /* 0x1C */ virtual void unkVirtual_0x1C();
-    /* 0x20 */ virtual void unkVirtual_0x20();
-    /* 0x24 */ virtual void unkVirtual_0x24();
-    /* 0x28 */ virtual void unkVirtual_0x28();
-    /* 0x2C */ virtual void unkVirtual_0x2C();
-    /* 0x30 */ virtual void unkVirtual_0x30();
-    /* 0x34 */ virtual void unkVirtual_0x34();
-    /* 0x38 */ virtual void unkVirtual_0x38();
-    /* 0x3C */ virtual void unkVirtual_0x3C();
-    /* 0x40 */ virtual void unkVirtual_0x40();
-    /* 0x44 */ virtual void unkVirtual_0x44();
-    /* 0x48 */ virtual void unkVirtual_0x48();
-    /* 0x4C */ virtual void unkVirtual_0x4C();
-    /* 0x50 */ virtual void unkVirtual_0x50();
-    /* 0x54 */ virtual u8 unkVirtual_0x54();
-
+struct UnkActor {
+    /* 0x000 */ UnkActorVtable* vtable;
     /* 0x004 */ s32 mLayer;
     /* 0x008 */ u8 unk_0x008[0xC - 0x8];
     /* 0x00C */ Vec3f mPos;
@@ -75,7 +63,6 @@ public:
     /* 0x24C */ s32 mSpawnedIds[4];  // by player
 };
 
-extern "C" {
 extern const f32 lbl_805413B0; // 1.0f
 extern const f32 lbl_805413B4; // 12.0f
 extern const f32 lbl_805413BC; // 0.0f
@@ -107,13 +94,6 @@ UnkScene* fn_802D6A9C(void);
 s32 fn_802F9908(void* arg0, s32 layer, s32 index);
 u32 fn_80309D6C(void* self, s32 port, u32 mask); // pressed
 s32 fn_8030AAF4(s32 player);
-void fn_802EB90C(UnkActor* self);
-}
-
-typedef struct Vec2f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-} Vec2f; // size 0x8
 
 static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->x = x;
@@ -121,7 +101,7 @@ static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
 }
 
 static inline u8 UnkActor_unkVirtual_0x54(UnkActor* self) {
-    return self->unkVirtual_0x54();
+    return self->vtable->unk_0x54(self);
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {

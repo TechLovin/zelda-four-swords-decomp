@@ -1174,6 +1174,43 @@ public:
     /* 0x114 */ JUTColor mColor;
 };
 
+class J2DGrafContext;
+
+extern "C" {
+extern u8 lbl_80499520[]; /* J2DOrthoGraph vtable */
+extern u8 lbl_80499548[]; /* J2DGrafContext vtable */
+void* fn_800937B0(void* self, f32 x, f32 y, f32 width, f32 height, f32 far, f32 near); /* J2DOrthoGraph::J2DOrthoGraph */
+void fn_80093894(void* self);                                                          /* J2DOrthoGraph::setPort */
+void fn_8009556C(J2DPane* self, f32 x, f32 y, const J2DGrafContext* grafContext, bool clip, bool visible); /* J2DPane::draw */
+void fn_80060138(u32* left, u32* top, u32* width, u32* height);                        /* GXGetScissor */
+void fn_800600C0(u32 left, u32 top, u32 width, u32 height);                            /* GXSetScissor */
+void fn_8005A464(s32 attr, s32 type);                                                  /* GXSetVtxDesc */
+void fn_8005B93C(u8 numTexGens);                                                       /* GXSetNumTexGens */
+void fn_8005C46C(s32 cullMode);                                                        /* GXSetCullMode */
+void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffuseFunc, s32 attnFunc); /* GXSetChanCtrl */
+void fn_8005E9E0(s32 tevStage, s32 mode);                                              /* GXSetTevOp */
+void fn_8005EF80(s32 tevStage, s32 coord, u32 map, s32 color);                         /* GXSetTevOrder */
+void fn_8005F11C(u8 numTevStages);                                                     /* GXSetNumTevStages */
+}
+
+/* A J2DOrthoGraph on the stack: its constructor and inline destructor, with the vtables by address */
+struct J2DStackOrthoGraph {
+    J2DStackOrthoGraph(f32 x, f32 y, f32 width, f32 height, f32 far, f32 near) {
+        fn_800937B0(this, x, y, width, height, far, near);
+    }
+    ~J2DStackOrthoGraph() {
+        vtable = lbl_80499520;
+        vtable = lbl_80499548;
+    }
+
+    void setPort() { fn_80093894(this); }
+
+    const J2DGrafContext* getGraf() const { return (const J2DGrafContext*)this; }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 unk_0x04[0xD0];
+}; // size 0xD4
+
 /* The 'INF1' block of a screen resource */
 struct J2DScrnInfoHeader {
     /* 0x00 */ u32 mTag;

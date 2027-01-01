@@ -318,6 +318,114 @@ extern "C" void fn_8018DC70(UnkStruct_8018D9D4* self, s32 mode) {
         }
     }
 }
+
+extern "C" void fn_8018DFCC(UnkStruct_8018D9D4* self) {
+    Vec3f pos;
+
+    pos.x = self->mPos.x;
+    pos.y = self->mPos.y;
+    pos.z = self->mPos.z;
+    pos.x -= lbl_8053E190;
+    if (self->unk_0x26C != 1) {
+        if (self->mAnim == 4 || self->mAnim == 6 || self->mAnim == 11) {
+            fn_801F0E34(self, 0x40049, 0);
+        }
+        if (self->mAnim == 2) {
+            fn_801F0E34(self, 0x4004B, 0);
+        }
+        if (self->unk_0x234 == 0) {
+            switch (self->mAnim) {
+            case 0:
+                self->mAnimFrame++;
+                if (self->mAnimFrame > 5) {
+                    self->mAnimFrame = 0;
+                }
+                break;
+            case 3:
+            case 5:
+            case 11:
+                self->mAnimFrame++;
+                if (self->mAnimFrame > 7) {
+                    if (self->mAnim == 3) {
+                        fn_8018E30C(self, 4);
+                    } else if (self->mAnim == 5) {
+                        fn_8018E30C(self, 6);
+                    } else {
+                        self->mAnimFrame = 7;
+                    }
+                    self->unk_0x27A = 1;
+                }
+                break;
+            case 4:
+            case 6:
+                pos.y += lbl_8053E128;
+                if (self->unk_0x328 != NULL) {
+                    setGlobalTranslation(self->unk_0x328, pos.x, pos.y, pos.z);
+                }
+                if (self->unk_0x32C != NULL) {
+                    setGlobalTranslation(self->unk_0x32C, pos.x, pos.y, pos.z);
+                }
+                self->mAnimFrame++;
+                self->mAnimFrame &= 3;
+                break;
+            case 1:
+            case 10:
+                self->mAnimFrame++;
+                if (self->mAnimFrame > 7) {
+                    if (self->mAnim == 1) {
+                        fn_8018E30C(self, 2);
+                    } else {
+                        self->mAnimFrame = 7;
+                    }
+                    self->unk_0x27A = 1;
+                }
+                break;
+            case 2:
+                pos.y += lbl_8053E1C4;
+                if (self->unk_0x328 != NULL) {
+                    setGlobalTranslation(self->unk_0x328, pos.x, pos.y, pos.z);
+                }
+                if (self->unk_0x32C != NULL) {
+                    setGlobalTranslation(self->unk_0x32C, pos.x, pos.y, pos.z);
+                }
+                self->mAnimFrame++;
+                self->mAnimFrame &= 3;
+                break;
+            case 7:
+            case 9:
+                self->mAnimFrame++;
+                if (self->mAnimFrame > 21) {
+                    if (self->mAnim == 7) {
+                        fn_8018E30C(self, 8);
+                    } else {
+                        self->mAnimFrame = 21;
+                    }
+                    self->unk_0x27A = 1;
+                }
+                break;
+            case 8:
+                self->mAnimFrame++;
+                if (self->mAnimFrame > 5) {
+                    self->mAnimFrame = 0;
+                }
+                break;
+            case 12:
+                self->mAnimFrame++;
+                if (self->mAnimFrame > 11) {
+                    fn_8018E30C(self, 13);
+                    self->unk_0x27A = 1;
+                }
+                break;
+            case 13:
+                self->mAnimFrame++;
+                self->mAnimFrame &= 3;
+                break;
+            }
+            self->unk_0x234 = lbl_804A1B70[self->mAnimStart + self->mAnimFrame];
+        }
+    }
+}
+
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 

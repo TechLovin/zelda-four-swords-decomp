@@ -2242,9 +2242,6 @@ struct J3DPatchingInfo {
     /* 0xC */ u8 unk_0xC[0x4];
 }; /* size = 0x10 */
 
-struct J3DCurrentMtxInfo {
-    /* 0x0 */ u32 mCurrentMtx[2];
-};
 #pragma cplusplus reset
 
 /* Shared by the joints, the shapes and the materials' and textures' tables */

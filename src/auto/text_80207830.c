@@ -108,6 +108,23 @@ public:
     /* 0x2B0 */ UnkStruct_80207B2C unk_0x2B0[4];
 };
 
+static inline void setEntry(UnkActor_80207830* __restrict self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
+    f32 z;
+    f32 y;
+    f32 x;
+
+    x = pos->x;
+    y = pos->y;
+    z = pos->z;
+    self->unk_0x2B0[index].unk_0x4 = TRUE;
+    self->unk_0x2B0[index].unk_0x8 = arg2;
+    self->unk_0x2B0[index].unk_0xC = arg3;
+    self->unk_0x2B0[index].unk_0x10.x = x;
+    self->unk_0x2B0[index].unk_0x10.y = y;
+    self->unk_0x2B0[index].unk_0x10.z = z;
+    self->unk_0x2B0[index].unk_0x1C = arg5;
+}
+
 /* Everyone is registered: picks one to three different bits by the number of players */
 inline void UnkActor_80207830::pickRandomBits() {
     s32 values[4];
@@ -174,7 +191,7 @@ static inline void pickRandomBits(UnkActor_80207830* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80207830(UnkActor_80207830* self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
+extern "C" void fn_80207830(UnkActor_80207830* __restrict self, u16 index, s32 arg2, s32 arg3, const Vec3f* __restrict pos, s32 arg5) {
     if (self->unk_0x2B0[index].unk_0x4 == 0) {
         f32 z;
         f32 y;
@@ -209,7 +226,7 @@ extern "C" void fn_80207830(UnkActor_80207830* self, u16 index, s32 arg2, s32 ar
         if (isFirst) {
             self->unk_0x2AA = lbl_8053F8C8[fn_80138A30(lbl_8053AAF8) - 1];
         } else if (isLast && self->unk_0x2AA != 0) {
-            pickRandomBits(self);
+            self->pickRandomBits();
         }
     }
 }

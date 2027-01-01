@@ -4,9 +4,15 @@
 /* JAudio2's JASDSPChannel */
 typedef struct JASDSPChannel JASDSPChannel;
 
+/* JAudio2's JASOscillator::Data */
+typedef struct JASOscillatorData {
+    /* 0x00 */ s32 mTarget;
+    /* 0x04 */ u8 unk_0x4[0x18 - 0x4];
+} JASOscillatorData; // size 0x18
+
 /* JAudio2's JASOscillator */
 typedef struct JASOscillator {
-    /* 0x00 */ const void* mData;
+    /* 0x00 */ const JASOscillatorData* mData;
     /* 0x04 */ f32 unk_0x4;
     /* 0x08 */ f32 unk_0x8;
     /* 0x0C */ f32 unk_0xC;

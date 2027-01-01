@@ -51,11 +51,13 @@ static inline u8 isTouchedByAll(const UnkActor_8035A860* self) {
 }
 
 /* returns whether the push is to be cleared */
-static inline BOOL updateAngleAccel(UnkActor_8035A860* self) {
-    u8 balanced = FALSE;
-    BOOL resetPush = FALSE;
+static inline BOOL updateAngleSpeed(UnkActor_8035A860* self) {
+    u8 balanced;
+    BOOL resetPush;
     u8 stop;
 
+    resetPush = FALSE;
+    balanced = FALSE;
     if (isTouchedByAll(self) && fabsf(self->unk_0x240) < 33.0f) {
         balanced = TRUE;
     }
@@ -102,52 +104,8 @@ static inline BOOL updateAngleAccel(UnkActor_8035A860* self) {
 }
 
 void fn_8035AA54(UnkActor_8035A860* self) {
-    u8 balanced = FALSE;
-    BOOL resetPush = FALSE;
-    u8 stop;
+    BOOL resetPush = updateAngleAccel(self);
 
-    if (isBalanced(self)) {
-        balanced = TRUE;
-    }
-    stop = balanced;
-    if (lbl_8053AAF8->unk_0x7E == 0) {
-        stop = balanced & (fn_8022CAF8(0) == 1);
-    }
-    if (0.0f != self->unk_0x240) {
-        if (stop || self->unk_0x250 > 0) {
-            if (lbl_8053AAF8->unk_0x7E == 0) {
-                if (self->unk_0x240 > 0.0f) {
-                    self->unk_0x240 = -1500.0f;
-                } else {
-                    self->unk_0x240 = 1500.0f;
-                }
-            } else {
-                if (self->unk_0x240 > 0.0f) {
-                    self->unk_0x240 = -10.0f;
-                } else {
-                    self->unk_0x240 = 10.0f;
-                }
-            }
-            resetPush = TRUE;
-        } else {
-            if (lbl_8053AAF8->unk_0x7E == 0) {
-                if (self->unk_0x240 > 0.0f) {
-                    self->unk_0x240 = 1500.0f;
-                } else {
-                    self->unk_0x240 = -1500.0f;
-                }
-            } else {
-                if (self->unk_0x240 > 0.0f) {
-                    self->unk_0x240 = 10.0f;
-                } else {
-                    self->unk_0x240 = -10.0f;
-                }
-            }
-        }
-        self->mAngleAccel = self->unk_0x240;
-    } else {
-        self->mAngleAccel = (-(0.1f * self->mAngleSpeed) - 0.01f * self->mAngle) / 15.0f;
-    }
     self->mAngleSpeed += self->mAngleAccel;
     if (resetPush) {
         self->unk_0x240 = 0.0f;

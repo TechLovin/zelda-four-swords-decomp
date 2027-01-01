@@ -107,9 +107,13 @@ static inline void Vec3f_Sub(Vec3f* self, const Vec3f* other) {
 }
 
 static inline bool Rect_Contains(const Rect* rect, const Vec3f* pos) {
-    Rect box = *rect;
+    f32 bottom, top, right, left;
 
-    return pos->x >= box.left && pos->y >= box.top && pos->x < box.right && pos->y < box.bottom;
+    left = rect->left;
+    top = rect->top;
+    right = rect->right;
+    bottom = rect->bottom;
+    return pos->x >= left && pos->y >= top && pos->x < right && pos->y < bottom;
 }
 
 /* Is the texel at (x, y) fully opaque? Only 4-bit paletted textures (8x8 texel blocks) are supported */
@@ -161,9 +165,8 @@ extern "C" BOOL fn_802565BC(UnkActor* self, s32 player) {
         fn_8022E088(player, i, &pos);
         Vec3f_Sub(&pos, &self->mPos);
         pos.z = lbl_805400A0;
-        s32 angle = atan2Angle(pos.y, pos.x);
+        s32 angle = atan2Angle(pos.y, pos.x) - self->unk_0x238;
         f32 length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
-        angle -= self->unk_0x238;
         Vec3f_Set(&pos, length * coss(angle), length * sins(angle), lbl_805400A0);
         if (Rect_Contains(&self->mRect, &pos)) {
             const ResTIMG* texture = self->mTexture;

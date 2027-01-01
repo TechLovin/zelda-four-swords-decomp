@@ -1963,9 +1963,10 @@ typedef struct J3DMaterial {
     /* 0x14 */ u16 mIndex;
     /* 0x18 */ u8 unk_0x18[0x8];
     /* 0x20 */ u32 mDiffFlag;
-    /* 0x24 */ u8 unk_0x24[0x4];
+    /* 0x24 */ J3DColorBlock* mColorBlock;
     /* 0x28 */ struct J3DTexGenBlock* mTexGenBlock;
-    /* 0x2C */ u8 unk_0x2C[0x10];
+    /* 0x2C */ J3DTevBlock* mTevBlock;
+    /* 0x30 */ u8 unk_0x30[0xC];
     /* 0x3C */ struct J3DMaterialAnmVirtual* mMaterialAnm; /* J3DMaterialAnm */
     /* 0x40 */ u32 mCurrentMtx[2]; /* J3DCurrentMtx */
     /* 0x48 */ void* mSharedDLObj;

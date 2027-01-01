@@ -2150,9 +2150,10 @@ void fn_800C0B3C(const J3DTexMtx* self, u32 idx) {
     fn_800C0B9C(self->mMtx, idx * 3 + 0x40);
 }
 
-void fn_800C1128(void);
-void fn_800C1108(void) {
-    fn_800C1128();
+void fn_800C1128(J3DTexMtx* self, const f32 (*mtx)[4]); /* J3DTexMtx::calcTexMtx */
+
+void fn_800C1108(J3DTexMtx* self, const f32 (*mtx)[4]) {
+    fn_800C1128(self, mtx);
 }
 
 u8 fn_800C176C(void* reg) {

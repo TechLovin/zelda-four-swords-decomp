@@ -536,6 +536,11 @@ struct TVec2 {
         y = other.y;
     }
 
+    void set(const f32* other) {
+        x = other[0];
+        y = other[1];
+    }
+
     void add(f32 x_, f32 y_) {
         x += x_;
         y += y_;

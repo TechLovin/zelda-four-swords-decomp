@@ -85,7 +85,7 @@ struct UnkStruct_804CB8B0 {
 }; // size 0xF0C
 
 struct UnkScene {
-    const TBox2& getLayerBox(int layer) const { return layer < 8 ? unk_0xCC : unk_0xDC; }
+    const TBox2& getLayerBox(s32 layer) const { return layer < 8 ? unk_0xCC : unk_0xDC; }
 
     /* 0x00 */ u8 unk_0x00[0xCC];
     /* 0xCC */ TBox2 unk_0xCC; // layers 0-7

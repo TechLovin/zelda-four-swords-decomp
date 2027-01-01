@@ -60,3 +60,126 @@ extern const f32 lbl_8053D620; /* 8.0f */
 JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
 void fn_8015DF7C(UnkActor* self);
 void fn_8015EA2C(UnkActor* self);
+
+void fn_8015EDF4(UnkActor* self) {
+    self->unk_0x240 = 0;
+    self->unk_0x244 = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C = 0;
+    self->unk_0x234 = 0;
+    self->unk_0x238 = 0;
+    self->unk_0x23C = 0;
+    self->mEmitters[0] = NULL;
+    self->mEmitters[1] = NULL;
+    self->mEmitters[2] = NULL;
+    self->mEmitters[3] = NULL;
+    self->unk_0x254 = 0;
+    self->mVelocity.x = lbl_8053D5EC;
+    self->mVelocity.y = lbl_8053D5EC;
+    self->mVelocity.z = lbl_8053D5EC;
+    self->unk_0x118 = 4;
+    self->unk_0x258 = (self->mParams >> 18) & 3;
+    self->unk_0x25C = (self->mParams >> 20) & 1;
+
+    if ((self->mParams & 0xFF00) == 0) {
+        self->mType = self->mParams & 0xFF;
+        self->mDirection = (self->mParams >> 16) & 3;
+        if (self->mType == 4 || self->mType == 5) {
+            self->mDirection = 3;
+        } else {
+            self->unk_0x114 = 4;
+        }
+        self->mScale = lbl_8053D5EC;
+        if (self->mType >= 9) {
+            self->mType = 0;
+        }
+
+        switch (self->mType) {
+        case 4:
+        case 5:
+            if (self->mType == 5) {
+                self->mScale = lbl_8053D59C;
+            } else {
+                self->mScale = lbl_8053D5A0;
+            }
+            self->mEmitters[3] = fn_8013CC50(self->mLayer, &self->mPos, 0x3E, 0, -1, NULL, NULL, 1, self->mScale);
+            self->mEmitters[0] = fn_8013CC50(self->mLayer, &self->mPos, 0x3B, 0, -1, NULL, NULL, 1, self->mScale);
+            self->mEmitters[1] = fn_8013CC50(self->mLayer, &self->mPos, 0x3C, 1, 1, NULL, NULL, 1, self->mScale);
+            self->mEmitters[2] = fn_8013CC50(self->mLayer, &self->mPos, 0x3D, 1, 1, NULL, NULL, 1, self->mScale);
+            self->unk_0x240 = 1;
+            self->unk_0x234 = 8;
+            self->mState = 0;
+            break;
+        case 0:
+        case 6:
+            self->mScale = lbl_8053D59C;
+            self->unk_0x240 = 1;
+            self->unk_0x234 = 8;
+            self->mState = 0;
+            break;
+        case 1:
+            self->mState = 1;
+            break;
+        case 2:
+            self->mState = 2;
+            break;
+        case 3:
+            self->mState = 3;
+            break;
+        }
+
+        switch (self->mDirection) {
+        case 0:
+            self->mVelocity.x = lbl_8053D5F4;
+            self->mVelocity.y = lbl_8053D5F0;
+            self->mVelocity.z = lbl_8053D5EC;
+            break;
+        case 1:
+            self->mVelocity.x = lbl_8053D618;
+            self->mVelocity.y = lbl_8053D5F0;
+            self->mVelocity.z = lbl_8053D5EC;
+            break;
+        case 2:
+            self->mVelocity.x = lbl_8053D5EC;
+            self->mVelocity.y = lbl_8053D5F4;
+            self->mVelocity.z = lbl_8053D5EC;
+            break;
+        case 3:
+            self->mVelocity.x = lbl_8053D5EC;
+            self->mVelocity.y = lbl_8053D618;
+            self->mVelocity.z = lbl_8053D5EC;
+            break;
+        }
+    } else {
+        self->unk_0x060 = lbl_8053D61C;
+        self->unk_0x064 = lbl_8053D61C;
+        self->unk_0x068 = lbl_8053D620;
+        self->unk_0x06C = lbl_8053D620;
+        self->mType = (self->mParams >> 8) & 0xFF;
+        if (self->mType >= 9) {
+            self->mType = 1;
+        }
+        self->unk_0x254 = 1;
+
+        switch (self->mType) {
+        case 1:
+            self->mState = 6;
+            break;
+        case 2:
+            self->mState = 7;
+            break;
+        case 3:
+            self->mState = 8;
+            break;
+        }
+    }
+
+    self->unk_0x250 = 0;
+    fn_8015EA2C(self);
+    if (self->unk_0x240 == 0) {
+        self->mScale = lbl_8053D5EC;
+    }
+    if (self->mState != 5 && self->mState != 4) {
+        fn_8015DF7C(self);
+    }
+}

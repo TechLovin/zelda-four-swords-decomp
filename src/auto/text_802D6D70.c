@@ -305,12 +305,9 @@ static inline const Vec2f* getEntryKey(s32 index) {
     return &lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[index];
 }
 
-static inline void setFlags3548(int y, int x, int index, u32 value) {
-    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3548[y][x][index] = value;
-}
-
-static inline void setFlags6768(int y, int x, int index, u32 value) {
-    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x6768[y][x][index] = value;
+static inline void clearMapFlags(int y, int x, int index) {
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3548[y][x][index] = 0;
+    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x6768[y][x][index] = 0;
 }
 
 #pragma exceptions on
@@ -759,8 +756,8 @@ void fn_802D9CD8(UnkStruct_802D7544* self) {
     for (i = 0; i < 10; i++) {
         for (j = 0; j < 10; j++) {
             for (k = 0; k < 32; k++) {
-                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3548[i][j][k] = 0;
-                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x6768[i][j][k] = 0;
+                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x6768[i][j][k] =
+                    lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3548[i][j][k] = 0;
             }
             for (k = 0; k < 256; k++) {
                 lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x9968[i][j][k] = 0;

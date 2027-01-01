@@ -4917,7 +4917,7 @@ void fn_80045CA4(OSThread* thread) {
     OSRestoreInterrupts(enabled);
 }
 
-#pragma inline_depth(1)
+#pragma auto_inline off
 s32 fn_80045D44(OSThread* thread) {
     BOOL enabled;
     s32 suspendCount;
@@ -5942,7 +5942,9 @@ void fn_80048D5C(u32 intType) {
 
     if (intType == 16) {
         executing_8053A508->state = -1;
-        fn_80048C4C();
+        __DVDStoreErrorCode(0x1234568);
+        DVDReset();
+        cbForStateError(0);
         return;
     }
 
@@ -5998,17 +6000,22 @@ void fn_80048D5C(u32 intType) {
     if (statusError == 0x01000000) {
         executing_8053A508->state = 5;
         fn_80049908();
-    } else if (statusError == 0x02000000) {
+        return;
+    }
+    if (statusError == 0x02000000) {
         executing_8053A508->state = 3;
         fn_8004979C();
-    } else if (statusError == 0x03000000) {
+        return;
+    }
+    if (statusError == 0x03000000) {
         executing_8053A508->state = 4;
         fn_80049908();
-    } else {
-        executing_8053A508->state = -1;
-        __DVDStoreErrorCode(0x1234567);
-        DVDLowStopMotor(cbForStateError);
+        return;
     }
+
+    executing_8053A508->state = -1;
+    __DVDStoreErrorCode(0x1234567);
+    DVDLowStopMotor(cbForStateError);
 }
 
 void fn_80048FF0(u32 intType) {

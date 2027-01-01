@@ -67,6 +67,10 @@ s32 fn_8023DE58(s32 player);    /* the player's layer */
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 u8 fn_8023F264(s32 player);
 
+static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
+    return layer == fn_8023DE58(player);
+}
+
 static inline f32 fabsf(f32 x) {
     return (f32)__fabs(x);
 }
@@ -109,4 +113,92 @@ static inline f32 sqrtf(f32 x) {
 static inline f32 getLength(f32 x, f32 y) {
     f32 length = x * x + y * y;
     return sqrtf(length);
+}
+
+void fn_801B5228(UnkActor* self) {
+    int i;
+
+    fn_801F71A4(&self->mPos.z, self->mTargetZ, lbl_8053EA28, self->mMaxStep);
+
+    switch (self->mState) {
+    case 8:
+        self->mAnimation = lbl_804A37E0.mAnimations[self->unk_0x250 - 1];
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i)) {
+                Vec3f* pos = fn_8023E724(i);
+
+                self->mPlayerPos[i].x = pos->x;
+                self->mPlayerPos[i].y = pos->y;
+                self->mPlayerPos[i].z = pos->z;
+                if (i == 0) {
+                    self->mPlayerPos[i].y += lbl_8053EA2C;
+                }
+            }
+        }
+        self->mMaxStep = lbl_8053EA30;
+        self->mState = 9;
+        /* fallthrough */
+    case 9: {
+        Vec3f* pos = fn_8023E724(0);
+        f32 x = pos->x;
+        f32 y = pos->y;
+        f32 dx;
+        f32 dz;
+
+        self->mTargetZ = lbl_8053EA34;
+        if (self->unk_0x250 == 1) {
+            self->mRotationY = 3000;
+            x -= lbl_8053EA38;
+            self->mTargetZ = lbl_8053EA3C;
+        }
+        if (self->unk_0x250 == 3) {
+            self->mRotationY = -3000;
+            x += lbl_8053EA38;
+            self->mTargetZ = lbl_8053EA3C;
+        }
+        fn_801F71A4(&self->mPos.x, x, lbl_8053EA28, self->mMaxStep);
+        self->mPos.y = y;
+        dz = fabsf(self->mPos.z - self->mTargetZ);
+        dx = fabsf(self->mPos.x - x);
+        if (getLength(dx, dz) < lbl_8053EA10) {
+            if (--lbl_8053A118 == 0) {
+                for (i = 0; i < 4; i++) {
+                    if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i)) {
+                        fn_80230498(i, &self->mPlayerPos[i], 0x3E, 0xFF, -0x80, -0x80, 1);
+                    }
+                }
+                fn_801F0E34(self, 0x50052, 0);
+            }
+            self->mState = 10;
+        }
+        break;
+    }
+    case 10:
+        if (lbl_8053A118 <= 0) {
+            if (lbl_8053EA58 != self->mTargetZ) {
+                self->mTargetZ = lbl_8053EA58;
+                self->mMaxStep = lbl_8053EA5C;
+            } else if (self->unk_0x250 == 2) {
+                f32 z = self->mPos.z;
+
+                for (i = 0; i < 4; i++) {
+                    if (fn_8023F264(i) && self->mLayer == fn_8023DE58(i)) {
+                        fn_801F71A4(&self->mPlayerPos[i].z, z, lbl_8053EA28, self->mMaxStep);
+                        fn_80230498(i, &self->mPlayerPos[i], 0xB0, 0xFF, -0x80, -0x80, 1);
+                    }
+                }
+                if (fabsf(self->mPos.z - self->mTargetZ) < lbl_8053EA60) {
+                    lbl_8053A118 = 777;
+                }
+            }
+        }
+        break;
+    }
+
+    if (self->mFrameTimer == 0) {
+        self->mFrame = lbl_804A37E0.mFrames[self->mAnimation * 4 + self->mFrameIndex];
+        self->mFrameTimer = lbl_804A37E0.mFrameTimes[self->mAnimation * 4 + self->mFrameIndex];
+        self->mFrameIndex++;
+        self->mFrameIndex &= 3;
+    }
 }

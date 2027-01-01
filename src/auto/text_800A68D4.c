@@ -77,6 +77,40 @@ typedef struct J2DTevStage {
         mData[4] = 0xC1 + stageNo * 2;
     }
 
+    void setTevColorAB(u8 a, u8 b) { mData[2] = (a << 4) | b; }
+    void setTevColorCD(u8 c, u8 d) { mData[3] = (c << 4) | d; }
+    void setTevColorOp(u8 op, u8 bias, u8 scale, u8 clamp, u8 reg) {
+        mData[1] = (mData[1] & ~0x04) | (op << 2);
+        if (op <= 1) {
+            mData[1] = (mData[1] & ~0x30) | (scale << 4);
+            mData[1] = (mData[1] & ~0x03) | bias;
+        } else {
+            mData[1] = (mData[1] & ~0x30) | ((op >> 1 & 3) << 4);
+            mData[1] = (mData[1] & ~0x03) | 3;
+        }
+        mData[1] = (mData[1] & ~0x08) | (clamp << 3);
+        mData[1] = (mData[1] & ~0xC0) | (reg << 6);
+    }
+    void setAlphaABCD(u8 a, u8 b, u8 c, u8 d) {
+        mData[6] = (mData[6] & ~0xE0) | (a << 5);
+        mData[6] = (mData[6] & ~0x1C) | (b << 2);
+        mData[6] = (mData[6] & ~0x03) | (c >> 1);
+        mData[7] = (mData[7] & ~0x80) | (c << 7);
+        mData[7] = (mData[7] & ~0x70) | (d << 4);
+    }
+    void setTevAlphaOp(u8 op, u8 bias, u8 scale, u8 clamp, u8 reg) {
+        mData[5] = (mData[5] & ~0x04) | (op << 2);
+        if (op <= 1) {
+            mData[5] = (mData[5] & ~0x03) | bias;
+            mData[5] = (mData[5] & ~0x30) | (scale << 4);
+        } else {
+            mData[5] = (mData[5] & ~0x30) | ((op >> 1 & 3) << 4);
+            mData[5] = (mData[5] & ~0x03) | 3;
+        }
+        mData[5] = (mData[5] & ~0x08) | (clamp << 3);
+        mData[5] = (mData[5] & ~0xC0) | (reg << 6);
+    }
+
     u8 getColorA() const { return (mData[2] >> 4) & 0x0F; }
     u8 getColorB() const { return mData[2] & 0x0F; }
     u8 getColorC() const { return (mData[3] >> 4) & 0x0F; }

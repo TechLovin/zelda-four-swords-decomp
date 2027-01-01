@@ -365,7 +365,7 @@ void fn_8002585C(JAISound* self) {
 
 bool fn_800258A8(JAISound* self) {
     self->mStatus.mCalculated = 1;
-    if (self->isStopping()) {
+    if (self->isStopping() && self->tryDie()) {
         return false;
     }
 
@@ -395,8 +395,9 @@ bool fn_800258A8(JAISound* self) {
     }
 
     if (self->mAudience != 0 && self->mAudible != 0) {
-        self->mPriority = self->mAudience->calcPriority(self->mAudible);
-        if (self->mPriority == 0xFFFFFFFF && !self->mStatus.mPersistent) {
+        u32 priority = self->mAudience->calcPriority(self->mAudible);
+        self->mPriority = priority;
+        if (priority == 0xFFFFFFFF && !self->mStatus.mPersistent) {
             self->mStatus.die();
         }
     } else {

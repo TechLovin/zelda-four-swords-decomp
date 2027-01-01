@@ -2319,13 +2319,24 @@ typedef struct J3DMatPacket {
     u32 isLocked() const { return mFlags & 1; }
     void setShapePacket(struct J3DShapePacket* packet) { mpShapePacket = packet; }
     void setMaterialAnmID(J3DMaterialAnmVirtual* materialAnm) { mpMaterialAnm = materialAnm; }
+    void setInitShapePacket(struct J3DShapePacket* packet) { mpInitShapePacket = packet; }
+    void setMaterial(J3DMaterial* material) { mpMaterial = material; }
+    void setTexture(J3DTexture* texture) { mpTexture = texture; }
+    void setMaterialID(u32 id) { mDiffFlag = id; }
+    void setDisplayListObj(void* displayListObj) { mpDisplayListObj = displayListObj; }
+    void lock() { mFlags |= 1; }
 
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0xC];
     /* 0x10 */ u32 mFlags; /* 1: locked */
-    /* 0x14 */ u8 unk_0x14[0x18];
+    /* 0x14 */ u8 unk_0x14[0xC];
+    /* 0x20 */ void* mpDisplayListObj; /* J3DDisplayListObj */
+    /* 0x24 */ void* mpTexMtxObj;
+    /* 0x28 */ struct J3DShapePacket* mpInitShapePacket;
     /* 0x2C */ struct J3DShapePacket* mpShapePacket;
-    /* 0x30 */ u8 unk_0x30[0xC];
+    /* 0x30 */ J3DMaterial* mpMaterial;
+    /* 0x34 */ u32 mDiffFlag;
+    /* 0x38 */ J3DTexture* mpTexture;
     /* 0x3C */ J3DMaterialAnmVirtual* mpMaterialAnm;
 } J3DMatPacket; /* size = 0x40 */
 
@@ -6033,7 +6044,7 @@ extern "C" void fn_800D0CD4(s32 light, GXColor color) {
     GDWriteXFCmd(offset + 0x603, reg);
 }
 
-void fn_800D1704(s32 type, u32 src) {
+extern "C" void fn_800D1704(s32 type, u32 src) {
     u32 form = 0;
     u32 proj = 0;
     u32 row = 5;

@@ -5344,14 +5344,9 @@ extern "C" J3DAnmFullLoader* fn_800CF314(J3DAnmFullLoader* self, s16 shouldDelet
     return self;
 }
 
-static inline J3DAnmKeyLoader* J3DAnmLoader_ct(J3DAnmKeyLoader* self) {
+extern "C" void fn_800CF370(J3DAnmKeyLoader* self) {
     self->vtable = lbl_8049AE38;
-    return self;
-}
-
-extern "C" J3DAnmKeyLoader* fn_800CF370(J3DAnmKeyLoader* self) {
-    J3DAnmLoader_ct(self)->vtable = lbl_8049AE10;
-    return self;
+    self->vtable = lbl_8049AE10;
 }
 
 extern "C" HandlerTable* fn_800CF38C(HandlerTable* self, s16 shouldDelete) {

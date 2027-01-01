@@ -278,22 +278,6 @@ static inline void setGlobalPrmColor(JPABaseEmitter* emitter, u8 r, u8 g, u8 b) 
     emitter->mGlobalPrmColor.b = b;
 }
 
-static inline void setColorFromTable(JPABaseEmitter* emitter, const u8 (*colors)[3], s32 row) {
-    setGlobalPrmColor(emitter, colors[row][0], colors[row][1], colors[row][2]);
-}
-
-static inline s16 getPointX(const UnkPoint* points, s32 index) {
-    return points[index].x;
-}
-
-static inline s16 getPointY(const UnkPoint* points, s32 index) {
-    return points[index].y;
-}
-
-static inline s32 getSprite(const s32* sprites, s32 kind) {
-    return sprites[kind];
-}
-
 static inline void drawSprite(Vec3f* pos, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params) {
     void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', fileName);
     fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, scaleX, scaleY, params);

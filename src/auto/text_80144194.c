@@ -86,7 +86,7 @@ extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char lbl_80465B80[]; /* "enemy_gc_sob.bin" */
 extern s32 lbl_8049F408[];
 extern s32 lbl_8049F418[];
-extern const f32 lbl_8053CFD8; /* 0.0f */
+extern f32 lbl_8053CFD8; /* 0.0f */
 extern const f32 lbl_8053CFDC; /* 1.0f */
 
 f64 fn_8006FCD4(f64 x); /* cos */
@@ -196,7 +196,7 @@ void fn_80144194(UnkActor_80144194* self) {
     Mtx mtx;
 
     UnkDrawParams_init(&params);
-    Mtx_setTranslation(mtx, lbl_8053CFD8, lbl_8053CFD8, lbl_8053CFD8);
+    Mtx_clearTranslation(mtx);
     if (self->mState == 4) {
         UnkDrawParams rotatedParams;
         Mtx rotatedMtx;
@@ -205,7 +205,7 @@ void fn_80144194(UnkActor_80144194* self) {
         f32 scale;
 
         UnkDrawParams_init(&rotatedParams);
-        Mtx_setTranslation(rotatedMtx, lbl_8053CFD8, lbl_8053CFD8, lbl_8053CFD8);
+        Mtx_clearTranslation(rotatedMtx);
         rotationY = self->mRotationY;
         scale = self->mScale;
         Mtx_setRotationScale(rotatedMtx, lbl_8053CFD8, rotationY, lbl_8053CFD8, scale);

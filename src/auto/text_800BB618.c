@@ -186,7 +186,10 @@ typedef struct J3DMaterial {
 typedef struct J3DSys {
     /* 0x00 */ u8 unk_0x00[0x34];
     /* 0x34 */ u32 mFlags;
-    /* 0x38 */ u8 unk_0x38[0x1C];
+    /* 0x38 */ struct J3DModel* mModel;
+    /* 0x3C */ void* mMatPacket;
+    /* 0x40 */ struct J3DShapePacket* mShapePacket;
+    /* 0x44 */ u8 unk_0x44[0x10];
     /* 0x54 */ u32 mMaterialMode;
     /* 0x58 */ u8 unk_0x58[0xB4];
     /* 0x10C */ void* mVtxPos;

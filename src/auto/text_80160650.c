@@ -131,3 +131,31 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80160650(UnkActor_80160650* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    if ((self->mParams >> 27) != 0 && !self->unk_vt34()) {
+        return;
+    }
+    if (self->mState != 2) {
+        if (self->unk_0x234 >= 0x100 || !(self->unk_0x234 & 2)) {
+            params.unk_0x2D = 1;
+            if (self->mState == 3) {
+                params.mPaletteMap.unk_0x10.c.a = self->mAlpha;
+                params.unk_0x30 = 0x11;
+            }
+            fn_801F06F0(self, lbl_804661C8, self->unk_0x250 + 0x5E, lbl_8053D670, lbl_8053D670, &params, 1);
+            fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->unk_0x250 + 0x5E, 0, 2, -1, 0, 0, 1);
+        }
+    } else {
+        s32 index = 0x5E;
+        if (self->unk_0x248 != 0) {
+            index = 0x7D;
+        }
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, index + self->unk_0x250, 0, 2, -1, 1, 0, 1);
+    }
+}
+#pragma cplusplus reset

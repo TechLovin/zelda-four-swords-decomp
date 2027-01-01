@@ -2098,7 +2098,7 @@ struct J3DCurrentMtxInfo {
 };
 
 struct J3DCurrentMtx : public J3DCurrentMtxInfo {
-    J3DCurrentMtx() {
+    void init() {
         mMtxIdxReg[0] = 0x3CF3CF00;
         mMtxIdxReg[1] = 0x00F3CF3C;
     }

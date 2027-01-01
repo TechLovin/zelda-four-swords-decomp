@@ -3,6 +3,7 @@
 #include "common.h"
 
 #pragma exceptions on
+#pragma readonly_strings on
 
 typedef f32 Mtx[3][4];
 
@@ -135,11 +136,11 @@ void fn_80310FC8(UnkActor_80310FC8* self) {
         if (self->mType == 4) {
             fn_80046D7C(mtx, lbl_80541798, lbl_80541798, lbl_80541798);
             params.mMtx = &mtx;
-            fn_801F06F0(self, lbl_80471438.mGcFileName, 0x45A, lbl_8054179C, lbl_8054179C, &params, -1);
+            fn_801F06F0(self, "enemy_gc_sob.bin", sSpriteIds[4], lbl_8054179C, lbl_8054179C, &params, -1);
             fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, 0x11, 1, 2, -1, 1, 0, 0);
         } else {
-            fn_801F06F0(self, lbl_80471438.mBoth2FileName, lbl_80471438.mSpriteIds[self->mType], lbl_8054179C, lbl_8054179C, &params, -1);
-            fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, lbl_80471438.mSpriteIds[self->mType], 0, 2, -1, 1, 0, 0);
+            fn_801F06F0(self, "enemy_both2_sob.bin", sSpriteIds[self->mType], lbl_8054179C, lbl_8054179C, &params, -1);
+            fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, sSpriteIds[self->mType], 0, 2, -1, 1, 0, 0);
         }
         Vec3f_copy(&self->mPos, &savedPos);
     }

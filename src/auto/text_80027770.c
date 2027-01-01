@@ -54,6 +54,20 @@ private:
 #pragma cplusplus reset
 
 #pragma cplusplus on
+/* JASCalc::bcopyfast */
+static inline void bcopyfast(const u32* src, u32* dst, u32 size) {
+    for (size /= 16; size != 0; size--) {
+        u32 word0 = *src++;
+        u32 word1 = *src++;
+        u32 word2 = *src++;
+        u32 word3 = *src++;
+        *dst++ = word0;
+        *dst++ = word1;
+        *dst++ = word2;
+        *dst++ = word3;
+    }
+}
+
 extern "C" void fn_80027770(const s16* __restrict s1, const s16* __restrict s2, s16* __restrict dst, u32 n) {
     for (; n != 0; n--) {
         *dst++ = *((s16*)s1)++;

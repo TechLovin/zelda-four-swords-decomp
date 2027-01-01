@@ -43,3 +43,75 @@ extern const f32 lbl_8053CF14;
 extern const f32 lbl_8053CF18;
 extern const f32 lbl_8053CF1C;
 extern const f32 lbl_8053CF20;
+
+void fn_80142224(UnkActor_80142224* self) {
+    self->unk_0x60[0] = lbl_8053CEF8;
+    self->unk_0x60[1] = lbl_8053CEF8;
+    self->unk_0x60[2] = lbl_8053CEFC;
+    self->unk_0x60[3] = lbl_8053CEFC;
+    self->unk_0x70[0] = lbl_8053CF00;
+    self->unk_0x70[1] = lbl_8053CF04;
+    self->unk_0x70[2] = lbl_8053CF08;
+    self->unk_0x70[3] = lbl_8053CF08;
+    self->unk_0x80[0] = lbl_8053CEF8;
+    self->unk_0x80[1] = lbl_8053CEF8;
+    self->unk_0x80[2] = lbl_8053CEFC;
+    self->unk_0x80[3] = lbl_8053CEFC;
+    self->unk_0x300 = 0;
+    self->unk_0x30C = 0;
+    self->unk_0xB0 = 0x0A040004;
+    self->unk_0x310 = -1;
+    self->unk_0x314 = -1;
+    self->unk_0x31C = (self->mParam >> 4) & 1;
+    if (self->unk_0x31C != 0) {
+        self->unk_0x60[0] = lbl_8053CF00;
+        self->unk_0x60[1] = lbl_8053CF00;
+        self->unk_0x60[2] = lbl_8053CF08;
+        self->unk_0x60[3] = lbl_8053CF08;
+        self->unk_0xC0 = 3;
+    }
+    self->mType = self->mParam & 0xF;
+    self->unk_0x308 = (self->mParam >> 8) & 0xFF;
+    self->unk_0x318 = 1;
+    self->unk_0x304 = 0;
+    self->unk_0xBC = 3;
+    if (self->mType == 3 || self->mType == 4 || self->mType == 5 || self->mType == 7) {
+        self->unk_0xC0 = 3;
+        self->unk_0x60[0] = lbl_8053CF0C;
+        self->unk_0x60[1] = lbl_8053CF10;
+        self->unk_0x60[2] = lbl_8053CF14;
+        self->unk_0x60[3] = lbl_8053CF18;
+        self->unk_0x80[0] = lbl_8053CF0C;
+        self->unk_0x80[1] = lbl_8053CF10;
+        self->unk_0x80[2] = lbl_8053CF14;
+        self->unk_0x80[3] = lbl_8053CF18;
+        self->unk_0x70[0] = lbl_8053CF04;
+        self->unk_0x70[1] = lbl_8053CF1C;
+        self->unk_0x70[2] = lbl_8053CF20;
+        self->unk_0x70[3] = lbl_8053CEB8;
+    }
+    self->unk_0x2F8 = 3;
+    switch (self->mType) {
+    case 1:
+    case 4:
+    case 6:
+    case 7:
+        self->unk_0x196 = 1;
+        self->unk_0x1A8 = 0;
+        break;
+    case 5:
+        self->unk_0x196 = 1;
+        self->unk_0x1A8 = 0;
+        self->unk_0xB8 = 1;
+        self->unk_0x318 = 0;
+        self->unk_0x2F8 = 4;
+        break;
+    case 3:
+        self->unk_0x196 = 1;
+    case 2:
+    default:
+        self->unk_0xB8 = 1;
+        self->unk_0x2F8 = 0;
+        break;
+    }
+}

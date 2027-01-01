@@ -2118,8 +2118,6 @@ extern "C" void fn_800BEBAC(J3DMaterial* self); /* J3DMaterial::initialize */
 typedef struct J3DMaterial {
     J3DMaterial() {
         vtable = lbl_8049A4A0;
-        mCurrentMtx[0] = 0x3CF3CF00;
-        mCurrentMtx[1] = 0x00F3CF3C;
         fn_800BEBAC(this);
     }
 

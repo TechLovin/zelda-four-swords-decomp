@@ -111,8 +111,11 @@ static inline u8 isHeightIgnored(s32 layer) {
 }
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    dst->z = z;
+    *(__vec2x32float__*)&dst->x = xy;
 }
 
 static inline s32 UnkActorManager_getCount(const UnkActorManager* self) {
@@ -144,13 +147,15 @@ extern "C" s32 fn_80227290(UnkActor* self, u32* types, s32 excludeId, f32 range)
         }
         for (u32* type = types; *type != 'NULL'; type++) {
             if (*type == actor->mType) {
-                UnkBox box(self->mBox);
+                UnkBox box;
                 Vec3f pos;
                 Vec3f otherPos;
+                UnkBox otherBox;
 
                 Vec3f_copy(&pos, &self->mPos);
                 Vec3f_copy(&otherPos, &actor->mPos);
-                UnkBox otherBox(actor->mBox);
+                box.set(self->mBox);
+                otherBox.set(actor->mBox);
 
                 box.move(pos.x, pos.y);
                 otherBox.move(otherPos.x, otherPos.y);

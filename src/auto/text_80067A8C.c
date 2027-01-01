@@ -400,11 +400,6 @@ public:
     /* 0x54 */ virtual void do_branchQuery(u16 code); /* TSequenceProcessor's */
     /* 0x58 */ virtual u32 do_branch_queryResult(); /* choice, -1: not yet, -2: none */
 
-    /* matched wrappers below still use these names */
-    void unkVirtual_0x48() { do_isReady(); }
-    void unkVirtual_0x4C() { do_jump_isReady(); }
-    void unkVirtual_0x58() { do_branch_queryResult(); }
-
     bool isStackEmpty() const { return getStack().mSize == 0; }
     void clearStack() { getStack().mSize = 0; }
 
@@ -4040,6 +4035,71 @@ s32 fn_80073938(u32 baudRate) {
     lbl_8053A770 = 0;
     lbl_8053A774 = 1;
     return 0;
+}
+
+s32 fn_800739A8(void* buffer, u32 count) {
+    char* buf = buffer;
+    u32 cmd;
+    BOOL enabled;
+    int qLen;
+    s32 xLen;
+    char* ptr;
+    s32 error;
+
+    if (lbl_8053A778 != EXI_MAGIC) {
+        return 2;
+    }
+
+    enabled = OSDisableInterrupts();
+    if (!EXILock(lbl_8053A770, lbl_8053A774, NULL)) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+
+    for (ptr = buf; (u32)(ptr - buf) < count; ptr++) {
+        if (*ptr == '\n') {
+            *ptr = '\r';
+        }
+    }
+
+    error = 0;
+    cmd = 0xA0010000;
+    while (count != 0) {
+        qLen = QueueLength();
+        if (qLen < 0) {
+            error = 3;
+            break;
+        }
+
+        if (qLen < 12 && qLen < count) {
+            continue;
+        }
+
+        if (!EXISelect(lbl_8053A770, lbl_8053A774, 3)) {
+            error = 3;
+            break;
+        }
+
+        EXIImm(lbl_8053A770, &cmd, 4, 1, NULL);
+        EXISync(lbl_8053A770);
+
+        while (qLen != 0 && count != 0) {
+            if (qLen < 4 && qLen < count) {
+                break;
+            }
+            xLen = (count < 4) ? (s32)count : 4;
+            EXIImm(lbl_8053A770, buf, xLen, 1, NULL);
+            buf += xLen;
+            count -= xLen;
+            qLen -= xLen;
+            EXISync(lbl_8053A770);
+        }
+        EXIDeselect(lbl_8053A770);
+    }
+
+    EXIUnlock(lbl_8053A770);
+    OSRestoreInterrupts(enabled);
+    return error;
 }
 
 static inline int QueueLength(void) {

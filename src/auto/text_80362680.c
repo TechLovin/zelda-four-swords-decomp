@@ -196,10 +196,6 @@ const s32 lbl_80474BA0[6] = { 0, 1, 2, 0, 3, 4 };
 const f32 lbl_80474BB8[3] = { 6.0f, 8.0f, 6.0f }; /* y offsets of directions 5 to 7 */
 const s32 lbl_80474BC4[4] = { 0, 1, 0, 2 };
 
-extern const f32 lbl_80542B0C;    /* 0.0f */
-extern const f32 lbl_80542B10;    /* 1.0f */
-extern const f32 lbl_80542B5C;    /* -1.0f */
-
 void fn_801F06F0(UnkActor_80362680* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 
 static inline void Mtx_clearTranslation(Mtx mtx) {

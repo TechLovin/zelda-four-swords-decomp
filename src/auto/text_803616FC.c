@@ -143,3 +143,67 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
+static inline void UnkPaletteMap_reset(UnkPaletteMap* self) {
+    u8 i;
+
+    for (i = 0; i < 16; i++) {
+        self->mEntries[i] = i;
+    }
+}
+
+static inline void UnkDrawParams_reset(UnkDrawParams* self) {
+    UnkPaletteMap_reset(&self->mPaletteMap);
+    self->mPaletteMap.unk_0x10.value = -1;
+    self->mPaletteMap.unk_0x14 = 0;
+    self->mMtx = 0;
+    self->unk_0x1C = 0;
+    self->unk_0x1D = 0;
+    self->unk_0x1E = 0;
+    self->unk_0x1F = 1;
+    self->unk_0x20 = 1;
+    self->unk_0x21 = 0;
+    self->unk_0x22 = 0;
+    self->unk_0x23 = 0;
+    self->unk_0x24 = 0;
+    self->unk_0x25 = 0;
+    self->unk_0x26 = 1;
+    self->unk_0x28 = 3;
+    self->unk_0x2C = 1;
+    self->unk_0x2D = 0;
+    self->unk_0x2E = 0;
+    self->unk_0x30 = -1;
+    self->unk_0x34 = 0;
+    self->unk_0x38 = 2;
+}
+
+void fn_803616FC(UnkActor* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    Vec3f savedPos;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x1F = 0;
+    Vec3f_copy(&savedPos, &self->mPos);
+    fn_801F06F0(self, lbl_804742F4, 0x279, 1.0f, 1.0f, &params, -1);
+    params.mPaletteMap.unk_0x10.rgba.a = 200;
+    if (self->unk_0x138 == NULL) {
+        fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_804742F4, 0x279, 0);
+    }
+
+    UnkDrawParams_reset(&params);
+    params.unk_0x1F = 0;
+    params.unk_0x1D = 1;
+    Mtx_clearTranslation(mtx);
+    Mtx_setRotationY(mtx, self->unk_0x2A4);
+    params.mMtx = &mtx;
+    self->mPos.y += -21.0f;
+    fn_801F06F0(self, lbl_804742F4, 0x27A, 1.0f, 1.0f, &params, -1);
+    self->mPos.y -= -21.0f;
+    params.mPaletteMap.unk_0x10.rgba.a = 200;
+    self->mPos.y += -10.5f;
+    if (self->unk_0x138 == NULL) {
+        fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_804742F4, 0x27A, 0);
+    }
+    self->mPos.y -= -10.5f;
+    Vec3f_copy(&self->mPos, &savedPos);
+}

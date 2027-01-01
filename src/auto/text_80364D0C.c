@@ -52,7 +52,6 @@ f32 fn_80093340(const f32* table, f32 y, f32 x); /* atan2, in radians */
 static inline s32 getCount(const UnkManager_80364D0C* self) { return self->mCount; }
 static inline UnkActor_80364D0C* getActor(const UnkManager_80364D0C* self, s32 index) { return self->mActors[index]; }
 
-static inline s32 getOwlIndex(const UnkActor_80364D0C* self) { return self->mOwlIndex; }
 static inline s32 getDirection(const UnkActor_80364D0C* self) { return self->mDirection; }
 
 static inline s16 atan2Angle(f32 y, f32 x) {
@@ -77,13 +76,13 @@ static inline void faceActor(UnkActor_80364D0C* self, const UnkActor_80364D0C* t
 }
 
 extern "C" void fn_80364D0C(UnkActor_80364D0C* self) {
-    s32 index = getOwlIndex(self);
+    s32 index = self->mOwlIndex;
 
     if (index < 0) {
         s32 count = getCount(fn_801F856C());
 
         for (s32 i = 0; i < count; i++) {
-            UnkActor_80364D0C* actor = fn_801F856C()->mActors[i];
+            UnkActor_80364D0C* actor = getActor(fn_801F856C(), i);
 
             if (actor != NULL && actor->mName == 'EOWL') {
                 self->mOwlIndex = i;
@@ -99,17 +98,7 @@ extern "C" void fn_80364D0C(UnkActor_80364D0C* self) {
         } else if (fn_80047204(&self->mPos, &owl->mPos) >= lbl_80542B58) {
             self->mDirection = 0;
         } else {
-            self->mAngle = atan2Angle(owl->mPos.y - self->mPos.y, owl->mPos.x - self->mPos.x);
-            u16 angle = self->mAngle;
-            if (angle >= 0x2000 && angle < 0x6000) {
-                self->mDirection = 0;
-            } else if (angle >= 0x6000 && angle < 0xA000) {
-                self->mDirection = 2;
-            } else if (angle >= 0xA000 && angle < 0xE000) {
-                self->mDirection = 1;
-            } else {
-                self->mDirection = 3;
-            }
+            faceActor(self, owl);
         }
         if (self->mDirection != oldDirection) {
             self->unk_0x26C = lbl_80474320[self->unk_0x238][self->mDirection];

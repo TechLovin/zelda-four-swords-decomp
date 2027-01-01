@@ -187,8 +187,6 @@ static inline void UnkActor_spawnChildren(UnkActor_80209280* self) {
     }
 }
 
-
-
 void fn_80209280(UnkActor_80209280* self) {
     Vec2f start;
 

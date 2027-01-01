@@ -119,19 +119,6 @@ static inline const UnkBox* getLayerBox(s32 layer) {
     return &scene->unk_0xDC;
 }
 
-/* Same code as fn_801CE010, inlined here */
-static inline void getScreenPos(UnkActor* self, const UnkBox* box, Vec3f* result) {
-    Vec3f_set(result, self->mPos.x, self->mPos.y - self->mPos.z, lbl_8053F0C8);
-    result->y = maxf(lbl_8053F0CC + box->top, result->y);
-}
-
-static inline void addCameraPoint(f32 x, f32 y) {
-    Vec3f point;
-
-    Vec3f_set(&point, x, y, lbl_8053F0C8);
-    fn_8030C210(lbl_8053AB10->unk_0x24, &point);
-}
-
 static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value) {
     if (camera->unk_0x7F5 == 0) {
         camera->unk_0x7F4 = 1;

@@ -180,6 +180,22 @@ static inline BOOL JKRAramPiece_sync(JKRAMCommand* command, BOOL isNonBlocking) 
     return TRUE;
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+/* JKRAramPiece::orderSync */
+BOOL fn_8007B268(s32 direction, u32 source, u32 destination, u32 length, void* block) {
+    JKRAMCommand* command;
+    BOOL result;
+
+    JKRAramPiece_lock();
+    command = JKRAramPiece_orderAsync(direction, source, destination, length, block, NULL);
+    result = JKRAramPiece_sync(command, FALSE);
+    fn_8007B5A8(command, 1);
+    JKRAramPiece_unlock();
+    return result;
+}
+#pragma pop
+
 void fn_8007B418(JKRAMCommand* command) {
     if (command->mTransferDirection == 1) {
         DCInvalidateRange((void*)command->mDst, command->mDataLength);

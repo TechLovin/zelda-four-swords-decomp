@@ -432,7 +432,10 @@ static inline void JUTXfb_delete(JUTXfb* self) {
 
 /* JMath::TAtanTable::get_: y / x is in 0..1 */
 static inline f32 TAtanTable_get(const f32* table, f32 y, f32 x) {
-    return 0.0f == x ? 0.0f : table[(int)(0.5f + 1024.0f * y / x)];
+    if (0.0f == x) {
+        return 0.0f;
+    }
+    return table[(int)(0.5f + 1024.0f * y / x)];
 }
 
 static inline u8 JSUHiByte(u16 value) {

@@ -134,16 +134,7 @@ void fn_801EC7B8(UnkActor* self) {
         times[i] = 1.0f;
     }
 
-    const UnkBox* box = getLayerBox(self->mLayer);
-    f32 goalX = 88.0f + box->left;
-    f32 middleY = 0.5f * (box->top + box->bottom);
-
-    for (int i = 0; i < self->mPlayerCount; i++) {
-        crossed[i] = TRUE;
-        times[i] = goalX;
-        count++;
-    }
-
+    count = self->mLayer;
     if (count > 0) {
         fn_801F0D20(self, 0x3A);
         int place = fn_80215E98(&self->mResults);

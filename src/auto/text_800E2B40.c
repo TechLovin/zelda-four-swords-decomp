@@ -54,7 +54,7 @@ typedef struct J3DModelLoader {
     /* 0x30 */ virtual void unkVirtual_0x30();
     /* 0x34 */ virtual void unkVirtual_0x34();
     /* 0x38 */ virtual void unkVirtual_0x38();
-    /* 0x3C */ virtual void unkVirtual_0x3C();
+    /* 0x3C */ virtual u32 calcSizeMaterial(const struct J3DMaterialBlock* block, u32 flags);
     /* 0x40 */ virtual u32 calcSizeMaterialTable(const struct J3DMaterialBlock* block, u32 flags);
 
     /* 0x04 */ void* mpModelData;

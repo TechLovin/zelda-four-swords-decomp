@@ -4099,7 +4099,7 @@ void fn_800A55E4(J3DAnmKeyLoader* self, J3DAnmTransformKey* anm, const J3DAnmTra
 }
 
 void fn_800A5680(J3DAnmKeyLoader* self, const J3DAnmTransformKeyData* data) {
-    fn_800A56A8(self, (void*)self->mAnm, (const void*)data);
+    fn_800A56A8(self, (J3DAnmTextureSRTKey*)self->mAnm, (const J3DAnmTextureSRTKeyData*)data);
 }
 
 void fn_800A58BC(J3DAnmKeyLoader* self, J3DAnmColorKey* anm, const J3DAnmColorKeyData* data);

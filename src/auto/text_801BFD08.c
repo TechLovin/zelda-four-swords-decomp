@@ -68,7 +68,7 @@ static inline void approach(f32* value, f32 target, f32 frames) {
     if (frames < lbl_80539D44[0]) {
         *value = target;
     } else {
-        *value += lbl_8053ED30 / frames * (target - *value);
+        *value += 1.0f / frames * (target - *value);
     }
 }
 

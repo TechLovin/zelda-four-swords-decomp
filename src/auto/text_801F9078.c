@@ -21,15 +21,8 @@ void* fn_804578F4(void* self, const UnkVec3f* pos, JKRHeap* heap, u8 numHandles)
 JKRHeap* fn_80085A10(u32 unitSize, u32 size, u32 alignment, JKRHeap* parent, bool errorFlag);
 }
 
-inline void* operator new(u32 size, JKRHeap* heap, s32 alignment) { return fn_8008440C(size, heap, alignment); }
-
-/* sound object */
-class UnkSoundObject_804578F4 {
-public:
-    UnkSoundObject_804578F4(const UnkVec3f* pos, JKRHeap* heap, u8 numHandles) {
-        fn_804578F4(this, pos, heap, numHandles);
-    }
-
+/* sound object, constructed by fn_804578F4 */
+struct UnkSoundObject_804578F4 {
     /* 0x00 */ u8 unk_0x00[0x5C];
 }; // size 0x5C
 

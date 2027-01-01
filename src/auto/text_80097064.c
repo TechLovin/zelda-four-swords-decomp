@@ -2886,9 +2886,9 @@ extern "C" void fn_8009F1B8(J2DTextBox* self, f32 x, f32 y, Mtx* mtx) {
     J2DPrint print;
     Mtx drawMtx;
 
-    fn_8009AB8C(&print, (JUTFont*)self->mFont, self->unk_0x10C[2], self->unk_0x10C[3], *(JUTColor*)&self->mCharColor,
+    fn_8009AB8C(&print, (JUTFont*)self->mFont, self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
                 *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
-    J2DPrint_setFontSize(&print, self->unk_0x10C[4], self->unk_0x10C[5]);
+    print.setFontSize(self->mFontSizeX, self->mFontSizeY);
     fn_800468F8(*mtx, pane->mGlobalMtx, drawMtx);
     fn_8005FDF4(drawMtx, 0);
     fn_8005E8B8(0);
@@ -2896,7 +2896,7 @@ extern "C" void fn_8009F1B8(J2DTextBox* self, f32 x, f32 y, Mtx* mtx) {
         fn_8005E8DC(i);
     }
     fn_8005B93C(1);
-    fn_8005B6BC(0, 1, 4, 0x3C, false, 0x7D); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
+    fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
     fn_8009AF54(&print, x + pane->mBounds.i.x, y + pane->mBounds.i.y);
     if (self->mStringPtr != 0) {
         fn_8009B090(&print, self->mStringPtr, 0.0001f + pane->mBounds.getWidth(), pane->mBounds.getHeight(),

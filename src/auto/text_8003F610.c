@@ -2713,6 +2713,31 @@ u32 fn_8003F938(void) {
     return consoleType;
 }
 
+#define OS_DBINTEGRATOR_PADDR 0x60
+#define OS_EXCEPTIONTABLE_PADDR 0x3000
+#define OS_EXCEPTION_MAX 15
+#define PPC_NOP 0x60000000
+
+extern u32* BI2DebugFlag_8053A3D4;
+
+// Labels inside the asm handlers of OS.c
+extern void __OSEVStart(void);
+extern void __OSEVEnd(void);
+extern void __OSEVSetNumber(void);
+extern void __OSDBINTSTART(void);
+extern void __OSDBINTEND(void);
+extern void __OSDBJUMPEND(void);
+extern void __DBVECTOR(void);
+
+extern void DCFlushRangeNoSync(void* addr, u32 length);
+extern void ICInvalidateRange(u8* addr, u32 nBytes);
+extern void OSDefaultExceptionHandler(__OSException exception, OSContext* context);
+
+static u32 __OSExceptionLocations[OS_EXCEPTION_MAX] = {
+    0x0100, 0x0200, 0x0300, 0x0400, 0x0500, 0x0600, 0x0700, 0x0800,
+    0x0900, 0x0C00, 0x0D00, 0x0F00, 0x1300, 0x1400, 0x1700,
+};
+
 extern u32 __OSSavedRegionStart;
 extern u32 __OSSavedRegionEnd;
 u32 OSGetResetCode(void);

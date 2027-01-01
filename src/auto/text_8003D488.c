@@ -505,26 +505,27 @@ void fn_8003EC9C(BitSet256* self, u32 index);
 BitSet256* fn_8003ECE4(BitSet256* self);
 }
 
-/* std::bitset<255>::reset */
-static inline void resetBit(BitSet256* self, u32 index) {
+/* The range check of std::bitset<255>::reset */
+static inline void checkResetIndex(u32 index) {
     if (index >= 255) {
         fn_8006B5F4(&__files[2], lbl_8045D3D0);
         fn_80067C9C();
     }
-    fn_8003EC9C(self, index);
 }
 
 /* JAUSection::TSectionData::resetRegisteredWaveBanks */
 static inline void JAUSectionData_resetWaveBanks(JAUSectionData* self) {
     for (u32 i = 0; i < 255; i++) {
-        resetBit(&self->mRegisteredWaveBanks, i);
+        checkResetIndex(i);
+        fn_8003EC9C(&self->mRegisteredWaveBanks, i);
     }
 }
 
 /* JAUSection::TSectionData::resetRegisteredBanks */
 static inline void JAUSectionData_resetBanks(JAUSectionData* self) {
     for (u32 i = 0; i < 255; i++) {
-        resetBit(&self->mRegisteredBanks, i);
+        checkResetIndex(i);
+        fn_8003EC9C(&self->mRegisteredBanks, i);
     }
 }
 

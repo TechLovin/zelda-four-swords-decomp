@@ -133,6 +133,34 @@ static inline void initPort(UnkStruct_804DB798* self, s32 port, UnkGbaProgram* p
     fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
 }
 
+static inline void initPortByLocal(s32 port, UnkGbaProgram* program, s32 programSize) {
+    UnkStruct_804DB798* self = &lbl_804DB798[port];
+
+    memset(self, 0, sizeof(UnkStruct_804DB798));
+    self->mPort = port;
+    self->mCallback = fn_80300A8C;
+    self->mProgram = program;
+    self->mProgramSize = programSize;
+    self->unk_0xDA = 0x1A;
+    self->unk_0xDC = 1;
+    self->unk_0xDD = 0;
+    self->unk_0xDE = 0;
+    fn_80042EBC(&self->mMessageQueue, &self->mMessage, 1);
+}
+
+static inline void initPortByIndex(s32 port, UnkGbaProgram* program, s32 programSize) {
+    memset(&lbl_804DB798[port], 0, sizeof(UnkStruct_804DB798));
+    lbl_804DB798[port].mPort = port;
+    lbl_804DB798[port].mCallback = fn_80300A8C;
+    lbl_804DB798[port].mProgram = program;
+    lbl_804DB798[port].mProgramSize = programSize;
+    lbl_804DB798[port].unk_0xDA = 0x1A;
+    lbl_804DB798[port].unk_0xDC = 1;
+    lbl_804DB798[port].unk_0xDD = 0;
+    lbl_804DB798[port].unk_0xDE = 0;
+    fn_80042EBC(&lbl_804DB798[port].mMessageQueue, &lbl_804DB798[port].mMessage, 1);
+}
+
 static inline void startPort(UnkStruct_804DB798* self, OSThread* thread, u8* stacks, s32 port, UnkGbaProgram* program,
                              s32 programSize) {
     initPort(self, port, program, programSize);
@@ -157,12 +185,12 @@ extern "C" void fn_803007D0(void) {
     setGameCode(lbl_8053ACBC, lbl_8053ACC4);
 
     for (i = 0; i < 4; i++) {
+        u8* stackEnd = lbl_804D7798[0] + (i * 0x1000 + 0x1000); // the stack grows down from its end
         OSThread* thread = &lbl_804D6B38[i];
         UnkStruct_804DB798* port = &lbl_804DB798[i];
 
         initPort(port, i, lbl_8053ACBC, lbl_8053ACC0);
-        // the stack grows down from its end
-        fn_8004581C(thread, fn_80300E1C, port, lbl_804D7798[0] + (i * 0x1000 + 0x1000), sizeof(lbl_804D7798[0]), 8, 0);
+        fn_8004581C(thread, fn_80300E1C, port, stackEnd, 0x1000, 8, 0);
         fn_80045D44(thread);
     }
 }

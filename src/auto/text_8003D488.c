@@ -393,6 +393,8 @@ struct JAUSectionBase {
 
 /* JAUSection::TSectionData, with its offsets in JAUSection */
 struct JAUSectionData {
+    inline JAUSectionData();
+
     /* 0x38 */ JAUDynamicSeqDataMgr mSeqDataMgr;
     /* 0x60 */ JSUPtrList unk_0x60;
     /* 0x6C */ BitSet256 mRegisteredWaveBanks;

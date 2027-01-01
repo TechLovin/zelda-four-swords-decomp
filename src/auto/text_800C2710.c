@@ -1578,6 +1578,7 @@ void* fn_800A6544(const void* base, u32 offset);
 void* fn_800A63F4(const void* base, u32 offset);
 J3DAnmTexPatternFullTable* fn_800A643C(const void* base, u32 offset);
 void* fn_800A6454(const void* base, u32 offset);
+void* fn_800A64B4(const void* base, u32 offset);
 u8* fn_800A64CC(const void* base, u32 offset);
 void* fn_800A64E4(const void* base, u32 offset);
 u16* fn_800A64FC(const void* base, u32 offset);

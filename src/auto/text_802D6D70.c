@@ -50,7 +50,12 @@ typedef struct UnkStruct_8053AAF8_04_0C {
     /* 0x3C8 */ UnkStruct_8053AAF8_04_0C_3C8 unk_0x3C8[1]; /* more than one, count unknown */
     /* 0x6E8 */ u8 pad_0x6E8[0x960];
     /* 0x1048 */ u64 unk_0x1048[10][10][8]; /* 4 bits per entry; the first dimension is a guess */
-    /* 0x2948 */ u8 pad_0x2948[0x10620];
+    /* 0x2948 */ u8 pad_0x2948[0xC00];
+    /* 0x3548 */ u32 unk_0x3548[10][10][32]; /* bit flags */
+    /* 0x6748 */ s32 unk_0x6748[8]; /* counters */
+    /* 0x6768 */ u32 unk_0x6768[10][10][32]; /* bit flags */
+    /* 0x9968 */ u8 unk_0x9968[10][10][256];
+    /* 0xFD68 */ u8 pad_0xFD68[0x3200];
     /* 0x12F68 */ u32 unk_0x12F68[32]; /* bit flags */
     /* 0x12FE8 */ u32 unk_0x12FE8[32]; /* bit flags, count unknown */
     /* 0x13068 */ u8 pad_0x13068[0x20];

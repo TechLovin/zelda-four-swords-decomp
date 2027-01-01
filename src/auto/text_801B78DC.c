@@ -48,6 +48,10 @@ u8 fn_801D0B44(UnkActor* self, s32 player);                    /* can the player
 f32 fn_801D0DA0(UnkActor* self, s32 player, const Vec3f* pos); /* squared distance to the player */
 Vec3f* fn_8023E724(s32 player);                                /* the player's position */
 
+static inline f32 fabsf(f32 x) {
+    return __fabsf(x);
+}
+
 static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
     self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
     return self->mRandomSeed;

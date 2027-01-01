@@ -1428,7 +1428,7 @@ static inline void J3DTevStage_setTevSwapModeInfo(J3DTevStage* self, const J3DTe
 }
 
 #pragma cplusplus on
-static inline void J2DTevStage_setTevColorAB(J3DTevStage* self, u8 a, u8 b) {
+static inline void J2DTevStage_setTevColorAB(J3DTevStage* self, u32 a, u32 b) {
     self->mTevColorAB = (a << 4) | b;
 }
 

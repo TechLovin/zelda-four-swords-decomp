@@ -92,7 +92,7 @@ static inline void updateEmitters(UnkClass_8035E394* self) {
         fn_8013CB44(self->mEmitter2, &self->mPos, -1, -1, 1);
     }
     if (fn_8035C15C(self, 10) == TRUE) {
-        fn_8035C1C4(self, 10, lbl_80472718.unk_0x18[self->mParams & 7]);
+        fn_8035C1C4(self, 10, lbl_80472730[self->mParams & 7]);
     }
 }
 

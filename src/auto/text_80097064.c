@@ -1088,9 +1088,9 @@ public:
     }
 
     /* 0x148 */ J2DMaterial* mFrameMaterial[4];
-    /* 0x158 */ u8 unk_0x158[0x8];
+    /* 0x158 */ u16 mFrameMaterialIndex[4];
     /* 0x160 */ J2DMaterial* mContentsMaterial;
-    /* 0x164 */ u8 unk_0x164[0x2];
+    /* 0x164 */ u16 mContentsMaterialIndex;
     /* 0x166 */ u16 mAnmVisibilityIndex;
     /* 0x168 */ u16 mVtxColorIndex[4];
     /* 0x170 */ u8 unk_0x170; // bit per material allocated by the window itself, 0x10 for the contents
@@ -3957,6 +3957,26 @@ extern "C" void fn_800A354C(J2DWindowEx* self, bool useBlackWhite) {
         }
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800A3670(J2DWindowEx* self, J3DTevStage* stage, J2DWindowEx::stage_enum type) {
+    J2DTevStageArgs colorArgs[6] = {
+        {15, 8, 10, 15}, {15, 8, 10, 15}, {15, 10, 0, 15}, {2, 4, 8, 15}, {2, 4, 8, 15}, {15, 15, 15, 10},
+    };
+    J2DTevStageArgs alphaArgs[6] = {
+        {7, 4, 5, 7}, {5, 7, 7, 7}, {7, 5, 0, 7}, {1, 2, 4, 7}, {7, 7, 7, 2}, {7, 7, 7, 5},
+    };
+    J2DTevStageOp ops[6] = {
+        {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 1, 0},
+    };
+
+    J2DTevStage_setTevColorAB(stage, colorArgs[type].a, colorArgs[type].b);
+    J2DTevStage_setTevColorCD(stage, colorArgs[type].c, colorArgs[type].d);
+    J2DTevStage_setTevColorOp(stage, ops[type].op, ops[type].bias, ops[type].scale, ops[type].clamp, ops[type].reg);
+    J2DTevStage_setTevAlphaABCD(stage, alphaArgs[type].a, alphaArgs[type].b, alphaArgs[type].c, alphaArgs[type].d);
+    J2DTevStage_setTevAlphaOp(stage, ops[type].op, ops[type].bias, ops[type].scale, ops[type].clamp, ops[type].reg);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 

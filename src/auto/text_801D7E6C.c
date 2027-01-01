@@ -95,3 +95,52 @@ static inline void scaleEmitters(UnkActor_801D7E6C* self) {
     }
 }
 
+void fn_801D7E6C(UnkActor_801D7E6C* self) {
+    fn_801D0ED0(self);
+    self->unk_0x60.x = lbl_8053F1B4;
+    self->unk_0x60.y = lbl_8053F1B4;
+    self->unk_0x68.x = lbl_8053F1B8;
+    self->unk_0x68.y = lbl_8053F1B8;
+    self->unk_0x70.x = self->unk_0x60.x;
+    self->unk_0x70.y = self->unk_0x60.y;
+    self->unk_0x78.x = self->unk_0x68.x;
+    self->unk_0x78.y = self->unk_0x68.y;
+    self->unk_0x80.x = lbl_8053F1B4;
+    self->unk_0x80.y = lbl_8053F1B4;
+    self->unk_0x88.x = lbl_8053F1B8;
+    self->unk_0x88.y = lbl_8053F1B8;
+    self->unk_0xB0 = 4;
+    self->unk_0x98 = 2;
+    self->unk_0x230 |= 0x300;
+    self->unk_0x114 = 2;
+    self->unk_0x194 = 1;
+
+    if (fn_801CD2F8(self->mLayer)) {
+        fn_801D2608(&self->mAnim, lbl_8053A140, 1);
+        fn_801D22DC(&self->mAnim, 0, 2, 0);
+    } else {
+        self->unk_0x2A8 = fn_8013CC50(self->mLayer, &self->mPos, 0x226, 1, 2, NULL, NULL, 1, lbl_8053F1B4);
+        self->unk_0x2AC = fn_8013CC50(self->mLayer, &self->mPos, 0x227, 1, 2, NULL, NULL, 1, lbl_8053F1B4);
+    }
+
+    // fn_801D7DB4 (set scale) inlined, with the scales 1.0f and 0.0f
+    if (fn_801CD2F8(self->mLayer)) {
+        self->mScale.x = lbl_8053F1B4;
+        self->mScale.y = lbl_8053F1B4;
+        self->mScale.z = lbl_8053F1B4;
+        Vec2f_set(&self->unk_0x60, lbl_8053F1A4, lbl_8053F1A4);
+        Vec2f_set(&self->unk_0x68, lbl_8053F1A8, lbl_8053F1A8);
+        Vec2f_set(&self->unk_0x70, lbl_8053F1AC, lbl_8053F1AC);
+        Vec2f_set(&self->unk_0x78, lbl_8053F1B0, lbl_8053F1B0);
+        scaleEmitters(self);
+    } else {
+        self->mScale.x = lbl_8053F1BC;
+        self->mScale.y = lbl_8053F1BC;
+        self->mScale.z = lbl_8053F1BC;
+        Vec2f_set(&self->unk_0x60, lbl_8053F1C0, lbl_8053F1C0);
+        Vec2f_set(&self->unk_0x68, lbl_8053F1BC, lbl_8053F1BC);
+        Vec2f_set(&self->unk_0x70, lbl_8053F1C0, lbl_8053F1C0);
+        Vec2f_set(&self->unk_0x78, lbl_8053F1BC, lbl_8053F1BC);
+        scaleEmitters(self);
+    }
+}

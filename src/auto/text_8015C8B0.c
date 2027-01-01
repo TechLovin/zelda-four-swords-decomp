@@ -174,6 +174,10 @@ void fn_8015C8B0(UnkActor_8015C8B0* self) {
     Mtx mtx;
     s32 arg7;
 
+    if ((self->mParams >> 27) != 0 && !self->unkVirtual_0x34()) {
+        return;
+    }
+
     UnkDrawParams_init(&params);
     Mtx_setTranslation(mtx, lbl_8053D520, lbl_8053D520, lbl_8053D520);
     if (self->unk_0x264 == 1) {
@@ -181,18 +185,21 @@ void fn_8015C8B0(UnkActor_8015C8B0* self) {
     }
 
     params.unk_0x30 = self->unk_0x150;
-    Mtx_setRotationScale(mtx, lbl_8053D520, self->mRotationY / lbl_8053D524, lbl_8053D520, lbl_8053D528);
+    Mtx_setRotationScale(mtx, lbl_8053D520, self->mRotationY / lbl_8053D524, lbl_8053D520, 1.0f);
     params.mMtx = &mtx;
     arg7 = 0;
     if (self->unk_0x260 != 0) {
         arg7 = 1;
     }
     if (self->mLayer == 8 && self->unk_0x260 != 0) {
-        Mtx_setRotationScale(mtx, lbl_8053D520, self->mRotationY / lbl_8053D524, lbl_8053D520, lbl_8053D52C);
+        f32 rotationY = self->mRotationY / lbl_8053D524;
+        f32 scale = 2.0f;
+
+        Mtx_setRotationScale(mtx, lbl_8053D520, rotationY, lbl_8053D520, scale);
         params.mMtx = &mtx;
-        fn_801F06F0(self, lbl_804660F8, self->unk_0x258 + 0x155, lbl_8053D528, lbl_8053D528, &params, -1);
+        fn_801F06F0(self, lbl_804660F8, self->unk_0x258 + 0x155, 1.0f, 1.0f, &params, -1);
         fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, 0x176, 0, 2, -1, 0, 0, 0);
     } else {
-        fn_801F02BC(self, lbl_804660F8, self->unk_0x258 + 0x155, lbl_8053D528, lbl_8053D528, &params, -1, arg7, 0);
+        fn_801F02BC(self, lbl_804660F8, self->unk_0x258 + 0x155, 1.0f, 1.0f, &params, -1, arg7, 0);
     }
 }

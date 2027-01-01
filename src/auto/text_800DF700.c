@@ -338,6 +338,55 @@ typedef struct J3DFog {
 } J3DFog; /* size = 0x2C */
 #pragma cplusplus reset
 
+typedef struct J3DColorChanInfo {
+    /* 0x0 */ u8 mEnable;
+    /* 0x1 */ u8 mMatSrc;
+    /* 0x2 */ u8 mLightMask;
+    /* 0x3 */ u8 mDiffuseFn;
+    /* 0x4 */ u8 mAttnFn;
+    /* 0x5 */ u8 mAmbSrc;
+    /* 0x6 */ u8 pad[2];
+} J3DColorChanInfo; /* size = 0x8 */
+
+extern const J3DColorChanInfo lbl_8053BBD8; /* j3dDefaultColorChanInfo */
+
+static inline u32 calcColorChanID(u16 enable, u8 matSrc, u32 lightMask, u8 ambSrc, u32 diffuseFn, u32 attnFn) {
+    u32 reg = 0;
+    reg = (reg & ~0x0002) | (enable << 1);
+    reg = (reg & ~0x0001) | matSrc;
+    reg = (reg & ~0x0040) | (ambSrc << 6);
+    reg = (reg & ~0x0004) | ((lightMask & 0x01 ? 1 : 0) << 2);
+    reg = (reg & ~0x0008) | ((lightMask & 0x02 ? 1 : 0) << 3);
+    reg = (reg & ~0x0010) | ((lightMask & 0x04 ? 1 : 0) << 4);
+    reg = (reg & ~0x0020) | ((lightMask & 0x08 ? 1 : 0) << 5);
+    reg = (reg & ~0x0800) | ((lightMask & 0x10 ? 1 : 0) << 11);
+    reg = (reg & ~0x1000) | ((lightMask & 0x20 ? 1 : 0) << 12);
+    reg = (reg & ~0x2000) | ((lightMask & 0x40 ? 1 : 0) << 13);
+    reg = (reg & ~0x4000) | ((lightMask & 0x80 ? 1 : 0) << 14);
+    reg = (reg & ~0x0180) | ((attnFn == 0 ? 0 : diffuseFn) << 7);
+    reg = (reg & ~0x0200) | ((attnFn != 2) << 9);
+    reg = (reg & ~0x0400) | ((attnFn != 0) << 10);
+    return reg;
+}
+
+#pragma cplusplus on
+typedef struct J3DColorChan {
+    J3DColorChan() {
+        /* the original compares the u8 with 0xFFFF here, which is never true */
+        u32 ambSrc = lbl_8053BBD8.mAmbSrc == 0xFFFF ? 0 : lbl_8053BBD8.mAmbSrc;
+        mColorChanID = calcColorChanID(lbl_8053BBD8.mEnable, lbl_8053BBD8.mMatSrc, lbl_8053BBD8.mLightMask, ambSrc,
+                                       lbl_8053BBD8.mDiffuseFn, lbl_8053BBD8.mAttnFn);
+    }
+    J3DColorChan(const J3DColorChanInfo& info) {
+        u32 ambSrc = info.mAmbSrc == 0xFF ? 0 : info.mAmbSrc;
+        mColorChanID =
+            calcColorChanID(info.mEnable, info.mMatSrc, info.mLightMask, ambSrc, info.mDiffuseFn, info.mAttnFn);
+    }
+
+    /* 0x0 */ u16 mColorChanID;
+} J3DColorChan; /* size = 0x2 */
+#pragma cplusplus reset
+
 typedef struct J3DMaterialFactory_v21 {
     /* 0x00 */ u16 mMaterialNum;
     /* 0x04 */ J3DMaterialInitData_v21* mpMaterialInitData;

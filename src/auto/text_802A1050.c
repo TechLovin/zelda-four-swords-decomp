@@ -15,42 +15,54 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; /* size = 0xC */
 
-typedef struct UnkSoundObj UnkSoundObj;
+#pragma cplusplus on
 
-typedef struct UnkSoundObjVtbl {
-    /* 0x00 */ u8 unk_0x00[0x14];
-    /* 0x14 */ void (*startSound)(UnkSoundObj* self, u32* id);
-} UnkSoundObjVtbl;
+// Passed by value: the callee gets a pointer to the caller's copy.
+class SoundID {
+public:
+    SoundID(u32 id) { mId = id; }
+    SoundID(const SoundID& other) { mId = other.mId; }
 
-struct UnkSoundObj {
-    /* 0x0 */ u8 unk_0x0[0x8];
-    /* 0x8 */ UnkSoundObjVtbl* vtbl;
+    /* 0x0 */ u32 mId;
 };
 
-typedef struct UnkActor UnkActor;
+class UnkSound {
+public:
+    /* 0x0 */ u32 unk_0x0;
+    /* 0x4 */ u32 unk_0x4;
 
-typedef struct UnkActorVtbl {
-    /* 0x00 */ u8 unk_0x00[0x24];
-    /* 0x24 */ void (*unk_0x24)(UnkActor* self);
-} UnkActorVtbl;
-
-struct UnkActor {
-    /* 0x0 */ UnkActorVtbl* vtbl;
+    /* 0x08 */ virtual void unk_vt08();
+    /* 0x0C */ virtual void unk_vt0C();
+    /* 0x10 */ virtual void unk_vt10();
+    /* 0x14 */ virtual void unk_vt14(SoundID soundID);
 };
 
-typedef struct UnkClass_8029E888 {
+class UnkActor {
+public:
+    /* 0x08 */ virtual void unk_vt08();
+    /* 0x0C */ virtual void unk_vt0C();
+    /* 0x10 */ virtual void unk_vt10();
+    /* 0x14 */ virtual void unk_vt14();
+    /* 0x18 */ virtual void unk_vt18();
+    /* 0x1C */ virtual void unk_vt1C();
+    /* 0x20 */ virtual void unk_vt20();
+    /* 0x24 */ virtual void unk_vt24();
+};
+
+struct UnkClass_8029E888 {
     /* 0x00 */ u8 unk_0x00[0x4];
-    /* 0x04 */ UnkSoundObj* mSoundObj;
+    /* 0x04 */ UnkSound* mSound;
     /* 0x08 */ u8 unk_0x08[0x18];
     /* 0x20 */ s32 mTileIndex;
     /* 0x24 */ u16 mTile;
-} UnkClass_8029E888;
+};
 
-typedef struct UnkStruct_8053AB10 {
+struct UnkStruct_8053AB10 {
     /* 0x00 */ u8 unk_0x00[0x20];
     /* 0x20 */ void* unk_0x20;
-} UnkStruct_8053AB10;
+};
 
+extern "C" {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern UnkClass_8029E888* lbl_8053AC98;
 extern const f32 lbl_80540790; /* 1.0f */
@@ -66,6 +78,7 @@ void fn_802D782C(void* self, u8 value);
 void fn_802D7D00(void* self, s32 layer, s32 index, u8 value);
 s32 fn_802F9908(void* self, s32 layer, s32 index);
 void fn_802F9974(void* self, s32 layer, s32 index, u16 tile);
+}
 
 static inline void Vec2_set(UnkVec2_80226AE0* self, f32 x, f32 y) {
     self->x = x;
@@ -77,7 +90,9 @@ static inline void writeTile(s32 layer, s32 index, s32 tile) {
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
 }
 
-static inline void updateSlot(s32 layer, s32 slot) {
+static inline void updateSlot(s32 layer, s32 index) {
+    s32 slot = fn_802D4C10(fn_802D6A9C(), layer, index);
+
     if (slot != -1) {
         fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
     }
@@ -90,14 +105,16 @@ static inline void setTile(UnkClass_8029E888* self, const Vec3f* pos, s32 layer,
     Vec2_set(&tilePos, pos->x, pos->y);
     self->mTileIndex = fn_80226BC4(&tilePos, layer & 0xFE);
     writeTile(layer, self->mTileIndex, tile);
-    updateSlot(layer, fn_802D4C10(fn_802D6A9C(), layer, self->mTileIndex));
+    updateSlot(layer, self->mTileIndex);
 }
 
-void fn_802A1050(UnkClass_8029E888* self, const Vec3f* pos) {
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802A1050(UnkClass_8029E888* self, const Vec3f* pos) {
     UnkVec2_80226AE0 tilePos;
     UnkActor* actor;
     s32 id;
-    u32 soundId;
 
     Vec2_set(&tilePos, pos->x, pos->y);
     self->mTileIndex = fn_80226BC4(&tilePos, 0);
@@ -119,7 +136,7 @@ void fn_802A1050(UnkClass_8029E888* self, const Vec3f* pos) {
                 id = fn_801F9484(fn_801F856C(), 'STON', 0, pos, 0, -1, -1);
                 actor = fn_801F666C(fn_801F856C(), id);
                 if (actor != NULL) {
-                    actor->vtbl->unk_0x24(actor);
+                    actor->unk_vt24();
                 }
                 break;
             case 0x5F:
@@ -127,16 +144,16 @@ void fn_802A1050(UnkClass_8029E888* self, const Vec3f* pos) {
                 id = fn_801F9484(fn_801F856C(), 'YASI', 0, pos, 0, -1, -1);
                 actor = fn_801F666C(fn_801F856C(), id);
                 if (actor != NULL) {
-                    actor->vtbl->unk_0x24(actor);
+                    actor->unk_vt24();
                 }
                 break;
             case 0xE5:
                 setTile(lbl_8053AC98, pos, 0, 0x9D);
                 fn_8013CC50(0, pos, 0xF9, 1, 0, NULL, NULL, 1, lbl_80540790);
                 fn_8013CC50(0, pos, 0xFA, 1, 0, NULL, NULL, 1, lbl_80540790);
-                soundId = 0x50045;
-                self->mSoundObj->vtbl->startSound(self->mSoundObj, &soundId);
+                self->mSound->unk_vt14(0x50045);
                 break;
         }
     }
 }
+#pragma cplusplus reset

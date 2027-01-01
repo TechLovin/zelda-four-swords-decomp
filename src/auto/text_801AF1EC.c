@@ -61,9 +61,120 @@ u8 fn_801F2B7C(UnkActor* self, s32 arg1, s32 arg2, s32 arg3);
 u8 fn_801F305C(UnkActor* self);
 u8 fn_80237948(s32 index, f32* pos);
 
-static inline void Rect_set(Rect* self, f32 x1, f32 y1, f32 x2, f32 y2) {
-    self->x1 = x1;
-    self->y1 = y1;
-    self->x2 = x2;
-    self->y2 = y2;
+/* rect around unk_0x26C */
+static inline void setRect(UnkActor* self, f32 x1, f32 y1, f32 x2, f32 y2) {
+    f32 x = self->unk_0x26C.x;
+    f32 y = self->unk_0x26C.y;
+
+    self->unk_0x060.x1 = x1 + x;
+    self->unk_0x060.y1 = y1 + y;
+    self->unk_0x060.x2 = x2 + x;
+    self->unk_0x060.y2 = y2 + y;
+}
+
+void fn_801AF1EC(UnkActor* self) {
+    s32 direction = -1;
+    s32 player = -1;
+    s32 i;
+    s32 state;
+    f32 x1;
+    f32 y1;
+    f32 x2;
+    f32 y2;
+    f32 x;
+    f32 y;
+
+    for (i = 0; i < 4; i++) {
+        if (player < 0) {
+            player = fn_801F285C(self, NULL, NULL, 1, i);
+        }
+    }
+
+    state = self->unk_0x258;
+    switch (state) {
+    case 0:
+    case 4:
+        if (state == 0) {
+            self->unk_0x060.x1 = lbl_8053E868 + self->unk_0x26C.x;
+            self->unk_0x060.y1 = lbl_8053E86C + self->unk_0x26C.y;
+            self->unk_0x060.x2 = lbl_8053E84C + self->unk_0x26C.x;
+            self->unk_0x060.y2 = lbl_8053E864 + self->unk_0x26C.y;
+        } else {
+            self->unk_0x060.x1 = lbl_8053E86C + self->unk_0x26C.x;
+            self->unk_0x060.y1 = lbl_8053E874 + self->unk_0x26C.y;
+            self->unk_0x060.x2 = lbl_8053E864 + self->unk_0x26C.x;
+            self->unk_0x060.y2 = lbl_8053E870 + self->unk_0x26C.y;
+        }
+        self->unk_0x080 = self->unk_0x060;
+        fn_801F2B7C(self, -100, -1, 1);
+        break;
+    case 2:
+        self->unk_0x060.x1 = lbl_8053E87C + self->unk_0x26C.x;
+        self->unk_0x060.y1 = lbl_8053E87C + self->unk_0x26C.y;
+        self->unk_0x060.x2 = lbl_8053E878 + self->unk_0x26C.x;
+        self->unk_0x060.y2 = lbl_8053E878 + self->unk_0x26C.y;
+        if (player >= 0) {
+            fn_801EEC98(self, self->mId, NULL, &direction, NULL, NULL, player, 2);
+            if (direction >= 0 && (direction & 2) && fn_801F305C(self)) {
+                fn_801F2618(self, NULL, 0);
+                return;
+            }
+        }
+        /* fallthrough */
+    case 1:
+        self->unk_0x060.x1 = lbl_8053E884 + self->unk_0x26C.x;
+        self->unk_0x060.y1 = lbl_8053E86C + self->unk_0x26C.y;
+        self->unk_0x060.x2 = lbl_8053E880 + self->unk_0x26C.x;
+        self->unk_0x060.y2 = lbl_8053E864 + self->unk_0x26C.y;
+        self->unk_0x080 = self->unk_0x060;
+        fn_801F2B7C(self, -100, -1, 1);
+        break;
+    case 6:
+        self->unk_0x060.x1 = lbl_8053E87C + self->unk_0x26C.x;
+        self->unk_0x060.y1 = lbl_8053E87C + self->unk_0x26C.y;
+        self->unk_0x060.x2 = lbl_8053E878 + self->unk_0x26C.x;
+        self->unk_0x060.y2 = lbl_8053E878 + self->unk_0x26C.y;
+        if (player >= 0) {
+            fn_801EEC98(self, self->mId, NULL, &direction, NULL, NULL, player, 2);
+            if (direction >= 0 && !(direction & 2) && fn_801F305C(self)) {
+                fn_801F2618(self, NULL, 0);
+                return;
+            }
+        }
+        /* fallthrough */
+    case 5:
+        self->unk_0x060.x1 = lbl_8053E86C + self->unk_0x26C.x;
+        self->unk_0x060.y1 = lbl_8053E884 + self->unk_0x26C.y;
+        self->unk_0x060.x2 = lbl_8053E864 + self->unk_0x26C.x;
+        self->unk_0x060.y2 = lbl_8053E880 + self->unk_0x26C.y;
+        self->unk_0x080 = self->unk_0x060;
+        fn_801F2B7C(self, -100, -1, 1);
+        break;
+    }
+
+    x1 = self->unk_0x060.x1;
+    y1 = self->unk_0x060.y1;
+    x2 = self->unk_0x060.x2;
+    y2 = self->unk_0x060.y2;
+    x = self->mPos.x;
+    y = self->mPos.y;
+    for (i = 0; i < 4; i++) {
+        s32 hit = fn_801F285C(self, NULL, NULL, 0, i);
+
+        if (hit >= 0) {
+            Vec2f center;
+
+            x1 += x;
+            y1 += y;
+            x2 += x;
+            y2 += y;
+            center.x = lbl_8053E844 * (x1 - x2) + x2;
+            center.y = lbl_8053E844 * (y1 - y2) + y2;
+            if (fn_80237948(hit, &center.x)) {
+                fn_8013CC50(self->mLayer, &self->mPos, 0x117, 0, 1, 0, 0, 1, lbl_8053E840);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x118, 0, 1, 0, 0, 1, lbl_8053E840);
+                fn_801F0E34(self, 0x400D1, 0);
+            }
+        }
+    }
 }

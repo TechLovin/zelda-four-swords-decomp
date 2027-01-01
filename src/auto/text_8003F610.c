@@ -5518,6 +5518,7 @@ void AlarmHandler(OSAlarm* alarm, OSContext* context) {
     fn_80049868(executing_8053A508);
 }
 
+#pragma auto_inline on
 void fn_8004979C(void) {
     DVDCommandBlock* finished;
 
@@ -5541,6 +5542,7 @@ void fn_8004979C(void) {
             break;
     }
 }
+#pragma auto_inline reset
 
 void fn_80049868(DVDCommandBlock* block) {
     fn_80047B54(&lbl_804B5900, fn_80049898);
@@ -5585,6 +5587,68 @@ void cbForStateMotorStopped(u32 intType) {
             OSCreateAlarm(&lbl_804B5950);
             OSSetAlarm(&lbl_804B5950, OSMillisecondsToTicks(1150), AlarmHandler);
             break;
+    }
+}
+
+void stateReady(void) {
+    DVDCommandBlock* finished;
+
+    if (!__DVDCheckWaitingQueue()) {
+        executing_8053A508 = NULL;
+        return;
+    }
+
+    if (PauseFlag_8053A514) {
+        PausingFlag_8053A518 = TRUE;
+        executing_8053A508 = NULL;
+        return;
+    }
+
+    executing_8053A508 = __DVDPopWaitingQueue();
+
+    if (FatalErrorFlag_8053A520) {
+        executing_8053A508->state = -1;
+        finished = executing_8053A508;
+        executing_8053A508 = &DummyCommandBlock_804B5920;
+        if (finished->callback) {
+            (finished->callback)(-1, finished);
+        }
+        stateReady();
+        return;
+    }
+
+    CurrCommand_8053A524 = executing_8053A508->command;
+
+    if (ResumeFromHere_8053A530) {
+        switch ((s32)ResumeFromHere_8053A530) {
+            case 2:
+                executing_8053A508->state = 11;
+                DVDLowWaitCoverClose(cbForStateMotorStopped);
+                break;
+            case 3:
+                executing_8053A508->state = 4;
+                DVDLowWaitCoverClose(cbForStateMotorStopped);
+                break;
+            case 4:
+                executing_8053A508->state = 5;
+                DVDLowWaitCoverClose(cbForStateMotorStopped);
+                break;
+            case 1:
+            case 6:
+            case 7:
+                executing_8053A508->state = 3;
+                fn_8004979C();
+                break;
+            case 5:
+                executing_8053A508->state = -1;
+                __DVDStoreErrorCode(CancelLastError_8053A534);
+                DVDLowStopMotor(cbForStateError);
+                break;
+        }
+        ResumeFromHere_8053A530 = 0;
+    } else {
+        executing_8053A508->state = 1;
+        stateBusy_80049C44(executing_8053A508);
     }
 }
 

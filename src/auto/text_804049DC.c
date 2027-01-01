@@ -24,8 +24,10 @@ public:
     /* 0x38 */ virtual void unk_0x38();
     /* 0x3C */ virtual J2DPane* search(u64 tag);
 
+    void hide() { mVisible = false; }
+
     /* 0x04 */ u8 unk_0x04[0xB0 - 0x4];
-    /* 0xB0 */ u8 mVisible;
+    /* 0xB0 */ bool mVisible;
 };
 
 /* A layout pane and its movement (see fn_80402E08). */

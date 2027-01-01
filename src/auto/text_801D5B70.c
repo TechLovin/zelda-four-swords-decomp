@@ -79,18 +79,22 @@ static inline f32 invSqrt(f32 x) {
 
 /* Finds a player in range and the position to reach in that player's direction */
 static inline u8 getPosTowardsPlayer(UnkActor* self, Vec2f* out) {
+    u8 found = FALSE;
     s32 player = fn_801D05F8(self, &self->mPos, lbl_8053F124);
 
     if (player >= 0) {
         Vec3f* playerPos = fn_8023E724(player);
-        f32 x = playerPos->x;
-        f32 y = playerPos->y;
+        f32 playerX = playerPos->x;
+        f32 playerY = playerPos->y;
 
+        found = TRUE;
         if (out != NULL) {
+            f32 x;
+            f32 y;
             f32 lengthSq;
 
-            y -= self->mPos.y;
-            x -= self->mPos.x;
+            y = playerY - self->mPos.y;
+            x = playerX - self->mPos.x;
             if (x * x + y * y <= lbl_8053F0D0 * lbl_80539D44[0]) {
                 x = lbl_8053F0D8;
                 y = lbl_8053F0C8;
@@ -111,4 +115,27 @@ static inline u8 getPosTowardsPlayer(UnkActor* self, Vec2f* out) {
         return TRUE;
     }
     return FALSE;
+}
+
+void fn_801D5B70(UnkActor* self) {
+    if (self->unk_0x24C >= self->unk_0x250) {
+        if (fn_801CD2F8(self->mLayer)) {
+            if (self->unk_0x5D0 == 0) {
+                fn_801D5D84(self, 21);
+            } else if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053F120 &&
+                       getPosTowardsPlayer(self, &self->unk_0x5C4)) {
+                fn_801D5D84(self, 17);
+            } else {
+                fn_801D5D84(self, 15);
+            }
+        } else if (self->unk_0x5D0 == 0) {
+            if (self->unk_0x108 <= 12) {
+                fn_801D5D84(self, 12);
+            } else {
+                fn_801D5D84(self, 23);
+            }
+        } else {
+            fn_801D5D84(self, 12);
+        }
+    }
 }

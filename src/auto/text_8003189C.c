@@ -23,8 +23,8 @@ struct JASWaveInfo {
     /* 0x0C */ s32 unk_0x0C;
     /* 0x10 */ s32 unk_0x10;
     /* 0x14 */ s32 unk_0x14;
-    /* 0x18 */ s32 unk_0x18;
-    /* 0x1C */ s32 unk_0x1C;
+    /* 0x18 */ u32 unk_0x18;
+    /* 0x1C */ u32 unk_0x1C;
     /* 0x20 */ s16 unk_0x20;
     /* 0x22 */ s16 unk_0x22;
     /* 0x24 */ const u32* unk_0x24;
@@ -561,13 +561,12 @@ extern "C" void fn_80032D54(JASAramStream* self) {
     }
     for (int i = 0; i < self->mChannelNum; i++) {
         static const u32 one = 1;
-        u32 sampleCount = self->mBufCount * (self->mFormat == 0 ? lbl_8053A370 * 16 / 9 : lbl_8053A370 / 2);
         JASWaveInfo waveInfo;
         waveInfo.mFormat = format;
         waveInfo.unk_0x10 = -1;
         waveInfo.unk_0x14 = 0;
-        waveInfo.unk_0x18 = sampleCount;
-        waveInfo.unk_0x1C = sampleCount;
+        waveInfo.unk_0x18 = self->mBufCount * JASAramStream_getBlockSamples(self);
+        waveInfo.unk_0x1C = waveInfo.unk_0x18;
         waveInfo.unk_0x20 = 0;
         waveInfo.unk_0x22 = 0;
         waveInfo.unk_0x24 = &one;

@@ -101,7 +101,6 @@ extern "C" void fn_8035A860(UnkActor_8035A860* self, s32 player, f32 speed) {
         if (stretch > lbl_805428C4) {
             stretch = lbl_805428C4;
         }
-
         if (self->unk_0x244 == 0) {
             if (self->mAngle * speed >= lbl_8054286C) {
                 size = lbl_80542878 - stretch;

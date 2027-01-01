@@ -160,7 +160,7 @@ void fn_8021B1AC(UnkActor* self) {
     UnkDrawParams_init(&params);
     params.unk_0x1F = 0;
     params.unk_0x1D = UnkActor_getDrawPriority(self);
-    fn_801F06F0(self, lbl_8046A660, 0x279, lbl_8053FCD4, lbl_8053FCD4, &params, -1);
+    fn_801F06F0(self, lbl_8046A660, 0x279, 1.0f, 1.0f, &params, -1);
     params.mPaletteMap.unk_0x10.rgba.a = 200;
     params.unk_0x1D = 0;
     if (self->unk_0x138 == NULL) {

@@ -89,11 +89,19 @@ typedef struct Vec3f {
 
 typedef f32 Mtx[3][4];
 
+typedef struct JASSoundParams {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mFxMix;
+    /* 0x08 */ f32 mPitch;
+    /* 0x0C */ f32 mPan;
+    /* 0x10 */ f32 mDolby;
+} JASSoundParams; // size 0x14
+
 typedef struct AudibleChannel {
-    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x00 */ JASSoundParams mParams;
     /* 0x14 */ Vec3f mRelPos;
     /* 0x20 */ f32 mDistance;
-} AudibleChannel;
+} AudibleChannel; // size 0x24
 
 /* JAIAudible */
 typedef struct UnkStruct_8003CE04 {

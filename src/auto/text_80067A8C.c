@@ -649,8 +649,28 @@ typedef struct JKRHeap JKRHeap;
 #pragma cplusplus on
 struct JKRAramHeap {
     /* 0x08 */ virtual ~JKRAramHeap();
-};
+
+    u8 getGroupID() const { return mGroupID; }
+
+    /* 0x04 */ u8 unk_0x04[0x3C];
+    /* 0x40 */ u8 mGroupID;
+}; // size 0x44
+
+struct JKRAramBlock {
+    /* 0x08 */ virtual ~JKRAramBlock();
+
+    u32 getAddress() const { return mAddress; }
+    void newGroupID(u8 groupID) { mGroupID = groupID; }
+
+    /* 0x04 */ u8 unk_0x04[0x10];
+    /* 0x14 */ u32 mAddress;
+    /* 0x18 */ u32 mSize;
+    /* 0x1C */ u32 mFreeSize;
+    /* 0x20 */ u8 mGroupID;
+    /* 0x21 */ u8 mIsTempMemory;
+}; // size 0x24
 #pragma cplusplus reset
+typedef struct JKRAramBlock JKRAramBlock;
 typedef struct JKRAramHeap JKRAramHeap;
 typedef struct JKRAramStream JKRAramStream;
 typedef struct JKRDecomp JKRDecomp;

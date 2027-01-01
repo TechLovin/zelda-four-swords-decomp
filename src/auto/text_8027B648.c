@@ -147,7 +147,9 @@ static inline f32 JMASCos(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
-static inline void spawnSwordBeam(UnkPlayer* self, s32 direction) {
+static inline void spawnSwordBeam(UnkPlayer* self) {
+    s32 direction = self->mDirection;
+
     if (self->unk_0x0B38 < 0 &&
         ((fn_80241284(self) && self->unk_0x11AC == 1 && fn_80241544(self) >= 2) ||
          (fn_80240808(self) ? fn_80237774(fn_80240644(self)) >= fn_80237810(fn_80240644(self))
@@ -179,13 +181,11 @@ static inline void spawnSwordBeam(UnkPlayer* self, s32 direction) {
 extern "C" void fn_8027B648(UnkPlayer* self) {
     fn_80274988(self);
     if (fn_802486A0(self) == 3 && !fn_8023434C(self->mIndex) && self->unk_0x03FA >= 11 && self->unk_0x03FA < 35) {
-        Vec3f offset;
-        Vec3f step;
         Vec3f target;
+        Vec3f step;
 
         fn_8027FA08(self, &target);
-        Vec3f_sub(&offset, &target, &self->mPos);
-        Vec3f_copy(&step, &offset);
+        Vec3f_setDifference(&step, &target, &self->mPos);
         step.z = lbl_8054028C;
         if (fn_80047090(&step) >= lbl_80540290) {
             Vec3f_normalize(&step);
@@ -202,34 +202,7 @@ extern "C" void fn_8027B648(UnkPlayer* self) {
     fn_80268B3C(self);
 
     if (self->unk_0x03FA == 10) {
-        s32 direction = self->mDirection;
-
-        if (self->unk_0x0B38 < 0 &&
-            ((fn_80241284(self) && self->unk_0x11AC == 1 && fn_80241544(self) >= 2) ||
-             (fn_80240808(self) ? fn_80237774(fn_80240644(self)) >= fn_80237810(fn_80240644(self))
-                                : fn_8024189C(self) >= fn_802417CC(self)))) {
-            Vec3f pos;
-
-            pos.x = self->mPos.x;
-            pos.y = self->mPos.y;
-            pos.z = self->mPos.z;
-            pos.x += lbl_8046BD88[direction].x;
-            pos.y += lbl_8046BD88[direction].y;
-            if (fn_80241284(self) && self->unk_0x11AC == 1) {
-                s32 index = self->mIndex;
-
-                self->unk_0x0B38 = fn_801F9484(fn_801F856C(), 'SWBM', self->mLayer, &pos,
-                                               (index & 3) | ((direction & 3) << 4) | 0x100, -1, index);
-            } else {
-                s32 index = self->mIndex;
-
-                self->unk_0x0B38 = fn_801F9484(fn_801F856C(), 'SWBM', self->mLayer, &pos,
-                                               (index & 3) | ((direction & 3) << 4), -1, index);
-            }
-            if (self->unk_0x0B38 >= 0) {
-                self->unk_0x0B6C = self->mLayer;
-            }
-        }
+        spawnSwordBeam(self);
     }
 
     if (self->unk_0x12BC != NULL) {

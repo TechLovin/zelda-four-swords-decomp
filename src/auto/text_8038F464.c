@@ -76,7 +76,13 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
-static inline s32 getPlayerUnk83(s32 player) {
+static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+static inline u32 getPlayerUnk83(s32 player) {
     s32 index = fn_8022F340(player);
 
     return (lbl_8053AAF8->unk_0x83 >> (index * 2)) & 3;
@@ -127,4 +133,66 @@ static inline void setItemSprite(UnkActor_8038F464* self, u32 item, s32 player) 
             self->mSprite = 0x267;
             break;
     }
+}
+
+void fn_8038F464(UnkActor_8038F464* self) {
+    self->mRect.left = lbl_80543148;
+    self->mRect.top = lbl_80543148;
+    self->mRect.right = lbl_80543130;
+    self->mRect.bottom = lbl_80543130;
+    self->mVelocity.x = lbl_80543114;
+    self->mVelocity.y = lbl_80543114;
+    self->mVelocity.z = lbl_80543114;
+    self->mPlayer = -1;
+    self->unk_0x238 = -1;
+    self->mSprite = 0;
+    self->unk_0x268 = 0;
+    self->unk_0x270 = -1;
+    self->mItem = 0;
+    self->mStartPos.x = self->mStartPos.y = self->mStartPos.z = lbl_80543114;
+    self->mStep.x = self->mStep.y = self->mStep.z = lbl_80543114;
+    self->unk_0x274 = (self->mParams >> 27) & 0x1F;
+    self->unk_0x278 = (self->mParams >> 22) & 0x1F;
+    self->unk_0x27C = (self->mParams >> 17) & 0x1F;
+    self->unk_0x280 = (self->mParams >> 12) & 0x1F;
+
+    if ((self->mParams & 0xF) == 3) {
+        self->mItem = (self->mParams >> 4) & 0xF;
+        self->mPlayer = (self->mParams >> 8) & 3;
+        if (self->mItem == 11) {
+            Vec3f pos;
+
+            Vec3f_copy(&pos, fn_8023E724(self->mPlayer));
+            self->mStartPos.x = self->mPos.x;
+            self->mStartPos.y = self->mPos.y;
+            self->mStartPos.z = self->mPos.z;
+            self->mStartPos.z += lbl_8054314C;
+            pos.z = lbl_80543130;
+            self->mStep.x = (pos.x - self->mStartPos.x) / lbl_80543150;
+            self->mStep.y = (pos.y - self->mStartPos.y) / lbl_80543150;
+            self->mStep.z = (pos.z - self->mStartPos.z) / lbl_80543150;
+            self->mState = 9;
+        } else {
+            self->mTimer = 120;
+            self->mState = 7;
+        }
+        setItemSprite(self, self->mItem, self->mPlayer);
+    } else {
+        self->mState = 0;
+    }
+
+    self->unk_0x240 = 2;
+    self->unk_0x244 = 0;
+    self->unk_0x23C = 0;
+    self->unk_0x248 = 0;
+    self->unk_0x24C[0] = 0;
+    self->unk_0x24C[1] = 0;
+    self->unk_0x24C[2] = 0;
+    self->unk_0x24C[3] = 0;
+    self->unk_0x25C = 30;
+    self->mTimer = 0;
+    self->unk_0x26C = 0;
+    self->unk_0x2A0 = NULL;
+    self->unk_0x2A4 = NULL;
+    self->mParams &= 0xF;
 }

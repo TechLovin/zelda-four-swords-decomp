@@ -66,9 +66,7 @@ typedef struct UnkStruct_8016AD84 {
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern JUTVideo* lbl_8053A980;     /* JUTVideo::sManager */
 extern const GXColor lbl_80543F38; /* all zero */
-extern const f32 lbl_8053D938;     /* 0.125f */
 extern const f32 lbl_8053D93C;     /* 1.0f */
-extern const f32 lbl_8053D940;     /* 0.5f */
 extern const f32 lbl_8053D944;     /* 0.0f */
 extern const f32 lbl_8053D964;     /* 1.0f / 2048.0f */
 

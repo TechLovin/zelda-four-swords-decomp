@@ -146,16 +146,6 @@ inline bool Vec3f::isZero() const {
 }
 
 /* direction: index into lbl_8046C238, reversed while the actor is pulled */
-static inline void UnkActor_scrollTowards(UnkActor* self, Vec3f pos, s32 direction) {
-    if (self->unk_0x2A4 > 0 && self->unk_0x2CC == -1) {
-        direction ^= 1;
-    }
-    Vec3f step(lbl_8046C238[direction]);
-    pos += step;
-    fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
-}
-
-/* direction: index into lbl_8046C238, reversed while the actor is pulled */
 static inline void UnkActor_scrollTowards(UnkActor* self, s32 direction) {
     Vec3f step;
     Vec3f pos(self->mPos);

@@ -70,23 +70,6 @@ static inline void copyPixels(u8* dst, const u8* src, u32 size) {
     DCFlushRange(dst, size);
 }
 
-static inline void copyPixels(s8* dst, const u8* src, u32 size) {
-    for (u32 i = 0; i < size; i++) {
-        dst[i] = swapPixels(src[i]);
-    }
-    DCFlushRange(dst, size);
-}
-
-static inline u8* getBuffer(UnkStruct_802F9714* self, s32 index) {
-    return self->unk_0x88[index];
-}
-
-/* Two 4-bit pixels */
-struct UnkPixelPair {
-    u8 high : 4;
-    u8 low : 4;
-};
-
 static inline u8* expandData(UnkStruct_802F9714* self, u8* src) {
     if (fn_8007E5F0(src) != 0) {
         fn_8007E2DC(src, self->mExpandBuffer, 0x8000, 0);
@@ -112,7 +95,8 @@ extern "C" void fn_802F9714(UnkStruct_802F9714* self, u8* src, s32 offset, s32 i
         end = size;
     }
 
-    dst = getBuffer(self, index, dstOffset);
+    dst = self->unk_0x88[index];
+    dst = dst + dstOffset;
     copyPixels(dst, expandData(self, src) + offset, end);
 }
 #pragma cplusplus reset

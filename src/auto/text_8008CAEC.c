@@ -7,8 +7,11 @@ typedef struct GlobalObject {
 
 /* JSystem's JUTGamePad. */
 
+#pragma cplusplus on
 /* JUTGamePad::CButton */
 typedef struct CButton {
+    CButton();
+
     /* 0x00 */ u32 mButton;
     /* 0x04 */ u32 mTrigger;
     /* 0x08 */ u32 mRelease;
@@ -28,6 +31,8 @@ typedef struct CButton {
 
 /* JUTGamePad::CStick */
 typedef struct CStick {
+    CStick();
+
     /* 0x0 */ f32 mPosX;
     /* 0x4 */ f32 mPosY;
     /* 0x8 */ f32 mValue;

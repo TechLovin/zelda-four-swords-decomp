@@ -76,11 +76,6 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541AA0;
 }
 
-/* random integer in [0, max) */
-static inline s32 UnkStruct_8053AAF8_getRandomInt(UnkStruct_8053AAF8* self, s32 max) {
-    return max * UnkStruct_8053AAF8_getRandomF(self);
-}
-
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
@@ -127,7 +122,7 @@ void fn_8031FDC0(UnkStruct_80320024* self) {
             fn_801F9484(fn_801F856C(), 'FIRE', self->mLayer, &pos, self->unk_0x24C & 0xF80101FF, -1, -1);
         }
         if (self->mTimer <= 0) {
-            self->mTimer = self->unk_0x244 + (s32)(self->unk_0x245 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
+            self->mTimer = self->unk_0x244 + (s32)((s32)self->unk_0x245 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8));
         } else {
             self->mTimer--;
         }

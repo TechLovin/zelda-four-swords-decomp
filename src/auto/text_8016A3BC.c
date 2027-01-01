@@ -113,6 +113,7 @@ struct J3DMaterialAnm {
 
 struct J3DVertexBuffer {
     J3DVertexBuffer() { fn_800BB6E0(this); }
+    ~J3DVertexBuffer(); /* dtor_800BB738 */
 
     /* 0x00 */ u8 unk_0x00[0x38];
 };
@@ -130,3 +131,81 @@ public:
     /* 0x88 */ J3DVertexBuffer mVertexBuffer;
     /* 0xC0 */ u8 unk_0xC0[0x1C];
 }; /* size = 0xDC */
+
+extern "C" void fn_8016A3BC(JKRArchive* archive, const char* modelName, const char* srtName0, const char* srtName1,
+                            const char* regName0, const char* regName1, u32 flags, JKRHeap* heap, J3DModel** model,
+                            J3DAnmTextureSRTKey** srtAnm0, J3DAnmTextureSRTKey** srtAnm1, J3DAnmTevRegKey** regAnm0,
+                            J3DAnmTevRegKey** regAnm1) {
+    void* data = 0;
+
+    if (archive != 0) {
+        data = archive->getResource('J3D ', modelName);
+    }
+
+    if (data != 0) {
+        J3DModelData* modelData = fn_800CC094(data, flags);
+
+        if (srtName0 != 0) {
+            *srtAnm0 = (J3DAnmTextureSRTKey*)fn_800CECCC(archive->getResource('J3D ', srtName0), 0);
+            fn_800C6210(*srtAnm0, modelData);
+        } else if (srtAnm0 != 0) {
+            *srtAnm0 = 0;
+        }
+
+        if (srtName1 != 0) {
+            *srtAnm1 = (J3DAnmTextureSRTKey*)fn_800CECCC(archive->getResource('J3D ', srtName1), 0);
+            fn_800C6210(*srtAnm1, modelData);
+        } else if (srtAnm1 != 0) {
+            *srtAnm1 = 0;
+        }
+
+        if (regName0 != 0) {
+            *regAnm0 = (J3DAnmTevRegKey*)fn_800CECCC(archive->getResource('J3D ', regName0), 0);
+            fn_800C68CC(*regAnm0, modelData);
+        } else if (regAnm0 != 0) {
+            *regAnm0 = 0;
+        }
+
+        if (regName1 != 0) {
+            *regAnm1 = (J3DAnmTevRegKey*)fn_800CECCC(archive->getResource('J3D ', regName1), 0);
+            fn_800C68CC(*regAnm1, modelData);
+        } else if (regAnm1 != 0) {
+            *regAnm1 = 0;
+        }
+
+        for (u16 i = 0; i < modelData->getMaterialNum(); i++) {
+            J3DMaterialAnm* materialAnm = new (heap, 0) J3DMaterialAnm();
+            modelData->getMaterialNodePointer(i)->change();
+            modelData->getMaterialNodePointer(i)->setMaterialAnm(materialAnm);
+        }
+
+        if (srtName0 != 0) {
+            fn_800BB5EC(&lbl_80536C50, fn_800DFB04(&modelData->mMaterialTable, *srtAnm0));
+        }
+        if (srtName1 != 0) {
+            fn_800BB5EC(&lbl_80536C50, fn_800DFB04(&modelData->mMaterialTable, *srtAnm1));
+        }
+        if (regName0 != 0) {
+            fn_800BB5EC(&lbl_80536C50, fn_800DFD94(&modelData->mMaterialTable, *regAnm0));
+        }
+        if (regName1 != 0) {
+            fn_800BB5EC(&lbl_80536C50, fn_800DFD94(&modelData->mMaterialTable, *regAnm1));
+        }
+
+        *model = new (heap, 0) J3DModel(modelData, 0, 1);
+    } else {
+        if (srtAnm0 != 0) {
+            *srtAnm0 = 0;
+        }
+        if (srtAnm1 != 0) {
+            *srtAnm1 = 0;
+        }
+        if (regAnm0 != 0) {
+            *regAnm0 = 0;
+        }
+        if (regAnm1 != 0) {
+            *regAnm1 = 0;
+        }
+        *model = 0;
+    }
+}

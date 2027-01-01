@@ -13,12 +13,6 @@ typedef struct Vec3f {
     /* 0x8 */ f32 z;
 } Vec3f; // size 0xC
 
-// Vec3f seen as a pair and a single
-typedef struct PairedVec3f {
-    /* 0x0 */ __vec2x32float__ xy;
-    /* 0x8 */ f32 z;
-} PairedVec3f;
-
 typedef struct UnkActor_80184DC4 {
     /* 0x000 */ u8 unk_0x000[0xC];
     /* 0x00C */ Vec3f mPos;

@@ -10,9 +10,6 @@ struct UnkMoviePlayer {
     /* 0x00 */ u8 unk_0x00[0x10];
     /* 0x10 */ void* (*unk_0x10)(UnkMoviePlayer* self);
     /* 0x14 */ void (*unk_0x14)(UnkMoviePlayer* self, f32 arg1);
-
-    void* unk_vt_0x10() { return unk_0x10(this); }
-    void unk_vt_0x14(f32 arg1) { unk_0x14(this, arg1); }
 };
 
 class UnkStruct_8053ADD0 {

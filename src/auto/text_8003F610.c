@@ -13641,6 +13641,7 @@ s32 TRKInitializeDispatcher(void) {
     return 0;
 }
 
+#pragma readonly_strings on // MetroTRK msghndlr.c: its strings are in .rodata, from lbl_8045D698
 s32 fn_80061D7C(TRKBuffer* buffer) {
     CommandReply reply;
     u8 option = buffer->data[0x8];

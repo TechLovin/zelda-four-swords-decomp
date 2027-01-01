@@ -10,11 +10,21 @@ typedef struct Vec2f {
     /* 0x4 */ f32 y;
 } Vec2f;
 
-typedef struct Vec3f {
+/* The original is C++: temporaries and a virtual call, which C doesn't reproduce. */
+#pragma cplusplus on
+
+struct Vec3f {
+    Vec3f() {}
+    Vec3f(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
-} Vec3f;
+};
 
 // One per player, built by fn_80207B2C.
 typedef struct UnkStruct_80207B2C {
@@ -153,13 +163,12 @@ extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
         }
         rupeeId = fn_801CB434(self->mLayer, &pos, 1);
         player = self->unk_0x2B0[index].unk_0x8;
-        if (player >= 0 && player < 4 && self->mLayer == fn_8023DE58(player) &&
+        if (player >= 0 && player < 4 && isPlayerOnLayer(player, self->mLayer) &&
             self->unkVirtual_0x4C(self->mLayer, &pos)) {
             UnkTarget_802075D8* rupee = fn_801F666C(fn_801F856C(), rupeeId);
 
             if (rupee != NULL) {
                 Vec2f delta;
-                Vec3f velocity;
                 f32 lengthSq;
 
                 delta.y = fn_8023E724(player)->y - pos.y;
@@ -172,8 +181,7 @@ extern "C" void fn_802075D8(UnkActor_802075D8* self, u16 index) {
                 }
                 delta.x *= lbl_8053F8DC;
                 delta.y *= lbl_8053F8DC;
-                Vec3f_set(&velocity, delta.x, delta.y, rupee->mVelocity.z);
-                Vec3f_copy(&rupee->mVelocity, &velocity);
+                UnkTarget_setVelocityXY(rupee, delta.x, delta.y);
             }
         }
     }

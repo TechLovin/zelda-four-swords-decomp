@@ -255,7 +255,14 @@ extern "C" void fn_801E9C74(UnkStruct_804CA358* self) {
             fn_8005DC74(&self->mTexObjs[2], 0);
 
             if (drawBoth) {
-                drawAll(self);
+                s32 count = self->mLists[0].count;
+                drawEntries(self->mLists[0].entries, count);
+                count = self->mLists[0].mActorIdCount;
+                drawActorIds(self->mLists[0].mActorIds, count);
+                count = self->mLists[1].count;
+                drawEntries(self->mLists[1].entries, count);
+                count = self->mLists[1].mActorIdCount;
+                drawActorIds(self->mLists[1].mActorIds, count);
             } else {
                 drawList(&self->mLists[self->mCurrent]);
             }

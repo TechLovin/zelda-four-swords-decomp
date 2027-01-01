@@ -160,6 +160,52 @@ void* fn_8007EE08(JKRDvdFile* file, u32 address, s32 expandSwitch, u32 offset, u
                   u32* returnSize); // JKRDvdAramRipper::loadToAram
 }
 
+extern "C" {
+extern JKRAram* lbl_8053A7A0;                                                                 // JKRAram::sAramObject
+OSThread* fn_80045214(void);                                                                  // OSGetCurrentThread
+void DCInvalidateRange(void* addr, u32 length);
+JKRAramBlock* fn_8007B030(JKRAramHeap* self, u32 size, s32 allocMode);                        // JKRAramHeap::alloc
+JKRAramStreamCommand* fn_8007BA74(void* stream, u32 address, u32 size, u32 offset, u32* returnSize); // JKRAramStream::write_StreamToAram_Async
+s32 fn_8007E5F0(u8* src);                                                                     // JKRDecomp::checkCompressed
+s32 fn_8007F4D0(JKRDvdFile* file, u32 address, u32 fileSize, u32 maxDest, u32 fileOffset, u32 srcOffset,
+                u32* returnSize);                                                             // JKRDecompressFromDVDToAram
+u8 fn_80086F58(JSUPtrList* self, JSUPtrLink* link);                                           // JSUPtrList::append
+void* fn_800874D0(void* self, JKRDvdFile* file);                                              // JSUFileInputStream::JSUFileInputStream
+}
+
+/* JKRFile's virtual functions, as called on a JKRDvdFile. */
+class JKRFile {
+public:
+    /* 0x08 */ virtual ~JKRFile();
+    /* 0x0C */ virtual bool open(const char* path);
+    /* 0x10 */ virtual void close();
+    /* 0x14 */ virtual s32 readData(void* addr, s32 length, s32 offset);
+    /* 0x18 */ virtual s32 writeData(const void* addr, s32 length, s32 offset);
+    /* 0x1C */ virtual s32 getFileSize() const;
+};
+
+static inline u8 isErrorRetry(void) {
+    return lbl_80539D68;
+}
+
+static inline JKRAramBlock* JKRAllocFromAram(u32 size, s32 allocMode) {
+    return fn_8007B030(lbl_8053A7A0->mAramHeap, size, allocMode);
+}
+
+// JKRDecomp::checkCompressed, with ASR archives treated as uncompressed
+static inline s32 checkCompressed_noASR(u8* src) {
+    s32 compression = fn_8007E5F0(src);
+    if (compression == 3) {
+        compression = 0;
+    }
+    return compression;
+}
+
+// size of the expanded data, from an SZP / SZS header
+static inline u32 getExpandSize(u8* src) {
+    return (src[4] << 24) | (src[5] << 16) | (src[6] << 8) | src[7];
+}
+
 /* A JKRDvdFile on the stack. */
 class JKRLocalDvdFile {
 public:

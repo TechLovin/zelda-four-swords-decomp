@@ -56,7 +56,7 @@ public:
     /* 0x9C */ virtual void unkVirtual_0x9C(s32 arg0);
     /* 0xA0 */ virtual void unkVirtual_0xA0();
 
-    bool isBusy() const { return (mFlags & 7) != 0; }
+    BOOL isBusy() const { return (mFlags & 7) ? TRUE : FALSE; }
     BOOL isFlag(u32 flag) const { return (mFlags & flag) != 0; }
     void onFlag(u32 flag) { mFlags |= flag; }
 
@@ -95,14 +95,21 @@ s32 fn_801F3D94(UnkActor* self, s32 arg1);
 
 #pragma cplusplus on
 extern "C" void fn_801CDD58(UnkActor* self) {
+    s32 prevTimer;
+    u8 result;
+    u8 isMovable;
+
     if (!self->isFlag(0x400)) {
         self->onFlag(0x400);
         self->unkVirtual_0x54();
     }
 
+    isMovable = TRUE;
     self->mFlags &= ~0x1F;
     self->unk_0x240 = FALSE;
-    u8 isMovable = self->isMovable();
+    if (self->isFlag(0x80)) {
+        isMovable = FALSE;
+    }
     self->mPrevVelocity.x = self->mVelocity.x;
     self->mPrevVelocity.y = self->mVelocity.y;
     self->mPrevVelocity.z = self->mVelocity.z;
@@ -111,7 +118,7 @@ extern "C" void fn_801CDD58(UnkActor* self) {
     }
     self->unkVirtual_0x58();
 
-    s32 prevTimer = self->unk_0x0D8;
+    prevTimer = self->unk_0x0D8;
     if (fn_801F3D94(self, isMovable)) {
         self->onFlag(1);
     } else if (self->unkVirtual_0x5C()) {
@@ -122,8 +129,8 @@ extern "C" void fn_801CDD58(UnkActor* self) {
         self->unkVirtual_0x70();
     }
 
-    if (!isMovable && self->unk_0x0D8 > 0 && self->unk_0x0F8 == 2 && self->mVelocity.z > lbl_8053EFC4) {
-        self->mVelocity.z = lbl_8053EFC4;
+    if (!isMovable && self->unk_0x0D8 > 0 && self->unk_0x0F8 == 2 && self->mVelocity.z > 0.0f) {
+        self->mVelocity.z = 0.0f;
     }
     if (self->isFlag(0x200)) {
         self->mHealth = self->mFixedHealth;
@@ -137,8 +144,8 @@ extern "C" void fn_801CDD58(UnkActor* self) {
     }
     self->unkVirtual_0x98();
 
-    u8 result = self->unkVirtual_0x64();
-    if (!self->isFlag(7) && !self->isFlag(0x100)) {
+    result = self->unkVirtual_0x64();
+    if (self->isBusy() == false && !self->isFlag(0x100)) {
         self->unk_0x240 = self->unkVirtual_0x68();
     }
     self->unkVirtual_0x9C(result);

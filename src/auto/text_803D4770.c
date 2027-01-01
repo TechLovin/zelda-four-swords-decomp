@@ -150,10 +150,17 @@ void fn_803D4770(UnkStruct_803D4770* self) {
     }
 
     if (self->mTimer > delay4) {
-        arrived4 = openPanes(self, duration4);
+        for (j = 0; j < 8; j++) {
+            arrived4 = fn_8040271C(self->unk_0x2C[j], duration4, lbl_805434D0, lbl_805434CC);
+            fn_80402628(self->unk_0x2C[j], duration4, 0, self->unk_0x2C[j]->mAlpha);
+        }
+        fn_803D49A4(self);
     }
 
     if (arrived0 && arrived1 && arrived2 && arrived3 && arrived4) {
-        finishMove(self);
+        self->unk_0x216F = 3;
+        self->unk_0x80 = 30;
+        self->unk_0x28->unk_0x04->unk_0xB0 = TRUE;
+        self->mState = self->mNextState;
     }
 }

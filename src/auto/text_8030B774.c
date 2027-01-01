@@ -63,22 +63,8 @@ static inline f32 invSqrt(f32 x) {
         return x;
     }
     guess = __frsqrte(x);
-    return lbl_805416AC * guess * (lbl_805416B0 - x * (guess * guess));
-}
-
-static inline f32 Vec2f_length(const Vec2f* self) {
-    return fastSqrt(lengthSquared(self->x, self->y));
-}
-
-static inline void Vec2f_normalize(Vec2f* self) {
-    f32 lengthSq = lengthSquared(self->x, self->y);
-
-    if (!(lengthSq <= lbl_805416B8 * lbl_80539D44[0])) {
-        f32 scale = invSqrt(lengthSq);
-
-        self->x *= scale;
-        self->y *= scale;
-    }
+    x = lbl_805416AC * guess * (lbl_805416B0 - x * (guess * guess));
+    return x;
 }
 
 void fn_8030B774(UnkCamera* self) {
@@ -97,7 +83,7 @@ void fn_8030B774(UnkCamera* self) {
 
             delta.x = x - self->mX;
             delta.y = y - self->mY;
-            lengthSq = lengthSquared(delta.x, delta.y);
+            lengthSq = delta.x * delta.x + delta.y * delta.y;
             if (fastSqrt(lengthSq) > lbl_805416B4) {
                 if (!(lengthSq <= lbl_805416B8 * lbl_80539D44[0])) {
                     lengthSq = invSqrt(lengthSq);

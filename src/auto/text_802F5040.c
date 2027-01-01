@@ -116,14 +116,14 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
-void fn_802F5040(const Vec3f* pos, const UnkDrawParams* params, Vec3f* drawPos) {
+extern "C" void fn_802F5040(const Vec3f* __restrict pos, const UnkDrawParams* params, Vec3f* __restrict drawPos) {
     Mtx mtx;
     f32 offset;
 
     if (params != NULL) {
         s32 layer;
         s32 priority;
-        u8 isRaised = lbl_8053AB10->unk_0x20->unk_0xE461;
+        bool isRaised = lbl_8053AB10->unk_0x20->unk_0xE461;
 
         if (isRaised) {
             isRaised = params->unk_0x20;
@@ -160,7 +160,9 @@ void fn_802F5040(const Vec3f* pos, const UnkDrawParams* params, Vec3f* drawPos) 
         drawPos->x = drawPos->y = drawPos->z = lbl_805414F8;
     } else {
         fn_8013B3F0(lbl_8053AB10);
-        Vec3f_set(drawPos, pos->x, pos->y + offset, pos->z + offset);
+        drawPos->x = pos->x;
+        drawPos->y = pos->y + offset;
+        drawPos->z = pos->z + offset;
     }
     fn_8013B1E8(lbl_8053AB10);
 

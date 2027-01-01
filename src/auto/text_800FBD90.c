@@ -98,7 +98,8 @@ static inline f32 Vec3f_dot(const Vec3f* a, const Vec3f* b) {
 
 /* mirrors the vector at a wall with the given normal */
 static inline void Vec3f_reflect(Vec3f* self, const Vec3f* normal) {
-    f32 scale = lbl_8053BFF0 * Vec3f_dot(self, normal);
+    f32 dot = self->x * normal->x + self->y * normal->y + self->z * normal->z;
+    f32 scale = lbl_8053BFF0 * dot;
 
     self->x -= scale * normal->x;
     self->y -= scale * normal->y;
@@ -198,11 +199,7 @@ void fn_800FBD90(UnkActor* self) {
     Vec3f_add(&self->mPos, &self->mVelocity);
     fn_801F0E34(self, 0x4002E, 0);
     if (fn_801F2618(self, &normal, 0)) {
-        /* bounce off the wall */
-        f32 scale = 2.0f * (self->mVelocity.x * normal.x + self->mVelocity.y * normal.y + self->mVelocity.z * normal.z);
-        self->mVelocity.x -= scale * normal.x;
-        self->mVelocity.y -= scale * normal.y;
-        self->mVelocity.z -= scale * normal.z;
+        Vec3f_reflect(&self->mVelocity, &normal);
         fn_801F0E34(self, 0x4002D, 0);
     }
 }

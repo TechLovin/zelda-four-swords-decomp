@@ -148,3 +148,35 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->mPaletteMap.unk_0x14 = -1;
     UnkDrawParams_reset(self);
 }
+
+void fn_8021B1AC(UnkActor* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x1F = 0;
+    params.unk_0x1D = UnkActor_getDrawPriority(self);
+    fn_801F06F0(self, lbl_8046A660, 0x279, 1.0f, 1.0f, &params, -1);
+    params.mPaletteMap.unk_0x10.rgba.a = 200;
+    params.unk_0x1D = 0;
+    if (self->unk_0x138 == NULL) {
+        fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_8046A660, 0x279, 0);
+    }
+
+    UnkDrawParams_reset(&params);
+    params.unk_0x1F = 0;
+    params.unk_0x1D = UnkActor_getDrawPriority(self) + 1;
+    Mtx_clearTranslation(mtx);
+    Mtx_setRotationY(mtx, self->unk_0x2CC);
+    params.mMtx = &mtx;
+    self->mPos.y += -21.0f;
+    fn_801F06F0(self, lbl_8046A660, 0x27A, 1.0f, 1.0f, &params, -1);
+    self->mPos.y -= -21.0f;
+    params.mPaletteMap.unk_0x10.rgba.a = 200;
+    params.unk_0x1D = 0;
+    self->mPos.y += -10.5f;
+    if (self->unk_0x138 == NULL) {
+        fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_8046A660, 0x27A, 0);
+    }
+    self->mPos.y -= -10.5f;
+}

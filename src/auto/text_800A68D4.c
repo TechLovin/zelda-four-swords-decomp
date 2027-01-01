@@ -3811,6 +3811,62 @@ extern "C" J2DTevBlock* fn_800AF1F8(s32 stageNum, bool noAlign) {
 
 #pragma auto_inline reset
 
+extern "C" void fn_800AF584(J2DIndTexCoordScaleInfo* self); /* J2DIndTexCoordScale::J2DIndTexCoordScale() */
+extern "C" void fn_800AF59C(J2DIndTexMtxInfo* self);        /* J2DIndTexMtx::J2DIndTexMtx() */
+extern "C" void fn_800AF5DC(J2DIndTexOrderInfo* self);      /* J2DIndTexOrder::J2DIndTexOrder() */
+extern "C" u8 lbl_8049A058[];                               /* J2DIndBlockNull's vtable */
+
+/* J2DIndBlockFull::J2DIndBlockFull() */
+static inline J2DIndBlockFull* J2DIndBlockFull_construct(J2DIndBlockFull* self) {
+    self->vtable = lbl_80499BA8;
+    self->vtable = lbl_80499B70;
+    fn_80066FFC(self->mIndTexOrder, (void*)fn_800AF5DC, 0, sizeof(J2DIndTexOrder), 4);
+    fn_80066FFC(self->mIndTexMtx, (void*)fn_800AF59C, (void*)fn_800AE07C, sizeof(J2DIndTexMtx), 3);
+    fn_80066FFC(self->mIndTexCoordScale, (void*)fn_800AF584, (void*)fn_800AE0B8, sizeof(J2DIndTexCoordScale), 4);
+    ((J2DIndBlock*)self)->unk_0x08();
+    return self;
+}
+
+/* J2DIndBlockNull::J2DIndBlockNull() */
+static inline J2DIndBlock* J2DIndBlockNull_construct(J2DIndBlock* self) {
+    *(void**)self = lbl_80499BA8;
+    *(void**)self = lbl_8049A058;
+    return self;
+}
+
+/* J2DMaterial::createIndBlock(int, bool) */
+extern "C" J2DIndBlock* fn_800AF3AC(s32 type, bool noAlign) {
+    if (noAlign) {
+        if (type != 0) {
+            J2DIndBlockFull* block = (J2DIndBlockFull*)fn_80084370(sizeof(J2DIndBlockFull));
+            if (block != NULL) {
+                block = J2DIndBlockFull_construct(block);
+            }
+            return (J2DIndBlock*)block;
+        } else {
+            J2DIndBlock* block = (J2DIndBlock*)fn_80084370(sizeof(J2DIndBlock));
+            if (block != NULL) {
+                block = J2DIndBlockNull_construct(block);
+            }
+            return block;
+        }
+    } else {
+        if (type != 0) {
+            J2DIndBlockFull* block = (J2DIndBlockFull*)fn_800843BC(sizeof(J2DIndBlockFull), -4);
+            if (block != NULL) {
+                block = J2DIndBlockFull_construct(block);
+            }
+            return (J2DIndBlock*)block;
+        } else {
+            J2DIndBlock* block = (J2DIndBlock*)fn_800843BC(sizeof(J2DIndBlock), -4);
+            if (block != NULL) {
+                block = J2DIndBlockNull_construct(block);
+            }
+            return block;
+        }
+    }
+}
+
 extern "C" void fn_800AF584(J2DIndTexCoordScaleInfo* self) {
     *self = lbl_8053BB08;
 }

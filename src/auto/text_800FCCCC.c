@@ -78,14 +78,6 @@ static inline f32 JMASSin(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
-/* adds step to value, up to max */
-static inline void addCalc(f32* value, f32 step, f32 max) {
-    *value += step;
-    if (*value >= max) {
-        *value = max;
-    }
-}
-
 static inline void startFade(UnkStruct_8053AB10_30* fade, f32 speed) {
     if (fade->unk_0x284 == 0) {
         fade->unk_0x284 = 1;

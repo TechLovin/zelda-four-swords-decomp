@@ -17,14 +17,43 @@ typedef struct UnkStruct_8053AAF8 {
 
 #pragma exceptions on
 
+/* JPABaseEmitter */
+typedef struct UnkEmitter {
+    /* 0x00 */ u8 unk_0x00[0x24];
+    /* 0x24 */ s32 mMaxFrame;
+    /* 0x28 */ u8 unk_0x28[0xCC];
+    /* 0xF4 */ u32 mStatus;
+} UnkEmitter;
+
 typedef struct UnkStruct_8018D9D4 {
     /* 0x000 */ void* vtable;
-    /* 0x004 */ u8 unk_0x004[0x268];
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[0x88];
+    /* 0x090 */ u32 mSwitch3 : 5;
+    u32 mSwitch2 : 5;
+    u32 mSwitch1 : 5;
+    u32 mSwitch0 : 5;
+    u32 unk_0x90_20 : 12;
+    /* 0x094 */ u8 unk_0x094[0x19C];
+    /* 0x230 */ s32 unk_0x230;
+    /* 0x234 */ s32 unk_0x234;
+    /* 0x238 */ u8 unk_0x238[0xC];
+    /* 0x244 */ s32 unk_0x244;
+    /* 0x248 */ u8 unk_0x248[0x24];
     /* 0x26C */ s32 unk_0x26C;
-    /* 0x270 */ u8 unk_0x270[0xB8];
-    /* 0x328 */ void* unk_0x328;
-    /* 0x32C */ void* unk_0x32C;
-    /* 0x330 */ void* unk_0x330;
+    /* 0x270 */ u8 unk_0x270[0xB];
+    /* 0x27B */ u8 unk_0x27B;
+    /* 0x27C */ s32 unk_0x27C;
+    /* 0x280 */ f32 unk_0x280;
+    /* 0x284 */ f32 unk_0x284;
+    /* 0x288 */ u8 unk_0x288[0xC];
+    /* 0x294 */ f32 unk_0x294;
+    /* 0x298 */ u8 unk_0x298[4];
+    /* 0x29C */ u8 unk_0x29C;
+    /* 0x29D */ u8 unk_0x29D[0x8B];
+    /* 0x328 */ UnkEmitter* unk_0x328;
+    /* 0x32C */ UnkEmitter* unk_0x32C;
+    /* 0x330 */ UnkEmitter* unk_0x330;
 } UnkStruct_8018D9D4;
 
 extern u8 lbl_804A1E50[]; /* vtable */

@@ -16,9 +16,7 @@ static inline void setVec3f(const f32* src, f32* dst) {
 
 struct TVec3f {
     TVec3f(const TVec3f& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
+        setVec3f(&other.x, &x);
     }
 
     /* 0x0 */ f32 x;

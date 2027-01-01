@@ -21,9 +21,17 @@ typedef struct UnkStruct_8053AAF8 {
 typedef struct UnkEmitter {
     /* 0x00 */ u8 unk_0x00[0x24];
     /* 0x24 */ s32 mMaxFrame;
-    /* 0x28 */ u8 unk_0x28[0xCC];
+    /* 0x28 */ u8 unk_0x28[0x7C];
+    /* 0xA4 */ Vec3f mGlobalTrans;
+    /* 0xB0 */ u8 unk_0xB0[0x44];
     /* 0xF4 */ u32 mStatus;
 } UnkEmitter;
+
+static inline void setGlobalTranslation(UnkEmitter* emitter, f32 x, f32 y, f32 z) {
+    emitter->mGlobalTrans.x = x;
+    emitter->mGlobalTrans.y = y;
+    emitter->mGlobalTrans.z = z;
+}
 
 static inline void becomeInvalidEmitter(UnkEmitter* emitter) {
     emitter->mStatus |= 1;

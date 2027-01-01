@@ -126,14 +126,7 @@ BOOL fn_80149FDC(UnkActor* self) {
     }
     self->mLastColor = self->mColor;
 
-    for (i = 0; i < 2; i++) {
-        if (self->mEmitters[i] != NULL) {
-            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
-
-            fn_800EC240(manager, self->mEmitters[i]);
-            self->mEmitters[i] = NULL;
-        }
-    }
+    UnkActor_deleteEmitters(self);
 
     color = self->mColor;
     self->mEmitters[0] = fn_8013CC50(self->mLayer, &self->mPos, lbl_8049F630[color][0], 0, 0, NULL, NULL, 1, lbl_8053D0B4);

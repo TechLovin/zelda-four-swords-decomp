@@ -61,6 +61,31 @@ static inline u32 isAllReady(UnkActorGroup_801C0DCC* self) {
     return readyCount >= self->unk_0x2;
 }
 
+static inline void updateActors(UnkActorGroup_801C0DCC* self) {
+    s32 i;
+    u32 allReady = isAllReady(self);
+
+    for (i = 0; i < self->mCount; i++) {
+        UnkActor_801C0DCC* actor = getActor(self->mIds[i]);
+        if (actor != NULL) {
+            if (self->mFlags & 0x8) {
+                fn_801C27A8(actor);
+            }
+            if ((self->mFlags & 0x10) && allReady) {
+                fn_801C272C(actor);
+            }
+            if (self->mFlags & 0x20) {
+                fn_801C26FC(actor);
+            }
+        }
+    }
+
+    self->mFlags &= ~0x28;
+    if (allReady) {
+        self->mFlags &= ~0x10;
+    }
+}
+
 void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {
     s32 i;
 
@@ -94,8 +119,7 @@ void fn_801C0DCC(UnkActorGroup_801C0DCC* self) {
     }
 
     if (self->mFlags & 0x38) {
-        u16 readyCount = getReadyCount(self);
-        u32 allReady = readyCount >= self->unk_0x2;
+        u32 allReady = getReadyCount(self) >= self->unk_0x2;
 
         for (i = 0; i < self->mCount; i++) {
             UnkActor_801C0DCC* actor = getActor(self->mIds[i]);

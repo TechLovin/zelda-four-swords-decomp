@@ -142,3 +142,46 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_8037B7F8(UnkActor_8037B7F8* self) {
+    if (self->mState == 5 && self->unk_0x274 != NULL) {
+        u32 soundId = fn_80316E74(self->unk_0x274, self->unk_0x244);
+        if (soundId != 0xFFFFFFFF) {
+            fn_801F0E34(self, soundId, 0);
+        }
+    }
+
+    if (self->mState == 4) {
+        return;
+    }
+    if (self->mKind == 0x15) {
+        return;
+    }
+
+    if (self->mKind == 0x11 && self->mState == 2) {
+        fn_801F06F0(self, lbl_80475548, 0x2B1, 1.0f, 1.0f, NULL, 7);
+    } else if (self->mKind == 0x12 || self->mKind == 0x13 || self->mKind == 0x14) {
+        UnkDrawParams params;
+
+        UnkDrawParams_init(&params);
+        params.mPaletteMap.unk_0x10.c.a = self->mAlpha;
+        fn_801F06F0(self, lbl_80475548, self->mSprite + self->unk_0x238 + lbl_80475498[self->unk_0x264][self->unk_0x248],
+                    1.0f, 1.0f, &params, 7);
+    } else if (self->mKind == 0x23 && self->unk_0x274 != NULL && fn_80316E34(self->unk_0x274) >= 0) {
+        fn_801F06F0(self, lbl_8047555C, self->mSprite + fn_80316E34(self->unk_0x274), 1.0f, 1.0f, NULL, 7);
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mSprite + fn_80316E34(self->unk_0x274), 0, 2, -1, 0, 0, 0);
+    } else if (self->mFile == 0) {
+        fn_801F06F0(self, lbl_80475548, self->mSprite + self->unk_0x238 + lbl_80475498[self->unk_0x264][self->unk_0x248],
+                    1.0f, 1.0f, NULL, -1);
+    } else if (self->mFile == 1) {
+        fn_801F06F0(self, lbl_80475570, self->mSprite + self->unk_0x238 + lbl_80475498[self->unk_0x264][self->unk_0x248],
+                    1.0f, 1.0f, NULL, 7);
+        fn_80307AC8(self->unk_0x198, self->mLayer, &self->mPos,
+                    self->mSprite + self->unk_0x238 + lbl_80475498[self->unk_0x264][self->unk_0x248], 0, 0, -1);
+    } else {
+        fn_801F06F0(self, lbl_8047555C, self->mSprite + self->unk_0x238 + lbl_80475498[self->unk_0x264][self->unk_0x248],
+                    1.0f, 1.0f, NULL, 7);
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos,
+                    self->mSprite + self->unk_0x238 + lbl_80475498[self->unk_0x264][self->unk_0x248], 0, 2, -1, 0, 0, 0);
+    }
+}

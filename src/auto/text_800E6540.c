@@ -424,7 +424,7 @@ typedef struct JPABaseParticle {
     /* 0x82 */ s16 mLifeTime;
     /* 0x84 */ f32 mTime;
     /* 0x88 */ u16 mRotateAngle;
-    /* 0x8A */ u8 unk_0x8A[0x2];
+    /* 0x8A */ s16 mRotateSpeed;
     /* 0x8C */ GXColor mPrmClr;
     /* 0x90 */ GXColor mEnvClr;
     /* 0x94 */ u8 mTexAnmIdx;

@@ -63,6 +63,58 @@ static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
     return self->unk_0x131DF[layer];
 }
 
+static inline u8 getLayerFlag(s32 layer) {
+    return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+}
+
 static inline BOOL UnkActor_isOnGround(UnkActor* self) {
     return self->mPos.z <= lbl_8053EF20;
+}
+
+u8 fn_801C9CB0(UnkActor* self) {
+    u8 result = FALSE;
+
+    if (!(self->unk_0x230 & 0x1000) && self->unk_0x88 - self->unk_0x80 > lbl_8053EF20 &&
+        self->unk_0x8C - self->unk_0x84 > lbl_8053EF20) {
+        Vec3f prevPos;
+        Vec3f pos;
+        s32 layer;
+        u8 layerFlag;
+        u8 flattened;
+
+        Vec3f_copy(&prevPos, &self->mPrevPos);
+        Vec3f_copy(&pos, &self->mPos);
+        layer = self->mLayer;
+        layerFlag = UnkScene_getUnk131DF(fn_802D6A9C(), layer);
+        flattened = FALSE;
+        if (self->unk_0x248 == 0x1C) {
+            BOOL onGround = UnkActor_isOnGround(self);
+
+            if (!onGround && layerFlag) {
+                flattened = TRUE;
+                self->mPrevPos.y -= self->mPrevPos.z;
+                self->mPrevPos.z = lbl_8053EF20;
+                self->mPos.y -= self->mPos.z;
+                self->mPos.z = lbl_8053EF20;
+            }
+        }
+        result = fn_801F2618(self, &self->unk_0x264, lbl_8053EFC0);
+        if (flattened) {
+            Vec3f_set(&self->mPrevPos, prevPos.x, prevPos.y, prevPos.z);
+            if (!result) {
+                Vec3f_set(&self->mPos, pos.x, pos.y, pos.z);
+            } else {
+                self->mPos.z = pos.z - (self->mPos.y - (pos.y - pos.z));
+                self->mPos.y = pos.y;
+                fn_801CE800(self);
+            }
+        } else if (result && layerFlag && !(self->unk_0x230 & 8) && self->mPos.z <= lbl_8053EF20 &&
+                   __fabsf(self->unk_0x264.y - lbl_8053EF24) < lbl_8053EF28 &&
+                   __fabsf(self->mPos.y - self->mPrevPos.y) < lbl_8053EF28) {
+            self->mPos.z = lbl_8053EF20;
+            self->mVelocityZ = lbl_8053EF20;
+            self->unk_0x230 |= 0x10;
+        }
+    }
+    return result;
 }

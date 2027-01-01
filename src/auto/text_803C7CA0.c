@@ -55,9 +55,6 @@ struct UnkStruct_803CE370 {
 extern "C" {
 extern void* lbl_8053AD30; /* global instance */
 extern void* lbl_8053AF80;
-extern const f32 lbl_80543458; /* 0.0f */
-extern const f32 lbl_805434A4; /* 5.0f */
-extern const f32 lbl_805434A8;
 
 u32 fn_80309C4C(void* self, u32 mask, s32 count);
 void fn_803C02CC(UnkStruct_803CE370* self);

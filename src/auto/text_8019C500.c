@@ -116,6 +116,56 @@ void fn_8019C500(UnkStruct_8019C500* self, s32 arg1) {
     }
 }
 
+void fn_8019C5B8(UnkStruct_8019C500* self) {
+    s32 id;
+    s32 i;
+    s32 j;
+
+    if (self->unk_0x090 == 1 && self->mState != 0x49 && fn_801F666C(fn_801F856C(), self->unk_0x25C) != NULL) {
+        id = self->unk_0x0A0;
+        if (id >= 0) {
+            UnkArrow_8019C500* arrow = fn_801F666C(fn_801F856C(), id);
+
+            if (arrow != NULL && arrow->mTag == 'ARRW') {
+                self->mPos.x = arrow->mPos.x;
+                self->mPos.y = arrow->mPos.y;
+                self->mPos.z = arrow->mPos.z;
+                if (arrow->unk_0x26C >= 1) {
+                    self->unk_0x244[3] = -1;
+                    return;
+                }
+                if (self->unk_0x244[3] == 0) {
+                    self->unk_0x244[3] = lbl_8053A100;
+                    self->unk_0x244[3]++;
+                    for (i = 0; i < 3; i++) {
+                        if (self->unk_0x304[i] != NULL) {
+                            JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+
+                            fn_800EC240(manager, self->unk_0x304[i]);
+                            self->unk_0x304[i] = NULL;
+                        }
+                    }
+                    fn_8013CC50(self->unk_0x004, &self->mPos, 0xB5, 1, 5, NULL, NULL, 1, lbl_8053E370);
+                    fn_8013CC50(self->unk_0x004, &self->mPos, 0xB6, 1, 5, NULL, NULL, 1, lbl_8053E370);
+                    if (self->unk_0x304[0] == NULL) {
+                        self->unk_0x304[0] =
+                            fn_8013CC50(self->unk_0x004, &self->mPos, 0x199, 1, 5, NULL, NULL, 1, lbl_8053E370);
+                    }
+                    if (self->unk_0x304[1] == NULL) {
+                        self->unk_0x304[1] =
+                            fn_8013CC50(self->unk_0x004, &self->mPos, 0x19A, 1, 5, NULL, NULL, 1, lbl_8053E370);
+                    }
+                }
+                self->unk_0x03C.x = self->unk_0x03C.y = self->unk_0x03C.z = lbl_8053E388;
+                self->unk_0x274.x = self->unk_0x274.y = self->unk_0x274.z = lbl_8053E388;
+                for (j = 0; j < 13; j++) {
+                    fn_8013CB44(self->unk_0x304[j], &self->mPos, 1, 5, 1);
+                }
+            }
+        }
+    }
+}
+
 UnkStruct_8019C500* fn_8019C7EC(UnkStruct_8019C500* self, s16 shouldDelete) {
     s32 i;
 

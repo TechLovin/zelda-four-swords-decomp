@@ -173,3 +173,52 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_8032DF94(UnkActor_8032DF94* self) {
+    UnkDrawParams params;
+
+    UnkDrawParams_init(&params);
+    params.unk_0x2D = 1;
+    params.unk_0x1D = 1;
+
+    if (self->mState == 5 || self->mState == 6) {
+        Mtx mtx;
+        s32 index;
+        f32 rotationY;
+        f32 scale;
+
+        Mtx_setTranslation(mtx, lbl_80541E40, lbl_80541E40, lbl_80541E40);
+        rotationY = self->mRotationY;
+        scale = self->mScale;
+        Mtx_setRotationScale(mtx, lbl_80541E40, rotationY, lbl_80541E40, scale);
+        params.mMtx = &mtx;
+        index = self->mFrame + lbl_804AB810[self->mType];
+        if (self->mLayer < 8) {
+            void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80471A50);
+            fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_80541E44, lbl_80541E44, &params);
+        }
+    } else {
+        if (self->mState != 2) {
+            s32 priority = 2;
+
+            if (self->mType >= 4) {
+                priority = 0;
+            }
+            params.unk_0x1D = 1;
+            if (self->mPos.z != lbl_80541E40) {
+                params.unk_0x1C = 1;
+            }
+            fn_801F06F0(self, lbl_80471A50, self->mFrame + lbl_804AB810[self->mType], lbl_80541E44, lbl_80541E44, &params, priority);
+        } else {
+            s32 index;
+
+            params.unk_0x2D = 1;
+            index = self->mFrame + lbl_804AB810[self->mType];
+            if (self->mLayer < 8) {
+                void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_80471A50);
+                fn_802F86CC(lbl_8053AB10->unk_0x20, &self->mPos, sob, index, lbl_80541E44, lbl_80541E44, &params);
+            }
+        }
+        fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mFrame + lbl_804AB810[self->mType], 0, 2, -1, 0, 0, 0);
+    }
+}

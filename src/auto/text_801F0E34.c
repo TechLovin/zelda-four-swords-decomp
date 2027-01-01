@@ -77,6 +77,10 @@ static inline BOOL isOutOfRange(UnkActor* self) {
     return self->mLayer >= 8 && !fn_8022BB48(self->mLayer, &self->mPos);
 }
 
+static inline s32 getLayer(const UnkActor* self) {
+    return self->mLayer;
+}
+
 static inline UnkSoundObject* getSoundObject(UnkActor* self) {
     return fn_801F6644(lbl_8053AAF8->unk_0x04->unk_0x08, self->unk_0x19C);
 }
@@ -86,7 +90,7 @@ void* fn_801F0E34(UnkActor* self, u32 soundId, u32 fadeTime) {
     UnkSoundObject* sound;
     SoundID id;
 
-    if (self->mLayer >= 8 && !fn_8022BB48(self->mLayer, &self->mPos)) {
+    if (isOutOfRange(self)) {
         return NULL;
     }
 
@@ -141,7 +145,7 @@ void* fn_801F0E34(UnkActor* self, u32 soundId, u32 fadeTime) {
         }
     } else if (self->mLayer == 8) {
         sound->unk_0x45 = 3;
-    } else if (isLayerBelowLimit(fn_802D6A9C(), self->mLayer)) {
+    } else if (isBelowSceneLimit(self)) {
         if (fn_802D7948(fn_802D6A9C()) == 1) {
             sound->unk_0x45 = 2;
         } else {

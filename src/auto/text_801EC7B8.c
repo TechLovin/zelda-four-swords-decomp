@@ -74,7 +74,7 @@ static inline u8 UnkEntryList_hasId(UnkEntryList* self, s32 index) {
 }
 
 static inline BOOL isPlayerOnLayer(s32 player, s32 layer) {
-    return fn_8023DE58(player) == layer;
+    return layer == fn_8023DE58(player);
 }
 
 /* when in this frame the player passed x: 1.0f is the end of it, 0.0f the start */
@@ -122,30 +122,10 @@ void fn_801EC7B8(UnkActor* self) {
     middleY = 0.5f * (box->top + box->bottom);
 
     for (i = 0; i < self->mPlayerCount; i++) {
-        if (!UnkEntryList_hasId(&self->mResults, i) && self->mLayer == fn_8023DE58(i) &&
+        if (UnkEntryList_hasId(&self->mResults, i) == FALSE && isPlayerOnLayer(i, self->mLayer) &&
             fn_8023E724(i)->y > middleY && fn_8023E724(i)->x < goalX) {
-            f32 x;
-            f32 step;
-            f32 time;
-
             crossed[i] = TRUE;
-            x = fn_8023E724(i)->x;
-            step = 0.6f * (x - fn_8023E578(i)->x);
-            time = 1.0f;
-            x -= step;
-            while (x < goalX) {
-                time -= 0.6f;
-                x -= step;
-                if (time <= 0.0f) {
-                    break;
-                }
-            }
-            if (time > 1.0f) {
-                time = 1.0f;
-            } else if (time < 0.0f) {
-                time = 0.0f;
-            }
-            times[i] = time;
+            times[i] = getCrossingTime(i, goalX);
             count++;
         }
     }
@@ -158,11 +138,12 @@ void fn_801EC7B8(UnkActor* self) {
         while (count > 0) {
             f32 minTime = lbl_80539D40[0];
             s32 first = -1;
+            s32 j;
 
-            for (i = 0; i < self->mPlayerCount; i++) {
-                if (crossed[i] && times[i] <= minTime) {
-                    first = i;
-                    minTime = times[i];
+            for (j = 0; j < self->mPlayerCount; j++) {
+                if (crossed[j] && times[j] <= minTime) {
+                    first = j;
+                    minTime = times[j];
                 }
             }
             fn_80215FB8(&self->mResults, first, place, times[first]);
@@ -179,9 +160,11 @@ void fn_801EC7B8(UnkActor* self) {
     if (UnkEntryList_isComplete(&self->mResults)) {
         fn_801ECB08(self, 0xB);
     } else if (fn_8021606C(&self->mResults)) {
-        for (i = 0; i < self->mPlayerCount; i++) {
-            if (!UnkEntryList_hasId(&self->mResults, i)) {
-                fn_80215D8C(&self->mResults, i);
+        s32 j;
+
+        for (j = 0; j < self->mPlayerCount; j++) {
+            if (UnkEntryList_hasId(&self->mResults, j) == FALSE) {
+                fn_80215D8C(&self->mResults, j);
             }
         }
         fn_801F0D20(self, 0x3B);

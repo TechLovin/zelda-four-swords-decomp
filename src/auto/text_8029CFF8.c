@@ -69,10 +69,75 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     dst->z = z;
 }
 
+static inline u8 UnkScene_getUnk131DF(UnkScene* self, s32 layer) {
+    return self->unk_0x131DF[layer];
+}
+
 static inline u8 getLayerFlag(s32 layer) {
-    return fn_802D6A9C()->unk_0x131DF[layer];
+    return UnkScene_getUnk131DF(fn_802D6A9C(), layer);
 }
 
 static inline UnkActor* UnkActorList_getActor(UnkActorList* self, s32 index) {
     return self->mActors[index];
+}
+
+void fn_8029CFF8(UnkActor* self) {
+    s32 others;
+    s32 count;
+    s32 i;
+
+    if (fn_8022F514(self->mParams & 3)) {
+        self->unk_0x11C = 0;
+        return;
+    }
+    fn_8022CF08(self->mParams & 3);
+    Vec3f_copy(&self->mPos, fn_8023E724(self->mParams & 3));
+    self->mPos.z += lbl_8054075C;
+    self->unk_0x108 = 0;
+    self->unk_0x234 = 1;
+    self->unk_0x238 = 0;
+    self->unk_0x240 = self->unk_0x23C = fn_8022CAF8(self->mParams & 3);
+    self->unk_0x244 = 1;
+    self->unk_0x11F = 1;
+    fn_801F0D20(self, 0x45);
+    self->mPlayer = self->mParams & 3;
+
+    others = 3;
+    for (i = 0; i < 4; i++) {
+        if (fn_8022F514(i)) {
+            others--;
+        }
+    }
+    if (others == 0) {
+        self->unk_0x24C = 1;
+        if (getLayerFlag(self->mLayer)) {
+            self->unk_0x230 = 0x3F;
+        } else {
+            self->unk_0x230 = 0x3D;
+        }
+        if (self->unk_0x23C == 5) {
+            self->unk_0x23C = 3;
+        }
+    } else {
+        self->unk_0x24C = 0;
+        if (getLayerFlag(self->mLayer)) {
+            self->unk_0x230 = 0x44;
+        } else {
+            self->unk_0x230 = 0x43;
+        }
+        if (self->unk_0x23C == 5) {
+            self->unk_0x23C = 0;
+        }
+    }
+    self->unk_0x250 = 0;
+    self->unk_0x254 = NULL;
+
+    count = fn_801F856C()->mCount;
+    for (i = 0; i < count; i++) {
+        UnkActor* actor = UnkActorList_getActor(fn_801F856C(), i);
+
+        if (actor != NULL && actor->mType == 'FGAL' && actor->unk_0x11C == 1) {
+            self->unk_0x254 = actor;
+        }
+    }
 }

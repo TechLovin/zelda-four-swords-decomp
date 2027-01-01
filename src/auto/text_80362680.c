@@ -278,14 +278,14 @@ void fn_80362680(UnkActor_80362680* self) {
     }
     if (self->mMirrored == TRUE) {
         Mtx_clearTranslation(mtx);
-        Mtx_setScale(mtx, lbl_80542B5C, lbl_80542B10, lbl_80542B10);
+        Mtx_setScale(mtx, -1.0f, 1.0f, 1.0f);
         params.mMtx = &mtx;
     }
     if (self->mFileIndex == 0) {
-        fn_801F06F0(self, "enemy_gc_sob.bin", self->mTexture + self->mFrame, lbl_80542B10, lbl_80542B10, &params, 7);
+        fn_801F06F0(self, "enemy_gc_sob.bin", self->mTexture + self->mFrame, 1.0f, 1.0f, &params, 7);
     } else if (self->mFileIndex == 1) {
-        fn_801F06F0(self, "enemy_both_sob.bin", self->mTexture + self->mFrame, lbl_80542B10, lbl_80542B10, &params, 7);
+        fn_801F06F0(self, "enemy_both_sob.bin", self->mTexture + self->mFrame, 1.0f, 1.0f, &params, 7);
     } else if (self->mFileIndex == 2) {
-        fn_801F06F0(self, "enemy_both2_sob.bin", self->mTexture + self->mFrame, lbl_80542B10, lbl_80542B10, &params, 7);
+        fn_801F06F0(self, "enemy_both2_sob.bin", self->mTexture + self->mFrame, 1.0f, 1.0f, &params, 7);
     }
 }

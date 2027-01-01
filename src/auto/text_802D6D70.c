@@ -305,7 +305,7 @@ static inline const Vec2f* getEntryKey(s32 index) {
     return &lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[index];
 }
 
-static inline void clearMapFlags(s32 y, s32 x, s32 index) {
+static inline void clearMapFlags(int y, int x, int index) {
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x3548[y][x][index] = 0;
     lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x6768[y][x][index] = 0;
 }

@@ -347,7 +347,9 @@ volatile u32 __PIRegs[12] : 0xCC003000;
 extern OSResetCallback lbl_8053A468; // ResetCallback
 extern BOOL lbl_8053A46C;            // Down
 extern BOOL lbl_8053A470;            // LastState
+extern s64 lbl_8053A478;             // HoldUp
 extern s64 lbl_8053A480;             // HoldDown
+extern s64 __OSStartTime;
 
 // Dolphin SDK fstload.c
 typedef struct DVDCommandBlock DVDCommandBlock;
@@ -4814,6 +4816,81 @@ void fn_80045CA4(OSThread* thread) {
     fn_80046228(&thread->queueJoin);
     OSRestoreInterrupts(enabled);
 }
+
+#pragma auto_inline off
+s32 fn_80045D44(OSThread* thread) {
+    BOOL enabled;
+    s32 suspendCount;
+    OSThread* next;
+    OSThread* prev;
+
+    enabled = OSDisableInterrupts();
+    suspendCount = thread->suspend--;
+    if (thread->suspend < 0) {
+        thread->suspend = 0;
+    } else if (thread->suspend == 0) {
+        switch (thread->state) {
+        case OS_THREAD_STATE_READY:
+            thread->priority = fn_8004533C(thread);
+            SetRun(thread);
+            break;
+        case OS_THREAD_STATE_WAITING:
+            // remove the thread from its queue
+            next = thread->link.next;
+            prev = thread->link.prev;
+            if (next == NULL) {
+                thread->queue->tail = prev;
+            } else {
+                next->link.prev = prev;
+            }
+            if (prev == NULL) {
+                thread->queue->head = next;
+            } else {
+                prev->link.next = next;
+            }
+
+            thread->priority = fn_8004533C(thread);
+
+            // put it back in priority order
+            for (next = thread->queue->head; next != NULL && next->priority <= thread->priority;
+                 next = next->link.next) {
+            }
+            if (next == NULL) {
+                prev = thread->queue->tail;
+                if (prev == NULL) {
+                    thread->queue->head = thread;
+                } else {
+                    prev->link.next = thread;
+                }
+                thread->link.prev = prev;
+                thread->link.next = NULL;
+                thread->queue->tail = thread;
+            } else {
+                thread->link.next = next;
+                prev = next->link.prev;
+                next->link.prev = thread;
+                thread->link.prev = prev;
+                if (prev == NULL) {
+                    thread->queue->head = thread;
+                } else {
+                    prev->link.next = thread;
+                }
+            }
+
+            if (thread->mutex != NULL) {
+                UpdatePriority(thread->mutex->thread);
+            }
+            break;
+        }
+
+        if (RunQueueHint_8053A48C) {
+            SelectThread(FALSE);
+        }
+    }
+    OSRestoreInterrupts(enabled);
+    return suspendCount;
+}
+#pragma auto_inline reset
 
 #pragma auto_inline off
 s32 fn_80045FCC(OSThread* thread) {
@@ -9412,6 +9489,48 @@ void fn_80055014(void* ptr, s32 length, u16* checkSum, u16* checkSumInv) {
         *checkSumInv = 0;
     }
 }
+
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
+#pragma use_lmw_stmw on
+s32 fn_800551C4(CARDControl* card) {
+    CARDID* id;
+    u16 checkSum;
+    u16 checkSumInv;
+    OSSramEx* sram;
+    s64 rand;
+    s32 i;
+
+    id = (CARDID*)card->workArea;
+    if (id->deviceID != 0 || id->size != card->size) {
+        return CARD_RESULT_BROKEN;
+    }
+
+    fn_80055014(id, sizeof(CARDID) - sizeof(u32), &checkSum, &checkSumInv);
+    if (id->checkSum != checkSum || id->checkSumInv != checkSumInv) {
+        return CARD_RESULT_BROKEN;
+    }
+
+    rand = *(s64*)&id->serial[12];
+    sram = __OSLockSramEx();
+    for (i = 0; i < 12; i++) {
+        rand = (rand * 1103515245 + 12345) >> 16;
+        if (id->serial[i] != (u8)(sram->flashID[card - lbl_804B5BA0][i] + rand)) {
+            __OSUnlockSramEx(FALSE);
+            return CARD_RESULT_BROKEN;
+        }
+        rand = ((rand * 1103515245 + 12345) >> 16) & 0x7FFF;
+    }
+    __OSUnlockSramEx(FALSE);
+
+    if (id->encode != fn_800531D4()) {
+        return CARD_RESULT_ENCODING;
+    }
+    return CARD_RESULT_READY;
+}
+#pragma pop
+
 #pragma pop
 
 #pragma push

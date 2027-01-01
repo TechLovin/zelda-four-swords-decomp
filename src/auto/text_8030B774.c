@@ -86,9 +86,11 @@ void fn_8030B774(UnkCamera* self) {
             lengthSq = delta.x * delta.x + delta.y * delta.y;
             if (fastSqrt(lengthSq) > lbl_805416B4) {
                 if (!(lengthSq <= lbl_805416B8 * lbl_80539D44[0])) {
-                    lengthSq = invSqrt(lengthSq);
-                    delta.x *= lengthSq;
-                    delta.y *= lengthSq;
+                    f32 scale = lengthSquared(delta.x, delta.y);
+
+                    scale = invSqrt(scale);
+                    delta.x *= scale;
+                    delta.y *= scale;
                 }
                 self->mX += lbl_805416B4 * delta.x;
                 self->mY += lbl_805416B4 * delta.y;

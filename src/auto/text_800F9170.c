@@ -120,12 +120,12 @@ static inline void Vec3f_normalize(Vec3f* self) {
     }
 }
 
-static inline f32 JMASSin(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].sin;
+static inline f32 JMASSin(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
-static inline f32 JMASCos(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].cos;
+static inline f32 JMASCos(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
 /* place of the next child on the rings around the owner */

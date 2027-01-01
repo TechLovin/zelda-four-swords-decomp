@@ -76,7 +76,8 @@ static inline void updatePlayerActorIds() {
     }
 }
 
-void fn_801F7CAC(UnkActorManager* self) {
+/* deactivates the actors of layer 0 that are off screen, but the players' ones and a few types */
+static inline void UnkActorManager_deactivateOffScreenActors(UnkActorManager* self) {
     UnkScene* scene = fn_802D6A9C();
     s32 i;
 
@@ -91,6 +92,34 @@ void fn_801F7CAC(UnkActorManager* self) {
 
     s32 count = self->mCount;
     for (i = 0; i < count; i++) {
+        if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mLayer == 0 &&
+            self->mActors[i]->mType != 'TZOK' && self->mActors[i]->mType != 'FAZR' &&
+            self->mActors[i]->mType != 'DMGA' && !scene->unk_0xCC.contains(self->mActors[i]->mPos)) {
+            s32 id = self->mActors[i]->mId;
+
+            if (id != fn_802D6A9C()->unk_0x131A8[0] && id != fn_802D6A9C()->unk_0x131A8[1] &&
+                id != fn_802D6A9C()->unk_0x131A8[2] && id != fn_802D6A9C()->unk_0x131A8[3]) {
+                if (self->mActors[i]->mType != 'RANK' && self->mActors[i]->mType != 'GBAO') {
+                    if (self->mActors[i]->mType == 'RASN') {
+                        if (self->mActors[i]->unk_0x230 == 0) {
+                            self->mActors[i]->unk_0x11C = FALSE;
+                        }
+                    } else {
+                        self->mActors[i]->unk_0x11C = FALSE;
+                    }
+                }
+            }
+        }
+    }
+}
+
+void fn_801F7CAC(UnkActorManager* self) {
+    UnkScene* scene = fn_802D6A9C();
+
+    updatePlayerActorIds();
+
+    s32 count = self->mCount;
+    for (s32 i = 0; i < count; i++) {
         if (self->mActors[i] != NULL && self->mActors[i]->unk_0x11C && self->mActors[i]->mLayer == 0 &&
             self->mActors[i]->mType != 'TZOK' && self->mActors[i]->mType != 'FAZR' &&
             self->mActors[i]->mType != 'DMGA' && !scene->unk_0xCC.contains(self->mActors[i]->mPos)) {

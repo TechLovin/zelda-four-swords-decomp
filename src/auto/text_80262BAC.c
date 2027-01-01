@@ -134,7 +134,7 @@ extern "C" void fn_80262BAC(UnkPlayer* self) {
     const UnkStruct_8046B7B0* entry;
 
     if (self->mActorName == 'NIWA' && self->unk_0x441 == 0) {
-        f32 diff = approach(&self->mPos.x, self->unk_0x324.x, 0.5f);
+        f32 diff = approachRef(self->mPos.x, self->unk_0x324.x, 0.5f);
 
         if (0.0f != diff) {
             self->unk_0x344.z -= 0.25f;

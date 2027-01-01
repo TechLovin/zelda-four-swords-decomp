@@ -2226,7 +2226,34 @@ typedef struct J3DMaterialBlock {
     /* 0x0C */ void* mpMaterialInitData; /* the pointers are offsets from the block */
     /* 0x10 */ void* mpMaterialID;
     /* 0x14 */ void* mpNameTable;
-} J3DMaterialBlock; /* the rest isn't known yet */
+    /* 0x18 */ void* mpIndInitData;
+    /* 0x1C */ void* mpCullMode;
+    /* 0x20 */ void* mpMatColor;
+    /* 0x24 */ void* mpColorChanNum;
+    /* 0x28 */ void* mpColorChanInfo;
+    /* 0x2C */ void* mpAmbColor;
+    /* 0x30 */ void* mpLightInfo;
+    /* 0x34 */ void* mpTexGenNum;
+    /* 0x38 */ void* mpTexCoordInfo;
+    /* 0x3C */ void* unk_0x3C;
+    /* 0x40 */ void* mpTexMtxInfo;
+    /* 0x44 */ void* unk_0x44;
+    /* 0x48 */ void* mpTexNo;
+    /* 0x4C */ void* mpTevOrderInfo;
+    /* 0x50 */ void* mpTevColor;
+    /* 0x54 */ void* mpTevKColor;
+    /* 0x58 */ void* mpTevStageNum;
+    /* 0x5C */ void* mpTevStageInfo;
+    /* 0x60 */ void* unk_0x60;
+    /* 0x64 */ void* mpTevSwapModeTableInfo;
+    /* 0x68 */ void* mpFogInfo;
+    /* 0x6C */ void* mpAlphaCompInfo;
+    /* 0x70 */ void* mpBlendInfo;
+    /* 0x74 */ void* mpZModeInfo;
+    /* 0x78 */ void* mpZCompLoc;
+    /* 0x7C */ void* mpDither;
+    /* 0x80 */ void* mpNBTScaleInfo;
+} J3DMaterialBlock; /* size = 0x84 */
 
 typedef struct J3DTextureBlock {
     /* 0x00 */ u8 unk_0x00[0x8];

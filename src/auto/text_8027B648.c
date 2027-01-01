@@ -105,6 +105,13 @@ static inline void Vec3f_sub(Vec3f* dst, const Vec3f* a, const Vec3f* b) {
     Vec3f_copy(dst, &temp);
 }
 
+static inline void Vec3f_setDifference(Vec3f* self, const Vec3f* a, const Vec3f* b) {
+    Vec3f difference;
+
+    Vec3f_sub(&difference, a, b);
+    Vec3f_copy(self, &difference);
+}
+
 static inline void Vec3f_scale(Vec3f* self, f32 scale) {
     *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x * scale;
     self->z *= scale;

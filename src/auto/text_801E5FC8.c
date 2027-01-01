@@ -82,6 +82,12 @@ s32 fn_801DAD2C(const UnkActorRef* ref);
 void fn_801EFD34(UnkActor* self, void* texture, UnkDrawParams* params, s32 arg3, f32 offsetX, f32 offsetY, f32 offsetZ);
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
 
+static inline void UnkColor_setRGB(UnkColor* self, u8 r, u8 g, u8 b) {
+    self->rgba.r = r;
+    self->rgba.g = g;
+    self->rgba.b = b;
+}
+
 static inline void Mtx_clearTranslation(Mtx mtx) {
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;
@@ -146,13 +152,13 @@ void fn_801E5FC8(UnkActor* self) {
         UnkDrawParams_init(&params);
         if ((self->mFlags & 0x2000) && fn_801DA904(&self->mAnim)) {
             Mtx_clearTranslation(mtx);
-            Mtx_setScale(mtx, lbl_8053F5A4, lbl_8053F5A8, lbl_8053F5A8);
+            Mtx_setScale(mtx, -1.0f, 1.0f, 1.0f);
             params.mMtx = &mtx;
         }
         shade = fn_801DAD2C(fn_801DAC6C());
         params.mPaletteMap.unk_0x14.rgba.r += shade;
         params.mPaletteMap.unk_0x14.rgba.g += shade;
         params.mPaletteMap.unk_0x14.rgba.b += shade;
-        fn_801EFD34(self, texture, &params, -1, lbl_8053F5A0, self->mState < 8 ? lbl_8053F5A0 : lbl_8053F5AC, lbl_8053F5A0);
+        fn_801EFD34(self, texture, &params, -1, 0.0f, self->mState < 8 ? 0.0f : -40.0f, 0.0f);
     }
 }

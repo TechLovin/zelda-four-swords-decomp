@@ -379,9 +379,6 @@ struct JAUSectionHeap : public JAUSectionHeapBase,
                         public JAUSectionHeapData {}; // size 0x52C
 
 struct JAUSectionBase {
-    JAUSectionBase() {}
-    inline JAUSectionBase(JAUSectionHeap* sectionHeap, u32 sectionID);
-
     /* 0x00 */ void* vtable;
     /* 0x04 */ u8 unk_0x04[0x14]; /* rest of JKRDisposer */
     /* 0x18 */ JSUPtrLink mLink;

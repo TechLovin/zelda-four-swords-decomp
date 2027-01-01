@@ -76,6 +76,66 @@ u8 fn_8023061C(s32 index, s32 arg1);
 s32 fn_8023DE58(s32 player);
 u8 fn_8023F264(s32 player);
 u8 fn_802D800C(void* self, s32 bit);
+typedef struct SinCosEntry {
+    /* 0x0 */ f32 sin;
+    /* 0x4 */ f32 cos;
+} SinCosEntry;
+
+typedef struct UnkFire UnkFire;
+
+typedef struct UnkFireVtable {
+    /* 0x00 */ void* unk_0x00[9];
+    /* 0x24 */ void (*unk_0x24)(UnkFire* self);
+} UnkFireVtable;
+
+/* 'FIRE' actor */
+struct UnkFire {
+    /* 0x000 */ UnkFireVtable* vtable;
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[4];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x78];
+    /* 0x090 */ u32 mParams;
+};
+
+extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
+extern f32 lbl_80534C00[];         /* atan table */
+extern const f32 lbl_8053E0C8;
+extern const f32 lbl_8053E0CC;
+extern const f32 lbl_8053E0EC;
+extern const f32 lbl_8053E100;
+extern const f32 lbl_8053E110;
+extern const f32 lbl_8053E11C;
+extern const f32 lbl_8053E18C;
+extern const f32 lbl_8053E1B0; /* 32768.0f / 3.1415927f */
+extern const f32 lbl_8053E1B8;
+extern const f32 lbl_8053E1BC;
+extern const f32 lbl_8053E1C0;
+
+f32 fn_80093340(const f32* table, f32 y, f32 x); /* atan2, in radians */
+s32 fn_801F7818(void* manager, s32 type, s32 layer, UnkFire** actors, s32 excludeId);
+void* fn_801F856C(void); /* actor manager */
+u8 fn_80236BEC(s32 player);
+void fn_8023DFF4(s32 player, const Vec3f* velocity);
+Vec3f* fn_8023E724(s32 player); /* the player's position */
+
+static inline s32 atan2Angle(f32 y, f32 x) {
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+    return radians * lbl_8053E1B0;
+}
+
+static inline f32 sins(u16 angle) {
+    return lbl_8052EBC0[angle >> 5].sin;
+}
+
+static inline f32 coss(u16 angle) {
+    return lbl_8052EBC0[angle >> 5].cos;
+}
+
+static inline f32 fabsf(f32 x) {
+    return __fabs(x);
+}
+
 static inline BOOL isPlayerLayer(s32 layer, s32 player) {
     return layer == fn_8023DE58(player);
 }

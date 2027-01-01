@@ -64,7 +64,6 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
 
-    *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
 }
 
@@ -79,8 +78,7 @@ void fn_8036DFF8(UnkLeaf* self) {
     } else if (tile == 0x1E2) {
         UnkVec2_80226AE0 left;
 
-        left.x = self->mPos.x - lbl_80542D4C;
-        left.y = self->mPos.y;
+        Vec2f_set(&left, self->mPos.x - lbl_80542D4C, self->mPos.y);
         tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&left, self->mLayer)) & 0x3FF;
         if (tile == 0x1E1) {
             self->unk_0x11C = 0;
@@ -92,8 +90,7 @@ void fn_8036DFF8(UnkLeaf* self) {
     } else if (tile == 0x1F1) {
         UnkVec2_80226AE0 up;
 
-        up.x = self->mPos.x;
-        up.y = self->mPos.y - lbl_80542D4C;
+        Vec2f_set(&up, self->mPos.x, self->mPos.y - lbl_80542D4C);
         tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&up, self->mLayer)) & 0x3FF;
         if (tile == 0x1E1) {
             self->unk_0x11C = 0;
@@ -107,15 +104,13 @@ void fn_8036DFF8(UnkLeaf* self) {
         UnkVec2_80226AE0 left;
         UnkVec2_80226AE0 upLeft;
 
-        left.x = self->mPos.x - lbl_80542D4C;
-        left.y = self->mPos.y;
+        Vec2f_set(&left, self->mPos.x - lbl_80542D4C, self->mPos.y);
         tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&left, self->mLayer)) & 0x3FF;
         if (tile == 0x1F1) {
             self->unk_0x11C = 0;
             return;
         }
-        upLeft.x = self->mPos.x - lbl_80542D4C;
-        upLeft.y = self->mPos.y - lbl_80542D4C;
+        Vec2f_set(&upLeft, self->mPos.x - lbl_80542D4C, self->mPos.y - lbl_80542D4C);
         tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&upLeft, self->mLayer)) & 0x3FF;
         if (tile == 0x1E2) {
             self->unk_0x11C = 0;

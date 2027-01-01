@@ -2607,6 +2607,54 @@ void fn_800EBEF8(JPAEmitterManager* self, u8 groupID) {
     }
 }
 
+void fn_8005AD7C(void);                                            /* GXClearVtxDesc */
+void fn_8005ADB4(s32 fmt, s32 attr, s32 count, s32 type, u8 frac); /* GXSetVtxAttrFmt */
+void fn_8005C424(s32 coord, u8 line, u8 point);                    /* GXEnableTexOffsets */
+void fn_8005C46C(s32 cullMode);                                    /* GXSetCullMode */
+void fn_8005C4B0(u8 enable);                                       /* GXSetCoPlanar */
+void fn_8005D3C8(u8 numChans);                                     /* GXSetNumChans */
+void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffuseFunc, s32 attnFunc); /* GXSetChanCtrl */
+void fn_8005EAF4(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 reg); /* GXSetTevColorOp */
+void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 reg); /* GXSetTevAlphaOp */
+void fn_8005FE94(u32 id);                                          /* GXSetCurrentMtx */
+void fn_800EC384(JPAEmitterManager* self);
+void fn_800F2388(JPAResource* self, JPAEmitterWorkData* work, JPABaseEmitter* emitter);
+void fn_800EBF88(JPAEmitterManager* self, const JPADrawInfo* drawInfo, u8 groupID) {
+    JSUPtrLink* link;
+    JPABaseEmitter* emitter;
+
+    fn_800468C4(drawInfo->mCamMtx, self->mWorkData->mPosCamMtx);
+    fn_800468C4(drawInfo->mPrjMtx, self->mWorkData->mPrjMtx);
+    fn_800EC384(self);
+
+    fn_8005EAF4(0, 0, 0, 0, 1, 0);
+    fn_8005EB5C(0, 0, 0, 0, 1, 0);
+    fn_8005C424(0, 1, 1);
+    fn_8005C424(1, 1, 1);
+    fn_8005C424(2, 1, 1);
+    fn_8005C46C(0); /* GX_CULL_NONE */
+    fn_8005C4B0(0);
+    fn_8005AD7C();
+    fn_8005A464(9, 2);           /* GX_VA_POS, GX_INDEX8 */
+    fn_8005A464(13, 2);          /* GX_VA_TEX0, GX_INDEX8 */
+    fn_8005ADB4(0, 9, 1, 1, 0);  /* GX_POS_XYZ, GX_S8 */
+    fn_8005ADB4(0, 13, 1, 1, 0); /* GX_TEX_ST, GX_S8 */
+    fn_8005ADB4(1, 9, 1, 4, 0);  /* GX_POS_XYZ, GX_F32 */
+    fn_8005ADB4(1, 13, 1, 4, 0); /* GX_TEX_ST, GX_F32 */
+    fn_8005FE94(0);              /* GX_PNMTX0 */
+    fn_8005D404(4, 0, 0, 1, 0, 0, 2); /* GX_COLOR0A0, GX_SRC_REG, GX_SRC_VTX, GX_DF_NONE, GX_AF_NONE */
+    fn_8005D404(5, 0, 0, 1, 0, 0, 2); /* GX_COLOR1A1 */
+    fn_8005D3C8(0);
+
+    for (link = self->mUseLists[groupID].mHead; link != NULL; link = link->mNext) {
+        emitter = link->mObject;
+        if (!(emitter->mStatus & 4)) {
+            self->mWorkData->mResMgr = self->mResMgrs[emitter->mResMgrID];
+            fn_800F2388(emitter->mResource, self->mWorkData, emitter);
+        }
+    }
+}
+
 void fn_800EC188(JPAEmitterManager* self) {
     u8 i;
 

@@ -133,13 +133,19 @@ static inline void UnkActor_hitGround(UnkActor* self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-static inline void UnkActor_updateState(UnkActor* self);
-
-extern "C" void fn_80221C4C(UnkActor* self) {
-    UnkActor_updateState(self);
+static inline void UnkActor_startCrouch(UnkActor* self) {
+    fn_801D22DC(&self->mAnim, 0x18, 0, 0);
+    self->setState(5);
 }
 
-static inline void UnkActor_updateState(UnkActor* self) {
+static inline void UnkActor_startJump(UnkActor* self) {
+    fn_801D22DC(&self->mAnim, 0x19, 0, 0);
+    UnkActor_spawnJumpEffects(self);
+    fn_801F0E34(self, 0x400C4, 0);
+    self->setState(6);
+}
+
+extern "C" void fn_80221C4C(UnkActor* self) {
     switch (self->mState) {
         case 0:
             fn_80221408(self);

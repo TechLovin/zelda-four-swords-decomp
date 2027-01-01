@@ -51,3 +51,69 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
 }
 #pragma cplusplus reset
 
+BOOL fn_80336040(UnkActor_80336040* self) {
+    Vec3f pos;
+    Vec3f otherPos;
+    Vec3f offset;
+    const Vec3f* entry;
+    s32 direction;
+    s32 phase;
+    s32 step;
+    BOOL done = FALSE;
+
+    self->mTimer++;
+    if (self->mTimer < 8) {
+        self->mFrame = 0;
+        step = 0;
+    } else if (self->mTimer < 16) {
+        self->mFrame = 1;
+        step = 0;
+    } else if (self->mTimer < 24) {
+        self->mFrame = 2;
+        step = 1;
+    } else {
+        self->mFrame = 3;
+        step = 2;
+    }
+
+    direction = fn_80230CFC(self->mPlayer);
+    if (direction == 0) {
+        self->mSprite = 0x2B0;
+    } else if (direction == 1) {
+        self->mSprite = 0x2B4;
+    } else if (direction == 2) {
+        self->mSprite = 0x2B8;
+    } else {
+        self->mSprite = 0x2BC;
+    }
+    self->mSprite += self->mFrame;
+
+    phase = self->mTimer % 36;
+    if (phase < 6) {
+        self->mOtherFrame = 0;
+    } else if (phase < 12) {
+        self->mOtherFrame = 1;
+    } else if (phase < 18) {
+        self->mOtherFrame = 0;
+    } else if (phase < 24) {
+        self->mOtherFrame = 2;
+    } else if (phase < 30) {
+        self->mOtherFrame = 3;
+    } else {
+        self->mOtherFrame = 2;
+    }
+    self->mOtherSprite = (u16)(self->mOtherFrame + 0x296);
+
+    if (self->mTimer > 40) {
+        done = TRUE;
+    }
+
+    Vec3f_copy(&pos, &self->mPos);
+    Vec3f_copy(&otherPos, &self->mPos);
+    entry = (const Vec3f*)lbl_80471AE0 + (step + direction * 4);
+    Vec3f_set(&offset, entry->x, entry->y, entry->z);
+    Vec3f_add(&otherPos, &offset);
+    fn_80230498(self->mPlayer, &pos, self->mSprite, 0xFF, -0x80, -0x80, 1);
+    fn_80230498(self->mOtherPlayer, &otherPos, self->mOtherSprite, 0xFF, -0x80, -0x80, 1);
+    return done;
+}

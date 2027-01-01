@@ -132,7 +132,7 @@ extern "C" void fn_801A3CFC(UnkActor* self) {
     }
 
     self->mDrawParams = params;
-    if (self->unk_0xA0 >= 0 && lbl_8053E5D0 != self->unk_0x48) {
+    if (self->unk_0xA0 >= 0 && 1.0f != self->unk_0x48) {
         params.unk_0x30 = 8;
         Mtx_setScale(lbl_804C6640, self->unk_0x48, self->unk_0x4C, self->unk_0x4C);
         params.mMtx = &lbl_804C6640;

@@ -98,6 +98,22 @@ static inline s32 UnkActor_getCurrentPoint(const UnkActor* self) {
     return index;
 }
 
+static inline void Vec3f_copyTo(const Vec3f* src, Vec3f* dst) {
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
+    dst->z = z;
+}
+
+static inline s32 getPointIndex(s32 count) {
+    s32 index = 1;
+
+    if (count <= 1) {
+        index = 0;
+    }
+    return index;
+}
+
 static inline f32 square(f32 x) {
     return x * x;
 }
@@ -131,10 +147,10 @@ u8 fn_801C7BD0(UnkActor* self) {
     u8 result = FALSE;
 
     if (self->unk_0x2A8 == 2) {
-        if (lengthSquared(self->unk_0x32C.x - self->mPos.x, self->unk_0x32C.y - self->mPos.y) <=
+        if (square(self->unk_0x32C.x - self->mPos.x) + square(self->unk_0x32C.y - self->mPos.y) <=
             square(lbl_8053EEF0 + lbl_8053EDF0)) {
-            Vec3f_set(&self->unk_0x32C, self->unk_0x2AC[UnkActor_getPointIndex(self)].x,
-                      self->unk_0x2AC[UnkActor_getPointIndex(self)].y, lbl_8053EEF4);
+            Vec3f_set(&self->unk_0x32C, self->unk_0x2AC[UnkActor_getCurrentPoint(self)].x,
+                      self->unk_0x2AC[UnkActor_getCurrentPoint(self)].y, lbl_8053EEF4);
             self->unk_0x2A8 = 0;
             self->flags &= ~0x1000;
         }
@@ -151,7 +167,7 @@ u8 fn_801C7BD0(UnkActor* self) {
 
             range = lbl_8053EEF0 + lbl_8053EDF0;
             fn_800FE294(&entryPos, fn_80214244(&self->route), 0xFF);
-            Vec3f_copy(&pos, &entryPos);
+            Vec3f_assign(&pos, &entryPos);
             if (!fn_801CCB1C(&pos, self->mLayer)) {
                 x = pos.x;
                 y = pos.y;
@@ -164,7 +180,7 @@ u8 fn_801C7BD0(UnkActor* self) {
                 Vec3f nextPos;
 
                 fn_800FE294(&nextEntryPos, fn_80214244(&self->route), 0xFF);
-                Vec3f_copy(&nextPos, &nextEntryPos);
+                Vec3f_assign(&nextPos, &nextEntryPos);
                 if (fn_801CC9F8(&self->mPos, self->mLayer) && fn_8022461C(&nextPos, self->mLayer) == 0) {
                     self->unk_0x32C.x = nextPos.x;
                     self->unk_0x32C.y = nextPos.y;
@@ -175,7 +191,7 @@ u8 fn_801C7BD0(UnkActor* self) {
             }
         }
 
-        if (lengthSquared(x - self->mPos.x, y - self->mPos.y) <= square(range)) {
+        if (square(x - self->mPos.x) + square(y - self->mPos.y) <= square(range)) {
             if (isBlocked) {
                 fn_801C8B50(self);
             } else {

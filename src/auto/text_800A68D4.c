@@ -213,7 +213,7 @@ struct J2DTevBlock {
     /* 0x10 */ virtual void loadTexture(s32 texMapID, u32 index);
     /* 0x14 */ virtual void unk_0x14();
     /* 0x18 */ virtual u8 getMaxStage();
-    /* 0x1C */ virtual void unk_0x1C();
+    /* 0x1C */ virtual void setTexNo(u32 index, u16 texNo);
     /* 0x20 */ virtual void unk_0x20();
     /* 0x24 */ virtual void unk_0x24();
     /* 0x28 */ virtual void unk_0x28();
@@ -221,7 +221,7 @@ struct J2DTevBlock {
     /* 0x30 */ virtual void unk_0x30();
     /* 0x34 */ virtual void setTevColor(u32 index, J2DGXColorS10 color);
     /* 0x38 */ virtual J2DGXColorS10* getTevColor(u32 index);
-    /* 0x3C */ virtual void unk_0x3C();
+    /* 0x3C */ virtual void setTevKColor(u32 index, struct JUTColor color);
     /* 0x40 */ virtual void unk_0x40();
     /* 0x44 */ virtual void setTevKColorSel(u32 index, u8 sel);
     /* 0x48 */ virtual void unk_0x48();

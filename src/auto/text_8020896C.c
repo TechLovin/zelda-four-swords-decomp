@@ -87,17 +87,48 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = z;
 }
 
-static inline UnkFosl* UnkActor_spawnChild(UnkActor_8020896C* self, s32 index, const Vec3f* pos) {
-    s32 params = self->unk_0x198;
+/* spawns the four children in a row along x or y */
+static inline void UnkActor_spawnChildren(UnkActor_8020896C* self) {
+    Vec3f pos;
+    f32 stepX;
+    f32 stepY;
     const Vec3f* spawnPos;
+    s32 params;
+    s32 i;
 
-    if (self->unk_0x340 == 3) {
-        spawnPos = &self->mPos;
-    } else {
-        spawnPos = pos;
+    Vec3f_copy(&pos, &self->mPos);
+    stepX = lbl_8053F8E0;
+    stepY = stepX;
+    switch (self->unk_0x2AC) {
+    case 0:
+        pos.x -= lbl_8053F8E8;
+        stepX = lbl_8053F8E4;
+        break;
+    case 1:
+        pos.y -= lbl_8053F8E8;
+        stepY = lbl_8053F8E4;
+        break;
     }
-    self->unk_0x2B0[index].mId = fn_801F9484(fn_801F856C(), 'FOSL', self->mLayer, spawnPos, params, -1, -1);
-    return fn_801F666C(fn_801F856C(), self->unk_0x2B0[index].mId);
+    for (i = 0; i < 4; i++) {
+        UnkFosl* fosl;
+
+        params = self->unk_0x198;
+        if (self->unk_0x340 == 3) {
+            spawnPos = &self->mPos;
+        } else {
+            spawnPos = &pos;
+        }
+        self->unk_0x2B0[i].mId = fn_801F9484(fn_801F856C(), 'FOSL', self->mLayer, spawnPos, params, -1, -1);
+        fosl = fn_801F666C(fn_801F856C(), self->unk_0x2B0[i].mId);
+        if (fosl != NULL) {
+            fosl->unk_0x94 = i;
+            if (self->unk_0x340 == 3) {
+                Vec3f_copy(&fosl->unk_0x24, &pos);
+            }
+        }
+        pos.x += stepX;
+        pos.y += stepY;
+    }
 }
 
 static inline void UnkRect_set(UnkRect* self, f32 left, f32 top, f32 right, f32 bottom) {
@@ -135,48 +166,10 @@ void fn_8020896C(UnkActor_8020896C* self) {
     self->unk_0x108 = 1000;
     self->unk_0x244 = self->unk_0x108;
     if (self->unk_0x340 == 0) {
-        Vec3f pos;
-        f32 stepX;
-        f32 stepY;
-        s32 i;
-
         self->unk_0x248 = 2;
         self->unk_0x250 = fn_801CD664(121) + 60;
         fn_801F3604(self);
-        Vec3f_copy(&pos, &self->mPos);
-        stepX = lbl_8053F8E0;
-        stepY = stepX;
-        switch (self->unk_0x2AC) {
-        case 0:
-            pos.x -= lbl_8053F8E8;
-            stepX = lbl_8053F8E4;
-            break;
-        case 1:
-            pos.y -= lbl_8053F8E8;
-            stepY = lbl_8053F8E4;
-            break;
-        }
-        for (i = 0; i < 4; i++) {
-            s32 params = self->unk_0x198;
-            const Vec3f* spawnPos;
-            UnkFosl* fosl;
-
-            if (self->unk_0x340 == 3) {
-                spawnPos = &self->mPos;
-            } else {
-                spawnPos = &pos;
-            }
-            self->unk_0x2B0[i].mId = fn_801F9484(fn_801F856C(), 'FOSL', self->mLayer, spawnPos, params, -1, -1);
-            fosl = fn_801F666C(fn_801F856C(), self->unk_0x2B0[i].mId);
-            if (fosl != NULL) {
-                fosl->unk_0x94 = i;
-                if (self->unk_0x340 == 3) {
-                    Vec3f_copy(&fosl->unk_0x24, &pos);
-                }
-            }
-            pos.x += stepX;
-            pos.y += stepY;
-        }
+        UnkActor_spawnChildren(self);
     } else {
         self->unk_0x248 = 0;
         self->unk_0x250 = -1;

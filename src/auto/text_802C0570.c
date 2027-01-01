@@ -51,11 +51,6 @@ static inline f32 absf(f32 x) {
     return (f32)__fabs(x);
 }
 
-/* whole distance between two coordinates */
-static inline s32 getDistance(f32 a, f32 b) {
-    return absf(a - b);
-}
-
 /* half of what is missing to a distance of 15 */
 static inline s32 getPushOut(s32 distance) {
     return (15 - distance) >> 1;
@@ -81,9 +76,6 @@ void fn_802C0570(UnkActor* self) {
     u8 players;
     u8 bit;
     s32 i;
-    s32 distY;
-    s32 direction;
-    s32 distX;
 
     UnkRect_set(&self->mRect, lbl_80540C48, lbl_80540C48, lbl_80540C4C, lbl_80540C4C);
     Vec3f_copy(&prevPos, &self->mPos);
@@ -93,6 +85,9 @@ void fn_802C0570(UnkActor* self) {
         for (i = 0; i < 4; i++, bit <<= 1) {
             if (players & bit) {
                 Vec3f playerPos;
+                s32 distX;
+                s32 distY;
+                s32 direction;
                 s32 layer;
 
                 Vec3f_copy(&playerPos, fn_8023E724(i));
@@ -101,18 +96,18 @@ void fn_802C0570(UnkActor* self) {
                 direction = fn_80230CFC(i);
                 if ((distX >= 0 && distX <= 15 && direction == 0) || direction == 1) {
                     if (self->mPos.x > playerPos.x) {
-                        self->mPos.x += (15 - distX) >> 1;
+                        self->mPos.x += getPushOut(distX);
                     } else {
-                        self->mPos.x -= (15 - distX) >> 1;
+                        self->mPos.x -= getPushOut(distX);
                     }
                 }
                 layer = self->mLayer;
                 if (UnkScene_getUnk131DF(fn_802D6A9C(), layer) == 0) {
                     if ((distY >= 0 && distY <= 15 && direction == 3) || direction == 2) {
                         if (self->mPos.y > playerPos.y) {
-                            self->mPos.y += (15 - distY) >> 1;
+                            self->mPos.y += getPushOut(distY);
                         } else {
-                            self->mPos.y -= (15 - distY) >> 1;
+                            self->mPos.y -= getPushOut(distY);
                         }
                     }
                 }

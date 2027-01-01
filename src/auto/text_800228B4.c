@@ -427,10 +427,11 @@ static inline bool JAISound_isStopping(const JAISound* sound) {
 }
 
 static inline s32 JAISeCategoryMgr_getMaxSe(const JAISeCategoryMgr* self) {
-    if (self->unk_0x68 == 0) {
+    s32 maxActiveSe = self->unk_0x68;
+    if (maxActiveSe == 0) {
         return 0;
     }
-    return self->unk_0x68 + self->unk_0x64;
+    return maxActiveSe + self->unk_0x64;
 }
 
 /* JAISeCategoryMgr::isAcceptable: is there room for a sound of this priority? */
@@ -708,6 +709,36 @@ extern "C" void fn_800235B0(JAISeMgr* self) {
         JAISeCategoryMgr_mixOut(&self->mCategories[i], &params, activity);
     }
 }
+
+extern "C" s32 fn_80023750(JAISeMgr* self, JAISoundID id, JAISoundHandle* handle, const void* pos) {
+    if (handle != 0 && handle->mSound != 0) {
+        fn_80025784(handle->mSound);
+    }
+    JAISoundInfo* soundInfo = lbl_8053A294;
+    s32 category;
+    u32 priority;
+    if (soundInfo != 0) {
+        category = soundInfo->getCategory(id);
+        priority = soundInfo->getPriority(id);
+    } else {
+        category = id.mParts.mCategory;
+        priority = 0;
+    }
+    JAISe* se = JAISeMgr_newSe(self, category, priority);
+    if (se == 0) {
+        fn_80028F54(lbl_8045C660, id.mId);
+        return 0;
+    }
+    fn_80022540(se, id, pos, JAISeMgr_getAudience(self, category));
+    if (soundInfo != 0) {
+        soundInfo->getSeInfo(id, se);
+    }
+    if (handle != 0) {
+        fn_80025490(&se->mSound, handle);
+    }
+    return 1;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset

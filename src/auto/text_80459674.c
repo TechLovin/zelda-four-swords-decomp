@@ -173,6 +173,48 @@ inline bool isResetDone(UnkStruct_8053AF80* self) {
     return self->unk_0x7C && fn_8002A664(self->mReseter);
 }
 
+inline void updateReset(UnkStruct_8053AF80* self) {
+    if (self->unk_0x7C && fn_8002A664(self->mReseter)) {
+        fn_8003C150(self->mSoundMgr);
+    }
+}
+
+inline void updateVolume(UnkStruct_8053AF80* self) {
+    if (self->unk_0x84.isSoundAttached()) {
+        self->unk_0x54 = lbl_80543EB0;
+        if (self->unk_0x80.isSoundAttached()) {
+            fn_800262AC(&self->unk_0x80->mMove, self->unk_0x4C * self->unk_0x54, lbl_8053A250);
+        }
+    } else {
+        if (self->unk_0x69 == 1) {
+            self->unk_0x54 = lbl_80543EB0;
+        } else if (self->unk_0x8B == 1) {
+            JAISoundID id(0xFFFFFFFF);
+            if (self->unk_0x80.isSoundAttached()) {
+                id = self->unk_0x80->getID();
+            }
+            switch ((s32)(u32)id) {
+            case 0x1000001:
+            case 0x1000002:
+            case 0x1000004:
+            case 0x100000D:
+            case 0x1000023:
+            case 0x100002D:
+                self->unk_0x54 = lbl_80543EB4;
+                break;
+            default:
+                self->unk_0x54 = lbl_80543EC0;
+                break;
+            }
+        } else {
+            self->unk_0x54 = lbl_80543EB4;
+        }
+        if (self->unk_0x80.isSoundAttached()) {
+            fn_800262AC(&self->unk_0x80->mMove, self->unk_0x4C * self->unk_0x54, lbl_8053A254);
+        }
+    }
+}
+
 /* Same code as fn_80458408 (text_80458408.c), which is inlined here. */
 inline void setTrackPause(UnkStruct_8053AF80* self, s32 soundId, u8 enabled) {
     JAISound* sound = self->unk_0x80.mSound;

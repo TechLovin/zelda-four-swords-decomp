@@ -147,6 +147,108 @@ public:
     /* 0x1216 */ u8 unk_0x1216[0x1224 - 0x1216];
     /* 0x1224 */ s32 mTurn;
 };
+
+static inline bool isControllable(const UnkPlayer* player) {
+    if (!player->unk_0xC80) {
+        return false;
+    }
+    if (player->unk_0xCEE) {
+        return false;
+    }
+    if (player->unk_0x1215) {
+        return false;
+    }
+    if (!player->unk_0xCA0) {
+        return false;
+    }
+    if (!player->unk_0xCE9) {
+        return false;
+    }
+    return true;
+}
+
+/* number of players in this player's group */
+static inline s32 getGroupNum(const UnkPlayer* player) {
+    s32 leader;
+    s32 self;
+    s32 index;
+    s32 num;
+    s32 i;
+
+    num = 0;
+    index = player->mIndex;
+    for (i = 0; i < 4; i++) {
+        if (i == index) {
+            num++;
+        } else if (fn_8022F514(i)) {
+            leader = player->mLeader;
+            if (leader >= 0) {
+                if (leader == fn_8022F3DC(i)) {
+                    num++;
+                }
+            } else {
+                self = player->mIndex;
+                if (self == fn_8022F3DC(i)) {
+                    num++;
+                }
+            }
+        } else if (i == player->mLeader) {
+            num++;
+        }
+    }
+    return num;
+}
+
+static inline s32 getMode(const UnkPlayer* player) {
+    if (getGroupNum(player) <= 1) {
+        return 5;
+    }
+    if (player->mLeader >= 0) {
+        return fn_8022CAF8(player->mLeader);
+    }
+    return player->mMode;
+}
+
+static inline s32 getTurn(const UnkPlayer* player) {
+    if (player->mLeader >= 0) {
+        return fn_80234004(player->mLeader);
+    }
+    return player->mTurn;
+}
+
+/* position of this player behind the leader, 0 for the leader */
+static inline s32 getOrder(const UnkPlayer* player) {
+    s32 num;
+    s32 i;
+    s32 leader;
+    s32 index;
+
+    if (player->mLeader < 0) {
+        return 0;
+    }
+    leader = player->mLeader;
+    num = 0;
+    index = player->mIndex;
+    for (i = 0; i < index; i++) {
+        if (leader == fn_8022F3DC(i)) {
+            num++;
+        }
+    }
+    return num + 1;
+}
+
+/* the player can't act: not its turn, or it only follows its leader */
+static inline bool isInactive(UnkPlayer* player) {
+    u8 bit = 1 << player->mIndex;
+
+    if (!(lbl_8053AAF8->unk_0x82 & bit) && player->mLeader < 0) {
+        return true;
+    }
+    if (getMode(player) == 4) {
+        return getTurn(player) != getOrder(player);
+    }
+    return player->mLeader >= 0;
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on

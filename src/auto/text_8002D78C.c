@@ -156,6 +156,58 @@ void fn_8002D8D4(JASOscillator* self) {
     }
 }
 
+void fn_8002D9D4(JASOscillator* self) {
+    const JASOscillatorPoint* table;
+    const JASOscillatorPoint* point;
+
+    if (self->unk_0x1C == 4) {
+        s32 time = self->mDirectRelease & 0x3FFF;
+
+        if (self->unk_0x4 < time) {
+            fn_8002DBB4(self, time);
+            return;
+        }
+        self->unk_0x8 = self->unk_0x10;
+        self->unk_0x1C = 0;
+        return;
+    }
+    if (self->unk_0x1C == 2) {
+        return;
+    }
+    if (self->unk_0x1C == 1) {
+        table = self->mData->mTable;
+    } else {
+        table = self->mData->mReleaseTable;
+    }
+    if (table == NULL) {
+        self->unk_0x1C = 2;
+        return;
+    }
+    while (self->unk_0x4 >= table[self->unk_0x14].mTime) {
+        self->unk_0x4 -= table[self->unk_0x14].mTime;
+        self->unk_0x8 = self->unk_0x10;
+        self->unk_0x14++;
+        self->unk_0xC = self->unk_0x8;
+        point = &table[self->unk_0x14];
+        switch (point->mMode) {
+            case 15:
+                self->unk_0x1C = 0;
+                return;
+            case 14:
+                self->unk_0x1C = 2;
+                return;
+            case 13:
+                self->unk_0x14 = point->mValue;
+                break;
+            default:
+                self->unk_0x18 = point->mMode;
+                self->unk_0x10 = point->mValue / lbl_8053B158;
+                break;
+        }
+    }
+    fn_8002DBB4(self, table[self->unk_0x14].mTime);
+}
+
 void fn_8002DBB4(JASOscillator* self, f32 time) {
     const f32* table = lbl_80491970[self->unk_0x18];
     f32 pos = lbl_8053B168 * (self->unk_0x4 / time);

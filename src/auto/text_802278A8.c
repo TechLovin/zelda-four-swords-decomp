@@ -145,6 +145,8 @@ extern "C" void fn_802278A8(UnkActor* self, Rect rect) {
         f32 right;
         f32 top;
         f32 left;
+        f32 x;
+        f32 y;
 
         left = self->mRect.left;
         rect.left = left;
@@ -154,9 +156,16 @@ extern "C" void fn_802278A8(UnkActor* self, Rect rect) {
         rect.right = right;
         bottom = self->mRect.bottom;
         rect.bottom = bottom;
-        f32 y = self->mPos.y;
-        f32 x = self->mPos.x;
-        Rect_set(&rect, left + x, top + y, right + x, bottom + y);
+        y = self->mPos.y;
+        x = self->mPos.x;
+        top += y;
+        left += x;
+        right += x;
+        bottom += y;
+        rect.top = top;
+        rect.left = left;
+        rect.right = right;
+        rect.bottom = bottom;
 
         if (!fn_8022D75C(i) && fn_8022D534(i)) {
             self->unk_0x234[i] = 1;
@@ -220,7 +229,18 @@ extern "C" void fn_802278A8(UnkActor* self, Rect rect) {
                 }
             }
         } else {
-            Rect_expand(&rect, lbl_8053FF78);
+            left = rect.left;
+            top = rect.top;
+            right = rect.right;
+            bottom = rect.bottom;
+            left -= lbl_8053FF78;
+            top -= lbl_8053FF78;
+            right += lbl_8053FF78;
+            bottom += lbl_8053FF78;
+            rect.left = left;
+            rect.top = top;
+            rect.right = right;
+            rect.bottom = bottom;
             if (!fn_8023B0F4(i, &rect, self->mLayer, lbl_8053FF74, 0)) {
                 self->unk_0x234[i] = 0;
             }

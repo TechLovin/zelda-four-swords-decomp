@@ -5553,6 +5553,29 @@ extern "C" bool fn_800B70B0(J2DTextBoxEx* self, JUTColor black) {
 /* J2DTextBoxEx::getBlackWhite */
 extern "C" bool fn_800B73E4(const J2DTextBoxEx* self, JUTColor* black, JUTColor* white);
 
+/* J2DTextBoxEx::setTevOrder */
+static inline void J2DTextBoxEx_setTevOrder(J2DTextBoxEx* self, bool twoStages) {
+    /* high byte: texture coordinate and map, low byte: color channel */
+    u16 tevOrder[2];
+
+    if (!twoStages) {
+        tevOrder[0] = 0x0004;
+        tevOrder[1] = 0xFFFF;
+    } else {
+        tevOrder[0] = 0x00FF;
+        tevOrder[1] = 0xFF04;
+    }
+    for (u8 i = 0; i < 2; i++) {
+        if (self->mMaterial->getTevBlock()->getMaxStage() > i) {
+            J2DTevOrder order;
+            order.mTexCoordID = tevOrder[i] >> 8;
+            order.mTexMapID = tevOrder[i] >> 8;
+            order.mColorChannelID = tevOrder[i];
+            self->mMaterial->getTevBlock()->setTevOrder(i, order);
+        }
+    }
+}
+
 /* J2DTextBoxEx::setWhite */
 extern "C" bool fn_800B7138(J2DTextBoxEx* self, JUTColor white) {
     JUTColor black;
@@ -5829,44 +5852,44 @@ extern "C" void fn_800B8330(J2DAnmColor* self, J2DScreen* screen) {
     }
 }
 
-extern "C" void fn_800B83DC(const J2DAnmColorFull* __restrict self, u16 index, J2DGXColor* __restrict color) {
+extern "C" void fn_800B83DC(const J2DAnmColorFull* self, u16 index, J2DGXColor* color) {
     J2DAnmColorFullTable* info = &self->mAnmTable[index];
     u16 maxFrame;
 
     maxFrame = info->mRMaxFrame;
-    if (self->base.base.mFrame < 0.0f) {
+    if (J2DAnmBase_getFrame(&self->base.base) < 0.0f) {
         color->r = self->mRValues[info->mROffset];
-    } else if (self->base.base.mFrame >= maxFrame) {
+    } else if (J2DAnmBase_getFrame(&self->base.base) >= maxFrame) {
         color->r = self->mRValues[info->mROffset + (maxFrame - 1)];
     } else {
-        color->r = self->mRValues[info->mROffset + (s32)self->base.base.mFrame];
+        color->r = self->mRValues[info->mROffset + (s32)J2DAnmBase_getFrame(&self->base.base)];
     }
 
     maxFrame = info->mGMaxFrame;
-    if (self->base.base.mFrame < 0.0f) {
+    if (J2DAnmBase_getFrame(&self->base.base) < 0.0f) {
         color->g = self->mGValues[info->mGOffset];
-    } else if (self->base.base.mFrame >= maxFrame) {
+    } else if (J2DAnmBase_getFrame(&self->base.base) >= maxFrame) {
         color->g = self->mGValues[info->mGOffset + (maxFrame - 1)];
     } else {
-        color->g = self->mGValues[info->mGOffset + (s32)self->base.base.mFrame];
+        color->g = self->mGValues[info->mGOffset + (s32)J2DAnmBase_getFrame(&self->base.base)];
     }
 
     maxFrame = info->mBMaxFrame;
-    if (self->base.base.mFrame < 0.0f) {
+    if (J2DAnmBase_getFrame(&self->base.base) < 0.0f) {
         color->b = self->mBValues[info->mBOffset];
-    } else if (self->base.base.mFrame >= maxFrame) {
+    } else if (J2DAnmBase_getFrame(&self->base.base) >= maxFrame) {
         color->b = self->mBValues[info->mBOffset + (maxFrame - 1)];
     } else {
-        color->b = self->mBValues[info->mBOffset + (s32)self->base.base.mFrame];
+        color->b = self->mBValues[info->mBOffset + (s32)J2DAnmBase_getFrame(&self->base.base)];
     }
 
     maxFrame = info->mAMaxFrame;
-    if (self->base.base.mFrame < 0.0f) {
+    if (J2DAnmBase_getFrame(&self->base.base) < 0.0f) {
         color->a = self->mAValues[info->mAOffset];
-    } else if (self->base.base.mFrame >= maxFrame) {
+    } else if (J2DAnmBase_getFrame(&self->base.base) >= maxFrame) {
         color->a = self->mAValues[info->mAOffset + (maxFrame - 1)];
     } else {
-        color->a = self->mAValues[info->mAOffset + (s32)self->base.base.mFrame];
+        color->a = self->mAValues[info->mAOffset + (s32)J2DAnmBase_getFrame(&self->base.base)];
     }
 }
 

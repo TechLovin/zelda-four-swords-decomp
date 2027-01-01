@@ -4,13 +4,6 @@
 
 #pragma exceptions on
 
-typedef struct GXColor {
-    /* 0x0 */ u8 r;
-    /* 0x1 */ u8 g;
-    /* 0x2 */ u8 b;
-    /* 0x3 */ u8 a;
-} GXColor;
-
 typedef struct UnkVec {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;

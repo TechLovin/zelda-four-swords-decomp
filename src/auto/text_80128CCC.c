@@ -166,7 +166,7 @@ void fn_80128CCC(UnkStruct_80128F10* self) {
         fn_801CD950(&self->unk_0x238, lbl_8053CB10, lbl_8053CB08);
         if (fn_80119DD0()->unk_0x4 >= 179) {
             fn_801183BC(fn_8011921C());
-            fn_80119DD0()->unk_0x1 = 1;
+            UnkStruct_80119E5C_setUnk1(fn_80119DD0(), 1);
         }
         break;
     case 4:

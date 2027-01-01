@@ -28,7 +28,7 @@ extern void* fn_80021B14(GlobalObject* object, s16 flag);
 extern void* fn_80021AC0(GlobalObject* object, s16 flag);
 extern void* fn_80021A6C(GlobalObject* object, s16 flag);
 
-// Table of ids, filled at startup.
+// Sound ids (JAISoundID in text_8045B030.c), filled at startup.
 static u32 lbl_8052DEE0[49];
 
 static DestructorChain lbl_8052DFA4;

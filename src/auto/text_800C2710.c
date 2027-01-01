@@ -9655,11 +9655,14 @@ void fn_800DB8F4(J3DPEBlockFull* self) {
     fn_800D302C(self->mFog.mAdjEnable, self->mFog.mCenter, self->mFog.mFogAdjTable);
 }
 
-void fn_800DB96C(J3DPEBlockFull* self) {
+#pragma cplusplus on
+/* J3DPEBlockFull::diffBlend */
+extern "C" void fn_800DB96C(J3DPEBlockFull* self) {
     GDOverflowCheck(0xF);
     loadBlend(&self->mBlend, self->mDither);
     loadZMode(&self->mZMode);
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800DBC64(J3DPEBlock* self, u32 flags) {

@@ -198,7 +198,16 @@ AIDCallback fn_8004F4F4(AIDCallback callback);             // AIRegisterDMACallb
 void fn_80029A50(s32 outputRate);                          // JASDriver::setOutputRate
 s32 fn_8002A200(void);                                     // JASDriver::getDacSize
 
+extern JKRHeap* lbl_8053A8A8;                              // JKRHeap::sSystemHeap
+JKRHeap* fn_80028C0C(void);                                // JASKernel::getSystemHeap
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment); // operator new
+void fn_80027844(const void* src, void* dst, u32 size);    // JASCalc::bcopy
+
 #pragma cplusplus on
+inline void* operator new(u32 size, JKRHeap* heap, s32 alignment) {
+    return fn_8008440C(size, heap, alignment);
+}
+
 class JASCriticalSection {
 public:
     JASCriticalSection() { mLevel = OSDisableInterrupts(); }

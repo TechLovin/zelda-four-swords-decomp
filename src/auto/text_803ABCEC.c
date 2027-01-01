@@ -156,3 +156,103 @@ static inline void setLevelWinner(UnkStruct_80529DEC* self, s32 world, s32 level
     }
 }
 
+void fn_803ABCEC(UnkStruct_8053ADA0* self) {
+    self->mTimer--;
+
+    s32 timer = self->mTimer;
+    if (timer == 0) {
+        s32 winner = 0;
+
+        self->mTimer = 150;
+        self->unk_0x4C3 = 0;
+        self->unk_0x4C4 = 0;
+        self->unk_0x4C5 = 0;
+        self->unk_0x4C6 = 0;
+        for (s32 i = 0; i < self->mPlayerCount; i++) {
+            if (self->mLastWinner != 0xFF) {
+                if (i == self->mWinners[winner]) {
+                    self->unk_0x3C0[i] = 0x3E;
+                    if (self->mLastWinner > winner) {
+                        winner++;
+                    }
+                } else {
+                    self->unk_0x3C0[i] = 0xBD;
+                }
+            } else {
+                self->unk_0x3C0[i] = 0xBD;
+            }
+        }
+
+        s32 level = lbl_80529DEC.unk_0x11C;
+        switch (lbl_80529DEC.unk_0x118) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+            if (level == 3) {
+                level = 2;
+            }
+            break;
+        case 7:
+            if (level == 2) {
+                level = 1;
+            }
+            if (level == 3) {
+                level = 2;
+            }
+            break;
+        }
+
+        if (self->mLastWinner == 0) {
+            lbl_80529DEC.unk_0x130[self->mWinners[0]]++;
+            lbl_80529DEC.unk_0x243 = 0;
+            lbl_80529DEC.unk_0x243 = 1 << self->mWinners[0];
+            setLevelWinner(&lbl_80529DEC, lbl_80529DEC.unk_0x118, level, self->mWinners[0]);
+            if (self->mLastWinner != 0xFF) {
+                fn_80458880(lbl_8053AF80, 0x11, -1);
+            }
+        } else {
+            setLevelWinner(&lbl_80529DEC, lbl_80529DEC.unk_0x118, lbl_80529DEC.unk_0x11C, 0xFF);
+            fn_80458880(lbl_8053AF80, 0x2B, -1);
+        }
+        fn_80458880(lbl_8053AF80, 0x2C, -1);
+        self->mState = 0x21;
+    } else if (timer >= 138) {
+        f32 offset = lbl_80543404 * ((f32)(12 - (timer - 138)) / lbl_80543408);
+        f32 x = fn_80095FB4(self->unk_0x070)->x0;
+        self->unk_0x070->move(x, self->unk_0x3F4 + offset);
+        if (self->mTimer == 138) {
+            self->unk_0x070->mVisible = FALSE;
+            if (self->mLastWinner == 0) {
+                const ResTIMG* timg = (const ResTIMG*)fn_80403104('TIMG', lbl_804AF980[self->mWinners[0]]);
+                self->unk_0x07C->changeTexture(timg, 0);
+                self->unk_0x080->changeTexture(timg, 0);
+                self->unk_0x078->mVisible = TRUE;
+                x = fn_80095FB4(self->unk_0x078)->x0;
+                self->unk_0x078->move(x, self->unk_0x414 + offset);
+                self->unk_0x07C->mVisible = TRUE;
+                self->unk_0x080->mVisible = TRUE;
+            } else {
+                self->unk_0x074->mVisible = TRUE;
+                x = fn_80095FB4(self->unk_0x074)->x0;
+                self->unk_0x074->move(x, self->unk_0x418 + offset);
+            }
+        }
+    } else if (timer >= 128) {
+        f32 offset = lbl_80543404 * ((f32)(timer - 128) / lbl_80543408);
+        if (self->mLastWinner == 0) {
+            f32 x = fn_80095FB4(self->unk_0x078)->x0;
+            self->unk_0x078->move(x, self->unk_0x414 + offset);
+        } else {
+            f32 x = fn_80095FB4(self->unk_0x074)->x0;
+            self->unk_0x074->move(x, self->unk_0x418 + offset);
+        }
+        if (self->mTimer == 128) {
+            f32 x = fn_80095FB4(self->unk_0x070)->x0;
+            self->unk_0x070->move(x, self->unk_0x3F4);
+        }
+    }
+}

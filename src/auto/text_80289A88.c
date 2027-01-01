@@ -67,6 +67,12 @@ struct Rect {
 
     f32 getCenterX() const { return right + 0.5f * (left - right); }
     f32 getCenterY() const { return bottom + 0.5f * (top - bottom); }
+    Vec3f getCenter() const {
+        f32 x = right + 0.5f * (left - right);
+        f32 y = bottom + 0.5f * (top - bottom);
+
+        return Vec3f(x, y, 0.0f);
+    }
 
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
@@ -153,3 +159,71 @@ static inline bool isPlayerOn(const UnkStruct_80289F6C* self, s32 player) {
 }
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_80289A88(UnkStruct_80289F6C* self) {
+    if (self->virtual_0x34()) {
+        if (self->unk_0x244 == 0) {
+            fn_801F0E34(self, 0x30041, 0);
+        }
+        self->unk_0x244 = 1;
+    } else if ((self->unk_0x090 & 0x7F) == 0) {
+        if (self->unk_0x244 == 1) {
+            fn_801F0E34(self, 0x30041, 0);
+        }
+        self->unk_0x244 = 0;
+    }
+
+    if (self->unk_0x244 != 0) {
+        if (self->getDirection() < 2) {
+            self->unk_0x238.x += 1.0f;
+            if (self->unk_0x238.x >= self->getParam17() * 16) {
+                self->unk_0x238.x = self->getParam17() * 16;
+            }
+        } else {
+            self->unk_0x238.y += 1.0f;
+            if (self->unk_0x238.y >= self->getParam17() * 16) {
+                self->unk_0x238.y = self->getParam17() * 16;
+            }
+        }
+    } else {
+        if (self->getDirection() < 2) {
+            self->unk_0x238.x -= 1.0f;
+            if (self->unk_0x238.x <= 0.0f) {
+                self->unk_0x238.x = 0.0f;
+            }
+        } else {
+            self->unk_0x238.y -= 1.0f;
+            if (self->unk_0x238.y <= 0.0f) {
+                self->unk_0x238.y = 0.0f;
+            }
+        }
+    }
+
+    Vec3f prevCenter(self->mRect.getCenterX(), self->mRect.getCenterY(), 0.0f);
+
+    switch (self->getDirection()) {
+    case 0:
+        self->mRect.set(0.0f, 3.0f, self->unk_0x238.x, self->unk_0x238.y - 3.0f);
+        break;
+    case 1:
+        self->mRect.set(-self->unk_0x238.x, 3.0f, 0.0f, self->unk_0x238.y - 3.0f);
+        break;
+    case 2:
+        self->mRect.set(3.0f, 0.0f, self->unk_0x238.x - 3.0f, self->unk_0x238.y);
+        break;
+    case 3:
+        self->mRect.set(3.0f, -self->unk_0x238.y, self->unk_0x238.x - 3.0f, 0.0f);
+        break;
+    }
+
+    self->unk_0x230.set(self->unk_0x238.x / self->unk_0x240->width, self->unk_0x238.y / self->unk_0x240->height);
+
+    Vec3f center(self->mRect.getCenterX(), self->mRect.getCenterY(), 0.0f);
+
+    for (s32 i = 0; i < 4; i++) {
+        if (isPlayerOn(self, i) && !isZero(center - prevCenter)) {
+            fn_8023DF68(i, center - prevCenter);
+        }
+    }
+}
+#pragma cplusplus reset

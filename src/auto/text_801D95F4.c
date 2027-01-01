@@ -159,11 +159,10 @@ static inline s32 findTarget(UnkClass_801DA504* self) {
     return result;
 }
 
-static inline s32 spawnShot(UnkClass_801DA504* self) {
-    Vec3f pos;
-
-    getShotPos(self, &pos);
-    return fn_801F9484(fn_801F856C(), 'BOIB', self->mLayer, &pos, 0, -1, -1);
+/* Sets pos to where the actor shoots from and returns the new actor's id */
+static inline s32 spawnShot(UnkClass_801DA504* self, Vec3f* pos) {
+    getShotPos(self, pos);
+    return fn_801F9484(fn_801F856C(), 'BOIB', self->mLayer, pos, 0, -1, -1);
 }
 
 static inline void shoot(UnkActor* actor, Vec2f* dir, s16 angle) {

@@ -116,9 +116,9 @@ static inline void UnkActor_spawnParts(UnkActor_801BD348* self) {
     s32 params;
     s32 i;
 
-    Vec3f_copy(&pos, &self->mPos);
     stepX = getSin(self->mAngle) * lbl_8053EC70;
     stepY = getCos(self->mAngle) * lbl_8053EC70;
+    Vec3f_copy(&pos, &self->mPos);
     pos.x += self->mFirstPart * stepX;
     pos.y += self->mFirstPart * stepY;
 

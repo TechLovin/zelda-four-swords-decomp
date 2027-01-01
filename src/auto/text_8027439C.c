@@ -47,14 +47,6 @@ typedef struct UnkPlayer {
 } UnkPlayer;
 
 extern UnkClass_8053AED0* lbl_8053AED0;
-extern const f32 lbl_80540288; /* 1.0f */
-extern const f32 lbl_8054028C; /* 0.0f */
-extern const f32 lbl_805402A0;
-extern const f32 lbl_805402A8; /* 4.0f */
-extern const f32 lbl_805402B0;
-extern const f32 lbl_805402C8;
-extern const f32 lbl_805402CC;
-extern const f32 lbl_805402D0;
 
 u8 fn_8022AF5C(void);
 u32 fn_80246D1C(UnkPlayer* self, u32 mask);

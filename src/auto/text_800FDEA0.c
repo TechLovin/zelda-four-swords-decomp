@@ -73,12 +73,13 @@ static inline s32 turnTowards(s32 current, s32 target, s32 maxTurn) {
         if (diff > (s16)maxTurn) {
             return current + maxTurn;
         }
+        return target;
     } else {
         if (diff < -(s16)maxTurn) {
             return current - maxTurn;
         }
+        return target;
     }
-    return target;
 }
 
 static inline f32 sins(s16 angle) {
@@ -111,20 +112,20 @@ static inline s16 limitTurn(s16 current, s16 target, s16 maxTurn) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 fn_800FDEA0(UnkStruct_800FD498* self, Vec3f* pos, Vec3f* velocity, s32* layer, s16* angle, s16 maxTurn, f32 speed) {
+extern "C" s32 fn_800FDEA0(UnkStruct_800FD498* self, Vec3f* pos, Vec3f* velocity, s32* layer, s16* angle, s32 maxTurn, f32 speed) {
     Vec3f target;
     Vec3f current;
     s32 result;
     f32 dx;
     f32 dy;
-    s16 targetAngle;
-    s16 newAngle;
+    s32 targetAngle;
+    s32 newAngle;
 
     Vec3f_copy(&current, pos);
     result = fn_800FE090(self, current, &target);
     dx = target.x - pos->x;
     dy = target.y - pos->y;
-    targetAngle = atan2s(dx, dy);
+    targetAngle = atan2Angle(dx, dy);
 
     if (layer != NULL) {
         s32 type = self->mEntries[self->mNearest]->mType;
@@ -139,17 +140,7 @@ extern "C" s32 fn_800FDEA0(UnkStruct_800FD498* self, Vec3f* pos, Vec3f* velocity
     if (lbl_8053C0B8 == velocity->x && lbl_8053C0B8 == velocity->y && UnkEntry_canTurnFreely(self->mEntries[self->mNearest])) {
         newAngle = targetAngle;
     } else {
-        s16 oldAngle = atan2s(velocity->x, velocity->y);
-        s16 diff = targetAngle - oldAngle;
-
-        if (diff >= 0) {
-            if (diff > maxTurn) {
-                targetAngle = oldAngle + maxTurn;
-            }
-        } else if (diff < -maxTurn) {
-            targetAngle = oldAngle - maxTurn;
-        }
-        newAngle = targetAngle;
+        newAngle = turnTowards(atan2Angle(velocity->x, velocity->y), targetAngle, maxTurn);
     }
     velocity->x = speed * sins(newAngle);
     velocity->y = speed * coss(newAngle);

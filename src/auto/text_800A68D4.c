@@ -1020,7 +1020,7 @@ typedef struct J2DTevSwapModeTableInfo {
 } J2DTevSwapModeTableInfo; // size 0x4
 
 inline void J2DTevSwapModeTable::setTevSwapModeTableInfo(const J2DTevSwapModeTableInfo& info) {
-    mIndex = calcTevSwapTable(info.mR, info.mG, info.mB, info.mA);
+    mIndex = (info.mR << 6) + (info.mG << 4) + (info.mB << 2) + info.mA;
 }
 
 typedef struct J2DMaterialInitData {
@@ -3018,12 +3018,10 @@ extern "C" void fn_800A9644(J2DTevBlock4* self) {
     }
     for (int i = 0; i < 4; i++) {
         self->mTevKColorSel[i] = 0xFF;
-    }
-    for (int i = 0; i < 4; i++) {
         self->mTevKAlphaSel[i] = 0xFF;
     }
     for (int i = 0; i < 4; i++) {
-        J2DTevSwapModeTable_setTevSwapModeTableInfo(&self->mTevSwapModeTable[i], &lbl_8053BB14);
+        self->mTevSwapModeTable[i].setTevSwapModeTableInfo(lbl_8053BB14);
     }
     for (int i = 0; i < 4; i++) {
         self->mIndTevStage[i].setIndTevStageInfo(lbl_80463264);

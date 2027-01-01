@@ -113,20 +113,18 @@ static inline void arrangeChildren(UnkActor_80208244* self, Vec2f* pos, const Ve
 
 /* average position of the remaining children */
 static inline void getCenter(UnkActor_80208244* self, Vec2f* center) {
+    s32 id;
     f32 y;
     f32 x;
-    s32 i;
     s32 count;
+    s32 i;
 
     x = lbl_8053F8E0;
     y = x;
     count = 0;
     for (i = 0; i < 4; i++) {
-        UnkChild_80208244* child = &self->mChildren[i];
-
-        if (child->unk_0x04 == 0 && child->unk_0x20 == 0) {
-            s32 id = child->mId;
-
+        if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
+            id = self->mChildren[i].mId;
             if (id >= 0) {
                 UnkActor_80208244* actor = getActor(id);
 
@@ -171,7 +169,7 @@ void fn_80208244(UnkActor_80208244* self, s32 state) {
     Vec2f pos;
     Vec2f step;
     s32 direction;
-    u8 steps;
+    s32 steps;
 
     switch (state) {
     case 1:
@@ -182,7 +180,7 @@ void fn_80208244(UnkActor_80208244* self, s32 state) {
     case 3:
         direction = chooseDirection(self);
         steps = fn_801CD664(3) + 1;
-        self->unk_0x34A += steps;
+        self->unk_0x34A += (u8)steps;
         moveChildren(self, direction, steps);
         break;
     case 4:

@@ -253,6 +253,88 @@ JKRDvdArchive* fn_8007FC18(JKRDvdArchive* self, s16 flag) {
     return self;
 }
 
+u8 fn_8007FD44(JKRDvdArchive* self, s32 entryNum) {
+    SArcHeader* header;
+    int alignment;
+    SDIFileEntry* fileEntry;
+    u8 compressedFiles;
+    u32 i;
+
+    self->mArcInfoBlock = NULL;
+    self->mDataOffset = 0;
+    self->mNodes = NULL;
+    self->mFiles = NULL;
+    self->mStringTable = NULL;
+
+    JKRDvdFile* dvdFile = (JKRDvdFile*)fn_8008440C(0xF8, lbl_8053A8A8, 0);
+    if (dvdFile != NULL) {
+        dvdFile = fn_8007E854(dvdFile, entryNum);
+    }
+    self->mDvdFile = dvdFile;
+    if (self->mDvdFile == NULL) {
+        self->mMountMode = 0;
+        return FALSE;
+    }
+
+    header = (SArcHeader*)JKRAllocFromSysHeap(sizeof(SArcHeader), 0x20);
+    if (header == NULL) {
+        self->mMountMode = 0;
+        goto cleanup;
+    }
+
+    fn_80080828(entryNum, (u8*)header, 1, sizeof(SArcHeader), NULL, 1, 0, &self->mCompression, NULL);
+    DCInvalidateRange(header, sizeof(SArcHeader));
+
+    alignment = self->mMountDirection == 1 ? 0x20 : -0x20;
+    self->mArcInfoBlock = (SArcDataInfo*)JKRAllocFromHeap(self->mHeap, header->fileDataOffset, alignment);
+    if (self->mArcInfoBlock == NULL) {
+        self->mMountMode = 0;
+        goto cleanup;
+    }
+
+    fn_80080828(entryNum, (u8*)self->mArcInfoBlock, 1, header->fileDataOffset, NULL, 1, sizeof(SArcHeader), NULL, NULL);
+    DCInvalidateRange(self->mArcInfoBlock, header->fileDataOffset);
+
+    self->mNodes = (SDIDirEntry*)((u8*)self->mArcInfoBlock + self->mArcInfoBlock->nodeOffset);
+    self->mFiles = (SDIFileEntry*)((u8*)self->mArcInfoBlock + self->mArcInfoBlock->fileEntryOffset);
+    self->mStringTable = (const char*)((u8*)self->mArcInfoBlock + self->mArcInfoBlock->stringTableOffset);
+    self->mExpandedSize = NULL;
+
+    compressedFiles = 0;
+    fileEntry = self->mFiles;
+    for (i = 0; i < self->mArcInfoBlock->numFileEntries; i++) {
+        u8 flags = fileEntry->typeFlagsAndNameOffset >> 24;
+        if (flags & 0x01) {
+            compressedFiles |= flags & 0x04;
+        }
+        fileEntry++;
+    }
+
+    if (compressedFiles != 0) {
+        self->mExpandedSize = (s32*)JKRAllocFromHeap(self->mHeap, self->mArcInfoBlock->numFileEntries * sizeof(s32),
+                                                     fn_8006A258(alignment));
+        if (self->mExpandedSize == NULL) {
+            JKRFreeToSysHeap(self->mArcInfoBlock);
+            self->mMountMode = 0;
+            goto cleanup;
+        }
+        memset(self->mExpandedSize, 0, self->mArcInfoBlock->numFileEntries * sizeof(s32));
+    }
+    self->mDataOffset = header->headerLength + header->fileDataOffset;
+
+cleanup:
+    if (header != NULL) {
+        JKRFreeToSysHeap(header);
+    }
+    if (self->mMountMode == 0) {
+        if (self->mDvdFile != NULL) {
+            delete self->mDvdFile;
+        }
+        return FALSE;
+    }
+    return TRUE;
+}
+
 void* fn_8007FFF0(JKRDvdArchive* self, SDIFileEntry* fileEntry, u32* resourceSize) {
     u32 localSize;
     void* buffer;

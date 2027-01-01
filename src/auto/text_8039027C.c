@@ -106,3 +106,60 @@ public:
     UnkClass_8041787C() { fn_8041787C(this); }
 };
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_8053AD80* fn_8039027C(UnkStruct_8053AD80* self) {
+    self->vtable = lbl_804AF480;
+    fn_80083A68(lbl_80529DEC.unk_0x008);
+    lbl_8053AD80 = self;
+    self->unk_0x4 = 0;
+    self->unk_0x8 = 0;
+    fn_80158B3C(lbl_8053AB10->unk_0x2C);
+
+    if (lbl_80529DEC.unk_0x242 == 0) {
+        void* res;
+
+        lbl_80529DEC.unk_0x242 = 1;
+        fn_802FF798(lbl_8053AB10->unk_0x20);
+
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_80475670);
+        fn_802F9714(lbl_8053AB10->unk_0x20, res, 0, 0, 0, 0);
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_80475688);
+        fn_802F9714(lbl_8053AB10->unk_0x20, res, 0, 0, 0x7000, 0);
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCL ', lbl_804756A0);
+        fn_802F93F4(lbl_8053AB10->unk_0x20, res, 0, 0, 0, 0, 0);
+
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_804756B8);
+        fn_802F9714(lbl_8053AB10->unk_0x20, res, 0, 2, 0, 0);
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCL ', lbl_804756A0);
+        fn_802F93F4(lbl_8053AB10->unk_0x20, res, 0, 2, 0, 0, 0);
+
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCH ', lbl_804756C8);
+        fn_802F9714(lbl_8053AB10->unk_0x20, res, 0, 3, 0, 0);
+        res = lbl_8053AAF8->unk_0xA4->getResource('SCL ', lbl_804756A0);
+        fn_802F93F4(lbl_8053AB10->unk_0x20, res, 0, 3, 0, 0, 0);
+
+        lbl_8053AB10->unk_0x20->unk_0x2364 = 1;
+    }
+
+    if (lbl_8053AAF8->unk_0x7F != 0) {
+        self->unk_0x4 = new UnkClass_804122F4();
+    } else {
+        self->unk_0x8 = new UnkClass_8041787C();
+    }
+
+    if (lbl_8053AF80->unk_0x58 != 0x0100001A) {
+        fn_80458FF0(lbl_8053AF80, 0x0100001A, 1, 0);
+        fn_80458408(lbl_8053AF80, 0x0100001A, 1);
+        lbl_80529DEC.unk_0x248 = 1;
+    } else if (lbl_80529DEC.unk_0x248 != 1) {
+        fn_80458408(lbl_8053AF80, 0x0100001A, 1);
+        lbl_80529DEC.unk_0x248 = 1;
+    }
+
+    if (!fn_804580DC(lbl_80529DEC.unk_0x00C, 3)) {
+        fn_80458090(lbl_8053AF80);
+    }
+    return self;
+}
+#pragma cplusplus reset

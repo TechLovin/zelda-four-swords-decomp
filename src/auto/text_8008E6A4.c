@@ -1062,7 +1062,7 @@ void fn_8005EB5C(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 outReg); 
 }
 
 /* JUTResFont::setGX(JUTColor, JUTColor) */
-extern "C" void fn_80091438(JUTFont* self, JUTColor color1, JUTColor color2) {
+extern "C" void fn_80091438(JUTFont* self, const JUTColor color1, const JUTColor color2) {
     if (color1 == 0 && color2 == 0xFFFFFFFF) {
         self->setGX();
         return;

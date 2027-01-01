@@ -62,16 +62,42 @@ typedef struct UnkStruct_8053AAF8 {
     /* 0x95 */ u8 unk_0x95;
     /* 0x96 */ u8 unk_0x96;
     /* 0x97 */ u8 unk_0x97[9];
-    /* 0xA0 */ void* unk_0xA0;
-    /* 0xA4 */ u8 unk_0xA4[0x54];
+    /* 0xA0 */ UnkStruct_8053AAF8_0xA0* unk_0xA0;
+    /* 0xA4 */ u8 unk_0xA4[0x10];
+    /* 0xB4 */ u32 mRandomSeed;
+    /* 0xB8 */ u8 unk_0xB8[8];
+    /* 0xC0 */ void* unk_0xC0; // text box
+    /* 0xC4 */ void* unk_0xC4; // text box
+    /* 0xC8 */ char unk_0xC8[0x28];
+    /* 0xF0 */ f32 unk_0xF0;
+    /* 0xF4 */ f32 unk_0xF4; // width of the text in unk_0xC8
     /* 0xF8 */ s32 unk_0xF8; // seconds
     /* 0xFC */ u8 unk_0xFC;  // frames
     /* 0xFD */ u8 unk_0xFD;
     /* 0xFE */ u8 unk_0xFE;  // timer running
-    /* 0xFF */ u8 unk_0xFF[9];
+    /* 0xFF */ u8 unk_0xFF;
+    /* 0x100 */ u8 unk_0x100[8];
     /* 0x108 */ s32 unk_0x108;
     /* 0x10C */ s32 unk_0x10C;
 } UnkStruct_8053AAF8;
+
+extern const f32 lbl_8053CD7C; // 0.0f
+extern const f32 lbl_8053CDA4; // 1.0f
+extern const f32 lbl_8053CDA8;
+
+static inline u32 UnkStruct_8053AAF8_getRandom(UnkStruct_8053AAF8* self) {
+    self->mRandomSeed = self->mRandomSeed * 0x19660D + 0x3C6EF35F;
+    return self->mRandomSeed;
+}
+
+static inline f32 bitsToFloat(u32 bits) {
+    return *(f32*)&bits;
+}
+
+/* random number in [0, 1) */
+static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
+    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_8053CDA4;
+}
 
 /* JUTGamePad::CRumble */
 typedef struct CRumble {

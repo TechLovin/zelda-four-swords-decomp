@@ -160,7 +160,7 @@ void fn_8011AD50(Actor* self) {
             } else {
                 if (self->unk_0x254 != NULL) {
                     UnkEffect_stop(self->unk_0x254);
-                    self->unk_0x254 = NULL;
+                    self->unk_0x254 = 0;
                 }
                 if (self->unk_0x258 != NULL) {
                     UnkEffect_stop(self->unk_0x258);

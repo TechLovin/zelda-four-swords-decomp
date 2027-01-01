@@ -2061,18 +2061,18 @@ void fn_8042C9F8(void) {
         fn_8042BD84(lbl_8053AE74, lbl_8052AAB8[5]);
 
         lbl_8053AE44 = lbl_8052AAA0[0];
-        xPos = (u32)(clNum * 16);
-        lbl_8053AE64 = lbl_8053AE74->quantTabs[lbl_8053AE74->components[0].quantizationTableSelector];
         lbl_8053AE60 = 512;
+        lbl_8053AE64 = lbl_8053AE74->quantTabs[lbl_8053AE74->components[0].quantizationTableSelector];
+        xPos = (u32)(clNum * 16);
         fn_8042B8DC(lbl_8052AAB8[0], xPos);
         fn_8042B8DC(lbl_8052AAB8[1], xPos + 8);
         fn_8042B430(lbl_8052AAB8[2], xPos);
         fn_8042B430(lbl_8052AAB8[3], xPos + 8);
 
         lbl_8053AE44 = lbl_8052AAA0[1];
-        xPos /= 2;
-        lbl_8053AE64 = lbl_8053AE74->quantTabs[lbl_8053AE74->components[1].quantizationTableSelector];
         lbl_8053AE60 = 256;
+        lbl_8053AE64 = lbl_8053AE74->quantTabs[lbl_8053AE74->components[1].quantizationTableSelector];
+        xPos /= 2;
         fn_8042B8DC(lbl_8052AAB8[4], xPos);
 
         lbl_8053AE44 = lbl_8052AAA0[2];

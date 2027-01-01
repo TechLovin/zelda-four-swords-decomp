@@ -1895,7 +1895,6 @@ typedef struct J3DMaterial {
     void calcDiffTexMtx(const Mtx mtx) { ((J3DMaterialVirtual*)this)->calcDiffTexMtx(mtx); }
     void makeDisplayList() { ((J3DMaterialVirtual*)this)->makeDisplayList(); }
     struct J3DMaterial* getNext() { return mNext; }
-    u16 getIndex() const { return mIndex; }
     BOOL isDrawModeOpaTexEdge() const { return (mMaterialMode & 3) == 0; }
 
     /* 0x00 */ void* vtable;

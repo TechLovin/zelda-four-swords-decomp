@@ -1816,6 +1816,14 @@ static inline u8* getVFilter(const JUTVideo* video) {
     return video->mRenderMode->vfilter;
 }
 
+static inline s32 JUTXfb_getBufferNum(const JUTXfb* self) {
+    return self->mBufferNum;
+}
+
+static inline void* JUTXfb_getXfb(const JUTXfb* self, s32 index) {
+    return self->mBuffer[index];
+}
+
 static inline void JFWDisplay_prepareCopyDisp(JFWDisplay* self) {
     u16 height = getEfbHeight(lbl_8053A980);
     u16 width = getFbWidth(lbl_8053A980);
@@ -1852,8 +1860,8 @@ static inline void JFWDisplay_preGX(JFWDisplay* self) {
 }
 
 void fn_800E5FC4(JFWDisplay* self) {
-    s32 bufferNum;
     s32 i;
+    s32 bufferNum;
 
     JFWDisplay_prepareCopyDisp(self);
     fn_800E5BE4(self);

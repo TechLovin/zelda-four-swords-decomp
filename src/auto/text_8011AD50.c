@@ -141,3 +141,47 @@ static inline BOOL setUnk28C(f32 value) {
     }
     return result;
 }
+
+void fn_8011AD50(Actor* self) {
+    fn_8010DF78(self);
+    UnkStruct_801902C0_setUnk7A8(fn_801902C0(), 1);
+
+    switch (self->mState) {
+        case 1:
+            break;
+        case 2:
+            if (self->vtable->unk_0x34(self)) {
+                if (self->unk_0x254 == NULL) {
+                    self->unk_0x254 = fn_8013CC50(self->mLayer, &self->mPos, 0x111, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
+                }
+                if (self->unk_0x258 == NULL) {
+                    self->unk_0x258 = fn_8013CC50(self->mLayer, &self->mPos, 0x112, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
+                }
+            } else {
+                if (self->unk_0x254 != NULL) {
+                    UnkEffect_stop(self->unk_0x254);
+                    self->unk_0x254 = NULL;
+                }
+                if (self->unk_0x258 != NULL) {
+                    UnkEffect_stop(self->unk_0x258);
+                    self->unk_0x258 = 0;
+                }
+            }
+            if (!fn_8011921C()->unk_0x0) {
+                Box2f box;
+
+                Actor_getBox(self, &box);
+                if (isPlayerBitSet(fn_8023AF14(&box, self->mLayer, lbl_8053C7D0, 0))) {
+                    fn_8011888C(fn_8011921C(), self);
+                    fn_801186B0(fn_8011921C(), 14);
+                    fn_80119998(fn_80119DD0(), 180, 0, 2, 0, 1, 60, 0);
+                    self->mState = 3;
+                }
+            }
+            break;
+    }
+
+    setUnk28C(lbl_8053C7D4);
+    fn_801D1C18(&self->mAnim);
+    fn_8011A4BC(self);
+}

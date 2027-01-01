@@ -1669,6 +1669,8 @@ typedef struct J2DColorChan {
 } J2DColorChan; // size 0x2
 
 typedef struct J2DColorBlock {
+    void setMatColor(u32 index, JUTColor color) { mMatColor[index] = color; }
+
     /* 0x00 */ JUTColor mMatColor[2];
     /* 0x08 */ u8 mColorChanNum;
     /* 0x0A */ J2DColorChan mColorChan[4];

@@ -121,6 +121,12 @@ void fn_8007B248(void* command); // JKRAramPiece::sendCommand
 void fn_8007E2DC(u8* src, u8* dst, u32 srcLength, u32 dstLength);
 void fn_8007E368(u8* src, u8* dst, u32 srcLength, u32 dstLength); // JKRDecomp::decodeSZP
 void fn_8007E50C(u8* src, u8* dst, u32 srcLength, u32 dstLength); // JKRDecomp::decodeSZS
+
+/* Reads a big-endian word */
+#define READ_U32_BE(ptr, offset)                                                                                       \
+    (((u32)(ptr)[(offset)] << 24) | ((u32)(ptr)[(offset) + 1] << 16) | ((u32)(ptr)[(offset) + 2] << 8) |               \
+     (u32)(ptr)[(offset) + 3])
+
 s32 fn_8007E5F0(u8* src);                                         // JKRDecomp::checkCompressed
 JKRDecompCommand* fn_8007E668(JKRDecompCommand* self);
 JKRDecompCommand* fn_8007E6B8(JKRDecompCommand* self, s16 shouldDelete);

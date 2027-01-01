@@ -21,6 +21,11 @@ struct Vec2f {
         y = v.y;
     }
 
+    Vec2f(const Vec2f& v) {
+        x = v.x;
+        y = v.y;
+    }
+
     Vec2f& operator-=(const Vec3f& v) {
         x -= v.x;
         y -= v.y;
@@ -140,5 +145,88 @@ static inline void Vec2f_normalize(Vec2f* v) {
 
         v->x *= scale;
         v->y *= scale;
+    }
+}
+
+void fn_802B6394(UnkActor* self) {
+    switch (self->mState) {
+        case 0: {
+            Box2f box;
+
+            Box2f_setMoved(&box, &self->mBox, self->mPos.x, self->mPos.y);
+            self->mPlayer = fn_8023AF14(&box, self->mLayer, lbl_80540A38, 0);
+            if (self->mPlayer >= 0) {
+                Vec3f playerPos;
+
+                self->mTargetVelocity.x = self->mTargetVelocity.y = self->mTargetVelocity.z = lbl_80540A38;
+                Vec3f_copy(&playerPos, fn_8023E724(self->mPlayer));
+                if (__fabsf(playerPos.x - self->mPos.x) > __fabsf(playerPos.y - self->mPos.y)) {
+                    if (playerPos.x < self->mPos.x) {
+                        self->mTargetVelocity.x = lbl_80540A40;
+                    } else {
+                        self->mTargetVelocity.x = lbl_80540A44;
+                    }
+                } else if (playerPos.y < self->mPos.y) {
+                    self->mTargetVelocity.y = lbl_80540A40;
+                } else {
+                    self->mTargetVelocity.y = lbl_80540A44;
+                }
+                self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_80540A38;
+                self->mVelocity.z = lbl_80540A48;
+                self->mState = 1;
+            }
+            break;
+        }
+        case 1:
+            fn_801F71A4(&self->mVelocity.x, self->mTargetVelocity.x, lbl_80540A4C, lbl_80540A3C);
+            fn_801F71A4(&self->mVelocity.y, self->mTargetVelocity.y, lbl_80540A4C, lbl_80540A3C);
+            Vec3f_add(&self->mPos, &self->mVelocity);
+            if (self->mPos.z > lbl_80540A38) {
+                self->mVelocity.z -= lbl_80540A4C;
+            } else if (self->mPos.z <= lbl_80540A38) {
+                self->mPos.z = lbl_80540A38;
+                self->mTimer = 20;
+                self->mState = 2;
+            }
+            break;
+        case 2:
+            self->mTimer--;
+            if (self->mTimer == 0) {
+                self->mState = 3;
+                self->mSpeed = lbl_80540A48;
+                self->mVelocity.x = self->mVelocity.y = self->mVelocity.z = lbl_80540A38;
+                self->mVelocity.z = lbl_80540A40;
+                self->mBox.minX = lbl_80540A50;
+                self->mBox.minY = lbl_80540A50;
+                self->mBox.maxX = lbl_80540A54;
+                self->mBox.maxY = lbl_80540A54;
+            }
+            break;
+        case 3: {
+            Vec3f prevPos;
+            Vec2f direction(*fn_8023E724(self->mPlayer));
+
+            direction -= self->mPos;
+            Vec2f_normalize(&direction);
+            self->mTargetVelocity.x = direction.x * self->mSpeed;
+            self->mTargetVelocity.y = direction.y * self->mSpeed;
+            fn_801F71A4(&self->mVelocity.x, self->mTargetVelocity.x, lbl_80540A4C, self->mAcceleration);
+            fn_801F71A4(&self->mVelocity.y, self->mTargetVelocity.y, lbl_80540A4C, self->mAcceleration);
+            fn_801F71A4(&self->mAcceleration, lbl_80540A3C, lbl_80540A64, lbl_80540A64);
+            self->mVelocity.z -= lbl_80540A64;
+            Vec3f_add(&self->mPos, &self->mVelocity);
+            Vec3f_copy(&prevPos, &self->mPos);
+            if (fn_801F3D94(self, 1) != 0 || fn_801F305C(self)) {
+                self->unkVirtual_0x24();
+            } else if (fn_801F2618(self, 0, 0)) {
+                Vec3f_copy(&self->mPos, &prevPos);
+                self->unkVirtual_0x24();
+            } else if (self->mPos.z < lbl_80540A38) {
+                self->unkVirtual_0x24();
+            } else if (fn_801F2B7C(self, self->unk_0x114, -1, 4) || fn_801F2B20(self, 0)) {
+                self->unkVirtual_0x24();
+            }
+            break;
+        }
     }
 }

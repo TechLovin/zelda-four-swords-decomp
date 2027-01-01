@@ -15367,6 +15367,26 @@ static inline void SubdivideFace(u8 i, u8 depth) {
                 lbl_80497548.odata[lbl_80497548.ondex[i][2]]);
 }
 
+static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
+}
+
+static inline void GXNormal3f32(f32 x, f32 y, f32 z) {
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
+}
+
+static inline void normalize(f32* v) {
+    f32 d = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+
+    v[0] /= d;
+    v[1] /= d;
+    v[2] /= d;
+}
+
 void fn_8005F714(u8 fieldMode, u8 halfAspectRatio) {
     SET_REG_FIELD(__GXData->lpSize, 1, 22, halfAspectRatio);
     GX_WRITE_BP_REG(__GXData->lpSize);

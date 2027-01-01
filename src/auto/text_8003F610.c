@@ -5846,29 +5846,6 @@ static inline BOOL issueCommand(s32 prio, DVDCommandBlock* block) {
     return result;
 }
 
-static inline BOOL CheckCancel(u32 resume) {
-    DVDCommandBlock* finished;
-
-    if (lbl_8053A528) {
-        ResumeFromHere_8053A530 = resume;
-        lbl_8053A528 = FALSE;
-        finished = executing_8053A508;
-        executing_8053A508 = &DummyCommandBlock_804B5920;
-        finished->state = 10;
-        if (finished->callback) {
-            (*finished->callback)(-3, finished);
-        }
-        if (lbl_8053A52C) {
-            (lbl_8053A52C)(0, finished);
-        }
-        stateReady();
-        return TRUE;
-    }
-    return FALSE;
-}
-
-extern void fn_80049908(void); // stateMotorStopped
-
 void fn_80049118(u32 intType) {
     if (intType == 16) {
         executing_8053A508->state = -1;

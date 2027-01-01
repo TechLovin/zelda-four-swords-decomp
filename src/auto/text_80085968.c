@@ -2434,6 +2434,76 @@ void fn_80089620(JUTDirectFile* self) {
     }
 }
 
+s32 fn_80089680(JUTDirectFile* self, void* buffer, s32 length) {
+    s32 maxLength;
+    u8* dst;
+    s32 read;
+
+    if (!self->mIsOpen) {
+        return -1;
+    }
+    if (length == 0) {
+        return 0;
+    }
+    if (length == 1) {
+        return 1;
+    }
+    if (buffer == NULL) {
+        return -1;
+    }
+    if (self->mPos >= self->mLength) {
+        return -1;
+    }
+    dst = buffer;
+    maxLength = length - 1;
+    read = 0;
+    while (self->mPos < self->mLength) {
+        u32 offset;
+        u32 size;
+        u32 i;
+        BOOL foundNewline;
+
+        if (self->mToRead == 0 && JUTDirectFile_fetch32byte(self) < 0) {
+            return -1;
+        }
+        offset = self->mPos & 0x7FF;
+        size = self->mToRead - offset;
+        if (read + size > maxLength) {
+            size = length - read - 1;
+        }
+        foundNewline = FALSE;
+        for (i = 0; i < size; i++) {
+            s32 chr = self->mSectorStart[offset++];
+
+            *dst++ = chr;
+            if (chr == '\n') {
+                foundNewline = TRUE;
+                size = i + 1;
+                break;
+            }
+        }
+        if (offset >= 0x800) {
+            self->mToRead = 0;
+        }
+        if (foundNewline == TRUE) {
+            read += size;
+            *dst = 0;
+            self->mPos += size;
+            break;
+        }
+        read += size;
+        self->mPos += size;
+        if (read >= maxLength) {
+            *dst = 0;
+            break;
+        }
+    }
+    if (self->mPos >= self->mLength) {
+        *dst = 0;
+    }
+    return read;
+}
+
 #pragma cplusplus on
 extern "C" JUTDirectPrint* fn_800898B0(void) {
     if (lbl_8053A8F8 == 0) {
@@ -2484,7 +2554,15 @@ void fn_80089C70(JUTDirectPrint* self, void* frameBuffer, u16 width, u16 height)
     self->mFbSize = self->mStride * self->mFbHeight * 2;
 }
 
-extern u8 lbl_804990C8[]; /* JUTDirectPrint's sAsciiTable */
+/* JUTDirectPrint's tables */
+typedef struct JUTDirectPrintData {
+    /* 0x000 */ u8 asciiTable[128];
+    /* 0x080 */ u32 fontData[64];   /* characters below 100: 5 per group of 7 rows, 6 bits wide */
+    /* 0x180 */ u32 fontData2[77];  /* characters from 100 */
+    /* 0x2B4 */ u32 twiceBit[4];    /* doubles the bits of a pixel pair */
+} JUTDirectPrintData; // size 0x2C4
+
+extern JUTDirectPrintData lbl_804990C8;
 
 void fn_80040F90(void* addr, u32 size);                         /* DCStoreRange */
 void fn_80089A1C(JUTDirectPrint* self, s32 x, s32 y, s32 code); /* JUTDirectPrint::drawChar */
@@ -2503,7 +2581,7 @@ static inline void JUTDirectPrint_printSub(JUTDirectPrint* self, u16 x, u16 y, c
     startX = x;
     if (length > 0) {
         for (ptr = buffer; length > 0; length--, ptr++) {
-            s32 code = lbl_804990C8[*ptr & 0x7F];
+            s32 code = lbl_804990C8.asciiTable[*ptr & 0x7F];
 
             if (code == 0xFE) {
                 x = startX;

@@ -290,9 +290,7 @@ void fn_8019C8A4(UnkStruct_8019C500* self) {
                 UnkLimit_8019C500* limit = fn_801F666C(fn_801F856C(), id);
 
                 if (limit != NULL) {
-                    limit->unk_0x250 = self->unk_0x198;
-                    limit->unk_0x254 = lbl_8053E3E8;
-                    limit->unk_0x24C = self->unk_0x258;
+                    UnkLimit_setParams(limit, self->unk_0x198, lbl_8053E3E8, self->unk_0x258);
                 }
             }
             if (self->unk_0x304[0] == NULL) {

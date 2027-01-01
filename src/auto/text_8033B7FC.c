@@ -46,3 +46,47 @@ static inline u8 checkOtherList(UnkStruct_8033B7FC* self, int layer, UnkPos* pos
 
     return fn_8020D6AC(&manager->mLists[manager->unk_0x1], layer, pos, id, NULL);
 }
+
+u8 fn_8033B7FC(UnkStruct_8033B7FC* self, int layer, UnkPos* pos) {
+    u16 type;
+
+    if (checkOtherList(self, layer, pos) == TRUE) {
+        return TRUE;
+    }
+
+    type = fn_8022461C(pos, layer);
+    if (type == 0 || type == 2 || type == 0x50) {
+        return FALSE;
+    }
+    if (type == 0x22 && fn_802D6A9C()->unk_0x170 == 0) {
+        return FALSE;
+    }
+    if (type == 0x39) {
+        return FALSE;
+    }
+    if (type == 0x25 && fn_802D6A9C()->unk_0x171 == 0) {
+        return FALSE;
+    }
+
+    /* half tiles: only one side of the 16x16 tile blocks */
+    if (type == 4) {
+        if (((s32)pos->y & 0xF) >= 8) {
+            return FALSE;
+        }
+    } else if (type == 5) {
+        if (((s32)pos->y & 0xF) < 8) {
+            return FALSE;
+        }
+    } else if (type == 6) {
+        if (((s32)pos->x & 0xF) >= 8) {
+            return FALSE;
+        }
+    } else if (type == 7) {
+        if (((s32)pos->x & 0xF) < 8) {
+            return FALSE;
+        }
+    } else if (type == 3 || type == 0xE || type == 0xD) {
+        return FALSE;
+    }
+    return TRUE;
+}

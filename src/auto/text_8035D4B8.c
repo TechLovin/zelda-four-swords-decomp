@@ -26,14 +26,15 @@ void fn_8035C1C4(UnkClass_8035E394* self, s32 sequence, s32 arg2);
 
 static inline void setState(UnkClass_8035E394* self, s32 state) {
     switch (state) {
+    case 0:
+    case 1:
+        break;
     case 2:
         self->mStepValue = 8;
         self->mStepIndex = 0;
         self->mState = 2;
         self->unk_0x234 = lbl_80472780[self->mParams & 7] + 0x128;
         self->mSubState = 0;
-        break;
-    default:
         break;
     }
 }

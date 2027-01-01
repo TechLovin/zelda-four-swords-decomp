@@ -56,6 +56,28 @@ static inline u8 isOnPlayerLayer(UnkActor_8011E9CC* self) {
     return FALSE;
 }
 
+/* Sets the next flag and clears the others. */
+static inline void changeFlag(UnkActor_8011E9CC* self) {
+    s32 i;
+    s32 index = fn_801CD664(4);
+
+    if (self->mInOrder == 1) {
+        index = self->mNext;
+        self->mNext++;
+        if (self->mNext >= 4) {
+            self->mNext = 0;
+        }
+    }
+    if (self->mFlags[index] != 0) {
+        for (i = 0; i < 4; i++) {
+            if (i != index && self->mFlags[i] != self->mFlags[index]) {
+                fn_802D8050(fn_802D6A9C(), self->mFlags[i], FALSE, 0xFF);
+            }
+        }
+        fn_802D8050(fn_802D6A9C(), self->mFlags[index], TRUE, 0xFF);
+    }
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

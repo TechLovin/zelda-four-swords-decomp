@@ -73,10 +73,6 @@ static inline int abs(int n) {
     return __abs(n);
 }
 
-static inline s32 UnkActor_getHeight(const UnkActor_802A7D40* self, const UnkScene* scene) {
-    return self->mPos.y - scene->unk_0xD0;
-}
-
 static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->x = x;
     v->y = y;

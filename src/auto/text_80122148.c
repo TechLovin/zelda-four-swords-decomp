@@ -95,6 +95,13 @@ static inline u8 isPlayerBusy(s32 player) {
     return FALSE;
 }
 
+static inline u8 isPairBusy(s32 linked, s32 player) {
+    if (fn_80234E30(linked) || fn_80235448(player)) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 // Same as fn_801216D0, inlined here.
 static inline s32 findCarrier(UnkActor* self, s32 player) {
     s32 i;
@@ -133,6 +140,7 @@ static inline void setDirection(UnkActor* self, s32 direction) {
 void fn_80122148(UnkActor* self) {
     Vec3f pos;
     s32 carrier;
+    s32 player;
 
     if (getPlayerIndex(self) < 0) {
         return;
@@ -146,7 +154,8 @@ void fn_80122148(UnkActor* self) {
 
     self->unk_0x331 = 0;
     Vec3f_copy(&pos, fn_8023E724(getPlayerIndex(self)));
-    carrier = findCarrier(self, getPlayerIndex(self));
+    player = getPlayerIndex(self);
+    carrier = findCarrier(self, player);
     if (carrier >= 0 && carrier != getPlayerIndex(self)) {
         pos.z = fn_8023E724(carrier)->z;
     }
@@ -167,7 +176,8 @@ void fn_80122148(UnkActor* self) {
             break;
     }
     self->unk_0x37C = lbl_8053C9C4;
-    if (fn_8023DE58(getPlayerIndex(self)) == fn_8023E10C(getPlayerIndex(self))) {
+    player = getPlayerIndex(self);
+    if (fn_8023DE58(player) == fn_8023E10C(getPlayerIndex(self))) {
         self->mPos.x = pos.x;
         self->mPos.y = pos.y;
         self->mPos.z = pos.z;

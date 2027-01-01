@@ -73,3 +73,93 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->y = y;
     self->z = z;
 }
+
+void fn_80205E0C(UnkActor* self, s32 state) {
+    if (state == 7) {
+        switch (self->mState) {
+            case 3:
+            case 4:
+                return;
+        }
+    }
+
+    switch (self->mState) {
+        case 1:
+        case 2:
+        case 3:
+            self->unk_0x230 &= ~0x1000;
+            break;
+    }
+
+    switch (state) {
+        case 0:
+            self->unk_0x340 = -1;
+            self->unk_0x338 = -1;
+            self->unk_0x258 = lbl_8053F860;
+            self->unk_0x2A8 = 0;
+            fn_80217484(&self->unk_0x368);
+            break;
+        case 2:
+            self->unk_0x340 = -1;
+            self->unk_0x348 = 30;
+            self->unk_0x258 = lbl_8046A238[self->unk_0x350].unk_0x00;
+            self->unk_0x2A8 = 0;
+            self->unk_0x230 |= 0x1000;
+            break;
+        case 1:
+            self->unk_0x349 = 30;
+            self->unk_0x258 = lbl_8046A238[self->unk_0x350].unk_0x04;
+            self->unk_0x230 |= 0x1000;
+            break;
+        case 3:
+            self->unk_0x340 = -1;
+            self->unk_0x338 = -1;
+            self->unk_0x254 = lbl_8053F860;
+            self->unk_0x258 = lbl_8053F860;
+            Vec3f_set(&self->mVelocity, lbl_8053F860, lbl_8053F860, lbl_8053F860);
+            self->unk_0x2A8 = 0;
+            self->unk_0x230 |= 0x1000;
+            break;
+        case 4:
+            self->unk_0x110 = -1;
+            break;
+        case 5:
+            self->unk_0x340 = -1;
+            self->unk_0x338 = -1;
+            self->unk_0x2A8 = 0;
+            break;
+        case 6:
+            self->unk_0x340 = -1;
+            self->unk_0x348 = 30;
+            self->unk_0x258 = lbl_8046A238[self->unk_0x350].unk_0x00;
+            self->unk_0x2A8 = 0;
+            self->mAngle = fn_801D0280(self, self->unk_0x338) - 0x8000;
+            break;
+        case 7:
+            self->unk_0x340 = -1;
+            self->unk_0x338 = -1;
+            self->unk_0x254 = lbl_8053F860;
+            self->unk_0x258 = lbl_8053F860;
+            self->unk_0x2A8 = 0;
+            break;
+        case 8:
+            self->unk_0x340 = -1;
+            self->unk_0x338 = -1;
+            self->unk_0x258 = lbl_8046A238[self->unk_0x350].unk_0x00;
+            self->unk_0x2A8 = 0;
+            fn_8021BA30(&self->unk_0x374, self->mAngle);
+            break;
+        case 9:
+            if (self->mState != 8) {
+                self->unk_0x340 = -1;
+                self->unk_0x338 = -1;
+                self->unk_0x258 = lbl_8046A238[self->unk_0x350].unk_0x00;
+                self->unk_0x2A8 = 0;
+                fn_8021BA30(&self->unk_0x374, self->mAngle);
+            }
+            break;
+    }
+
+    self->unk_0x24C = 0;
+    self->mState = state;
+}

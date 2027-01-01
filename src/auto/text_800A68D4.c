@@ -109,6 +109,11 @@ typedef struct J2DGXColor {
 
 typedef struct J2DTevSwapModeTable {
     /* 0x0 */ u8 mIndex;
+
+    u8 getR() const { return (mIndex >> 6) & 3; }
+    u8 getG() const { return (mIndex >> 4) & 3; }
+    u8 getB() const { return (mIndex >> 2) & 3; }
+    u8 getA() const { return mIndex & 3; }
 } J2DTevSwapModeTable;
 
 typedef struct J2DIndTevStageInfo {

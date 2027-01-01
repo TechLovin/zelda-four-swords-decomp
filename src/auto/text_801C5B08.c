@@ -93,8 +93,11 @@ RingIndex* fn_80214244(UnkRoute* route);
 UnkScene* fn_802D6A9C(void);
 
 static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
-    *(__vec2x32float__*)&dst->x = *(const __vec2x32float__*)&src->x;
-    dst->z = src->z;
+    f32 z = src->z;
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
 }
 
 static inline f32 square(f32 x) {
@@ -203,4 +206,40 @@ static inline void UnkActor_turnToTarget(UnkActor* self, s32 target) {
 }
 
 void fn_801C5B08(UnkActor* self, u8 start) {
+    s32 target = -1;
+    s32 player;
+
+    if (fn_801C5340(self)) {
+        self->mFlags |= 0x2000000;
+        fn_801C3B7C(self, 0x1E);
+        return;
+    }
+
+    player = fn_801D05F8(self, &self->mPos, self->unk_0x5AC);
+    if (player < 0) {
+        if (UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8) < lbl_8053EE6C) {
+            fn_801C3B7C(self, 0xF);
+        } else {
+            fn_801C3B7C(self, 0x11);
+        }
+        return;
+    }
+
+    target = player;
+    self->mTarget = target;
+    fn_801C6260(self);
+    if (self->mState == 0x1B) {
+        if (self->unk_0x59A == 0 && self->mTimer >= 240 && fn_801D0DD4(self) && !(self->unk_0x524 & 0x40)) {
+            UnkActor_turnToTarget(self, target);
+            fn_801C3B7C(self, 0x1C);
+            self->unk_0x59A = 180;
+        } else if (UnkActor_checkRoute(self)) {
+            self->mFlags |= 0x200000;
+            fn_801C3B7C(self, 0x11);
+            self->mFlags &= ~0x200000;
+            self->unk_0x598 = 120;
+        } else {
+            fn_801C5EBC(self, target, start);
+        }
+    }
 }

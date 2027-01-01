@@ -20,7 +20,7 @@ typedef struct UnkEntry_80504A38 {
     /* 0x08 */ s32 mLayer;
     /* 0x0C */ s32 unk_0x0C;
     /* 0x10 */ Vec3f mPos;
-    /* 0x1C */ s32 mTile;
+    /* 0x1C */ u32 mTile;
     /* 0x20 */ u8 mKind;
     /* 0x21 */ u8 unk_0x21;
     /* 0x22 */ u8 unk_0x22;

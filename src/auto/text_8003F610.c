@@ -17922,7 +17922,7 @@ s32 fn_80064248(u32 firstRegister, u32 lastRegister, TRKBuffer* buffer, u32* len
     savedStatus = gTRKExceptionStatus_804979FC;
     gTRKExceptionStatus_804979FC.exceptionDetected = FALSE;
 
-    // Enable paired singles and the quantised load / store instructions, without conversion
+    // Enable paired singles and the quantised load / store instructions, then clear GQR0: plain floats
     TRKPPCAccessSPR(&spr, SPR_HID2, TRUE);
     spr |= 0xA0000000;
     TRKPPCAccessSPR(&spr, SPR_HID2, FALSE);

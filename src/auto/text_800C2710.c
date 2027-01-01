@@ -5840,7 +5840,7 @@ extern "C" J3DShapeFactory* fn_800CE43C(J3DShapeFactory* self, const J3DShapeBlo
     self->mpVtxDescList = fn_800CECB4(block, block->mVtxDescListOffset);
     self->mpMtxTable = fn_800CE24C(block, block->mMtxTableOffset);
     self->mpDisplayListData = fn_800CEC9C(block, block->mDisplayListDataOffset);
-    self->mpMtxInitData = fn_800CEC84(block, block->mMtxInitDataOffset);
+    self->mpMtxInitData = (J3DShapeMtxInitData*)fn_800CEC84(block, block->mMtxInitDataOffset);
     self->mpDrawInitData = fn_800CEC6C(block, block->mDrawInitDataOffset);
     self->mpVcdVatCmdBuffer = 0;
     return self;

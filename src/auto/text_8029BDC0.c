@@ -67,11 +67,6 @@ s32 fn_80239108(s32 id); /* number of players pushing it */
 void fn_80239914(UnkBox* box, s32 layer, s32 id);
 void fn_802A3948(void* self, Vec3f* pos, s32 arg2, s32 layer, s32 tile);
 
-static inline void Vec2f_add(Vec2f* self, f32 x, f32 y) {
-    self->x += x;
-    self->y += y;
-}
-
 static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
     self->x = x;
     self->y = y;
@@ -95,4 +90,82 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
 
 static inline f32 Vec3f_lengthSq(const Vec3f* self) {
     return self->x * self->x + self->y * self->y + self->z * self->z;
+}
+
+void fn_8029BDC0(UnkActor* self) {
+    UnkBox box;
+    Vec2f pos;
+
+    box.left = self->unk_0x060.left;
+    box.top = self->unk_0x060.top;
+    box.right = self->unk_0x060.right;
+    box.bottom = self->unk_0x060.bottom;
+    box.left += self->mPos.x;
+    box.top += self->mPos.y;
+    box.right += self->mPos.x;
+    box.bottom += self->mPos.y;
+    fn_80239914(&box, self->mLayer, self->mId);
+
+    if (fn_80047204(&self->mPos, &self->unk_0x230) >= lbl_80540714) {
+        /* pushed by a whole tile: back to the grid */
+        if (self->mPos.x <= lbl_80540718 + self->unk_0x024.x && self->mPos.x >= self->unk_0x024.x - lbl_80540718) {
+            self->mPos.x = self->unk_0x024.x;
+        } else {
+            self->mPos.x = ((s32)self->mPos.x + 4) / 8 * 8;
+        }
+        if (self->mPos.y <= lbl_80540718 + self->unk_0x024.y && self->mPos.y >= self->unk_0x024.y - lbl_80540718) {
+            self->mPos.y = self->unk_0x024.y;
+        } else {
+            self->mPos.y = ((s32)self->mPos.y + 4) / 8 * 8;
+        }
+        Vec3f_copy(&self->unk_0x230, &self->mPos);
+        Vec3f_set(&self->mVelocity, lbl_8054071C, lbl_8054071C, lbl_8054071C);
+        Vec3f_copy(&self->unk_0x018, &self->mPos);
+        self->unk_0x23C = 8;
+        self->mTile = fn_80226850(&self->mPos, self->mLayer);
+        fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, 0x159);
+        return;
+    }
+
+    Vec3f_add(&self->mPos, &self->mVelocity);
+    if (self->unk_0x23C > 0) {
+        self->unk_0x23C--;
+        return;
+    }
+
+    if (Vec3f_lengthSq(&self->mVelocity) <= lbl_80540720 * lbl_80539D44[0]) {
+        if (fn_80226850(&self->mPos, self->mLayer) != 0x159) {
+            /* something else replaced the block's tile */
+            switch ((u8)self->mParams) {
+                case 1:
+                    fn_801F9484(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, 2, -1, -1);
+                    break;
+                case 2:
+                    fn_801F9484(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, 4, -1, -1);
+                    break;
+                case 3:
+                    fn_801F9484(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, 7, -1, -1);
+                    break;
+            }
+            self->unk_0x11C = 0;
+        } else if (fn_80239108(self->mId) == 1) {
+            s32 direction = fn_80238BC4(self->mId);
+
+            if (direction >= 0 && direction < 4) {
+                Vec2f_set(&pos, lbl_8046C398[direction].x, lbl_8046C398[direction].y);
+                pos.x += self->mPos.x;
+                pos.y += self->mPos.y;
+                if (!fn_802260DC(&pos, self->mLayer, 0)) {
+                    fn_80238E08(self->mId);
+                    Vec3f_set(&self->mVelocity, lbl_8046C3B8[direction].x, lbl_8046C3B8[direction].y,
+                              lbl_8046C3B8[direction].z);
+                    self->unk_0x230.x = self->mPos.x;
+                    self->unk_0x230.y = self->mPos.y;
+                    self->unk_0x230.z = self->mPos.z;
+                    fn_801F0E34(self, 0x30004, 0);
+                    fn_802A3948(lbl_8053AC98, &self->mPos, 0, self->mLayer, self->mTile);
+                }
+            }
+        }
+    }
 }

@@ -174,12 +174,7 @@ static inline void drawSob(s32 layer, const Vec3f& pos, s32 index, UnkDrawParams
     }
 }
 
-static inline void drawSob(s32 layer, Vec3f* pos, s32 index, UnkDrawParams* params) {
-    if (layer < 8) {
-        void* sob = lbl_8053AAF8->unk_0xA4->getResource('SOB ', lbl_8046C814);
-        fn_802F86CC(lbl_8053AB10->unk_0x20, pos, sob, index, 1.0f, 1.0f, params);
-    }
-}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on

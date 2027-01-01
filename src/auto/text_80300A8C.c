@@ -66,3 +66,91 @@ s32 fn_80075688(s32 chan, u8* status);                                 /* GBAGet
 s32 fn_80076968(s32 chan, u8* dst, u8* status);                        /* GBARead */
 s32 fn_80076AC0(s32 chan, u8* src, u8* status);                        /* GBAWrite */
 
+void fn_80300A8C(UnkStruct_804DB798* self, u32 message) {
+    BOOL isNew = TRUE;
+    u8 old_0x02;
+    u32 old_0x0C;
+    u32 tick;
+    BOOL isReconnect = FALSE;
+    u32 sendData;
+    u32 recvData;
+    s32 result;
+
+    self->unk_0xD8 = 0;
+    self->unk_0xD9 = 1;
+    self->unk_0xD3 = 3;
+
+    tick = self->unk_0x28.unk_0x08;
+    self->unk_0x28.unk_0x08 = lbl_804D6AB8[self->mPort].unk_0x08;
+
+    if (self->unk_0x28.unk_0x00 == 0) {
+        if (self->unk_0x28.unk_0x03 == 0) {
+            UnkStruct_804D6AB8* packet = &lbl_804D6AB8[self->mPort];
+            memset(packet, 0, sizeof(UnkStruct_804D6AB8));
+            packet->mPort = self->mPort;
+            packet->unk_0x03 = 1;
+            packet->unk_0x04 = lbl_8053ACC8;
+            lbl_804D6AB8[self->mPort].unk_0x02 = self->unk_0x28.unk_0x02;
+            lbl_804D6AB8[self->mPort].unk_0x0C = self->unk_0x28.unk_0x0C;
+            self->unk_0x48 = OSGetTick();
+            lbl_804D6AB8[self->mPort].unk_0x08 = self->unk_0x48;
+            fn_80042F1C(&self->mMessageQueue, (OSMessage)5, OS_MESSAGE_BLOCK);
+        } else {
+            if (fn_8006AEE4(&self->unk_0x28, &lbl_804D6AB8[self->mPort], sizeof(UnkStruct_804D6AB8)) == 0 &&
+                self->unk_0xDD == 0 &&
+                (tick == lbl_804D6AB8[self->mPort].unk_0x08 || tick == self->unk_0x48)) {
+                lbl_804D6AB8[self->mPort].unk_0x08 = tick;
+                self->unk_0x48 = tick;
+                isNew = FALSE;
+            }
+            if (isNew) {
+                isReconnect = TRUE;
+                fn_80042F1C(&self->mMessageQueue, (OSMessage)4, OS_MESSAGE_BLOCK);
+                self->unk_0xDD = 0;
+            }
+        }
+    } else {
+        old_0x02 = self->unk_0x28.unk_0x02;
+        self->unk_0x28.unk_0x02 = lbl_804D6AB8[self->mPort].unk_0x02;
+        old_0x0C = self->unk_0x28.unk_0x0C;
+        self->unk_0x28.unk_0x0C = lbl_804D6AB8[self->mPort].unk_0x0C;
+
+        if (fn_8006AEE4(&self->unk_0x28, &lbl_804D6AB8[self->mPort], sizeof(UnkStruct_804D6AB8)) == 0 &&
+            self->unk_0xDD == 0 && (tick == lbl_804D6AB8[self->mPort].unk_0x08 || tick == self->unk_0x48)) {
+            lbl_804D6AB8[self->mPort].unk_0x08 = tick;
+            self->unk_0x48 = tick;
+            lbl_804D6AB8[self->mPort].unk_0x02 = old_0x02;
+            lbl_804D6AB8[self->mPort].unk_0x0C = old_0x0C;
+            isNew = FALSE;
+        }
+        if (isNew) {
+            fn_80042F1C(&self->mMessageQueue, (OSMessage)3, OS_MESSAGE_BLOCK);
+            self->unk_0xDD = 0;
+        }
+    }
+
+    if (!isNew || isReconnect) {
+        if (fn_80075688(self->mPort, &self->mStatus) == 0 && self->mStatus == GBA_JSTAT_MASK) {
+            if (isReconnect) {
+                sendData = tick;
+            } else {
+                sendData = OSGetTick();
+                lbl_804D6AB8[self->mPort].unk_0x08 = sendData;
+            }
+            if (fn_80076AC0(self->mPort, (u8*)&sendData, &self->mStatus) == 0 &&
+                (self->mStatus & GBA_JSTAT_MASK) == GBA_JSTAT_MASK &&
+                fn_80075688(self->mPort, &self->mStatus) == 0 &&
+                self->mStatus == (GBA_JSTAT_MASK | GBA_JSTAT_SEND)) {
+                result = fn_80076968(self->mPort, (u8*)&recvData, &self->mStatus);
+                if (!isReconnect && result == 0 && sendData == recvData &&
+                    (self->mStatus & GBA_JSTAT_MASK) == GBA_JSTAT_MASK) {
+                    self->unk_0x48 = sendData;
+                    self->unk_0xD8 = 1;
+                    self->unk_0xD9 = 0;
+                    self->unk_0xD3 = 0;
+                    self->unk_0xDE = 1;
+                }
+            }
+        }
+    }
+}

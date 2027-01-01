@@ -221,6 +221,40 @@ static inline f32 JASCalc_clamp01(f32 value) {
     }
     return value;
 }
+
+/* what the oscillators and LFOs give a channel for one update (JAudio2's JASOscillator::EffectParams) */
+typedef struct JASEffectParams {
+    /* 0x00 */ f32 mVolume;
+    /* 0x04 */ f32 mPitch;
+    /* 0x08 */ f32 mPan;
+    /* 0x0C */ f32 mFxmix;
+    /* 0x10 */ f32 mDolby;
+    /* 0x14 */ f32 unk_0x14;
+    /* 0x18 */ f32 mTremolo;
+} JASEffectParams;
+
+/* JAudio2's JASChannel::PanVector */
+typedef struct JASPanVector {
+    /* 0x0 */ f32 mSound;
+    /* 0x4 */ f32 mEffect;
+    /* 0x8 */ f32 mChannel;
+} JASPanVector; // size 0xC
+
+/* JAudio2's JASChannel::calcEffect */
+static inline f32 JASChannel_calcEffect(const JASPanVector* vector) {
+    return vector->mChannel + (vector->mSound + vector->mEffect);
+}
+
+/* JAudio2's JASChannel::calcPan */
+static inline f32 JASChannel_calcPan(const JASPanVector* vector) {
+    return (vector->mChannel - 0.5f) + (0.5f + (vector->mSound - 0.5f) + (vector->mEffect - 0.5f));
+}
+
+extern "C" {
+f32 fn_8002D634(JASLfo* self); // JASLfo::getValue
+void fn_8002BC40(JASChannel* self, JASDspTChannel* dspChannel, f32 volume, f32 pan, f32 fxmix, f32 dolby);
+void fn_8002BD78(JASChannel* self, u16* mixerVolume, f32 volume, f32 pan, f32 fxmix, f32 dolby);
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on

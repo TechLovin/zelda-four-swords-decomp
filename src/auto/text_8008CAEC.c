@@ -269,6 +269,59 @@ extern s64 lbl_8053A948;          /* C3ButtonReset::sThreshold */
 
 void fn_8008E488(CButton* self, u32 mask, u32 delay, u32 rate); /* JUTGamePad::CButton::setRepeat */
 
+#define JUT_STICK_ENUMS
+/* JUTGamePad::EStickMode */
+typedef enum EStickMode {
+    STICK_MODE_0,
+    STICK_MODE_1 /* keep the position inside the unit circle */
+} EStickMode;
+
+/* JUTGamePad::EWhichStick */
+typedef enum EWhichStick {
+    WHICH_MAIN_STICK,
+    WHICH_SUB_STICK
+} EWhichStick;
+
+/* JUTGamePad::EClampMode */
+typedef enum EClampMode {
+    CLAMP_NONE,
+    CLAMP_STICK,
+    CLAMP_STICK_CIRCLE
+} EClampMode;
+
+extern CStick lbl_8052EB18[4];  /* JUTGamePad::mPadMStick */
+extern CStick lbl_8052EB58[4];  /* JUTGamePad::mPadSStick */
+extern EStickMode lbl_80539D98; /* JUTGamePad::sStickMode */
+extern s32 lbl_80539D9C;        /* JUTGamePad::sClampMode */
+extern u32 lbl_8053A930;        /* JUTGamePad::sRumbleSupported */
+
+u32 fn_8004E724(PADStatus* status);  /* PADRead */
+void fn_8004D918(PADStatus* status); /* PADClamp */
+void fn_8004DA2C(PADStatus* status); /* PADClampCircle */
+BOOL fn_8004E3B0(u32 mask);          /* PADReset */
+void fn_8008D424(JUTGamePad* self);  /* JUTGamePad::assign */
+void fn_8008D864(void);              /* JUTGamePad::checkResetSwitch */
+void fn_8008D94C(CButton* self, const PADStatus* status, u32 stickButton); /* JUTGamePad::CButton::update */
+/* JUTGamePad::CStick::update */
+u32 fn_8008DAF8(CStick* self, s8 x, s8 y, EStickMode mode, EWhichStick which, u32 button);
+
+#pragma cplusplus on
+struct JUTGamePadRecordBase {
+    /* 0x08 */ virtual ~JUTGamePadRecordBase();
+    /* 0x0C */ virtual void read(PADStatus* status);
+    /* 0x10 */ virtual void write(PADStatus* status);
+
+    bool isActive() const { return mActive; }
+
+    /* 0x04 */ bool mActive;
+};
+
+/* JSUListIterator<JUTGamePad>::getObject */
+static inline JUTGamePad* getPadObject(JSUPtrLink* link) {
+    return (JUTGamePad*)link->mObject;
+}
+#pragma cplusplus reset
+
 BOOL fn_80044474(void);     /* OSGetResetSwitchState */
 void fn_8008E364(u32 mask); /* JUTGamePad::CRumble::setEnabled */
 BOOL fn_8008E4A4(u32 mask); /* JUTGamePad::recalibrate */

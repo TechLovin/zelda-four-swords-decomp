@@ -74,7 +74,7 @@ typedef struct JKRADCommand {
     /* 0x10 */ u8 unk_0x10[0x18];
     /* 0x28 */ JKRDvdFile* mDvdFile;
     /* 0x2C */ u32 unk_0x2C;
-    /* 0x30 */ void* mBlock;
+    /* 0x30 */ JKRAramBlock* mBlock;
     /* 0x34 */ s32 mExpandSwitch;
     /* 0x38 */ void (*mCallback)(struct JKRADCommand* command);
     /* 0x3C */ u32 mOffset;

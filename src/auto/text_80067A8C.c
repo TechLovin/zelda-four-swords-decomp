@@ -2775,6 +2775,9 @@ char* double2hex(f64 num, char* buff, print_format format) {
     return p;
 }
 
+#pragma pool_strings reset
+#pragma readonly_strings reset
+
 #pragma push
 #pragma use_lmw_stmw on
 char* longlong2str_8006CA8C(s64 num, char* buff, print_format format) {
@@ -3449,7 +3452,7 @@ u32 fn_8006DC30(int base, int max_width, int (*readProc)(void*, int, int), void*
         value = 0;
         *chars_scanned = 0;
     } else {
-        *chars_scanned = count + spaces - 1;
+        *chars_scanned = spaces + count - 1;
     }
 
     unget(c);

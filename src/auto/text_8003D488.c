@@ -171,7 +171,7 @@ public:
 }; // size 0x4
 
 /* Looks the files up by path (vtable lbl_804954C8) */
-class JAUStreamPathMgr : public JAIStreamDataMgr, public JAUStreamPathTableHolder {
+class JAUStreamPathMgr : public JAIStreamDataMgr, public JAUStreamPathTable {
 public:
     /* 0x08 */ virtual s32 getStreamFileEntry(JAISoundID id); /* fn_8003C820 */
     /* 0x0C */ virtual ~JAUStreamPathMgr();                   /* fn_8003C878 */
@@ -822,8 +822,7 @@ extern "C" JAIStreamDataMgr* fn_8003D7F4(JAUSection* self, const void* bsft, boo
                 dataMgr = fileTable;
             }
         } else {
-            JAUStreamPathMgr* pathMgr;
-            pathMgr = new JAUStreamPathMgr();
+            JAUStreamPathMgr* pathMgr = new JAUStreamPathMgr();
             pathMgr->init(bsft);
             if (pathMgr->isValid()) {
                 dataMgr = pathMgr;

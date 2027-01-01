@@ -181,7 +181,7 @@ void fn_801BD348(UnkActor_801BD348* self) {
     self->unk_0xB0 = 0;
     self->unk_0x98 = 2;
 
-    if (applySwitch(self->mAngleSpeed, self->mSwitch) < 0) {
+    if (applySwitch(self->mSwitch, self->mAngleSpeed) < 0) {
         self->mPartAngle = self->mAngle - 0x4000;
     } else {
         self->mPartAngle = self->mAngle + 0x4000;

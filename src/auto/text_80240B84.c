@@ -114,7 +114,7 @@ static inline s32 getOrder(const UnkPlayer* player) {
 
 /* the player can't act: not its turn, or it only follows its leader */
 static inline bool isInactive(const UnkPlayer* player) {
-    u8 bit = 1 << player->mIndex;
+    u8 bit = 1 << player->getIndex();
 
     if (!(lbl_8053AAF8->unk_0x82 & bit) && player->mLeader < 0) {
         return true;

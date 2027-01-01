@@ -145,24 +145,6 @@ void fn_8030A078(UnkStruct_8030ABFC* self) {
     }
 }
 
-/* a held direction repeats after 20 frames, then every 10 */
-static inline void updateRepeat(UnkStruct_8030ABFC* self, s32 port, s32 direction, u32 mask) {
-    if (self->unk_0x4[port] & mask) {
-        if (self->unk_0x24[port] & mask) {
-            self->unk_0x34[port] |= mask;
-            self->unk_0x44[direction][port] = 20;
-        } else {
-            self->unk_0x44[direction][port]--;
-            if (self->unk_0x44[direction][port] <= 0) {
-                self->unk_0x34[port] |= mask;
-                self->unk_0x44[direction][port] = 10;
-            }
-        }
-    } else {
-        self->unk_0x44[direction][port] = 0;
-    }
-}
-
 u8 fn_8030A258(UnkStruct_8030ABFC* self, s32 port) {
     if (port == PORT_NONE) {
         return FALSE;

@@ -96,21 +96,20 @@ static inline void setState(UnkActor* self, s32 state) {
 
 /* run at the nearest player that is in line with the actor and not behind a wall */
 static inline void chasePlayer(UnkActor* self) {
-    s32 i;
-    s32 direction;
     bool found = false;
+    f32 distance;
 
     if (self->unk_0x24C >= 30) {
+        s32 direction = 0;
         f32 minDistance = lbl_80539D40[0];
 
-        direction = 0;
-        for (i = 0; i < 4; i++) {
+        for (s32 i = 0; i < 4; i++) {
             if (fn_801D0B44(self, i)) {
                 f32 dx = fabsf(self->mPos.x - fn_8023E724(i)->x);
                 f32 dy = fabsf(self->mPos.y - fn_8023E724(i)->y);
 
                 if (dx <= lbl_8053EB04) {
-                    f32 distance = fn_801D0DA0(self, i, &self->mPos);
+                    distance = fn_801D0DA0(self, i, &self->mPos);
 
                     if (lbl_8053EB08 < distance && distance < lbl_8053EB0C && distance < minDistance) {
                         if (self->mPos.y < fn_8023E724(i)->y) {

@@ -178,8 +178,8 @@ void fn_80402CE0(UnkPane* self, f32 scaleX, f32 scaleY);
 
 #pragma cplusplus on
 extern "C" void fn_804083D8(UnkScreen_804083D8* self) {
-    f32 ratioX = self->mAreas[0].mBase->mWidth / lbl_80543908;
-    f32 ratioY = self->mAreas[0].mBase->mHeight / lbl_8054390C;
+    f32 ratioX = self->mAreas[0].mBase->getInitWidth() / lbl_80543908;
+    f32 ratioY = self->mAreas[0].mBase->getInitHeight() / lbl_8054390C;
     self->unk_0x42E = 30;
 
     for (s32 i = 0; i < 8; i++) {
@@ -194,7 +194,7 @@ extern "C" void fn_804083D8(UnkScreen_804083D8* self) {
             ((J2DTextBox*)self->mAreas[i].mText->mPane)->setBlackWhite(self->mSelectedBlack[2], self->mSelectedWhite[2]);
         } else {
             fn_80402CE0(self->mAreas[i].mBase, lbl_805438BC, lbl_805438BC);
-            self->mAreas[i].mPicture->mPane->resize(self->mAreas[i].mPicture->mWidth, self->mAreas[i].mPicture->mHeight);
+            self->mAreas[i].mPicture->mPane->resize(self->mAreas[i].mPicture->getInitWidth(), self->mAreas[i].mPicture->getInitHeight());
             self->mAreas[i].mText->mPane->move(self->mAreas[i].mText->getInitPosX(), self->mAreas[i].mText->getInitPosY());
             ((J2DPicture*)self->mAreas[i].mBase->mPane)->setBlackWhite(self->mBlack[0], self->mWhite[0]);
             ((J2DPicture*)self->mAreas[i].mPicture->mPane)->setBlackWhite(self->mBlack[1], self->mWhite[1]);

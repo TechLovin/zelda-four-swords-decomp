@@ -711,7 +711,7 @@ extern "C" u16 fn_8007C138(const JKRArcName* self) {
 }
 
 /* JKRArchive::isSameName */
-extern "C" bool fn_8007BD84(const JKRArchive* self, JKRArcName* name, u32 nameOffset, u16 nameHash) {
+extern "C" bool fn_8007BD84(const JKRArchive* __restrict self, JKRArcName* name, u32 nameOffset, u16 nameHash) {
     u16 hash = fn_8007C138(name);
 
     if (hash != nameHash) {
@@ -720,7 +720,7 @@ extern "C" bool fn_8007BD84(const JKRArchive* self, JKRArcName* name, u32 nameOf
     return fn_8006D828(self->mStringTable + nameOffset, fn_8007C130(name)) == 0;
 }
 
-extern "C" SDIDirEntry* fn_8007BDD0(JKRArchive* self, const char* path, u32 directoryId) {
+extern "C" SDIDirEntry* fn_8007BDD0(JKRArchive* __restrict self, const char* path, u32 directoryId) {
     if (path == 0) {
         return self->mNodes + directoryId;
     }

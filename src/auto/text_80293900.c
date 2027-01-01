@@ -53,3 +53,65 @@ static inline void setDirection(UnkPlayer* player, s32 direction) {
     player->unk_0x3DC = direction;
     player->unk_0x3E8 = direction;
 }
+
+void fn_80293900(UnkPlayer* player) {
+    s32 count;
+    s32 step;
+
+    if (player->unk_0x3FC < 60) {
+        if (fn_80240670(player)) {
+            player->unk_0x3FC = 60;
+        } else {
+            player->unk_0x3FC++;
+        }
+    }
+
+    if (fn_80240670(player) ||
+        ((player->mLayer == 0 || player->unk_0xCE4 == player->unk_0xCE0 || !fn_80303750(player->mIndex)) &&
+         player->unk_0x3FC >= 60)) {
+        if (player->unk_0x3FC == 60) {
+            if (player->mLayer < 8) {
+                fn_8024F0E8(player, 0x20021);
+            } else {
+                fn_803037D4(player->mIndex, 0xD);
+            }
+        }
+        player->unk_0x3FC++;
+        fn_80241454(player, 1);
+
+        player->mPos.z -= 4.0f;
+        if (player->mPos.z <= 0.0f) {
+            player->mPos.z = 0.0f;
+            player->unk_0x124D = 0;
+
+            if (fn_80240808(player)) {
+                count = fn_80237774(fn_80240644(player));
+            } else {
+                count = fn_8024189C(player);
+            }
+
+            if (count <= 0) {
+                fn_80251AEC(player, 0x33);
+            } else if (fn_8025F684(player)) {
+                if (fn_80251AEC(player, 0x12) && player->unk_0xCF4 == 9) {
+                    player->unk_0x464 = 180;
+                }
+            } else {
+                if (fn_80251AEC(player, 0) && player->unk_0xCF4 == 9) {
+                    player->unk_0x464 = 180;
+                }
+            }
+        }
+
+        step = (player->unk_0x3FC >> 2) & 3;
+        if (step == 0) {
+            setDirection(player, 2);
+        } else if (step == 1) {
+            setDirection(player, 1);
+        } else if (step == 2) {
+            setDirection(player, 3);
+        } else {
+            setDirection(player, 0);
+        }
+    }
+}

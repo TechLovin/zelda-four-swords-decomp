@@ -78,10 +78,6 @@ static inline bool moveStraight(UnkStruct_80209640* self, u8 toRight) {
     return done;
 }
 
-static inline f32 getRadius() {
-    return lbl_8053F938;
-}
-
 /* Moves along a half circle, returns true at its end */
 static inline bool moveAround(UnkStruct_80209640* self, bool aroundRight) {
     bool done = false;

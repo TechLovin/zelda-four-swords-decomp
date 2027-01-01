@@ -245,6 +245,38 @@ struct JASMemChunkPool {
         /* 0x0C */ u8 mBuffer[0x400];
     }; // size 0x40C
 
+    bool createNewChunk() {
+        if (mChunk != 0 && mChunk->isEmpty()) {
+            mChunk->revive();
+            return true;
+        }
+        MemoryChunk* chunk = mChunk;
+        mChunk = new (fn_80028C0C(), 0) MemoryChunk(chunk);
+        if (mChunk != 0) {
+            return true;
+        }
+        mChunk = new (lbl_8053A8A8, 0) MemoryChunk(chunk);
+        if (mChunk != 0) {
+            return true;
+        }
+        mChunk = chunk;
+        return false;
+    }
+
+    void* alloc(u32 size) {
+        JASMutexLock lock(&mMutex);
+
+        if (mChunk->getFreeSize() < size) {
+            if (size > sizeof(mChunk->mBuffer)) {
+                return 0;
+            }
+            if (!createNewChunk()) {
+                return 0;
+            }
+        }
+        return mChunk->alloc(size);
+    }
+
     bool free(void* ptr) {
         JASMutexLock lock(&mMutex);
         MemoryChunk* chunk = mChunk;

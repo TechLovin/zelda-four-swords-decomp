@@ -130,19 +130,8 @@ static inline void setRange(CameraRange* range, f32 x0, f32 y0, f32 x1, f32 y1) 
     range->y1 = y1;
 }
 
-static inline void setRangeCentered(CameraRange* range, f32 x, f32 y, f32 halfWidth, f32 halfHeight) {
-    setRange(range, x - halfWidth, y - halfHeight, halfWidth + x, halfHeight + y);
-}
-
 static inline s32 getFrame(UnkClass_8011921C* self) {
     return self->mFrame;
-}
-
-static inline void setRangeAround(CameraRange* range, f32 x, f32 y) {
-    range->x0 = x - lbl_8053C7F0;
-    range->y0 = y - lbl_8053C7E8;
-    range->x1 = lbl_8053C7F0 + x;
-    range->y1 = lbl_8053C7E8 + y;
 }
 
 void fn_8011B3F0(UnkActor* self) {
@@ -150,19 +139,18 @@ void fn_8011B3F0(UnkActor* self) {
 
     switch (self->mState) {
     case 7: {
-        s32 frame = fn_8011921C()->mFrame;
+        s32 frame = getFrame(fn_8011921C()) - lbl_80464AF8[7];
 
-        frame -= lbl_80464AF8[7];
         if (frame < 180) {
             requestRange(lbl_8053AB10->unk_0x24, &self->mRange);
         } else {
             if (frame > 410 && frame != 0) {
-                fn_801CD950(&self->unk_0x244, lbl_8053C7D8, lbl_8053C7DC);
+                fn_801CD950(&self->unk_0x244, 0.0f, -0.007f);
             } else {
-                fn_801CD950(&self->unk_0x244, lbl_8053C7E0, lbl_8053C7E4);
+                fn_801CD950(&self->unk_0x244, 0.1f, 0.0035f);
             }
-            fn_801CD950(&self->mRange.y0, self->mPos.y - lbl_8053C7E8 - lbl_8053C7EC, -self->unk_0x244);
-            fn_801CD950(&self->mRange.y1, lbl_8053C7EC + (lbl_8053C7E8 + self->mPos.y), self->unk_0x244);
+            fn_801CD950(&self->mRange.y0, self->mPos.y - 32.0f - 24.0f, -self->unk_0x244);
+            fn_801CD950(&self->mRange.y1, 24.0f + (32.0f + self->mPos.y), self->unk_0x244);
             requestRange(lbl_8053AB10->unk_0x24, &self->mRange);
         }
         break;
@@ -170,7 +158,8 @@ void fn_8011B3F0(UnkActor* self) {
     case 1:
     case 2:
     case 3:
-        setRangeAround(&self->mRange, self->mPos.x, self->mPos.y);
+        setRange(&self->mRange, self->mPos.x - 64.0f, self->mPos.y - 32.0f, 64.0f + self->mPos.x,
+                 32.0f + self->mPos.y);
         requestRange(lbl_8053AB10->unk_0x24, &self->mRange);
         break;
     case 4:
@@ -179,8 +168,8 @@ void fn_8011B3F0(UnkActor* self) {
 
         Vec3f_copy(&pos, &self->mPos);
         pos.y += self->unk_0x248;
-        fn_801CD950(&self->unk_0x248, lbl_8053C7E8, lbl_8053C7F4);
-        setRangeAround(&self->mRange, pos.x, pos.y);
+        fn_801CD950(&self->unk_0x248, 32.0f, 0.8f);
+        setRange(&self->mRange, pos.x - 64.0f, pos.y - 32.0f, 64.0f + pos.x, 32.0f + pos.y);
         requestRange(lbl_8053AB10->unk_0x24, &self->mRange);
         break;
     }
@@ -189,8 +178,8 @@ void fn_8011B3F0(UnkActor* self) {
 
         Vec3f_copy(&pos, &self->mPos);
         pos.y += self->unk_0x248;
-        fn_801CD950(&self->unk_0x248, lbl_8053C7D8, lbl_8053C7F4);
-        setRangeAround(&self->mRange, pos.x, pos.y);
+        fn_801CD950(&self->unk_0x248, 0.0f, 0.8f);
+        setRange(&self->mRange, pos.x - 64.0f, pos.y - 32.0f, 64.0f + pos.x, 32.0f + pos.y);
         requestRange(lbl_8053AB10->unk_0x24, &self->mRange);
         break;
     }

@@ -39,6 +39,8 @@ extern const f32 lbl_80541670; /* 0.0f */
 extern const f32 lbl_80541674; /* -1.0f */
 extern const f32 lbl_80541678; /* 1.0f */
 extern const f32 lbl_8054167C; /* 0.707107f, scales diagonals */
+extern const f32 lbl_80541680; /* 0.5f */
+extern const f32 lbl_80541684; /* 3.0f */
 extern u8 lbl_8053AD34[4];
 extern u8 lbl_8053AD38[4];
 

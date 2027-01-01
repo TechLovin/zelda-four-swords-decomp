@@ -120,6 +120,20 @@ static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
     return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541A24;
 }
 
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
+/* adds the rect to the current hit list */
+static inline void UnkActor_addHitRect(UnkActor* self, const UnkRect* rect) {
+    s32 id = self->mId;
+    s32 layer = self->mLayer;
+    UnkStruct_804CB8B0* manager = fn_8020D58C();
+
+    fn_8020D8C0(&manager->mLists[manager->unk_0x0], rect, layer, id);
+}
+
 static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
@@ -152,5 +166,91 @@ static inline void addHitRect(const UnkRect* rect, s32 layer, s32 id) {
 static inline void setFlag(s32 flag) {
     if (flag > 0) {
         fn_802D8050(fn_802D6A9C(), flag, TRUE, 0xFF);
+    }
+}
+
+void fn_8031E640(UnkActor* self) {
+    UnkRect rect;
+    Vec3f velocity;
+    Vec2f pos;
+
+    rect.left = self->unk_0x060.left;
+    rect.top = self->unk_0x060.top;
+    rect.right = self->unk_0x060.right;
+    rect.bottom = self->unk_0x060.bottom;
+    pos.x = self->mPos.x;
+    pos.y = self->mPos.y;
+    rect.left += pos.x;
+    rect.top += pos.y;
+    rect.right += pos.x;
+    rect.bottom += pos.y;
+
+    switch (self->mState) {
+        case 0:
+            fn_80239914(&rect, self->mLayer, self->mId);
+            addHitRect(&rect, self->mLayer, self->mId);
+            if (fn_8023AB94(&rect, self->mLayer, &pos) >= 0 || fn_801F26CC(self, lbl_80471708) >= 0) {
+                if (self->unk_0x248 == 0) {
+                    fn_801F0E34(self, 0x30005, 0);
+                    fn_801F9484(fn_801F856C(), 'BLZE', self->mLayer, &self->mPos, 0, -1, -1);
+                } else {
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x28D, 0, 0, NULL, NULL, 1, lbl_80541A28 * self->unk_0x240);
+                    fn_8013CC50(self->mLayer, &self->mPos, 0x28E, 0, 0, NULL, NULL, 1, lbl_80541A28 * self->unk_0x240);
+                    fn_801F0E34(self, 0x30061, 0);
+                }
+                self->mState = 1;
+                self->unk_0x25C = 40;
+            }
+            break;
+        case 1:
+            fn_80239914(&rect, self->mLayer, self->mId);
+            self->unk_0x25C--;
+            if (self->unk_0x25C <= 0) {
+                s32 type;
+                s32 id;
+
+                if (self->unk_0x258 == 4 || self->unk_0x258 == 5) {
+                    type = self->unk_0x258 - 4;
+                } else {
+                    type = self->unk_0x258 + 4;
+                }
+                id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, type);
+                setFlag(self->unk_0x260);
+                if (id >= 0) {
+                    UnkActor* rupee = fn_801F666C(fn_801F856C(), id);
+
+                    if (rupee != NULL) {
+                        Vec3f_set(&velocity, lbl_80541A20, lbl_80541A20, lbl_80541A2C);
+                        Vec3f_copy(&rupee->mVelocity, &velocity);
+                    }
+                }
+                fn_8013CC50(self->mLayer, &self->mPos, 0x19D, 0, 0, NULL, NULL, 1, lbl_80541A30);
+                fn_801F3668(self);
+            }
+            break;
+        case 2:
+        case 3:
+            if (self->mState == 3) {
+                deleteEmitter(&self->unk_0x268);
+            }
+            self->unk_0x23C += lbl_80541A30;
+            self->unk_0x238 -= lbl_80541A34;
+            if (self->unk_0x238 < lbl_80541A30) {
+                fn_801F3668(self);
+            }
+            break;
+    }
+
+    if (self->unk_0x248 == 1) {
+        self->unk_0x24C--;
+        if (self->unk_0x24C <= 0) {
+            self->unk_0x250++;
+            self->unk_0x250 &= 3;
+            if (self->unk_0x250 == 0) {
+                self->unk_0x24C = (s32)(lbl_80541A38 * UnkStruct_8053AAF8_getRandomF(lbl_8053AAF8)) + 60;
+            } else {
+                self->unk_0x24C = 2;
+            }
+        }
     }
 }

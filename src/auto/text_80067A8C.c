@@ -2955,6 +2955,33 @@ static inline void __GDWrite(u8 data) {
     *lbl_8053A760->ptr++ = data;
 }
 
+void fn_800711D4(void); /* GDOverflowed */
+
+static inline void GDOverflowCheck(u32 size) {
+    if (lbl_8053A760->ptr + size > lbl_8053A760->top) {
+        fn_800711D4();
+    }
+}
+
+static inline void GDWrite_u8(u8 data) {
+    GDOverflowCheck(1);
+    __GDWrite(data);
+}
+
+static inline void GDWrite_u32(u32 data) {
+    GDOverflowCheck(4);
+    __GDWrite((data >> 24) & 0xFF);
+    __GDWrite((data >> 16) & 0xFF);
+    __GDWrite((data >> 8) & 0xFF);
+    __GDWrite(data & 0xFF);
+}
+
+static inline void GDWriteCPCmd(u8 addr, u32 val) {
+    GDWrite_u8(0x08); /* CP_LOADREG */
+    GDWrite_u8(addr);
+    GDWrite_u32(val);
+}
+
 /* SI (serial interface) driver */
 typedef struct SIControl {
     /* 0x00 */ s32 chan;

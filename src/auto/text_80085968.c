@@ -3194,7 +3194,7 @@ void fn_8008AD78(JUTException* self, u16 error, OSContext* context, u32 dsisr, u
 }
 
 /* JUTException::showGPR, only left inlined in printDebugInfo (fn_8008B508) */
-static void JUTException_showGPR(JUTException* self, OSContext* context) {
+static inline void JUTException_showGPR(JUTException* self, OSContext* context) {
     int i;
 
     if (lbl_8053A914 == NULL) {

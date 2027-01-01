@@ -650,6 +650,55 @@ void fn_80037578(JASTrack* track) {
     }
 }
 
+void fn_80037664(JASTrack* track, f32 panRate) {
+    u32 i;
+
+    fn_80037804(track);
+    for (i = 0; i < track->mChannelMgrCount; i++) {
+        TChannelMgr* mgr = track->mChannelMgrs[i];
+
+        if (mgr != NULL) {
+            f32 volume = track->mMoveParams[0].mCurrent * track->mMoveParams[0].mCurrent;
+            f32 pitch = 1.0f;
+            f32 bend = 0.33333334f * (track->mMoveParams[1].mCurrent * track->unk_0x230);
+            f32 pan = (track->mMoveParams[3].mCurrent - 0.5f) * track->unk_0x218;
+            f32 fxMix = track->mMoveParams[2].mCurrent;
+            f32 dolby = track->mMoveParams[4].mCurrent;
+            JASSoundParams* params = mgr->unk_0x48;
+
+            if (params != NULL) {
+                volume *= params->mVolume;
+                pitch *= params->mPitch;
+                pan += params->mPan - 0.5f;
+                fxMix += params->mFxMix;
+                dolby += params->mDolby;
+            }
+            pan *= panRate;
+            if (track->mParent == NULL) {
+                mgr->mVolume = volume;
+                mgr->mPitch = pitch;
+                mgr->mPan = pan;
+                mgr->mDolby = fxMix;
+                mgr->unk_0x34 = dolby;
+                mgr->mFxMix = bend;
+            } else {
+                TChannelMgr* parentMgr = track->mParent->mChannelMgrs[i];
+
+                if (parentMgr == NULL) {
+                    parentMgr = track->mParent->mChannelMgrs[0];
+                }
+                mgr->mVolume = parentMgr->mVolume * volume;
+                mgr->mPitch = parentMgr->mPitch * pitch;
+                mgr->mPan = parentMgr->mPan - 0.5f + pan;
+                mgr->mDolby = parentMgr->mDolby + fxMix;
+                mgr->unk_0x34 = parentMgr->unk_0x34 + dolby;
+                mgr->mFxMix = parentMgr->mFxMix + bend;
+            }
+            mgr->mPan += 0.5f;
+        }
+    }
+}
+
 void fn_80037804(JASTrack* track) {
     if (track->mParent == NULL) {
         f32 rate = 1.3333334f * (track->mTimebase * track->mTempo) / fn_8002A1F0();

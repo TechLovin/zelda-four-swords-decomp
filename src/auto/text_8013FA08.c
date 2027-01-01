@@ -177,10 +177,9 @@ static inline s32 getSobIndex(const UnkActor_8013FA08* self, s32 frame) {
 }
 
 static inline s32 getSobIndexFrom(const UnkActor_8013FA08* self, s32 first, s32 frame) {
-    s32 index = getSobIndex(self, frame);
+    s32 direction = self->mDirection;
 
-    index = first + index;
-    return index;
+    return first + (direction * 4 + frame);
 }
 
 static inline s32 getIcon(const UnkActor_8013FA08* self) {
@@ -196,12 +195,19 @@ static inline s32 getIcon(const UnkActor_8013FA08* self) {
 extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
     UnkDrawParams params;
     Mtx mtx;
+    s32 frame = 0;
 
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
     params.mPaletteMap.mEntries[3] = self->mPalette;
 
-    s32 frame = self->getFrame();
+    if (self->mState == 2 || self->mState == 1) {
+        frame = self->unk_0x24C + 2;
+    } else if (self->mParams == 1) {
+        frame = self->getTimerBit(3);
+    } else {
+        frame = self->getTimerBit(2);
+    }
     Mtx_setScale(mtx, self->mScale, self->mScale, self->mScale);
     params.mMtx = &mtx;
     if (self->mLayer == 8) {
@@ -217,10 +223,10 @@ extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
         if (self->mParams == 1) {
             base = 0x446;
         }
-        fn_801EF574(lbl_80465A80, base + getSobIndex(self, frame), &pos, &params);
+        fn_801EF574(lbl_80465A80, base + (self->mDirection * 4 + frame), &pos, &params);
         fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, getIcon(self) + 0x158, false, 2, -1, 0, 0, 0);
     } else if (self->mParams == 1) {
-        fn_801F02BC(self, lbl_80465A80, getSobIndex(self, frame) + 0x446, 1.0f, 1.0f, &params, 7, 0, 0);
+        fn_801F02BC(self, lbl_80465A80, self->mDirection * 4 + 0x446 + frame, 1.0f, 1.0f, &params, 7, 0, 0);
     } else {
         fn_801F02BC(self, lbl_80465A80, getSobIndex(self, frame), 1.0f, 1.0f, &params, 7, 0, 0);
     }

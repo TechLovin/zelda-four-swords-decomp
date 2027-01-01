@@ -107,16 +107,18 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-#pragma cplusplus on
-extern "C" void fn_80140E84(UnkActor_80140E84* self) {
+void fn_80140E84(UnkActor_80140E84* self) {
     UnkDrawParams params;
     Mtx mtx;
+    f32 scale;
+    s32 flags;
+    s32 arg7;
 
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
-    f32 scale = 1.0f;
-    s32 flags = 0;
-    s32 arg7 = 0;
+    scale = lbl_8053CEA4;
+    flags = 0;
+    arg7 = 0;
     params.unk_0x20 = 0;
     if (self->unk_0x31C != 0) {
         arg7 = 1;
@@ -125,9 +127,9 @@ extern "C" void fn_80140E84(UnkActor_80140E84* self) {
     Mtx_setScale(mtx, scale, scale, scale);
     params.mMtx = &mtx;
     if (self->unk_0x94 == 3 || self->unk_0x94 == 4 || self->unk_0x94 == 5 || self->unk_0x94 == 7) {
-        fn_801F02BC(self, lbl_80465AC8, self->unk_0x318 + 0x444, 1.0f, 1.0f, &params, 3, arg7, 0);
+        fn_801F02BC(self, lbl_80465AC8, self->unk_0x318 + 0x444, lbl_8053CEA4, lbl_8053CEA4, &params, 3, arg7, 0);
     } else {
-        fn_801F02BC(self, lbl_80465ADC, self->unk_0x318 + 0x152, 1.0f, 1.0f, &params, flags, arg7, 0);
+        fn_801F02BC(self, lbl_80465ADC, self->unk_0x318 + 0x152, lbl_8053CEA4, lbl_8053CEA4, &params, flags, arg7, 0);
     }
 }
 #pragma cplusplus reset

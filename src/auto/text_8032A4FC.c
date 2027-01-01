@@ -96,6 +96,14 @@ static inline void UnkActor_setRandomVelocity(UnkActor* self) {
     Vec3f_copy(&self->mVelocity, &velocity);
 }
 
+static inline void UnkActor_throw(UnkActor* self, s32 angle, u8 useAngle) {
+    if (useAngle) {
+        UnkActor_setAngleVelocity(self, angle);
+    } else {
+        UnkActor_setRandomVelocity(self);
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_8032A4FC(s32 id, s32 angle, u8 useAngle) {
     UnkActor* actor = (UnkActor*)fn_801F666C(fn_801F856C(), id);

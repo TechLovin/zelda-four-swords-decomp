@@ -100,6 +100,21 @@ static inline f32 maxf(f32 a, f32 b) {
     return a >= b ? a : b;
 }
 
+static inline const UnkBox* getLayerBox(s32 layer) {
+    UnkScene* scene = fn_802D6A9C();
+
+    if (layer < 8) {
+        return &scene->unk_0xCC;
+    }
+    return &scene->unk_0xDC;
+}
+
+/* Same code as fn_801CE010, inlined here */
+static inline void getScreenPos(UnkActor* self, const UnkBox* box, Vec3f* result) {
+    Vec3f_set(result, self->mPos.x, self->mPos.y - self->mPos.z, lbl_8053F0C8);
+    result->y = maxf(lbl_8053F0CC + box->top, result->y);
+}
+
 static inline void addCameraPoint(f32 x, f32 y) {
     Vec3f point;
 
@@ -140,5 +155,71 @@ static inline void setUnk28C(UnkStruct_8053AB10_30* self, f32 value) {
     if (self->unk_0x284 == 0) {
         self->unk_0x284 = 1;
         self->unk_0x28C = value;
+    }
+}
+
+void fn_801D47DC(UnkActor* self) {
+    Vec3f pos;
+    s32 layer = self->mLayer;
+    UnkScene* scene = fn_802D6A9C();
+    const UnkBox* box;
+
+    if (layer < 8) {
+        box = &scene->unk_0xCC;
+    } else {
+        box = &scene->unk_0xDC;
+    }
+    Vec3f_set(&pos, self->mPos.x, self->mPos.y - self->mPos.z, lbl_8053F0C8);
+    pos.y = maxf(lbl_8053F0CC + box->top, pos.y);
+
+    switch (self->mState) {
+    case 0:
+    case 23:
+        break;
+    case 1:
+        addCameraPoint(lbl_8053F0D0 + box->left, lbl_8053F0D0 + box->top);
+        addCameraPoint(box->right - lbl_8053F0D0, lbl_8053F0D0 + box->top);
+        addCameraPoint(lbl_8053F0D0 + box->left, box->bottom - lbl_8053F0D0);
+        addCameraPoint(box->right - lbl_8053F0D0, box->bottom - lbl_8053F0D0);
+        break;
+    case 2:
+    case 3:
+        setUnk28C(lbl_8053AB10->unk_0x30, lbl_8053F0D4);
+        requestUnk7F8Pos(lbl_8053AB10->unk_0x24, 4, &pos);
+        break;
+    case 24:
+    case 25:
+        setCameraFocus(lbl_8053AB10->unk_0x24, (Vec2f*)&pos, lbl_8053F0D8);
+        lbl_8053AB10->unk_0x20->unk_0x216 = 1;
+        break;
+    case 26:
+        requestUnk7F8(lbl_8053AB10->unk_0x24, -1);
+        lbl_8053AB10->unk_0x20->unk_0x216 = 1;
+        break;
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+    default:
+        fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
+        if (lbl_8053AB10->unk_0x24->unk_0x179 == 0) {
+            lbl_8053AB10->unk_0x24->unk_0x178 = 1;
+        }
+        break;
     }
 }

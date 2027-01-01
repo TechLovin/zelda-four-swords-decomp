@@ -113,8 +113,7 @@ inline void fillBars(f32 barHeight, const TColor& color) {
 }
 
 // Black bars at the top and bottom of the screen.
-inline void drawBars(f32 size) {
-    f32 ratio = size * size;
+inline void drawBars(f32 ratio) {
     TColor color(0, 0, 0, 255.0f * ratio);
 
     fn_8013B460(lbl_8053AB10);

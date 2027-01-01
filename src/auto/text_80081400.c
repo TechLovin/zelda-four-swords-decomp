@@ -269,6 +269,14 @@ static inline void JKRExpHeap_removeUsedBlock(JKRExpHeap* self, CMemBlock* block
     }
 }
 
+static inline u8 JSUHiByte(u16 value) {
+    return value >> 8;
+}
+
+static inline u8 JSULoByte(u16 value) {
+    return value;
+}
+
 static inline void* JKRAllocFromHeap(JKRHeap* heap, u32 size, int alignment) {
     return fn_80083868(size, alignment, heap);
 }

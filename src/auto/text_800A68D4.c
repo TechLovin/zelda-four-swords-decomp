@@ -639,6 +639,10 @@ typedef struct J2DPictureEx {
     J2DGXColor& cornerColor(u32 corner) { return mCornerColor[corner]; }
     u16& vtxColorIndex(u32 corner) { return mVtxColorIndex[corner]; }
 
+    void setTexCoord(u32 corner, const TVec2S16& texCoord) { mTexCoord[corner] = texCoord; }
+    void setCornerColor(u32 corner, J2DGXColor color) { mCornerColor[corner] = color; }
+    void setVtxColorIndex(u32 corner, u16 index) { mVtxColorIndex[corner] = index; }
+
     /* 0x004 */ u8 unk_0x004[0x8 - 0x4];
     /* 0x008 */ u32 mKind;
     /* 0x00C */ u8 unk_0x00C[0x20 - 0xC];
@@ -2580,6 +2584,101 @@ extern "C" bool fn_800A9A00(J2DTevBlock4* self, u8 num) {
     return true;
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+extern "C" bool fn_800A9AE0(J2DTevBlock4* self, u32 index, const ResTIMG* img, JUTPalette* palette) {
+    if (index >= 4 || img == NULL) {
+        return false;
+    }
+
+    u8 textureNum;
+    for (textureNum = 0; textureNum < 4; textureNum++) {
+        if (self->mTexture[textureNum] == NULL || self->mTexture[textureNum]->mTexInfo == NULL) {
+            break;
+        }
+    }
+    if (textureNum < index) {
+        return false;
+    }
+    if (textureNum == 4) {
+        return false;
+    }
+
+    JUTTexture* texture;
+    u8 tlutName = 0;
+    if (img->indexTexture != 0 && palette == NULL) {
+        u8 usedTluts = 0;
+        for (int i = 0; i < 3; i++) {
+            JUTTexture* other = self->mTexture[i];
+            if (other != NULL && other->mTexInfo != NULL && other->mTexInfo->indexTexture != 0) {
+                s32 base = 0;
+                s32 otherTlut = other->mTlutName;
+                if (otherTlut >= 0x10) {
+                    base = 0x10;
+                }
+                u8 tlut = otherTlut - base;
+                if (tlut < 4) {
+                    usedTluts |= 1 << tlut;
+                }
+            }
+        }
+        for (u8 i = 0; i < 4; i++) {
+            if ((usedTluts & (1 << i)) == 0) {
+                tlutName = i;
+                break;
+            }
+        }
+    }
+
+    texture = self->mTexture[textureNum];
+    if (texture == NULL) {
+        JUTTexture* newTexture = new JUTTexture(img, tlutName);
+        if (newTexture == NULL) {
+            return false;
+        }
+        if (palette != NULL) {
+            fn_80092584(newTexture, img, palette);
+        }
+        for (u8 i = 3; i > index; i--) {
+            self->mTexture[i] = self->mTexture[i - 1];
+            self->mPalette[i] = self->mPalette[i - 1];
+            self->mTexNo[i] = self->mTexNo[i - 1];
+        }
+        self->mTexture[index] = newTexture;
+        self->shiftDeleteFlag(index, true);
+        self->mUndeleteFlag |= 1 << index;
+    } else {
+        if (palette == NULL) {
+            fn_800923D8(texture, img, tlutName);
+        } else {
+            fn_80092584(texture, img, palette);
+        }
+        u8 undeleteFlag[4];
+        undeleteFlag[0] = self->mUndeleteFlag & 1;
+        undeleteFlag[1] = (self->mUndeleteFlag >> 1) & 1;
+        undeleteFlag[2] = (self->mUndeleteFlag >> 2) & 1;
+        undeleteFlag[3] = (self->mUndeleteFlag >> 3) & 1;
+        for (u8 i = textureNum; i > index; i--) {
+            self->mTexture[i] = self->mTexture[i - 1];
+            undeleteFlag[i] = undeleteFlag[i - 1];
+            self->mPalette[i] = self->mPalette[i - 1];
+            self->mTexNo[i] = self->mTexNo[i - 1];
+        }
+        self->mTexture[index] = texture;
+        self->mUndeleteFlag &= 0x80;
+        for (u8 i = 0; i < 4; i++) {
+            if (undeleteFlag[i] != 0) {
+                self->mUndeleteFlag |= 1 << i;
+            }
+        }
+        self->mUndeleteFlag |= 1 << index;
+    }
+    self->mPalette[index] = 0;
+    self->mTexNo[index] = 0xFFFF;
+    return true;
+}
+#pragma pop
+
 extern "C" bool fn_800A9E8C(J2DTevBlock4* self, u32 index, JUTTexture* texture) {
     if (index >= 4 || texture == NULL) {
         return false;
@@ -2614,6 +2713,72 @@ extern "C" bool fn_800A9E8C(J2DTevBlock4* self, u32 index, JUTTexture* texture) 
     self->mTexNo[index] = 0xFFFF;
     self->shiftDeleteFlag(index, true);
     self->mUndeleteFlag &= ~(1 << index);
+    return true;
+}
+
+extern "C" bool fn_800AA024(J2DTevBlock4* self, u32 index, const ResTIMG* img) {
+    if (index >= 4) {
+        return false;
+    }
+
+    u8 tlutName = 0;
+    if (img != NULL && img->indexTexture != 0) {
+        u8 usedTluts = 0;
+        for (u32 i = 0; i < 4; i++) {
+            if (i != index) {
+                JUTTexture* other = self->mTexture[i];
+                if (other != NULL && other->mTexInfo != NULL && other->mTexInfo->indexTexture != 0) {
+                    s32 base = 0;
+                    s32 otherTlut = other->mTlutName;
+                    if (otherTlut >= 0x10) {
+                        base = 0x10;
+                    }
+                    u8 tlut = otherTlut - base;
+                    if (tlut < 4) {
+                        usedTluts |= 1 << tlut;
+                    }
+                }
+            }
+        }
+        for (u8 i = 0; i < 4; i++) {
+            if ((usedTluts & (1 << i)) == 0) {
+                tlutName = i;
+                break;
+            }
+        }
+    }
+
+    if (self->mTexture[index] == NULL) {
+        if (img != NULL) {
+            self->mTexture[index] = new JUTTexture(img, tlutName);
+            if (self->mTexture[index] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag |= 1 << index;
+        } else {
+            self->mUndeleteFlag &= ~(1 << index);
+        }
+    } else if (self->mUndeleteFlag & (1 << index)) {
+        if (img != NULL) {
+            fn_800923D8(self->mTexture[index], img, tlutName);
+        } else {
+            dtor_80092364(self->mTexture[index], 1);
+            self->mTexture[index] = 0;
+            self->mUndeleteFlag &= ~(1 << index);
+        }
+    } else {
+        self->mTexture[index] = 0;
+        if (img != NULL) {
+            self->mTexture[index] = new JUTTexture(img, 0);
+            if (self->mTexture[index] == NULL) {
+                return false;
+            }
+            self->mUndeleteFlag |= 1 << index;
+        }
+    }
+    dtor_80084580(self->mPalette[index]);
+    self->mPalette[index] = 0;
+    self->mTexNo[index] = 0xFFFF;
     return true;
 }
 
@@ -4965,8 +5130,8 @@ extern "C" void fn_800B19B4(J2DPictureEx* self, const ResTIMG* img, JUTPalette* 
     }
 }
 
-extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* const self, struct J2DPane* parent, JSURandomInputStream* stream,
-                                     u32 flags, J2DMaterial* materials) {
+extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* self, struct J2DPane* parent, JSURandomInputStream* stream, u32 flags,
+                                     J2DMaterial* materials) {
     fn_80097064(self);
     *(void***)self = lbl_8049A0A8;
     self->unk_0x19C = 0;
@@ -4989,9 +5154,9 @@ extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* const self, struct J2DPane* p
     self->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
     self->mMaterialIndex = info.mMaterialIndex;
     for (int i = 0; i < 4; i++) {
-        self->mVtxColorIndex[i] = info.mVtxColorIndex[i];
-        self->mTexCoord[i] = info.mTexCoord[i];
-        self->mCornerColor[i] = JUTColor(info.mCornerColor[i]);
+        self->vtxColorIndex(i) = info.mVtxColorIndex[i];
+        self->texCoord(i) = info.mTexCoord[i];
+        self->cornerColor(i) = JUTColor(info.mCornerColor[i]);
     }
     fn_80086D7C(stream, position + header.mSize, 0);
 
@@ -5003,10 +5168,10 @@ extern "C" J2DPictureEx* fn_800B1A60(J2DPictureEx* const self, struct J2DPane* p
     self->unk_0x198 = 0;
     self->mAlpha = 0xFF;
     self->unkVirtual_0x58();
-    self->mBlendColorRatio[0] = self->mBlendAlphaRatio[0] = 1.0f;
-    self->mBlendColorRatio[1] = self->mBlendAlphaRatio[1] = 1.0f;
-    self->mBlendColorRatio[2] = self->mBlendAlphaRatio[2] = 1.0f;
-    self->mBlendColorRatio[3] = self->mBlendAlphaRatio[3] = 1.0f;
+    for (int i = 0; i < 4; i++) {
+        self->mBlendColorRatio[i] = 1.0f;
+        self->mBlendAlphaRatio[i] = 1.0f;
+    }
     for (int i = 0; i < 4; i++) {
         self->mBlendColorRatioEx[i] = 1.0f;
         self->mBlendAlphaRatioEx[i] = 1.0f;
@@ -6858,6 +7023,168 @@ void fn_800B95C0(const J2DAnmVisibilityFull* self, u16 index, u8* visible) {
         *visible = self->mValues[self->mAnmTable[index].mOffset + (maxFrame - 1)];
     } else {
         *visible = self->mValues[self->mAnmTable[index].mOffset + (s32)self->base.mFrame];
+    }
+}
+
+void fn_800B9668(const J2DAnmTevRegKey* self, u16 index, GXColorS10* color) {
+    J2DAnmTevRegKeyTable* info = &self->mAnmCRegKeyTable[index];
+    f32 value;
+
+    switch (info->mRInfo.mMaxFrame) {
+    case 0:
+        color->r = 0;
+        break;
+    case 1:
+        color->r = self->mCRValues[info->mRInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mRInfo, &self->mCRValues[info->mRInfo.mOffset], self->base.mFrame);
+        if (value < -1024.0f) {
+            color->r = -1024;
+        } else if (value > 1023.0f) {
+            color->r = 1023;
+        } else {
+            color->r = (s16)value;
+        }
+        break;
+    }
+
+    switch (info->mGInfo.mMaxFrame) {
+    case 0:
+        color->g = 0;
+        break;
+    case 1:
+        color->g = self->mCGValues[info->mGInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mGInfo, &self->mCGValues[info->mGInfo.mOffset], self->base.mFrame);
+        if (value < -1024.0f) {
+            color->g = -1024;
+        } else if (value > 1023.0f) {
+            color->g = 1023;
+        } else {
+            color->g = (s16)value;
+        }
+        break;
+    }
+
+    switch (info->mBInfo.mMaxFrame) {
+    case 0:
+        color->b = 0;
+        break;
+    case 1:
+        color->b = self->mCBValues[info->mBInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mBInfo, &self->mCBValues[info->mBInfo.mOffset], self->base.mFrame);
+        if (value < -1024.0f) {
+            color->b = -1024;
+        } else if (value > 1023.0f) {
+            color->b = 1023;
+        } else {
+            color->b = (s16)value;
+        }
+        break;
+    }
+
+    switch (info->mAInfo.mMaxFrame) {
+    case 0:
+        color->a = 0;
+        break;
+    case 1:
+        color->a = self->mCAValues[info->mAInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mAInfo, &self->mCAValues[info->mAInfo.mOffset], self->base.mFrame);
+        if (value < -1024.0f) {
+            color->a = -1024;
+        } else if (value > 1023.0f) {
+            color->a = 1023;
+        } else {
+            color->a = (s16)value;
+        }
+        break;
+    }
+}
+
+void fn_800B9934(const J2DAnmTevRegKey* self, u16 index, J2DGXColor* color) {
+    J2DAnmTevRegKeyTable* info = &self->mAnmKRegKeyTable[index];
+    f32 value;
+
+    switch (info->mRInfo.mMaxFrame) {
+    case 0:
+        color->r = 0;
+        break;
+    case 1:
+        color->r = self->mKRValues[info->mRInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mRInfo, &self->mKRValues[info->mRInfo.mOffset], J2DAnmBase_getFrame(&self->base));
+        if (value < 0.0f) {
+            color->r = 0;
+        } else if (value > 255.0f) {
+            color->r = 255;
+        } else {
+            color->r = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mGInfo.mMaxFrame) {
+    case 0:
+        color->g = 0;
+        break;
+    case 1:
+        color->g = self->mKGValues[info->mGInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mGInfo, &self->mKGValues[info->mGInfo.mOffset], J2DAnmBase_getFrame(&self->base));
+        if (value < 0.0f) {
+            color->g = 0;
+        } else if (value > 255.0f) {
+            color->g = 255;
+        } else {
+            color->g = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mBInfo.mMaxFrame) {
+    case 0:
+        color->b = 0;
+        break;
+    case 1:
+        color->b = self->mKBValues[info->mBInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mBInfo, &self->mKBValues[info->mBInfo.mOffset], J2DAnmBase_getFrame(&self->base));
+        if (value < 0.0f) {
+            color->b = 0;
+        } else if (value > 255.0f) {
+            color->b = 255;
+        } else {
+            color->b = (u8)value;
+        }
+        break;
+    }
+
+    switch (info->mAInfo.mMaxFrame) {
+    case 0:
+        color->a = 0;
+        break;
+    case 1:
+        color->a = self->mKAValues[info->mAInfo.mOffset];
+        break;
+    default:
+        value = fn_800BA194(&info->mAInfo, &self->mKAValues[info->mAInfo.mOffset], J2DAnmBase_getFrame(&self->base));
+        if (value < 0.0f) {
+            color->a = 0;
+        } else if (value > 255.0f) {
+            color->a = 255;
+        } else {
+            color->a = (u8)value;
+        }
+        break;
     }
 }
 

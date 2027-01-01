@@ -91,10 +91,10 @@ static inline s32 getTurn(const UnkPlayer* player) {
 
 /* position of this player behind the leader, 0 for the leader */
 static inline s32 getOrder(const UnkPlayer* player) {
-    s32 num;
-    s32 i;
     s32 index;
     s32 leader;
+    s32 i;
+    s32 num;
 
     if (player->mLeader < 0) {
         return 0;
@@ -127,7 +127,7 @@ static inline bool isInactive(UnkPlayer* player) {
     return player->mLeader >= 0;
 }
 
-extern "C" BOOL fn_80240B84(UnkPlayer* self) {
+extern "C" bool fn_80240B84(UnkPlayer* self) {
     if (isInactive(self)) {
         return fn_80233EDC(fn_8022EA0C(self->mIndex));
     }

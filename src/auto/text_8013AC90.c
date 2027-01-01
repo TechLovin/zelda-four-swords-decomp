@@ -87,21 +87,14 @@ static inline f32 getDepthOffset(const Vec3f* pos, s32 layer, s32 priority) {
     return (layer << 10) + (priority << 7);
 }
 
-// Offset towards the camera of a layer and a priority; a position above the ground of layer 0 counts as layer 1.
-static inline f32 getLayerOffset(f32 z, s32 layer, s32 priority) {
-    if (z > lbl_8053CDDC && layer < 1) {
-        layer++;
-        priority--;
-    }
-    return (layer << 10) + (priority << 7);
-}
+
 
 void fn_8013AC90(const Vec3f* pos, const GXColor* color, s32 layer, s32 priority, const Mtx baseMtx, f32 scale) {
-    f32 z;
-    f32 y;
-    f32 x;
     Mtx mtx;
     Mtx tmp;
+    f32 x;
+    f32 y;
+    f32 z;
 
     mtx[0][0] = scale;
     mtx[0][1] = lbl_8053CDDC;
@@ -117,7 +110,7 @@ void fn_8013AC90(const Vec3f* pos, const GXColor* color, s32 layer, s32 priority
     mtx[2][3] = lbl_8053CDDC;
 
     if (baseMtx != NULL) {
-        f32 offset = getLayerOffset(pos->z, layer, priority);
+        f32 offset = getDepthOffset(pos, layer, priority);
 
         Mtx_copy(baseMtx, tmp);
         tmp[1][3] += offset;
@@ -127,7 +120,7 @@ void fn_8013AC90(const Vec3f* pos, const GXColor* color, s32 layer, s32 priority
         y = pos->y;
         z = pos->z;
     } else {
-        f32 offset = getLayerOffset(pos->z, layer, priority);
+        f32 offset = getDepthOffset(pos, layer, priority);
 
         x = pos->x;
         y = pos->y + offset;

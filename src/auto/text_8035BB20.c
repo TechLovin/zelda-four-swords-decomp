@@ -63,3 +63,34 @@ static inline void setPartState(UnkStruct_8035BB20* self, s32 index, s32 state) 
         }
     }
 }
+
+void fn_8035BB20(UnkStruct_8035BB20* self) {
+    if (self->unk_0x254 < lbl_805428E8) {
+        self->unk_0x254 += lbl_805428EC;
+    } else {
+        s32 i;
+
+        fn_8013CC50(self->mLayer, &self->unk_0x248, 0x405, 0, -1, NULL, NULL, 1, lbl_805428EC);
+        fn_8013CC50(self->mLayer, &self->unk_0x248, 0x406, 0, -1, NULL, NULL, 1, lbl_805428EC);
+        fn_8013CC50(self->mLayer, &self->unk_0x248, 0x407, 0, -1, NULL, NULL, 1, lbl_805428EC);
+        fn_8013CC50(self->mLayer, &self->unk_0x248, 0x408, 0, -1, NULL, NULL, 1, lbl_805428EC);
+        fn_8013CC50(self->mLayer, &self->unk_0x248, 0x409, 0, 0, NULL, NULL, 1, lbl_805428EC);
+        fn_8013CC50(self->mLayer, &self->unk_0x248, 0x40A, 0, 0, NULL, NULL, 1, lbl_805428EC);
+        fn_8013CC50(self->mLayer, &self->unk_0x248, 0x40B, 0, 0, NULL, NULL, 1, lbl_805428EC);
+        fn_8013CC50(self->mLayer, &self->unk_0x248, 0x40C, 0, 0, NULL, NULL, 1, lbl_805428EC);
+        self->unk_0x298 = fn_8013CC50(self->mLayer, &self->unk_0x248, 0x4A2, 0, 0, NULL, NULL, 1, lbl_805428EC);
+        self->unk_0x29C = fn_8013CC50(self->mLayer, &self->unk_0x248, 0x4A3, 0, 0, NULL, NULL, 1, lbl_805428EC);
+        self->unk_0x2A0 = fn_8013CC50(self->mLayer, &self->unk_0x248, 0x46D, 0, 0, NULL, NULL, 1, lbl_805428EC);
+        self->unk_0x270 = 600;
+
+        setPartState(self, 0, 1);
+        for (i = 1; i <= 6; i++) {
+            setPartState(self, i, 1);
+        }
+
+        self->unk_0x260 = 840;
+        self->unk_0x258 = (self->unk_0x240 - lbl_805428E0) / lbl_805428F0;
+        self->unk_0x25C = (lbl_805428E4 - self->unk_0x254) / lbl_805428F0;
+        self->mState++;
+    }
+}

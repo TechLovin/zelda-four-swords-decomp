@@ -511,6 +511,11 @@ extern void DCInvalidateRange(void* addr, u32 length);
 extern void DCFlushRange(void* addr, u32 length);
 extern BOOL fn_8004B474(const DVDDiskID* id1, const DVDDiskID* id2); // DVDCompareDiskID
 extern BOOL DVDLowStopMotor(DVDLowCallback callback);
+extern BOOL DVDLowWaitCoverClose(DVDLowCallback callback);
+extern volatile u32 CancelLastError_8053A534;
+extern BOOL __DVDCheckWaitingQueue(void);
+extern DVDCommandBlock* __DVDPopWaitingQueue(void);
+extern void cbForStateMotorStopped(u32 intType);
 extern BOOL fn_80047ED0(BOOL enable, u32 size, DVDLowCallback callback); // DVDLowAudioBufferConfig
 extern void fn_80049350(DVDCommandBlock* block); // stateCheckID3
 extern void fn_80049384(DVDCommandBlock* block); // stateCheckID2a
@@ -2578,6 +2583,54 @@ void fn_8004061C(OSAlarm* alarm) {
 
     alarm->handler = NULL;
     OSRestoreInterrupts(enabled);
+}
+
+extern void __OSReschedule(void);
+void DecrementerExceptionCallback(__OSException exception, OSContext* context) {
+    OSAlarm* alarm;
+    OSAlarm* next;
+    void (*handler)(OSAlarm* alarm, OSContext* context);
+    s64 time;
+    OSContext exceptionContext;
+
+    time = __OSGetSystemTime();
+    alarm = AlarmQueue_8053A410.head;
+    if (alarm == NULL) {
+        OSLoadContext(context);
+    }
+
+    if (time < alarm->fire) {
+        SetTimer(alarm);
+        OSLoadContext(context);
+    }
+
+    next = alarm->next;
+    AlarmQueue_8053A410.head = next;
+    if (next == NULL) {
+        AlarmQueue_8053A410.tail = NULL;
+    } else {
+        next->prev = NULL;
+    }
+
+    handler = alarm->handler;
+    alarm->handler = NULL;
+    if (0 < alarm->period) {
+        InsertAlarm(alarm, 0, handler);
+    }
+
+    if (AlarmQueue_8053A410.head != NULL) {
+        SetTimer(AlarmQueue_8053A410.head);
+    }
+
+    OSDisableScheduler();
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
+    handler(alarm, context);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
+    OSEnableScheduler();
+    __OSReschedule();
+    OSLoadContext(context);
 }
 
 #pragma auto_inline reset
@@ -7882,6 +7935,45 @@ void fn_80052864(OSAlarm* alarm, OSContext* context) {
     }
 }
 
+#pragma dont_inline off
+s32 fn_80052908(s32 chan) {
+    CARDControl* card = &lbl_804B5BA0[chan];
+
+    if (!EXISelect(chan, 0, 4)) {
+        EXIUnlock(chan);
+        return CARD_RESULT_NOCARD;
+    }
+
+    SetupTimeoutAlarm(card);
+
+    if (!fn_80071F64(chan, card->cmd, card->cmdlen, 1)) {
+        EXIDeselect(chan);
+        EXIUnlock(chan);
+        return CARD_RESULT_NOCARD;
+    }
+
+    if (card->cmd[0] == 0x52 && !fn_80071F64(chan, (u8*)card->workArea + CARD_SEG_SIZE, card->latency, 1)) {
+        EXIDeselect(chan);
+        EXIUnlock(chan);
+        return CARD_RESULT_NOCARD;
+    }
+
+    if (card->mode == 0xFFFFFFFF) {
+        EXIDeselect(chan);
+        EXIUnlock(chan);
+        return CARD_RESULT_READY;
+    }
+
+    if (!EXIDma(chan, card->buffer, card->cmd[0] == 0x52 ? CARD_SEG_SIZE : CARD_PAGE_SIZE, card->mode, fn_800524DC)) {
+        EXIDeselect(chan);
+        EXIUnlock(chan);
+        return CARD_RESULT_NOCARD;
+    }
+
+    return CARD_RESULT_READY;
+}
+#pragma dont_inline on
+
 extern BOOL EXILock(s32 chan, u32 dev, void (*unlockedCallback)(s32 chan, OSContext* context));
 void fn_80052B34(s32 chan, s32 result) {
     CARDControl* card = &lbl_804B5BA0[chan];
@@ -10698,6 +10790,39 @@ u16 fn_8005C7E0(u16 efbHeight, f32 yScale) {
 
     return __GXGetNumXfbLines(efbHeight, scale);
 }
+
+#pragma use_lmw_stmw on
+f32 fn_8005C870(u16 efbHeight, u16 xfbHeight) {
+    f32 fScale;
+    f32 yScale;
+    u32 iScale;
+    u32 tgtHt;
+    u32 realHt;
+
+    tgtHt = xfbHeight;
+    yScale = (f32)tgtHt / (f32)efbHeight;
+    iScale = fn_80067334(256.0f / yScale) & 0x1FF;
+    realHt = __GXGetNumXfbLines(efbHeight, iScale);
+
+    while (realHt > xfbHeight) {
+        tgtHt--;
+        yScale = (f32)tgtHt / (f32)efbHeight;
+        iScale = fn_80067334(256.0f / yScale) & 0x1FF;
+        realHt = __GXGetNumXfbLines(efbHeight, iScale);
+    }
+
+    fScale = yScale;
+    while (realHt < xfbHeight) {
+        fScale = yScale;
+        tgtHt++;
+        yScale = (f32)tgtHt / (f32)efbHeight;
+        iScale = fn_80067334(256.0f / yScale) & 0x1FF;
+        realHt = __GXGetNumXfbLines(efbHeight, iScale);
+    }
+
+    return fScale;
+}
+#pragma use_lmw_stmw reset
 
 u32 fn_8005CAA8(f32 vscale) {
     u32 scale;

@@ -40,10 +40,6 @@ struct Vec3f {
 
 // JGeometry::TBox2<f32>
 struct TBox2 {
-    TBox2() {}
-
-    bool isInside(const Vec3f& pos) const { return pos.x >= x0 && pos.y >= y0 && pos.x < x1 && pos.y < y1; }
-
     void set(f32 newX0, f32 newY0, f32 newX1, f32 newY1) {
         x0 = newX0;
         y0 = newY0;

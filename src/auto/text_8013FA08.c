@@ -165,9 +165,9 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
 }
 
 static inline s32 getSobIndex(const UnkActor_8013FA08* self, s32 frame) {
-    s32 index = self->mDirection * 4;
+    s32 index = self->mDirection;
 
-    index += frame;
+    index = index * 4 + frame;
     return index;
 }
 
@@ -184,7 +184,7 @@ static inline s32 getIcon(const UnkActor_8013FA08* self) {
 extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
     UnkDrawParams params;
     Mtx mtx;
-    s32 base;
+    s32 index;
 
     UnkDrawParams_init(&params);
     Mtx_clearTranslation(mtx);
@@ -194,7 +194,7 @@ extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
     Mtx_setScale(mtx, self->mScale, self->mScale, self->mScale);
     params.mMtx = &mtx;
     if (self->mLayer == 8) {
-        base = 0;
+        s32 base = 0;
         UnkBox box = fn_802D6A9C()->unk_0xCC;
         Vec3f pos;
 
@@ -206,14 +206,15 @@ extern "C" void fn_8013FA08(UnkActor_8013FA08* self) {
         if (self->mParams == 1) {
             base = 0x446;
         }
-        fn_801EF574(lbl_80465A80, base + (self->mDirection * 4 + frame), &pos, &params);
+        index = self->mDirection * 4 + frame;
+        fn_801EF574(lbl_80465A80, base + index, &pos, &params);
         fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, getIcon(self) + 0x158, false, 2, -1, 0, 0, 0);
     } else if (self->mParams == 1) {
-        base = 0x446;
-        fn_801F02BC(self, lbl_80465A80, base + (self->mDirection * 4 + frame), 1.0f, 1.0f, &params, 7, 0, 0);
+        index = self->mDirection * 4 + frame;
+        fn_801F02BC(self, lbl_80465A80, index + 0x446, 1.0f, 1.0f, &params, 7, 0, 0);
     } else {
-        base = 0;
-        fn_801F02BC(self, lbl_80465A80, base + (self->mDirection * 4 + frame), 1.0f, 1.0f, &params, 7, 0, 0);
+        index = self->mDirection * 4 + frame;
+        fn_801F02BC(self, lbl_80465A80, index, 1.0f, 1.0f, &params, 7, 0, 0);
     }
 }
 #pragma cplusplus reset

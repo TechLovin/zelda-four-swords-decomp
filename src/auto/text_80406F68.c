@@ -153,6 +153,10 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderObj->efbHeight;
 }
 
+static inline f32 sinShort(u16 angle) {
+    return lbl_8052EBC0[angle >> 5].sin;
+}
+
 static inline f32 getSin(s32 index) {
     return lbl_8052EBC0[index & 0x7FF].sin;
 }
@@ -205,9 +209,8 @@ extern "C" void fn_80406F68(UnkStruct_80405B10* self, f32 x, f32 y) {
 
     UnkDrawParams_init(&params);
 
+    s32 frame = self->unk_0x380 % 40 / 10;
     s32 timer = self->unk_0x380;
-    s32 frame = timer % 40;
-    frame /= 10;
 
     TBox2 bounds(lbl_80543898, lbl_80543898, lbl_805438E0, lbl_805438E4);
     fn_8013B414(lbl_8053AB10, bounds, 1);
@@ -221,10 +224,10 @@ extern "C" void fn_80406F68(UnkStruct_80405B10* self, f32 x, f32 y) {
     fn_8005E8DC(2);
     fn_8005E8DC(3);
 
-    Vec3f shadowPos;
-    shadowPos.set(pos.x, pos.y + lbl_8052EBC0[(timer % 128 * 64) & 0x7FF].sin, pos.z);
     params.unk_0x26 = 0;
     params.mPaletteMap.mEntries[2] = 2;
+    Vec3f shadowPos;
+    shadowPos.set(pos.x, pos.y + getSin(timer % 128 * 64), pos.z);
     drawSprite(&shadowPos, lbl_8048CC2C, 0xC6, lbl_805438BC, lbl_805438BC, &params);
 
     pos.x -= lbl_805438EC;

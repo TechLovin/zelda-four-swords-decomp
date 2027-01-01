@@ -6201,7 +6201,6 @@ extern "C" J3DModelData* fn_800CC2E8(J3DModelLoader* self, const void* data, u32
     }
     self->mpModelData = modelData;
     fn_800DF700(self->mpModelData);
-
     self->mpModelData->mpRawData = data;
     self->mpModelData->getJointTree().mModelDataType = 0;
     self->mpMaterialTable = &self->mpModelData->mMaterialTable;
@@ -6607,13 +6606,15 @@ extern "C" void fn_800CD124(J3DModelLoader* self, const J3DMaterialBlock* block,
 }
 #pragma cplusplus reset
 
-J3DMaterial* fn_800CD398(J3DMaterial* self) {
+#pragma cplusplus on
+extern "C" J3DMaterial* fn_800CD398(J3DMaterial* self) {
     self->vtable = lbl_8049A4A0;
     self->mCurrentMtx[0] = 0x3CF3CF00;
     self->mCurrentMtx[1] = 0x00F3CF3C;
     fn_800BEBAC(self);
     return self;
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800CD3EC(J3DModelLoader* self, const J3DMaterialBlock& block, u32 flags) {
@@ -7935,7 +7936,6 @@ extern "C" void fn_800D1F20(void* tlut, u32 tmemAddr, u32 size) {
 
 #pragma auto_inline off /* J3DIndBlockFull, a separate file, calls it */
 extern "C" void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp) {
-    u32 reg0, reg1, reg2;
     s32 m00, m01, m02;
     s32 m10, m11, m12;
     u32 id;
@@ -7972,12 +7972,9 @@ extern "C" void fn_800D21E8(s32 mtxId, const f32 (*offsetMtx)[3], s8 scaleExp) {
 
     GDOverflowCheck(15);
     scaleExp += 17;
-    reg0 = m00 | m10 << 11 | (scaleExp & 3) << 22 | (id * 3 + 6) << 24;
-    reg1 = m01 | m11 << 11 | ((scaleExp >> 2) & 3) << 22 | (id * 3 + 7) << 24;
-    reg2 = m02 | m12 << 11 | ((scaleExp >> 4) & 3) << 22 | (id * 3 + 8) << 24;
-    GDWriteBPCmd(reg0);
-    GDWriteBPCmd(reg1);
-    GDWriteBPCmd(reg2);
+    GDWriteBPCmd(m00 | m10 << 11 | (scaleExp & 3) << 22 | (id * 3 + 6) << 24);
+    GDWriteBPCmd(m01 | m11 << 11 | ((scaleExp >> 2) & 3) << 22 | (id * 3 + 7) << 24);
+    GDWriteBPCmd(m02 | m12 << 11 | ((scaleExp >> 4) & 3) << 22 | (id * 3 + 8) << 24);
 }
 #pragma auto_inline reset
 

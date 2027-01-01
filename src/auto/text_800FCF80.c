@@ -89,8 +89,7 @@ void fn_80458F9C(void* self, u32 fadeCount);
 static inline s32 spawnChild(UnkActor_800FCF80* self, u32 group, s32 index, u32 parentId) {
     void* manager = fn_801F856C();
     u32 params = (index << 16) + (group << 24);
-    params += parentId & 0xFFFF;
-    return fn_801F9484(manager, 'WRTC', self->mLayer, &self->mPos, params, -1, -1);
+    return fn_801F9484(manager, 'WRTC', self->mLayer, &self->mPos, (parentId & 0xFFFF) + params, -1, -1);
 }
 
 void fn_800FCF80(UnkActor_800FCF80* self) {

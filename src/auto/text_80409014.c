@@ -151,7 +151,7 @@ void fn_80409014(UnkStruct_80409330* self) {
 
         picture->setBlendRatio(lbl_805438BC - ratio, ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
                                lbl_805438BC, lbl_805438BC);
-        fn_80096094(picture, self->mRotatePane->mWidth / 2.0f, self->mRotatePane->mHeight / 2.0f, ROTATE_Z,
+        fn_80096094(picture, self->mRotatePane->getWidth() / 2.0f, self->mRotatePane->getHeight() / 2.0f, ROTATE_Z,
                     lbl_80543914);
     } else if (self->mRotateTimer < 90) {
         s32 time = self->mRotateTimer - 45;
@@ -159,7 +159,7 @@ void fn_80409014(UnkStruct_80409330* self) {
 
         picture->setBlendRatio(ratio, lbl_805438BC - ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
                                lbl_805438BC, lbl_805438BC);
-        fn_80096094(picture, self->mRotatePane->mWidth / 2.0f, self->mRotatePane->mHeight / 2.0f, ROTATE_Z,
+        fn_80096094(picture, self->mRotatePane->getWidth() / 2.0f, self->mRotatePane->getHeight() / 2.0f, ROTATE_Z,
                     lbl_80543914);
     } else if (self->mRotateTimer < 135) {
         s32 time = self->mRotateTimer - 90;
@@ -167,7 +167,7 @@ void fn_80409014(UnkStruct_80409330* self) {
 
         picture->setBlendRatio(lbl_805438BC - ratio, ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
                                lbl_805438BC, lbl_805438BC);
-        fn_80096094(picture, self->mRotatePane->mWidth / 2.0f, self->mRotatePane->mHeight / 2.0f, ROTATE_Z,
+        fn_80096094(picture, self->mRotatePane->getWidth() / 2.0f, self->mRotatePane->getHeight() / 2.0f, ROTATE_Z,
                     lbl_80543918);
     } else {
         s32 time = self->mRotateTimer - 135;
@@ -175,7 +175,7 @@ void fn_80409014(UnkStruct_80409330* self) {
 
         picture->setBlendRatio(ratio, lbl_805438BC - ratio, lbl_805438BC, lbl_805438BC, lbl_805438BC, lbl_805438BC,
                                lbl_805438BC, lbl_805438BC);
-        fn_80096094(picture, self->mRotatePane->mWidth / 2.0f, self->mRotatePane->mHeight / 2.0f, ROTATE_Z,
+        fn_80096094(picture, self->mRotatePane->getWidth() / 2.0f, self->mRotatePane->getHeight() / 2.0f, ROTATE_Z,
                     lbl_80543918);
     }
 }

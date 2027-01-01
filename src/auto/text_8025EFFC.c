@@ -119,7 +119,7 @@ static inline u8 UnkPlayer_canCarry(UnkPlayer* player) {
     if (fn_802413E8(player)) {
         return FALSE;
     }
-    if (player->mPos.y > lbl_80540150) {
+    if (player->mPos.z > lbl_80540150) {
         return FALSE;
     }
     if (player->unk_0xD88 < 0 && fn_80240808(player) && fn_802486A0(player) == 5) {

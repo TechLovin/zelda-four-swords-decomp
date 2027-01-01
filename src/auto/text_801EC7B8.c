@@ -110,24 +110,14 @@ static inline f32 getCrossingTime(s32 player, f32 goalX) {
     return time;
 }
 
-typedef struct UnkCrossings {
-    /* 0x0 */ u8 crossed[4]; // for each player
-    /* 0x4 */ f32 times[4];
-} UnkCrossings;
-
-/* index of the player who crossed the line first, -1 if none did */
-static inline s32 findFirst(const u8* crossed, const f32* times, s32 count) {
-    f32 minTime = lbl_80539D40[0];
-    s32 first = -1;
-    s32 i;
-
-    for (i = 0; i < count; i++) {
-        if (crossed[i] && times[i] <= minTime) {
-            first = i;
-            minTime = times[i];
-        }
+/* gives the player this place; the first one sets a flag */
+static inline void finishPlayer(UnkActor* self, u8* crossed, const f32* times, int player, int place) {
+    fn_80215FB8(&self->mResults, player, place, times[player]);
+    fn_80215D8C(&self->mResults, player);
+    if (place == 0 && fn_80215C6C(&self->mResults, player)) {
+        self->unk_0x230 |= 0x2000;
     }
-    return first;
+    crossed[player] = FALSE;
 }
 
 static inline bool UnkEntryList_isComplete(UnkEntryList* self) {

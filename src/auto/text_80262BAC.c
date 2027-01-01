@@ -99,7 +99,8 @@ static inline void Vec3f_addTo(Vec3f* self, const Vec3f* other) {
 
 /* moves *value towards target by at most step, returns the distance there was */
 static inline f32 approach(f32* value, f32 target, f32 step) {
-    f32 diff = target - *value;
+    f32 current = *value;
+    f32 diff = target - current;
 
     if (diff >= step) {
         *value += step;

@@ -95,17 +95,19 @@ static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     dst->z = src->z;
 }
 
-// Keeps a view of that half size inside the bounds.
-static inline void clampCenter(Vec2f& center, const Rectf& bounds, f32 halfWidth, f32 halfHeight) {
-    if (center.x + halfWidth >= bounds.right) {
-        center.x = bounds.right - halfWidth;
-    } else if (center.x - halfWidth <= bounds.left) {
-        center.x = bounds.left + halfWidth;
+// Keeps a view of that size inside the bounds.
+static inline void clampCenter(Vec2f& center, const Rectf& bounds, f32 width, f32 height) {
+    width /= 2.0f;
+    height /= 2.0f;
+    if (center.x + width >= bounds.right) {
+        center.x = bounds.right - width;
+    } else if (center.x - width <= bounds.left) {
+        center.x = bounds.left + width;
     }
-    if (center.y + halfHeight >= bounds.bottom) {
-        center.y = bounds.bottom - halfHeight;
-    } else if (center.y - halfHeight <= bounds.top) {
-        center.y = bounds.top + halfHeight;
+    if (center.y + height >= bounds.bottom) {
+        center.y = bounds.bottom - height;
+    } else if (center.y - height <= bounds.top) {
+        center.y = bounds.top + height;
     }
 }
 
@@ -171,21 +173,7 @@ extern "C" void fn_802E94F4(UnkStruct_802EACC8* self) {
 
     Vec2f center = Vec2f(self->mCenter).add(lbl_805412EC, lbl_805412F8);
     Rectf view = lbl_8053AB10->unk_0x24->unk_0x164;
-    f32 halfHeight;
-    f32 halfWidth;
-
-    halfWidth = (view.right - view.left) / 2.0f;
-    halfHeight = (view.bottom - view.top) / 2.0f;
-    if (center.x + halfWidth >= self->mBounds.right) {
-        center.x = self->mBounds.right - halfWidth;
-    } else if (center.x - halfWidth <= self->mBounds.left) {
-        center.x = self->mBounds.left + halfWidth;
-    }
-    if (center.y + halfHeight >= self->mBounds.bottom) {
-        center.y = self->mBounds.bottom - halfHeight;
-    } else if (center.y - halfHeight <= self->mBounds.top) {
-        center.y = self->mBounds.top + halfHeight;
-    }
+    clampCenter(center, self->mBounds, (view.right - view.left) / 2.0f, (view.bottom - view.top) / 2.0f);
 
     if (self->mViewWidth != self->mTargetViewWidth) {
         self->mViewWidth += self->mViewWidthStep;

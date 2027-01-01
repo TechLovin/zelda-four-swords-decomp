@@ -3,7 +3,6 @@
 #include "common.h"
 
 #pragma exceptions on
-#pragma cplusplus on
 
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
@@ -12,8 +11,6 @@ typedef struct Vec3f {
 } Vec3f; // size 0xC
 
 typedef struct UnkRect {
-    bool isInside(const Vec3f& pos) const { return pos.x >= left && pos.y >= top && pos.x < right && pos.y < bottom; }
-
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
     /* 0x8 */ f32 right;
@@ -44,11 +41,7 @@ typedef struct UnkPlayer {
     /* 0x124D */ u8 unk_0x124D;
 } UnkPlayer;
 
-extern "C" {
 extern s32 lbl_8053A190; /* player index */
-extern const f32 lbl_80540380; /* 3.0f */
-extern const f32 lbl_805403B0; /* 2.0f */
-extern const f32 lbl_80540408; /* 39.0f */
 
 void fn_80231368(void);
 u8 fn_80233EDC(s32 player);
@@ -61,17 +54,6 @@ u8 fn_8025F684(UnkPlayer* player);
 void fn_8026152C(UnkPlayer* player, u8 isSlow);
 void fn_8027E5BC(UnkPlayer* player, f32 speed);
 UnkScene* fn_802D6A9C(void);
-void fn_802844F8(UnkPlayer* self);
-}
-
-static inline u8 UnkRect_containsPoint(const UnkRect* rect, f32 x, f32 y) {
-    u8 result = FALSE;
-
-    if (x >= rect->left && y >= rect->top && x < rect->right && y < rect->bottom) {
-        result = TRUE;
-    }
-    return result;
-}
 
 static inline u8 UnkRect_contains(const UnkRect* rect, const Vec3f* pos) {
     u8 result = FALSE;
@@ -90,18 +72,18 @@ void fn_802844F8(UnkPlayer* self) {
     self->unk_0x3FE++;
     rect = fn_802D6A9C()->unk_0xCC;
     if (self->mDirection == 3 || self->mDirection == 2) {
-        rect.top += lbl_80540408;
-        rect.bottom -= lbl_80540408;
+        rect.top += 39.0f;
+        rect.bottom -= 39.0f;
     } else {
-        rect.left += lbl_80540408;
-        rect.right -= lbl_80540408;
+        rect.left += 39.0f;
+        rect.right -= 39.0f;
     }
 
-    if (!UnkRect_containsPoint(&rect, self->mPos.x, self->mPos.y) || self->unk_0x3FE >= 40) {
+    if (!UnkRect_contains(&rect, &self->mPos) || self->unk_0x3FE >= 40) {
         if (self->unk_0x3FD == 3) {
-            fn_8027E5BC(self, lbl_80540380);
+            fn_8027E5BC(self, 3.0f);
         } else {
-            fn_8027E5BC(self, lbl_805403B0);
+            fn_8027E5BC(self, 2.0f);
         }
     }
 

@@ -1274,6 +1274,15 @@ typedef struct J3DAnmColorFull : public J3DAnmColor {
 } J3DAnmColorFull; /* size = 0x40 */
 #pragma cplusplus reset
 
+/* One animated register color: a key track per channel */
+typedef struct J3DAnmTevRegKeyTable {
+    /* 0x00 */ J3DAnmKeyTableBase mRInfo;
+    /* 0x06 */ J3DAnmKeyTableBase mGInfo;
+    /* 0x0C */ J3DAnmKeyTableBase mBInfo;
+    /* 0x12 */ J3DAnmKeyTableBase mAInfo;
+    /* 0x18 */ u8 unk_0x18[0x4];
+} J3DAnmTevRegKeyTable; /* size = 0x1C */
+
 /* fn_800C6ADC returns its kind, 5 */
 typedef struct J3DAnmTevRegKey {
     /* 0x00 */ J3DAnmBase base;

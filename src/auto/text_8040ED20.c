@@ -121,5 +121,89 @@ void fn_804023D0(UnkPaneAnm* self, J2DPane* pane, u8 alpha);
 static inline f32 sinShort(s16 angle) {
     return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
+
+static inline f32 getRatio(s32 frame, s32 duration) {
+    return (f32)frame / (f32)duration;
+}
+
+static inline f32 getSquaredRatio(s32 frame, s32 duration) {
+    f32 ratio = getRatio(frame, duration);
+    return ratio * ratio;
+}
+
+/* Quadratic ease-in */
+static inline f32 easeIn(f32 distance, s32 frame, s32 duration) {
+    f32 ratio = getRatio(frame, duration);
+    return distance * ratio * ratio;
+}
 #pragma cplusplus reset
 
+#pragma cplusplus on
+extern "C" void fn_8040ED20(UnkStruct_8040B388* self) {
+    self->unk_0x434 += 0x200;
+    self->unk_0x436 += 0x400;
+    self->unk_0x3A0 = lbl_805438FC * sinShort(self->unk_0x434) + lbl_8050DB0C.unk_0x2BE;
+    self->unk_0x3A4 = lbl_805438E8 * sinShort(self->unk_0x436) + lbl_8050DB0C.unk_0x2C0;
+    self->unk_0x665 = 255;
+
+    if (lbl_8050DB0C.unk_0x2BC == 1 && self->unk_0x432 >= 6) {
+        self->unk_0x432 -= 6;
+    }
+
+    if (self->unk_0x432 > lbl_8050DB0C.unk_0x2C2) {
+        if (self->unk_0x432 == lbl_8050DB0C.unk_0x2C2 + 1) {
+            self->mSoundObject->startSound(0x400E2);
+        }
+        f32 ratio = (f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2C2) / (f32)lbl_8050DB0C.unk_0x2C4;
+        f32 distance = lbl_80543944 * ratio;
+        distance *= ratio;
+        self->unk_0x3A4 += distance;
+        if (self->unk_0x3A4 <= lbl_80543944) {
+            self->unk_0x3A4 += lbl_80543944;
+        }
+    } else {
+        self->mSoundObject->startSound(0x400E3);
+    }
+
+    if (self->unk_0x432 > lbl_8050DB0C.unk_0x2CE) {
+        if (self->unk_0x432 - lbl_8050DB0C.unk_0x2CE < lbl_8050DB0C.unk_0x2D0) {
+            f32 ratio = (f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2CE) / (f32)lbl_8050DB0C.unk_0x2D0;
+            ratio *= ratio;
+            self->unk_0x665 = lbl_805438DC * (lbl_805438BC - ratio);
+        } else {
+            self->unk_0x665 = 0;
+        }
+    }
+
+    if (self->unk_0x432 > lbl_8050DB0C.unk_0x2C6) {
+        f32 ratio = (f32)(self->unk_0x432 - lbl_8050DB0C.unk_0x2C6) / (f32)lbl_8050DB0C.unk_0x2C8;
+        f32 distance = lbl_80543944 * ratio;
+        distance *= ratio;
+        self->unk_0x39C = distance;
+        if (self->unk_0x39C <= lbl_80543944) {
+            if (lbl_8050DB0C.unk_0x2CC == 1) {
+                self->unk_0x39C = lbl_80543898;
+                self->unk_0x3A0 = lbl_80543898;
+                self->unk_0x3A4 = lbl_80543898;
+                self->unk_0x358 = 0;
+                self->unk_0x432 = 0;
+            } else {
+                self->unk_0x39C = lbl_80543944;
+                self->unk_0x657 = 1;
+                for (int i = self->mIndex * 4; i < self->mIndex * 4 + 4; i++) {
+                    self->unk_0x128[i]->unk_0x26 = 0;
+                    self->unk_0x128[i]->mPane->setAlpha(0);
+                    fn_804023D0(self->unk_0x128[i], self->mScreen->search(lbl_8048C2F8[i][1]), self->unk_0x641);
+                }
+                for (int i = self->mIndex * 3; i < self->mIndex * 3 + 3; i++) {
+                    self->unk_0x1A8[i]->unk_0x26 = 0;
+                    self->unk_0x1A8[i]->mPane->setAlpha(0);
+                }
+                self->unk_0x208[self->mIndex]->unk_0x26 = 0;
+                self->unk_0x208[self->mIndex]->mPane->setAlpha(0);
+                self->unk_0x350 = 0x13;
+            }
+        }
+    }
+}
+#pragma cplusplus reset

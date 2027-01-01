@@ -14,14 +14,29 @@ typedef struct Vec3f {
 typedef struct UnkStruct_8053AAF8 UnkStruct_8053AAF8;
 typedef struct JPABaseEmitter JPABaseEmitter;
 
-/* layout of the four parts for each type */
-typedef struct UnkTable_8046EA10 {
-    /* 0x000 */ f32 mPartX[6][4];
-    /* 0x060 */ f32 mPartY[6][4];
-    /* 0x0C0 */ f32 mEffectX[6][4]; /* from the part */
-    /* 0x120 */ f32 mEffectY[6][4];
-    /* 0x180 */ u16 mEffectId[6][4]; /* 0 if none */
-} UnkTable_8046EA10; // used by other functions from 0x1B0 on
+/* position of the four parts for each type */
+const f32 lbl_8046EA10[6][4] = {
+    { 0.0f, 64.0f, 0.0f, 64.0f }, { 0.0f, -48.0f, 48.0f, 0.0f },   { 0.0f, 32.0f, 64.0f, 96.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },   { 0.0f, 48.0f, 112.0f, 160.0f }, { 0.0f, 160.0f, 0.0f, 160.0f },
+};
+const f32 lbl_8046EA70[6][4] = {
+    { 0.0f, 0.0f, 64.0f, 64.0f },  { 0.0f, 48.0f, 48.0f, 96.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 32.0f, 64.0f, 96.0f }, { 0.0f, 48.0f, 48.0f, 0.0f },  { 0.0f, 0.0f, 96.0f, 96.0f },
+};
+/* position of the effect from its part */
+const f32 lbl_8046EAD0[6][4] = {
+    { 32.0f, 0.0f, 0.0f, -32.0f }, { -24.0f, 24.0f, -24.0f, 24.0f }, { 16.0f, 16.0f, 16.0f, -16.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },    { 24.0f, 32.0f, 24.0f, 0.0f },    { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+const f32 lbl_8046EB30[6][4] = {
+    { 0.0f, 32.0f, -32.0f, 0.0f }, { 24.0f, 24.0f, -24.0f, -24.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 16.0f, 16.0f, 16.0f, 0.0f }, { 24.0f, 0.0f, -24.0f, 0.0f },    { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+/* effect id, 0 if none */
+const u16 lbl_8046EB90[6][4] = {
+    { 0x10D, 0x10F, 0x10F, 0x10D }, { 0x10C, 0x10B, 0x10B, 0x10C }, { 0x10E, 0x10E, 0x10E, 0 },
+    { 0x110, 0x110, 0x110, 0 },     { 0x10B, 0x10D, 0x10C, 0 },     { 0x106, 0x107, 0x108, 0x109 },
+};
 
 typedef struct UnkActor {
     /* 0x000 */ u8 unk_0x0[0x4];

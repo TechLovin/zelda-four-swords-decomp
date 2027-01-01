@@ -96,10 +96,114 @@ static inline f32 Vec3f_dot(const Vec3f* a, const Vec3f* b) {
     return a->x * b->x + a->y * b->y + a->z * b->z;
 }
 
+/* mirrors the vector at a wall with the given normal */
+static inline void Vec3f_reflect(Vec3f* self, const Vec3f* normal) {
+    f32 scale = lbl_8053BFF0 * Vec3f_dot(self, normal);
+
+    self->x -= scale * normal->x;
+    self->y -= scale * normal->y;
+    self->z -= scale * normal->z;
+}
+
 static inline void UnkRect_setScaled(UnkRect* self, f32 scale) {
     self->left = lbl_8053C054 * scale;
     self->top = lbl_8053C058 * scale;
     self->right = lbl_8053C05C * scale;
     self->bottom = lbl_8053BFAC;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+void fn_800FBD90(UnkActor* self) {
+    Vec3f normal;
+
+    if (self->mHitTimer != 0) {
+        self->mHitTimer--;
+    }
+    if (self->mAnimFrame == 3 || self->mAnimFrame == 6) {
+        self->unk_0x0B0 = 0x10;
+    } else {
+        self->unk_0x0B0 = 4;
+    }
+    fn_800FA1A4(self);
+    self->unk_0x234--;
+    if (self->unk_0x234 >= 0) {
+        UnkRect_setScaled(&self->unk_0x060, lbl_8053C08C * self->mScale);
+        return;
+    }
+
+    self->mFlags &= ~0x10;
+    f32 scale = self->mScale;
+    f32 left = lbl_8053C054 * scale;
+    f32 top = lbl_8053C058 * scale;
+    f32 right = lbl_8053C05C * scale;
+    self->unk_0x060.left = left;
+    self->unk_0x060.top = top;
+    self->unk_0x060.right = right;
+    self->unk_0x060.bottom = lbl_8053BFAC;
+    self->unk_0x080.left = left;
+    self->unk_0x080.top = top;
+    self->unk_0x080.right = right;
+    self->unk_0x080.bottom = lbl_8053BFAC;
+
+    if (fn_801F2FAC(self)) {
+        self->unk_0x0D8 = 10;
+        self->unk_0x0DC = 10;
+        self->mState = 9;
+        self->mFlags |= 1;
+        self->mFlags &= ~4;
+        Vec3f_set(&self->mVelocity, lbl_8053BFAC, lbl_8053BFAC, lbl_8053BFF4);
+        self->unk_0x268 = 0;
+        self->unk_0x264 = 0;
+        UnkRect_setScaled(&self->unk_0x060, self->mScale);
+        fn_801F0E34(self, 0x40005, 0);
+        if (self->unk_0x108 <= 10) {
+            self->unkVirtual_0x24();
+        }
+        return;
+    }
+
+    fn_801F3D94(self, 1);
+    if (self->unk_0x264 != 0) {
+        if (self->unk_0x268 != 0) {
+            self->unk_0x268 += 0x2000;
+            if (self->unk_0x268 > 0x10000) {
+                self->unk_0x268 = 0;
+            }
+        }
+        self->unk_0x264++;
+        if (self->unk_0x264 == 280) {
+            self->unk_0x264 = 0;
+            self->mFlags |= 1;
+            self->mFlags |= 4;
+            self->unk_0x0B0 = 4;
+            self->mVelocity.x = lbl_8053BFAC;
+            self->mVelocity.y = lbl_8053BFAC;
+            self->mVelocity.z = lbl_8053BFFC;
+            self->mState = 6;
+            self->unk_0x268 = 1;
+            self->unk_0x264 = 0;
+            if (!(self->mFlags & 8)) {
+                if (self->unk_0x108 / lbl_8053C07C < lbl_8053BFC4) {
+                    self->unk_0x257 = 3;
+                } else {
+                    self->unk_0x257 = 2;
+                }
+            }
+            fn_801F0E34(self, 0x4002B, 0);
+        }
+        return;
+    }
+
+    Vec3f_add(&self->mPos, &self->mVelocity);
+    fn_801F0E34(self, 0x4002E, 0);
+    if (fn_801F2618(self, &normal, 0)) {
+        /* bounce off the wall */
+        f32 scale = 2.0f * (self->mVelocity.x * normal.x + self->mVelocity.y * normal.y + self->mVelocity.z * normal.z);
+        self->mVelocity.x -= scale * normal.x;
+        self->mVelocity.y -= scale * normal.y;
+        self->mVelocity.z -= scale * normal.z;
+        fn_801F0E34(self, 0x4002D, 0);
+    }
 }
 #pragma cplusplus reset

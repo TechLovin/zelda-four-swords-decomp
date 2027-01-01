@@ -5419,7 +5419,7 @@ extern "C" void fn_8007836C(TProcessor* self) {
 
 extern "C" void fn_80078398(TProcessor* self, const void* entry, const char* text) {
     self->mCurrent = text;
-    self->mStackSize = 0;
+    self->clearStack();
     self->mOnEnd = fn_80077E68;
     self->do_reset(text);
     self->do_begin(entry, text);

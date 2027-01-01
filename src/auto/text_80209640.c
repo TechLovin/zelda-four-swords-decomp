@@ -123,9 +123,8 @@ static inline bool isSecondLineToRight(UnkStruct_80209640* self) {
     return self->unk_0x0C != 0 ? true : false;
 }
 
-static inline u8 isSecondLineToRightSet(UnkStruct_80209640* self) {
-    u8 toRight = isSecondLineToRight(self);
-    return toRight != false;
+static inline f32 getRadius() {
+    return lbl_8053F938;
 }
 #pragma cplusplus reset
 

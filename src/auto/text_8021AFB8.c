@@ -99,6 +99,15 @@ static inline void Mtx_setScale(Mtx mtx, f32 x, f32 y, f32 z) {
     mtx[2][2] = z;
 }
 
+static inline s8 UnkActor_getDrawPriority(UnkActor* self) {
+    s8 priority = 0;
+
+    if (fn_80219E04(self)) {
+        priority = -6;
+    }
+    return priority;
+}
+
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -139,35 +148,24 @@ void fn_8021AFB8(UnkActor* self) {
     Mtx mtx;
     s32 index;
     s8 priority;
-    u32 flags;
-    void* unk_0x138;
 
     UnkDrawParams_init(&params);
-    priority = params.unk_0x1F = 0;
+    params.unk_0x1F = 0;
+    priority = 0;
     if (fn_80219E04(self)) {
         priority = -6;
     }
-    flags = self->unk_0x230;
     params.unk_0x1D = priority;
-    if (flags & 0x2000) {
-        Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
-        mtx[0][0] = -1.0f;
-        mtx[0][1] = 0.0f;
-        mtx[0][2] = 0.0f;
-        mtx[1][0] = 0.0f;
-        mtx[1][1] = 1.0f;
-        mtx[1][2] = 0.0f;
-        mtx[2][0] = 0.0f;
-        mtx[2][1] = 0.0f;
-        mtx[2][2] = 1.0f;
+    if (self->unk_0x230 & 0x2000) {
+        Mtx_setTranslation(mtx, lbl_8053FCCC, lbl_8053FCCC, lbl_8053FCCC);
+        Mtx_setScale(mtx, lbl_8053FCD0, lbl_8053FCD4, lbl_8053FCD4);
         params.mMtx = &mtx;
     }
-    fn_801F06F0(self, lbl_8046A660, self->unk_0x280 + 0x25C, 1.0f, 1.0f, &params, -1);
-    unk_0x138 = self->unk_0x138;
+    fn_801F06F0(self, lbl_8046A660, self->unk_0x280 + 0x25C, lbl_8053FCD4, lbl_8053FCD4, &params, -1);
     index = self->unk_0x280 + 0x25C;
     params.mPaletteMap.unk_0x10.c.a = 200;
     params.unk_0x1D = 0;
-    if (unk_0x138 == NULL) {
+    if (self->unk_0x138 == NULL) {
         fn_801EF830(self->mLayer, &self->mPos, &params, 0x407, lbl_8046A660, index, 0);
     }
 }

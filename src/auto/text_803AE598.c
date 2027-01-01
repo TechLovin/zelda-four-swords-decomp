@@ -80,7 +80,6 @@ static inline void setPosition(UnkActor_803AE598* self, const Vec3f& pos) {
 }
 
 static inline BOOL updateVanish(UnkActor_803AE598* self) {
-    s32 i;
     s32 time = lbl_804AF8CC[self->mFrame];
 
     if (time != -1) {

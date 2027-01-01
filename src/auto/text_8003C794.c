@@ -264,17 +264,22 @@ struct UnkAudibleVtbl {
 struct UnkAudibleChannels : public UnkAudibleVtbl {
     UnkAudibleChannels(const Vec3f& pos, u32 dropMask) {
         vtable = lbl_80495518;
-        fn_80066FFC(mChannelData, (void*)fn_8003B0B0, 0, sizeof(AudibleChannel), 1);
-        mParam.mRaw = 0xFFFFFFFF;
-        mPos.x = pos.x;
-        mPos.y = pos.y;
-        mPos.z = pos.z;
+        init(this, pos, dropMask);
+    }
+
+    static void init(void* ptr, const Vec3f& pos, u32 dropMask) {
+        UnkAudibleChannels* self = (UnkAudibleChannels*)ptr;
+        fn_80066FFC(self->mChannelData, (void*)fn_8003B0B0, 0, sizeof(AudibleChannel), 1);
+        self->mParam.mRaw = 0xFFFFFFFF;
+        self->mPos.x = pos.x;
+        self->mPos.y = pos.y;
+        self->mPos.z = pos.z;
         for (int i = 0; i < 1; i++) {
             if (!(dropMask & (1 << i))) {
-                JASSoundParams_reset(&mChannelData[i].mParams);
-                mChannels[i] = &mChannelData[i];
+                JASSoundParams_reset(&self->mChannelData[i].mParams);
+                self->mChannels[i] = &self->mChannelData[i];
             } else {
-                mChannels[i] = 0;
+                self->mChannels[i] = 0;
             }
         }
     }

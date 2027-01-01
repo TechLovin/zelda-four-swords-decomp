@@ -4967,6 +4967,7 @@ BOOL EXIDma(s32 chan, void* buf, s32 len, u32 type, EXICallback callback) {
 
 #pragma dont_inline reset
 
+#pragma auto_inline off /* EXISync, EXIClearInterrupts and __EXIProbe stay calls */
 #pragma use_lmw_stmw on
 BOOL EXISync(s32 chan) {
     EXIControl* exi = &Ecb_804B97D8[chan];

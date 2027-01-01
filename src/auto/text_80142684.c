@@ -111,11 +111,6 @@ extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
 extern const char* lbl_8049F318[6]; /* texture names */
 extern const char lbl_80465B50[];   /* "enemy_gc_sob.bin" */
-extern const f32 lbl_8053CF28;      /* 40.0f */
-extern const f32 lbl_8053CF2C;
-extern f32 lbl_8053CF30;
-extern f32 lbl_8053CF34;
-extern const f32 lbl_8053CF38;
 
 void fn_80158B5C(void* arg0, s32 layer, Vec3f* pos, GXColor color, f32 size);
 void fn_801EFD34(UnkActor_80142684* self, void* texture, UnkDrawParams* params, s32 arg3, f32 offsetX, f32 offsetY, f32 offsetZ);

@@ -310,6 +310,71 @@ JASDSPChannel* fn_8002C880(s32 priority) {
     return &lbl_8053A328[lowestIndex];
 }
 
+void fn_8002C95C(JASDSPChannel* self) {
+    s32 result;
+    u8 updated;
+
+    if (fn_8002D1CC(self->mChannel)) {
+        self->mFlags &= ~2;
+        if (self->mStatus == 0) {
+            JASDSPChannel_notifyStop(self);
+        }
+        self->mStatus = 1;
+        fn_8002D1B0(self->mChannel);
+        fn_8002D410(self->mChannel);
+        return;
+    }
+    if (self->mFlags & 2) {
+        self->mFlags &= ~2;
+        fn_8002D1C0(self->mChannel);
+        fn_8002D410(self->mChannel);
+        return;
+    }
+    if (self->mStatus == 2) {
+        return;
+    }
+    if ((self->mFlags & 1) && self->mStatus == 1) {
+        self->mFlags &= ~1;
+        self->mStatus = 0;
+        fn_8002D0C8(self->mChannel);
+        if (self->mCallback != NULL) {
+            result = self->mCallback(1, self->mChannel, self->mCallbackData);
+        } else {
+            result = 0;
+        }
+        if (result < 0) {
+            self->mStatus = 1;
+            JASDSPChannel_notifyStop(self);
+            fn_8002D410(self->mChannel);
+            return;
+        }
+        fn_8002D104(self->mChannel);
+        fn_8002D410(self->mChannel);
+        return;
+    }
+    if (self->mStatus == 1) {
+        return;
+    }
+    updated = FALSE;
+    if (self->mCallback != NULL) {
+        result = self->mCallback(0, self->mChannel, self->mCallbackData);
+        updated = TRUE;
+    } else {
+        result = 0;
+    }
+    if (result < 0) {
+        self->mStatus = 1;
+        JASDSPChannel_notifyStop(self);
+        fn_8002D1A4(self->mChannel);
+        fn_8002D410(self->mChannel);
+        return;
+    }
+    self->unk_0xC++;
+    if (updated) {
+        fn_8002D410(self->mChannel);
+    }
+}
+
 /* like fn_8002C880, but only among channels with status 0 and a priority below 0x7F */
 static inline JASDSPChannel* JASDSPChannel_getLowestActive(void) {
     s16 lowestPriority = 0xFF;

@@ -3392,6 +3392,76 @@ J3DAnmTextureSRTKey* fn_800C507C(J3DAnmTextureSRTKey* self) {
     return self;
 }
 
+void fn_800C5134(const J3DAnmTextureSRTKey* self, f32 frame, u16 idx, J3DTextureSRTInfo* srt) {
+    u16 track = idx * 3;
+    J3DAnmTransformKeyTable* xTable = &((J3DAnmTransformKeyTable*)self->mAnmTable)[track];
+    J3DAnmTransformKeyTable* yTable = &((J3DAnmTransformKeyTable*)self->mAnmTable)[track + 1];
+    J3DAnmTransformKeyTable* zTable = &((J3DAnmTransformKeyTable*)self->mAnmTable)[track + 2];
+
+    switch (xTable->mScaleInfo.mMaxFrame) {
+    case 0:
+        srt->mScaleX = 1.0f;
+        break;
+    case 1:
+        srt->mScaleX = self->mScaleData[xTable->mScaleInfo.mOffset];
+        break;
+    default:
+        srt->mScaleX = fn_800C7270(&xTable->mScaleInfo, &self->mScaleData[xTable->mScaleInfo.mOffset], frame);
+        break;
+    }
+
+    switch (yTable->mScaleInfo.mMaxFrame) {
+    case 0:
+        srt->mScaleY = 1.0f;
+        break;
+    case 1:
+        srt->mScaleY = self->mScaleData[yTable->mScaleInfo.mOffset];
+        break;
+    default:
+        srt->mScaleY = fn_800C7270(&yTable->mScaleInfo, &self->mScaleData[yTable->mScaleInfo.mOffset], frame);
+        break;
+    }
+
+    switch (zTable->mRotationInfo.mMaxFrame) {
+    case 0:
+        srt->mRotation = 0;
+        break;
+    case 1:
+        srt->mRotation = self->mRotData[zTable->mRotationInfo.mOffset] << self->mDecShift;
+        break;
+    default:
+        srt->mRotation = (s32)fn_800C703C(&zTable->mRotationInfo, &self->mRotData[zTable->mRotationInfo.mOffset], frame)
+                         << self->mDecShift;
+        break;
+    }
+
+    switch (xTable->mTranslateInfo.mMaxFrame) {
+    case 0:
+        srt->mTranslationX = 0.0f;
+        break;
+    case 1:
+        srt->mTranslationX = self->mTransData[xTable->mTranslateInfo.mOffset];
+        break;
+    default:
+        srt->mTranslationX =
+            fn_800C7270(&xTable->mTranslateInfo, &self->mTransData[xTable->mTranslateInfo.mOffset], frame);
+        break;
+    }
+
+    switch (yTable->mTranslateInfo.mMaxFrame) {
+    case 0:
+        srt->mTranslationY = 0.0f;
+        break;
+    case 1:
+        srt->mTranslationY = self->mTransData[yTable->mTranslateInfo.mOffset];
+        break;
+    default:
+        srt->mTranslationY =
+            fn_800C7270(&yTable->mTranslateInfo, &self->mTransData[yTable->mTranslateInfo.mOffset], frame);
+        break;
+    }
+}
+
 f32 fn_800C539C(const J3DAnmClusterFull* self, u16 idx) {
     s32 frame = (s32)(0.5f + self->base.mFrame);
     u16 maxFrame = self->mAnmTable[idx].mMaxFrame;
@@ -5599,6 +5669,53 @@ J3DMaterial* fn_800CD398(J3DMaterial* self) {
     fn_800BEBAC(self);
     return self;
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CD3EC(J3DModelLoader* self, const J3DMaterialBlock* block, u32 flags) {
+    J3DMaterialFactory_v21 factory;
+
+    fn_800DFEFC(&factory, block);
+    self->mpMaterialTable->mMaterialNum = block->mMaterialNum;
+    self->mpMaterialTable->mUniqueMatNum = fn_800E00DC(&factory);
+    if (block->mpNameTable != 0) {
+        self->mpMaterialTable->mMaterialName = J3DMaterialBlock_newNameTab(block);
+    } else {
+        self->mpMaterialTable->mMaterialName = 0;
+    }
+    self->mpMaterialTable->mMaterialNodePointer =
+        (J3DMaterial**)fn_80084478(self->mpMaterialTable->mMaterialNum * sizeof(J3DMaterial*));
+    if (flags & 0x200000) {
+        u32 count = self->mpMaterialTable->mUniqueMatNum;
+        self->mpMaterialTable->unk_0x10 =
+            fn_800671B0(fn_800844C4(count * sizeof(J3DMaterial) + 0x10, 0x20), (void*)fn_800CD398, (void*)fn_800CA644,
+                        sizeof(J3DMaterial), count);
+    } else {
+        self->mpMaterialTable->unk_0x10 = 0;
+    }
+    if (flags & 0x200000) {
+        for (u16 i = 0; i < self->mpMaterialTable->mUniqueMatNum; i++) {
+            fn_800E0128(&factory, &((J3DMaterial*)self->mpMaterialTable->unk_0x10)[i], i, flags);
+            ((J3DMaterial*)self->mpMaterialTable->unk_0x10)[i].mDiffFlag =
+                (u32)&((J3DMaterial*)self->mpMaterialTable->unk_0x10)[i] >> 4;
+        }
+    }
+    for (u16 i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+        self->mpMaterialTable->mMaterialNodePointer[i] = fn_800E0128(&factory, 0, i, flags);
+    }
+    if (flags & 0x200000) {
+        for (u16 i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+            self->mpMaterialTable->mMaterialNodePointer[i]->mDiffFlag =
+                (u32)&((J3DMaterial*)self->mpMaterialTable->unk_0x10)[factory.mpMaterialID[i]] >> 4;
+            self->mpMaterialTable->mMaterialNodePointer[i]->mpOrigMaterial =
+                &((J3DMaterial*)self->mpMaterialTable->unk_0x10)[factory.mpMaterialID[i]];
+        }
+    } else {
+        for (u16 i = 0; i < self->mpMaterialTable->mMaterialNum; i++) {
+            self->mpMaterialTable->mMaterialNodePointer[i]->mDiffFlag = 0xC0000000;
+        }
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800CD648(J3DModelLoader* self, const J3DShapeBlock* block, u32 flags) {

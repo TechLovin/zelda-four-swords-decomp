@@ -52,7 +52,7 @@ static inline f32 fabsf(f32 x) {
     return __fabsf(x);
 }
 
-static inline s32 atan2Angle(f32 y, f32 x) {
+static inline s16 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
     return radians * lbl_8053EF84;
 }
@@ -106,31 +106,28 @@ u8 fn_801CB85C(const Vec2f* center, const Vec2f* velocity, Vec2f* pos, f32 radiu
             dy = dir.x * sinShort(0x2000) + dir.y * cosShort(0x2000);
         }
     } else if (distanceSq <= radius * radius) {
-        s32 velocityAngle;
-        s32 awayAngle;
-        s16 angle;
-        s16 away;
-        s16 left;
+        SAngle angle;
+        SAngle away;
+        SAngle left;
+        SAngle right;
 
         pushed = TRUE;
-        velocityAngle = atan2Angle(velocity->x, velocity->y);
-        awayAngle = atan2Angle(dx, dy);
-        angle = velocityAngle;
-        away = awayAngle;
-        if (lbl_8053EF88 * fabsf((s16)(angle - away)) > lbl_8053EF8C) {
+        angle.value = atan2Angle(velocity->x, velocity->y);
+        away.value = atan2Angle(dx, dy);
+        if (lbl_8053EF88 * fabsf((s16)(angle.value - away.value)) > lbl_8053EF8C) {
             f32 leftDistance;
             f32 rightDistance;
 
-            left = angle + 0x4000;
-            angle -= 0x4000;
-            rightDistance = fabsf((s16)(away - angle));
-            leftDistance = fabsf((s16)(away - left));
+            left.value = angle.value + 0x4000;
+            right.value = angle.value - 0x4000;
+            rightDistance = fabsf((s16)(away.value - right.value));
+            leftDistance = fabsf((s16)(away.value - left.value));
             if (lbl_8053EF88 * leftDistance < lbl_8053EF88 * rightDistance) {
-                dx = sinShort(left);
-                dy = cosShort(left);
+                dx = sinShort(left.value);
+                dy = cosShort(left.value);
             } else {
-                dx = sinShort(angle);
-                dy = cosShort(angle);
+                dx = sinShort(right.value);
+                dy = cosShort(right.value);
             }
         }
     }

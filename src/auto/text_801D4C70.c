@@ -59,6 +59,11 @@ void fn_801D01A0(UnkActor_801D4C70* self, const Vec2f* target, Vec2f* out, f32 m
 void fn_801F71A4(f32* value, f32 target, f32 scale, f32 maxStep);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 
+static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
+    v->x = x;
+    v->y = y;
+}
+
 static inline void Vec2f_scale(Vec2f* v, f32 scale) {
     v->x *= scale;
     v->y *= scale;
@@ -102,18 +107,19 @@ void fn_801D4C70(UnkActor_801D4C70* self) {
     }
     default:
         if (self->unk_0x5D1 != 0) {
-            f32 x = lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].sin;
-            f32 y = lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].cos;
+            Vec2f velocity;
 
-            self->mVelocity.x = x;
-            self->mVelocity.y = y;
+            velocity.x = lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].sin;
+            velocity.y = lbl_8053F0E4 * lbl_8052EBC0[(u16)self->unk_0x5D2 >> 5].cos;
+            self->mVelocity.x = velocity.x;
+            self->mVelocity.y = velocity.y;
         } else {
-            f32 x = lbl_8053F0C8;
-            f32 y = lbl_8053F0C8;
+            Vec2f velocity;
+            Vec2f target;
             u8 moving = TRUE;
-            f32 targetX;
-            f32 targetY;
 
+            velocity.x = lbl_8053F0C8;
+            velocity.y = lbl_8053F0C8;
             switch (self->mState) {
             case 4:
             case 6:
@@ -125,40 +131,35 @@ void fn_801D4C70(UnkActor_801D4C70* self) {
             case 18:
             case 19:
             case 20:
-                targetX = self->unk_0x5C4.x;
-                targetY = self->unk_0x5C4.y;
+                target.x = self->unk_0x5C4.x;
+                target.y = self->unk_0x5C4.y;
                 break;
             default:
                 if (self->mPlayer >= 0) {
                     Vec3f* pos = fn_8023E724(self->mPlayer);
 
-                    targetX = pos->x;
-                    targetY = pos->y;
+                    target.x = pos->x;
+                    target.y = pos->y;
                 } else {
-                    targetX = self->unk_0x5BC.x;
-                    targetY = self->unk_0x5BC.y;
+                    target.x = self->unk_0x5BC.x;
+                    target.y = self->unk_0x5BC.y;
                 }
                 break;
             }
             if (moving) {
-                y = targetY - self->mPos.y;
-                x = targetX - self->mPos.x;
-                if (!(x * x + y * y <= lbl_8053F0D0 * lbl_80539D44[0])) {
-                    f32 scale = invSqrt(x * x + y * y);
-
-                    x *= scale;
-                    y *= scale;
+                velocity.y = target.y - self->mPos.y;
+                velocity.x = target.x - self->mPos.x;
+                if (!(velocity.x * velocity.x + velocity.y * velocity.y <= lbl_8053F0D0 * lbl_80539D44[0])) {
+                    Vec2f_scale(&velocity, invSqrt(velocity.x * velocity.x + velocity.y * velocity.y));
                 }
                 if (self->mState == 18) {
-                    x *= lbl_8053F0E0;
-                    y *= lbl_8053F0E0;
+                    Vec2f_scale(&velocity, lbl_8053F0E0);
                 } else {
-                    x *= self->mSpeed;
-                    y *= self->mSpeed;
+                    Vec2f_scale(&velocity, self->mSpeed);
                 }
             }
-            fn_801F71A4(&self->mVelocity.x, x, lbl_8053F100, lbl_8053F0D8);
-            fn_801F71A4(&self->mVelocity.y, y, lbl_8053F100, lbl_8053F0D8);
+            fn_801F71A4(&self->mVelocity.x, velocity.x, lbl_8053F100, lbl_8053F0D8);
+            fn_801F71A4(&self->mVelocity.y, velocity.y, lbl_8053F100, lbl_8053F0D8);
         }
         break;
     }

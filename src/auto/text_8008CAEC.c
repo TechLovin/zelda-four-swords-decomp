@@ -69,6 +69,11 @@ static inline bool CRumble_isEnabled(u32 mask) {
     return (lbl_8053A938 & mask) ? TRUE : FALSE;
 }
 
+/* JUTGamePad::CRumble::isEnabledPort */
+static inline bool CRumble_isEnabledPort(int port) {
+    return CRumble_isEnabled(lbl_80499470[port]);
+}
+
 /* Bit `index` of a rumble pattern, most significant bit first */
 static inline bool getNumBit(u8* data, int index) {
     u8 bit = (0x80 >> (index & 7)) & data[index >> 3];
@@ -632,6 +637,52 @@ void fn_8008DF30(s32 port, u8 stopHard) {
         lbl_8053A934[port] = FALSE;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8008DFA0(CRumble* self, s16 port) {
+    if (!CRumble_isEnabled(lbl_80499470[port])) {
+        self->mFrame = 0;
+        self->mLength = 0;
+        self->mData = 0;
+        self->mFrameCount = 0;
+        self->unk_0x10 = 0;
+    }
+
+    if (self->mLength == 0) {
+        return;
+    }
+
+    if (self->mFrame >= self->mLength) {
+        fn_8008DF30(port, TRUE);
+        self->mLength = 0;
+    } else if (self->mFrameCount == 0) {
+        if (!lbl_8053A934[port]) {
+            fn_8008DED8(port);
+        }
+        return;
+    } else {
+        int frame = self->mFrame % self->mFrameCount;
+        bool isRumbling = lbl_8053A934[port] ? TRUE : FALSE;
+        bool isOn = getNumBit(self->mData, frame);
+
+        if (isOn && !isRumbling) {
+            fn_8008DED8(port);
+        } else if (!isOn) {
+            bool stopHard = false;
+
+            if (self->unk_0x10 != 0) {
+                stopHard = getNumBit(self->unk_0x10, frame);
+            }
+            if (isRumbling) {
+                fn_8008DF30(port, stopHard);
+            } else if (stopHard) {
+                fn_8008DF30(port, TRUE);
+            }
+        }
+    }
+    self->mFrame++;
+}
+#pragma cplusplus reset
 
 void fn_8008E1FC(CRumble* self, u8* data, ERumble rumble, u32 length) {
     self->mFrameCount = (data[0] << 8) + data[1];

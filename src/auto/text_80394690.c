@@ -107,23 +107,6 @@ void fn_8009D340(J2DPane* self, f32 x, f32 y, const J2DGrafContext* grafContext)
 void fn_8013B490(UnkStruct_8053AB10* self);
 }
 
-/* alpha of the next character, which fades in until it's due */
-static inline int getFadeAlpha(int wait, int interval) {
-    int timer = wait;
-    if (wait > interval) {
-        timer = 0;
-    }
-    return lbl_805431EC * (interval - timer) / interval;
-}
-
-static inline u8 calcFadeAlpha(s32 timer, s16 interval) {
-    return lbl_805431EC * (interval - timer) / interval;
-}
-
-static inline s32 calcFade(s32 timer, s16 interval) {
-    return lbl_805431EC * (interval - timer) / interval;
-}
-
 static inline u32 setColorAlpha(u32 color, int alpha) {
     return (color & 0xFFFFFF00) | (alpha & 0xFF);
 }

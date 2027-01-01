@@ -132,16 +132,12 @@ struct JAUDynamicSeqDataMgr {
 struct JAUStreamPathTable;
 
 extern "C" {
-extern void* lbl_80491870[]; /* JAIStreamDataMgr's vtable */
-extern void* lbl_804954C8[]; /* JAUStreamPathMgr's vtable */
-extern void* lbl_80495594[]; /* JAUStreamFileTable's vtable */
-
-void* fn_80084478(u32 size);                                     /* operator new[] */
-void fn_8003C794(JAUStreamPathTable* self);                      /* constructor */
-void fn_8003C7A0(JAUStreamPathTable* self, const void* data);    /* init */
-s32 fn_8003C7EC(const JAUStreamPathTable* self);                 /* getNumFiles */
+void* fn_80084478(u32 size);                                        /* operator new[] */
+void fn_8003C794(JAUStreamPathTable* self);                         /* constructor */
+void fn_8003C7A0(JAUStreamPathTable* self, const void* data);       /* init */
+s32 fn_8003C7EC(const JAUStreamPathTable* self);                    /* getNumFiles */
 const char* fn_8003C7F8(const JAUStreamPathTable* self, int index); /* getFilePath */
-s32 fn_8004810C(const char* path);                               /* DVDConvertPathToEntrynum */
+s32 fn_8004810C(const char* path);                                  /* DVDConvertPathToEntrynum */
 }
 
 /* The paths of the stream files, in a "bsft" resource */

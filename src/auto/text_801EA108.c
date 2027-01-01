@@ -28,11 +28,11 @@ static inline f32 cosShort(u16 angle) {
     return lbl_8052EBC0[angle >> 5].cos;
 }
 
-static inline f32 rotateX(f32 x, f32 y, u16 angle) {
+static inline f32 rotateX(f32 x, f32 y, s16 angle) {
     return x * cosShort(angle) - y * sinShort(angle);
 }
 
-static inline f32 rotateY(f32 x, f32 y, u16 angle) {
+static inline f32 rotateY(f32 x, f32 y, s16 angle) {
     return x * sinShort(angle) + y * cosShort(angle);
 }
 
@@ -75,6 +75,12 @@ void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
     f32 offsetX = lbl_8053F66C;
     f32 cos;
     f32 sin;
+    f32 bottom;
+    f32 top;
+    f32 y0;
+    f32 x0;
+    f32 y1;
+    f32 x1;
 
     if (angle < 0) {
         f32 temp = left;
@@ -92,8 +98,14 @@ void fn_801EA108(void* self, const Vec2f* pos, s16 angle, f32 z) {
     x = pos->x + rotatedX;
 
     fn_8005C24C(0x80, 0, 4); /* GX_QUADS */
-    drawCorner(x, y, lbl_8053F670, lbl_8053F670, z, -angle, left, lbl_8053F660);
-    drawCorner(x, y, lbl_8053F664, lbl_8053F670, z, -angle, right, lbl_8053F660);
-    drawCorner(x, y, lbl_8053F664, lbl_8053F664, z, -angle, right, lbl_8053F668);
-    drawCorner(x, y, lbl_8053F670, lbl_8053F664, z, -angle, left, lbl_8053F668);
+    x0 = lbl_8053F670;
+    y0 = lbl_8053F670;
+    top = lbl_8053F660;
+    x1 = lbl_8053F664;
+    y1 = lbl_8053F664;
+    bottom = lbl_8053F668;
+    drawCorner(x, y, x0, y0, z, -angle, left, top);
+    drawCorner(x, y, x1, y0, z, -angle, right, top);
+    drawCorner(x, y, x1, y1, z, -angle, right, bottom);
+    drawCorner(x, y, x0, y1, z, -angle, left, bottom);
 }

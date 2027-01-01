@@ -108,9 +108,7 @@ static inline void getPull(UnkActor* self, const Vec3f* pos, Vec3f* pull) {
             f32 distance = fastSqrt(square(dx) + square(dy));
 
             if (lbl_8053FB04 < distance && distance <= radius) {
-                Vec3f_sub(pull, &self->mPos, pos);
-                pull->z = lbl_8053FAF8;
-                Vec3f_normalize(pull);
+                Vec3f_scale(pull, invSqrt(pull->z));
                 Vec3f_scale(pull, minf(distance - lbl_8053FB04, self->unk_0x3A4));
             }
         }
@@ -131,4 +129,22 @@ static inline u8 isInside(UnkActor* self, const Vec3f* pos) {
         }
     }
     return result;
+}
+
+void fn_80211EB0(UnkActor* self) {
+    s32 i;
+
+    if (self->unk_0x248 != 0) {
+        for (i = 0; i < 4; i++) {
+            if (fn_801D0B44(self, i) && isInside(self, fn_8023E724(i)) &&
+                !(fn_802373EC(i) == 1 && fn_8023725C(i) == 2 && fn_8023513C(i))) {
+                Vec3f pull;
+
+                getPull(self, fn_8023E724(i), &pull);
+                fn_8023DFF4(i, &pull);
+                fn_8022CD48(i);
+                fn_80230FD0(i, 0x20045);
+            }
+        }
+    }
 }

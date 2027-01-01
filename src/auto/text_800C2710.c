@@ -4209,6 +4209,15 @@ extern "C" J3DIndTexMtx fn_800CB628(J3DMaterialFactory* factory, s32 idx, s32 no
     return defaultMtx;
 }
 
+extern "C" J3DIndTevStage fn_800CB6F0(const J3DMaterialFactory* __restrict factory, s32 idx, s32 no) {
+    J3DIndTevStage defaultStage;
+
+    if (factory->mpIndInitData[idx].mEnabled == 1) {
+        return J3DIndTevStage(factory->mpIndInitData[idx].mIndTevStageInfo[no]);
+    }
+    return defaultStage;
+}
+
 extern "C" J3DIndTexCoordScale fn_800CB884(const J3DMaterialFactory* __restrict factory, s32 idx, s32 no) {
     J3DIndTexCoordScale defaultScale;
 

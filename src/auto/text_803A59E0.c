@@ -75,6 +75,8 @@ public:
     /* 0x8C */ virtual void unkVirtual_0x8C();
     /* 0x90 */ virtual void unkVirtual_0x90();
 
+    void hide() { mVisible = false; }
+
     /* 0x04 */ u8 unk_0x04[0xB0 - 0x04];
     /* 0xB0 */ bool mVisible;
     /* 0xB1 */ u8 unk_0xB1;
@@ -301,5 +303,93 @@ extern "C" UnkStruct_803A56C4* lbl_8053AD88; /* the only instance */
 
 static inline J2DPicture* createPicture(const void* img) {
     return new J2DPicture((const ResTIMG*)img);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" UnkStruct_803A56C4* fn_803A59E0(UnkStruct_803A56C4* self) {
+    const UnkTitleFileNames* names = &lbl_80475F58;
+
+    self->vtable = lbl_804AF820;
+    fn_80066FFC(self->unk_0x090, (void*)fn_8016FDE0, 0, sizeof(UnkStruct_803A56C4_0x90), 4);
+    fn_80083A68(lbl_80529DEC.unk_0x008);
+    lbl_8053AD88 = self;
+
+    self->mScreen = new J2DScreen();
+    fn_8009C69C(self->mScreen, names->mScreen, 0x1100000, lbl_80529DEC.unk_0x024);
+    self->mAnimation = fn_800A4994(fn_800832A0(names->mAnimation, lbl_80529DEC.unk_0x024));
+    self->mScreen->setAnimation(self->mAnimation);
+    self->mScreen->search('Pcmark')->mVisible = false;
+    self->mText1Alpha = self->mScreen->search('prsstrt1')->mAlpha;
+    self->mText2Alpha = self->mScreen->search('prsstrt2')->mAlpha;
+
+    ResTIMG* img = (ResTIMG*)fn_80403204('TIMG', names->mController);
+    self->mControllerPicture = new J2DPicture(img);
+    self->unk_0x048 = new UnkClass_80428030();
+    self->mChoicePicture = createPicture(fn_80403244('TIMG', names->mProgressiveChoice));
+    self->mInterPicture = createPicture(fn_80403244('TIMG', names->mProgressiveInter));
+    self->mProPicture = createPicture(fn_80403244('TIMG', names->mProgressivePro));
+    self->mYesPicture = createPicture(fn_80403244('TIMG', names->mProgressiveYes));
+    self->mNoPicture = createPicture(fn_80403244('TIMG', names->mProgressiveNo));
+    self->mBlackPicture = createPicture(fn_804030C4('TIMG', names->mBlack));
+    self->mBlackPicture->setBlackWhite(JUTColor(8, 24, 40, 255), JUTColor(0, 0, 0, 0));
+
+    if (lbl_80529DEC.unk_0x249 != 0) {
+        self->unk_0x068 = 0;
+    } else {
+        self->unk_0x068 = 255;
+    }
+    self->unk_0x150 = 0;
+
+    JKRHeap* heap = lbl_8053A8AC;
+    self->mHeap = fn_80084BAC(0x80000, heap, false);
+    fn_8008382C(self->mHeap);
+    for (s32 i = 0; i < 6; i++) {
+        fn_8016A3BC(lbl_80529DEC.unk_0x024, lbl_804AF7D8[i].mModel, lbl_804AF7D8[i].mSrtAnm, 0,
+                    lbl_804AF7D8[i].mRegAnm, 0, 0x10240000, self->mHeap, &self->mCloudModel[i],
+                    &self->mCloudSrtAnm[i], 0, &self->mCloudRegAnm[i], 0);
+        if (self->mCloudSrtAnm[i] != NULL) {
+            self->mCloudSrtAnm[i]->setFrame(lbl_805432E0);
+        }
+        if (self->mCloudRegAnm[i] != NULL) {
+            self->mCloudRegAnm[i]->setFrame(lbl_805432E0);
+        }
+    }
+    fn_80084D84(self->mHeap);
+    fn_8008382C(heap);
+
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x090[i].unk_0x18 = new UnkClass_804578F4(0, 0, 8);
+    }
+
+    self->unk_0x14C = 0;
+    self->unk_0x050 = lbl_805432E0;
+    self->unk_0x04C = lbl_805432E0;
+    self->unk_0x06E = 0;
+    self->unk_0x072 = 0;
+    self->unk_0x07A = 0;
+    self->unk_0x07E = 0;
+    self->unk_0x14D = 0;
+    self->unk_0x074 = 0;
+    self->unk_0x076 = 0;
+    self->unk_0x078 = 0;
+    self->unk_0x058 = 0;
+    self->unk_0x060 = 0;
+    self->unk_0x064 = 0;
+    self->unk_0x06C = 0;
+    self->unk_0x05C = 0;
+    self->unk_0x07C = 0;
+    self->unk_0x080 = 0;
+    self->unk_0x082 = 60;
+    for (s32 i = 0; i < 3; i++) {
+        self->unk_0x028[i] = 0;
+    }
+    for (s32 i = 0; i < 4; i++) {
+        self->unk_0x034[i] = 0;
+    }
+    self->unk_0x044 = 0;
+    lbl_8053AB10->unk_0x20->unk_0x2364 = 1;
+    lbl_80529DEC.unk_0x250 = 0;
+    return self;
 }
 #pragma cplusplus reset

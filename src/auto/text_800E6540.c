@@ -133,7 +133,7 @@ typedef struct JPABaseEmitter {
     /* 0x038 */ f32 mAwayFromAxisSpeed;
     /* 0x03C */ f32 mDirSpeed;
     /* 0x040 */ f32 mSpread;
-    /* 0x044 */ u8 unk_0x44[0x4];
+    /* 0x044 */ f32 mRndmDirSpeed;
     /* 0x048 */ f32 mAirResist;
     /* 0x04C */ TVec3s mLocalRot; // degrees
     /* 0x052 */ s16 mLifeTime;

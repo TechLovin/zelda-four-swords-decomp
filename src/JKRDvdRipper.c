@@ -159,6 +159,126 @@ extern "C" s32 fn_80080DA8(JKRDvdFile* file, u8* dst, u32 fileSize, u32 maxDest,
     fn_80043644(&lbl_804BA02C);
     return result;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_80080F1C(u8* src, u8* dst) {
+    u8* endPtr;
+    u8* copySource;
+    s32 validBitCount = 0;
+    s32 currCodeByte = 0;
+    s32 numBytes;
+    u32 dist;
+    u32 writeCount = 0;
+
+    if (src[0] != 'Y' || src[1] != 'a' || src[2] != 'z' || src[3] != '0') {
+        return -1;
+    }
+
+    endPtr = dst + (*(u32*)(src + 4) - lbl_8053A86C);
+    if (endPtr > dst + lbl_8053A874) {
+        endPtr = dst + lbl_8053A874;
+    }
+    src += 0x10;
+
+    do {
+        if (validBitCount == 0) {
+            if (src > lbl_8053A864 && lbl_8053A860 != 0) {
+                src = fn_800812A8(src);
+                if (src == 0) {
+                    return -1;
+                }
+            }
+            currCodeByte = *src;
+            validBitCount = 8;
+            src++;
+        }
+        if (currCodeByte & 0x80) {
+            if (lbl_8053A86C != 0) {
+                if (lbl_8053A870 >= lbl_8053A86C) {
+                    *dst = *src;
+                    dst++;
+                    writeCount++;
+                    if (dst == endPtr) {
+                        break;
+                    }
+                }
+                *(lbl_8053A858++) = *src;
+                if (lbl_8053A858 == lbl_8053A854) {
+                    lbl_8053A858 = lbl_8053A850;
+                }
+                src++;
+            } else {
+                *dst = *src;
+                dst++;
+                src++;
+                writeCount++;
+                if (dst == endPtr) {
+                    break;
+                }
+            }
+            lbl_8053A870++;
+        } else {
+            dist = src[1] | ((src[0] & 0x0F) << 8);
+            numBytes = src[0] >> 4;
+            src += 2;
+            if (lbl_8053A86C != 0) {
+                copySource = lbl_8053A858 - dist - 1;
+                if (copySource < lbl_8053A850) {
+                    copySource += lbl_8053A854 - lbl_8053A850;
+                }
+            } else {
+                copySource = dst - dist - 1;
+            }
+            if (numBytes == 0) {
+                numBytes = *src + 0x12;
+                src++;
+            } else {
+                numBytes += 2;
+            }
+            if (lbl_8053A86C != 0) {
+                do {
+                    if (lbl_8053A870 >= lbl_8053A86C) {
+                        *dst = *copySource;
+                        dst++;
+                        writeCount++;
+                        if (dst == endPtr) {
+                            break;
+                        }
+                    }
+                    *(lbl_8053A858++) = *copySource;
+                    if (lbl_8053A858 == lbl_8053A854) {
+                        lbl_8053A858 = lbl_8053A850;
+                    }
+                    copySource++;
+                    if (copySource == lbl_8053A854) {
+                        copySource = lbl_8053A850;
+                    }
+                    lbl_8053A870++;
+                    numBytes--;
+                } while (numBytes != 0);
+            } else {
+                do {
+                    *dst = *copySource;
+                    dst++;
+                    writeCount++;
+                    if (dst == endPtr) {
+                        break;
+                    }
+                    copySource++;
+                    lbl_8053A870++;
+                    numBytes--;
+                } while (numBytes != 0);
+            }
+        }
+        currCodeByte <<= 1;
+        validBitCount--;
+    } while (dst < endPtr);
+
+    *lbl_8053A87C = writeCount;
+    return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

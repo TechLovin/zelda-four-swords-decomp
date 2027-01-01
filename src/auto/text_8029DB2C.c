@@ -23,95 +23,69 @@ static inline void setTile(s32 layer, s32 index, u16 tile) {
 // Sets six tiles from top to bottom, going on in the next screen at the edge of this one.
 static inline void setTileColumn(s32 layer, s32 index, s32 tile0, s32 tile1, s32 tile2, s32 tile3, u16 tile4,
                                  u16 tile5) {
-    s32 below;
-    s32 next;
+    s32 index1;
+    s32 index2;
+    s32 index3;
+    s32 index4;
+    s32 index5;
 
     setTile(layer, index, tile0);
-    below = index + 0x10;
-    if ((index & 0x100) != (below & 0x100)) {
-        below = index + 0x110;
+    index1 = index + 0x10;
+    if ((index & 0x100) != (index1 & 0x100)) {
+        index1 = index + 0x110;
     }
-    setTile(layer, below, tile1);
-    next = below + 0x10;
-    if ((below & 0x100) != (next & 0x100)) {
-        next = below + 0x110;
+    setTile(layer, index1, tile1);
+    index2 = index1 + 0x10;
+    if ((index1 & 0x100) != (index2 & 0x100)) {
+        index2 = index1 + 0x110;
     }
-    setTile(layer, next, tile2);
-    below = next + 0x10;
-    if ((next & 0x100) != (below & 0x100)) {
-        below = next + 0x110;
+    setTile(layer, index2, tile2);
+    index3 = index2 + 0x10;
+    if ((index2 & 0x100) != (index3 & 0x100)) {
+        index3 = index2 + 0x110;
     }
-    setTile(layer, below, tile3);
-    next = below + 0x10;
-    if ((below & 0x100) != (next & 0x100)) {
-        next = below + 0x110;
+    setTile(layer, index3, tile3);
+    index4 = index3 + 0x10;
+    if ((index3 & 0x100) != (index4 & 0x100)) {
+        index4 = index3 + 0x110;
     }
-    setTile(layer, next, tile4);
-    below = next + 0x10;
-    if ((next & 0x100) != (below & 0x100)) {
-        below = next + 0x110;
+    setTile(layer, index4, tile4);
+    index5 = index4 + 0x10;
+    if ((index4 & 0x100) != (index5 & 0x100)) {
+        index5 = index4 + 0x110;
     }
-    setTile(layer, below, tile5);
+    setTile(layer, index5, tile5);
 }
 
 void fn_8029DB2C(void* self, u32 layer, s32 index, s32 vertical, s32 tile0, s32 tile1, s32 tile2, s32 tile3, u16 tile4, u16 tile5) {
     if (vertical == 0) {
-        int rowLayer = layer;
-
-        setTile(rowLayer, index, tile0);
-        index++;
-        if ((index & 0xF) == 0) {
-            index += 0xF0;
-        }
-        setTile(rowLayer, index, tile1);
-        index++;
-        if ((index & 0xF) == 0) {
-            index += 0xF0;
-        }
-        setTile(rowLayer, index, tile2);
-        index++;
-        if ((index & 0xF) == 0) {
-            index += 0xF0;
-        }
-        setTile(rowLayer, index, tile3);
-        index++;
-        if ((index & 0xF) == 0) {
-            index += 0xF0;
-        }
-        setTile(rowLayer, index, tile4);
-        index++;
-        if ((index & 0xF) == 0) {
-            index += 0xF0;
-        }
-        setTile(rowLayer, index, tile5);
-    } else {
-        s32 below;
-
         setTile(layer, index, tile0);
-        below = index + 0x10;
-        if ((index & 0x100) != (below & 0x100)) {
-            below = index + 0x110;
+        index++;
+        if ((index & 0xF) == 0) {
+            index += 0xF0;
         }
-        setTile(layer, below, tile1);
-        index = below + 0x10;
-        if ((below & 0x100) != (index & 0x100)) {
-            index = below + 0x110;
+        setTile(layer, index, tile1);
+        index++;
+        if ((index & 0xF) == 0) {
+            index += 0xF0;
         }
         setTile(layer, index, tile2);
-        below = index + 0x10;
-        if ((index & 0x100) != (below & 0x100)) {
-            below = index + 0x110;
+        index++;
+        if ((index & 0xF) == 0) {
+            index += 0xF0;
         }
-        setTile(layer, below, tile3);
-        index = below + 0x10;
-        if ((below & 0x100) != (index & 0x100)) {
-            index = below + 0x110;
+        setTile(layer, index, tile3);
+        index++;
+        if ((index & 0xF) == 0) {
+            index += 0xF0;
         }
         setTile(layer, index, tile4);
-        below = index + 0x10;
-        if ((index & 0x100) != (below & 0x100)) {
-            below = index + 0x110;
+        index++;
+        if ((index & 0xF) == 0) {
+            index += 0xF0;
         }
-        setTile(layer, below, tile5);
+        setTile(layer, index, tile5);
+    } else {
+        setTileColumn(layer, index, tile0, tile1, tile2, tile3, tile4, tile5);
     }
 }

@@ -87,11 +87,7 @@ BOOL fn_8032221C(UnkActor_8032221C* self, int layer, const Vec3f* pos) {
 
     if (self->mIsFalling == 0 && type == 3) {
         if (self->mPos.z < lbl_80541AD8) {
-            s32 x = (s32)pos->x & 0xFFF0;
-            s32 y = (s32)pos->y & 0xFFF0;
-
-            self->mHoleX = lbl_80541ADC + x;
-            self->mHoleY = lbl_80541ADC + y;
+            setHole(self, pos->x, pos->y);
             self->mIsFalling = 1;
             self->mPos.z = lbl_80541AE0;
             self->mVelocity.x = lbl_80541AE0;

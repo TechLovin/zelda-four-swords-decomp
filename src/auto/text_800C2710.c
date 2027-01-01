@@ -5151,13 +5151,16 @@ static inline f32 acosRadian(f32 value) {
 
 /* The angle whose cosine is value, in degrees */
 static inline f32 acosDegree(f32 value) {
+    f32 angle;
+
     if (value >= 1.0f) {
-        return 0.0f;
+        angle = 0.0f;
+    } else if (value > -1.0f) {
+        angle = 57.29578f * acosRadian(value);
+    } else {
+        angle = 180.0f;
     }
-    if (value > -1.0f) {
-        return acosRadian(value) * 57.29578f;
-    }
-    return 180.0f;
+    return angle;
 }
 
 void fn_800C7954(J3DDeformData* self, J3DModel* model) {

@@ -4,6 +4,10 @@
 
 #pragma exceptions on
 
+#pragma cplusplus on
+
+extern "C" {
+
 typedef struct Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;

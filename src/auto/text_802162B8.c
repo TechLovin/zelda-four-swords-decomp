@@ -76,14 +76,6 @@ static inline void approach(f32* value, f32 target, f32 remaining) {
     }
 }
 
-/* next value on the way to target in `remaining` equal steps */
-static inline f32 step(f32 value, f32 target, f32 remaining) {
-    if (remaining < lbl_80539D44[0]) {
-        return target;
-    }
-    return value + lbl_8053FBE4 / remaining * (target - value);
-}
-
 /* sprite of a player, or of its leader if it follows one */
 static inline u16 getPlayerSprite(s32 player) {
     if (fn_8022F514(player)) {
@@ -126,7 +118,45 @@ extern "C" void fn_802162B8(UnkStruct_802162B8* self, s32 player, s32 row) {
             fn_8021BFA8(&self->mAnim);
             self->mTimer--;
             if (self->mTimer) {
-                UnkStruct_802162B8_draw(self, player, row);
+                s32 leader = player;
+                if (fn_8022F514(player)) {
+                    leader = fn_8022F3DC(player);
+                }
+                u16 sprite = fn_8023CBC0(leader);
+                f32 offsetY = lbl_8053FBD8 * (lbl_8053FBDC + row);
+                for (s32 i = 0; i < 4; i++) {
+                    if (fn_8022E438(i, player)) {
+                        Vec3f pos(*fn_8023E724(player));
+
+                        if (row < 0) {
+                            fn_80230498(i, &pos, sprite, 0xFF, -0x80, -0x80, 1);
+                        } else if (self->mTimer == 30) {
+                            fn_80230498(i, &pos, sprite, 0xFF, -0x80, -0x80, 1);
+                        } else {
+                            UnkScene* scene = fn_802D6A9C();
+                            f32 y = scene->mTop + offsetY;
+                            f32 remaining = self->mTimer;
+                            f32 x = lbl_8053FBE0 + scene->mLeft;
+
+                            if (remaining < lbl_80539D44[0]) {
+                                pos.x = x;
+                            } else {
+                                pos.x += lbl_8053FBE4 / remaining * (x - pos.x);
+                            }
+                            if (remaining < lbl_80539D44[0]) {
+                                pos.y = y;
+                            } else {
+                                pos.y += lbl_8053FBE4 / remaining * (y - pos.y);
+                            }
+                            if (remaining < lbl_80539D44[0]) {
+                                pos.z = lbl_8053FBE8;
+                            } else {
+                                pos.z += lbl_8053FBE4 / remaining * (lbl_8053FBE8 - pos.z);
+                            }
+                            fn_80230498(i, &pos, self->mAnim.mFrame + 0x33A, 0xFF, -0x80, -0x80, 1);
+                        }
+                    }
+                }
             }
         }
     } else if (self->mRequested && fn_802308E0(player)) {

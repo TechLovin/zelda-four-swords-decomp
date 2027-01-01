@@ -3854,6 +3854,7 @@ extern "C" void fn_800C8C10(J3DJoint* self) {
 
 #pragma cplusplus on
 extern "C" void fn_800C8DAC(J3DJoint* self) {
+    J3DJointCallBack callBack;
     J3DMtxCalc* prevMtxCalc = 0;
     Mtx prevMtx;
 
@@ -3872,7 +3873,7 @@ extern "C" void fn_800C8DAC(J3DJoint* self) {
         lbl_8053A9F0->calc();
     }
 
-    J3DJointCallBack callBack = (J3DJointCallBack)self->mCallBack;
+    callBack = (J3DJointCallBack)self->mCallBack;
     if (callBack != 0) {
         callBack(self, 0);
     }

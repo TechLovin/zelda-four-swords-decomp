@@ -130,9 +130,6 @@ static inline f32 getLength(f32 x, f32 y) {
     return sqrtf(length);
 }
 
-extern s32 lbl_804A3868[3 * 4];
-extern s32 lbl_804A3898[3 * 4];
-extern s32 lbl_804A38C8[3];
 void fn_801B5228(UnkActor* self) {
     int i;
 

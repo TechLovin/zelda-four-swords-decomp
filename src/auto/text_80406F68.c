@@ -153,8 +153,8 @@ static inline int getEfbHeight(JUTVideo* video) {
     return video->mRenderObj->efbHeight;
 }
 
-static inline f32 sinShort(u16 angle) {
-    return lbl_8052EBC0[(angle >> 5) & 0x7FF].sin;
+static inline f32 sinShort(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
 static inline void drawSprite(Vec3f* pos, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params) {
@@ -221,9 +221,9 @@ extern "C" void fn_80406F68(UnkStruct_80405B10* self, f32 x, f32 y) {
     fn_8005E8DC(3);
 
     params.unk_0x26 = 0;
+    params.mPaletteMap.mEntries[2] = 2;
     Vec3f shadowPos;
     shadowPos.set(pos.x, pos.y + sinShort(timer % 128 * 2048), pos.z);
-    params.mPaletteMap.mEntries[2] = 2;
     drawSprite(&shadowPos, lbl_8048CC2C, 0xC6, lbl_805438BC, lbl_805438BC, &params);
 
     pos.x -= lbl_805438EC;

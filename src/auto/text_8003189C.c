@@ -515,11 +515,11 @@ extern "C" bool fn_800320D8(JASAramStream* self) {
     if (self->mCancelled) {
         return false;
     }
-    u32 address = self->mAramAddress;
-    address += self->unk_0x10C * lbl_8053A370;
-    for (int i = 0; i < self->mChannelNum; i++) {
-        if (!fn_80079358(lbl_8053A36C + header->mSize * i + sizeof(JASAramStreamBlockHeader),
-                         address + lbl_8053A370 * self->mAramBlocksPerChannel * i, header->mSize, 0, 0, 0, -1, 0)) {
+    int i;
+    u32 address = self->mAramAddress + self->unk_0x10C * lbl_8053A370;
+    for (i = 0; i < self->mChannelNum; i++) {
+        if (!JKRMainRamToAram(lbl_8053A36C + header->mSize * i + sizeof(JASAramStreamBlockHeader),
+                              address + lbl_8053A370 * self->mAramBlocksPerChannel * i, header->mSize, 0, 0, 0, -1, 0)) {
             lbl_8053A379 = true;
             return false;
         }
@@ -540,7 +540,7 @@ extern "C" bool fn_800320D8(JASAramStream* self) {
         } else {
             self->unk_0x108 = self->mAramBlocksPerChannel - 1;
         }
-        for (int i = 0; i < self->mChannelNum; i++) {
+        for (i = 0; i < self->mChannelNum; i++) {
             self->mLoopLast[i] = header->mAdpcmContinuation[i].mLast;
             self->mLoopPenult[i] = header->mAdpcmContinuation[i].mPenult;
         }

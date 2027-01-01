@@ -113,9 +113,11 @@ static inline void tintPalettes(u8* dst, const u8* src, u32 size, u8 rotate) {
         u16 color = (src[i] << 8) | src[i + 1];
 
         if (color & 0x8000) {
-            u8 r = tintComponent((color >> 10) & 0x1F, 1.0f, 0.0f);
-            u8 g = tintComponent((color >> 5) & 0x1F, 1.0f, 0.0f);
-            u8 b = tintComponent(color & 0x1F, 1.0f, 0.0f);
+            u8 b, g, r;
+
+            r = tintComponent((color >> 10) & 0x1F, 1.0f, 0.0f);
+            g = tintComponent((color >> 5) & 0x1F, 1.0f, 0.0f);
+            b = tintComponent(color & 0x1F, 1.0f, 0.0f);
 
             if (rotate) {
                 color = makeColor(b, r, g);

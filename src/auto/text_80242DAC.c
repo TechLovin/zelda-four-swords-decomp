@@ -25,7 +25,11 @@ static inline f32 invSqrt(f32 x) {
 }
 
 struct Vec3f {
-    void zero() { x = y = z = lbl_80540034; }
+    void zero() {
+        x = lbl_80540034;
+        y = lbl_80540034;
+        z = lbl_80540034;
+    }
 
     void add(const Vec3f& other) {
         *(__vec2x32float__*)&x = *(__vec2x32float__*)&x + *(const __vec2x32float__*)&other.x;
@@ -70,5 +74,36 @@ struct UnkPlayer {
 extern "C" {
 f32 fn_80047090(const Vec3f* vec);           /* PSVECMag */
 u16 fn_80226850(const Vec3f* pos, s32 layer); /* the tile at a position */
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80242DAC(UnkPlayer* player) {
+    f32 speed;
+    u16 tile = fn_80226850(&player->mPos, player->mLayer);
+
+    if (tile == 0xB7) {
+        player->unk_0x414.x += lbl_80540038;
+    } else {
+        speed = fn_80047090(&player->unk_0x414);
+        speed -= lbl_80540038;
+        if (speed <= lbl_80540034) {
+            player->unk_0x414.zero();
+        } else {
+            player->unk_0x414.setLength(speed);
+        }
+        player->mPos.add(player->unk_0x414);
+        return;
+    }
+
+    speed = fn_80047090(&player->unk_0x414);
+    if (tile == 0x98 || tile == 0x97 || tile == 0x96 || tile == 0x95) {
+        if (speed >= lbl_8054004C) {
+            player->unk_0x414.setLength(lbl_8054004C);
+        }
+    } else if (speed >= lbl_80540044) {
+        player->unk_0x414.setLength(lbl_80540044);
+    }
+    player->mPos.add(player->unk_0x414);
 }
 #pragma cplusplus reset

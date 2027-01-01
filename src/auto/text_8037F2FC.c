@@ -5,6 +5,12 @@
 #pragma cplusplus on
 #pragma exceptions on
 
+extern "C" {
+extern const f32 lbl_805430BC; /* 0.5f */
+extern const f32 lbl_805430C8; /* 0.0f */
+extern const f32 lbl_805430D0; /* 20.0f */
+}
+
 struct GXColor {
     /* 0x0 */ u8 r;
     /* 0x1 */ u8 g;

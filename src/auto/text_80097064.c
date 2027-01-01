@@ -2855,13 +2855,12 @@ extern "C" void fn_8009ED5C(J2DTextBox* self, f32 x, f32 y) {
 #pragma cplusplus on
 extern "C" void fn_8009EF00(J2DTextBox* self, f32 x, f32 y, f32 width, s32 hBinding) {
     if (((J2DPane*)self)->unk_0xB0) {
-        u32 printBuffer[sizeof(J2DPrint) / sizeof(u32)]; /* constructed by fn_8009AB8C */
-        J2DPrint* print = (J2DPrint*)printBuffer;
+        u32 print[sizeof(J2DPrint) / sizeof(u32)]; /* a J2DPrint, constructed by fn_8009AB8C */
         Mtx mtx;
 
-        fn_8009AB8C(print, (JUTFont*)self->mFont, self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
+        fn_8009AB8C((J2DPrint*)print, (JUTFont*)self->mFont, self->mCharSpacing, self->mLineSpacing, *(JUTColor*)&self->mCharColor,
                     *(JUTColor*)&self->mGradientColor, *(JUTColor*)&self->mBlack, *(JUTColor*)&self->mWhite);
-        print->setFontSize(self->mFontSizeX, self->mFontSizeY);
+        ((J2DPrint*)print)->setFontSize(self->mFontSizeX, self->mFontSizeY);
         ((J2DPane*)self)->makeMatrix(x, y, 0.0f, 0.0f);
         fn_8005FDF4(((J2DPane*)self)->mPositionMtx, 0);
         fn_8005FE94(0); /* GX_PNMTX0 */
@@ -2872,7 +2871,8 @@ extern "C" void fn_8009EF00(J2DTextBox* self, f32 x, f32 y, f32 width, s32 hBind
         fn_8005B93C(1);
         fn_8005B6BC(0, 1, 4, 0x3C, 0, 0x7D); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
         if (self->mStringPtr != 0) {
-            fn_8009B090(print, self->mStringPtr, width, 0.0f, hBinding, 2, 0.0f, -self->mFontSizeY, ((J2DPane*)self)->mAlpha);
+            fn_8009B090((J2DPrint*)print, self->mStringPtr, width, 0.0f, hBinding, 2, 0.0f, -self->mFontSizeY,
+                        ((J2DPane*)self)->mAlpha);
         }
         fn_80046898(mtx);
         fn_8005FDF4(mtx, 0);

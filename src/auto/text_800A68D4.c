@@ -5105,9 +5105,11 @@ extern "C" void fn_800B38C4(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool
 }
 
 extern "C" void fn_800B3AC0(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool hasBlackWhite) {
+    J2DTevStage* stage;
+
     if (textureNum == 1) {
-        J2DTevStage* stage = self->mMaterial->mTevBlock->getTevStage(0);
-        JUTTexture* texture = self->mMaterial->mTevBlock->getTexture(0);
+        stage = self->mMaterial->getTevBlock()->getTevStage(0);
+        JUTTexture* texture = self->mMaterial->getTevBlock()->getTexture(0);
         bool isOpaqueIntensity = false;
         if (texture != NULL && texture->getTexInfo() != NULL &&
             (texture->getFormat() == 0 || texture->getFormat() == 1) && texture->getTransparency() == 0) {
@@ -5120,21 +5122,29 @@ extern "C" void fn_800B3AC0(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool
             fn_800B3D7C(self, stage,
                         isOpaqueIntensity ? J2DPICTUREEX_STAGE_BLACK_WHITE_INTENSITY
                                           : J2DPICTUREEX_STAGE_BLACK_WHITE_TEXTURE);
-            fn_800B3D7C(self, self->mMaterial->mTevBlock->getTevStage(1), J2DPICTUREEX_STAGE_MODULATE);
+            stage = self->mMaterial->getTevBlock()->getTevStage(1);
+            fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_MODULATE);
         }
     } else if (!hasBlackWhite) {
-        fn_800B3D7C(self, self->mMaterial->mTevBlock->getTevStage(0), J2DPICTUREEX_STAGE_BLEND_FIRST);
+        stage = self->mMaterial->getTevBlock()->getTevStage(0);
+        fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_BLEND_FIRST);
         for (u8 i = 1; i < textureNum; i++) {
-            fn_800B3D7C(self, self->mMaterial->mTevBlock->getTevStage(i), J2DPICTUREEX_STAGE_BLEND_NEXT);
+            stage = self->mMaterial->getTevBlock()->getTevStage(i);
+            fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_BLEND_NEXT);
         }
-        fn_800B3D7C(self, self->mMaterial->mTevBlock->getTevStage(textureNum), J2DPICTUREEX_STAGE_MODULATE);
+        stage = self->mMaterial->getTevBlock()->getTevStage(textureNum);
+        fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_MODULATE);
     } else {
-        fn_800B3D7C(self, self->mMaterial->mTevBlock->getTevStage(0), J2DPICTUREEX_STAGE_BLEND_FIRST);
+        stage = self->mMaterial->getTevBlock()->getTevStage(0);
+        fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_BLEND_FIRST);
         for (u8 i = 1; i < textureNum; i++) {
-            fn_800B3D7C(self, self->mMaterial->mTevBlock->getTevStage(i), J2DPICTUREEX_STAGE_BLEND_NEXT);
+            stage = self->mMaterial->getTevBlock()->getTevStage(i);
+            fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_BLEND_NEXT);
         }
-        fn_800B3D7C(self, self->mMaterial->mTevBlock->getTevStage(textureNum), J2DPICTUREEX_STAGE_BLACK_WHITE_BLEND);
-        fn_800B3D7C(self, self->mMaterial->mTevBlock->getTevStage((u8)(textureNum + 1)), J2DPICTUREEX_STAGE_MODULATE);
+        stage = self->mMaterial->getTevBlock()->getTevStage(textureNum);
+        fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_BLACK_WHITE_BLEND);
+        stage = self->mMaterial->getTevBlock()->getTevStage((u8)(textureNum + 1));
+        fn_800B3D7C(self, stage, J2DPICTUREEX_STAGE_MODULATE);
     }
 }
 

@@ -30,10 +30,8 @@ extern u8 lbl_80539EA0[8];
 void fn_801F0E34(UnkActor* actor, u32 soundId, s32 arg2);
 
 void fn_800FA6B0(UnkActor* self) {
-    s32 anim;
-
-    if (self->mPrevAnim != (anim = self->mAnim)) {
-        self->mPrevAnim = anim;
+    if (self->mPrevAnim != self->mAnim) {
+        self->mPrevAnim = self->mAnim;
         self->mAnimTimer = 0;
         self->mAnimIndex = 0;
     }

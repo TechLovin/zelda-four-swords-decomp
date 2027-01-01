@@ -211,6 +211,10 @@ inline void* operator new(u32 size, JKRHeap* heap, s32 alignment) {
     return fn_8008440C(size, heap, alignment);
 }
 
+inline void* operator new(u32 size, void* ptr) {
+    return ptr;
+}
+
 class JASCriticalSection {
 public:
     JASCriticalSection() { mLevel = OSDisableInterrupts(); }

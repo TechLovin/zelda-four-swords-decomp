@@ -24,7 +24,7 @@ struct UnkDrawParams {
     /* 0x00 */ UnkPaletteMap mPaletteMap;
     /* 0x18 */ Mtx* mMtx;
     /* 0x1C */ u8 unk_0x1C;
-    /* 0x1D */ u8 unk_0x1D;
+    /* 0x1D */ s8 unk_0x1D;
     /* 0x1E */ u8 unk_0x1E;
     /* 0x1F */ u8 unk_0x1F;
     /* 0x20 */ u8 unk_0x20;
@@ -126,4 +126,33 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_8033E698(UnkActor_8033E698* self) {
+    if (self->mScale <= lbl_80542210) {
+        return;
+    }
+
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    fn_80046898(mtx);
+
+    if (self->mKind == 0) {
+        f32 rotationY = lbl_80542214 * (lbl_80542218 * (lbl_8054221C - self->mScale));
+        f32 scale = lbl_80542220 * self->mScale;
+        Mtx_setRotationScale(mtx, lbl_80542210, rotationY, lbl_80542210, scale);
+    } else {
+        f32 rotationY = lbl_80542214 * (lbl_80542218 * (lbl_8054221C - self->mScale));
+        f32 scale = self->mScale;
+        Mtx_setRotationScale(mtx, lbl_80542210, rotationY, lbl_80542210, scale);
+    }
+
+    params.mMtx = &mtx;
+    params.unk_0x20 = 0;
+    params.unk_0x21 = 1;
+    params.unk_0x1C = 0;
+    params.unk_0x1D = -3;
+    fn_801F06F0(self, lbl_80471E98, self->mKind + 0x172, lbl_8054221C, lbl_8054221C, &params, -1);
 }

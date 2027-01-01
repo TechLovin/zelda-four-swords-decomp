@@ -23,9 +23,19 @@ typedef struct UnkScene {
     /* 0xDC */ UnkBox unk_0xDC;
 } UnkScene;
 
+typedef enum UnkState {
+    UNK_STATE_7 = 7,
+    UNK_STATE_8 = 8,
+    UNK_STATE_9 = 9,
+    UNK_STATE_10 = 10,
+    UNK_STATE_11 = 11,
+    UNK_STATE_12 = 12,
+    UNK_STATE_22 = 22
+} UnkState;
+
 typedef struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[0x4C];
-    /* 0x4C */ s32 unk_0x4C;
+    /* 0x4C */ UnkState unk_0x4C;
     /* 0x50 */ u8 unk_0x50[0x7F - 0x50];
     /* 0x7F */ u8 unk_0x7F;
 } UnkStruct_8053AAF8;

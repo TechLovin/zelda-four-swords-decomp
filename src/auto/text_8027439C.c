@@ -78,12 +78,7 @@ static inline void Box2f_set(Box2f* self, f32 left, f32 top, f32 right, f32 bott
     self->bottom = bottom;
 }
 
-static inline void Box2f_setCenter(Box2f* self, f32 x, f32 y, f32 size) {
-    self->left = x - size;
-    self->top = y - size;
-    self->right = size + x;
-    self->bottom = size + y;
-}
+
 
 void fn_8027439C(UnkPlayer* self) {
     if (self->unk_0x3FD == 0) {
@@ -173,8 +168,8 @@ void fn_8027439C(UnkPlayer* self) {
         }
     }
 
-    Box2f_setCenter(&self->unk_0x4B0, self->mPos.x, self->mPos.y, 20.0f);
-    Box2f_setCenter(&self->unk_0x4A0, self->mPos.x, self->mPos.y, 12.0f);
+    Box2f_set(&self->unk_0x4B0, self->mPos.x - 20.0f, self->mPos.y - 20.0f, 20.0f + self->mPos.x, 20.0f + self->mPos.y);
+    Box2f_set(&self->unk_0x4A0, self->mPos.x - 12.0f, self->mPos.y - 12.0f, 12.0f + self->mPos.x, 12.0f + self->mPos.y);
     Vec3f_set(&self->unk_0x30C, 0.0f, 0.0f, 0.0f);
     Vec3f_addTo(&self->unk_0x30C, &self->mPos);
     self->unk_0x3F0 = -1;

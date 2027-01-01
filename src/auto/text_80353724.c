@@ -84,10 +84,6 @@ extern const char lbl_80472270[] = "enemy_both2_sob.bin";
 
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern UnkStruct_8053AB10* lbl_8053AB10;
-extern const f32 lbl_80542710; /* 2.5f */
-extern const f32 lbl_80542714; /* 3.0f */
-extern const f32 lbl_80542718; /* 13.0f */
-extern const f32 lbl_8054271C; /* 1.5f */
 extern const f32 lbl_80542720; /* 1.0f */
 
 void fn_802F86CC(void* arg0, Vec3f* pos, void* sob, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params);
@@ -144,3 +140,58 @@ static inline void drawSob(UnkActor_80353724* self, Vec3f* pos, s32 index, UnkDr
     }
 }
 
+void fn_80353724(UnkActor_80353724* self) {
+    Vec3f pos;
+    UnkDrawParams params;
+
+    Vec3f_copy(&pos, &self->mPos);
+    UnkDrawParams_init(&params);
+    params.unk_0x2D = 1;
+    params.unk_0x1C = 2;
+    params.unk_0x1D = 1;
+
+    if (self->unk_0x24C < 8) {
+        Vec3f topPos;
+
+        Vec3f_copy(&topPos, &self->mPos);
+        topPos.x -= 2.5f;
+        switch (self->unk_0x24C) {
+            case 2:
+            case 3:
+                topPos.y += 3.0f;
+                break;
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+                topPos.y += 13.0f;
+                break;
+        }
+        switch (self->unk_0x23C) {
+            case 1:
+            case 3:
+                topPos.y += 1.5f;
+                break;
+            case 2:
+                topPos.y += 2.5f;
+                break;
+        }
+        drawSob(self, &topPos, self->unk_0x244 + lbl_80472240[self->unk_0x24C], &params);
+    }
+
+    switch (self->unk_0x248) {
+        case 0:
+            params.mPaletteMap.mEntries[2] = 2;
+            break;
+        case 1:
+            params.mPaletteMap.mEntries[2] = 3;
+            break;
+        case 2:
+            params.mPaletteMap.mEntries[2] = 4;
+            break;
+        case 3:
+            params.mPaletteMap.mEntries[2] = 9;
+            break;
+    }
+    drawSob(self, &self->mPos, lbl_80472260[self->unk_0x23C] + 0xC0, &params);
+}

@@ -77,10 +77,6 @@ s32 fn_802486A0(UnkPlayer* player);
 s32 fn_80248778(UnkPlayer* player);
 }
 
-static inline f32 getDistance(const UnkPlayer* self, s32 player) {
-    return fn_80047090(*fn_8023E724(player) - self->mPos);
-}
-
 static inline s16 atan2Angle(f32 y, f32 x) {
     return fn_80093340(lbl_80534C00, y, x) * lbl_80540358;
 }
@@ -96,22 +92,22 @@ extern "C" void fn_8027E7E0(UnkPlayer* self) {
     f32 nearest;
     s32 i;
 
-    if (self->mTarget >= 0 && (fn_80235580(self->mTarget) || self->mLayer != fn_8023DE58(self->mTarget) ||
-                               getDistance(self, self->mTarget) > lbl_80540350)) {
+    if (self->mTarget >= 0 && (fn_80235580(self->mTarget) || fn_8023DE58(self->mTarget) != self->getLayer() ||
+                               fn_80047090(*fn_8023E724(self->mTarget) - self->mPos) > lbl_80540350)) {
         self->mTarget = -1;
     }
 
     if (self->mTarget >= 0) {
-        nearest = getDistance(self, self->mTarget);
+        nearest = fn_80047090(*fn_8023E724(self->mTarget) - self->mPos);
     } else {
         nearest = lbl_80540350;
     }
 
     for (i = 0; i < 4; i++) {
         if (i != self->mIndex && (fn_802486A0(self) != 4 || fn_80240888(self) == fn_80248778(self)) &&
-            getDistance(self, i) < nearest - lbl_80540354) {
+            fn_80047090(*fn_8023E724(i) - self->mPos) < nearest - lbl_80540354) {
             self->mTarget = i;
-            nearest = getDistance(self, i);
+            nearest = fn_80047090(*fn_8023E724(i) - self->mPos);
         }
     }
 

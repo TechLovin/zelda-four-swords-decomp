@@ -741,8 +741,6 @@ static inline void J3DGDSetZMode(u8 compareEnable, s32 func, u8 updateEnable) {
     J3DGDWriteBPCmd(BP_Z_MODE(compareEnable, func, updateEnable));
 }
 
-extern u8 lbl_80539AB4[]; /* j3dZModeTable */
-
 static inline void loadBlend(const J3DBlendInfo* blend, u8 dither) {
     J3DGDSetBlendMode(blend->mType, blend->mSrcFactor, blend->mDstFactor, blend->mOp, dither);
 }

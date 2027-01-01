@@ -205,6 +205,21 @@ private:
     BOOL mLevel;
 };
 
+/* JASChannel::operator new */
+static inline void* JASChannel_alloc() {
+    JASCriticalSection cs;
+    return fn_80028A8C(&lbl_804B21CC, sizeof(JASChannel));
+}
+
+/* new JASChannel(callback, data) */
+static inline JASChannel* JASChannel_new(JASChannelCallback callback, void* data) {
+    JASChannel* channel = (JASChannel*)JASChannel_alloc();
+    if (channel != 0) {
+        channel = fn_8002AAF8(channel, callback, data);
+    }
+    return channel;
+}
+
 /* JASAramStream::loadToAramTask */
 extern "C" void fn_8003189C(u32 blockSize, u32 channelMax) {
     if (fn_8002C420(fn_800323C0, 0)) {
@@ -475,6 +490,53 @@ extern "C" s32 fn_80032BAC(JASAramStream* self) {
     }
     return 0;
 }
+
+#pragma use_lmw_stmw on
+extern "C" void fn_80032D54(JASAramStream* self) {
+    u8 format;
+
+    switch (self->mFormat) {
+        case 0:
+            format = 0;
+            break;
+        case 1:
+            format = 3;
+            break;
+    }
+    for (int i = 0; i < self->mChannelNum; i++) {
+        JASWaveInfo waveInfo;
+        waveInfo.mFormat = format;
+        waveInfo.unk_0x10 = -1;
+        waveInfo.unk_0x14 = 0;
+        waveInfo.unk_0x18 = self->mBufCount * (self->mFormat == 0 ? lbl_8053A370 * 16 / 9 : lbl_8053A370 / 2);
+        waveInfo.unk_0x1C = waveInfo.unk_0x18;
+        waveInfo.unk_0x20 = 0;
+        waveInfo.unk_0x22 = 0;
+        waveInfo.unk_0x24 = &lbl_8053B218;
+
+        JASChannel* channel;
+        {
+            JASCriticalSection cs;
+            channel = (JASChannel*)fn_80028A8C(&lbl_804B21CC, sizeof(JASChannel));
+        }
+        if (channel != 0) {
+            channel = fn_8002AAF8(channel, fn_8003241C, self);
+        }
+        channel->mPriority = 0x7F7F;
+        for (u32 j = 0; j < 6; j++) {
+            fn_8002AE68(channel, j, self->mMixConfig[j]);
+        }
+        channel->mSoundPitch = self->mSampleRate / fn_8002A1F0();
+        fn_8002AE34(channel, 0, lbl_8045D1DC);
+        channel->mWaveInfo = waveInfo;
+        channel->mWaveAddress = self->mAramAddress + lbl_8053A370 * self->mAramBlocksPerChannel * i;
+        channel->mWaveType = 0;
+        fn_8002ACD8(channel);
+        self->mChannels[i] = channel;
+    }
+    self->unk_0xA8 = 0;
+}
+#pragma use_lmw_stmw reset
 
 extern "C" void fn_80032F48(JASAramStream* self, u16 directRelease) {
     for (int i = 0; i < self->mChannelNum; i++) {

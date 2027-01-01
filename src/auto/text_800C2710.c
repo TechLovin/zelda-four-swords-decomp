@@ -705,6 +705,44 @@ typedef struct J3DZMode {
 } J3DZMode;
 #pragma cplusplus reset
 
+/* The register's value is worked out again for each byte */
+#define J3DGDWriteBPCmd(regval)                \
+    {                                          \
+        GDWrite_u8(0x61);                      \
+        GDWrite_u8((u8)((regval) >> 24));      \
+        GDWrite_u8((u8)((regval) >> 16));      \
+        GDWrite_u8((u8)((regval) >> 8));       \
+        GDWrite_u8((u8)(regval));              \
+    }
+
+#define BP_BLEND_MODE(enable, logic, dither, dstFactor, srcFactor, subtract, logicOp)                              \
+    ((u32)(u8)(enable) << 0 | (u32)(u8)(logic) << 1 | (u32)(dither) << 2 | (u32)(dstFactor) << 5 |                 \
+     (u32)(srcFactor) << 8 | (u32)(u8)(subtract) << 11 | (u32)(logicOp) << 12 | (u32)0x41 << 24)
+
+#define BP_Z_MODE(compareEnable, func, updateEnable) \
+    ((u32)(compareEnable) << 0 | (u32)(func) << 1 | (u32)(updateEnable) << 4 | (u32)0x40 << 24)
+
+/* type: 1 = blend, 2 = logic, 3 = subtract */
+static inline void J3DGDSetBlendMode(s32 type, s32 srcFactor, s32 dstFactor, s32 logicOp, u8 dither) {
+    J3DGDWriteBPCmd(0xFE00FFE7);
+    J3DGDWriteBPCmd(BP_BLEND_MODE(type == 1 || type == 3, type == 2, dither, dstFactor, srcFactor, type == 3, logicOp));
+}
+
+static inline void J3DGDSetZMode(u8 compareEnable, s32 func, u8 updateEnable) {
+    J3DGDWriteBPCmd(BP_Z_MODE(compareEnable, func, updateEnable));
+}
+
+extern u8 lbl_80539AB4[]; /* j3dZModeTable */
+
+static inline void loadBlend(const J3DBlendInfo* blend, u8 dither) {
+    J3DGDSetBlendMode(blend->mType, blend->mSrcFactor, blend->mDstFactor, blend->mOp, dither);
+}
+
+static inline void loadZMode(const J3DZMode* zMode) {
+    J3DGDSetZMode(lbl_80539AB4[zMode->mZModeID * 3 + 0], lbl_80539AB4[zMode->mZModeID * 3 + 1],
+                  lbl_80539AB4[zMode->mZModeID * 3 + 2]);
+}
+
 typedef struct J3DPEBlockFogOff {
     /* 0x0 */ void* vtable;
     /* 0x4 */ J3DAlphaComp mAlphaComp;

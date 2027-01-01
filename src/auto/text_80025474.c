@@ -282,7 +282,7 @@ void fn_800254FC(JAISoundParams* self, const JASSoundParams* __restrict in, JASS
 }
 
 void fn_80025574(JAISound* self) {
-    self->vtbl = &lbl_804917D8;
+    *(JAISoundVtbl**)self = &lbl_804917D8;
     self->mParams.mMove.mParams.init();
 }
 
@@ -349,6 +349,48 @@ void fn_8002585C(JAISound* self) {
     if ((++self->mPrepareCount & 0xFF) == 0) {
         fn_80028F54("It cost %d steps to prepare Sound(ID:%08x, Address%08x).\n", self->mPrepareCount, self->mSoundID.mId.mFull, self);
     }
+}
+
+bool fn_800258A8(JAISound* self) {
+    self->mStatus.mCalculated = 1;
+    if (self->isStopping() && self->vtbl->tryDie(self)) {
+        return false;
+    }
+
+    bool isPlaying = self->mStatus.isPlaying();
+    if (isPlaying) {
+        self->mCount++;
+    }
+
+    bool isPaused = self->mStatus.isPaused();
+    if (!isPaused) {
+        self->mFader.calc();
+    }
+
+    bool isActive = isPlaying && !isPaused;
+    if (isActive) {
+        self->mParams.mMove.calc();
+        if (self->mAudible != 0) {
+            self->mAudible->calc();
+        }
+        if (self->mStatus.mHasLifeTime) {
+            if (self->mLifeTime == 0) {
+                self->mStatus.die();
+            } else {
+                self->mLifeTime--;
+            }
+        }
+    }
+
+    if (self->mAudience != 0 && self->mAudible != 0) {
+        self->mPriority = self->mAudience->calcPriority(self->mAudible);
+        if (self->mPriority == 0xFFFFFFFF && !self->mStatus.mPersistent) {
+            self->mStatus.die();
+        }
+    } else {
+        self->mPriority = 0;
+    }
+    return isActive;
 }
 
 #pragma cplusplus on

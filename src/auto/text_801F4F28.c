@@ -126,10 +126,6 @@ static inline f32 getEffectScale(const UnkActor* self) {
     return lbl_8046A00C[self->unk_0xC0];
 }
 
-static inline UnkEffect* spawnEffect(UnkActor* self, u16 id) {
-    return fn_8013CC50(self->mLayer, &self->mPos, id, 1, 1, NULL, NULL, 1, getEffectScale(self));
-}
-
 // Same code as fn_801F3668, inlined here.
 static inline void setDefeatedFlag(UnkActor* self) {
     s32 index;

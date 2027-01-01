@@ -104,8 +104,7 @@ static inline bool moveAround(UnkStruct_80209640* self, bool aroundRight) {
         }
     }
 
-    offset.x = sinShort(self->mAngle);
-    offset.y = cosShort(self->mAngle);
+    offset.set(sinShort(self->mAngle), cosShort(self->mAngle));
     offset.scale(lbl_8053F938);
     if (aroundRight) {
         self->mPos.set(self->mRight);

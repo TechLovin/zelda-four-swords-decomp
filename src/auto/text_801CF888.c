@@ -42,11 +42,11 @@ static inline void scaleXY(f32* x, f32* y, f32 scale) {
 static inline f32 invSqrt(f32 x) {
     f32 guess;
 
-    if (x <= lbl_8053EFC4) {
+    if (x <= 0.0f) {
         return x;
     }
     guess = __frsqrte(x);
-    x = lbl_8053EFE4 * guess * (lbl_8053EFE8 - x * (guess * guess));
+    x = 0.5f * guess * (3.0f - x * (guess * guess));
     return x;
 }
 
@@ -54,10 +54,16 @@ u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
     u8 blocked = fn_801CFA70(self, from, to, layer);
 
     if (!blocked) {
-        f32 y = to->y - from->y;
-        f32 x = to->x - from->x;
-        BOOL zero = isZero(x, y);
+        f32 length;
+        f32 x;
+        f32 y;
+        BOOL zero;
 
+        y = to->y - from->y;
+        x = to->x - from->x;
+        length = lengthSquared(x, y);
+        zero = length <= 32.0f * lbl_80539D44[0] ? TRUE : FALSE;
+        zero = isZero(x, y);
         if (!zero) {
             Vec2f start;
             Vec2f end;
@@ -65,8 +71,6 @@ u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
             f32 sin;
             f32 offsetX;
             f32 offsetY;
-            f32 width;
-            f32 length = lengthSquared(x, y);
 
             if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
                 length = invSqrt(length);
@@ -75,11 +79,10 @@ u8 fn_801CF888(UnkActor* self, const Vec2f* from, const Vec2f* to, s32 layer) {
             }
             cos = lbl_8052EBC0[0xC000 >> 5].cos;
             sin = lbl_8052EBC0[0xC000 >> 5].sin;
-            width = lbl_8053EFF4;
             offsetX = x * cos - y * sin;
             offsetY = x * sin + y * cos;
-            offsetX *= width;
-            offsetY *= width;
+            offsetX *= 7.0f;
+            offsetY *= 7.0f;
 
             start.x = from->x;
             start.y = from->y;

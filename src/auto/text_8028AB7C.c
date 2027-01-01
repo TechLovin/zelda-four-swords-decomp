@@ -100,45 +100,6 @@ static inline void Mtx_setScaleRotation(Mtx mtx, f32 scale, f32 x, f32 y, f32 z)
     mtx[2][2] = scale * (cosX * cosY);
 }
 
-static inline void Mtx_setRotationScale(Mtx mtx, f32 x, f32 y, f32 z, f32 scale) {
-    f32 xx, xy, xz;
-    f32 yx, yy, yz;
-    f32 zx, zy, zz;
-    f32 cosXcosZ, cosXsinZ, sinXsinY;
-    f32 sinX, sinY, sinZ;
-    f32 cosX, cosY, cosZ;
-
-    sinX = sinf(x);
-    sinY = sinf(y);
-    sinZ = sinf(z);
-    cosX = cosf(x);
-    cosY = cosf(y);
-    cosZ = cosf(z);
-    sinXsinY = sinX * sinY;
-    cosXsinZ = cosX * sinZ;
-    cosXcosZ = cosX * cosZ;
-
-    xx = scale * (cosY * cosZ);
-    xy = scale * (cosY * sinZ);
-    xz = scale * -sinY;
-    yx = scale * (sinXsinY * cosZ - cosXsinZ);
-    yy = scale * (sinXsinY * sinZ + cosXcosZ);
-    yz = scale * (sinX * cosY);
-    zx = scale * (cosXcosZ * sinY + sinX * sinZ);
-    zy = scale * (cosXsinZ * sinY - sinX * cosZ);
-    zz = scale * (cosX * cosY);
-
-    mtx[0][0] = xx;
-    mtx[1][0] = xy;
-    mtx[2][0] = xz;
-    mtx[0][1] = yx;
-    mtx[1][1] = yy;
-    mtx[2][1] = yz;
-    mtx[0][2] = zx;
-    mtx[1][2] = zy;
-    mtx[2][2] = zz;
-}
-
 static inline void UnkPaletteMap_init(UnkPaletteMap* self) {
     u8 i;
 
@@ -184,7 +145,7 @@ void fn_8028AB7C(UnkActor_8028AB7C* self) {
 
     UnkDrawParams_init(&params);
     params.unk_0x1D = -1;
-    Mtx_setRotationScale(mtx, lbl_805404C0, lbl_805404C4 * (lbl_805404C8 * (lbl_805404CC - self->mScale)), lbl_805404C0, self->mScale);
+    Mtx_setScaleRotation(mtx, self->mScale, lbl_805404C0, lbl_805404C4 * (lbl_805404C8 * (lbl_805404CC - self->mScale)), lbl_805404C0);
     Mtx_setTranslation(mtx, 0.0f, 0.0f, 0.0f);
     params.mMtx = &mtx;
     fn_801F06F0(self, lbl_8046C10C, self->unk_0x25C + 0x129, lbl_805404CC, lbl_805404CC, &params, -1);

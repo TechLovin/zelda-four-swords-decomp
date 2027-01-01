@@ -75,10 +75,46 @@ static inline u8 Vec3f_isNear(const Vec3f* a, const Vec3f* b, f32 range) {
     return result;
 }
 
+static inline f32 UnkPlayer_getInput(const UnkPlayer* player) {
+    return fn_8022C6AC(player->mIndex);
+}
+
 static inline f32 Vec3f_lengthSq(const Vec3f* v) {
     return v->x * v->x + v->y * v->y + v->z * v->z;
 }
 
 static inline BOOL Vec3f_isZero(const Vec3f* v) {
     return Vec3f_lengthSq(v) <= lbl_8054035C * FLT_EPSILON;
+}
+
+void fn_8027EEB4(UnkPlayer* player) {
+    if ((!fn_80240808(player) || !fn_80234ECC(fn_80240644(player))) && fn_80250D30(player)) {
+        fn_80251AEC(player, 0xD);
+    } else if (player->unk_0x1240 != 3 && player->unk_0xBF0->unk_0xB7 != 0 && Vec3f_isZero(&player->unk_0x368) &&
+               player->unk_0xBF0->unk_0xA0 == 0) {
+        fn_80251AEC(player, 0);
+        player->mFrameTimer = 0;
+    } else if (player->unk_0xBF0->unk_0xB7 != 0 && fn_8022C6AC(player->mIndex) == 0.0f &&
+               player->unk_0xBF0->unk_0xA0 == 0) {
+        player->mFrameTimer = 0;
+    } else if (player->unk_0xBF0->unk_0xB7 == 0 &&
+               Vec3f_isNear(&player->mPos, &player->mPrevPos, lbl_8054035C * FLT_EPSILON) &&
+               player->unk_0xBF0->unk_0xA0 == 0 && player->unk_0x434 == 0) {
+        fn_80251AEC(player, 0);
+        player->mFrameTimer = 0;
+    } else {
+        if (player->unk_0xBF0->unk_0xB7 != 0) {
+            if (player->mFrameTimer % 3 == 0) {
+                player->mFrameTimer += 2;
+            } else {
+                player->mFrameTimer++;
+            }
+        } else {
+            player->mFrameTimer++;
+        }
+        if (player->mFrameTimer >= 0x18) {
+            player->mFrameTimer = 0;
+        }
+    }
+    player->mFrame = player->mFrameTimer / 3;
 }

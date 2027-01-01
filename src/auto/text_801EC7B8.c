@@ -107,6 +107,11 @@ static inline f32 getCrossingTime(s32 player, f32 goalX) {
     return time;
 }
 
+typedef struct UnkCrossings {
+    /* 0x0 */ u8 crossed[4]; // for each player
+    /* 0x4 */ f32 times[4];
+} UnkCrossings;
+
 /* index of the player who crossed the line first, -1 if none did */
 static inline s32 findFirst(const u8* crossed, const f32* times, s32 count) {
     f32 minTime = lbl_80539D40[0];

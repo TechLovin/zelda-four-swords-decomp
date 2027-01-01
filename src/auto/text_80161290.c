@@ -122,10 +122,6 @@ static inline u8 getSlotFlags() {
     return lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x73;
 }
 
-static inline u8 UnkStruct_80529DEC_getCount(const UnkStruct_80529DEC* self) {
-    return self->unk_0x24F;
-}
-
 static inline void setSlotFlags(UnkEntry_8050EC80* slot, u8 flags) {
     slot->unk_0x73 |= flags;
 }

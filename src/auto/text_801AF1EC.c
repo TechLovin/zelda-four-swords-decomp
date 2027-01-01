@@ -103,8 +103,49 @@ static inline void setRectD(UnkActor* self, f32 x1, f32 y1, f32 x2, f32 y2) {
     Rect_set(&self->unk_0x060, x1, y1, x2, y2);
 }
 
-static inline void Rect_setAround(Rect* self, f32 x, f32 y, f32 x1, f32 y1, f32 x2, f32 y2) {
-    Rect_set(self, x1 + x, y1 + y, x2 + x, y2 + y);
+static inline void Vec2f_set(Vec2f* self, f32 x, f32 y) {
+    self->x = x;
+    self->y = y;
+}
+
+static inline void setRectE(UnkActor* self, f32 x1, f32 y1, f32 x2, f32 y2) {
+    f32 x = self->unk_0x26C.x;
+    f32 y = self->unk_0x26C.y;
+
+    Vec2f_set((Vec2f*)&self->unk_0x060.x1, x1 + x, y1 + y);
+    Vec2f_set((Vec2f*)&self->unk_0x060.x2, x2 + x, y2 + y);
+}
+
+static inline void setRectF(UnkActor* self, f32 x1, f32 y1, f32 x2, f32 y2) {
+    f32 x = self->unk_0x26C.x;
+    f32 y = self->unk_0x26C.y;
+    f32 left = x1 + x;
+    f32 top = y1 + y;
+    f32 right = x2 + x;
+    f32 bottom = y2 + y;
+
+    self->unk_0x060.x1 = left;
+    self->unk_0x060.y1 = top;
+    self->unk_0x060.x2 = right;
+    self->unk_0x060.y2 = bottom;
+}
+
+static inline void setRectG(UnkActor* self, f32 x1, f32 y1, f32 x2, f32 y2) {
+    f32 bottom;
+    f32 right;
+    f32 top;
+    f32 left;
+    f32 y = self->unk_0x26C.y;
+    f32 x = self->unk_0x26C.x;
+
+    left = x1 + x;
+    top = y1 + y;
+    right = x2 + x;
+    bottom = y2 + y;
+    self->unk_0x060.x1 = left;
+    self->unk_0x060.y1 = top;
+    self->unk_0x060.x2 = right;
+    self->unk_0x060.y2 = bottom;
 }
 
 /* rect around unk_0x26C */
@@ -141,26 +182,15 @@ void fn_801AF1EC(UnkActor* self) {
     case 0:
     case 4:
         if (state == 0) {
-            f32 baseX = self->unk_0x26C.x;
-            f32 baseY = self->unk_0x26C.y;
-
-            self->unk_0x060.x1 = lbl_8053E868 + baseX;
-            self->unk_0x060.y1 = lbl_8053E86C + baseY;
-            self->unk_0x060.x2 = lbl_8053E84C + baseX;
-            self->unk_0x060.y2 = lbl_8053E864 + baseY;
+            setRectA(self, lbl_8053E868, lbl_8053E86C, lbl_8053E84C, lbl_8053E864);
         } else {
-            f32 baseX = self->unk_0x26C.x;
-            f32 baseY = self->unk_0x26C.y;
-
-            Rect_set(&self->unk_0x060, lbl_8053E86C + baseX, lbl_8053E874 + baseY, lbl_8053E864 + baseX,
-                     lbl_8053E870 + baseY);
+            setRectB(self, lbl_8053E86C, lbl_8053E874, lbl_8053E864, lbl_8053E870);
         }
         self->unk_0x080 = self->unk_0x060;
         fn_801F2B7C(self, -100, -1, 1);
         break;
     case 2:
-        Rect_setAround(&self->unk_0x060, self->unk_0x26C.x, self->unk_0x26C.y, lbl_8053E87C, lbl_8053E87C,
-                       lbl_8053E878, lbl_8053E878);
+        setRectC(self, lbl_8053E87C, lbl_8053E87C, lbl_8053E878, lbl_8053E878);
         if (player >= 0) {
             fn_801EEC98(self, self->mId, NULL, &direction, NULL, NULL, player, 2);
             if (direction >= 0 && (direction & 2) && fn_801F305C(self)) {
@@ -170,19 +200,12 @@ void fn_801AF1EC(UnkActor* self) {
         }
         /* fallthrough */
     case 1:
-        Rect_set(&self->unk_0x060, lbl_8053E884, lbl_8053E86C, lbl_8053E880, lbl_8053E864);
-        Rect_move(&self->unk_0x060, self->unk_0x26C.x, self->unk_0x26C.y);
+        setRectD(self, lbl_8053E884, lbl_8053E86C, lbl_8053E880, lbl_8053E864);
         self->unk_0x080 = self->unk_0x060;
         fn_801F2B7C(self, -100, -1, 1);
         break;
-    case 6: {
-        f32 baseX = self->unk_0x26C.x;
-        f32 baseY = self->unk_0x26C.y;
-
-        self->unk_0x060.x1 = lbl_8053E87C + baseX;
-        self->unk_0x060.y1 = lbl_8053E87C + baseY;
-        self->unk_0x060.x2 = lbl_8053E878 + baseX;
-        self->unk_0x060.y2 = lbl_8053E878 + baseY;
+    case 6:
+        setRectB(self, lbl_8053E87C, lbl_8053E87C, lbl_8053E878, lbl_8053E878);
         if (player >= 0) {
             fn_801EEC98(self, self->mId, NULL, &direction, NULL, NULL, player, 2);
             if (direction >= 0 && !(direction & 2) && fn_801F305C(self)) {
@@ -190,7 +213,6 @@ void fn_801AF1EC(UnkActor* self) {
                 return;
             }
         }
-    }
         /* fallthrough */
     case 5:
         Rect_setAround(&self->unk_0x060, self->unk_0x26C.x, self->unk_0x26C.y, lbl_8053E86C, lbl_8053E884,

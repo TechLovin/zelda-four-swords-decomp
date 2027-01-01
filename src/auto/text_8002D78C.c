@@ -405,6 +405,24 @@ void fn_8002DC74(JASSoundParams* __restrict self, const JASSoundParams* __restri
     self->mDolby = a->mDolby + b->mDolby;
 }
 
+typedef struct JASWaveGroup JASWaveGroup;
+
+/* JAudio2's JASBasicWaveBank; its fields are in text_8002E90C.c */
+typedef struct JASBasicWaveBank {
+    /* 0x00 */ u8 unk_0x00[0x2C];
+} JASBasicWaveBank; /* size = 0x2C */
+
+JASBasicWaveBank* fn_8002E90C(JASBasicWaveBank* self);              /* JASBasicWaveBank::JASBasicWaveBank */
+JASWaveGroup* fn_8002EA3C(JASBasicWaveBank* self, u32 index);       /* JASBasicWaveBank::getWaveGroup */
+void fn_8002EA60(JASBasicWaveBank* self, u32 count, JKRHeap* heap); /* JASBasicWaveBank::setGroupCount */
+void fn_8002EB40(JASBasicWaveBank* self, s32 count, JKRHeap* heap); /* JASBasicWaveBank::setWaveTableSize */
+void fn_8002ED08(JASWaveGroup* self, u32 count, JKRHeap* heap);     /* JASWaveGroup::setWaveCount */
+
+#pragma cplusplus on
+/* JASWaveGroup::setWaveInfo */
+extern "C" void fn_8002EEC4(JASWaveGroup* self, s32 index, u32 waveId, const JASWaveInfo* info);
+#pragma cplusplus reset
+
 void* fn_8002DD34(const void* stream, JKRHeap* heap); /* JASWSParser::createBasicWaveBank */
 void* fn_8002DF5C(const void* stream, JKRHeap* heap); /* JASWSParser::createSimpleWaveBank */
 

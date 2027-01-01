@@ -69,3 +69,89 @@ static inline u8 UnkBox_containsBox(const UnkBox* box, f32 left, f32 top, f32 ri
     }
     return result;
 }
+
+u8 fn_801CFD68(UnkActor* self, s32 direction, f32 distance) {
+    Vec3f pos;
+    Vec3f point;
+    f32 left;
+    f32 right;
+    f32 bottom;
+    f32 top;
+    f32 width;
+    f32 height;
+    f32 y;
+    s32 layer;
+    s32 columns;
+    s32 rows;
+    s32 i;
+    s32 j;
+
+    Vec3f_copy(&pos, &self->mPos);
+    distance = lbl_8053EFE4 * distance;
+    switch (direction) {
+    case 0:
+        pos.x += distance;
+        break;
+    case 1:
+        pos.x -= distance;
+        break;
+    case 2:
+        pos.y += distance;
+        break;
+    case 3:
+        pos.y -= distance;
+        break;
+    }
+
+    left = self->unk_0x80.left;
+    top = self->unk_0x80.top;
+    right = self->unk_0x80.right;
+    bottom = self->unk_0x80.bottom;
+    switch (direction) {
+    case 0:
+    case 1:
+        right = distance;
+        left = -distance;
+        break;
+    case 2:
+    case 3:
+        top = -distance;
+        bottom = distance;
+        break;
+    }
+
+    y = pos.y - self->mPos.z;
+    left += pos.x;
+    right += pos.x;
+    top += y;
+    bottom += y;
+    layer = self->mLayer;
+    if (!UnkBox_containsBox(getBox(layer), left, top, right, bottom)) {
+        return TRUE;
+    }
+
+    width = right - left;
+    if (width < lbl_8053EFC4 || (height = bottom - top) < lbl_8053EFC4) {
+        return TRUE;
+    }
+
+    point.x = left;
+    point.y = top;
+    point.z = lbl_8053EFC4;
+    columns = (s32)(lbl_8053EFF8 * width) + 2;
+    rows = (s32)(lbl_8053EFF8 * height) + 2;
+    for (i = 0; i < rows; i++) {
+        point.x = left;
+        if (i == rows - 1) {
+            point.y = bottom;
+        }
+        for (j = 0; j < columns; j++) {
+            if (j == columns - 1) {
+                point.x = right;
+            }
+            point.x += lbl_8053EFDC;
+        }
+        point.y += lbl_8053EFDC;
+    }
+    return FALSE;
+}

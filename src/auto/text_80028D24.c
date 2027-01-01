@@ -220,6 +220,19 @@ private:
 /* JASMemChunkPool<1024, JASThreadingModel::ObjectLevelLockable>, same as in text_80028268.c */
 struct JASMemChunkPool {
     struct MemoryChunk {
+        MemoryChunk(MemoryChunk* next) {
+            mNextChunk = next;
+            mUsedSize = 0;
+            mChunks = 0;
+        }
+        u32 getFreeSize() { return sizeof(mBuffer) - mUsedSize; }
+        void revive() { mUsedSize = 0; }
+        void* alloc(u32 size) {
+            u8* ptr = mBuffer + mUsedSize;
+            mUsedSize += size;
+            mChunks++;
+            return ptr;
+        }
         bool checkArea(void* ptr) { return mBuffer <= (u8*)ptr && (u8*)ptr < mBuffer + sizeof(mBuffer); }
         void free(void* ptr) { mChunks--; }
         bool isEmpty() { return mChunks == 0; }

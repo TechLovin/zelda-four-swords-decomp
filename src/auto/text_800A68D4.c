@@ -3406,6 +3406,107 @@ extern "C" bool fn_800AB21C(J2DTevBlock8* self, u8 num) {
     return true;
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+extern "C" bool fn_800AB2FC(J2DTevBlock8* self, u32 index, const ResTIMG* img, JUTPalette* palette) {
+    if (index >= 8 || img == NULL) {
+        return false;
+    }
+
+    JUTTexture* texture;
+    u8 textureNum;
+    for (textureNum = 0; textureNum < 8; textureNum++) {
+        if (self->mTexture[textureNum] == NULL || self->mTexture[textureNum]->mTexInfo == NULL) {
+            break;
+        }
+    }
+    if (textureNum < index) {
+        return false;
+    }
+    if (textureNum == 8) {
+        return false;
+    }
+
+    u8 tlutName = 0;
+    if (img->indexTexture != 0 && palette == NULL) {
+        u8 usedTluts = 0;
+        for (int i = 0; i < 7; i++) {
+            if (self->mTexture[i] != NULL) {
+                const ResTIMG* otherImg = self->mTexture[i]->getTexInfo();
+                if (otherImg != NULL && otherImg->indexTexture != 0) {
+                    s32 base = 0;
+                    s32 otherTlut = self->mTexture[i]->mTlutName;
+                    if (otherTlut >= 0x10) {
+                        base = 0x10;
+                    }
+                    u8 tlut = otherTlut - base;
+                    if (tlut < 8) {
+                        usedTluts |= 1 << tlut;
+                    }
+                }
+            }
+        }
+        for (u8 i = 0; i < 8; i++) {
+            if ((usedTluts & (1 << i)) == 0) {
+                tlutName = i;
+                break;
+            }
+        }
+    }
+
+    texture = self->mTexture[textureNum];
+    if (texture == NULL) {
+        JUTTexture* newTexture = new JUTTexture(img, tlutName);
+        if (newTexture == NULL) {
+            return false;
+        }
+        if (palette != NULL) {
+            fn_80092584(newTexture, img, palette);
+        }
+        for (u8 i = 7; i > index; i--) {
+            self->mTexture[i] = self->mTexture[i - 1];
+            self->mPalette[i] = self->mPalette[i - 1];
+            self->mTexNo[i] = self->mTexNo[i - 1];
+        }
+        self->mTexture[index] = newTexture;
+        self->shiftDeleteFlag(index, true);
+        self->mUndeleteFlag |= 1 << index;
+    } else {
+        if (palette == NULL) {
+            fn_800923D8(texture, img, tlutName);
+        } else {
+            fn_80092584(texture, img, palette);
+        }
+        u8 undeleteFlag[8];
+        undeleteFlag[0] = self->mUndeleteFlag & 1;
+        undeleteFlag[1] = (self->mUndeleteFlag >> 1) & 1;
+        undeleteFlag[2] = (self->mUndeleteFlag >> 2) & 1;
+        undeleteFlag[3] = (self->mUndeleteFlag >> 3) & 1;
+        undeleteFlag[4] = (self->mUndeleteFlag >> 4) & 1;
+        undeleteFlag[5] = (self->mUndeleteFlag >> 5) & 1;
+        undeleteFlag[6] = (self->mUndeleteFlag >> 6) & 1;
+        undeleteFlag[7] = (self->mUndeleteFlag >> 7) & 1;
+        for (u8 i = textureNum; i > index; i--) {
+            self->mTexture[i] = self->mTexture[i - 1];
+            self->mPalette[i] = self->mPalette[i - 1];
+            self->mTexNo[i] = self->mTexNo[i - 1];
+            undeleteFlag[i] = undeleteFlag[i - 1];
+        }
+        self->mTexture[index] = texture;
+        self->mUndeleteFlag = 0;
+        for (u8 i = 0; i < 8; i++) {
+            if (undeleteFlag[i] != 0) {
+                self->mUndeleteFlag |= 1 << i;
+            }
+        }
+        self->mUndeleteFlag |= 1 << index;
+    }
+    self->mPalette[index] = 0;
+    self->mTexNo[index] = 0xFFFF;
+    return true;
+}
+#pragma pop
+
 extern "C" bool fn_800AB6C4(J2DTevBlock8* self, u32 index, JUTTexture* texture) {
     if (index >= 8 || texture == NULL) {
         return false;

@@ -257,30 +257,27 @@ static inline u8 isNearZero(f32 value, f32 range) {
     return result;
 }
 
-static inline u8 Vec2f_isNear(const Vec2f* a, const Vec2f* b, f32 range) {
-    u8 result = FALSE;
-
-    if (isNearZero(a->x - b->x, range) && isNearZero(a->y - b->y, range)) {
-        result = TRUE;
-    }
-    return result;
-}
-
-static inline u8 Vec2f_equals(const Vec2f* a, const Vec2f* b) {
-    return Vec2f_isNear(a, b, lbl_80541120 * lbl_80539D44[0]);
-}
-
-static inline Vec2f* getEntryKey(s32 index) {
-    return &lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[index];
-}
-
 static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
     v->x = x;
     v->y = y;
 }
 
+#pragma cplusplus on
+static inline u8 Vec2f_isNear(const Vec2f& a, const Vec2f& b, f32 range) {
+    u8 result = FALSE;
+
+    if (isNearZero(a.x - b.x, range) && isNearZero(a.y - b.y, range)) {
+        result = TRUE;
+    }
+    return result;
+}
+
+static inline const Vec2f& getEntryKey(s32 index) {
+    return lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[index];
+}
+
 #pragma exceptions on
-u8 fn_802D6D70(void* scene, const Vec2f* pos, const Vec2f* key, u32 params, u32 id) {
+extern "C" u8 fn_802D6D70(void* scene, const Vec2f& pos, const Vec2f& key, u32 params, u32 id) {
     u8 result = FALSE;
     s32 i;
 
@@ -295,8 +292,8 @@ u8 fn_802D6D70(void* scene, const Vec2f* pos, const Vec2f* key, u32 params, u32 
     if (!result) {
         for (i = 0; i < 8; i++) {
             if (lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13128[i] == -1) {
-                Vec2f_set(&lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x130E8[i], pos->x, pos->y);
-                Vec2f_set(&lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[i], key->x, key->y);
+                Vec2f_set(&lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x130E8[i], pos.x, pos.y);
+                Vec2f_set(&lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13148[i], key.x, key.y);
                 lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13128[i] = params;
                 lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x13188[i] = id;
                 break;

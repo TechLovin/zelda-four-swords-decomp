@@ -1024,6 +1024,7 @@ public:
         fn_800D38C0(this);
     }
     /* 0x08 */ virtual void reset(J3DTevBlock* block);
+    virtual ~J3DTevBlock2Obj();
 
     /* 0x04 */ u32 mTexNoOffset;
     /* 0x08 */ u16 mTexNo[2];

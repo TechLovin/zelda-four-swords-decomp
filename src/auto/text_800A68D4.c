@@ -6613,8 +6613,9 @@ extern "C" void fn_800B567C(J2DPictureEx* self, J2DAnmTevRegKey* anm) {
 }
 #pragma cplusplus reset
 
-void fn_800B56A8(J2DPictureEx* self, void* arg1) {
-    self->unk_0x19C = arg1;
+/* J2DPictureEx::setAnimation(J2DAnmVisibilityFull*) */
+void fn_800B56A8(J2DPictureEx* self, J2DAnmVisibilityFull* anm) {
+    self->unk_0x19C = anm;
 }
 
 #pragma cplusplus on

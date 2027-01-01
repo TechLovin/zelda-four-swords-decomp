@@ -25,11 +25,14 @@ struct Vec3f {
     /* 0x8 */ f32 z;
 }; // size 0xC
 
+struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+}; // size 0x8
+
 struct Box2f {
-    /* 0x0 */ f32 minX;
-    /* 0x4 */ f32 minY;
-    /* 0x8 */ f32 maxX;
-    /* 0xC */ f32 maxY;
+    /* 0x0 */ Vec2f min;
+    /* 0x8 */ Vec2f max;
 }; // size 0x10
 
 struct UnkScene {
@@ -58,72 +61,5 @@ UnkScene* fn_802D6A9C(void);
 
 #pragma cplusplus on
 extern "C" void fn_802BDCC0(UnkActor* self) {
-    s32 layer = self->mLayer;
-    if (layer < 8) {
-        self->unk_0x23C = fn_802D6A9C()->getLayerBox(layer);
-        return;
-    }
-
-    Vec3f point(self->mPos);
-    u32 x = fn_80067334(point.x) & ~7;
-    u32 y = fn_80067334(point.y) & ~7;
-
-    point.set(x, y, 0.0f);
-    for (s32 i = 0; i < 64; i++) {
-        if (point.x >= 512.0f) {
-            point.x = 512.0f;
-            break;
-        }
-        u16 tile = fn_80226850(&point, self->mLayer);
-        if (tile >= 8 && tile < 16 && (tile & 1)) {
-            break;
-        }
-        point.x += 8.0f;
-    }
-    self->unk_0x23C.maxX = point.x;
-
-    point.x = x;
-    for (s32 i = 0; i < 64; i++) {
-        if (point.x < 8.0f) {
-            point.x = 0.0f;
-            break;
-        }
-        u16 tile = fn_80226850(&point, self->mLayer);
-        if (tile >= 8 && tile < 16 && (tile & 1)) {
-            point.x += 8.0f;
-            break;
-        }
-        point.x -= 8.0f;
-    }
-    self->unk_0x23C.minX = point.x;
-
-    point.set(x, y, 0.0f);
-    for (s32 i = 0; i < 64; i++) {
-        if (point.y >= 512.0f) {
-            point.y = 512.0f;
-            break;
-        }
-        u16 tile = fn_80226850(&point, self->mLayer);
-        if (tile >= 8 && tile < 16 && (tile & 1)) {
-            break;
-        }
-        point.y += 8.0f;
-    }
-    self->unk_0x23C.maxY = point.y;
-
-    point.y = y;
-    for (s32 i = 0; i < 64; i++) {
-        if (point.y < 8.0f) {
-            point.y = 0.0f;
-            break;
-        }
-        u16 tile = fn_80226850(&point, self->mLayer);
-        if (tile >= 8 && tile < 16 && (tile & 1)) {
-            point.y += 8.0f;
-            break;
-        }
-        point.y -= 8.0f;
-    }
-    self->unk_0x23C.minY = point.y;
 }
 #pragma cplusplus reset

@@ -54,3 +54,88 @@ TBox2* fn_80095FB4(J2DPane* self); // J2DPane::getGlbBounds
 u32 fn_80309C4C(void* self, u32 mask, s32 playerCount);
 void fn_80458880(void* self, u32 arg1, s8 arg2);
 }
+
+extern "C" void fn_803AC998(UnkActor_803AC998* self) {
+    self->mTimer--;
+    if (fn_80309C4C(lbl_8053AD30, 0x100, -1)) {
+        if (self->mTimer >= 60) {
+            if (self->unk_0x450 < 2) {
+                self->unk_0x098->mVisible = FALSE;
+                f32 x = fn_80095FB4(self->unk_0x098)->x0;
+                self->unk_0x098->move(x, self->unk_0x408);
+            } else {
+                if (self->unk_0x094->mVisible) {
+                    self->unk_0x094->mVisible = FALSE;
+                    f32 x = fn_80095FB4(self->unk_0x094)->x0;
+                    self->unk_0x094->move(x, self->unk_0x400);
+                }
+                if (self->unk_0x0A0->mVisible) {
+                    self->unk_0x0A0->mVisible = FALSE;
+                    f32 x = fn_80095FB4(self->unk_0x0A0)->x0;
+                    self->unk_0x0A0->move(x, self->unk_0x410);
+                }
+            }
+            self->unk_0x0A4->mVisible = TRUE;
+            f32 x = fn_80095FB4(self->unk_0x0A4)->x0;
+            self->unk_0x0A4->move(x, self->unk_0x40C);
+            fn_80458880(lbl_8053AF80, 0x2C, -1);
+        }
+        self->mTimer = 0;
+    }
+
+    s32 timer = self->mTimer;
+    if (timer == 0) {
+        self->mTimer = 150;
+        self->mState = 0x1D;
+    } else if (timer >= 138) {
+        f32 offset = lbl_80543404 * ((f32)(12 - (timer - 138)) / lbl_80543408);
+        if (self->unk_0x450 < 2) {
+            f32 x = fn_80095FB4(self->unk_0x098)->x0;
+            self->unk_0x098->move(x, self->unk_0x408 + offset);
+        } else {
+            if (self->unk_0x094->mVisible) {
+                f32 x = fn_80095FB4(self->unk_0x094)->x0;
+                self->unk_0x094->move(x, self->unk_0x400 + offset);
+            }
+            if (self->unk_0x0A0->mVisible) {
+                f32 x = fn_80095FB4(self->unk_0x0A0)->x0;
+                self->unk_0x0A0->move(x, self->unk_0x410 + offset);
+            }
+        }
+        if (self->mTimer == 138) {
+            if (self->unk_0x450 < 2) {
+                self->unk_0x098->mVisible = FALSE;
+            } else {
+                if (self->unk_0x094->mVisible) {
+                    self->unk_0x094->mVisible = FALSE;
+                }
+                if (self->unk_0x0A0->mVisible) {
+                    self->unk_0x0A0->mVisible = FALSE;
+                }
+            }
+            self->unk_0x0A4->mVisible = TRUE;
+            f32 x = fn_80095FB4(self->unk_0x0A4)->x0;
+            self->unk_0x0A4->move(x, self->unk_0x40C + offset);
+        }
+    } else if (timer >= 128) {
+        f32 x = fn_80095FB4(self->unk_0x0A4)->x0;
+        f32 offset = lbl_80543404 * ((f32)(timer - 128) / lbl_80543408);
+        self->unk_0x0A4->move(x, self->unk_0x40C + offset);
+        if (self->mTimer == 128) {
+            if (self->unk_0x450 < 2) {
+                x = fn_80095FB4(self->unk_0x098)->x0;
+                self->unk_0x098->move(x, self->unk_0x408);
+            } else {
+                if (self->unk_0x094->mVisible) {
+                    x = fn_80095FB4(self->unk_0x094)->x0;
+                    self->unk_0x094->move(x, self->unk_0x400);
+                }
+                if (self->unk_0x0A0->mVisible) {
+                    x = fn_80095FB4(self->unk_0x0A0)->x0;
+                    self->unk_0x0A0->move(x, self->unk_0x410);
+                }
+            }
+            fn_80458880(lbl_8053AF80, 0x2C, -1);
+        }
+    }
+}

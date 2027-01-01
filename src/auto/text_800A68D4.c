@@ -1715,6 +1715,243 @@ void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32
 void fn_800B5CCC(J2DTexMtx* self, u32 index); /* J2DTexMtx::load(u32) */
 }
 
+#define J2D_DECLS_AT_TOP
+/* the GX write gather pipe */
+typedef union PPCWGPipe {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    s16 s16;
+    f32 f32;
+} PPCWGPipe;
+
+#define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
+
+static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
+}
+
+static inline void GXColor1u32(const u32 color) {
+    GXWGFifo.u32 = color;
+}
+
+static inline void GXTexCoord2s16(const s16 s, const s16 t) {
+    GXWGFifo.s16 = s;
+    GXWGFifo.s16 = t;
+}
+
+/* The preset TEV stage settings a J2DPictureEx can use (index into setStage's tables) */
+typedef enum J2DPictureExStage {
+    J2DPICTUREEX_STAGE_TEXTURE,               // texture * vertex color
+    J2DPICTUREEX_STAGE_INTENSITY,             // the same, for a texture without alpha
+    J2DPICTUREEX_STAGE_BLEND_FIRST,           // texture * blend ratio
+    J2DPICTUREEX_STAGE_BLEND_NEXT,            // the same, added to the previous stage
+    J2DPICTUREEX_STAGE_MODULATE,              // previous stage * vertex color
+    J2DPICTUREEX_STAGE_BLACK_WHITE_TEXTURE,   // black to white by the texture
+    J2DPICTUREEX_STAGE_BLACK_WHITE_INTENSITY, // the same, for a texture without alpha
+    J2DPICTUREEX_STAGE_BLACK_WHITE_BLEND      // black to white by the previous stage
+} J2DPictureExStage;
+
+/* TEV inputs and operation of one J2DPictureExStage */
+typedef struct J2DPictureExStageArgs {
+    /* 0x0 */ u8 a, b, c, d;
+} J2DPictureExStageArgs; // size 0x4
+
+typedef struct J2DPictureExStageOp {
+    /* 0x0 */ u8 op, bias, scale, clamp, reg;
+} J2DPictureExStageOp; // size 0x5
+
+typedef struct J2DAnmTransform J2DAnmTransform;
+
+extern "C" {
+void* fn_8009DB08(const char* name);
+void fn_800B407C(J2DPictureEx* self, u8 textureNum);
+/* J2DPictureEx::insertCommon */
+void fn_800B2508(J2DPictureEx* self, u8 index, f32 blend);
+/* J2DPictureEx::isInsert */
+bool fn_800B283C(const J2DPictureEx* self, u8 index);
+/* J2DPictureEx::isRemove */
+bool fn_800B2C0C(J2DPictureEx* self, u8 index);
+/* J2DPictureEx::setTevOrder */
+void fn_800B38C4(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool hasBlackWhite);
+/* J2DPictureEx::setTevStage */
+void fn_800B3AC0(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool hasBlackWhite);
+/* J2DPictureEx::setStage(J2DTevStage*, stage_enum) */
+void fn_800B3D7C(J2DPictureEx* self, J2DTevStage* stage, J2DPictureExStage type);
+/* J2DPictureEx::setTevKColorSel */
+void fn_800B4520(J2DPictureEx* self, u8 stageNum);
+/* J2DPictureEx::setTevKAlphaSel */
+void fn_800B45D0(J2DPictureEx* self, u8 stageNum);
+/* J2DPictureEx::shiftSetBlendRatio */
+void fn_800B4680(J2DPictureEx* self, u8 index, f32 blend, bool isColor, bool insert);
+/* J2DPictureEx::getBlackWhite */
+bool fn_800B5184(const J2DPictureEx* self, JUTColor* black, JUTColor* white);
+/* JUTTexture::storeTIMG */
+void fn_800925B8(JUTTexture* self, const ResTIMG* img, JUTPalette* palette, s32 tlutName);
+s32 fn_8009A69C(J2DPictureEx* self, const ResTIMG* img, u8 index);
+/* J2DPane::setCullBack(GXCullMode) */
+void fn_80096578(struct J2DPane* self, GXCullMode cullMode);
+/* J2DPane::setAnimation(J2DAnmTransform*) */
+void fn_80096B7C(struct J2DPane* self, struct J2DAnmTransform* anm);
+/* J2DPane::setAnimation(J2DAnmBase*) */
+void fn_80096A94(struct J2DPane* self, J2DAnmBase* anm);
+/* J2DPane::animationPane */
+const J2DAnmTransform* fn_80096E40(J2DTextBoxEx* self, const J2DAnmTransform* transform);
+/* J2DMaterial::setAnimation(J2DAnmTextureSRTKey*) */
+void fn_800AF738(J2DMaterial* self, J2DAnmTextureSRTKey* anm);
+/* J2DMaterial::setAnimation(J2DAnmTexPattern*) */
+void fn_800AF8DC(J2DMaterial* self, J2DAnmTexPattern* anm);
+/* J2DMaterial::setAnimation(J2DAnmTevRegKey*) */
+void fn_800AFA70(J2DMaterial* self, J2DAnmTevRegKey* anm);
+/* J2DAnmVisibilityFull::getVisibility */
+void fn_800B95C0(const J2DAnmVisibilityFull* self, u16 index, u8* visible);
+/* J2DTextBoxEx::isSetBlackWhite */
+bool fn_800B7578(const J2DTextBoxEx* self, JUTColor black, JUTColor white);
+}
+
+/* J2DTextBoxEx::setTevOrder */
+static inline void J2DTextBoxEx_setTevOrder(J2DTextBoxEx* self, bool twoStages) {
+    /* high byte: texture coordinate and map, low byte: color channel */
+    u16 tevOrder[2];
+
+    if (!twoStages) {
+        tevOrder[0] = 0x0004;
+        tevOrder[1] = 0xFFFF;
+    } else {
+        tevOrder[0] = 0x00FF;
+        tevOrder[1] = 0xFF04;
+    }
+    for (u8 i = 0; i < 2; i++) {
+        if (self->mMaterial->getTevBlock()->getMaxStage() > i) {
+            s32 orderInfo = tevOrder[i];
+            u8 texID = orderInfo >> 8;
+            J2DTevOrder order;
+            order.mTexCoordID = texID;
+            order.mTexMapID = texID;
+            order.mColorChannelID = orderInfo;
+            self->mMaterial->getTevBlock()->setTevOrder(i, order);
+        }
+    }
+}
+
+/* Cubic between two keys: (time, value, tangent) */
+static inline f32 J3DHermiteInterpolation(f32 frame, f32 time0, f32 value0, f32 tangent0, f32 time1, f32 value1,
+                                          f32 tangent1) {
+    f32 elapsed = frame - time0;
+    f32 t = elapsed / (time1 - time0);
+    f32 t2 = t * t;
+    f32 doubleT = t + t;
+    f32 t2MinusT = t2 - t;
+    f32 value = value0 + (doubleT * t2MinusT - t2) * (value0 - value1);
+    f32 slope = t * tangent0 - (tangent0 + tangent0 * t2MinusT + tangent1 * t2MinusT);
+
+    return value - elapsed * slope;
+}
+
+/* The same cubic for s16 keys */
+static inline f32 J3DHermiteInterpolationS(f32 frame, const s16* time0, const s16* value0, const s16* tangent0,
+                                           const s16* time1, const s16* value1, const s16* tangent1) {
+    f32 start = *time0;
+    f32 length = *time1 - start;
+    f32 from = *value0;
+    f32 to = *value1;
+    f32 t = (frame - start) / length;
+    f32 slope = *tangent0;
+    f32 excess = (to - from) - length * slope;
+    f32 t2 = t * t;
+    f32 cubic = t2 * (*tangent1 * length + from - to - excess);
+
+    return excess * t2 + ((length * slope + cubic) * t + from) - cubic;
+}
+
+#define GX_LOAD_INDX_A 0x20
+#define GX_LOAD_INDX_B 0x28
+
+static inline void J3DFifoLoadIndx(u8 cmd, u16 index, u16 addr) {
+    GXWGFifo.u8 = cmd;
+    GXWGFifo.u16 = index;
+    GXWGFifo.u16 = addr;
+}
+
+typedef struct J3DTexCoordScaleInfo {
+    /* 0x0 */ u16 mScaleS;
+    /* 0x2 */ u16 mScaleT;
+    /* 0x4 */ u16 mWrapS;
+    /* 0x6 */ u16 mWrapT;
+} J3DTexCoordScaleInfo; // size 0x8
+
+typedef struct J3DSys {
+    /* 0x000 */ Mtx mViewMtx;
+    /* 0x030 */ u8 unk_0x30[0x4];
+    /* 0x034 */ u32 mFlags;
+    /* 0x038 */ struct J3DModel* mModel;
+    /* 0x03C */ struct J3DMatPacket* mMatPacket;
+    /* 0x040 */ struct J3DShapePacket* mShapePacket;
+    /* 0x044 */ struct J3DShape* mShape;
+    /* 0x048 */ struct J3DDrawBuffer* mDrawBuffer[2];
+    /* 0x050 */ u32 mDrawMode;
+    /* 0x054 */ u32 mMaterialMode;
+    /* 0x058 */ struct J3DTexture* mTexture;
+    /* 0x05C */ u8 unk_0x5C[0xA8];
+    /* 0x104 */ Mtx* mModelDrawMtx;
+    /* 0x108 */ f32 (*mModelNrmMtx)[3][3];
+    /* 0x10C */ void* mVtxPos;
+    /* 0x110 */ void* mVtxNrm;
+    /* 0x114 */ void* mVtxCol;
+    /* 0x118 */ f32* mNBTScale;
+} J3DSys;
+
+typedef struct GXTexObj {
+    u32 dummy[8];
+} GXTexObj; // size 0x20
+
+extern "C" {
+extern u8 lbl_80499B34[];    /* JSUInputStream's vtable */
+extern u8 lbl_80499B48[];    /* JSUInputStream's vtable */
+extern u8 lbl_8049A2E8[];    /* JSURandomInputStream's vtable */
+extern u8 lbl_8049A2FC[];    /* JSURandomInputStream's vtable */
+extern void* lbl_8049A324[]; /* J2DAnmColorKey's vtable */
+extern u8 lbl_8049A34C[];    /* JSURandomInputStream's vtable */
+extern void* lbl_8049A364[]; /* J2DAnmTransformFull's vtable (inferred) */
+
+extern J3DTexCoordScaleInfo lbl_80536E3C[8]; /* J3DSys::sTexCoordScaleTable */
+extern J2DGXColor lbl_80539DB8;              /* ColorBlack (inferred) */
+extern J2DGXColor lbl_80539DBC;              /* ColorWhite (inferred) */
+extern u8 lbl_8049A380[0x10];                /* NullTexData (inferred) */
+extern const f32 lbl_8049A3C0[2][3];         /* IndMtx (inferred) */
+
+void fn_800C19AC(void); /* makeTexCoordTable */
+void fn_800C1B0C(void); /* makeAlphaCmpTable */
+void fn_800C1C3C(void); /* makeZModeTable */
+void fn_800C1D74(void); /* makeTevSwapTable */
+
+void fn_8005C4B0(u8 enable);                  /* GXSetCoPlanar */
+void fn_8005D1E8(s32 chan, J2DGXColor color); /* GXSetChanAmbColor */
+/* GXInitTexObj */
+void fn_8005D6E0(GXTexObj* obj, const void* image, u16 width, u16 height, s32 format, s32 wrapS, s32 wrapT, u8 mipmap);
+void fn_8005DC74(GXTexObj* obj, s32 mapID);                   /* GXLoadTexObj */
+void fn_8005E7CC(s32 indStage, s32 texCoord, s32 texMap);     /* GXSetIndTexOrder */
+void fn_8005F11C(u8 numStages);                               /* GXSetNumTevStages */
+/* GXSetFog */
+void fn_8005F144(s32 type, f32 startZ, f32 endZ, f32 nearZ, f32 farZ, J2DGXColor color);
+void fn_8005F368(u8 enable, u16 center, const void* table);      /* GXSetFogRangeAdj */
+void fn_8005F4E0(u32 updateEnable);                              /* GXSetColorUpdate */
+void fn_8005F50C(u8 updateEnable);                               /* GXSetAlphaUpdate */
+void fn_8005F538(u32 compareEnable, s32 func, u32 updateEnable); /* GXSetZMode */
+void fn_8005F56C(u8 beforeTex);                                  /* GXSetZCompLoc */
+
+/* J3DSys, names inferred from J3DGraphBase */
+void fn_800BAEB8(J3DSys* self); /* reinitGenMode */
+void fn_800BAF04(J3DSys* self); /* reinitLighting */
+void fn_800BAFB0(J3DSys* self); /* reinitTransform */
+void fn_800BB0B4(J3DSys* self); /* reinitTexture */
+void fn_800BB158(J3DSys* self); /* reinitTevStages */
+void fn_800BB460(J3DSys* self); /* reinitIndStages */
+void fn_800BB558(J3DSys* self); /* reinitPixelProc */
+}
+
 /* J2DDataManage::get(const char*) */
 extern "C" void* fn_800A68D4(J2DDataManage* self, const char* name) {
     for (J2DDataManageNode* node = self->mList; node != NULL; node = node->mNext) {

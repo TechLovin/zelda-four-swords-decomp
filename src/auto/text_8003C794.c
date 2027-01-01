@@ -303,7 +303,7 @@ struct UnkPooledAudible : public UnkAudibleChannels {
 #pragma cplusplus on
 struct JAUVec3 {
     JAUVec3() {}
-    void set(const Vec3f& other) {
+    void set(const Vec3f& __restrict other) {
         x = other.x;
         y = other.y;
         z = other.z;
@@ -568,7 +568,7 @@ void* fn_8003CFC0(void** self, s16 shouldDelete) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" JAUAudibleChannels* fn_8003D03C(UnkAudience* self, const Vec3f& pos, JAISoundID id, const Vec3f* velocity, u32 dropMask) {
+extern "C" JAUAudibleChannels* fn_8003D03C(UnkAudience* self, const Vec3f& __restrict pos, JAISoundID id, const Vec3f* velocity, u32 dropMask) {
     dropMask |= ~((1 << self->mNumPlayers) - 1);
     if (dropMask == 0xFFFFFFFF) {
         return 0;

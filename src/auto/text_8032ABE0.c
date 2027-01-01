@@ -141,7 +141,7 @@ static inline s32 getPickupParams(s32 player) {
 static inline void UnkActor_spawnPickup(const UnkActor_8032B0A4* self, s32 player, const Vec3f* pos) {
     void* manager = fn_801F856C();
 
-    fn_801F9484(manager, 'IMUP', self->mLayer, pos, self->mKind + getPickupParams(player), -1, -1);
+    fn_801F9484(manager, 'IMUP', self->mLayer, pos, getPickupParams(player) + self->mKind, -1, -1);
 }
 
 static inline void UnkActor_setPickedUp(UnkActor_8032B0A4* self, s32 player) {

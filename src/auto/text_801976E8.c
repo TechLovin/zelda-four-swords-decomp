@@ -66,3 +66,62 @@ static inline void UnkActor_animate(UnkActor* self) {
         }
     }
 }
+
+void fn_801976E8(UnkActor* self) {
+    s32 i;
+    s32 firstEffect = self->unk_0x094 * 6;
+
+    fn_801F71A4(&self->unk_0x270, lbl_8053E380, lbl_8053E374, lbl_8053E384);
+
+    switch (self->mState) {
+        case 0x4F:
+            lbl_8053ABA0++;
+            self->mState = 0x4F;
+            /* fallthrough */
+        case 0x50:
+            UnkActor_animate(self);
+            if (lbl_8053ABA4 == 2) {
+                for (i = 0; i < 6; i++) {
+                    if (i == 0 || i == 1 || i == 5) {
+                        if (self->mEmitters[i] == NULL) {
+                            self->mEmitters[i] = fn_8013CC50(self->mLayer, &self->mPos, lbl_804A28FC[firstEffect + i], 0, 5, NULL, NULL, 1, lbl_8053E370);
+                        }
+                    } else {
+                        fn_8013CC50(self->mLayer, &self->mPos, lbl_804A28FC[firstEffect + i], 0, 5, NULL, NULL, 1, lbl_8053E370);
+                    }
+                }
+                self->mTimers[1] = 480;
+                self->mState = 0x51;
+            }
+            break;
+        case 0x51:
+            UnkActor_animate(self);
+            if (self->mTimers[1] == 0) {
+                lbl_8053ABA4 = 3;
+                self->mState = 0x52;
+            }
+            break;
+        case 0x52:
+            if (lbl_8053ABA4 == 4) {
+                self->mTargetZ = lbl_8053E388;
+                self->mPos.z = lbl_8053E388;
+                for (i = 0; i < 6; i++) {
+                    if (self->mEmitters[i] != NULL) {
+                        JPAEmitterManager* manager = fn_8013C824()->unk_0x0C;
+
+                        fn_800EC240(manager, self->mEmitters[i]);
+                        self->mEmitters[i] = NULL;
+                    }
+                }
+            }
+            if (lbl_8053ABA4 == 5) {
+                self->mPos.y = self->unk_0x280.y - lbl_8053E38C;
+                self->mPos.x = self->unk_0x280.x;
+                self->mPos.x += lbl_8053E390 * (lbl_8053E394 - self->unk_0x094);
+                self->mFrame = 8;
+            } else {
+                UnkActor_animate(self);
+            }
+            break;
+    }
+}

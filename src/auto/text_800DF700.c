@@ -684,6 +684,7 @@ typedef struct J3DAnmTextureSRTKey {
     /* 0x44 */ u8 unk_0x44[0x34];
     /* 0x78 */ u32 mTexMtxCalcType;
 } J3DAnmTextureSRTKey; /* size = 0x7C, the other fields are in text_800C2710.c */
+#pragma cplusplus reset
 
 extern const J3DTexMtxInfo lbl_80463470; /* j3dDefaultTexMtxInfo */
 

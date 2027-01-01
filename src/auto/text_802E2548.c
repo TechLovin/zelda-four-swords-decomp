@@ -37,9 +37,7 @@ UnkScene* fn_802D6A9C(void);
 const char* fn_802D9C7C(UnkScene* self, s32 arg1, s32 arg2);
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
 
-static inline s32 getValidMapNumber(u8 mapNumber) {
-    s32 number = mapNumber;
-
+static inline s32 getValidMapNumber(s32 number) {
     if (number == 0xFF) {
         number = 0;
     }
@@ -67,7 +65,7 @@ void fn_802E2548(UnkActor_802E2548* self) {
     area = fn_802D6A9C()->unk_0x04;
     name = fn_802D9C7C(fn_802D6A9C(), area, fn_802D6A9C()->unk_0x08);
     x = self->mMapX;
-    number = 0;
+    number = getValidMapNumber(fn_802D6A9C()->mMapNumbers[self->mMapY][x]);
     type = 'B   ';
     fn_8006B334(path, lbl_8046E9F8, name, number / 10, number % 10);
     type += ((name[0] - ' ') << 16) + ((name[1] - ' ') << 8) + (name[2] - ' ');

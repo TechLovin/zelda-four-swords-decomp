@@ -37,10 +37,10 @@ UnkScene* fn_802D6A9C(void);
 const char* fn_802D9C7C(UnkScene* self, s32 arg1, s32 arg2);
 void* fn_804032E8(u32 type, const char* name); /* gets a resource from the archive at lbl_80529DEC + 0x10 */
 
-static inline s32 getValidMapNumber(s32 mapNumber) {
+static inline s32 getValidMapNumber(u8 mapNumber) {
     s32 number = mapNumber;
 
-    if (mapNumber == 0xFF) {
+    if (number == 0xFF) {
         number = 0;
     }
     return number;

@@ -1793,6 +1793,65 @@ extern "C" void fn_80097AC0(J2DPicture* self, f32 ratio0, f32 ratio1, f32 ratio2
     self->setBlendAlphaRatio(ratio0, ratio1, ratio2, ratio3, ratio4, ratio5, ratio6, ratio7);
 }
 
+extern "C" void fn_80097B5C(J2DPicture* self, J2DPane* parent, JSURandomInputStream* stream, JKRArchive* archive) {
+    const ResTIMG* img;
+    const ResTLUT* tlut;
+    s32 position = stream->getPosition();
+    J2DScrnBlockHeader header;
+    fn_80086AF8(stream, &header, sizeof(header));
+    self->mKind = header.mTag;
+    fn_80094ED8(self, parent, stream);
+
+    u8 flags = 0;
+    u8 paramCount = stream->readU8();
+    img = (const ResTIMG*)fn_80096948(self, stream, 'TIMG', archive);
+    tlut = (const ResTLUT*)fn_80096948(self, stream, 'TLUT', archive);
+    u8 binding = stream->readU8();
+
+    paramCount -= 3;
+    if (paramCount != 0) {
+        flags = stream->readU8();
+        paramCount--;
+    }
+    if (paramCount != 0) {
+        stream->readU8();
+        paramCount--;
+    }
+    self->mBlack = JUTColor(0);
+    self->mWhite = JUTColor(0xFFFFFFFF);
+    if (paramCount != 0) {
+        self->mBlack = JUTColor(stream->readU32());
+        paramCount--;
+    }
+    if (paramCount != 0) {
+        self->mWhite = JUTColor(stream->readU32());
+        paramCount--;
+    }
+    self->setCornerColor(JUTColor(0xFFFFFFFF), JUTColor(0xFFFFFFFF), JUTColor(0xFFFFFFFF), JUTColor(0xFFFFFFFF));
+    for (s32 i = 0; paramCount != 0 && i < 4; i++) {
+        self->mCornerColor[i] = JUTColor(stream->readU32());
+        paramCount--;
+    }
+    fn_80086D7C(stream, position + header.mSize, 0);
+
+    self->mTexture[0] = 0;
+    self->mTexture[1] = 0;
+    self->mTexture[2] = 0;
+    self->mTexture[3] = 0;
+    self->mTextureNum = 0;
+    self->unk_0x111 = 1;
+    if (img != 0) {
+        self->mTexture[0] = new JUTTexture(img, 0);
+        self->mTextureNum++;
+    }
+    if (tlut != 0) {
+        self->mPalette = new JUTPalette(0, tlut);
+        fn_800926F0(self->mTexture[0], self->mPalette);
+    }
+    fn_8009A214(self, self->mTexture[0], binding, flags & 3, (flags >> 2) & 1);
+    self->setBlendRatio(1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+}
+
 /* J2DPicture::initiate */
 extern "C" void fn_80097F50(J2DPicture* self, const ResTIMG* img, const ResTLUT* tlut) {
     fn_80097FE4(self, img, tlut);
@@ -2155,6 +2214,60 @@ extern "C" void fn_80099254(J2DPicture* self, u8 index) {
 extern "C" void fn_80099288(J2DPicture* self, s32 texMapID, u8 index) {
     if (index < self->mTextureNum && index < 4 && self->mTexture[index] != 0) {
         fn_80092984(self->mTexture[index], texMapID);
+    }
+}
+
+extern "C" void fn_800992D4(J2DPicture* self, const TBox2& box, const TBox2& texBox) {
+    if (self->unk_0xB0 != 0 && self->mTextureNum != 0 && self->mTexture[0] != 0) {
+        for (u8 i = 0; i < self->mTextureNum; i++) {
+            self->load(i);
+        }
+
+        fn_8005B93C(self->mTextureNum);
+
+        f32 s0 = (box.i.x - texBox.i.x) / texBox.getWidth();
+        f32 s1 = 1.0f + (box.f.x - texBox.f.x) / texBox.getWidth();
+        f32 t0 = (box.i.y - texBox.i.y) / texBox.getHeight();
+        f32 t1 = 1.0f + (box.f.y - texBox.f.y) / texBox.getHeight();
+        self->mColorAlpha = self->mAlpha;
+
+        JUTColor color[4];
+        fn_8009A0AC(self, color);
+        fn_8009990C(self);
+
+        fn_8005AD7C();
+        fn_8005A464(9, 1);             /* GX_VA_POS, GX_DIRECT */
+        fn_8005A464(11, 1);            /* GX_VA_CLR0, GX_DIRECT */
+        fn_8005A464(13, 1);            /* GX_VA_TEX0, GX_DIRECT */
+        fn_8005ADB4(0, 13, 1, 4, 0);   /* GX_VA_TEX0, GX_TEX_ST, GX_F32 */
+        fn_8005ADB4(0, 9, 1, 4, 0);    /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+        fn_8005C24C(0x80, 0, 4);       /* GX_QUADS */
+        f32 x0 = box.i.x;
+        f32 y0 = box.i.y;
+        f32 x1 = box.f.x;
+        f32 y1 = box.f.y;
+        f32 z = 0.0f;
+        GXPosition3f32((s16)x0, (s16)y0, z);
+        GXColor1u32(color[0]);
+        GXTexCoord2f32(s0, t0);
+        GXPosition3f32((s16)x1, (s16)y0, z);
+        GXColor1u32(color[1]);
+        GXTexCoord2f32(s1, t0);
+        GXPosition3f32((s16)x1, (s16)y1, z);
+        GXColor1u32(color[3]);
+        GXTexCoord2f32(s1, t1);
+        GXPosition3f32((s16)x0, (s16)y1, z);
+        GXColor1u32(color[2]);
+        GXTexCoord2f32(s0, t1);
+        fn_8005ADB4(0, 9, 1, 3, 0);    /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+        fn_8005ADB4(0, 13, 1, 2, 15);  /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
+
+        fn_8005B93C(0);
+        fn_8005F11C(1);
+        fn_8005E9E0(0, 4);             /* GX_TEVSTAGE0, GX_PASSCLR */
+        fn_8005EF80(0, 0xFF, 0xFF, 4); /* GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0 */
+        fn_8005D404(4, 0, 0, 1, 0, 0, 2); /* GX_COLOR0A0, GX_SRC_REG, GX_SRC_VTX, GX_DF_NONE, GX_AF_NONE */
+        fn_8005A464(13, 0);            /* GX_VA_TEX0, GX_NONE */
     }
 }
 

@@ -28,3 +28,34 @@ struct UnkStruct_8040245C {
 };
 
 #pragma cplusplus reset
+
+extern const f32 lbl_80543868; /* 0.5f */
+extern const f32 lbl_8054386C; /* 1.0f */
+#pragma cplusplus on
+extern "C" BOOL fn_8040245C(UnkStruct_8040245C* self, s16 duration, u8 startAlpha, u8 endAlpha, u8 easing) {
+    f32 ratio;
+
+    self->mAlphaTimer++;
+    if (self->mAlphaTimer >= duration) {
+        self->mAlphaTimer = 0;
+    }
+
+    if (easing == 1) {
+        if (self->mAlphaTimer < duration / 2) {
+            ratio = (f32)(self->mAlphaTimer * self->mAlphaTimer) / ((duration * lbl_80543868) * (duration * lbl_80543868));
+        } else {
+            s32 time = self->mAlphaTimer - duration / 2;
+            ratio = lbl_8054386C - (f32)(time * time) / ((duration * lbl_80543868) * (duration * lbl_80543868));
+        }
+    } else {
+        s32 time = duration - self->mAlphaTimer;
+        if (self->mAlphaTimer < duration / 2) {
+            time = self->mAlphaTimer;
+        }
+        ratio = (f32)time / (duration * lbl_80543868);
+    }
+
+    self->mPane->setAlpha(ratio * (f32)(endAlpha - startAlpha) + startAlpha);
+    return FALSE;
+}
+#pragma cplusplus reset

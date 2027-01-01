@@ -4,21 +4,18 @@
 
 #pragma exceptions on
 
-typedef struct UnkObject {
-    /* 0x00 */ struct UnkObjectVtbl* vtbl;
-} UnkObject;
+#pragma cplusplus on
+class UnkObject {
+public:
+    /* 0x08 */ virtual ~UnkObject();
+};
 
-typedef struct UnkObjectVtbl {
-    /* 0x00 */ u8 unk_0x00[8];
-    /* 0x08 */ void (*dtor)(UnkObject* self, s16 shouldDelete);
-} UnkObjectVtbl;
-
-/* C spelling of `delete object`. */
 static inline void deleteObject(UnkObject* object) {
-    if (object != NULL) {
-        object->vtbl->dtor(object, 1);
-    }
+    delete object;
 }
+#pragma cplusplus reset
+
+typedef struct UnkObject UnkObject;
 
 typedef struct UnkStruct_8053AAF8 {
     /* 0x00 */ u8 unk_0x00[4];

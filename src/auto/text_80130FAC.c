@@ -89,16 +89,6 @@ static inline void setPlayersAtFixedHeight(void) {
     }
 }
 
-static inline BOOL areAllPlayersReady(void) {
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        if (!fn_80230360(i)) {
-            return FALSE;
-        }
-    }
-    return TRUE;
-}
 
 #pragma cplusplus on
 extern "C" void fn_80130FAC(UnkActor* self, s32 state) {
@@ -144,13 +134,7 @@ extern "C" void fn_80130FAC(UnkActor* self, s32 state) {
         case 7:
             fn_8023077C();
             self->unk_0x278 = 0;
-            for (s32 i = 0; i < 4; i++) {
-                Vec3f pos;
-
-                Vec3f_copy(&pos, fn_8023E724(i));
-                pos.z = lbl_8053CCCC;
-                fn_80230498(i, &pos, 0xB0, 0xFF, -0x80, -0x80, 1);
-            }
+            setPlayersAtFixedHeight();
             self->unk_0x27C = lbl_8053CCA0;
             break;
         case 8:

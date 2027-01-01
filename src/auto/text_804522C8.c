@@ -370,7 +370,16 @@ struct UnkClass_8045270C {
 
 extern "C" {
 extern const char lbl_80491400[17]; /* "kk_pYback_01.bti" */
-extern const char lbl_80491414[19]; /* "kk_pCselect_01.bti" */
+extern const char lbl_80491414[0x5C]; /* "kk_pCselect_01.bti" and the rest of UnkFileNames */
+extern const UnkPaneTags lbl_80490FC8;
+
+void* fn_80066FFC(void* array, void* ctor, void* dtor, u32 size, u32 count); /* __construct_array */
+void fn_8009711C(s32* color);                                                /* JUtility::TColor::TColor */
+void fn_80453830(UnkStruct_803B7B90* self);                                  /* J2DContentsColor's constructor */
+TBox2* fn_80095FB4(J2DPane* self);                                           /* J2DPane::getGlbBounds */
+bool fn_8009C69C(J2DScreen* self, const char* name, u32 flags, JKRArchive* archive); /* J2DScreen::setPriority */
+void* fn_800A4994(const void* data);                                         /* J2DAnmLoaderDataBase::load */
+void fn_80402F04(UnkPane* self, J2DPane* pane);
 extern UnkStruct_80529DEC lbl_80529DEC;
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
 extern const f32 lbl_80543DF8; /* 300.0f */

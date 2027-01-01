@@ -432,21 +432,22 @@ s32 fn_80085FF4(JKRUnitHeap* self, s32 direction, u32 count) {
 
 #pragma cplusplus on
 extern "C" s32 fn_8008603C(JKRUnitHeap* self, u32 count) {
-    u32* word;
-    u32 used;
-    bool inRun = false;
-    s32 start = -1;
-    s32 length = 0xFFFF;
-    s32 bestStart = -1;
-    s32 bestLength = count == 0 ? 0 : 0xFFFF;
+    bool inRun;
+    s32 start;
+    s32 length;
+    s32 bestStart;
+    s32 bestLength;
     u32* end;
-    s32 bit;
 
-    word = (u32*)self->mBitmap;
     end = (u32*)self->mBitmap + (self->mUnitCount + 31) / 32;
+    inRun = false;
+    start = -1;
+    length = 0xFFFF;
+    bestStart = -1;
+    bestLength = count == 0 ? 0 : 0xFFFF;
 
-    for (; word <= end; word++) {
-        used = word != end ? *word : 0xFFFFFFFF;
+    for (u32* word = (u32*)self->mBitmap; word <= end; word++) {
+        u32 used = word != end ? *word : 0xFFFFFFFF;
 
         if (used == 0) {
             if (!inRun) {
@@ -456,7 +457,7 @@ extern "C" s32 fn_8008603C(JKRUnitHeap* self, u32 count) {
             }
             length += 32;
         } else if (used != 0xFFFFFFFF || inRun) {
-            for (bit = 0; bit < 32; bit++) {
+            for (s32 bit = 0; bit < 32; bit++) {
                 if ((used & (0x80000000 >> bit)) == 0) {
                     if (!inRun) {
                         length = 0;
@@ -493,15 +494,14 @@ extern "C" s32 fn_8008603C(JKRUnitHeap* self, u32 count) {
 #pragma cplusplus on
 /* finds a run of free units, searching from the end of the heap */
 extern "C" s32 fn_800861C4(JKRUnitHeap* self, u32 count) {
-    s32 bestLast = -1;
-    s32 length = 0xFFFF;
-    s32 bestLength = 0xFFFF;
-    u32* word = (u32*)self->mBitmap + (self->mUnitCount + 31) / 32 - 1;
     u32* end = (u32*)self->mBitmap - 1;
     bool inRun = false;
     s32 last = -1;
+    s32 length = 0xFFFF;
+    s32 bestLast = -1;
+    s32 bestLength = 0xFFFF;
 
-    for (; word >= end; word--) {
+    for (u32* word = (u32*)self->mBitmap + (self->mUnitCount + 31) / 32 - 1; word >= end; word--) {
         u32 used = word != end ? *word : 0xFFFFFFFF;
 
         if (used == 0) {
@@ -2487,35 +2487,28 @@ extern "C" void fn_80089E44(JUTDirectPrint* self, JUTColor color) {
     fn_80089E74(self, color.r, color.g, color.b);
 }
 
-void fn_80089E74(void *arg0, u8 arg1, u8 arg2, u8 arg3) {
-    extern f64 lbl_8053B7F0;
-    extern f64 lbl_8053B7F8;
-    extern f64 lbl_8053B800;
-    extern f64 lbl_8053B808;
-    extern f64 lbl_8053B810;
-    extern f64 lbl_8053B818;
-    extern f64 lbl_8053B820;
-    extern f64 lbl_8053B828;
-    extern f64 lbl_8053B830;
-    extern f64 lbl_8053B838;
-    s16 cb;
-    s16 cr;
+#pragma cplusplus off
+void fn_80089E74(JUTDirectPrint* self, u8 r, u8 g, u8 b) {
+    int y, cb, cr;
 
-    M2C_FIELD(arg0, u8 *, 0x18) = arg1;
-    M2C_FIELD(arg0, u8 *, 0x19) = arg2;
-    M2C_FIELD(arg0, u8 *, 0x1A) = arg3;
-    M2C_FIELD(arg0, s8 *, 0x1B) = 0xFF;
-    M2C_FIELD(arg0, s16 *, 0x1C) = (s16) (((s32) (lbl_8053B820 + ((lbl_8053B828 * (f64) arg3) + ((lbl_8053B830 * (f64) arg1) + (lbl_8053B838 * (f64) arg2)))) << 8) & 0xFF00);
-    cb = (s16) (lbl_8053B7F0 + ((lbl_8053B7F8 * (f64) arg3) + ((lbl_8053B800 * (f64) arg1) - (lbl_8053B808 * (f64) arg2))));
-    M2C_FIELD(arg0, s16 *, 0x1E) = cb;
-    M2C_FIELD(arg0, s16 *, 0x20) = (s16) (((u32) cb >> 1U) & 0x7FFF);
-    M2C_FIELD(arg0, s16 *, 0x22) = (s16) (((u32) cb >> 2U) & 0x3FFF);
-    cr = (s16) (lbl_8053B7F0 + -((lbl_8053B818 * (f64) arg3) - ((lbl_8053B7F8 * (f64) arg1) - (lbl_8053B810 * (f64) arg2))));
-    M2C_FIELD(arg0, s16 *, 0x24) = cr;
-    M2C_FIELD(arg0, s16 *, 0x26) = (s16) (((u32) cr >> 1U) & 0x7FFF);
-    M2C_FIELD(arg0, s16 *, 0x28) = (s16) (((u32) cr >> 2U) & 0x3FFF);
+    self->mCharColor.r = r;
+    self->mCharColor.g = g;
+    self->mCharColor.b = b;
+    self->mCharColor.a = 0xFF;
+
+    y = 0.257 * (int)r + 0.504 * (int)g + 0.098 * (int)b + 16.0;
+    cb = -0.148 * (int)r - 0.291 * (int)g + 0.439 * (int)b + 128.0;
+    cr = 0.439 * (int)r - 0.368 * (int)g - 0.071 * (int)b + 128.0;
+
+    self->mCharColorY = (y & 0xFF) << 8;
+    self->mCharColorCb = cb;
+    self->mCharColorCb2 = (u16)cb / 2;
+    self->mCharColorCb4 = (u16)cb / 4;
+    self->mCharColorCr = cr;
+    self->mCharColorCr2 = (u16)cr / 2;
+    self->mCharColorCr4 = (u16)cr / 4;
 }
-
+#pragma cplusplus reset
 extern "C" JUTException* fn_80089FF0(JUTDirectPrint* directPrint) {
     if (lbl_8053A900 == 0) {
         JUTException* exception = (JUTException*)fn_8008440C(sizeof(JUTException), lbl_8053A8A8, 0);

@@ -44,7 +44,7 @@ typedef struct UnkStruct_801902C0 {
 
 typedef struct UnkEffect UnkEffect;
 
-/* ice block that melts once four fires burn around it; destroyed by fn_80378D18 */
+/* shrinks while fn_80378880 finds all four fires burning; destroyed by fn_80378D18 (names inferred) */
 typedef struct UnkActor {
     /* 0x000 */ void* vtable;
     /* 0x004 */ s32 mLayer;

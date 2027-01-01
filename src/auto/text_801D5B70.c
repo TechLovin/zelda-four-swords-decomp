@@ -112,9 +112,8 @@ static inline u8 getPosTowardsPlayer(UnkActor* self, Vec2f* out) {
             out->x += x;
             out->y += y;
         }
-        return TRUE;
     }
-    return FALSE;
+    return found;
 }
 
 void fn_801D5B70(UnkActor* self) {

@@ -119,12 +119,10 @@ extern "C" void fn_803DF2B4(UnkStruct_803DF2B4* self) {
     u8 arrived0 = FALSE;
     u8 arrived1 = FALSE;
     u8 arrived2 = FALSE;
-    s32 i;
-    s32 j;
 
     self->mTimer++;
 
-    for (i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++) {
         if (self->mTimer > i * 3) {
             arrived0 = fn_80402B10(self->unk_0x34[i], 20, 0, lbl_80543614, lbl_80543604);
             fn_80402B10(self->unk_0x44[i], 20, 0, lbl_80543614, lbl_80543604);
@@ -133,18 +131,14 @@ extern "C" void fn_803DF2B4(UnkStruct_803DF2B4* self) {
             if (frame > 20) {
                 frame = 20;
             }
-            f32 ratio = (f32)(frame * frame) / lbl_80543618;
+            f32 rate = (f32)(frame * frame) / lbl_80543618;
 
             switch (i) {
             case 0:
-                for (j = 0; j < 17; j++) {
-                    self->mScreen->search(lbl_80477688[j])->setAlpha(ratio * self->unk_0xDB[j]);
-                }
+                fadePanes0(self, rate);
                 break;
             case 1:
-                for (j = 0; j < 20; j++) {
-                    self->mScreen->search(lbl_80477710[j])->setAlpha(ratio * self->unk_0xEC[j]);
-                }
+                fadePanes1(self, rate);
                 break;
             }
         }
@@ -157,11 +151,8 @@ extern "C" void fn_803DF2B4(UnkStruct_803DF2B4* self) {
         if (frame > 15) {
             frame = 15;
         }
-        f32 ratio = (f32)(frame * frame) / lbl_80543624;
-
-        for (j = 0; j < 6; j++) {
-            self->mScreen->search(lbl_80477658[j])->setAlpha(ratio * self->unk_0xD5[j]);
-        }
+        f32 rate = (f32)(frame * frame) / lbl_80543624;
+        fadePanes2(self, rate);
     }
 
     if (self->mTimer > 20) {

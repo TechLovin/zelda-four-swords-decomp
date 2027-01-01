@@ -55,15 +55,17 @@ static inline f32 square(f32 x) {
     return x * x;
 }
 
-static inline f32 fastSqrt(f32 x) {
-    f32 guess;
+static inline f32 reciprocalSqrt(f32 x) {
+    f32 guess = __frsqrte(x);
 
-    if (x <= 0.0f) {
+    return lbl_80542600 * guess * (lbl_80542604 - x * (guess * guess));
+}
+
+static inline f32 fastSqrt(f32 x) {
+    if (x <= lbl_805425D8) {
         return x;
     }
-    guess = __frsqrte(x);
-    guess = 0.5f * guess * (3.0f - x * (guess * guess));
-    return x * guess;
+    return x * reciprocalSqrt(x);
 }
 
 static inline f32 distanceXY(const Vec3f* a, const Vec3f* b) {
@@ -98,7 +100,7 @@ void fn_803511F0(UnkActor* self) {
     self->unk_0x248 = 10;
     self->unk_0x274 = -1;
     self->unk_0x268 = self->unk_0x264;
-    if (distanceXY(&self->mPos, &self->unk_0x24) > lbl_80542608) {
+    if (distanceXY(&self->mPos, &self->unk_0x24) > 48.0f) {
         s32 layer;
 
         Vec3f_copyPaired(&self->mPos, &self->unk_0x24);
@@ -111,9 +113,9 @@ void fn_803511F0(UnkActor* self) {
         }
         fn_801F0E34(self, 0x30003, 0);
     } else {
-        Vec3f_copy(&self->mPos, &self->unk_0x24);
+        Vec3f_copyPaired(&self->mPos, &self->unk_0x24);
     }
     if (self->mLayer < 8) {
-        self->unk_0x28C = lbl_805425D8;
+        self->unk_0x28C = 0.0f;
     }
 }

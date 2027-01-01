@@ -35,9 +35,9 @@ static inline UnkActor_801C0DCC* getActor(s32 id) {
     return fn_801F666C(fn_801F856C(), id);
 }
 
-static inline u32 getReadyCount(UnkActorGroup_801C0DCC* self) {
-    s32 i;
+static inline u16 getReadyCount(UnkActorGroup_801C0DCC* self) {
     u16 readyCount = 0;
+    s32 i;
 
     for (i = 0; i < self->mCount; i++) {
         UnkActor_801C0DCC* actor = getActor(self->mIds[i]);

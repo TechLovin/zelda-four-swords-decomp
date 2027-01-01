@@ -172,6 +172,8 @@ void fn_803683AC(UnkActor_803683AC* self) {
             params.mPaletteMap.mColor.rgba.a = 255;
             fn_801F06F0(self, lbl_80474E48, sIdleSprites[i] + 8, lbl_80542C58, lbl_80542C58, &params, 7);
         } else if (self->mPartState[i] != 1 && self->mPartState[i] != 4) {
+            s32 index;
+
             Vec3f_copy(&self->mPos, &self->mPartPos[i]);
             params.mPaletteMap.mColor.rgba.a = 255;
             fn_801F06F0(self, lbl_80474E5C, self->mFrame + sAnimatedSprites[i], lbl_80542C58, lbl_80542C58, &params, -1);

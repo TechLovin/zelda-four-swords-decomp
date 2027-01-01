@@ -49,7 +49,12 @@ static inline s32 UnkActor_getLayer(UnkActor* self) {
 }
 
 static inline s16 atan2s(f32 y, f32 x) {
-    return fn_80093340(lbl_80534C00, y, x) * (32768.0f / 3.1415927f);
+    f32 radians = fn_80093340(lbl_80534C00, y, x);
+    return radians * (32768.0f / 3.1415927f);
+}
+
+static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
+    return fn_8023DE58(player) == layer;
 }
 
 static inline f32 sins(s16 angle) {
@@ -100,9 +105,10 @@ static inline u8 Rect_contains(const Rect* rect, f32 x, f32 y, f32 margin) {
 }
 
 BOOL fn_80351020(UnkActor* self, s32 player) {
+    s32 layer = self->mLayer;
     s32 i;
 
-    if (UnkActor_getLayer(self) != fn_8023DE58(player)) {
+    if (fn_8023DE58(player) != layer) {
         return FALSE;
     }
     for (i = 0; i < 8; i++) {
@@ -112,11 +118,11 @@ BOOL fn_80351020(UnkActor* self, s32 player) {
 
         fn_8022E088(player, i, &pos);
         Vec3f_Sub(&pos, &self->mPos);
-        pos.z = lbl_805425D8;
+        pos.z = 0.0f;
         angle = atan2s(pos.y, pos.x);
         length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
-        Vec3f_Set(&pos, length * coss(angle), length * sins(angle), lbl_805425D8);
-        if (Rect_contains(&self->mRect, pos.x, pos.y, lbl_8054262C)) {
+        Vec3f_Set(&pos, length * coss(angle), length * sins(angle), 0.0f);
+        if (Rect_containsPoint(&self->mRect, &pos, -2.0f)) {
             fn_8022DF48(player);
             return TRUE;
         }

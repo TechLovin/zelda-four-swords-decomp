@@ -26,15 +26,6 @@ typedef struct UnkPlayer {
     /* 0xC8C */ f32 unk_0xC8C;
 } UnkPlayer;
 
-extern const f32 lbl_80540360; /* 0.0f */
-extern const f32 lbl_8054036C; /* 1.0f */
-extern const f32 lbl_8054037C; /* 0.5f */
-extern const f32 lbl_80540380; /* 3.0f */
-extern const f32 lbl_805403AC; /* -1.0f */
-extern const f32 lbl_805403B8; /* 0.1f */
-extern const f32 lbl_805403BC; /* 5.0f */
-extern const f32 lbl_805403C0; /* -5.0f */
-
 u8 fn_802517F8(UnkPlayer* self, u8 arg1);
 u8 fn_802518AC(UnkPlayer* self, u8 arg1);
 u8 fn_80251AEC(UnkPlayer* self, s32 state); /* requests a state change */
@@ -49,4 +40,48 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->x = x;
     self->y = y;
     self->z = z;
+}
+
+void fn_80281E98(UnkPlayer* self) {
+    if (self->unk_0x3FC != 0) {
+        self->unk_0x3FC--;
+    } else {
+        self->mVelocity.y -= 0.1f;
+        if (self->mVelocity.y <= -1.0f) {
+            self->mVelocity.y = -1.0f;
+        }
+        if (self->mVelocity.x > 0.0f) {
+            self->mVelocity.x += 0.1f;
+            if (self->mVelocity.x > 5.0f || fn_802517F8(self, 0)) {
+                Vec3f_set(&self->mVelocity, -1.0f, 3.0f, 0.0f);
+                self->unk_0x3FC = 10;
+                self->unk_0x3FA++;
+            }
+        } else {
+            self->mVelocity.x -= 0.1f;
+            if (self->mVelocity.x < -5.0f || fn_802517F8(self, 0)) {
+                Vec3f_set(&self->mVelocity, 1.0f, 3.0f, 0.0f);
+                self->unk_0x3FC = 10;
+                self->unk_0x3FA++;
+            }
+        }
+    }
+    if (self->unk_0x3FC == 0) {
+        Vec3f_add(&self->mPos, &self->mVelocity);
+    }
+    if ((self->unk_0x3FA >= 2 && self->mVelocity.y <= 0.0f) || self->unk_0x3FD == 1 || fn_802518AC(self, 0)) {
+        self->unk_0x3FD = 1;
+        self->mVelocity.x = 0.0f;
+        self->mVelocity.y = 0.0f;
+        self->mVelocity.z = 0.0f;
+        self->mPos.z = 0.0f;
+        if (self->unk_0xC8C >= 1.0f) {
+            fn_80251AEC(self, 0);
+        }
+    } else {
+        self->unk_0xC84 = 1.0f;
+        self->unk_0xC88 = 1.0f;
+        self->unk_0xC8C = 0.5f;
+    }
+    fn_802685D4(self);
 }

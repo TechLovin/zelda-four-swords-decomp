@@ -1090,6 +1090,9 @@ public:
     void setFrameMaterialIndex(u32 frame, u16 index) { mFrameMaterialIndex[frame] = index; }
     void setFrameMaterial(u32 frame, J2DMaterial* material) { mFrameMaterial[frame] = material; }
     void setVtxColorIndex(u32 corner, u16 index) { mVtxColorIndex[corner] = index; }
+    u16& frameMaterialIndex(u32 frame) { return mFrameMaterialIndex[frame]; }
+    J2DMaterial*& frameMaterial(u32 frame) { return mFrameMaterial[frame]; }
+    u16& vtxColorIndex(u32 corner) { return mVtxColorIndex[corner]; }
 
     /* The preset a TEV stage is set to */
     enum stage_enum {
@@ -2944,13 +2947,11 @@ extern "C" bool fn_8009D7D8(J2DScreen* self, JSURandomInputStream* stream, u32 f
             while (nameTable[end] != '\0') {
                 end++;
             }
-            u16 size = end;
-            size++;
-            char* nameTableCopy = (char*)fn_80084478(size);
+            char* nameTableCopy = (char*)fn_80084478((u16)(end + 1));
             if (nameTableCopy == 0) {
                 goto failed;
             }
-            for (u16 i = 0; i < size; i++) {
+            for (u16 i = 0; i < (u16)(end + 1); i++) {
                 nameTableCopy[i] = nameTable[i];
             }
             JUTNameTabCpp* nameTab = (JUTNameTabCpp*)fn_80084370(sizeof(JUTNameTabCpp));
@@ -3903,7 +3904,7 @@ void fn_800A1EA8(void) {
 }
 
 #pragma cplusplus on
-extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* __restrict self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
+extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
                                     J2DMaterial* materials) {
     fn_8009F5BC(self);
     *(void***)self = lbl_80499A18;
@@ -3926,13 +3927,13 @@ extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* __restrict self, J2DPane* paren
     JUTColor* contentsColor[4] = { &self->mContentsColor[0], &self->mContentsColor[1], &self->mContentsColor[2],
                                    &self->mContentsColor[3] };
     for (int i = 0; i < 4; i++) {
-        self->mFrameMaterialIndex[i] = info.mFrameMaterialIndex[i];
-        self->mFrameMaterial[i] = 0;
-        if (self->mFrameMaterialIndex[i] != 0xFFFF) {
-            self->mFrameMaterial[i] = &materials[self->mFrameMaterialIndex[i]];
-            materials[self->mFrameMaterialIndex[i]].mPane = self;
+        self->setFrameMaterialIndex(i, info.mFrameMaterialIndex[i]);
+        self->setFrameMaterial(i, 0);
+        if (self->getFrameMaterialIndex(i) != 0xFFFF) {
+            self->setFrameMaterial(i, &materials[self->getFrameMaterialIndex(i)]);
+            materials[self->getFrameMaterialIndex(i)].mPane = self;
         }
-        self->mVtxColorIndex[i] = info.mVtxColorIndex[i];
+        self->setVtxColorIndex(i, info.mVtxColorIndex[i]);
         *contentsColor[i] = JUTColor(info.mContentsColor[i]);
     }
     self->unk_0x144 = info.unk_0x18;

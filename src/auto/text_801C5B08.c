@@ -161,11 +161,19 @@ static inline u8 UnkActor_checkRoute(UnkActor* self) {
     u8 result = FALSE;
 
     if (self->unk_0x599 == 0) {
-        u8 nearest = UnkActor_findNearestEntry(self);
-        Vec3f entryPos;
         Vec3f pos;
+        Vec3f selfPos;
+        Vec3f entryPos;
+        u8 nearest;
+        u8 current;
         f32 dx;
         f32 dy;
+
+        /* the entry nearest to the actor; the current entry stays the same */
+        current = RingIndex_getIndex(fn_80214244(&self->mRoute));
+        Vec3f_copy(&selfPos, &self->mPos);
+        nearest = UnkRoute_findNearest(&self->mRoute, &selfPos, &self->mLayer);
+        RingIndex_setIndex(fn_80214244(&self->mRoute), current);
 
         fn_800FE294(&entryPos, fn_80214244(&self->mRoute), nearest);
         Vec3f_copy(&pos, &entryPos);

@@ -2852,8 +2852,8 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 
 #pragma cplusplus on
 extern "C" s32 fn_800C29B4(J3DModel* self, J3DModelData* modelData, u32 flags) {
-    if (modelData->getMaterialNum() != 0) {
-        self->mMatPacket = J3DMatPacket_newArray(modelData->getMaterialNum());
+    if (modelData->mMaterialTable.mMaterialNum != 0) {
+        self->mMatPacket = J3DMatPacket_newArray(modelData->mMaterialTable.mMaterialNum);
     }
 
     u16 materialNum = modelData->getMaterialNum();
@@ -6451,6 +6451,15 @@ extern "C" void fn_800D1704(s32 type, s32 src) {
 
     GDWrite_u32((proj << 1) | (form << 2) | (texGenType << 4) | (row << 7) | (embossRow << 12) | (embossLit << 15));
 }
+
+#pragma auto_inline off /* the tev blocks, a separate file, call it */
+extern "C" void fn_800D18D4(u32 texCoord, u16 scaleS, u8 biasS, u8 wrapS, u16 scaleT, u8 biasT, u8 wrapT) {
+    GDOverflowCheck(15);
+    GDWriteBPCmd(0xFE03FFFF);
+    GDWriteBPCmd((scaleS - 1) | biasS << 16 | wrapS << 17 | (texCoord * 2 + 0x30) << 24);
+    GDWriteBPCmd((scaleT - 1) | biasT << 16 | wrapT << 17 | (texCoord * 2 + 0x31) << 24);
+}
+#pragma auto_inline reset
 
 extern "C" void fn_800D1AD0(u32 texMap, u32 wrapS, u32 wrapT, u32 minFilter, s32 magFilter, f32 minLOD, f32 maxLOD,
                             f32 lodBias, u8 biasClamp, u8 doEdgeLOD, u32 maxAnisotropy) {

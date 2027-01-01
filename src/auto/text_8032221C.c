@@ -54,7 +54,11 @@ static inline void setHole(UnkActor_8032221C* self, f32 x, f32 y) {
 }
 
 static inline void startFalling(UnkActor_8032221C* self, const Vec3f* pos) {
-    setHole(self, lbl_80541ADC + ((u16)pos->x & ~0xF), lbl_80541ADC + ((u16)pos->y & ~0xF));
+    f32 x = pos->x;
+    f32 y = pos->y;
+
+    self->mHoleX = lbl_80541ADC + ((u16)x & ~0xF);
+    self->mHoleY = lbl_80541ADC + ((u16)y & ~0xF);
     self->mIsFalling = 1;
     self->unk_0x2AC = 1;
     self->mPos.z = lbl_80541AE0;
@@ -64,6 +68,8 @@ static inline void startFalling(UnkActor_8032221C* self, const Vec3f* pos) {
 }
 
 BOOL fn_8032221C(UnkActor_8032221C* self, s32 layer, const Vec3f* pos) {
+    u16 effectId;
+    u16 effectId2;
     s32 type = fn_8022461C(pos, layer);
 
     fn_80226850(pos, layer);
@@ -75,11 +81,7 @@ BOOL fn_8032221C(UnkActor_8032221C* self, s32 layer, const Vec3f* pos) {
 
     if (self->mIsFalling == 0 && type == 3) {
         if (self->mPos.z < lbl_80541AD8) {
-            f32 x = lbl_80541ADC + ((u16)pos->x & ~0xF);
-            f32 y = lbl_80541ADC + ((u16)pos->y & ~0xF);
-
-            self->mHoleX = x;
-            self->mHoleY = y;
+            setHole(self, lbl_80541ADC + ((u16)pos->x & ~0xF), lbl_80541ADC + ((u16)pos->y & ~0xF));
             self->mIsFalling = 1;
             self->mPos.z = lbl_80541AE0;
             self->mVelocity.x = lbl_80541AE0;
@@ -91,9 +93,6 @@ BOOL fn_8032221C(UnkActor_8032221C* self, s32 layer, const Vec3f* pos) {
 
     if (type == 0xE && self->unk_0x2AC == 0) {
         if (self->mPos.z < lbl_80541AD8) {
-            u16 effectId;
-            u16 effectId2;
-
             if (fn_802DEB58()) {
                 effectId = 0x45E;
                 effectId2 = 0x45F;

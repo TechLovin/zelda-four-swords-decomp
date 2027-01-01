@@ -761,6 +761,54 @@ void fn_80082414(JKRExpHeap* self, CMemBlock* block) {
     }
 }
 
+void fn_80082448(JKRExpHeap* self, CMemBlock* block) {
+    CMemBlock* newBlock = block;
+    u32 size = block->mSize;
+    void* blockEnd = (u8*)block + size;
+    CMemBlock* freeBlock;
+
+    block->mMagic = 0;
+    if ((block->mFlags & 0x7F) != 0) {
+        newBlock = (CMemBlock*)((u8*)block - (block->mFlags & 0x7F));
+        size += block->mFlags & 0x7F;
+        blockEnd = (u8*)newBlock + size;
+        newBlock->mGroupId = 0;
+        newBlock->mFlags = 0;
+        newBlock->mSize = size;
+    }
+    if (self->mHead == NULL) {
+        fn_80082CD4(newBlock, NULL, NULL, size, 0, 0);
+        self->mHead = newBlock;
+        self->mTail = newBlock;
+        fn_800823C8(self, newBlock, NULL, NULL);
+        return;
+    }
+    if ((void*)self->mHead >= blockEnd) {
+        fn_80082CD4(newBlock, NULL, NULL, size, 0, 0);
+        fn_800823C8(self, newBlock, NULL, self->mHead);
+        fn_8008262C(self, newBlock);
+        return;
+    }
+    if (self->mTail <= newBlock) {
+        fn_80082CD4(newBlock, NULL, NULL, size, 0, 0);
+        fn_800823C8(self, newBlock, self->mTail, NULL);
+        fn_8008262C(self, newBlock->mPrev);
+        return;
+    }
+    for (freeBlock = self->mHead; freeBlock != NULL; freeBlock = freeBlock->mNext) {
+        if (freeBlock < newBlock && newBlock < freeBlock->mNext) {
+            newBlock->mNext = freeBlock->mNext;
+            newBlock->mPrev = freeBlock;
+            freeBlock->mNext = newBlock;
+            newBlock->mNext->mPrev = newBlock;
+            newBlock->mGroupId = 0;
+            fn_8008262C(self, newBlock);
+            fn_8008262C(self, freeBlock);
+            return;
+        }
+    }
+}
+
 extern JKRHeap* lbl_8053A8AC;           /* sCurrentHeap */
 void fn_800890B0(const char* fmt, ...); /* JUTWarningConsole_f */
 #pragma cplusplus on
@@ -881,6 +929,61 @@ extern "C" bool fn_80082914(JKRExpHeap* self) {
     fn_80043644(self->mMutex);
     return result;
 }
+
+#pragma cplusplus on
+extern "C" bool fn_80082ADC(JKRExpHeap* self) {
+    fn_80043568(self->mMutex);
+    bool result = ((JKRHeap*)self)->check();
+    u32 usedBytes = 0;
+    u32 usedCount = 0;
+    u32 freeCount = 0;
+
+    fn_80089084(lbl_8045E4B0);
+    fn_80089084(lbl_8045E4E8);
+    if (self->mHeadUsedList == 0) {
+        fn_80089084(lbl_8053B70C);
+    } else {
+        CMemBlock* prevBlock = 0;
+        while (true) {
+            /* find the next used block by address */
+            CMemBlock* block = (CMemBlock*)0xFFFFFFFF;
+            for (CMemBlock* iter = self->mHeadUsedList; iter != 0; iter = iter->mNext) {
+                if (prevBlock < iter && iter < block) {
+                    block = iter;
+                }
+            }
+            if (block == (CMemBlock*)0xFFFFFFFF) {
+                break;
+            }
+            if (block->mMagic != 'HM') {
+                fn_80088FA8(lbl_8045E4F8, block);
+                break;
+            }
+            fn_80088FA8(lbl_8045E534, (block->mFlags & 0x80) ? lbl_8053B714 : lbl_8053B71C, block + 1, block->mSize,
+                        block->mGroupId, block->mFlags & 0x7F, block->mPrev, block->mNext);
+            usedBytes += block->mSize + (block->mFlags & 0x7F) + sizeof(CMemBlock);
+            usedCount++;
+            prevBlock = block;
+        }
+    }
+
+    fn_80089084(lbl_8045E55C);
+    if (self->mHead == 0) {
+        fn_80089084(lbl_8053B70C);
+    }
+    for (CMemBlock* block = self->mHead; block != 0; block = block->mNext) {
+        fn_80088FA8(lbl_8045E534, lbl_8053B724, block + 1, block->mSize, block->mGroupId, block->mFlags & 0x7F,
+                    block->mPrev, block->mNext);
+        freeCount++;
+    }
+
+    fn_80088FA8(lbl_8045E56C, usedBytes, self->mSize, 100.0f * ((f32)usedBytes / (f32)self->mSize), usedCount,
+                freeCount);
+    fn_80043644(self->mMutex);
+    return result;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

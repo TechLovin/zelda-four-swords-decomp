@@ -5,7 +5,7 @@
 #pragma cplusplus on
 
 struct Vec2f {
-    Vec2f(f32 x_, f32 y_) {
+    void set(f32 x_, f32 y_) {
         x = x_;
         y = y_;
     }
@@ -21,8 +21,10 @@ struct Vec3f {
 }; // size 0xC
 
 struct UnkBox {
-    UnkBox(const Vec2f& min_, const Vec2f& max_) : min(min_), max(max_) {}
-    UnkBox(f32 left, f32 top, f32 right, f32 bottom) : min(left, top), max(right, bottom) {}
+    UnkBox(f32 left, f32 top, f32 right, f32 bottom) {
+        min.set(left, top);
+        max.set(right, bottom);
+    }
 
     bool contains(const Vec3f& pos) const {
         return pos.x >= min.x && pos.y >= min.y && pos.x < max.x && pos.y < max.y;

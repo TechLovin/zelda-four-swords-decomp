@@ -1145,10 +1145,12 @@ extern "C" JKRCompArchive* fn_8007D368(JKRCompArchive* self, s16 shouldDelete) {
 
 /* JKRCompArchive::fetchResource */
 extern "C" void* fn_8007DA34(JKRCompArchive* self, SDIFileEntry* fileEntry, u32* resourceSize) {
-    s32 compression = JKRConvertAttrToCompressionType(fileEntry->typeFlagsAndNameOffset >> 24);
     u32 localSize;
-    u32 fileSize = fileEntry->dataSize;
+    u32 fileSize;
+    s32 compression;
 
+    fileSize = fileEntry->dataSize;
+    compression = JKRConvertAttrToCompressionType(fileEntry->typeFlagsAndNameOffset >> 24);
     if (resourceSize == 0) {
         resourceSize = &localSize;
     }
@@ -1171,8 +1173,9 @@ extern "C" void* fn_8007DA34(JKRCompArchive* self, SDIFileEntry* fileEntry, u32*
             }
         } else if (flags & 0x40) {
             void* buffer;
-            u32 size = fn_80080414(self->mArchive.mEntryNum, self->mDvdOffset + fileEntry->dataOffset, fileSize,
-                                   self->mArchive.mHeap, compression, self->mArchive.mCompression, &buffer);
+            u32 size = fn_80080414(self->mArchive.mEntryNum, self->mDvdOffset + fileEntry->dataOffset,
+                                   fileEntry->dataSize, self->mArchive.mHeap, compression,
+                                   self->mArchive.mCompression, &buffer);
 
             if (resourceSize != 0) {
                 *resourceSize = size;

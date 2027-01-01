@@ -313,13 +313,14 @@ static inline void clearMapFlags(int y, int x, int index) {
 static inline void clearAllMapFlags(void) {
     int y;
     int x;
-    int i;
 
     for (y = 0; y < 10; y++) {
         for (x = 0; x < 10; x++) {
-            i = 0;
-            while (i < 32) {
-                clearMapFlags(y, x, i++);
+            int word = 0;
+            int i;
+
+            while (word < 32) {
+                clearMapFlags(y, x, word++);
             }
             for (i = 0; i < 256; i++) {
                 lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x9968[y][x][i] = 0;
@@ -764,24 +765,11 @@ void fn_802D3D48(UnkStruct_802D7544* self);
 void fn_802D92F0(UnkStruct_802D7544* self);
 #pragma exceptions on
 void fn_802D9CD8(UnkStruct_802D7544* self) {
-    int i;
-    int j;
-    int k;
     UnkStruct_8053AB10_24* obj;
     Vec3f pos;
 
     fn_802D3D48(self);
-    for (i = 0; i < 10; i++) {
-        for (j = 0; j < 10; j++) {
-            k = 0;
-            while (k < 32) {
-                clearMapFlags(i, j, k++);
-            }
-            for (k = 0; k < 256; k++) {
-                lbl_8053AAF8->unk_0x04->unk_0x0C->unk_0x9968[i][j][k] = 0;
-            }
-        }
-    }
+    clearAllMapFlags();
     fn_801F7B18(fn_801F856C());
     fn_8016A330(fn_8016A3AC());
     fn_80158B3C(lbl_8053AB10->unk_0x2C);

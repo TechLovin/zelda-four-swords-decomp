@@ -92,7 +92,7 @@ extern const f32 lbl_8053E61C; /* 0.5f */
 
 void fn_801F3780(UnkActor* self, s32 arg1);
 s32 fn_8023725C(s32 player);
-Vec2f* fn_8023A478(s32 player);
+Vec3f* fn_8023A478(s32 player);
 u8 fn_8023A51C(s32 player);
 s32 fn_8023DE58(s32 player); /* the player's layer */
 u8 fn_8023F264(s32 player);

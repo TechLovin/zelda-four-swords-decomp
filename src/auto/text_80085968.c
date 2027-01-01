@@ -1912,10 +1912,8 @@ extern "C" void fn_80087BAC(void) {
 
             font->setGX();
             fn_8008CCB8(font, JUTColor(255, color, color, 255));
-            fn_8008CD70(font, 30.0f, 36.0f, font->getWidth(), font->getHeight(), lbl_804BA070, strlen(lbl_804BA070),
-                        true);
-            fn_8008CD70(font, 30.0f, 54.0f, font->getWidth(), font->getHeight(), lbl_804BA0B0, strlen(lbl_804BA0B0),
-                        true);
+            drawString(font, 30, 36, lbl_804BA070, true);
+            drawString(font, 30, 54, lbl_804BA0B0, true);
         }
     }
 }

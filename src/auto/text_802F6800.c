@@ -78,18 +78,7 @@ typedef struct UnkStruct_8053AAF8 {
     /* 0x5C */ s32 unk_0x5C; // frame counter
 } UnkStruct_8053AAF8;
 
-// Constant tables of the draw code; the last five are indexed by UnkDrawParams::mAfterimage.
-typedef struct UnkDrawTables {
-    /* 0x0000 */ u8 unk_0x0[0x1720];
-    /* 0x1720 */ UnkColor mMulColors[18];
-    /* 0x1768 */ UnkColor mAddColors[18];
-    /* 0x17B0 */ s32 mDurations[18];
-    /* 0x17F8 */ f32 mScales[18];
-    /* 0x1840 */ s32 mIntervals[18]; // frames between two sprites
-} UnkDrawTables;
-
 extern UnkStruct_8053AAF8* lbl_8053AAF8;
-extern const UnkDrawTables lbl_8046F940;
 extern const f32 lbl_80541518; // 1.0f
 
 // Tables of the timed sprites, indexed by UnkDrawParams::mAfterimage (0x80471060-0x804711C8).
@@ -205,43 +194,40 @@ static inline void UnkDrawParams_setPriority(UnkDrawParams* self, u8 layer, u8 p
 
 s32 fn_802F6800(UnkDrawList* self, const Vec3f* pos, void* sob, s32 index, void* texture, void* arg5, const UnkDrawParams* params) {
     u8 added = FALSE;
-    s32 interval = sIntervals[params->mAfterimage];
+    int kind = params->mAfterimage;
+    s32 interval = sIntervals[kind];
 
     if (self->unk_0xBF98 && ((u32)sob + (u32)texture + (u32)arg5) % interval == lbl_8053AAF8->unk_0x5C % interval) {
-        int i;
-
-        for (i = 0; i < 256; i++) {
+        for (int i = 0; i < 256; i++) {
             if (self->mTimedSprites[i].mTimer == 0) {
-                UnkTimedSprite* sprite = &self->mTimedSprites[i];
-                const Mtx* mtx;
+                self->mTimedSprites[i].mTimer = sDurations[kind];
+                self->mTimedSprites[i].mScale = sScales[params->mAfterimage];
+                self->mTimedSprites[i].mDuration = self->mTimedSprites[i].mTimer;
+                self->mTimedSprites[i].mPos.x = pos->x;
+                self->mTimedSprites[i].mPos.y = pos->y;
+                self->mTimedSprites[i].mPos.z = pos->z;
+                self->mTimedSprites[i].mSob = sob;
+                self->mTimedSprites[i].mIndex = index;
+                self->mTimedSprites[i].mTexture = texture;
+                self->mTimedSprites[i].unk_0x24 = arg5;
+                UnkColor_mul(&self->mTimedSprites[i].unk_0x94, &params->unk_0x10, &sMulColors[kind]);
+                UnkColor_add(&self->mTimedSprites[i].unk_0x98, &params->unk_0x14, &sAddColors[kind]);
 
-                sprite->mTimer = sDurations[params->mAfterimage];
-                sprite->mScale = sScales[params->mAfterimage];
-                sprite->mDuration = sprite->mTimer;
-                sprite->mPos.x = pos->x;
-                sprite->mPos.y = pos->y;
-                sprite->mPos.z = pos->z;
-                sprite->mSob = sob;
-                sprite->mIndex = index;
-                sprite->mTexture = texture;
-                sprite->unk_0x24 = arg5;
-                UnkColor_mul(&sprite->unk_0x94, &params->unk_0x10, &sMulColors[params->mAfterimage]);
-                UnkColor_add(&sprite->unk_0x98, &params->unk_0x14, &sAddColors[params->mAfterimage]);
-
-                mtx = params->mMtx;
-                UnkDrawParams_copy(&sprite->mParams, params);
-                sprite->mParams.unk_0x2C = 0;
-                sprite->mParams.unk_0x2D = 1;
-                sprite->mParams.unk_0x2E = 0;
-                sprite->mParams.mAfterimage = -1;
-                sprite->mParams.unk_0x38 = 0;
-                UnkDrawParams_setPriority(&sprite->mParams, sprite->mParams.mLayer, sprite->mParams.mPriority - 1);
+                const Mtx* mtx = params->mMtx;
+                UnkDrawParams_copy(&self->mTimedSprites[i].mParams, params);
+                self->mTimedSprites[i].mParams.unk_0x2C = 0;
+                self->mTimedSprites[i].mParams.unk_0x2D = 1;
+                self->mTimedSprites[i].mParams.unk_0x2E = 0;
+                self->mTimedSprites[i].mParams.mAfterimage = -1;
+                self->mTimedSprites[i].mParams.unk_0x38 = 0;
+                UnkDrawParams_setPriority(&self->mTimedSprites[i].mParams, self->mTimedSprites[i].mParams.mLayer,
+                                          self->mTimedSprites[i].mParams.mPriority - 1);
                 if (mtx != NULL) {
-                    Mtx_copy(*mtx, sprite->mMtx);
-                    sprite->mParams.mMtx = &sprite->mMtx;
-                } else if (lbl_80541518 != sprite->mScale) {
-                    fn_80046898(sprite->mMtx);
-                    sprite->mParams.mMtx = &sprite->mMtx;
+                    Mtx_copy(*mtx, self->mTimedSprites[i].mMtx);
+                    self->mTimedSprites[i].mParams.mMtx = &self->mTimedSprites[i].mMtx;
+                } else if (lbl_80541518 != self->mTimedSprites[i].mScale) {
+                    fn_80046898(self->mTimedSprites[i].mMtx);
+                    self->mTimedSprites[i].mParams.mMtx = &self->mTimedSprites[i].mMtx;
                 }
                 added = TRUE;
                 break;

@@ -191,7 +191,9 @@ typedef struct J3DSys {
     /* 0x40 */ struct J3DShapePacket* mShapePacket;
     /* 0x44 */ u8 unk_0x44[0x10];
     /* 0x54 */ u32 mMaterialMode;
-    /* 0x58 */ u8 unk_0x58[0xB4];
+    /* 0x58 */ u8 unk_0x58[0xAC];
+    /* 0x104 */ void* mModelDrawMtx;
+    /* 0x108 */ void* mModelNrmMtx;
     /* 0x10C */ void* mVtxPos;
     /* 0x110 */ void* mVtxNrm;
     /* 0x114 */ void* mVtxCol;

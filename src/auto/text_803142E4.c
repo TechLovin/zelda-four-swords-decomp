@@ -104,7 +104,7 @@ static inline f32 bitsToFloat(u32 bits) {
 
 /* random number in [0, 1) */
 static inline f32 UnkStruct_8053AAF8_getRandomF(UnkStruct_8053AAF8* self) {
-    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - lbl_80541888;
+    return bitsToFloat((UnkStruct_8053AAF8_getRandom(self) >> 9) | 0x3F800000) - 1.0f;
 }
 
 static inline s32 UnkActor_getLayer(const UnkActor* self) {

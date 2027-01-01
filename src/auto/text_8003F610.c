@@ -4432,6 +4432,8 @@ void fn_800452D4(OSThread* thread) {
     thread->queue = NULL;
 }
 
+#pragma push
+#pragma auto_inline on /* OSResumeThread inlines this */
 s32 fn_8004533C(OSThread* thread) {
     s32 priority;
     OSThread* blocked;
@@ -4446,6 +4448,7 @@ s32 fn_8004533C(OSThread* thread) {
     }
     return priority;
 }
+#pragma pop
 
 #pragma auto_inline off
 OSThread* fn_80045378(OSThread* thread, s32 priority) {

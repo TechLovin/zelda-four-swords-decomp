@@ -528,18 +528,6 @@ static inline void JAUSectionData_dt(JAUSectionData* self) {
     }
 }
 
-/* JAUSection::~JAUSection, as a base class */
-static inline void JAUSection_dt(JAUSection* self) {
-    if (self != NULL) {
-        self->vtable = lbl_804955A4;
-        JAUSectionData_dt(&static_cast<JAUSectionData&>(*self));
-        if (&self->mLink != NULL) {
-            fn_80086E44(&self->mLink, 0);
-        }
-        fn_8007E75C(self, 0);
-    }
-}
-
 extern "C" {
 extern u8 lbl_80495540[];            /* JAUSectionHeap's vtables */
 extern JAUSectionHeap* lbl_8053A280; /* JASGlobalInstance<JAUSectionHeap>::sInstance */

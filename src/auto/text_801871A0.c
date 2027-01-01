@@ -95,7 +95,7 @@ struct UnkDrawParams {
     /* 0x00 */ UnkPaletteMap mPaletteMap;
     /* 0x18 */ Mtx* mMtx;
     /* 0x1C */ u8 unk_0x1C;
-    /* 0x1D */ u8 unk_0x1D;
+    /* 0x1D */ s8 unk_0x1D;
     /* 0x1E */ u8 unk_0x1E;
     /* 0x1F */ u8 unk_0x1F;
     /* 0x20 */ u8 unk_0x20;
@@ -180,4 +180,63 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+
+void fn_801871A0(UnkActor_801871A0* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+    Vec3f oldPos;
+    void* texture;
+    f32 offsetY;
+    f32 offsetX;
+
+    UnkDrawParams_init(&params);
+    offsetX = offsetY = 0.0f;
+    Vec3f_copy(&oldPos, &self->mPos);
+    Mtx_clearTranslation(mtx);
+    params.unk_0x1F = 0;
+    if (self->unk_0x90 == 0 || self->unk_0x90 == 1) {
+        self->mPos.z = 0.0f;
+        switch (self->mAnimation) {
+            case 0:
+                texture = fn_804032E8('FGAN', lbl_804A1A10[self->mFrame]);
+                break;
+            case 1:
+                texture = fn_804032E8('FGAN', lbl_804A1A50[self->mFrame]);
+                offsetX = lbl_804A1A28[self->mFrame].x;
+                offsetY = lbl_804A1A28[self->mFrame].y;
+                break;
+            case 2:
+                texture = fn_804032E8('FGAN', lbl_804A1A64[self->mFrame]);
+                offsetY = -21.0f;
+                break;
+            case 3:
+                texture = fn_804032E8('FGAN', lbl_804A1A84[self->mFrame]);
+                break;
+        }
+
+        // shadow
+        params.unk_0x1D = -2;
+        params.unk_0x1C = 0;
+        params.mPaletteMap.unk_0x10.rgba.r = 0;
+        params.mPaletteMap.unk_0x10.rgba.g = 0;
+        params.mPaletteMap.unk_0x10.rgba.b = 0;
+        params.mPaletteMap.unk_0x10.rgba.a = 0.39f * self->mAlpha;
+        Mtx_setScale(mtx, 1.0f, 0.8f, 0.8f);
+        params.mMtx = &mtx;
+        fn_801EFD34(self, texture, &params, -1, offsetX, offsetY, 0.0f);
+
+        self->mPos.x = oldPos.x;
+        self->mPos.y = oldPos.y;
+        self->mPos.z = oldPos.z;
+        params.unk_0x1D = self->unk_0x2EE;
+        params.unk_0x30 = 14;
+        Mtx_setScale(mtx, self->mScaleX, self->mScaleY, self->mScaleY);
+        params.mMtx = &mtx;
+        params.mPaletteMap.unk_0x10.rgba.r = 255;
+        params.mPaletteMap.unk_0x10.rgba.g = 255;
+        params.mPaletteMap.unk_0x10.rgba.b = 255;
+        params.mPaletteMap.unk_0x10.rgba.a = self->mAlpha;
+        fn_801EFD34(self, texture, &params, -1, offsetX, offsetY, 0.0f);
+    }
 }

@@ -4712,6 +4712,85 @@ extern "C" void fn_800B38C4(J2DPictureEx* self, u8 textureNum, u8 stageNum, bool
     }
 }
 
+void fn_800B3AC0(void *arg0, u8 arg1, u8 arg3) {
+    M2C_UNK fn_800B3D7C(void *, s32, s32);
+    s32 temp_r29;
+    s32 var_r5;
+    u8 temp_r0;
+    u8 var_r28;
+    u8 var_r30;
+    u8 var_r4;
+    void **temp_r3;
+    void **temp_r3_10;
+    void **temp_r3_11;
+    void **temp_r3_12;
+    void **temp_r3_2;
+    void **temp_r3_5;
+    void **temp_r3_6;
+    void **temp_r3_7;
+    void **temp_r3_8;
+    void **temp_r3_9;
+    void *temp_r3_3;
+    void *temp_r3_4;
+    void *temp_r5;
+
+    if (arg1 == 1) {
+        temp_r3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x168), void ***, 0x70);
+        temp_r5 = M2C_FIELD(arg0, void **, 0x168);
+        temp_r29 = M2C_FIELD(*temp_r3, s32 (**)(void **, M2C_UNK), 0x60)(temp_r3, 0);
+        temp_r3_2 = M2C_FIELD(temp_r5, void ***, 0x70);
+        temp_r3_3 = M2C_FIELD(*temp_r3_2, void *(**)(void **, M2C_UNK, void *), 0xA0)(temp_r3_2, 0, temp_r5);
+        var_r4 = 0;
+        if (temp_r3_3 != NULL) {
+            temp_r3_4 = M2C_FIELD(temp_r3_3, void **, 0x20);
+            if ((temp_r3_4 != NULL) && ((temp_r0 = M2C_FIELD(temp_r3_4, u8 *, 0), (((s32) temp_r0 == 0) != 0)) || ((s32) temp_r0 == 1)) && ((s32) M2C_FIELD(temp_r3_4, u8 *, 1) == 0)) {
+                var_r4 = 1;
+            }
+        }
+        if (arg3 == 0) {
+            fn_800B3D7C(arg0, temp_r29, var_r4 != 0);
+            return;
+        }
+        var_r5 = 5;
+        if (var_r4 != 0) {
+            var_r5 = 6;
+        }
+        fn_800B3D7C(arg0, temp_r29, var_r5);
+        temp_r3_5 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x168), void ***, 0x70);
+        fn_800B3D7C(arg0, M2C_FIELD(*temp_r3_5, s32 (**)(void **, M2C_UNK), 0x60)(temp_r3_5, 1), 4);
+        return;
+    }
+    if (arg3 == 0) {
+        temp_r3_6 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x168), void ***, 0x70);
+        fn_800B3D7C(arg0, M2C_FIELD(*temp_r3_6, s32 (**)(void **, M2C_UNK), 0x60)(temp_r3_6, 0), 2);
+        var_r30 = 1;
+loop_15:
+        if (var_r30 < arg1) {
+            temp_r3_7 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x168), void ***, 0x70);
+            fn_800B3D7C(arg0, M2C_FIELD(*temp_r3_7, s32 (**)(void **, u8), 0x60)(temp_r3_7, var_r30), 3);
+            var_r30 += 1;
+            goto loop_15;
+        }
+        temp_r3_8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x168), void ***, 0x70);
+        fn_800B3D7C(arg0, M2C_FIELD(*temp_r3_8, s32 (**)(void **, u8), 0x60)(temp_r3_8, arg1), 4);
+        return;
+    }
+    temp_r3_9 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x168), void ***, 0x70);
+    fn_800B3D7C(arg0, M2C_FIELD(*temp_r3_9, s32 (**)(void **, M2C_UNK), 0x60)(temp_r3_9, 0), 2);
+    var_r28 = 1;
+loop_19:
+    if (var_r28 < arg1) {
+        temp_r3_10 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x168), void ***, 0x70);
+        fn_800B3D7C(arg0, M2C_FIELD(*temp_r3_10, s32 (**)(void **, u8), 0x60)(temp_r3_10, var_r28), 3);
+        var_r28 += 1;
+        goto loop_19;
+    }
+    temp_r3_11 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x168), void ***, 0x70);
+    fn_800B3D7C(arg0, M2C_FIELD(*temp_r3_11, s32 (**)(void **, u8), 0x60)(temp_r3_11, arg1), 7);
+    temp_r3_12 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x168), void ***, 0x70);
+    fn_800B3D7C(arg0, M2C_FIELD(*temp_r3_12, s32 (**)(void **, u8), 0x60)(temp_r3_12, (u8) (arg1 + 1)), 4);
+}
+
 extern "C" void fn_800B4520(J2DPictureEx* self, u8 stageNum) {
     for (u8 i = 0; i < stageNum; i++) {
         if (i < 4) {

@@ -179,20 +179,22 @@ void fn_80169DCC(UnkActor* self) {
     fn_8016890C(self, &self->mPos, self->mLayer, &self->unk_0x370);
 
     angle = lbl_804A0718[self->mDirection];
-    y = lbl_8053D904 * TSinCosTable_cosShort(lbl_8052EBC0, angle);
-    x = lbl_8053D904 * TSinCosTable_sinShort(lbl_8052EBC0, angle);
-    lengthSq = x * x + y * y;
+    dir.y = TSinCosTable_cosShort(lbl_8052EBC0, angle);
+    dir.x = TSinCosTable_sinShort(lbl_8052EBC0, angle);
+    dir.y *= lbl_8053D904;
+    dir.x *= lbl_8053D904;
+    lengthSq = lengthSquared(dir.x, dir.y);
     if (!(lengthSq <= lbl_8053D8D8 * lbl_80539D44[0])) {
         lengthSq = invSqrt(lengthSq);
-        x *= lengthSq;
-        y *= lengthSq;
+        dir.x *= lengthSq;
+        dir.y *= lengthSq;
     }
     if (self->unk_0x25C != 0) {
-        self->mVelocity.x = lbl_8053D8E4 * x;
-        self->mVelocity.y = lbl_8053D8E4 * y;
+        self->mVelocity.x = lbl_8053D8E4 * dir.x;
+        self->mVelocity.y = lbl_8053D8E4 * dir.y;
     } else {
-        self->mVelocity.x = lbl_8053D8E8 * x;
-        self->mVelocity.y = lbl_8053D8E8 * y;
+        self->mVelocity.x = lbl_8053D8E8 * dir.x;
+        self->mVelocity.y = lbl_8053D8E8 * dir.y;
     }
 
     self->unk_0x094 = 0;

@@ -10,20 +10,6 @@ typedef struct Vec3f {
     f32 z;
 } Vec3f;
 
-typedef struct UnkWalkAnims {
-    /* 0x00 */ s32 walk[4][4];
-    /* 0x40 */ s32 stand[4];
-} UnkWalkAnims;
-
-typedef struct UnkWalkTables {
-    /* 0x000 */ u8 unk_0x000[0x228];
-    /* 0x228 */ UnkWalkAnims anims;
-    /* 0x278 */ u8 unk_0x278[0x748 - 0x278];
-    /* 0x748 */ s32 frames[4];
-    /* 0x758 */ s32 type1Timers[4];
-    /* 0x768 */ s32 timers[4];
-} UnkWalkTables;
-
 typedef struct UnkWalker {
     /* 0x000 */ u8 unk_0x000[0xC];
     /* 0x00C */ Vec3f mPos;

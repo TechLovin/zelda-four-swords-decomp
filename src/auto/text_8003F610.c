@@ -9122,6 +9122,73 @@ error:
         callback(chan, result);
     }
 }
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+s32 fn_80057828(s32 chan, const char* fileName, u32 size, CARDFileInfo* fileInfo, CARDCallback callback) {
+    CARDControl* card;
+    CARDDir* dir;
+    CARDDir* ent;
+    s32 result;
+    u16 fileNo;
+    u16 freeNo;
+    u16* fat;
+
+    if (strlen(fileName) > (u32)CARD_FILENAME_MAX) {
+        return CARD_RESULT_NAMETOOLONG;
+    }
+
+    result = fn_80053214(chan, &card);
+    if (result < 0) {
+        return result;
+    }
+
+    if (size <= 0 || (size % card->sectorSize) != 0) {
+        return CARD_RESULT_FATAL_ERROR;
+    }
+
+    freeNo = (u16)-1;
+    dir = fn_80054DB0(card);
+    for (fileNo = 0; fileNo < CARD_MAX_FILE; fileNo++) {
+        ent = &dir[fileNo];
+        if (ent->gameName[0] == 0xFF) {
+            if (freeNo == (u16)-1) {
+                freeNo = fileNo;
+            }
+        } else if (fn_8006AEE4(ent->gameName, card->diskID->gameName, sizeof(ent->gameName)) == 0 &&
+                   fn_8006AEE4(ent->company, card->diskID->company, sizeof(ent->company)) == 0 &&
+                   fn_80057264(ent, fileName)) {
+            return fn_800532CC(card, CARD_RESULT_EXIST);
+        }
+    }
+    if (freeNo == (u16)-1) {
+        return fn_800532CC(card, CARD_RESULT_NOENT);
+    }
+
+    fat = fn_80054A48(card);
+    if (card->sectorSize * fat[CARD_FAT_FREEBLOCKS] < size) {
+        return fn_800532CC(card, CARD_RESULT_INSSPACE);
+    }
+
+    card->apiCallback = callback ? callback : fn_800522B4;
+    card->freeNo = freeNo;
+    ent = &dir[freeNo];
+    ent->length = (u16)(size / card->sectorSize);
+    fn_8006D97C((char*)ent->fileName, fileName, CARD_FILENAME_MAX);
+
+    card->fileInfo = fileInfo;
+    fileInfo->chan = chan;
+    fileInfo->fileNo = freeNo;
+
+    result = fn_80054BEC(chan, size / card->sectorSize, fn_800576F8);
+    if (result < 0) {
+        return fn_800532CC(card, result);
+    }
+    return result;
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
+
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
@@ -11827,6 +11894,7 @@ void fn_8005F11C(u8 nStages) {
     __GXData->dirtyState |= 4;
 }
 
+#pragma use_lmw_stmw on
 void fn_8005F144(s32 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color) {
     u32 fogclr = 0;
     u32 fog0 = 0;
@@ -11839,7 +11907,7 @@ void fn_8005F144(s32 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor co
     f32 C;
     f32 a;
     f32 c;
-    s32 B_expn;
+    u32 B_expn;
     u32 b_m;
     u32 b_s;
     u32 a_hex;
@@ -11878,14 +11946,14 @@ void fn_8005F144(s32 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor co
             B_expn--;
         }
 
-        a = A / (f32)(1 << (B_expn + 1));
-        b_m = 8388638.0f * B_mant;
         b_s = B_expn + 1;
+        a = A / (f32)(1 << b_s);
+        b_m = 8388638.0f * B_mant;
         c = C;
 
         SET_REG_FIELD(fog1, 24, 0, b_m);
-        SET_REG_FIELD(fog1, 8, 24, 0xEF);
         SET_REG_FIELD(fog2, 5, 0, b_s);
+        SET_REG_FIELD(fog1, 8, 24, 0xEF);
         SET_REG_FIELD(fog2, 8, 24, 0xF0);
     }
 
@@ -11916,7 +11984,7 @@ void fn_8005F144(s32 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor co
     GX_WRITE_BP_REG(fogclr);
     __GXData->bpSent = 0;
 }
-
+#pragma use_lmw_stmw reset
 void fn_8005F368(u8 enable, u16 center, GXFogAdjTable* table) {
     u32 i;
     u32 range_adj;
@@ -12928,6 +12996,99 @@ s32 fn_80061E24(TRKBuffer* buffer) {
     fn_80065DC8(&reply, sizeof(CommandReply));
     return 0;
 }
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+s32 fn_80061ECC(TRKBuffer* buffer) {
+    s32 error;
+    u8 options;
+    u8 count;
+    u32 rangeStart;
+    u32 rangeEnd;
+    u32 pc;
+
+    fn_80061684(buffer, 0);
+
+    options = buffer->data[0x8];
+    rangeStart = *(u32*)&buffer->data[0x10];
+    rangeEnd = *(u32*)&buffer->data[0x14];
+
+    switch (options) {
+    case DSSTEP_IntoCount:
+    case DSSTEP_OverCount:
+        count = buffer->data[0xC];
+        if (count < 1) {
+            CommandReply reply;
+
+            memset(&reply, 0, sizeof(CommandReply));
+            reply.commandID = DSMSG_ReplyACK;
+            reply.length = sizeof(CommandReply);
+            reply.replyError = DSREPLY_ParameterError;
+            fn_80065DC8(&reply, sizeof(CommandReply));
+            return 0;
+        }
+        break;
+    case DSSTEP_IntoRange:
+    case DSSTEP_OverRange:
+        pc = fn_80063D88();
+        if (pc < rangeStart || pc > rangeEnd) {
+            CommandReply reply;
+
+            memset(&reply, 0, sizeof(CommandReply));
+            reply.commandID = DSMSG_ReplyACK;
+            reply.length = sizeof(CommandReply);
+            reply.replyError = DSREPLY_ParameterError;
+            fn_80065DC8(&reply, sizeof(CommandReply));
+            return 0;
+        }
+        break;
+    default: {
+        CommandReply reply;
+
+        memset(&reply, 0, sizeof(CommandReply));
+        reply.commandID = DSMSG_ReplyACK;
+        reply.length = sizeof(CommandReply);
+        reply.replyError = DSREPLY_UnsupportedOptionError;
+        fn_80065DC8(&reply, sizeof(CommandReply));
+        return 0;
+    }
+    }
+
+    if (!TRKTargetStopped()) {
+        CommandReply reply;
+
+        memset(&reply, 0, sizeof(CommandReply));
+        reply.commandID = DSMSG_ReplyACK;
+        reply.length = sizeof(CommandReply);
+        reply.replyError = DSREPLY_NotStopped;
+        fn_80065DC8(&reply, sizeof(CommandReply));
+        return 0;
+    } else {
+        CommandReply reply;
+
+        memset(&reply, 0, sizeof(CommandReply));
+        reply.commandID = DSMSG_ReplyACK;
+        reply.length = sizeof(CommandReply);
+        reply.replyError = DSREPLY_NoError;
+        fn_80065DC8(&reply, sizeof(CommandReply));
+    }
+
+    error = 0;
+    switch (options) {
+    case DSSTEP_IntoCount:
+    case DSSTEP_OverCount:
+        error = fn_80063E50(count, options == DSSTEP_OverCount);
+        break;
+    case DSSTEP_IntoRange:
+    case DSSTEP_OverRange:
+        error = fn_80063D98(rangeStart, rangeEnd, options == DSSTEP_OverRange);
+        break;
+    }
+
+    return error;
+}
+#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 s32 fn_800620EC(TRKBuffer* buffer) {
     MWTRACE(1, "DoContinue\n");

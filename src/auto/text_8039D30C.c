@@ -69,7 +69,7 @@ static inline s32 getPageLine(UnkStruct_8039A510* self, s32 page) {
     return self->unk_0x202[page];
 }
 
-static inline BOOL isFirstLine(s32 pageLine, u8 line) {
+static inline BOOL isFirstLine(u8 line, s32 pageLine) {
     return line - pageLine - 1 == 0;
 }
 

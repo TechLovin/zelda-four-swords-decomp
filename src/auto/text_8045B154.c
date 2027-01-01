@@ -103,12 +103,12 @@ static inline f32 Random_getFloatMax(Random* self, f32 max) {
     } value;
 
     value.u = (self->next() >> 9) | 0x3F800000;
-    return max * (value.f - lbl_80543EE8);
+    return max * (value.f - 1.0f);
 }
 
 /* about -max to max */
 static inline f32 Random_getFloatRange(Random* self, f32 max) {
-    f32 limit = lbl_80543EE8 - lbl_80539D44[0];
+    f32 limit = 1.0f - FLT_EPSILON;
     f32 value = Random_getFloatMax(self, 2.0f * max);
 
     return value - max * limit;

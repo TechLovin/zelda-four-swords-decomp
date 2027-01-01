@@ -945,6 +945,25 @@ static inline void WaitBeforeRead(void* addr, u32 length, u32 offset, DVDLowCall
     OSSetAlarm(&lbl_804B5850, timeout, (void (*)(OSAlarm*, OSContext*))fn_80047578);
 }
 
+extern DVDLowCallback lbl_8053A4AC; // ResetCoverCallback
+
+/* Starts the next queued command, if there is one */
+static inline BOOL ProcessNextCommand(void) {
+    s32 n = NextCommandNumber_8053A4E4;
+
+    if (CommandList_804B5810[n].cmd == 1) {
+        ++NextCommandNumber_8053A4E4;
+        fn_8004766C(CommandList_804B5810[n].addr, CommandList_804B5810[n].length, CommandList_804B5810[n].offset,
+                    CommandList_804B5810[n].callback);
+        return TRUE;
+    } else if (CommandList_804B5810[n].cmd == 2) {
+        ++NextCommandNumber_8053A4E4;
+        fn_80047A94(CommandList_804B5810[n].offset, CommandList_804B5810[n].callback);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 extern void OSInitAlarm(void);
 extern void OSClearContext(OSContext* context);
 extern void OSSetCurrentContext(OSContext* context);
@@ -7345,6 +7364,50 @@ void fn_8004C228(void) {
         fn_8004613C(&lbl_8053A574);
     } while (count == lbl_8053A56C);
     OSRestoreInterrupts(enabled);
+}
+
+void fn_8004C27C(VIPositionInfo* hv, u32* tfbb, u32* bfbb, u32* rtfbb, u32* rbfbb) {
+    VIBss* vi = &lbl_804B5A08;
+    u32 shifted;
+
+    calcFbbs(hv->bufAddr, hv->PanPosX, hv->AdjustedPanPosY, hv->wordPerLine, hv->FBMode, hv->AdjustedDispPosY, tfbb, bfbb);
+
+    if (hv->threeD) {
+        calcFbbs(hv->rbufAddr, hv->PanPosX, hv->AdjustedPanPosY, hv->wordPerLine, hv->FBMode, hv->AdjustedDispPosY, rtfbb, rbfbb);
+    }
+
+    if (*tfbb < 0x01000000 && *bfbb < 0x01000000 && *rtfbb < 0x01000000 && *rbfbb < 0x01000000) {
+        shifted = 0;
+    } else {
+        shifted = 1;
+    }
+
+    if (shifted) {
+        *tfbb >>= 5;
+        *bfbb >>= 5;
+        *rtfbb >>= 5;
+        *rbfbb >>= 5;
+    }
+
+    vi->regs[15] = *tfbb & 0xFFFF;
+    lbl_8053A598 |= VI_BITMASK(15);
+    vi->regs[14] = (*tfbb >> 16) | hv->xof << 8 | shifted << 12;
+    lbl_8053A598 |= VI_BITMASK(14);
+    vi->regs[19] = *bfbb & 0xFFFF;
+    lbl_8053A598 |= VI_BITMASK(19);
+    vi->regs[18] = *bfbb >> 16;
+    lbl_8053A598 |= VI_BITMASK(18);
+
+    if (hv->threeD) {
+        vi->regs[17] = *rtfbb & 0xFFFF;
+        lbl_8053A598 |= VI_BITMASK(17);
+        vi->regs[16] = *rtfbb >> 16;
+        lbl_8053A598 |= VI_BITMASK(16);
+        vi->regs[21] = *rbfbb & 0xFFFF;
+        lbl_8053A598 |= VI_BITMASK(21);
+        vi->regs[20] = *rbfbb >> 16;
+        lbl_8053A598 |= VI_BITMASK(20);
+    }
 }
 
 void fn_8004C550(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, BOOL black) {

@@ -1239,6 +1239,7 @@ typedef struct GXLightObj {
 
 extern GXData* const __GXData;
 extern u32 lbl_804974B0[4][5]; // TEVCOpTableST0, TEVCOpTableST1, TEVAOpTableST0, TEVAOpTableST1
+extern s32 lbl_80497500[9]; // GXSetTevOrder c2r
 extern u32 lbl_80497528[8]; // GXSetPixelFmt p2f
 extern u8 lbl_80539CE8[8];  // GXTexMode0Ids
 extern u8 lbl_80539CF0[8];  // GXTexMode1Ids

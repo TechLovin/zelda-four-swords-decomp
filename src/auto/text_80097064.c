@@ -1079,6 +1079,13 @@ public:
     /* 0xC0 */ virtual J2DMaterial* getFrameMaterial(u8 frame);
     /* 0xC4 */ virtual J2DMaterial* getContentsMaterial();
 
+    void getContentsColor(JUTColor& color0, JUTColor& color1, JUTColor& color2, JUTColor& color3) const {
+        color0 = mContentsColor[0];
+        color1 = mContentsColor[1];
+        color2 = mContentsColor[2];
+        color3 = mContentsColor[3];
+    }
+
     /* 0x0DC */ JSUPaneTree mPaneTree;
     /* 0x0F8 */ u8 unk_0x0F8[0x100 - 0x0F8];
     /* 0x100 */ JUTTexture* mFrameTexture[4];
@@ -2311,8 +2318,8 @@ extern "C" void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTextu
     }
 
     f32 left;
-    f32 right;
     f32 top;
+    f32 right;
     f32 bottom;
     if (bindLeft) {
         left = 0.0f;
@@ -2325,7 +2332,7 @@ extern "C" void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTextu
         left = 1.0f - width / texWidth;
         right = 1.0f;
     } else {
-        f32 half = width / texWidth / 2.0f;
+        f32 half = 0.5f * (width / texWidth);
         left = 0.5f - half;
         right = 0.5f + half;
     }
@@ -2341,7 +2348,7 @@ extern "C" void fn_8009A250(J2DPicture* self, TVec2S16* texCoord, const JUTTextu
         top = 1.0f - height / texHeight;
         bottom = 1.0f;
     } else {
-        f32 half = height / texHeight / 2.0f;
+        f32 half = 0.5f * (height / texHeight);
         top = 0.5f - half;
         bottom = 0.5f + half;
     }
@@ -3092,8 +3099,9 @@ extern "C" J2DPane* fn_8009CFDC(J2DScreen* self, const J2DScrnBlockHeader& heade
 }
 
 #pragma cplusplus on
-extern "C" J2DPane* fn_8009D00C(J2DScreen* self, const J2DScrnBlockHeader& header, JSURandomInputStream* stream, J2DPane* parent,
-                                u32 flags, JKRArchive* archive) {
+extern "C" J2DPane* fn_8009D00C(J2DScreen* self, const J2DScrnBlockHeader& __restrict header, JSURandomInputStream* stream,
+                                J2DPane* parent, u32 flags, JKRArchive* archive) {
+    s32 position;
     J2DPane* pane;
 
     switch ((s32)header.mTag) {
@@ -3184,7 +3192,7 @@ extern "C" J2DPane* fn_8009D00C(J2DScreen* self, const J2DScrnBlockHeader& heade
         break;
     default: {
         /* unknown block: make an empty pane of it and skip the rest */
-        s32 position = stream->getPosition();
+        position = stream->getPosition();
         position = header.mSize + position;
         J2DPane* newPane = (J2DPane*)fn_80084370(0x100);
         if (newPane != 0) {
@@ -4223,7 +4231,7 @@ extern "C" void fn_800A0DF8(J2DWindow* self, f32 x, f32 y, Mtx* mtx) {
 }
 
 extern "C" void fn_8005D3C8(u8 numChans); /* GXSetNumChans */
-extern "C" void fn_800A0EF0(J2DWindow* self, const TBox2& box) {
+extern "C" void fn_800A0EF0(J2DWindow* __restrict self, const TBox2& __restrict box) {
     if (box.isValid()) {
         fn_8005D3C8(1);
         fn_8005B93C(0);
@@ -4259,11 +4267,11 @@ extern "C" void fn_800A0EF0(J2DWindow* self, const TBox2& box) {
             }
             fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
             fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
-            f32 x0 = box.i.x;
+            f32 y1 = box.f.y;
             f32 y0 = box.i.y;
+            f32 x0 = box.i.x;
             f32 z = 0.0f;
             f32 x1 = box.f.x;
-            f32 y1 = box.f.y;
             GXPosition3f32(x0, y0, z);
             GXColor1u32(color0);
             GXPosition3f32(x1, y0, z);
@@ -4354,21 +4362,20 @@ extern "C" void fn_800A13AC(J2DWindow* self, JUTTexture* texture, f32 x, f32 y, 
     fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
 }
 
-#pragma cplusplus on
 extern "C" void fn_800A15D8(J2DWindow* self, f32 x, f32 y, f32 width, f32 height) {
     f32 x1 = x + width;
     f32 y1 = y + height;
     f32 repeatS = width / self->mContentsTexture->getWidth();
     f32 repeatT = height / self->mContentsTexture->getHeight();
-    f32 s0 = -(repeatS - 1.0f) * 0.5f;
-    f32 t0 = -(repeatT - 1.0f) * 0.5f;
+    f32 s0 = -(repeatS - 1.0f) / 2.0f;
+    f32 t0 = -(repeatT - 1.0f) / 2.0f;
     f32 s1 = s0 + repeatS;
     f32 t1 = t0 + repeatT;
 
-    JUTColor color0;
-    JUTColor color1;
-    JUTColor color2;
     JUTColor color3;
+    JUTColor color2;
+    JUTColor color1;
+    JUTColor color0;
     color0 = self->mContentsColor[0];
     color1 = self->mContentsColor[1];
     color2 = self->mContentsColor[2];

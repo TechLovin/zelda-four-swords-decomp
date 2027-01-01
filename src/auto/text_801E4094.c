@@ -96,6 +96,25 @@ static inline void Vec3f_set(Vec3f* v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 
+static inline void Vec2f_set(Vec2f* v, f32 x, f32 y) {
+    v->x = x;
+    v->y = y;
+}
+
+static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 bottom) {
+    rect->left = left;
+    rect->top = top;
+    rect->right = right;
+    rect->bottom = bottom;
+}
+
+static inline void UnkRect_scale(UnkRect* rect, f32 scale) {
+    rect->left *= scale;
+    rect->top *= scale;
+    rect->right *= scale;
+    rect->bottom *= scale;
+}
+
 /* whether the actor can be hit in its current state */
 static inline u8 isHittableState(const UnkActor* self) {
     u8 result = TRUE;
@@ -117,6 +136,73 @@ static inline u8 isHittableState(const UnkActor* self) {
         case 26:
             result = FALSE;
             break;
+    }
+    return result;
+}
+
+u8 fn_801E4094(UnkActor* self) {
+    u8 result = FALSE;
+
+    if (isHittableState(self) && !(self->unk_0x230 & 0x2000)) {
+        f32 left;
+        f32 top;
+        f32 right;
+        f32 bottom;
+
+        right = self->unk_0x060.right;
+        left = self->unk_0x060.left;
+        if (right - left > lbl_8053F530) {
+            bottom = self->unk_0x060.bottom;
+            top = self->unk_0x060.top;
+            if (bottom - top > lbl_8053F530) {
+                s32 id;
+
+                self->unk_0x060.left *= lbl_8053F54C;
+                self->unk_0x060.top *= lbl_8053F54C;
+                self->unk_0x060.right *= lbl_8053F54C;
+                self->unk_0x060.bottom *= lbl_8053F54C;
+                id = fn_801F82CC(fn_801F856C(), self, self->unk_0x195, lbl_8053F550);
+                self->unk_0x060.left = left;
+                self->unk_0x060.top = top;
+                self->unk_0x060.right = right;
+                self->unk_0x060.bottom = bottom;
+
+                if (id >= 0 && id != self->mId) {
+                    UnkActor* bomb = fn_801F666C(fn_801F856C(), id);
+
+                    if (bomb != NULL && bomb->mType == 'HBMB' && bomb->unk_0x094 == 1) {
+                        Vec3f pos;
+
+                        Vec3f_copy(&pos, &self->mPos);
+                        Vec3f_subFrom(&pos, &bomb->mVelocity);
+                        result = fn_801F37AC(self, 0, &pos, 2, bomb->unk_0x168, bomb->unk_0x110);
+                        if (result) {
+                            Vec2f center;
+                            Vec2f direction;
+
+                            bomb->unk_0x164 = 1;
+                            self->unk_0x0F8 = 0;
+                            Vec3f_set(&self->mVelocity, lbl_8053F530, lbl_8053F530, lbl_8053F530);
+                            self->unk_0x0D8 = 180;
+                            self->unk_0x0DC = 180;
+                            self->unk_0x254 = lbl_8053F530;
+                            fn_801D63D0(self);
+                            fn_801F0E34(self, 0x40005, 0);
+                            fn_801E4D54(self);
+                            fn_80217A74(self->unk_0x448);
+                            fn_801F3128(self, &center);
+                            direction.x = center.x - bomb->mPos.x;
+                            direction.y = center.y - (bomb->mPos.y - bomb->mPos.z);
+                            fn_801D6D38(self->unk_0x52C, &direction);
+                            self->unk_0x5CD++;
+                            if (self->unk_0x5CD >= self->unk_0x5CC) {
+                                fn_801D5D84(self, 6);
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
     return result;
 }

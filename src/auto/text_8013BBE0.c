@@ -85,9 +85,8 @@ void fn_802FF568(void* self);
 void fn_8030E154(void* self);
 }
 
-static inline bool isModeC(UnkStruct_8053AAF8* self) {
-    bool modeC = self->unk_0x4C == UNK_MODE_C;
-    return modeC;
+static inline u8 isModeC(UnkStruct_8053AAF8* self) {
+    return self->unk_0x4C == UNK_MODE_C;
 }
 
 static inline bool isRemapMode7F(UnkStruct_8053AAF8* self) {

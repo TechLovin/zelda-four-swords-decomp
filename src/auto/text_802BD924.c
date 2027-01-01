@@ -73,3 +73,90 @@ Vec3f* fn_8023E724(s32 player); // the player's position
 }
 
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802BD924(UnkActor_802BD924* self) {
+    if (!self->unk_0x250) {
+        self->unk_0x24C = lbl_8053AF80->unk_0x58;
+        self->unk_0x250 = true;
+        return;
+    }
+
+    switch (self->mState) {
+        case 0:
+            switch (self->mType) {
+                case 0:
+                case 1:
+                    if (fn_801F856C()->unk_0x305C == true) {
+                        if (self->unk_0x238 == 0 || (self->unk_0x238 == 1 && !self->unkVirtual_0x34())) {
+                            self->unkVirtual_0x30(0xFF, 1);
+                            if (self->mType == 0) {
+                                fn_801F0D20(self, 3);
+                            }
+                            if (self->unk_0x238 == 0) {
+                                self->mState = 1;
+                            }
+                            if (self->unk_0x254 == 0) {
+                                if (self->unk_0x24C != lbl_8053AF80->unk_0x58) {
+                                    fn_80138B7C(lbl_8053AAF8);
+                                    self->unk_0x254 = 1;
+                                }
+                            } else if (self->unk_0x254 == 2) {
+                                fn_80138B7C(lbl_8053AAF8);
+                                self->unk_0x254 = 1;
+                            }
+                        }
+                    } else if (self->unk_0x238 == 1 && self->unkVirtual_0x34() == true) {
+                        self->unkVirtual_0x30(0xFF, 0);
+                    }
+                    break;
+                case 2:
+                case 3:
+                case 4:
+                case 5: {
+                    bool isPlayerInside = false;
+
+                    for (s32 i = 0; i < 4; i++) {
+                        if (self->mArea.isInside(*fn_8023E724(i)) == true && self->mLayer == fn_8023DE58(i)) {
+                            isPlayerInside = true;
+                        }
+                    }
+                    if (!isPlayerInside) {
+                        break;
+                    }
+                }
+                // fall through
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    if (fn_801F75B4(fn_801F856C(), self->mLayer, &self->mArea) == 1) {
+                        if (self->unk_0x238 == 0 || (self->unk_0x238 == 1 && !self->unkVirtual_0x34())) {
+                            self->unkVirtual_0x30(0xFF, 1);
+                            if (self->mType == 2 || self->mType == 4 || self->mType == 6 || self->mType == 8) {
+                                fn_801F0D20(self, 3);
+                            }
+                            if (self->unk_0x238 == 0) {
+                                self->mState = 1;
+                            }
+                            if (self->unk_0x254 == 0) {
+                                if (self->unk_0x24C != lbl_8053AF80->unk_0x58) {
+                                    fn_80138B7C(lbl_8053AAF8);
+                                    self->unk_0x254 = 1;
+                                }
+                            } else if (self->unk_0x254 == 2) {
+                                fn_80138B7C(lbl_8053AAF8);
+                                self->unk_0x254 = 1;
+                            }
+                        }
+                    } else if (self->unk_0x238 == 1 && self->unkVirtual_0x34() == true) {
+                        self->unkVirtual_0x30(0xFF, 0);
+                    }
+                    break;
+            }
+            break;
+        case 1:
+            break;
+    }
+}
+#pragma cplusplus reset

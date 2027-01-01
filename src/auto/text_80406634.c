@@ -113,17 +113,6 @@ struct UnkPoint {
     /* 0x2 */ s16 y;
 };
 
-/* Constants of the original file; text_80405B10.c defines the first ones */
-struct UnkStruct_8048C1F8 {
-    /* 0x000 */ u8 unk_0x000[0x764];
-    /* 0x764 */ UnkPoint mPoints[8][4];
-    /* 0x7E4 */ u8 unk_0x7E4[0x970 - 0x7E4];
-    /* 0x970 */ s32 mSprites[6];
-    /* 0x988 */ u8 mColors[8][3];
-    /* 0x9A0 */ u8 unk_0x9A0[0xA34 - 0x9A0];
-    /* 0xA34 */ char mFileName[0x14]; /* "enemy_both2_sob.bin" */
-};
-
 extern "C" {
 /* Constants of the original file, which also held text_80405B10.c; borders between the unused ones are guesses */
 extern const s32 lbl_8048C1F8[8] = { 0x120, 0x121, 0x122, 0x123, 0x124, 0x125, 0x126, 0x127 };

@@ -1497,7 +1497,7 @@ extern "C" void fn_800E413C(J3DMtxBuffer* self, s32 mode, const Vec* scale, cons
     switch (mode) {
         case 0: {
             f32(*viewMtx)[4] = lbl_80536C50.getViewMtx();
-            u16 fullWgtMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self->mJointTree);
+            u32 fullWgtMtxNum = J3DJointTree_getDrawFullWgtMtxNum(self->mJointTree);
 
             for (u16 i = 0; i < fullWgtMtxNum; i++) {
                 fn_800468F8(viewMtx, self->mpAnmMtx[J3DJointTree_getDrawMtxIndex(self->mJointTree, i)],

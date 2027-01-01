@@ -76,16 +76,159 @@ void fn_8002D9D4(JASOscillator* self);
 void fn_8002DBB4(JASOscillator* self, f32 time);
 
 void fn_80027B18(void* ptr, u32 size);
-void* fn_8002DD34(const void* stream, s32 heap); /* JASWSParser::createBasicWaveBank */
-void* fn_8002DF5C(const void* stream, s32 heap); /* JASWSParser::createSimpleWaveBank */
+typedef struct JKRHeap JKRHeap;
+
+/* JAudio2's JASSimpleWaveBank: a JASWaveBank and a JASWaveArc */
+typedef struct JASSimpleWaveBank {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 mWaveArc[0x74];
+    /* 0x78 */ void* mWaveTable;
+    /* 0x7C */ u32 mWaveTableSize;
+} JASSimpleWaveBank; /* size = 0x80 */
+
+extern const u32 lbl_80539BD8[2]; /* JASWaveInfo::one (name inferred) */
+extern JKRHeap* lbl_8053A2C0;     /* JASDram */
+extern s32 lbl_8053A340;          /* JASWSParser::sUsedHeapSize */
+
+u8* fn_8002E170(u8* base, u32 offset);
+u8* fn_8002E188(u8* base, u32 offset);
+u8* fn_8002E1A0(u8* base, u32 offset);
+u8* fn_8002E1B8(u8* base, u32 offset);
+u8* fn_8002E1D0(u8* base, u32 offset);
+u8* fn_8002E1E8(u8* base, u32 offset);
 u8* fn_8002E200(u8* base, u32 offset);
 Handler* fn_8002E2F0(HandlerTable* self, s32 index);
+JASSimpleWaveBank* fn_80030BD0(JASSimpleWaveBank* self);            /* JASSimpleWaveBank::JASSimpleWaveBank */
+void fn_80030D1C(JASSimpleWaveBank* self, u32 size, JKRHeap* heap); /* JASSimpleWaveBank::setWaveTableSize */
+void fn_80031358(void* waveArc, const char* fileName);              /* JASWaveArc::setFileName */
+s32 fn_80083A3C(JKRHeap* heap);                                     /* JKRHeap::getFreeSize */
+void* fn_8008440C(u32 size, JKRHeap* heap, s32 alignment);          /* operator new */
 
 /* JAudio2's JASWSParser file layout */
 #pragma cplusplus on
+struct JASWaveInfo {
+    JASWaveInfo() {
+        mBaseKey = 60;
+        unk_0x24 = lbl_80539BD8;
+    }
+
+    /* 0x00 */ u8 mFormat;
+    /* 0x01 */ u8 mBaseKey;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ s32 mOffsetStart;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ s32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ s32 unk_0x18;
+    /* 0x1C */ s32 unk_0x1C;
+    /* 0x20 */ s16 unk_0x20;
+    /* 0x22 */ s16 unk_0x22;
+    /* 0x24 */ const u32* unk_0x24;
+}; /* size = 0x28 */
+
+/* JASSimpleWaveBank::setWaveInfo */
+extern "C" void fn_80030DCC(JASSimpleWaveBank* self, s32 index, const JASWaveInfo* info);
+
+struct TCtrlWave {
+    /* 0x0 */ u32 unk_0x0; /* low half: wave id */
+};
+
+struct TWave {
+    /* 0x00 */ u8 unk_0x00;
+    /* 0x01 */ u8 mFormat;
+    /* 0x02 */ u8 mBaseKey;
+    /* 0x04 */ f32 unk_0x04;
+    /* 0x08 */ s32 mOffsetStart;
+    /* 0x0C */ s32 unk_0x0C;
+    /* 0x10 */ s32 unk_0x10;
+    /* 0x14 */ s32 unk_0x14;
+    /* 0x18 */ s32 unk_0x18;
+    /* 0x1C */ s32 unk_0x1C;
+    /* 0x20 */ s16 unk_0x20;
+    /* 0x22 */ s16 unk_0x22;
+};
+
+/* JASWSParser::TOffset<TCtrlWave> */
+class TCtrlWaveOffset {
+public:
+    const TCtrlWave* ptr(const void* base) const { return (const TCtrlWave*)fn_8002E170((u8*)base, mOffset); }
+
+private:
+    /* 0x0 */ u32 mOffset;
+};
+
+/* JASWSParser::TOffset<TWave> */
+class TWaveOffset {
+public:
+    const TWave* ptr(const void* base) const { return (const TWave*)fn_8002E188((u8*)base, mOffset); }
+
+private:
+    /* 0x0 */ u32 mOffset;
+};
+
+struct TWaveArchive {
+    /* 0x00 */ char mFileName[0x74];
+    /* 0x74 */ TWaveOffset mWaveOffsets[1]; /* variable length */
+};
+
+/* JASWSParser::TOffset<TWaveArchive> */
+class TWaveArchiveOffset {
+public:
+    const TWaveArchive* ptr(const void* base) const { return (const TWaveArchive*)fn_8002E1A0((u8*)base, mOffset); }
+
+private:
+    /* 0x0 */ u32 mOffset;
+};
+
+struct TWaveArchiveBank {
+    /* 0x0 */ u8 unk_0x0[0x8];
+    /* 0x8 */ TWaveArchiveOffset mArchiveOffsets[1]; /* variable length */
+};
+
+/* JASWSParser::TOffset<TWaveArchiveBank> */
+class TWaveArchiveBankOffset {
+public:
+    const TWaveArchiveBank* ptr(const void* base) const {
+        return (const TWaveArchiveBank*)fn_8002E1B8((u8*)base, mOffset);
+    }
+
+private:
+    /* 0x0 */ u32 mOffset;
+};
+
+struct TCtrl {
+    /* 0x0 */ u8 unk_0x0[0x4];
+    /* 0x4 */ u32 mWaveCount;
+    /* 0x8 */ TCtrlWaveOffset mCtrlWaveOffsets[1]; /* variable length */
+};
+
+/* JASWSParser::TOffset<TCtrl> */
+class TCtrlOffset {
+public:
+    const TCtrl* ptr(const void* base) const { return (const TCtrl*)fn_8002E1D0((u8*)base, mOffset); }
+
+private:
+    /* 0x0 */ u32 mOffset;
+};
+
+struct TCtrlScene {
+    /* 0x0 */ u8 unk_0x0[0xC];
+    /* 0xC */ TCtrlOffset mCtrlOffset;
+};
+
+/* JASWSParser::TOffset<TCtrlScene> */
+class TCtrlSceneOffset {
+public:
+    const TCtrlScene* ptr(const void* base) const { return (const TCtrlScene*)fn_8002E1E8((u8*)base, mOffset); }
+
+private:
+    /* 0x0 */ u32 mOffset;
+};
+
 struct TCtrlGroup {
     /* 0x0 */ u8 unk_0x0[0x8];
     /* 0x8 */ u32 mGroupCount;
+    /* 0xC */ TCtrlSceneOffset mCtrlSceneOffsets[1]; /* variable length */
 };
 
 /* JASWSParser::TOffset<TCtrlGroup> */

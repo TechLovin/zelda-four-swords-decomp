@@ -653,17 +653,17 @@ typedef union PPCWGPipe {
 
 #define GXWGFifo (*(volatile PPCWGPipe*)0xCC008000)
 
-static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
+static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
     GXWGFifo.f32 = z;
 }
 
-static inline void GXColor1u32(u32 color) {
+static inline void GXColor1u32(const u32 color) {
     GXWGFifo.u32 = color;
 }
 
-static inline void GXTexCoord2u16(u16 s, u16 t) {
+static inline void GXTexCoord2u16(const u16 s, const u16 t) {
     GXWGFifo.u16 = s;
     GXWGFifo.u16 = t;
 }
@@ -1163,6 +1163,69 @@ extern "C" void fn_80091438(JUTFont* self, JUTColor color1, JUTColor color2) {
         fn_8005A464(13, 1);
     }
 }
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void fn_80091AF0(JUTFont* self, int chr, s32 texMapID, JUTFontWidth* width); /* JUTResFont::loadFont */
+extern "C" f32 fn_80091678(JUTResFont* self, f32 x, f32 y, f32 scaleX, f32 scaleY, int chr, bool flag) {
+    const JUTFont* font = (const JUTFont*)self;
+    JUTFontWidth width;
+    f32 x1;
+    f32 x2;
+    f32 advance;
+
+    fn_80091AF0((JUTFont*)self, chr, 0, &width); /* GX_TEXMAP0 */
+
+    if (self->mFixed || !flag) {
+        x1 = x;
+    } else {
+        x1 = x - width.unk_0x0 * (scaleX / font->getCellWidth());
+    }
+
+    advance = self->mFixedWidth * (scaleX / font->getCellWidth());
+    if (!self->mFixed) {
+        if (!flag) {
+            advance = (width.unk_0x1 + width.unk_0x0) * (scaleX / font->getCellWidth());
+        } else {
+            advance = width.unk_0x1 * (scaleX / font->getCellWidth());
+        }
+    }
+
+    x2 = x1 + scaleX;
+    f32 y1 = y - font->getAscent() * (scaleY / font->getHeight());
+    f32 y2 = y + font->getDescent() * (scaleY / font->getHeight());
+
+    const ResFontGly1* glyph = self->mpGlyphBlocks[self->unk_0x66];
+    s32 u1 = (self->mWidth * 0x8000) / glyph->textureWidth;
+    s32 v1 = (self->mHeight * 0x8000) / glyph->textureHeight;
+    s32 u2 = ((self->mWidth + glyph->cellWidth) * 0x8000) / glyph->textureWidth;
+    s32 v2 = ((self->mHeight + glyph->cellHeight) * 0x8000) / glyph->textureHeight;
+
+    fn_8005ADB4(0, 9, 1, 4, 0); /* GX_VA_POS, GX_POS_XYZ, GX_F32 */
+    fn_8005C24C(0x80, 0, 4);    /* GX_QUADS */
+
+    GXPosition3f32(x1, y1, 0.0f);
+    GXColor1u32(self->mColor1);
+    GXTexCoord2u16(u1, v1);
+
+    GXPosition3f32(x2, y1, 0.0f);
+    GXColor1u32(self->mColor2);
+    GXTexCoord2u16(u2, v1);
+
+    GXPosition3f32(x2, y2, 0.0f);
+    GXColor1u32(self->mColor4);
+    GXTexCoord2u16(u2, v2);
+
+    GXPosition3f32(x1, y2, 0.0f);
+    GXColor1u32(self->mColor3);
+    GXTexCoord2u16(u1, v2);
+
+    fn_8005ADB4(0, 9, 1, 3, 0); /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+    return advance;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 u16 fn_80091A7C(void *arg0) {

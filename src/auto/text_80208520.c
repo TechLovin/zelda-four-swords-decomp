@@ -83,7 +83,15 @@ static inline void getCenter(UnkActor_80208520* self, Vec2f* center) {
     count = 0;
     for (i = 0; i < 4; i++) {
         if (self->mChildren[i].unk_0x04 == 0 && self->mChildren[i].unk_0x20 == 0) {
-            addPosition(self->mChildren[i].mId, &x, &y, &count);
+            if (self->mChildren[i].mId >= 0) {
+                UnkActor_80208520* actor = getActor(self->mChildren[i].mId);
+
+                if (actor != NULL) {
+                    x += actor->mPos.x;
+                    y += actor->mPos.y;
+                    count++;
+                }
+            }
         }
     }
     if (count > 0) {

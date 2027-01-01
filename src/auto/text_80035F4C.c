@@ -100,7 +100,8 @@ typedef struct JASTrack {
     /* 0x1F4 */ s16 unk_0x1F4[8];
     /* 0x204 */ s16 unk_0x204[8];
     /* 0x214 */ u8 unk_0x214;
-    /* 0x215 */ u8 unk_0x215[7];
+    /* 0x215 */ u8 unk_0x215[3];
+    /* 0x218 */ f32 unk_0x218; /* scales the pan, see fn_80037664 */
     /* 0x21C */ f32 mTempoRate; /* tempo names inferred from JAudio2 */
     /* 0x220 */ u32 mSkipSamples;
     /* 0x224 */ u16 mDirectRelease;

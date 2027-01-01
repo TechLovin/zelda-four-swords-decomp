@@ -147,8 +147,14 @@ static inline void UnkPath_init(UnkPath_80209280* self, s32 side) {
     if (side == 0) {
         self->unk_0x12 = -self->unk_0x12;
     }
-    Vec2f_set(&self->unk_0x14, centerX - lbl_8053F93C, centerY);
-    Vec2f_set(&self->unk_0x1C, lbl_8053F93C + centerX, centerY);
+    Vec2f_set(&self->unk_0x14, centerX - 100.0f, centerY);
+    Vec2f_set(&self->unk_0x1C, 100.0f + centerX, centerY);
+}
+
+static inline void UnkActor_initPath(UnkActor_80209280* self) {
+    s32 side = self->unk_0x340 != 0;
+
+    UnkPath_init(&self->mPath, side);
 }
 
 static inline void UnkPath_getStart(const UnkPath_80209280* self, Vec2f* pos) {

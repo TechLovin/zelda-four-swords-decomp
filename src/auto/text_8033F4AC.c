@@ -30,8 +30,8 @@ extern const f32 lbl_80542264;
 }
 
 struct UnkBox {
-    f32 getCenterX() const { return lbl_8054225C * (left - right) + right; }
-    f32 getCenterY() const { return lbl_8054225C * (top - bottom) + bottom; }
+    f32 getCenterX() const { return 0.5f * (left - right) + right; }
+    f32 getCenterY() const { return 0.5f * (top - bottom) + bottom; }
 
     /* 0x0 */ f32 left;
     /* 0x4 */ f32 top;
@@ -82,5 +82,59 @@ Vec2f* fn_8023E724(s32 player); // the player's position
 u8 fn_8023F264(s32 player);
 UnkScene* fn_802D6A9C(void);
 void fn_802D9FF4(UnkScene* self, s32 arg1, s32 arg2);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8033F4AC(UnkActor* self) {
+    s32 i;
+    u8 hit = FALSE;
+
+    if (self->mState == 1) {
+        fn_802D9FF4(fn_802D6A9C(), self->unk_0x234, self->unk_0x238);
+        fn_80136798(lbl_8053AAF8, 0x10, 1);
+        for (i = 0; i < 4; i++) {
+            fn_8023764C(i, fn_80237810(i) - 4);
+            fn_8022CA6C(i, 0, 1);
+        }
+        self->unk_0x11C = 0;
+        return;
+    }
+
+    if (self->mTimer <= 0) {
+        for (i = 0; i < 4; i++) {
+            if (fn_8023F264(i) && fn_8023DE58(i) < 8 && !fn_80230188(i) && !fn_8022F478(i) && !fn_80236D14(i)) {
+                Vec2f* playerPos = fn_8023E724(i);
+                Vec2f pos;
+
+                pos.x = playerPos->x;
+                pos.y = playerPos->y;
+                pos.x += 0.1f;
+                pos.y -= 0.1f;
+                fn_80238548(i, 1, &pos, 1);
+                hit = TRUE;
+                lbl_80529DEC.unk_0x239 |= (u8)(1 << i);
+            }
+        }
+        self->mTimer = 300;
+    }
+
+    if (hit) {
+        UnkBox box = fn_802D6A9C()->unk_0xCC;
+        f32 x = box.getCenterX();
+        f32 y = box.getCenterY();
+        Vec3f pos;
+
+        fn_801F0E34(self, 0x30036, 0);
+        pos.set(x, y, lbl_80542260);
+        fn_8013CC50(self->mLayer, &pos, 0x1BC, 2, 2, 0, 0, 1, lbl_80542264);
+    }
+
+    for (i = 0; i < 4; i++) {
+        if (!fn_8022F514(i) && fn_80236A18(i) && fn_8023F264(i)) {
+            self->mState = 1;
+        }
+    }
+    self->mTimer--;
 }
 #pragma cplusplus reset

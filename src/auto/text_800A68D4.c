@@ -1985,6 +1985,8 @@ const void* fn_800A6A00(const J2DResReference* self, u16 index);      /* J2DResR
 const char* fn_800A6A34(const J2DResReference* self, u16 index);      /* J2DResReference::getName */
 
 /* J2DAnm classes */
+/* J2DAnmTextureSRTKey::calcTransform */
+void fn_800B8E14(const J2DAnmTextureSRTKey* self, f32 frame, u16 index, J3DTextureSRTInfo* info);
 void fn_800B9380(const J2DAnmTexPattern* self, u16 idx, u16* texNo);
 const ResTIMG* fn_800B9434(const J2DAnmTexPattern* self, u16 idx);
 JUTPalette* fn_800B94F8(const J2DAnmTexPattern* self, u16 idx);

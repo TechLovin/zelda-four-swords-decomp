@@ -424,6 +424,10 @@ static inline Mtx* J3DMtxBuffer_getDrawMtx(const J3DMtxBuffer* self, int idx) {
     return &self->mpDrawMtxArr[1][self->mCurrentViewNo][idx];
 }
 
+static inline Mtx* J3DMtxBuffer_getWeightAnmMtx(const J3DMtxBuffer* self, int idx) {
+    return &self->mpWeightEvlpMtx[idx];
+}
+
 static inline Mtx33* J3DMtxBuffer_getNrmMtx(const J3DMtxBuffer* self, int idx) {
     return &self->mpNrmMtxArr[1][self->mCurrentViewNo][idx];
 }

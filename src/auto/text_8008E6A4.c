@@ -438,6 +438,42 @@ static inline f32 TAtanTable_get(const f32* table, f32 y, f32 x) {
     return table[(int)(0.5f + 1024.0f * y / x)];
 }
 
+/* JMath::TAtanTable::atan2_, in radians */
+static inline f32 TAtanTable_atan2(const f32* table, f32 y, f32 x) {
+    if (y >= 0.0f) {
+        if (x >= 0.0f) {
+            if (x >= y) {
+                return TAtanTable_get(table, y, x);
+            } else {
+                return 1.5707964f - TAtanTable_get(table, x, y);
+            }
+        } else {
+            x = -x;
+            if (x < y) {
+                return 1.5707964f + TAtanTable_get(table, x, y);
+            } else {
+                return 3.1415927f - TAtanTable_get(table, y, x);
+            }
+        }
+    } else {
+        y = -y;
+        if (x < 0.0f) {
+            x = -x;
+            if (x >= y) {
+                return -3.1415927f + TAtanTable_get(table, y, x);
+            } else {
+                return -1.5707964f - TAtanTable_get(table, x, y);
+            }
+        } else {
+            if (x < y) {
+                return -1.5707964f + TAtanTable_get(table, x, y);
+            } else {
+                return -TAtanTable_get(table, y, x);
+            }
+        }
+    }
+}
+
 static inline u8 JSUHiByte(u16 value) {
     return value >> 8;
 }
@@ -1826,13 +1862,40 @@ void fn_80093338(s32 *arg0, s32 arg1) {
 }
 
 f32 fn_80093340(const f32* table, f32 y, f32 x) {
-    return y >= 0.0f
-               ? (x >= 0.0f ? (x >= y ? TAtanTable_get(table, y, x) : 1.5707964f - TAtanTable_get(table, x, y))
-                            : (-x < y ? 1.5707964f + TAtanTable_get(table, -x, y)
-                                      : 3.1415927f - TAtanTable_get(table, y, -x)))
-               : (x < 0.0f ? (-x >= -y ? -3.1415927f + TAtanTable_get(table, -y, -x)
-                                       : -1.5707964f - TAtanTable_get(table, -x, -y))
-                           : (x < -y ? -1.5707964f + TAtanTable_get(table, x, -y)
-                                     : -TAtanTable_get(table, -y, x)));
+    f32 angle;
+
+    if (y >= 0.0f) {
+        if (x >= 0.0f) {
+            if (x >= y) {
+                angle = TAtanTable_get(table, y, x);
+            } else {
+                angle = 1.5707964f - TAtanTable_get(table, x, y);
+            }
+        } else {
+            x = -x;
+            if (x < y) {
+                angle = 1.5707964f + TAtanTable_get(table, x, y);
+            } else {
+                angle = 3.1415927f - TAtanTable_get(table, y, x);
+            }
+        }
+    } else {
+        y = -y;
+        if (x < 0.0f) {
+            x = -x;
+            if (x >= y) {
+                angle = -3.1415927f + TAtanTable_get(table, y, x);
+            } else {
+                angle = -1.5707964f - TAtanTable_get(table, x, y);
+            }
+        } else {
+            if (x < y) {
+                angle = -1.5707964f + TAtanTable_get(table, x, y);
+            } else {
+                angle = -TAtanTable_get(table, y, x);
+            }
+        }
+    }
+    return angle;
 }
 

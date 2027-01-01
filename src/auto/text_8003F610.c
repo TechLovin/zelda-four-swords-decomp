@@ -1387,6 +1387,90 @@ static inline void __GXAbortWaitPECopyDone(void) {
 
 extern void fn_800601E8(s32 matIdxAttr); // __GXSetMatrixIndex
 
+// Dolphin SDK GXAttr.c, shared by GXSetVtxDesc and GXSetVtxDescv
+static inline void SetVcdAttr(s32 attr, s32 type) {
+    switch (attr) {
+    case GX_VA_PNMTXIDX:
+        SET_REG_FIELD(__GXData->vcdLo, 1, 0, type);
+        break;
+    case GX_VA_TEX0MTXIDX:
+        SET_REG_FIELD(__GXData->vcdLo, 1, 1, type);
+        break;
+    case GX_VA_TEX1MTXIDX:
+        SET_REG_FIELD(__GXData->vcdLo, 1, 2, type);
+        break;
+    case GX_VA_TEX2MTXIDX:
+        SET_REG_FIELD(__GXData->vcdLo, 1, 3, type);
+        break;
+    case GX_VA_TEX3MTXIDX:
+        SET_REG_FIELD(__GXData->vcdLo, 1, 4, type);
+        break;
+    case GX_VA_TEX4MTXIDX:
+        SET_REG_FIELD(__GXData->vcdLo, 1, 5, type);
+        break;
+    case GX_VA_TEX5MTXIDX:
+        SET_REG_FIELD(__GXData->vcdLo, 1, 6, type);
+        break;
+    case GX_VA_TEX6MTXIDX:
+        SET_REG_FIELD(__GXData->vcdLo, 1, 7, type);
+        break;
+    case GX_VA_TEX7MTXIDX:
+        SET_REG_FIELD(__GXData->vcdLo, 1, 8, type);
+        break;
+    case GX_VA_POS:
+        SET_REG_FIELD(__GXData->vcdLo, 2, 9, type);
+        break;
+    case GX_VA_NRM:
+        if (type != 0) {
+            __GXData->hasNrms = 1;
+            __GXData->hasBiNrms = 0;
+            __GXData->nrmType = type;
+        } else {
+            __GXData->hasNrms = 0;
+        }
+        break;
+    case GX_VA_NBT:
+        if (type != 0) {
+            __GXData->hasBiNrms = 1;
+            __GXData->hasNrms = 0;
+            __GXData->nrmType = type;
+        } else {
+            __GXData->hasBiNrms = 0;
+        }
+        break;
+    case GX_VA_CLR0:
+        SET_REG_FIELD(__GXData->vcdLo, 2, 13, type);
+        break;
+    case GX_VA_CLR1:
+        SET_REG_FIELD(__GXData->vcdLo, 2, 15, type);
+        break;
+    case GX_VA_TEX0:
+        SET_REG_FIELD(__GXData->vcdHi, 2, 0, type);
+        break;
+    case GX_VA_TEX1:
+        SET_REG_FIELD(__GXData->vcdHi, 2, 2, type);
+        break;
+    case GX_VA_TEX2:
+        SET_REG_FIELD(__GXData->vcdHi, 2, 4, type);
+        break;
+    case GX_VA_TEX3:
+        SET_REG_FIELD(__GXData->vcdHi, 2, 6, type);
+        break;
+    case GX_VA_TEX4:
+        SET_REG_FIELD(__GXData->vcdHi, 2, 8, type);
+        break;
+    case GX_VA_TEX5:
+        SET_REG_FIELD(__GXData->vcdHi, 2, 10, type);
+        break;
+    case GX_VA_TEX6:
+        SET_REG_FIELD(__GXData->vcdHi, 2, 12, type);
+        break;
+    case GX_VA_TEX7:
+        SET_REG_FIELD(__GXData->vcdHi, 2, 14, type);
+        break;
+    }
+}
+
 // Dolphin SDK GXAttr.c, shared by GXSetVtxAttrFmt and GXSetVtxAttrFmtv
 static inline void SETVAT(u32* va, u32* vb, u32* vc, s32 attr, s32 cnt, s32 type, u8 frac) {
     switch (attr) {
@@ -14002,8 +14086,7 @@ s32 fn_8006270C(TRKBuffer* buffer) {
     return result;
 }
 
-#pragma auto_inline off
-#pragma use_lmw_stmw on
+#pragma dont_inline off
 s32 fn_80062948(TRKBuffer* buffer) {
     u8 tempBuffer[0x820] __attribute__((aligned(32)));
     CommandReply reply;
@@ -14089,8 +14172,7 @@ s32 fn_80062948(TRKBuffer* buffer) {
 
     return TRKSendACK(buffer);
 }
-#pragma use_lmw_stmw reset
-#pragma auto_inline reset
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw reset
 

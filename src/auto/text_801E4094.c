@@ -108,14 +108,18 @@ static inline void UnkRect_set(UnkRect* rect, f32 left, f32 top, f32 right, f32 
     rect->bottom = bottom;
 }
 
-static inline void Vec2f_scale(Vec2f* v, f32 scale) {
-    v->x *= scale;
-    v->y *= scale;
+static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
+    dst->left = src->left;
+    dst->top = src->top;
+    dst->right = src->right;
+    dst->bottom = src->bottom;
 }
 
 static inline void UnkRect_scale(UnkRect* rect, f32 scale) {
-    Vec2f_scale((Vec2f*)&rect->left, scale);
-    Vec2f_scale((Vec2f*)&rect->right, scale);
+    rect->left *= scale;
+    rect->top *= scale;
+    rect->right *= scale;
+    rect->bottom *= scale;
 }
 
 /* whether the actor can be hit in its current state */

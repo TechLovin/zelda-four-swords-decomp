@@ -75,20 +75,87 @@ static inline UnkBox* getLayerBox(s32 layer) {
     return layer < 8 ? &scene->unk_0xCC : &scene->unk_0xDC;
 }
 
-/* fn_80226BC4 with the layer's box already at hand. */
-static inline s32 getTileIndex(const UnkBox* box, f32 posX, f32 posY) {
-    s32 x = posX - box->left;
-    s32 y = posY - box->top;
+static inline void setTile(s32 layer, s32 index, u16 tile) {
+    fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
+}
 
-    if (x < 0) {
-        x = 0;
-    } else if (x >= 0x200) {
-        x = 0x1FF;
+extern const f32 lbl_80541440; /* 0.0f */
+extern const f32 lbl_80541454; /* 32.0f */
+extern const f32 lbl_8054146C; /* 40.0f */
+extern const f32 lbl_80541474; /* -16.0f */
+extern const f32 lbl_80541478; /* -50.0f */
+extern const f32 lbl_8054147C; /* 24.0f */
+extern const f32 lbl_80541480; /* 50.0f */
+extern const f32 lbl_80541488; /* 16.0f */
+extern const f32 lbl_805414C0; /* -32.0f */
+extern const f32 lbl_805414C4; /* -40.0f */
+extern const f32 lbl_805414C8; /* -24.0f */
+extern const f32 lbl_805414CC; /* -0.06f */
+void fn_802F368C(Actor* self) {
+    self->mType = self->mParams & 0xF;
+    self->unk_0x238 = (self->mParams >> 4) & 0xF;
+    self->unk_0x240 = (self->mParams >> 12) & 0xFFF;
+    self->unk_0x248 = lbl_80541440;
+
+    switch (self->mType) {
+        case 0:
+        case 1:
+        case 6:
+        default:
+            UnkBox_set(&self->mBox, lbl_805414C0, lbl_805414C0, lbl_80541454, lbl_80541454);
+            break;
+        case 2:
+            UnkBox_set(&self->mBox, lbl_805414C4, lbl_805414C0, lbl_8054146C, lbl_80541454);
+            break;
+        case 3:
+            UnkBox_set(&self->mBox, lbl_805414C8, lbl_805414C0, lbl_8054147C, lbl_80541454);
+            break;
+        case 4:
+        case 5:
+            UnkBox_set(&self->mBox, lbl_80541474, lbl_80541478, lbl_8054147C, lbl_80541480);
+            self->unk_0x248 = lbl_805414CC;
+            break;
     }
-    if (y < 0) {
-        y = 0;
-    } else if (y >= 0x200) {
-        y = 0x1FF;
+
+    self->unk_0x244 = 20;
+    if (lbl_8053AAF8->unk_0x7F == 1) {
+        self->unk_0x252 = 12;
+    } else {
+        self->unk_0x252 = 13;
     }
-    return ((y & 0x100) << 1) | (x & 0x100) | (y & 0xF0) | ((x >> 4) & 0xF);
+
+    if (self->mType >= 2) {
+        f32 x = self->mPos.x;
+        UnkBox box = *getLayerBox(self->mLayer);
+        f32 left = box.left;
+        f32 top = box.top;
+        s32 i;
+        s32 j;
+
+        for (i = 0; i < lbl_8046F788[self->mType]; i++) {
+            f32 y = self->mPos.y;
+
+            for (j = 0; j < lbl_8046F7A4[self->mType]; j++) {
+                s32 tileX = x - left;
+                s32 tileY = y - top;
+
+                if (tileX < 0) {
+                    tileX = 0;
+                } else if (tileX >= 0x200) {
+                    tileX = 0x1FF;
+                }
+                if (tileY < 0) {
+                    tileY = 0;
+                } else if (tileY >= 0x200) {
+                    tileY = 0x1FF;
+                }
+                fn_802F9974(lbl_8053AB10->unk_0x20, self->mLayer,
+                            (tileX & 0x100) | ((tileY & 0x100) << 1) | (tileY & 0xF0) | ((tileX >> 4) & 0xF), 6);
+                y += lbl_80541488;
+            }
+            x += lbl_80541488;
+        }
+    }
+
+    self->unk_0x230 = 0;
 }

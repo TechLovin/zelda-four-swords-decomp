@@ -11,7 +11,7 @@ typedef struct UnkStruct_8030ABFC {
     /* 0x14 */ u32 unk_0x14[4];
     /* 0x24 */ u32 unk_0x24[4];
     /* 0x34 */ u32 unk_0x34[4];
-    /* 0x44 */ u8 unk_0x44[0x40];
+    /* 0x44 */ s32 unk_0x44[4][4]; /* frames until a held direction repeats, per direction and port */
     /* 0x84 */ u32 unk_0x84[4];
     /* 0x94 */ u32 unk_0x94[4];
     /* 0xA4 */ u32 unk_0xA4[4];

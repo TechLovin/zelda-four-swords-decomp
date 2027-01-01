@@ -89,13 +89,23 @@ static inline BOOL updateAnimation(UnkStruct_803AFA78* self) {
         }
     }
     if (lbl_804AF8CC[self->mFrame] == -1) {
-        for (i = 0; i < self->mLast + 1; i++) {
-            showEffect(self, self->unk_0x4AC[i], 0xCB);
-            showEffect(self, self->unk_0x4AC[i], 0xCC);
-            setSoundPos(self, &self->unk_0x2F0[self->unk_0x4AC[i]]);
-            playSound(self->unk_0x174[self->unk_0x4AC[i]], 0x2000E);
-        }
+        showEndEffects(self);
         return TRUE;
     }
     return FALSE;
+}
+
+#pragma use_lmw_stmw on
+void fn_803AFA78(UnkStruct_803AFA78* self) {
+    BOOL done = FALSE;
+
+    if (self->mLast != 0xFF) {
+        if (updateAnimation(self)) {
+            done = TRUE;
+        }
+    }
+    if (self->mLast == 0xFF || done) {
+        self->mLast = 0xFF;
+        self->mState = 15;
+    }
 }

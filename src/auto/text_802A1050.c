@@ -90,18 +90,24 @@ static inline void writeTile(s32 layer, s32 index, s32 tile) {
     fn_802F9974(lbl_8053AB10->unk_0x20, layer, index, tile);
 }
 
+static inline void updateSlot(s32 layer, s32 slot) {
+    if (slot != -1) {
+        fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
+    }
+}
+
+static inline void updateSlotAt(s32 layer, s32 index) {
+    updateSlot(layer, fn_802D4C10(fn_802D6A9C(), layer, index));
+}
+
 /* the same code as fn_802A3948 */
 static inline void setTile(UnkClass_8029E888* self, const Vec3f* pos, s32 layer, s32 tile) {
     UnkVec2_80226AE0 tilePos;
-    s32 slot;
 
     Vec2_set(&tilePos, pos->x, pos->y);
     self->mTileIndex = fn_80226BC4(&tilePos, layer & 0xFE);
     writeTile(layer, self->mTileIndex, tile);
-    slot = fn_802D4C10(fn_802D6A9C(), layer, self->mTileIndex);
-    if (slot != -1) {
-        fn_802D7D00(fn_802D6A9C(), layer, slot, 1);
-    }
+    updateSlotAt(layer, self->mTileIndex);
 }
 
 #pragma cplusplus reset

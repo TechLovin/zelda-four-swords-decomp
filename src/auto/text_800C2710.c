@@ -2332,17 +2332,23 @@ void fn_800C6600(const J3DAnmTevRegKey* self, u16 idx, J3DGXColor* color);
 
 /* J3DMatColorAnm::calc */
 static inline void J3DMatColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColor* color) {
-    ((const J3DAnmColorVirtual*)anm->mAnmData)->getColor(anm->mAnmIndex, color);
+    const J3DAnmColorVirtual* anmColor = (const J3DAnmColorVirtual*)anm->mAnmData;
+
+    anmColor->getColor(anm->mAnmIndex, color);
 }
 
 /* J3DTevColorAnm::calc */
 static inline void J3DTevColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColorS10* color) {
-    fn_800C6334((const J3DAnmTevRegKey*)anm->mAnmData, anm->mAnmIndex, color);
+    const J3DAnmTevRegKey* anmTevReg = (const J3DAnmTevRegKey*)anm->mAnmData;
+
+    fn_800C6334(anmTevReg, anm->mAnmIndex, color);
 }
 
 /* J3DTevKColorAnm::calc */
 static inline void J3DTevKColorAnm_calc(const J3DMaterialValueAnm* anm, J3DGXColor* color) {
-    fn_800C6600((const J3DAnmTevRegKey*)anm->mAnmData, anm->mAnmIndex, color);
+    const J3DAnmTevRegKey* anmTevReg = (const J3DAnmTevRegKey*)anm->mAnmData;
+
+    fn_800C6600(anmTevReg, anm->mAnmIndex, color);
 }
 
 /* J3DAnmTextureSRTKey::getTransform */
@@ -2843,6 +2849,62 @@ extern "C" s32 fn_800C28F8(J3DModel* self, J3DModelData* modelData) {
 
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_800C29B4(J3DModel* self, J3DModelData* modelData, u32 flags) {
+    if (modelData->getMaterialNum() != 0) {
+        self->mMatPacket = J3DMatPacket_newArray(modelData->getMaterialNum());
+    }
+
+    u16 materialNum = modelData->getMaterialNum();
+    for (u16 i = 0; i < materialNum; i++) {
+        J3DMaterial* material = modelData->getMaterialNodePointer(i);
+        J3DMatPacket* matPacket = self->getMatPacket(i);
+        J3DShapePacket* shapePacket = self->getShapePacket(material->getShape()->getIndex());
+
+        matPacket->setMaterial(material);
+        matPacket->setInitShapePacket(shapePacket);
+        fn_800BC764(matPacket, shapePacket);
+        matPacket->setTexture(modelData->getTexture());
+        matPacket->setMaterialID(material->mDiffFlag);
+
+        if (modelData->getModelDataType() == 1) {
+            matPacket->lock();
+        }
+
+        if (flags & 0x80000) {
+            matPacket->setDisplayListObj(material->mSharedDLObj);
+        } else if (modelData->getModelDataType() == 1) {
+            if (flags & 0x40000) {
+                matPacket->setDisplayListObj(material->mSharedDLObj);
+            } else {
+                void* displayListObj = material->mSharedDLObj;
+                s32 ret = fn_800BC254(displayListObj);
+                if (ret != 0) {
+                    return ret;
+                }
+                matPacket->setDisplayListObj(displayListObj);
+            }
+        } else if (flags & 0x20000) {
+            if (flags & 0x40000) {
+                fn_800BFB60(material, fn_800BEBFC(material));
+                matPacket->setDisplayListObj(material->mSharedDLObj);
+            } else {
+                fn_800BFACC(material, fn_800BEBFC(material));
+                void* displayListObj = material->mSharedDLObj;
+                fn_800BC254(displayListObj);
+                matPacket->setDisplayListObj(displayListObj);
+            }
+        } else if (flags & 0x40000) {
+            fn_800BC5D4(matPacket, fn_800BEBFC(material));
+        } else {
+            fn_800BC530(matPacket, fn_800BEBFC(material));
+        }
+    }
+
+    return 0;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_800C2B8C(J3DModel* self) {

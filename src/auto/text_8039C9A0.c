@@ -100,7 +100,7 @@ static inline s32 getLineOffset(UnkStruct_8039D0DC* self, s32 line) {
         width = getLineWidth(&self->unk_0x038, line);
         lineWidth = width + spacing;
     }
-    return (boxWidth - lineWidth) * lbl_805431E4 + lbl_805431E4;
+    return getCenterOffset(boxWidth, lineWidth);
 }
 
 /* appends a one-character string to both texts */

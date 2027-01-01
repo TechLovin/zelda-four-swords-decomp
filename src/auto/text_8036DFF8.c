@@ -64,6 +64,7 @@ static inline void Vec3f_copy(Vec3f* __restrict dst, const Vec3f* __restrict src
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
 
+    *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
 }
 
@@ -72,52 +73,52 @@ void fn_8036DFF8(UnkLeaf* self) {
 
     if (tile == 0x1E1) {
         Vec3f_copy(&self->mTilePos, &self->mPos);
-        self->mPos.x += lbl_80542D4C;
-        self->mPos.y += lbl_80542D50;
+        self->mPos.x += 16.0f;
+        self->mPos.y += 25.0f;
         self->mTile = tile;
     } else if (tile == 0x1E2) {
         UnkVec2_80226AE0 left;
 
-        Vec2f_set(&left, self->mPos.x - lbl_80542D4C, self->mPos.y);
+        Vec2f_set(&left, self->mPos.x - 16.0f, self->mPos.y);
         tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&left, self->mLayer)) & 0x3FF;
         if (tile == 0x1E1) {
             self->unk_0x11C = 0;
             return;
         }
         Vec3f_copy(&self->mTilePos, &self->mPos);
-        self->mPos.y += lbl_80542D50;
+        self->mPos.y += 25.0f;
         self->mTile = tile;
     } else if (tile == 0x1F1) {
         UnkVec2_80226AE0 up;
 
-        Vec2f_set(&up, self->mPos.x, self->mPos.y - lbl_80542D4C);
+        Vec2f_set(&up, self->mPos.x, self->mPos.y - 16.0f);
         tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&up, self->mLayer)) & 0x3FF;
         if (tile == 0x1E1) {
             self->unk_0x11C = 0;
             return;
         }
         Vec3f_copy(&self->mTilePos, &self->mPos);
-        self->mPos.x += lbl_80542D4C;
-        self->mPos.y += lbl_80542D54;
+        self->mPos.x += 16.0f;
+        self->mPos.y += 9.0f;
         self->mTile = tile;
     } else {
         UnkVec2_80226AE0 left;
         UnkVec2_80226AE0 upLeft;
 
-        Vec2f_set(&left, self->mPos.x - lbl_80542D4C, self->mPos.y);
+        Vec2f_set(&left, self->mPos.x - 16.0f, self->mPos.y);
         tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&left, self->mLayer)) & 0x3FF;
         if (tile == 0x1F1) {
             self->unk_0x11C = 0;
             return;
         }
-        Vec2f_set(&upLeft, self->mPos.x - lbl_80542D4C, self->mPos.y - lbl_80542D4C);
+        Vec2f_set(&upLeft, self->mPos.x - 16.0f, self->mPos.y - 16.0f);
         tile = fn_802F9908(lbl_8053AB10->unk_0x20, self->mLayer, fn_80226BC4(&upLeft, self->mLayer)) & 0x3FF;
         if (tile == 0x1E2) {
             self->unk_0x11C = 0;
             return;
         }
         Vec3f_copy(&self->mTilePos, &self->mPos);
-        self->mPos.y += lbl_80542D54;
+        self->mPos.y += 9.0f;
         self->mTile = tile;
     }
 

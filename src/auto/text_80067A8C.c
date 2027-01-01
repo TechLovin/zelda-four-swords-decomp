@@ -255,7 +255,7 @@ static inline void TResourceContainer_setEncoding(TResourceContainer* self, u8 e
         self->mIsLeadByte = 0;
     } else {
         self->mEncodingType = encoding;
-        self->mIsLeadByte = toIsLeadByteFromIndex(encoding, lbl_80498998, 4, 0);
+        self->mIsLeadByte = TResourceContainer_toIsLeadByte(encoding);
     }
 }
 

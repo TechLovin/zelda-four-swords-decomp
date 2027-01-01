@@ -1990,6 +1990,8 @@ J2DAnmColorKey* fn_800BA008(J2DAnmColorKey* self, s16 flag);
 JSUIosBase* fn_800BA08C(JSUIosBase* self, s16 shouldDelete);
 }
 
+#pragma use_lmw_stmw on
+
 /* J2DDataManage::get(const char*) */
 extern "C" void* fn_800A68D4(J2DDataManage* self, const char* name) {
     for (J2DDataManageNode* node = self->mList; node != NULL; node = node->mNext) {

@@ -480,11 +480,14 @@ static inline JAISe* JAISeMgr_newSe(JAISeMgr* self, s32 category, u32 priority) 
     if (!JAISeCategoryMgr_isAcceptable(categoryMgr, priority)) {
         return 0;
     }
-    JAISe* se = JAISe_new(self, priority);
+    JAISe* se = (JAISe*)fn_80028A8C(&lbl_804B222C, sizeof(JAISe));
+    if (se != 0) {
+        se = fn_80021F24(se, self, self->unk_0x10, priority);
+    }
     if (se == 0) {
         return 0;
     }
-    JSUPtrList_append(&categoryMgr->mSeList, &se->mLink);
+    fn_80086F58(&categoryMgr->mSeList, &se->mLink);
     return se;
 }
 

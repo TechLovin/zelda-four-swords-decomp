@@ -352,6 +352,16 @@ typedef struct THPFileInfo {
 
 extern THPFileInfo* lbl_8053AE74; // __THPInfo
 
+extern THPHuffmanTab* lbl_8053AE20; // Vdchuff
+extern THPHuffmanTab* lbl_8053AE24; // Udchuff
+extern THPHuffmanTab* lbl_8053AE28; // Ydchuff
+extern THPHuffmanTab* lbl_8053AE2C; // Vachuff
+extern THPHuffmanTab* lbl_8053AE30; // Uachuff
+extern THPHuffmanTab* lbl_8053AE34; // Yachuff
+extern const u8 lbl_8048F270[80];   // __THPJpegNaturalOrder
+
+s32 fn_8042BF54(THPFileInfo* info, THPHuffmanTab* h); // __THPHuffDecodeTab
+
 void fn_8042B1DC(void); // __THPDecompressiMCURowNxN
 void fn_8042C79C(void); // __THPDecompressiMCURow640x480
 void fn_8042C9F8(void); // __THPDecompressiMCURow512x448
@@ -602,6 +612,68 @@ void fn_80428A88(void) {
             fn_8042E2EC(textureSet);
         }
     }
+}
+
+void fn_80429120(void);
+void fn_8042E3D0(void);
+void fn_8042E3F4(void);
+void fn_8042E418(void);
+BOOL fn_8042E43C(s32 priority);
+void fn_8042E464(s32 arg0, void* arg1);
+void fn_8042E494(s32 arg0, void* arg1);
+u8 fn_80428AC8(s32 frame, s32 flag, s32 audioTrack) {
+    s32 frameOffset;
+    s32* offsets;
+
+    if (lbl_8052AAD0.mOpen && lbl_8052AAD0.mState == 0) {
+        if (frame > 0) {
+            if (lbl_8052AAD0.mOffsetDataOffsets == 0) {
+                return FALSE;
+            }
+            if (lbl_8052AAD0.mNumFrames > frame) {
+                offsets = (s32*)lbl_8052ACA0;
+                frameOffset = offsets[0];
+                lbl_8052AAD0.mInitOffset = lbl_8052AAD0.mMovieDataOffset + frameOffset;
+                lbl_8052AAD0.mInitReadFrame = frame;
+                lbl_8052AAD0.mInitReadSize = offsets[1] - frameOffset;
+            } else {
+                return FALSE;
+            }
+        } else {
+            lbl_8052AAD0.mInitOffset = lbl_8052AAD0.mMovieDataOffset;
+            lbl_8052AAD0.mInitReadSize = lbl_8052AAD0.mFirstFrameSize;
+            lbl_8052AAD0.mInitReadFrame = frame;
+        }
+
+        if (lbl_8052AAD0.mAudioExist) {
+            if (audioTrack < 0 || audioTrack >= lbl_8052AAD0.mAudioInfo.mSndNumTracks) {
+                return FALSE;
+            }
+            lbl_8052AAD0.mCurAudioTrack = audioTrack;
+        }
+
+        lbl_8052AAD0.mPlayFlag = flag & 1;
+        lbl_8052AAD0.mVideoDecodeCount = 0;
+
+        if (!lbl_8052AAD0.mOnMemory) {
+            fn_8042E494(20, NULL);
+            if (lbl_8052AAD0.mAudioExist) {
+                fn_8042E464(12, NULL);
+            }
+            fn_8042E43C(8);
+        }
+
+        fn_80429120();
+        fn_8042E418();
+        if (lbl_8052AAD0.mAudioExist) {
+            fn_8042E3F4();
+        }
+        if (!lbl_8052AAD0.mOnMemory) {
+            fn_8042E3D0();
+        }
+        return TRUE;
+    }
+    return FALSE;
 }
 
 void fn_80428C38(u8 prepared) {

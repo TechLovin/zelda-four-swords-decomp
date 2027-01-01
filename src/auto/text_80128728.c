@@ -88,15 +88,24 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
     self->z = z;
 }
 
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f; // size 0x8
+
+static inline void UnkBox_getCenter(const UnkBox* self, Vec2f* center) {
+    center->x = 0.5f * (self->left - self->right) + self->right;
+    center->y = 0.5f * (self->top - self->bottom) + self->bottom;
+}
+
 /* two effects in the middle of the screen */
 static inline void createEffects(Actor* self) {
+    UnkBox box = fn_802D6A9C()->unk_0xCC;
+    Vec2f center;
     Vec3f pos;
-    UnkBox box;
 
-    box = fn_802D6A9C()->unk_0xCC;
-    pos.x = 0.5f * (box.left - box.right) + box.right;
-    pos.y = 0.5f * (box.top - box.bottom) + box.bottom;
-    pos.z = 0.0f;
+    UnkBox_getCenter(&box, &center);
+    Vec3f_set(&pos, center.x, center.y, 0.0f);
     fn_8013CC50(self->mLayer, &pos, 0x33C, 1, 2, 0, 0, 1, 1.0f);
     fn_8013CC50(self->mLayer, &pos, 0x33D, 1, 2, 0, 0, 1, 1.0f);
 }
@@ -138,18 +147,11 @@ extern "C" void fn_80128728(Actor* self, s32 state) {
             fn_80119998(fn_80119DD0(), 180, 0, 1, 0, 0, 0, 0);
             setUnk1(fn_80119DD0(), 0);
             break;
-        case 4: {
-            Vec3f pos;
-            UnkBox box;
-
+        case 4:
             fn_80458F9C(lbl_8053AF80, 60);
             setUnk1(fn_80119DD0(), 0);
-            box = fn_802D6A9C()->unk_0xCC;
-            Vec3f_set(&pos, 0.5f * (box.left - box.right) + box.right, 0.5f * (box.top - box.bottom) + box.bottom, 0.0f);
-            fn_8013CC50(self->mLayer, &pos, 0x33C, 1, 2, 0, 0, 1, 1.0f);
-            fn_8013CC50(self->mLayer, &pos, 0x33D, 1, 2, 0, 0, 1, 1.0f);
+            createEffects(self);
             break;
-        }
         case 5: {
             TVec3f pos(getFbWidth(lbl_8053A980) / 2.0f, getEfbHeight(lbl_8053A980) / 2.0f - 40.0f, 0.0f);
             fn_8022FE80(0, self->mLayer, self->mId, 1, 0);

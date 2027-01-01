@@ -129,7 +129,7 @@ static inline f32 invSqrt(f32 x) {
 static inline void Vec3f_normalize(Vec3f* self) {
     f32 lengthSq = Vec3f_squared(self);
 
-    if (!(lengthSq <= lbl_8053C014 * lbl_80539D44[0])) {
+    if (!(lengthSq <= 32.0f * lbl_80539D44[0])) {
         Vec3f_scale(self, invSqrt(lengthSq));
     }
 }

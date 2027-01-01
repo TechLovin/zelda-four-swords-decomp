@@ -142,7 +142,95 @@ void fn_80299374(UnkActor* self);
 }
 
 inline bool Vec3f::isZero() const {
-    return squared() <= lbl_805406A8 * lbl_80539D44[0];
+    return squared() <= 32.0f * lbl_80539D44[0];
 }
 
+/* direction: index into lbl_8046C238, reversed while the actor is pulled */
+static inline void UnkActor_scrollTowards(UnkActor* self, Vec3f pos, s32 direction) {
+    if (self->unk_0x2A4 > 0 && self->unk_0x2CC == -1) {
+        direction ^= 1;
+    }
+    pos += Vec3f(lbl_8046C238[direction]);
+    fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
+}
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80299374(UnkActor* self) {
+    if (self->mRemaining.y > lbl_80540674) {
+        self->unk_0x248++;
+
+        s32 layer = self->getParamsLayer();
+        fn_802D79E8(fn_802D6A9C(), layer, 1, lbl_80540688, lbl_80540674);
+
+        if (self->mRemaining.y > lbl_805406F0) {
+            self->mPos.y += lbl_805406F0;
+            self->mRemaining.y -= lbl_805406F0;
+        } else {
+            self->mPos.y += self->mRemaining.y;
+            self->mRemaining.setAll(lbl_80540674);
+        }
+
+        Vec3f pos(self->mPos);
+        pos.x += self->unk_0x060.left;
+        pos.y += self->unk_0x060.bottom;
+        pos.z = lbl_80540674;
+        pos.x += lbl_80540678;
+        pos.y -= lbl_8054068C;
+        for (s32 i = 0; i < 6; i++) {
+            fn_802A20F0(lbl_8053AC98, &pos, -1, self->mLayer, 0, 1);
+            fn_802A1050(lbl_8053AC98, &pos);
+            pos.x += lbl_8054067C;
+        }
+
+        Vec3f offset;
+        s32 direction = 2;
+        Vec3f cameraPos(self->mPos);
+        if (self->unk_0x2A4 > 0 && self->unk_0x2CC == -1) {
+            direction ^= 1;
+        }
+        cameraPos += Vec3f(lbl_8046C238[direction]);
+        fn_8030C210(lbl_8053AB10->unk_0x24, &cameraPos);
+
+        if (self->mRemaining.isZero()) {
+            offset.set(lbl_80540674, lbl_8054067C, lbl_80540674);
+            for (s32 i = 0; i < self->mRiderCount; i++) {
+                UnkActor* rider = (UnkActor*)fn_801F666C(fn_801F856C(), self->mRiderIds[i]);
+
+                if (rider != NULL) {
+                    rider->mPos = rider->mPos + offset;
+                    fn_802C59B0(rider, &offset);
+                }
+            }
+            self->unk_0x248 = 0;
+            self->unk_0x2B8 = FALSE;
+            self->mVelocity.setAll(lbl_80540674);
+            self->mRemaining.setAll(lbl_80540674);
+            if (self->unk_0x2CC == 1) {
+                s32 flag = (self->mParams >> 22) & 0x1F;
+                if (flag > 0) {
+                    fn_802D8050(fn_802D6A9C(), flag, FALSE, 0xFF);
+                }
+            } else {
+                s32 flag = self->mParams >> 27;
+                if (flag > 0) {
+                    fn_802D8050(fn_802D6A9C(), flag, FALSE, 0xFF);
+                }
+            }
+            self->unk_0x2CC = 0;
+            self->unk_0x2C0 = TRUE;
+        } else if (self->unk_0x2CC == 1) {
+            s32 flag = (self->mParams >> 22) & 0x1F;
+            if (flag > 0) {
+                fn_802D8050(fn_802D6A9C(), flag, TRUE, 0xFF);
+            }
+        } else {
+            s32 flag = self->mParams >> 27;
+            if (flag > 0) {
+                fn_802D8050(fn_802D6A9C(), flag, TRUE, 0xFF);
+            }
+        }
+    }
+}
 #pragma cplusplus reset

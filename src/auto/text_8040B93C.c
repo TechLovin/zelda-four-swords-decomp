@@ -135,8 +135,8 @@ extern "C" void fn_8040B93C(UnkStruct_8040B388* self) {
             self->unk_0x428 = 0;
             self->unk_0x208[self->mIndex]->mPane->mVisible = 1;
             self->unk_0x208[self->mIndex]->mPane->setAlpha(self->unk_0x208[self->mIndex]->mInitAlpha);
-            self->unk_0x3B8 = self->unk_0x208[self->mIndex]->mInitPosY - 400.0f;
-            f32 offset = self->unk_0x3B8 - self->unk_0x208[self->mIndex]->mInitPosY;
+            self->unk_0x3B8 = self->unk_0x208[self->mIndex]->getInitPosY() - 400.0f;
+            f32 offset = self->unk_0x3B8 - self->unk_0x208[self->mIndex]->getInitPosY();
             fn_80402E08(self->unk_0x208[self->mIndex], 0.0f, offset);
 
             self->unk_0x3AC = self->unk_0x208[self->mIndex]->mPane->mGlobalBounds.x0 +

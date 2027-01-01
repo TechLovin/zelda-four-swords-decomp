@@ -126,6 +126,9 @@ struct JAISoundParams {
 }; // size 0x5C
 
 struct JAISoundActivity {
+    JAISoundActivity() {}
+    JAISoundActivity(const JAISoundActivity& other) { *(u8*)this = *(const u8*)&other; }
+
     /* 0x0 */ u8 mMute : 1;
     /* 0x0 */ u8 mPaused : 1;
     /* 0x0 */ u8 unk_0x0_2 : 6;
@@ -459,8 +462,7 @@ extern "C" bool fn_80023E8C(JAISeq* self, const JASSoundParams& params, JAISound
             }
             return false;
         case 4:
-            self->mState = 5;
-            JAISeq_playSeqData(self, params, activity);
+            JAISeq_startSeqData(self, params, activity);
             return true;
         case 5:
             return true;

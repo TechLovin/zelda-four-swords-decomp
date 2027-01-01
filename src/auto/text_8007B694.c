@@ -783,19 +783,7 @@ extern "C" SDIFileEntry* fn_8007C140(JKRArchive* self, u32 type, const char* nam
 }
 
 #pragma cplusplus on
-struct JKRArchiveMember {
-    JKRArchive mArchive;
-
-    bool isSameName(JKRArcName& name, u32 nameOffset, u16 nameHash) const {
-        u16 hash = fn_8007C138(&name);
-
-        if (hash != nameHash) {
-            return false;
-        }
-        return fn_8006D828(mArchive.mStringTable + nameOffset, fn_8007C130(&name)) == 0;
-    }
-};
-
+/* JKRArchive::findFsResource */
 extern "C" SDIFileEntry* fn_8007C234(JKRArchive* self, const char* path, u32 directoryId) {
     if (path != 0) {
         JKRArcName arcName;

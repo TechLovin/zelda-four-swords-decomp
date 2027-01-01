@@ -44,11 +44,13 @@ struct TBox2 {
 // constructor fn_8030E718, destructor fn_8030E6D0
 struct UnkStruct_8030E718 {
     bool addPosition(const Vec2f& pos, f32 z) {
-        f32 x = pos.x;
-        f32 y = pos.y;
+        f32 y;
+        f32 x;
         s32 count = unk_0x7F0;
         bool added = false;
 
+        x = pos.x;
+        y = pos.y;
         if (count < 128) {
             if (unk_0x154.isInside(x, y)) {
                 Vec3f* dest = &unk_0x1F0[count];

@@ -204,14 +204,7 @@ extern "C" void fn_802278A8(UnkActor* self, Rect rect) {
                 }
             }
         } else {
-            left = rect.left - lbl_8053FF78;
-            top = rect.top - lbl_8053FF78;
-            right = rect.right + lbl_8053FF78;
-            bottom = rect.bottom + lbl_8053FF78;
-            rect.left = left;
-            rect.top = top;
-            rect.right = right;
-            rect.bottom = bottom;
+            Rect_expand(&rect, lbl_8053FF78);
             if (!fn_8023B0F4(i, &rect, self->mLayer, lbl_8053FF74, 0)) {
                 self->unk_0x234[i] = 0;
             }

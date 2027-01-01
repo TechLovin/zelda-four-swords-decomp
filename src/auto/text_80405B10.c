@@ -127,9 +127,6 @@ static inline void resetChildren(UnkStruct_80405B10* self) {
     }
 }
 
-extern const s32 lbl_8048C88C[8][3];
-extern const u8 lbl_8048C93C[8][2];
-extern const u8 lbl_8048C94C[8][2];
 void fn_80405B10(UnkStruct_80405B10* self, int direction) {
     int count = countRowFlags(self);
 

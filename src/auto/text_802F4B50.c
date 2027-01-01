@@ -38,16 +38,100 @@ u8 fn_802D7F40(void* self, s32 flag);
 void fn_802D7F84(void* self, s32 flag, u8 set);
 u8 fn_8030C210(void* self, Vec3f* pos);
 
-static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+static inline Vec3f* Vec3f_copy(Vec3f* dst, const Vec3f* src) {
     __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
     f32 z = src->z;
 
     *(__vec2x32float__*)&dst->x = xy;
     dst->z = z;
+    return dst;
 }
 
 static inline void startAnimation(UnkActor* self) {
     self->mState = 2;
     self->mFrame = 0;
     self->mTimer = 30;
+}
+
+void fn_802F4B50(UnkActor* self) {
+    u32 params = self->mParams;
+    s32 doneFlag = (params >> 7) & 0x1F;
+
+    switch (self->mState) {
+        case 0: {
+            s32 flag0 = (params >> 22) & 0x1F;
+            s32 flag1 = (params >> 17) & 0x1F;
+            s32 flag2 = (params >> 12) & 0x1F;
+
+            if (fn_802D7F40(fn_802D6A9C(), flag0) && fn_802D7F40(fn_802D6A9C(), flag1) &&
+                fn_802D7F40(fn_802D6A9C(), flag2)) {
+                if (!fn_802D7F40(fn_802D6A9C(), doneFlag)) {
+                    if (fn_8023077C()) {
+                        startAnimation(self);
+                    } else {
+                        self->mState = 1;
+                    }
+                } else {
+                    fn_801F3668(self);
+                }
+            }
+            break;
+        }
+        case 1:
+            if (fn_8023077C()) {
+                startAnimation(self);
+            }
+            break;
+        case 2: {
+            s32 i;
+
+            for (i = 0; i < 4; i++) {
+                Vec3f pos;
+
+                Vec3f_copy(&pos, fn_8023E724(i));
+                fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
+            }
+            self->mTimer--;
+            if (self->mTimer == 0) {
+                s32 j;
+
+                self->mFrame++;
+                for (j = 0; j < 4; j++) {
+                    Vec3f pos;
+
+                    Vec3f_copy(&pos, fn_8023E724(j));
+                    fn_80230498(j, &pos, self->mFrame + 0xDB, 0xFF, -0x80, -0x80, 1);
+                    if (self->mFrame == 1) {
+                        fn_80230FD0(j, 0x10001);
+                    }
+                }
+                self->mTimer = 2;
+                if (self->mFrame == 13) {
+                    self->mState = 3;
+                    self->mTimer = 10;
+                }
+            }
+            break;
+        }
+        case 3: {
+            s32 i;
+
+            for (i = 0; i < 4; i++) {
+                Vec3f pos;
+
+                Vec3f_copy(&pos, fn_8023E724(i));
+                fn_8030C210(lbl_8053AB10->unk_0x24, &pos);
+            }
+            if (self->mTimer == 0) {
+                if (fn_80230534(0)) {
+                    fn_802D7F84(fn_802D6A9C(), doneFlag, 1);
+                    fn_801F0D20(self, 3);
+                    fn_801F3668(self);
+                }
+            } else {
+                self->mTimer--;
+            }
+            break;
+        }
+    }
 }

@@ -1,3 +1,89 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec2f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+} Vec2f; /* size = 0x8 */
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f; /* size = 0xC */
+
+typedef struct UnkStruct_0xBF0 {
+    /* 0x00 */ u8 pad_0x0[0xB4];
+    /* 0xB4 */ u8 unk_0xB4;
+} UnkStruct_0xBF0;
+
+typedef struct UnkPlayer {
+    /* 0x0000 */ u8 pad_0x0[0x344];
+    /* 0x0344 */ Vec3f mVelocity;
+    /* 0x0350 */ u8 pad_0x350[0x3DC - 0x350];
+    /* 0x03DC */ s32 unk_0x3DC; /* direction */
+    /* 0x03E0 */ u8 pad_0x3E0[0xBF0 - 0x3E0];
+    /* 0x0BF0 */ UnkStruct_0xBF0* unk_0xBF0;
+    /* 0x0BF4 */ u8 pad_0xBF4[0xC9C - 0xBF4];
+    /* 0x0C9C */ s32 unk_0xC9C; /* countdown */
+    /* 0x0CA0 */ u8 pad_0xCA0[0x117C - 0xCA0];
+    /* 0x117C */ s32 unk_0x117C[4];
+    /* 0x118C */ s32 unk_0x118C[4];   /* input timers, newest first */
+    /* 0x119C */ u8 unk_0x119C[4][4]; /* stick direction history, newest first */
+    /* 0x11AC */ s32 unk_0x11AC;
+    /* 0x11B0 */ u8 pad_0x11B0[0x11D4 - 0x11B0];
+    /* 0x11D4 */ s32 unk_0x11D4;
+} UnkPlayer;
+
+extern const Vec2f lbl_8046BCA8[4]; /* velocity per direction */
+extern const f32 lbl_805402DC;      /* -4.0f */
+
+u8 fn_8023EA28(s32 index);
+s32 fn_80240644(UnkPlayer* player); /* leader of a player */
+u8 fn_80240808(UnkPlayer* player);  /* has a leader */
+s32 fn_80241544(UnkPlayer* player);
+u8 fn_80243234(UnkPlayer* player);
+u8 fn_802466B4(UnkPlayer* player);
+s32 fn_802486A0(UnkPlayer* player);
+u8 fn_80251AEC(UnkPlayer* player, s32 state); /* requests a state change */
+u8 fn_802DEBF8(void);
+
+static inline u8 areTimersRunning(UnkPlayer* player) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (player->unk_0x117C[i] <= 0) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+static inline u8 hasStickInput(UnkPlayer* player, s32 index) {
+    u8 result = FALSE;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (player->unk_0x119C[index][i] == 1) {
+            result = TRUE;
+        }
+    }
+    return result;
+}
+
+static inline s32 countStickInputs(UnkPlayer* player) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (player->unk_0x118C[i] <= 0) {
+            return i;
+        }
+        if (!hasStickInput(player, i)) {
+            return i;
+        }
+    }
+    return 4;
+}

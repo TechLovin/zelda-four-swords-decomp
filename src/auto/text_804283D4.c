@@ -845,7 +845,7 @@ s16* fn_80429918(s32 numSamples) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_80429BE4(void* yImage, void* uImage, void* vImage, s16 x, s16 y, s16 textureWidth, s16 textureHeight,
-                 s16 polygonWidth, s16 polygonHeight) {
+                            s16 polygonWidth, s16 polygonHeight) {
     GXTexObj yTexture;
     GXTexObj uTexture;
     GXTexObj vTexture;

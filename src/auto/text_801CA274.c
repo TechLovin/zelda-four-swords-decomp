@@ -89,8 +89,8 @@ static inline void UnkRect_copy(UnkRect* dst, const UnkRect* src) {
     dst->bottom = src->bottom;
 }
 
-static inline f32 lengthSquared(f32 x, f32 y) {
-    return x * x + y * y;
+static inline f32 Vec2f_lengthSq(const Vec2f* self) {
+    return self->x * self->x + self->y * self->y;
 }
 
 static inline f32 invSqrt(f32 x) {
@@ -172,7 +172,6 @@ u8 fn_801CA274(UnkActor* self) {
         if (self->unk_0x528.mRect.right - self->unk_0x528.mRect.left > lbl_8053EF20 &&
             self->unk_0x528.mRect.bottom - self->unk_0x528.mRect.top > lbl_8053EF20) {
             u8 blocked = fn_8021693C(&self->unk_0x528, players);
-            u8 touching;
             f32 left;
             f32 top;
             f32 right;
@@ -205,40 +204,8 @@ u8 fn_801CA274(UnkActor* self) {
             right = self->mRect.right;
             bottom = self->mRect.bottom;
             UnkRect_copy(&self->mRect, &self->unk_0x528.mRect);
-            if (!players) {
-                touching = 0;
-            } else {
-                touching = fn_801F2740(self, -1);
-                if (touching) {
-                    Vec2f center;
-                    s32 i;
-
-                    fn_801F3128(self, &center);
-                    for (i = 0; i < 4; i++) {
-                        if (touching & (1 << i)) {
-                            if (players & (1 << i)) {
-                                Vec2f pos;
-
-                                if (fn_801F329C(self, i)) {
-                                    Vec3f result;
-                                    Vec3f worldPos;
-
-                                    Vec3f_set(&worldPos, center.x, center.y, lbl_8053EF20);
-                                    fn_801CD0D0(&worldPos, &result);
-                                    Vec2f_set(&pos, result.x, result.y);
-                                } else {
-                                    Vec2f_set(&pos, center.x, center.y);
-                                }
-                                fn_80238548(i, self->unk_0x114, &pos, 2);
-                            } else {
-                                touching &= ~(1 << i);
-                            }
-                        }
-                    }
-                }
-            }
+            result = hitTouchingPlayers(self, players);
             UnkRect_set(&self->mRect, left, top, right, bottom);
-            result = touching;
         }
     }
     return result;

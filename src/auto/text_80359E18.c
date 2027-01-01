@@ -150,8 +150,8 @@ static inline void Mtx_setRotationScale(Mtx mtx, s16 x, s16 y, s16 z, f32 scale)
     mtx[0][1] = scale * (sinXsinY * cosZ - cosXsinZ);
     mtx[1][1] = scale * (sinXsinY * sinZ + cosXcosZ);
     mtx[2][1] = scale * (sinX * cosY);
-    mtx[0][2] = scale * (sinXsinZ + cosXcosZ * sinY);
-    mtx[1][2] = scale * (cosXsinZ * sinY - sinXcosZ);
+    mtx[0][2] = scale * (cosXcosZ * sinY + sinX * sinZ);
+    mtx[1][2] = scale * (cosXsinZ * sinY - sinX * cosZ);
     mtx[2][2] = scale * (cosX * cosY);
 }
 
@@ -188,5 +188,45 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x30 = -1;
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80359E18(UnkActor_80359E18* self) {
+    UnkDrawParams params;
+    Mtx mtx;
+
+    UnkDrawParams_init(&params);
+    Mtx_clearTranslation(mtx);
+    if (self->getSubtype() == 4 && self->unk_0x230 == 0) {
+        Mtx_setRotationScale(mtx, self->unk_0x23C, 0, 0, lbl_80542878);
+    } else {
+        Mtx_setRotationScale(mtx, self->unk_0x230, 0, 0, lbl_80542878);
+    }
+    params.mMtx = &mtx;
+    params.unk_0x21 = 1;
+    params.unk_0x1D = -2;
+    params.unk_0x25 = 1;
+    if (self->getType() == 1) {
+        params.unk_0x24 = 1;
+    }
+    const char* name = lbl_8053A1B8[self->getType()];
+    if (self->mLayer < 8) {
+        void* texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', name);
+        fn_802F745C(lbl_8053AB10->unk_0x20, &self->mPos, texture, &params);
+    }
+
+    if (self->getSubtype() < 2) {
+        params.unk_0x1C = -1;
+        params.unk_0x1D = -2;
+        Mtx_clearTranslation(mtx);
+        Mtx_setScale(mtx, lbl_805428B8, lbl_805428B8, lbl_805428B8);
+        params.mMtx = &mtx;
+        void* texture = lbl_8053AAF8->unk_0xA4->getResource('TIMG', lbl_804724E0);
+        Vec3f pos(self->mPos.x, self->mPos.y, lbl_8054286C);
+        if (self->mLayer < 8) {
+            fn_802F745C(lbl_8053AB10->unk_0x20, &pos, texture, &params);
+        }
+    }
 }
 #pragma cplusplus reset

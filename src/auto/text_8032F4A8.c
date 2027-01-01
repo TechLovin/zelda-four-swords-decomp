@@ -133,3 +133,89 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x34 = 0;
     self->unk_0x38 = 2;
 }
+
+void fn_8032F4A8(UnkActor* self) {
+    if (self->mIsHidden != 1 && self->mAlpha != 0) {
+        UnkDrawParams params;
+        u8 isColored;
+        s32 priority;
+        s32 tint;
+
+        UnkDrawParams_init(&params);
+        isColored = 0;
+        priority = 7;
+        tint = 0;
+        if (lbl_80541E9C == self->mPos.z) {
+            s32 type = fn_8022461C(&self->mPos, self->mLayer);
+            if (type == 0x39) {
+                priority = 0;
+            }
+        }
+        params.unk_0x20 = 0;
+        if (self->unk_0x2A8 == 1 && self->mPlayer >= 0 && self->mPlayer <= 3) {
+            tint = self->mPlayer + 1;
+        }
+        switch (tint) {
+            case 1:
+                params.mPaletteMap.unk_0x14.c.g = 20;
+                params.mPaletteMap.unk_0x10.c.r = 200;
+                params.mPaletteMap.unk_0x10.c.b = 150;
+                break;
+            case 2:
+                params.mPaletteMap.unk_0x14.c.r = 20;
+                params.mPaletteMap.unk_0x10.c.g = 200;
+                params.mPaletteMap.unk_0x10.c.b = 170;
+                break;
+            case 3:
+                params.mPaletteMap.unk_0x14.c.b = 20;
+                params.mPaletteMap.unk_0x10.c.r = 180;
+                params.mPaletteMap.unk_0x10.c.g = 200;
+                break;
+            case 4:
+                params.mPaletteMap.unk_0x14.c.r = 20;
+                params.mPaletteMap.unk_0x14.c.b = 20;
+                params.mPaletteMap.unk_0x10.c.g = 195;
+                break;
+        }
+        if (self->mState == 3) {
+            params.unk_0x1D = 1;
+            params.unk_0x1C = 1;
+            if (self->mType != 0 && !(self->unk_0x26C & 8)) {
+                params.mPaletteMap.mEntries[11] = 9;
+            }
+        } else {
+            if (self->mType != 0 && self->mType != 6) {
+                params.mPaletteMap.mEntries[11] = 9;
+            }
+            if (self->unk_0x23C != 0) {
+                params.unk_0x30 = 0x11;
+            }
+        }
+        if (self->unk_0x0C4 != 0) {
+            priority = -1;
+            params.mPaletteMap.unk_0x10.c.a = self->mAlpha;
+            params.unk_0x1D = fn_8023CB24(self->unk_0x0C8) + 1;
+            params.unk_0x1C = fn_8023CA88(self->unk_0x0C8);
+            isColored = 1;
+        }
+        if (self->mState == 10) {
+            if (lbl_8053AAF8->unk_0x7F == 1) {
+                params.unk_0x1D = fn_8023CB24(self->mPlayer) + 1;
+                params.unk_0x1C = fn_8023CA88(self->mPlayer);
+                if (self->mType != 2) {
+                    fn_801F06F0(self, lbl_80471A78, self->mFrame + 0x11, lbl_80541EBC, lbl_80541EBC, &params, -1);
+                    fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, 0x11, 0, 2, -1, 1, 0, 0);
+                } else {
+                    fn_801F06F0(self, lbl_80471A78, self->mFrame + 0x1D, lbl_80541EBC, lbl_80541EBC, &params, -1);
+                    fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, 0x1D, 0, 2, -1, 1, 0, 0);
+                }
+            }
+        } else if (self->mType == 2 || ((self->mType == 0 || self->mType == 6 || self->mType == 1) && self->unk_0x2A1 == 1)) {
+            fn_801F06F0(self, lbl_80471A78, self->mFrame + 0x2C7, lbl_80541EBC, lbl_80541EBC, &params, priority);
+            fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mFrame + 0x2C7, 0, 2, -1, isColored, 0, 0);
+        } else {
+            fn_801F06F0(self, lbl_80471A78, self->mFrame + 0x2AF, lbl_80541EBC, lbl_80541EBC, &params, priority);
+            fn_803075AC(self->unk_0x198, self->mLayer, &self->mPos, self->mFrame + 0x2AF, 0, 2, -1, isColored, 0, 0);
+        }
+    }
+}

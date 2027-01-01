@@ -67,59 +67,61 @@ static inline s32 UnkClass_8011921C_getFrame(const UnkClass_8011921C* self) {
 }
 #pragma cplusplus reset
 
-void fn_80114860(UnkActor_80114860* self) {
+#pragma cplusplus on
+extern "C" void fn_80114860(UnkClass_80114860* self) {
     s32 frame = UnkClass_8011921C_getFrame(fn_8011921C());
 
     switch (self->mType) {
     case 0:
         if (frame == lbl_8046486C[2]) {
-            self->vtable->setState(self, 2);
+            self->setState(2);
         } else if (frame == lbl_8046486C[3]) {
-            self->vtable->setState(self, 3);
+            self->setState(3);
         } else if (frame == lbl_8046486C[4]) {
-            self->vtable->setState(self, 4);
+            self->setState(4);
         } else if (frame == lbl_8046486C[5]) {
-            self->vtable->setState(self, 5);
+            self->setState(5);
         } else if (frame == lbl_8046486C[6]) {
-            self->vtable->setState(self, 6);
+            self->setState(6);
         } else if (frame == lbl_8046486C[7]) {
-            self->vtable->setState(self, 7);
+            self->setState(7);
         } else if (frame == lbl_8046486C[9]) {
-            self->vtable->setState(self, 9);
+            self->setState(9);
         } else if (frame == lbl_8046486C[11]) {
-            self->vtable->setState(self, 11);
+            self->setState(11);
         } else if (frame == lbl_8046486C[12]) {
-            self->vtable->setState(self, 12);
+            self->setState(12);
         } else if (frame == lbl_8046486C[13]) {
-            self->vtable->setState(self, 13);
+            self->setState(13);
         } else if (frame == lbl_8046486C[14]) {
-            self->vtable->setState(self, 14);
+            self->setState(14);
         } else if (frame == lbl_8046486C[15]) {
-            self->vtable->setState(self, 15);
+            self->setState(15);
         } else if (frame == lbl_8046486C[16]) {
-            self->vtable->setState(self, 16);
+            self->setState(16);
         } else if (frame == lbl_8046486C[17]) {
-            self->vtable->setState(self, 17);
+            self->setState(17);
         }
         break;
     default:
         if (frame == lbl_8046486C[2]) {
-            self->vtable->setState(self, 2);
+            self->setState(2);
         } else if (frame == lbl_8046486C[3]) {
-            self->vtable->setState(self, 3);
+            self->setState(3);
         } else if (frame == lbl_8046486C[4]) {
-            self->vtable->setState(self, 4);
+            self->setState(4);
         } else if (frame == lbl_8046486C[5]) {
-            self->vtable->setState(self, 5);
+            self->setState(5);
         } else if (frame == lbl_8046486C[6]) {
-            self->vtable->setState(self, 6);
+            self->setState(6);
         } else if (frame == lbl_8046486C[7]) {
-            self->vtable->setState(self, 7);
+            self->setState(7);
         } else if (frame == lbl_8046486C[9]) {
-            self->vtable->setState(self, 9);
+            self->setState(9);
         } else if (frame == lbl_8046486C[10]) {
-            self->vtable->setState(self, 10);
+            self->setState(10);
         }
         break;
     }
 }
+#pragma cplusplus reset

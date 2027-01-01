@@ -107,3 +107,73 @@ static inline void finish(UnkActor_802A75F4* self) {
     self->unk_0x11C = 0;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802A75F4(UnkActor_802A75F4* self) {
+    if (self->mState != 1) {
+        return;
+    }
+
+    if (self->unkVirtual_0x34()) {
+        updateTile(self);
+        finish(self);
+        return;
+    }
+
+    updateTile(self);
+    if (self->mTile == 0x12 || self->mTile == 0x50 || self->mTile == 0x52 || self->mTile == 0x41 ||
+        self->mTile == 0x43 || self->mTile == 0x68 || self->mTile == 0x6A || self->mTile == 0x15A ||
+        self->mTile == 0x13 || self->mTile == 0x14 || self->mTile == 0x51) {
+        self->mState = 2;
+        if (self->mTile == 0x41) {
+            self->mTile = 0x12;
+        }
+
+        s32 switchId = self->mSwitch;
+        if (switchId < 0) {
+            s32 count = getCount(fn_801F856C());
+
+            for (s32 i = 0; i < count; i++) {
+                UnkActor_802A75F4* actor = getActor(fn_801F856C(), i);
+
+                if (actor != NULL && (actor->mType == 'SWT4' || actor->mType == 'LOSW') &&
+                    self->unk_0x170 == actor->unk_0x170) {
+                    u32 params = getParams(actor);
+
+                    if ((params & 0x1F) == 1 || (params & 0x1F) == 2) {
+                        for (s32 j = 0; j < 4; j++) {
+                            if (self->unk_0x25C == getSwitchId(params, j)) {
+                                self->unk_0x260 = params >> 27;
+                                if (fn_802D800C(fn_802D6A9C(), self->unk_0x260)) {
+                                    finish(self);
+                                } else if (self->mTile == 0x13 || self->mTile == 0x51) {
+                                    if (self->mTile == 0x13) {
+                                        self->mTile = 0x12;
+                                    } else {
+                                        self->mTile = 0x51;
+                                    }
+                                    self->unkVirtual_0x30(0xFF, 0);
+                                    fn_802A3884(lbl_8053AC98, &self->mPos, -1, self->mLayer, self->mTile);
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (self->mTile == 0x43 || self->mTile == 0x68 || self->mTile == 0x6A || self->mTile == 0x41) {
+                if (self->unkVirtual_0x34()) {
+                    finish(self);
+                } else {
+                    self->mState = 1;
+                }
+            }
+        } else if (fn_802D800C(fn_802D6A9C(), switchId)) {
+            finish(self);
+        } else if (self->mTile == 0x43 || self->mTile == 0x68 || self->mTile == 0x6A) {
+            self->mState = 1;
+        }
+    }
+}
+#pragma cplusplus reset

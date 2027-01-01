@@ -113,17 +113,13 @@ static inline JUTResFont* createFont(const void* resFont) {
 }
 
 extern "C" UnkStruct_8053AD78* fn_8038DA00(UnkStruct_8053AD78* self) {
-    void* resource;
-
     self->vtable = lbl_804AF070;
     fn_80066FFC(self->unk_0x0C, (void*)fn_8003B2CC, 0, sizeof(Vec3), 4);
     fn_80066FFC(self->unk_0x124, (void*)fn_8003B2CC, 0, sizeof(Vec3), 4);
     lbl_8053AD78 = self;
 
-    resource = lbl_8053AAF8->unk_0xA8->getResource('????', lbl_804755B0);
-    self->mFont = new JUTResFont((const ResFONT*)resource, 0);
-    resource = lbl_8053AAF8->unk_0xA8->getResource('????', lbl_804755C4);
-    self->mMessageData = resource;
+    self->mFont = createFont(lbl_8053AAF8->unk_0xA8->getResource('????', lbl_804755B0));
+    self->mMessageData = lbl_8053AAF8->unk_0xA8->getResource('????', lbl_804755C4);
 
     for (int i = 0; i < 4; i++) {
         self->unk_0x114[i] = new UnkStruct_80391A1C(i);

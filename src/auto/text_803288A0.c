@@ -107,16 +107,14 @@ s32 fn_8023BB50(Rect* rect, s32 layer, Vec2f* pos, s32 arg3);
 #pragma cplusplus on
 extern "C" void fn_803288A0(UnkActor* self) {
     if ((self->unk_0x090 & 1) == 1 && self->unkVirtual_0x34() == 1) {
-        fn_8013CC50(self->mLayer, &self->mPos, 0x503, 1, 0, NULL, NULL, 1, lbl_80541CB8);
+        fn_8013CC50(self->mLayer, &self->mPos, 0x503, 1, 0, NULL, NULL, 1, 1.0f);
         self->unk_0x11C = FALSE;
         return;
     }
 
     Rect rect(self->unk_0x070);
-    Rect bounds(lbl_80541CBC, lbl_80541CBC, lbl_80541CC0, lbl_80541CC0);
-    Vec2f pos;
-    pos.x = self->mPos.x;
-    pos.y = self->mPos.y;
+    Rect bounds(-4.0f, -4.0f, 4.0f, 4.0f);
+    Vec2f pos(self->mPos.x, self->mPos.y);
     rect.move(pos.x, pos.y);
     bounds.move(pos.x, pos.y);
 

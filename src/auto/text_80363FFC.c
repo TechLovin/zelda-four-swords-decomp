@@ -47,7 +47,6 @@ extern const s32 lbl_80474598[4]; /* first frame by direction: { 6, 9, 3, 0 } */
 extern Vec3f lbl_8050C028;
 extern SinCosEntry lbl_8052EBC0[]; /* JMath sin/cos table, 2048 entries */
 extern f32 lbl_80534C00[];         /* atan table */
-extern const f32 lbl_80542B0C;     /* 0.0f */
 extern const f32 lbl_80542B50;     /* 32768.0f / 3.1415927f */
 extern const f32 lbl_80542B94;     /* 24.0f */
 extern const f32 lbl_80542B98;     /* 3.0f */

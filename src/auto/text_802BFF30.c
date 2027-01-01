@@ -73,19 +73,6 @@ static inline void findPlayerLeader(int player, int* leader) {
     }
 }
 
-static inline s32 getLeader(int player) {
-    int leader = player;
-    if (fn_8022F514(player)) {
-        leader = fn_8022F3DC(player);
-    }
-    return leader;
-}
-
-/* spawn parameters of 'IMUP' */
-static inline s32 makeParams(s32 image, s32 owner, s32 type, s32 target) {
-    return image + (owner << 26) + (type << 28) + (target << 24);
-}
-
 u8 fn_802BFF30(UnkActor_802BFF30* self, s32 player) {
     s32 params;
     s32 layer;

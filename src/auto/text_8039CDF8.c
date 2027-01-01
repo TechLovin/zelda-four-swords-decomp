@@ -98,11 +98,8 @@ static inline s32 getLineOffset(UnkStruct_8039D0DC* self, s32 line) {
         boxWidth = self->unk_0x2D8->unk_0x0E8;
         lineWidth = getLineWidth(&self->unk_0x038, line);
     } else {
-        f32 width = getLineWidth(&self->unk_0x038, line);
-        f32 spacing = getLineSpacing(&self->unk_0x038, line);
-
         boxWidth = self->unk_0x2D8->unk_0x0F0;
-        lineWidth = width + spacing;
+        lineWidth = getLineSpacing(&self->unk_0x038, line) + getLineWidth(&self->unk_0x038, line);
     }
     return (boxWidth - lineWidth) / 2.0f + 0.5f;
 }
@@ -153,6 +150,6 @@ extern "C" void fn_8039CDF8(UnkStruct_8039D0DC* self, u8 symbol) {
     }
     UnkActor_addSymbol(
         self->unk_0x2D8, offset + self->unk_0x038.unk_0x1A8[self->unk_0x2D5],
-        self->unk_0x038.unk_0x1F1[self->unk_0x2D5] - getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C) - 1, symbol);
+        getSymbolLine(&self->unk_0x038, self->unk_0x2D5, self->unk_0x2D8->unk_0x15C), symbol);
     self->unk_0x2D5++;
 }

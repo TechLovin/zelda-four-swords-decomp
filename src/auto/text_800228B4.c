@@ -420,13 +420,10 @@ void* fn_80028A8C(JASGenericMemPool* self, u32 size);                           
 void fn_80028F54(const char* format, ...);
 }
 
-static inline bool JAISound_isFadedOut(const JAISound* sound) {
-    return sound->mFadeRemainingSteps == 0 && sound->mFadeIntensity < 0.01f;
-}
-
 /* JAISound::isStopping */
 static inline bool JAISound_isStopping(const JAISound* sound) {
-    return sound->mDead && (!sound->mFadingOut || JAISound_isFadedOut(sound));
+    return sound->mDead &&
+           (!sound->mFadingOut || (sound->mFadeRemainingSteps == 0 && sound->mFadeIntensity < 0.01f));
 }
 
 static inline s32 JAISeCategoryMgr_getMaxSe(const JAISeCategoryMgr* self) {

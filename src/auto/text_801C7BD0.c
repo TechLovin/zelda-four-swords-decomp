@@ -105,10 +105,6 @@ static inline s32 UnkActor_getLayer(const UnkActor* self) {
     return self->mLayer;
 }
 
-static inline s32 UnkActor_getPointIndex(const UnkActor* self) {
-    return self->unk_0x2A8 <= 1 ? 0 : 1;
-}
-
 static inline void UnkActor_stepRoute(UnkActor* self) {
     s8 delta = 1;
 

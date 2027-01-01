@@ -872,18 +872,13 @@ u16 fn_80038128(JASTrack* track, u32 index) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void fn_800394DC(TChannelMgr* mgr, u8 value);
-/* applies value to the channels of one track */
-static inline void JASTrack_setChannelValue(JASTrack* track, u8 value) {
+extern "C" void fn_800394DC(TChannelMgr* mgr, JASPauseFlag value);
+extern "C" void fn_8003814C(JASTrack* track, JASPauseFlag value) {
     for (u32 i = 0; i < track->mChannelMgrCount; i++) {
         if (track->mChannelMgrs[i] != NULL) {
             fn_800394DC(track->mChannelMgrs[i], value);
         }
     }
-}
-
-extern "C" void fn_8003814C(JASTrack* track, u8 value) {
-    JASTrack_setChannelValue(track, value);
     for (int i = 0; i < 16; i++) {
         if (track->mChildren[i] != NULL) {
             fn_8003814C(track->mChildren[i], value);
@@ -893,8 +888,7 @@ extern "C" void fn_8003814C(JASTrack* track, u8 value) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void fn_8003814C(JASTrack* track, u8 value);
-void fn_800383D4(JASTrack* track, u8 value) {
+void fn_800383D4(JASTrack* track, JASPauseFlag value) {
     if (track->unk_0x244_0 != value) {
         track->unk_0x244_0 = value;
         fn_8003814C(track, value);

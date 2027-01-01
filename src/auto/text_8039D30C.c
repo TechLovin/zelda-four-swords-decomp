@@ -90,8 +90,8 @@ static inline void addIconPos(UnkStruct_8039D0DC* self, s32 offset, s32 base) {
     self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
     self->unk_0x2C0[self->unk_0x2D0++] = getNextIconColumn(self, offset) + base;
     self->unk_0x2C0[self->unk_0x2D0++] = ICON_TAG;
-    if (self->unk_0x2D8->unk_0x1A1 && isFirstLine(getIconLine(&self->unk_0x038, self->unk_0x2D4),
-                                                  getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C))) {
+    if (self->unk_0x2D8->unk_0x1A1 && isFirstLine(getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C),
+                                                  getIconLine(&self->unk_0x038, self->unk_0x2D4))) {
         self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, base + 0x20);
     } else {
         self->unk_0x2C0[self->unk_0x2D0++] = getNextIconLineCode(self, base + 0x1F);

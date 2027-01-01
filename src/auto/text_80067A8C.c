@@ -7365,6 +7365,84 @@ void* fn_800792E8(void* self) {
     }
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" u8* fn_800795F0(u32 address, u8* buf, u32 size, s32 expandSwitch, u32 maxSize, JKRHeap* heap, s32 groupId,
+                           u32* returnSize) {
+    s32 compression = 0;
+    u32 expandSize;
+
+    if (returnSize != 0) {
+        *returnSize = 0;
+    }
+    if (((u32)buf & 0x1F) != 0 && (address & 0x1F) != 0) {
+        fn_8008A324(lbl_8045E0C8, 219, lbl_8053B6C8, lbl_8045E0D4);
+    }
+
+    if (expandSwitch == 1) {
+        u8 buffer[0x40];
+        u8* header = (u8*)(((u32)buffer + 0x1F) & ~0x1F);
+
+        fn_8007B268(1, address, (u32)header, 0x20, 0);
+        compression = checkCompressed_noASR(header);
+        expandSize = getExpandSize(header);
+    }
+
+    if (compression == 2) {
+        if (maxSize != 0 && maxSize < expandSize) {
+            expandSize = maxSize;
+        }
+        if (buf == 0) {
+            buf = (u8*)JKRAllocFromHeap(heap, expandSize, 0x20);
+        }
+        if (buf == 0) {
+            return 0;
+        }
+        JKRAram_changeGroupIdIfNeed(buf, groupId);
+        fn_800798D8(address, buf, size, expandSize, 0, returnSize);
+        return buf;
+    } else if (compression == 1) {
+        u8* src = (u8*)JKRAllocFromHeap(heap, size, -0x20);
+        if (src == 0) {
+            return 0;
+        }
+        fn_8007B268(1, address, (u32)src, size, 0);
+        if (maxSize != 0 && maxSize < expandSize) {
+            expandSize = maxSize;
+        }
+        if (buf == 0) {
+            buf = (u8*)JKRAllocFromHeap(heap, expandSize, 0x20);
+        }
+        if (buf == 0) {
+            fn_800838F4(src, 0);
+            return 0;
+        }
+        JKRAram_changeGroupIdIfNeed(buf, groupId);
+        fn_8007E23C(src, buf, expandSize, 0);
+        JKRFreeToHeap(heap, src);
+        if (returnSize != 0) {
+            *returnSize = expandSize;
+        }
+        return buf;
+    } else {
+        if (buf == 0) {
+            buf = (u8*)JKRAllocFromHeap(heap, size, 0x20);
+        }
+        if (buf == 0) {
+            return 0;
+        }
+        JKRAram_changeGroupIdIfNeed(buf, groupId);
+        fn_8007B268(1, address, (u32)buf, size, 0);
+        if (returnSize != 0) {
+            *returnSize = size;
+        }
+        return buf;
+    }
+}
+#pragma cplusplus reset
+#pragma pop
+
 s32 fn_800798D8(u32 srcAddress, u8* dst, u32 srcLength, u32 maxDest, u32 fileOffset, u32* resultSize) {
     BOOL level = OSDisableInterrupts();
     u32 bufferSize;

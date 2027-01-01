@@ -63,10 +63,11 @@ static inline void addNumber(s32 type, TVec3f pos, const JUTColor& color, f32 sc
 struct UnkActor_80391D44 {
     void drawDigit(s32 digit, const TVec3f& pos) {
         if (mLayer < 8) {
-            addNumber(digit, pos,
-                      JUTColor(lbl_8054317C[mPlayer], lbl_80543180[mPlayer], lbl_80543184[mPlayer], 255),
-                      lbl_8054318C);
+            addNumber(digit, pos, getColor(), lbl_8054318C);
         }
+    }
+    JUTColor getColor() const {
+        return JUTColor(lbl_8054317C[mPlayer], lbl_80543180[mPlayer], lbl_80543184[mPlayer], 255);
     }
 
     /* 0x000 */ u8 unk_0x000[0x4];

@@ -87,31 +87,29 @@ static inline u8 UnkRect_contains(const UnkRect* rect, const Vec3f* pos) {
 }
 
 void fn_802844F8(UnkPlayer* self) {
-    UnkRect rect;
-    u8 allInside = TRUE;
-    s32 i;
+    bool allInside = true;
 
     self->unk_0x3FE++;
-    rect = *(UnkRect*)&fn_802D6A9C()->unk_0xCC;
+    UnkBox box = fn_802D6A9C()->unk_0xCC;
     if (self->mDirection == 3 || self->mDirection == 2) {
-        rect.top += 39.0f;
-        rect.bottom -= 39.0f;
+        box.min.y += lbl_80540408;
+        box.max.y -= lbl_80540408;
     } else {
-        rect.left += 39.0f;
-        rect.right -= 39.0f;
+        box.min.x += lbl_80540408;
+        box.max.x -= lbl_80540408;
     }
 
-    if (!UnkRect_contains(&rect, &self->mPos) || self->unk_0x3FE >= 40) {
+    if (!box.isInside(self->mPos) || self->unk_0x3FE >= 40) {
         if (self->unk_0x3FD == 3) {
-            fn_8027E5BC(self, 3.0f);
+            fn_8027E5BC(self, lbl_80540380);
         } else {
-            fn_8027E5BC(self, 2.0f);
+            fn_8027E5BC(self, lbl_805403B0);
         }
     }
 
-    for (i = 0; i < 4; i++) {
-        if (fn_8023F264(i) && fn_80233EDC(i) && !UnkRect_contains(&rect, fn_8023E724(i))) {
-            allInside = FALSE;
+    for (s32 i = 0; i < 4; i++) {
+        if (fn_8023F264(i) && fn_80233EDC(i) && !box.isInside(*fn_8023E724(i))) {
+            allInside = false;
             break;
         }
     }

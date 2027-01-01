@@ -77,15 +77,6 @@ UnkScene* fn_802D6A9C(void);
 void fn_802844F8(UnkPlayer* self);
 }
 
-static inline u8 UnkRect_contains(const UnkRect* rect, const Vec3f* pos) {
-    u8 result = FALSE;
-
-    if (pos->x >= rect->left && pos->y >= rect->top && pos->x < rect->right && pos->y < rect->bottom) {
-        result = TRUE;
-    }
-    return result;
-}
-
 void fn_802844F8(UnkPlayer* self) {
     bool allInside = true;
 

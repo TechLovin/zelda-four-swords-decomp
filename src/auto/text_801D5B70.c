@@ -89,28 +89,25 @@ static inline u8 getPosTowardsPlayer(UnkActor* self, Vec2f* out) {
 
         found = TRUE;
         if (out != NULL) {
-            f32 x;
-            f32 y;
+            Vec2f direction;
             f32 lengthSq;
 
-            y = playerY - self->mPos.y;
-            x = playerX - self->mPos.x;
-            if (x * x + y * y <= lbl_8053F0D0 * lbl_80539D44[0]) {
-                x = lbl_8053F0D8;
-                y = lbl_8053F0C8;
+            Vec2f_set(&direction, playerX - self->mPos.x, playerY - self->mPos.y);
+            if (direction.x * direction.x + direction.y * direction.y <= lbl_8053F0D0 * lbl_80539D44[0]) {
+                Vec2f_set(&direction, lbl_8053F0D8, lbl_8053F0C8);
             }
-            lengthSq = x * x + y * y;
+            lengthSq = direction.x * direction.x + direction.y * direction.y;
             if (!(lengthSq <= lbl_8053F0D0 * lbl_80539D44[0])) {
                 lengthSq = invSqrt(lengthSq);
-                x *= lengthSq;
-                y *= lengthSq;
+                direction.x *= lengthSq;
+                direction.y *= lengthSq;
             }
-            x *= lbl_8053F128;
-            y *= lbl_8053F128;
+            direction.x *= lbl_8053F128;
+            direction.y *= lbl_8053F128;
             out->x = self->mPos.x;
             out->y = self->mPos.y;
-            out->x += x;
-            out->y += y;
+            out->x += direction.x;
+            out->y += direction.y;
         }
     }
     return found;

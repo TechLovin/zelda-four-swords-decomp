@@ -174,6 +174,23 @@ static inline void JAIStream_delete(JAIStream* stream) {
     }
 }
 
+/* JAIStreamMgr::freeDeadStream_ */
+static inline void JAIStreamMgr_freeDeadStream(JAIStreamMgr* self) {
+    JSUPtrLink* link = self->mStreamList.mHead;
+    while (link != NULL) {
+        JAIStream* stream = (JAIStream*)link->mObject;
+        JSUPtrLink* next = link->mNext;
+        if (stream->mState == 6) {
+            fn_80087298(&self->mStreamList, link);
+            if (stream->mAram != NULL) {
+                self->mStreamAramMgr->deleteStreamAram(stream->mAram);
+            }
+            JAIStream_delete(stream);
+        }
+        link = next;
+    }
+}
+
 #pragma cplusplus reset
 
 extern u8 lbl_80491870[];
@@ -233,6 +250,29 @@ extern "C" s32 fn_800270F4(JAIStreamMgr* self, JAISoundID id, JAISoundHandle* ha
     }
     return 0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80027220(JAIStreamMgr* self) {
+    self->mParams.calc();
+    JSUPtrLink* link;
+    for (link = self->mStreamList.mHead; link != NULL; link = link->mNext) {
+        fn_80026CC8((JAIStream*)link->mObject);
+    }
+    JSUPtrLink* next;
+    for (link = self->mStreamList.mHead; link != NULL; link = next) {
+        JAIStream* stream = (JAIStream*)link->mObject;
+        next = link->mNext;
+        if (stream->mState == 6) {
+            fn_80087298(&self->mStreamList, link);
+            if (stream->mAram != NULL) {
+                self->mStreamAramMgr->deleteStreamAram(stream->mAram);
+            }
+            JAIStream_delete(stream);
+        }
+    }
+}
+#pragma cplusplus reset
+
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

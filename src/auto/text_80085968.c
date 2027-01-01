@@ -2140,7 +2140,7 @@ void fn_80088684(JUTConsole* self, const char* format, ...) {
 extern "C" void fn_80088710(JUTConsole* self, const char* string) {
     if (self->mOutput & 1) {
         const u8* src = (const u8*)string;
-        u8* dst = getCharPtr(self, self->mCurrentLine, self->mCurrentColumn);
+        u8* dst = self->getLinePtr(self->mCurrentLine) + self->mCurrentColumn;
 
         while (*src != 0) {
             if (self->unk_0x6A && self->mFirstLine == nextIndex(self, self->mCurrentLine)) {
@@ -2183,7 +2183,7 @@ extern "C" void fn_80088710(JUTConsole* self, const char* string) {
             self->mCurrentLine = nextIndex(self, self->mCurrentLine);
             self->mCurrentColumn = 0;
             setLineAttr(self, self->mCurrentLine, 0xFF);
-            dst = getLinePtr(self, self->mCurrentLine);
+            dst = self->getLinePtr(self->mCurrentLine);
             *dst = 0;
 
             s32 shownLines = diffIndex(self, self->mViewLine, self->mCurrentLine);

@@ -128,11 +128,6 @@ static inline void UnkDrawParams_init(UnkDrawParams* self) {
     self->unk_0x38 = 2;
 }
 
-static inline void UnkDrawParams_setPalette(UnkDrawParams* self, u8 type, s8 palette) {
-    self->unk_0x1C = type;
-    self->unk_0x1D = palette;
-}
-
 void fn_8033E698(UnkActor_8033E698* self) {
     if (self->mScale <= lbl_80542210) {
         return;

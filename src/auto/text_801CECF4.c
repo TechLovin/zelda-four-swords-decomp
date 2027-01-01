@@ -188,12 +188,16 @@ u8 fn_801CECF4(UnkActor* self, s32 actorId, f32 speed, f32 range) {
         if (actor != NULL) {
             const Vec3f* target = &self->mPlayerPos[player];
             Vec2f velocity;
+            f32 length;
 
             Vec2f_set(&velocity, target->x - self->mPos.x, target->y - self->mPos.y);
-            if (Vec2f_isZero(&velocity)) {
-                Vec2f_set(&velocity, 0.0f, speed);
+            length = lengthSquared(velocity.x, velocity.y);
+            if (length <= lbl_8053EFE0 * lbl_80539D44[0]) {
+                Vec2f_set(&velocity, lbl_8053EFC4, speed);
             } else {
-                Vec2f_normalize(&velocity);
+                if (!(length <= lbl_8053EFE0 * lbl_80539D44[0])) {
+                    Vec2f_scale(&velocity, invSqrt(length));
+                }
                 Vec2f_scale(&velocity, speed);
             }
             fn_801D2CF0(actor, &velocity);

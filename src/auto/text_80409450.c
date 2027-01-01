@@ -95,18 +95,16 @@ static inline BOOL isIndexBitSet(s32 index, s32 bit) {
 }
 
 void fn_80409450(UnkStruct_80409330* self) {
-    s32 i;
-
     self->mTimer++;
     if (self->unk_0x663 == 0) {
         if (self->mTimer == 1) {
-            for (i = 0; i < 4; i++) {
+            for (s32 i = 0; i < 4; i++) {
                 self->unk_0x2B8[i]->unk_0x44 = 0;
                 self->unk_0x2B8[i]->unk_0x45 = 0;
                 self->unk_0x2B8[i]->unkVirtual_0x14(0x10001);
             }
         } else if (self->mTimer == 26) {
-            for (i = 0; i < 4; i++) {
+            for (s32 i = 0; i < 4; i++) {
                 self->unk_0x2B8[i]->unk_0x44 = 0;
                 self->unk_0x2B8[i]->unk_0x45 = 0;
                 self->unk_0x2B8[i]->unkVirtual_0x14(0x2000E);

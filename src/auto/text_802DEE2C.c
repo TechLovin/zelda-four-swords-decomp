@@ -14,7 +14,7 @@ typedef struct UnkData {
     /* 0x01048 */ u8 unk_0x1048[0x6748 - 0x1048];
     /* 0x06748 */ s32 unk_0x6748[8];
     /* 0x06768 */ u8 unk_0x6768[0xFD68 - 0x6768];
-    /* 0x0FD68 */ s32 unk_0xFD68[10][10][4][8];
+    /* 0x0FD68 */ s32 unk_0xFD68[10][10][8][4];
     /* 0x12F68 */ s32 unk_0x12F68[32];
     /* 0x12FE8 */ s32 unk_0x12FE8[32];
 } UnkData;

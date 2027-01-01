@@ -87,3 +87,24 @@ static inline void UnkActor_enterState6(UnkActor_80211C94* self) {
 static inline BOOL isFlagCleared(s32 flag) {
     return flag != 0 && !fn_802D800C(fn_802D6A9C(), flag);
 }
+
+void fn_80211C94(UnkActor_80211C94* self) {
+    switch (self->mState) {
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            if (self->unk_0x2AC == 3) {
+                s32 flag = self->unk_0x2B0;
+
+                if (flag != 0 && !fn_802D800C(fn_802D6A9C(), flag)) {
+                    UnkActor_enterState6(self);
+                    break;
+                }
+            }
+            if (self->unk_0x2AC == 4 && fn_801D05F8(self, &self->mPos, self->unk_0x3A0) < 0) {
+                UnkActor_enterState6(self);
+            }
+            break;
+    }
+}

@@ -38,10 +38,10 @@ s32 fn_801F285C(UnkActor* self, f32* outPos, s32* arg2, s32 arg3, s32 player);
 u8 fn_801F2FAC(UnkActor* self);
 Vec3f* fn_8023E724(s32 player); /* the player's position */
 
-static inline u8 isMovingState(UnkActor* self) {
+static inline u8 isMovingState(s32 state) {
     u8 result = FALSE;
 
-    switch (self->mState) {
+    switch (state) {
         case 1:
         case 2:
         case 3:
@@ -54,13 +54,13 @@ static inline u8 isMovingState(UnkActor* self) {
     return result;
 }
 
-static inline u8 canTouchPlayer(UnkActor* self) {
+static inline u8 canTouchPlayer(UnkActor* self, s32 state) {
     u8 result = TRUE;
 
-    if (isMovingState(self)) {
+    if (isMovingState(state)) {
         result = FALSE;
         if (self->unk_0x24C < 10) {
-            switch (self->mState) {
+            switch (state) {
                 case 1:
                 case 5:
                     result = TRUE;
@@ -84,11 +84,12 @@ static inline f32 invSqrt(f32 x) {
 
 u8 fn_801B8518(UnkActor* self) {
     u8 result = 0;
+    s32 state = self->mState;
 
-    if (canTouchPlayer(self)) {
+    if (canTouchPlayer(self, state)) {
         if (self->unk_0x230 & 0x2000) {
             fn_801CEBD0(self);
-        } else if (self->mState == 0) {
+        } else if (state == 0) {
             s32 player = fn_801F285C(self, NULL, NULL, 1, -1);
 
             if (player >= 0) {

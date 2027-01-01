@@ -734,8 +734,47 @@ extern volatile u32 lbl_8053A5A0; // shdwChangeMode
 extern volatile u64 lbl_8053A5A8; // shdwChanged
 extern void fn_8004C27C(VIPositionInfo* hv, u32* tfbb, u32* bfbb, u32* rtfbb, u32* rbfbb); // setFbbRegs
 extern void fn_8004C550(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, BOOL black); // setVerticalRegs
-extern VIRetraceCallback lbl_8053A57C;
+extern VIRetraceCallback lbl_8053A57C; // PreCB
+extern VIRetraceCallback lbl_8053A580; // PostCB
+extern void (*lbl_8053A584)(s16 x, s16 y); // PositionCallback
+extern u32 fn_8004D184(void);              // getCurrentFieldEvenOdd
+extern void fn_8004D5E0(s16* x, s16* y);   // __VIGetCurrentPosition
+extern void fn_80075508(void);             // SIRefreshSamplingRate
 extern void (*lbl_8053A550)(void);
+
+static inline s32 cntlzd(u64 bit) {
+    u32 hi = (u32)(bit >> 32);
+    u32 lo = (u32)(bit & 0xFFFFFFFF);
+    s32 value = __cntlzw(hi);
+
+    if (value < 32) {
+        return value;
+    }
+    return 32 + __cntlzw(lo);
+}
+
+static inline BOOL VISetRegs(void) {
+    extern u32 CurrTvMode_8053A5B4;
+    extern s32 lbl_8053A5B8; // NextBufAddr
+    extern s32 lbl_8053A5BC; // CurrBufAddr
+    VIBss* vi = &lbl_804B5A08;
+    s32 regIndex;
+
+    if (!(lbl_8053A5A0 == 1 && fn_8004D184() == 0)) {
+        while (lbl_8053A5A8) {
+            regIndex = cntlzd(lbl_8053A5A8);
+            __VIRegs[regIndex] = vi->shdwRegs[regIndex];
+            lbl_8053A5A8 &= ~VI_BITMASK(regIndex);
+        }
+
+        lbl_8053A5A0 = 0;
+        lbl_8053A5B0 = vi->HorVer.timing;
+        CurrTvMode_8053A5B4 = vi->HorVer.tv;
+        lbl_8053A5BC = lbl_8053A5B8;
+        return TRUE;
+    }
+    return FALSE;
+}
 
 // Dolphin SDK card library
 typedef void (*CARDCallback)(s32 chan, s32 result);

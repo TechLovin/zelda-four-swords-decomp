@@ -149,6 +149,11 @@ struct JASAramStream {
         }
     }
 
+    void setChannelVolume(s32 channel, f32 volume) { mVolume[channel] = volume; }
+    void setChannelPan(s32 channel, f32 pan) { mPan[channel] = pan; }
+    void setChannelFxMix(s32 channel, f32 fxMix) { mFxMix[channel] = fxMix; }
+    void setChannelDolby(s32 channel, f32 dolby) { mDolby[channel] = dolby; }
+
     /* 0x000 */ u8 unk_0x0[0x178];
     /* 0x178 */ f32 mPitch;
     /* 0x17C */ f32 mVolume[6];

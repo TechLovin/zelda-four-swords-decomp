@@ -1690,6 +1690,7 @@ extern "C" J2DPicture* fn_8009712C(J2DPicture* self, J2DPane* parent, JSURandomI
     fn_80097B5C(self, parent, stream, archive);
     return self;
 }
+#pragma auto_inline reset
 #pragma cplusplus reset
 
 s32 fn_800977E4(void) {

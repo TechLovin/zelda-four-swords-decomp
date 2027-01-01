@@ -135,7 +135,9 @@ static inline void setUnk28C(UnkStruct_8053AB10_30* self, f32 value) {
     }
 }
 
-static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, TVec3f pos) {
+static inline void requestUnk7F8(UnkStruct_8053AB10_24* camera, s32 value, const TVec3f& target) {
+    TVec3f pos(target);
+
     if (camera->unk_0x7F5 == 0) {
         camera->unk_0x7F4 = 1;
         camera->unk_0x7F8 = value;
@@ -164,4 +166,88 @@ static inline void Actor_moveEmitters(Actor* self) {
     }
 }
 
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8011661C(Actor* self) {
+    fn_8010DF78(self);
+
+    if (self->mState >= 2 && self->mState <= 10) {
+        setUnk28C(lbl_8053AB10->unk_0x30, lbl_8053C734);
+        fn_8030C210(lbl_8053AB10->unk_0x24, &self->mPos);
+        requestUnk7F8(lbl_8053AB10->unk_0x24, 4, self->mPos);
+    }
+
+    switch (self->mState) {
+        case 0:
+        case 1:
+        case 2:
+        case 5:
+        case 9:
+        case 11:
+            break;
+        case 3:
+            if (self->unk_0x024.y - self->mPos.y <= lbl_8053C710) {
+                fn_801CD950(&self->mVelocity.y, lbl_8053C714, lbl_8053C718);
+            } else {
+                fn_801CD950(&self->mVelocity.y, lbl_8053C6D0, lbl_8053C71C);
+            }
+            if (self->mPos.y - self->unk_0x024.y >= lbl_8053C720) {
+                fn_801183BC(fn_8011921C());
+            }
+            fn_80115A7C(self);
+            break;
+        case 4:
+            fn_80115A7C(self);
+            break;
+        case 6:
+            if (self->mAlpha < 0xFE) {
+                self->mAlpha += 5;
+                if (self->mAlpha >= 0xFE) {
+                    self->mAlpha = 0xFE;
+                }
+            }
+            Actor_float(self);
+            Actor_moveEmitters(self);
+            break;
+        case 7:
+            Actor_float(self);
+            Actor_moveEmitters(self);
+            break;
+        case 8:
+            if (self->mAlpha > 0) {
+                self->mAlpha -= 5;
+                if (self->mAlpha <= 0) {
+                    self->mAlpha = 0;
+                }
+            }
+            break;
+        case 10:
+            switch (fn_8011921C()->mFrame) {
+                case 0x889:
+                case 0x8AC:
+                case 0x8CA:
+                    fn_801F0E34(self, 0x4006B, 0);
+                    break;
+            }
+            fn_8022FE80(0, self->mLayer, self->mId, 1, 0);
+            if (fn_803865B8(0)) {
+                fn_80388EEC(0);
+                fn_801183BC(fn_8011921C());
+            }
+            break;
+    }
+
+    self->mPos += self->mVelocity;
+    if (self->mState <= 6) {
+        self->unk_0x308.x = self->mPos.x;
+        self->unk_0x308.y = self->mPos.y;
+        self->unk_0x308.z = self->mPos.z;
+    }
+    fn_801EB418(&self->unk_0x2A8, &self->unk_0x308);
+    if (fn_801EB648(&self->unk_0x2A8)) {
+        fn_801F0E34(self, 0x40051, 0);
+    }
+    fn_801D1C18(&self->mAnim);
+}
 #pragma cplusplus reset

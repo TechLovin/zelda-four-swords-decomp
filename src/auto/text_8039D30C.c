@@ -81,8 +81,8 @@ static inline s32 getNextIconColumn(UnkStruct_8039D0DC* self, s32 offset) {
 
 /* code of the next icon's line in its page */
 static inline s32 getNextIconLineCode(UnkStruct_8039D0DC* self, s32 base) {
-    return self->unk_0x038.unk_0x1EE[self->unk_0x2D4] + base -
-           self->unk_0x038.unk_0x202[self->unk_0x2D8->unk_0x15C];
+    return getIconLine(&self->unk_0x038, self->unk_0x2D4) + base -
+           getPageLine(&self->unk_0x038, self->unk_0x2D8->unk_0x15C);
 }
 
 static inline BOOL isNextIconOnFirstLineA(UnkStruct_8039D0DC* self) {

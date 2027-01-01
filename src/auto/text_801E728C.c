@@ -121,10 +121,36 @@ static inline void UnkActor_setRandomVelocity(UnkActor* self) {
     Vec3f_copy(&self->mVelocity, &velocity);
 }
 
-static inline void UnkActor_dropRupees(UnkActor* self) {
-    s32 count;
+/* spawns a 'BLZE' actor on each burnable tile around the actor */
+static inline void UnkActor_burnTiles(UnkActor* self) {
+    Vec2f center;
+    Vec2f tilePos;
     s32 i;
     s32 j;
+
+    fn_801F3128(self, &center);
+    tilePos.y = center.y - lbl_8053F5D0;
+    for (i = 0; i < 3; i++) {
+        tilePos.x = center.x - lbl_8053F5D0;
+        for (j = 0; j < 3; j++) {
+            if ((u8)fn_801EE3C0(fn_80226998(&tilePos, self->mLayer))) {
+                Vec3f pos;
+
+                pos.x = tilePos.x;
+                pos.y = tilePos.y;
+                pos.z = lbl_8053F5C4;
+                fn_801F9484(fn_801F856C(), 'BLZE', self->mLayer, &pos, 0xF, -1, -1);
+            }
+            tilePos.x += lbl_8053F5D0;
+        }
+        tilePos.y += lbl_8053F5D0;
+    }
+}
+
+static inline void UnkActor_dropRupees(UnkActor* self) {
+    s32 j;
+    s32 i;
+    s32 count;
 
     for (i = 0; i < 4; i++) {
         count = lbl_80469C40[i].mCount;
@@ -198,25 +224,8 @@ void fn_801E728C(UnkActor* self, s32 state) {
             fn_8013CC50(self->mLayer, &self->mPos, 0x5C, 0, 0, NULL, NULL, 1, lbl_8053F5DC);
 
             if (self->unk_0x230 & 0x2000) {
-                const UnkRupeeDrop* drop;
-
                 fn_8013CC50(self->mLayer, &self->mPos, 0x262, 0, 0, NULL, NULL, 1, lbl_8053F5DC);
-                drop = lbl_80469C40;
-                for (i = 0; i < 4; i++, drop++) {
-                    s32 count = drop->mCount;
-
-                    for (j = 0; j < count; j++) {
-                        s32 id = fn_801F8544(fn_801F856C(), 'RUPY', self->mLayer, &self->mPos, drop->mType);
-
-                        if (id >= 0) {
-                            UnkActor* rupee = fn_801F666C(fn_801F856C(), id);
-
-                            if (rupee != NULL) {
-                                UnkActor_setRandomVelocity(rupee);
-                            }
-                        }
-                    }
-                }
+                UnkActor_dropRupees(self);
             } else {
                 fn_8013CC50(self->mLayer, &self->mPos, 0x261, 0, 0, NULL, NULL, 1, lbl_8053F5DC);
             }

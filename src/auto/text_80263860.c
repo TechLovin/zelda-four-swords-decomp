@@ -89,6 +89,8 @@ static inline void Vec3f_copy(Vec3f* self, const Vec3f* other) {
 }
 
 static inline void Vec3f_addTo(Vec3f* self, const Vec3f* other) {
+    *(__vec2x32float__*)&self->x = *(__vec2x32float__*)&self->x + *(const __vec2x32float__*)&other->x;
+    self->z += other->z;
 }
 
 static inline void Vec3f_scale(Vec3f* self, f32 scale) {

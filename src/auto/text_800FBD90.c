@@ -92,10 +92,6 @@ static inline void Vec3f_add(Vec3f* self, const Vec3f* other) {
     self->z += other->z;
 }
 
-static inline f32 Vec3f_dot(const Vec3f* a, const Vec3f* b) {
-    return a->x * b->x + a->y * b->y + a->z * b->z;
-}
-
 /* mirrors the vector at a wall with the given normal */
 static inline void Vec3f_reflect(Vec3f* self, const Vec3f* normal) {
     f32 dot = self->x * normal->x + self->y * normal->y + self->z * normal->z;

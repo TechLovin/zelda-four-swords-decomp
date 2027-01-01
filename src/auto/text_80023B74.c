@@ -446,8 +446,12 @@ void fn_800244F0(JAISeq* self, const JASSoundParams& params, JAISoundActivity ac
     fn_800383D4(&self->mTrack, activity.mPaused || self->mActivity.mPaused);
 
     JASSoundParams mix;
-    mix.init();
-    fn_800254FC(&self->mSoundParams, params, &mix, self->mFader.mIntensity);
+    mix.mVolume = 1.0f;
+    mix.mPitch = 1.0f;
+    mix.mFxMix = 0.0f;
+    mix.mPan = 0.5f;
+    mix.mDolby = 0.0f;
+    fn_800254FC(&self->mSoundParams, params, &mix, self->mFader.getIntensity());
     if (self->mStrategy != 0) {
         self->mStrategy->mixOut(self, mix);
     }

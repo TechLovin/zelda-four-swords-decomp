@@ -77,12 +77,12 @@ static inline s32 atan2Angle(f32 y, f32 x) {
     return radians * lbl_805400A8;
 }
 
-static inline f32 sins(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].sin;
+static inline f32 sins(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
 }
 
-static inline f32 coss(u16 angle) {
-    return lbl_8052EBC0[angle >> 5].cos;
+static inline f32 coss(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
 }
 
 static inline f32 fastSqrt(f32 x) {
@@ -165,7 +165,7 @@ extern "C" BOOL fn_802565BC(UnkActor* self, s32 player) {
         fn_8022E088(player, i, &pos);
         Vec3f_Sub(&pos, &self->mPos);
         pos.z = lbl_805400A0;
-        s32 angle = atan2Angle(pos.y, pos.x) - self->unk_0x238;
+        u16 angle = atan2Angle(pos.y, pos.x) - self->unk_0x238;
         f32 length = fastSqrt(pos.x * pos.x + pos.y * pos.y);
         Vec3f_Set(&pos, length * coss(angle), length * sins(angle), lbl_805400A0);
         if (Rect_Contains(&self->mRect, &pos)) {

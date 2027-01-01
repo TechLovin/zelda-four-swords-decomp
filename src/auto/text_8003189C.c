@@ -16,6 +16,21 @@ struct JASTaskThread;
 struct JASWaveInfo {
     JASWaveInfo() { mBaseKey = 60; }
 
+    void operator=(const JASWaveInfo& other) {
+        mFormat = other.mFormat;
+        mBaseKey = other.mBaseKey;
+        unk_0x04 = other.unk_0x04;
+        mOffsetStart = other.mOffsetStart;
+        unk_0x0C = other.unk_0x0C;
+        unk_0x10 = other.unk_0x10;
+        unk_0x14 = other.unk_0x14;
+        unk_0x18 = other.unk_0x18;
+        unk_0x1C = other.unk_0x1C;
+        unk_0x20 = other.unk_0x20;
+        unk_0x22 = other.unk_0x22;
+        unk_0x24 = other.unk_0x24;
+    }
+
     /* 0x00 */ u8 mFormat;
     /* 0x01 */ u8 mBaseKey;
     /* 0x04 */ f32 unk_0x04;

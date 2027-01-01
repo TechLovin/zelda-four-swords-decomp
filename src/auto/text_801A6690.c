@@ -55,9 +55,6 @@ typedef struct UnkDrawParams {
 
 extern UnkFishingScreen* lbl_8053AF20;
 extern const char lbl_80468500[]; /* "enemy_gc_sob.bin" */
-extern const f32 lbl_8053E628; /* 1.0f */
-extern const f32 lbl_8053E62C;
-extern const f32 lbl_8053E630;
 
 void fn_801F06F0(UnkActor_801A6690* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6);
 

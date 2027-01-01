@@ -60,6 +60,22 @@ void fn_802048F4(SlotTable* self);
 void fn_801F7CAC(UnkActorManager* self);
 }
 
+static inline bool isPlayerActor(s32 id) {
+    return id == fn_802D6A9C()->unk_0x131A8[0] || id == fn_802D6A9C()->unk_0x131A8[1] ||
+           id == fn_802D6A9C()->unk_0x131A8[2] || id == fn_802D6A9C()->unk_0x131A8[3];
+}
+
+static inline void updatePlayerActorIds() {
+    for (s32 i = 0; i < 4; i++) {
+        fn_802D39B8(fn_802D6A9C(), i, -1);
+        if (fn_8023EBB8(i)) {
+            s32 id = fn_8023EF50(i);
+
+            fn_802D39B8(fn_802D6A9C(), i, id);
+        }
+    }
+}
+
 void fn_801F7CAC(UnkActorManager* self) {
     UnkScene* scene = fn_802D6A9C();
     s32 i;

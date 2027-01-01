@@ -14,11 +14,8 @@ typedef struct Vec2f {
 typedef struct Vec3f {
     Vec3f() {}
     Vec3f(const Vec3f& other) {
-        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
-        f32 otherZ = other.z;
-
-        *(__vec2x32float__*)&x = xy;
-        z = otherZ;
+        z = other.z;
+        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
     }
 
     /* 0x0 */ f32 x;
@@ -160,3 +157,51 @@ static inline u8 UnkActor_pickNeighbour(UnkActor* self) {
     return result;
 }
 
+void fn_801C7F98(UnkActor* self) {
+    s16 angle;
+    u8 prev;
+    u8 next;
+
+    fn_801C844C(self);
+    fn_801C8C84(self, 0, 0);
+    angle = self->mAngle = fn_801D02E0(self, &self->unk_0x32C);
+    self->flags &= ~0x20000;
+
+    UnkRoute_getNeighbours(&self->route, &prev, &next);
+    if (self->flags & 0x2000000) {
+        if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), prev)) {
+            fn_80214244(&self->route)->reversed = TRUE;
+        } else if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), next)) {
+            fn_80214244(&self->route)->reversed = FALSE;
+        } else {
+            fn_80214244(&self->route)->reversed = FALSE;
+        }
+    } else if (fn_800FD5E8(fn_80214244(&self->route), fn_80214244(&self->route)->index)) {
+        if (next == UnkActor_pickNeighbour(self)) {
+            fn_80214244(&self->route)->reversed = TRUE;
+        } else {
+            fn_80214244(&self->route)->reversed = FALSE;
+        }
+    } else {
+        Vec3f nextPos(fn_800FE294(fn_80214244(&self->route), next));
+        Vec3f prevPos(fn_800FE294(fn_80214244(&self->route), prev));
+        f32 nextX = nextPos.x - self->unk_0x32C.x;
+        f32 nextY = nextPos.y - self->unk_0x32C.y;
+        f32 prevX = prevPos.x - self->unk_0x32C.x;
+        f32 prevY = prevPos.y - self->unk_0x32C.y;
+        f32 prevTurn = fabsf((s16)(angle - atan2Angle(prevX, prevY)));
+        f32 nextTurn = fabsf((s16)(angle - atan2Angle(nextX, nextY)));
+
+        if (lbl_8053EEE0 * nextTurn < lbl_8053EEE0 * prevTurn) {
+            if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), prev)) {
+                fn_80214244(&self->route)->reversed = TRUE;
+            } else {
+                fn_80214244(&self->route)->reversed = FALSE;
+            }
+        } else if (UnkActor_getLayer(self) != fn_800FE25C(fn_80214244(&self->route), next)) {
+            fn_80214244(&self->route)->reversed = FALSE;
+        } else {
+            fn_80214244(&self->route)->reversed = TRUE;
+        }
+    }
+}

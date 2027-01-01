@@ -49,6 +49,7 @@ typedef struct UnkActor {
 } UnkActor;
 
 extern f32 lbl_80539D40[]; /* __float_max */
+extern const f32 lbl_8053F6D0; /* 0.6f */
 
 UnkScene* fn_802D6A9C(void);
 s32 fn_8023DE58(s32 player);    /* the player's layer */

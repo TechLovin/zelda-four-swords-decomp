@@ -472,11 +472,8 @@ static inline JAISe* JAISeMgr_newSe(JAISeMgr* self, s32 category, u32 priority) 
 }
 
 static inline void* JAISeMgr_getAudience(JAISeMgr* self, s32 category) {
-    if (category >= 0 && category < 16) {
-        void* audience = self->mCategories[category].unk_0x4;
-        if (audience != 0) {
-            return audience;
-        }
+    if (category >= 0 && category < 16 && self->mCategories[category].unk_0x4 != 0) {
+        return self->mCategories[category].unk_0x4;
     }
     return self->unk_0x8;
 }

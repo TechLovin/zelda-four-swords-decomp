@@ -613,6 +613,29 @@ void fn_800E4910(J3DFog* dst, const J3DFog* src); /* J3DFog::operator= */
 #pragma cplusplus on
 void* operator new(u32 size);
 
+class J3DIndBlockNullObj : public J3DIndBlockBase {
+public:
+    /* 0x08 */ virtual void reset(J3DIndBlockBase* block);
+    virtual ~J3DIndBlockNullObj();
+};
+
+class J3DIndBlockFullObj : public J3DIndBlockBase {
+public:
+    J3DIndBlockFullObj() {
+        fn_80066FFC(mIndTexOrder, (void*)fn_800BE828, 0, sizeof(J3DIndTexOrder), 4);
+        fn_80066FFC(mIndTexMtx, (void*)fn_800BE7F0, (void*)fn_800BE7B4, sizeof(J3DIndTexMtx), 3);
+        fn_80066FFC(mIndTexCoordScale, (void*)fn_800BE7A8, (void*)fn_800BE76C, sizeof(J3DIndTexCoordScale), 4);
+        fn_800D3DB4((J3DIndBlockFull*)this);
+    }
+    /* 0x08 */ virtual void reset(J3DIndBlockBase* block);
+    virtual ~J3DIndBlockFullObj();
+
+    /* 0x04 */ u8 mIndTexStageNum;
+    /* 0x05 */ J3DIndTexOrder mIndTexOrder[4];
+    /* 0x18 */ J3DIndTexMtx mIndTexMtx[3];
+    /* 0x6C */ J3DIndTexCoordScale mIndTexCoordScale[4];
+};
+
 struct J3DFogObj {
     J3DFogObj() { fn_800E4910(&mInfo, &lbl_80463510); }
     ~J3DFogObj() {}

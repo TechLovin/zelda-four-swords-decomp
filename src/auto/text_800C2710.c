@@ -742,6 +742,7 @@ static inline void loadZMode(const J3DZMode* zMode) {
     J3DGDSetZMode(lbl_80539AB4[zMode->mZModeID * 3 + 0], lbl_80539AB4[zMode->mZModeID * 3 + 1],
                   lbl_80539AB4[zMode->mZModeID * 3 + 2]);
 }
+#pragma cplusplus reset
 
 typedef struct J3DPEBlockFogOff {
     /* 0x0 */ void* vtable;

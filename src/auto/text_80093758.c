@@ -695,6 +695,60 @@ extern "C" void fn_80093F10(J2DGrafContext* self) {
     }
     fn_8006000C(x0, y0, x1 - x0, y1 - y0, 0.0f, 1.0f);
 }
+
+#pragma cplusplus on
+void fn_8005A464(s32 attr, s32 type);                                  /* GXSetVtxDesc */
+void fn_8005AD7C(void);                                                /* GXClearVtxDesc */
+void fn_8005B6BC(s32 coord, s32 func, s32 src, u32 mtx, u8 normalize, u32 postMtx); /* GXSetTexCoordGen2 */
+void fn_8005B93C(u8 numTexGens);                                       /* GXSetNumTexGens */
+void fn_8005C46C(s32 cullMode);                                        /* GXSetCullMode */
+void fn_8005D3C8(u8 numChans);                                         /* GXSetNumChans */
+void fn_8005D404(s32 chan, u8 enable, s32 ambSrc, s32 matSrc, u32 lightMask, s32 diffuseFunc, s32 attnFunc); /* GXSetChanCtrl */
+void fn_8005E8B8(u8 numIndStages);                                     /* GXSetNumIndStages */
+void fn_8005E8DC(s32 tevStage);                                        /* GXSetTevDirect */
+void fn_8005E9E0(s32 tevStage, s32 mode);                              /* GXSetTevOp */
+void fn_8005EEB0(s32 comp0, u8 ref0, s32 op, s32 comp1, u8 ref1);      /* GXSetAlphaCompare */
+void fn_8005EF80(s32 tevStage, s32 coord, u32 map, s32 color);         /* GXSetTevOrder */
+void fn_8005F11C(u8 numTevStages);                                     /* GXSetNumTevStages */
+void fn_8005F538(u8 enable, s32 func, u8 update);                      /* GXSetZMode */
+void fn_8005F56C(u8 beforeTex);                                        /* GXSetZCompLoc */
+void fn_8005FE94(u32 id);                                              /* GXSetCurrentMtx */
+void fn_8005FEC8(const Mtx mtx, u32 id, s32 type);                     /* GXLoadTexMtxImm */
+extern "C" void fn_80093FA0(J2DGrafContext* self) {
+    fn_8005E8B8(0);
+    for (int i = 0; i < 16; i++) {
+        fn_8005E8DC(i);
+    }
+    fn_8005F56C(FALSE);
+    fn_8005EEB0(4, 0, 1, 4, 0); /* GX_GREATER, GX_AOP_OR, GX_GREATER */
+    fn_8005F538(FALSE, 3, FALSE); /* GX_LEQUAL */
+    fn_8005E9E0(0, 4); /* GX_PASSCLR */
+    fn_8005D3C8(1);
+    fn_8005F11C(1);
+    fn_8005B93C(0);
+    fn_8005EF80(0, 0xFF, 0xFF, 4); /* GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0 */
+    fn_8005C46C(GX_CULL_NONE);
+    fn_8005FDF4(self->mPosMtx, 0);
+
+    Mtx texMtx;
+    fn_80046898(texMtx);
+    fn_8005FEC8(texMtx, 0x3C, 0); /* GX_IDENTITY, GX_MTX3x4 */
+    fn_8005D404(4, FALSE, 0, 1, 0, 0, 2); /* GX_COLOR0A0, GX_SRC_REG, GX_SRC_VTX, GX_DF_NONE, GX_AF_NONE */
+    fn_8005D404(5, FALSE, 0, 0, 0, 0, 2); /* GX_COLOR1A1, GX_SRC_REG, GX_SRC_REG, GX_DF_NONE, GX_AF_NONE */
+    fn_8005FE94(0);
+    fn_8005B6BC(0, 1, 4, 0x3C, FALSE, 0x7D); /* GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_PTIDENTITY */
+    fn_8005ADB4(0, 9, 1, 3, 0);    /* GX_VA_POS, GX_POS_XYZ, GX_S16 */
+    fn_8005ADB4(0, 11, 1, 5, 0);   /* GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8 */
+    fn_8005ADB4(0, 13, 1, 2, 15);  /* GX_VA_TEX0, GX_TEX_ST, GX_U16 */
+    fn_8005ADB4(0, 14, 1, 2, 15);  /* GX_VA_TEX1, GX_TEX_ST, GX_U16 */
+    fn_8005C3A4(self->mLineWidth, 0);
+    fn_8005AD7C();
+    fn_8005A464(9, 1);  /* GX_VA_POS, GX_DIRECT */
+    fn_8005A464(11, 1); /* GX_VA_CLR0, GX_DIRECT */
+    fn_8005A464(13, 0); /* GX_VA_TEX0, GX_NONE */
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset

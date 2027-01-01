@@ -70,20 +70,22 @@ static inline f32 invSqrt(f32 x) {
 }
 
 // Point of the curve at step / 16 of a segment. The curve's end points count twice.
-static inline void getCurvePoint(UnkActor* self, u8 segment, u8 step, f32* x, f32* y) {
+static inline void getCurvePoint(UnkActor* self, u8 segment, u8 step, f32* outX, f32* outY) {
+    f32 t;
     f32 x2, y2;
     f32 x1, y1;
     f32 x0, y0;
     f32 x3, y3;
+    f32 x, y;
 
     switch (step) {
         case 0:
-            *x = self->unk_0x2B0[segment].x;
-            *y = self->unk_0x2B0[segment].y;
+            x = self->unk_0x2B0[segment].x;
+            y = self->unk_0x2B0[segment].y;
             break;
         case 16:
-            *x = self->unk_0x2B0[segment + 1].x;
-            *y = self->unk_0x2B0[segment + 1].y;
+            x = self->unk_0x2B0[segment + 1].x;
+            y = self->unk_0x2B0[segment + 1].y;
             break;
         default:
             if (segment == 0) {
@@ -104,10 +106,13 @@ static inline void getCurvePoint(UnkActor* self, u8 segment, u8 step, f32* x, f3
                 x3 = self->unk_0x2B0[segment + 2].x;
                 y3 = self->unk_0x2B0[segment + 2].y;
             }
-            *y = fn_801CD6D8(y0, y1, y2, y3, 0.0625f * step);
-            *x = fn_801CD6D8(x0, x1, x2, x3, 0.0625f * step);
+            t = 0.0625f * step;
+            y = fn_801CD6D8(y0, y1, y2, y3, t);
+            x = fn_801CD6D8(x0, x1, x2, x3, t);
             break;
     }
+    *outX = x;
+    *outY = y;
 }
 
 #pragma use_lmw_stmw on

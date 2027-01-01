@@ -673,7 +673,14 @@ typedef struct J3DAnmTevRegKey {
     /* 0x50 */ u8 unk_0x50[0x20];
 } J3DAnmTevRegKey; /* size = 0x70, the other fields are in text_800C2710.c */
 
+#pragma cplusplus on
 typedef struct J3DAnmTextureSRTKey {
+    u16 getUpdateMaterialNum() const { return mTrackNum / 3; }
+    u16 getUpdateMaterialID(u16 idx) const { return mUpdateMaterialID[idx]; }
+    u8 getUpdateTexMtxID(u16 idx) const { return mUpdateTexMtxID[idx]; }
+    Vec& getSRTCenter(u16 idx) { return mSRTCenter[idx]; }
+    u32 getTexMtxCalcType() const { return mTexMtxCalcType; }
+
     /* 0x00 */ u8 unk_0x00[0x14];
     /* 0x14 */ u16 mTrackNum; /* three per texture matrix */
     /* 0x16 */ u8 unk_0x16[0x12];

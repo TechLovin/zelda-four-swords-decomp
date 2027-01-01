@@ -336,6 +336,34 @@ typedef struct JASMemChunkPool JASMemChunkPool;
 JASMemChunkPool* fn_80028C14(void);              // JASKernel::getCommandHeap
 void* fn_80085674(void* self, s16 shouldDelete); // JKRThread's destructor
 
+#pragma cplusplus on
+/* JASTaskThread::allocCallStack, with a copy of the message */
+static inline JASThreadCallStack* JASThread_allocCallStack(void (*callback)(void*), const void* msg, u32 size) {
+    JASThreadCallStack* command = (JASThreadCallStack*)fn_80028C14()->alloc(size + 8);
+
+    if (command == 0) {
+        return 0;
+    }
+    command->mHasBuffer = TRUE;
+    fn_80027844(msg, command->mBuffer, size);
+    command->mCallback = callback;
+    return command;
+}
+
+/* JASTaskThread::allocCallStack, with a pointer */
+static inline JASThreadCallStack* JASThread_allocCallStack(void (*callback)(void*), void* arg) {
+    JASThreadCallStack* command = (JASThreadCallStack*)fn_80028C14()->alloc(sizeof(JASThreadCallStack));
+
+    if (command == 0) {
+        return 0;
+    }
+    command->mHasBuffer = FALSE;
+    command->mArg = arg;
+    command->mCallback = callback;
+    return command;
+}
+#pragma cplusplus reset
+
 JSUTree* fn_80028D24(JSUTree* self, s16 shouldDelete) {
     if (self != NULL) {
         if (self != NULL) {

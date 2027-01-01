@@ -133,7 +133,8 @@ typedef struct JPABaseEmitter {
     /* 0x038 */ f32 mAwayFromAxisSpeed;
     /* 0x03C */ f32 mDirSpeed;
     /* 0x040 */ f32 mSpread;
-    /* 0x044 */ u8 unk_0x44[0x8];
+    /* 0x044 */ u8 unk_0x44[0x4];
+    /* 0x048 */ f32 mAirResist;
     /* 0x04C */ TVec3s mLocalRot; // degrees
     /* 0x052 */ s16 mLifeTime;
     /* 0x054 */ u16 mVolumeSize;
@@ -1941,6 +1942,41 @@ void fn_800E8088(Mtx mtx, f32 scaleX, f32 scaleY) {
     mtx[2][2] *= scaleX;
 }
 
+void fn_800470F4(const TVec3f* a, const TVec3f* b, TVec3f* axb);
+void fn_800E88A4(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
+    Mtx mtx;
+    TVec3f dir;
+    TVec3f axis;
+    TVec3f pos;
+    f32 scaleX;
+    f32 scaleY;
+
+    if (!(ptcl->mStatus & 8)) {
+        lbl_8049BF0C[work->mDirType](work, ptcl, &dir);
+        TVec3f_set(&axis, work->mPosCamMtx[2][0], work->mPosCamMtx[2][1], work->mPosCamMtx[2][2]);
+        fn_800470F4(&dir, &axis, &dir); /* PSVECCrossProduct */
+        if (!(TVec3f_squared(&dir) <= 32.0f * lbl_80539D44[0])) {
+            TVec3f_normalize(&dir);
+            fn_80046ED8(work->mPosCamMtx, &dir, &dir);
+            fn_80046E84(work->mPosCamMtx, &ptcl->mPosition, &pos);
+            scaleX = work->mGlobalPtclSclX * ptcl->mParticleScaleX;
+            scaleY = work->mGlobalPtclSclY * ptcl->mParticleScaleY;
+            mtx[0][0] = dir.x * scaleX;
+            mtx[0][1] = -dir.y * scaleY;
+            mtx[0][3] = pos.x;
+            mtx[1][0] = dir.y * scaleX;
+            mtx[1][1] = dir.x * scaleY;
+            mtx[1][3] = pos.y;
+            mtx[2][2] = 1.0f;
+            mtx[2][3] = pos.z;
+            mtx[0][2] = mtx[2][0] = mtx[2][1] = 0.0f; /* [1][2] is never set */
+            fn_8005FDF4(mtx, 0); /* GX_PNMTX0 */
+            lbl_8049BF00[work->mPrjType](work, mtx);
+            fn_8005FC54(lbl_8049BEC0, sizeof(lbl_8049BEC0));
+        }
+    }
+}
+
 void fn_800E8AC4(JPAEmitterWorkData* work, JPABaseParticle* ptcl) {
     Mtx mtx;
     f32 sinRot;
@@ -2947,6 +2983,37 @@ void fn_800ED060(JPAFieldPoint* self, JPAEmitterWorkData* work, JPAFieldBlock* b
     fn_80046ED8(work->mGlobalSR, &self->mCenter, &self->mCenter);
 }
 
+void fn_800ED0B0(JPAFieldPoint* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
+    TVec3f accel;
+    f32 squared;
+
+    TVec3f_subTo(&self->base.mAccel, &self->mCenter, &ptcl->mLocalPosition);
+    squared = TVec3f_squared(&self->base.mAccel);
+    if (!(squared <= 32.0f * lbl_80539D44[0])) {
+        TVec3f_scale(&self->base.mAccel, &self->base.mAccel, TUtil_invSqrt(squared) * block->mMag);
+    }
+
+    *(__vec2x32float__*)&accel.x = *(const __vec2x32float__*)&self->base.mAccel.x;
+    accel.z = self->base.mAccel.z;
+    if (!(ptcl->mStatus & 4) && (JPAFieldBlock_getStatus(block) & 0x78)) {
+        f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
+
+        *(__vec2x32float__*)&accel.x = *(__vec2x32float__*)&accel.x * affect;
+        accel.z *= affect;
+    }
+    switch (JPAFieldBlock_getAddType(block)) {
+    case 0:
+        TVec3f_add(&ptcl->mVelType0, &accel);
+        break;
+    case 1:
+        TVec3f_add(&ptcl->mVelType1, &accel);
+        break;
+    case 2:
+        TVec3f_add(&ptcl->mVelType2, &accel);
+        break;
+    }
+}
+
 void fn_800ED2CC(JPAFieldPoint* self, JPAEmitterWorkData* work, JPAFieldBlock* block) {
     TVec3f_subTo(&self->mCenter, &block->mPos, &work->mEmitterPos);
     fn_80046ED8(work->mGlobalSR, &self->mCenter, &self->mCenter);
@@ -2980,6 +3047,46 @@ void fn_800EE37C(JPAFieldSpin* self, JPAEmitterWorkData* work, JPAFieldBlock* bl
     TVec3f_set(&self->mAxisX, mtx[0][0], mtx[1][0], mtx[2][0]);
     TVec3f_set(&self->mAxisY, mtx[0][1], mtx[1][1], mtx[2][1]);
     TVec3f_set(&self->mAxisZ, mtx[0][2], mtx[1][2], mtx[2][2]);
+}
+
+void fn_800EE4BC(JPAFieldSpin* self, JPAEmitterWorkData* work, JPAFieldBlock* block, JPABaseParticle* ptcl) {
+    Mtx mtx;
+    TVec3f pos;
+    TVec3f accel;
+
+    mtx[0][0] = self->mAxisX.x;
+    mtx[1][0] = self->mAxisX.y;
+    mtx[2][0] = self->mAxisX.z;
+    mtx[0][1] = self->mAxisY.x;
+    mtx[1][1] = self->mAxisY.y;
+    mtx[2][1] = self->mAxisY.z;
+    mtx[0][2] = self->mAxisZ.x;
+    mtx[1][2] = self->mAxisZ.y;
+    mtx[2][2] = self->mAxisZ.z;
+    mtx[0][3] = mtx[1][3] = mtx[2][3] = 0.0f;
+    fn_80046ED8(mtx, &ptcl->mLocalPosition, &pos);
+    TVec3f_set(&self->base.mAccel, pos.x - ptcl->mLocalPosition.x, pos.y - ptcl->mLocalPosition.y,
+               pos.z - ptcl->mLocalPosition.z);
+
+    *(__vec2x32float__*)&accel.x = *(const __vec2x32float__*)&self->base.mAccel.x;
+    accel.z = self->base.mAccel.z;
+    if (!(ptcl->mStatus & 4) && (JPAFieldBlock_getStatus(block) & 0x78)) {
+        f32 affect = JPAFieldBlock_calcFadeAffect(block, ptcl->mTime);
+
+        *(__vec2x32float__*)&accel.x = *(__vec2x32float__*)&accel.x * affect;
+        accel.z *= affect;
+    }
+    switch (JPAFieldBlock_getAddType(block)) {
+    case 0:
+        TVec3f_add(&ptcl->mVelType0, &accel);
+        break;
+    case 1:
+        TVec3f_add(&ptcl->mVelType1, &accel);
+        break;
+    case 2:
+        TVec3f_add(&ptcl->mVelType2, &accel);
+        break;
+    }
 }
 
 JPAFieldBlock* fn_800EE710(JPAFieldBlock* self, const JPAFieldBlockData* data, struct JKRHeap* heap) {

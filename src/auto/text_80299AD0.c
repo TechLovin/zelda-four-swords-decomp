@@ -155,9 +155,13 @@ static inline s32 getOppositeDirection(s32 direction) {
     return direction;
 }
 
+static inline BOOL isPlayerInLayer(s32 player, s32 layer) {
+    return fn_8023DE58(player) == layer;
+}
+
 // Direction in which the players pull the block, -1 for none
 static inline s32 getPullDirection(UnkActor* self) {
-    if (fn_80239108(self->mId) >= 4 && fn_8023DE58(0) == self->mLayer) {
+    if (fn_80239108(self->mId) >= 4 && isPlayerInLayer(0, self->mLayer)) {
         s32 direction = fn_80238BC4(self->mId);
 
         if (direction >= 0 && direction < 4) {
@@ -207,6 +211,67 @@ static inline void setTiles(UnkActor* self) {
                 tilePos.y += lbl_8054067C;
             }
             tilePos.x += lbl_8054067C;
+        }
+    }
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80299AD0(UnkActor* self) {
+    if (isZero(self->unk_0x250)) {
+        if (self->unk_0x2C0 == 1) {
+            self->unk_0x2C0 = 0;
+            return;
+        }
+
+        if (self->unk_0x2B4) {
+            s32 direction = -1;
+
+            if (!self->unk_0x2B9) {
+                direction = getPullDirection(self);
+                if (direction == -1) {
+                    direction = getPushDirection(self);
+                }
+            }
+
+            if (direction == 0) {
+                u8 canMove = TRUE;
+                TBox2 layerBox = fn_802D6A9C()->getLayerBox(self->mLayer);
+                layerBox.expand(lbl_80540670);
+
+                Vec3f pos(self->mPos);
+                pos.x += self->mBox.x1;
+                pos.x += lbl_80540678;
+                pos.y += self->mBox.y0;
+                pos.y += lbl_80540678;
+                pos.z = lbl_80540674;
+                for (s32 i = 0; i < 6; i++) {
+                    if (!fn_802A1554(lbl_8053AC98, &pos) || checkList(self->mLayer, &pos, self->mId) == TRUE) {
+                        canMove = FALSE;
+                        break;
+                    }
+                    if (!layerBox.isInside(pos)) {
+                        canMove = FALSE;
+                        break;
+                    }
+                    pos.y += lbl_8054067C;
+                }
+                if (!fn_802957CC(self, 0)) {
+                    canMove = FALSE;
+                }
+
+                if (canMove == TRUE) {
+                    if (direction == 0) {
+                        fn_80238E08(self->mId);
+                        self->mVelocity.x = lbl_805406F0;
+                        self->unk_0x2B8 = TRUE;
+                    }
+                    fn_801F0E34(self, 0x30004, 0);
+                    self->unk_0x250.x = lbl_8054067C;
+                    self->unk_0x248 = 0;
+                    setTiles(self);
+                }
+            }
         }
     }
 }

@@ -2792,7 +2792,6 @@ extern "C" bool fn_800ABEAC(J2DTevBlock8* self, JUTFont* font) {
 extern "C" {
 extern const u8 lbl_8053BB1C;                                /* j2dDefaultDither */
 void fn_80092984(JUTTexture* self, s32 texMapID);            /* JUTTexture::load */
-void fn_8005E8B8(u8 num);                                    /* GXSetNumIndStages */
 void fn_800B60C8(J2DIndTexMtx* self, u8 index);              /* J2DIndTexMtx::load */
 void fn_800B60F8(J2DIndTexCoordScale* self, u8 indStage);    /* J2DIndTexCoordScale::load */
 void fn_800B6128(J2DIndTexOrder* self, u8 indStage);         /* J2DIndTexOrder::load */

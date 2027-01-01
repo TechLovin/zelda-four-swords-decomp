@@ -52,3 +52,42 @@ static inline u8 testPoint(f32 x, f32 y) {
     Vec3f_set(&pos, x, y, lbl_80540034);
     return fn_8030C2A8(lbl_8053AB10->unk_0x24, &pos);
 }
+
+static inline u8 testRect(UnkPlayer* player, s32 layer, const UnkRect* rect, u8 anyCorner) {
+    UnkRect copy;
+
+    UnkRect_set(&copy, rect->left, rect->top, rect->right, rect->bottom);
+    return fn_8030AF10(player->unk_0xBEC, layer, &copy, anyCorner);
+}
+
+u8 fn_80241BA0(UnkPlayer* player, s32 layer, const UnkRect* rect, u8 anyCorner) {
+    if (layer < 8) {
+        if (anyCorner == TRUE) {
+            if (testPoint(rect->left, rect->top)) {
+                return TRUE;
+            }
+            if (testPoint(rect->left, rect->bottom)) {
+                return TRUE;
+            }
+            if (testPoint(rect->right, rect->top)) {
+                return TRUE;
+            }
+            return testPoint(rect->right, rect->bottom) != FALSE;
+        }
+        if (!testPoint(rect->left, rect->top)) {
+            return FALSE;
+        }
+        if (!testPoint(rect->left, rect->bottom)) {
+            return FALSE;
+        }
+        if (!testPoint(rect->right, rect->top)) {
+            return FALSE;
+        }
+        return testPoint(rect->right, rect->bottom) != FALSE;
+    } else {
+        UnkRect copy;
+
+        UnkRect_set(&copy, rect->left, rect->top, rect->right, rect->bottom);
+        return fn_8030AF10(player->unk_0xBEC, layer, &copy, anyCorner);
+    }
+}

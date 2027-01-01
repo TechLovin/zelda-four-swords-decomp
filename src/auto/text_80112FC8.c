@@ -125,9 +125,17 @@ u8 fn_80388CAC(s32 player, s32 id);
 u8 fn_8038AD24(s32 player, s32 message, s32 id, s32 layer, TVec3f pos, s32 flags);
 }
 
-static inline u16 atan2Angle(f32 y, f32 x) {
+static inline f32 getSin(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].sin;
+}
+
+static inline f32 getCos(s16 angle) {
+    return lbl_8052EBC0[(u16)angle >> 5].cos;
+}
+
+static inline s16 atan2Angle(f32 y, f32 x) {
     f32 radians = fn_80093340(lbl_80534C00, y, x);
-    return (s32)(radians * (32768.0f / 3.1415927f));
+    return radians * (32768.0f / 3.1415927f);
 }
 
 static inline u8 isAtGoal(s32 distX, s32 distY) {

@@ -143,3 +143,57 @@ static inline void setEntryBit(u8 bit) {
     lbl_8050EC80.mEntries[lbl_8050EC80.mIndex].unk_0x66 |= bit;
 }
 #pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_8040B5A0(UnkStruct_8040B388* self) {
+    self->unk_0x380++;
+    s32 frame = self->unk_0x380 % 36 / 9;
+
+    switch (self->unk_0x428) {
+        case 0: {
+            self->unk_0x3B8 += 2.0f;
+            if (self->unk_0x3B8 >= self->unk_0x208[self->mIndex]->getInitPosY()) {
+                self->unk_0x3B8 = self->unk_0x208[self->mIndex]->getInitPosY();
+                self->unk_0x208[self->mIndex]->unk_0x22 = 0;
+                fn_80402E08(self->unk_0x208[self->mIndex], 0.0f, 0.0f);
+                self->unk_0x428 = 1;
+                self->mSoundObject->startSound(0x30081);
+            } else {
+                f32 offset = self->unk_0x3B8 - self->unk_0x208[self->mIndex]->getInitPosY();
+                fn_80402E08(self->unk_0x208[self->mIndex], 0.0f,
+                            offset + lbl_80543890[frame] * getEfbHeight(lbl_8053A980) / 192.0f);
+            }
+
+            self->unk_0x3AC = self->unk_0x208[self->mIndex]->mPane->mGlobalBounds.x0 +
+                              self->unk_0x208[self->mIndex]->mPane->getWidth() / 2.0f;
+            J2DPane* pane = self->unk_0x208[self->mIndex]->mPane;
+            self->unk_0x3B0 = self->unk_0x3B8 + fn_80095FB4(self->mScreen->search(lbl_8048C4F8[self->mIndex]))->y0 +
+                              pane->getHeight() / 2.0f;
+            break;
+        }
+        case 1: {
+            self->unk_0x3B8 -= 2.0f;
+            if (self->unk_0x3B8 <= self->unk_0x208[self->mIndex]->getInitPosY() - 400.0f) {
+                setEntryBit(1 << self->mIndex);
+                if (self->mIndex == 7) {
+                    self->unk_0x38C |= 1 << (self->mIndex * 4 + 1);
+                } else {
+                    self->unk_0x38C |= 1 << (self->mIndex * 4 + 2);
+                }
+                self->unk_0x428 = 0;
+                self->unk_0x662 = 1;
+                fn_8042EDAC(lbl_8053AEC4, 0x24F, 0);
+                self->unk_0x350 = 0x12;
+            }
+
+            f32 offset = self->unk_0x3B8 - self->unk_0x208[self->mIndex]->getInitPosY();
+            self->unk_0x3AC = self->unk_0x208[self->mIndex]->mPane->mGlobalBounds.x0 +
+                              self->unk_0x208[self->mIndex]->mPane->getWidth() / 2.0f;
+            J2DPane* pane = self->unk_0x208[self->mIndex]->mPane;
+            self->unk_0x3B0 = offset + (self->unk_0x3B8 + fn_80095FB4(self->mScreen->search(lbl_8048C4F8[self->mIndex]))->y0 +
+                                        pane->getHeight() / 2.0f);
+            break;
+        }
+    }
+}
+#pragma cplusplus reset

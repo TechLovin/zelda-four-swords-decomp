@@ -132,4 +132,3 @@ void fn_80140E84(UnkActor_80140E84* self) {
         fn_801F02BC(self, lbl_80465ADC, self->unk_0x318 + 0x152, lbl_8053CEA4, lbl_8053CEA4, &params, flags, arg7, 0);
     }
 }
-#pragma cplusplus reset

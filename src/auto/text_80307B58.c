@@ -78,8 +78,8 @@ static inline void fillPacket(void* self, int index, u8 arg2) {
     }
     fn_803085A4(self, index);
 
-    start = lbl_8053AD0C[index];
     count = (lbl_80541618[lbl_8053AD08] - 2) * 2;
+    start = lbl_8053AD0C[index];
     for (i = 0; i < count; i++) {
         lbl_805071E8[index][start + i] = fn_8037F0CC(index);
         if (fn_8037F1E4(index) != 3) {

@@ -632,6 +632,7 @@ struct JUTColor : public GXColor {
     operator u32() const { return toUInt32(); }
     u32 toUInt32() const { return *(u32*)&r; }
     void set(u32 color) { *(u32*)&r = color; }
+    void set(u8 cR, u8 cG, u8 cB, u8 cA) { set((cR << 24) | (cG << 16) | (cB << 8) | cA); }
 };
 
 class JUTPalette;

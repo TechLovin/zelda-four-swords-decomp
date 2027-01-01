@@ -48,7 +48,7 @@ class JKRHeap;
 
 class JUTResFont {
 public:
-    JUTResFont(const ResFONT* resFont, JKRHeap* heap); /* fn_80090DF0 */
+    JUTResFont(const ResFONT* resFont, JKRHeap* heap) { fn_80090DF0(this, resFont, heap); }
 
     /* 0x00 */ u8 unk_0x00[0x70];
 }; // size 0x70

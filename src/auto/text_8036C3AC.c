@@ -139,9 +139,10 @@ static inline f32 cosShort(s16 angle) {
 
 /* stores the first 'GOL2' actor */
 static inline void findGol2(Actor* self) {
+    s32 i;
     s32 count = fn_801F856C()->getCount();
 
-    for (s32 i = 0; i < count; i++) {
+    for (i = 0; i < count; i++) {
         Actor* actor = fn_801F856C()->getActor(i);
 
         if (actor != NULL && actor->mName == 'GOL2') {

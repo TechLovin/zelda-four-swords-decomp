@@ -30,10 +30,6 @@ u8 fn_80240808(UnkPlayer* player); // has a leader
 s32 fn_802486A0(UnkPlayer* player);
 s32 fn_80247BD4(UnkPlayer* player);
 
-static inline u8 get_0xCE8(UnkPlayer* player) {
-    return player->unk_0xCE8;
-}
-
 static inline u8 isState33Or34(UnkPlayer* player) {
     if (player->unk_0x1244 == 0x33 || player->unk_0x1240 == 0x33 || player->unk_0x1240 == 0x34) {
         return TRUE;

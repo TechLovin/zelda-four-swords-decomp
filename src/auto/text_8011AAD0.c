@@ -40,3 +40,44 @@ UnkEffect* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, 
 void* fn_802D6A9C(void);
 void fn_802D9FF4(void* self, s32 arg1, s32 arg2);
 void fn_802DA8DC(void* self);
+
+void fn_8011AAD0(Actor* self) {
+    switch (self->mState) {
+        case 2:
+        case 4:
+            break;
+        case 3:
+            if (fn_8011921C()->unk_0x8 >= 120) {
+                fn_801184F0(fn_8011921C(), FALSE);
+                fn_802D9FF4(fn_802D6A9C(), self->unk_0x238, self->unk_0x23C);
+                fn_802DA8DC(fn_802D6A9C());
+                self->mState = 4;
+            }
+            break;
+        case 0:
+            if (fn_8011921C()->unk_0x8 >= 1150) {
+                fn_8013CC50(self->mLayer, &self->mPos, 0x4D7, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x4D8, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x4D9, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x4DA, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x4DB, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x4DC, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
+                fn_8013CC50(self->mLayer, &self->mPos, 0x4DD, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
+                if (self->unk_0x24C == NULL) {
+                    self->unk_0x24C = fn_8013CC50(self->mLayer, &self->mPos, 0x4DE, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
+                }
+                if (self->unk_0x250 == NULL) {
+                    self->unk_0x250 = fn_8013CC50(self->mLayer, &self->mPos, 0x4DF, 0, 0, NULL, NULL, 1, lbl_8053C7B8);
+                }
+                self->unk_0x240 = 180;
+                self->mState = 1;
+            }
+            break;
+        case 1:
+            if (fn_8011921C()->unk_0x8 >= 1940) {
+                self->unk_0x240 = 120;
+                self->mState = 2;
+            }
+            break;
+    }
+}

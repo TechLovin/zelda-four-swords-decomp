@@ -438,7 +438,7 @@ typedef struct JPAEmitterWorkData {
     /* 0x000 */ JPABaseEmitter* mEmitter;
     /* 0x004 */ JPAResource* mResource;
     /* 0x008 */ JPAResourceManager* mResMgr;
-    /* 0x00C */ u8 unk_0xC[0x4];
+    /* 0x00C */ u32 mRandomSeed;
     /* 0x010 */ TVec3f mVolumePos;
     /* 0x01C */ TVec3f mVelOmni;
     /* 0x028 */ TVec3f mVelAxis;

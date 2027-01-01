@@ -1,3 +1,60 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+
+#pragma exceptions on
+
+typedef struct Vec3f {
+    /* 0x0 */ f32 x;
+    /* 0x4 */ f32 y;
+    /* 0x8 */ f32 z;
+} Vec3f;
+
+typedef struct JPABaseEmitter {
+    /* 0x00 */ u8 unk_0x00[0xA4];
+    /* 0xA4 */ Vec3f mGlobalTranslation;
+} JPABaseEmitter;
+
+/* same actor as in text_8011F5C0.c */
+typedef struct Actor {
+    /* 0x000 */ u8 unk_0x000[0x4];
+    /* 0x004 */ s32 mLayer;
+    /* 0x008 */ u8 unk_0x008[0xC - 0x8];
+    /* 0x00C */ Vec3f mPos;
+    /* 0x018 */ u8 unk_0x018[0x230 - 0x18];
+    /* 0x230 */ s32 mState;
+    /* 0x234 */ s32 unk_0x234; /* 1: the emitters are laid out horizontally */
+    /* 0x238 */ s32 mFlag;
+    /* 0x23C */ s32 mTimer;
+    /* 0x240 */ u8 unk_0x240;
+    /* 0x241 */ u8 unk_0x241;
+    /* 0x242 */ u8 unk_0x242[0x244 - 0x242];
+    /* 0x244 */ JPABaseEmitter* mEmitters[3];
+    /* 0x250 */ JPABaseEmitter* unk_0x250;
+    /* 0x254 */ JPABaseEmitter* unk_0x254;
+} Actor;
+
+extern const f32 lbl_8053C8F8; /* 32.0f */
+extern const f32 lbl_8053C8FC;
+extern const f32 lbl_8053C900;
+extern const f32 lbl_8053C910;
+extern const f32 lbl_8053C914;
+extern const f32 lbl_8053C918;
+extern const f32 lbl_8053C91C;
+
+void fn_8013CAA4(JPABaseEmitter* emitter, f32 arg1);
+JPABaseEmitter* fn_8013CC50(s32 layer, const Vec3f* pos, u16 id, s32 arg3, s32 arg4, void* arg5, void* arg6, u8 arg7, f32 scale);
+
+static inline void Vec3f_copy(Vec3f* dst, const Vec3f* src) {
+    __vec2x32float__ xy = *(const __vec2x32float__*)&src->x;
+    f32 z = src->z;
+
+    *(__vec2x32float__*)&dst->x = xy;
+    dst->z = z;
+}
+
+static inline void JPABaseEmitter_setGlobalTranslation(JPABaseEmitter* self, const Vec3f* pos) {
+    self->mGlobalTranslation.x = pos->x;
+    self->mGlobalTranslation.y = pos->y;
+    self->mGlobalTranslation.z = pos->z;
+}

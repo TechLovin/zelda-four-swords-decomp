@@ -11,8 +11,11 @@ typedef f32 Mtx[3][4];
 
 struct Vec3f {
     Vec3f(const Vec3f& other) {
-        *(__vec2x32float__*)&x = *(const __vec2x32float__*)&other.x;
-        z = other.z;
+        __vec2x32float__ xy = *(const __vec2x32float__*)&other.x;
+        f32 otherZ = other.z;
+
+        *(__vec2x32float__*)&x = xy;
+        z = otherZ;
     }
 
     /* 0x0 */ f32 x;
@@ -130,7 +133,7 @@ void fn_80307AC8(s32 arg0, s32 layer, Vec3f* pos, s32 index, s32 arg4, s32 arg5,
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_801F02BC(UnkActor* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, UnkDrawParams* params, s32 arg6, s32 arg7, u8 arg8) {
+extern "C" void fn_801F02BC(UnkActor* self, const char* fileName, s32 index, f32 scaleX, f32 scaleY, const UnkDrawParams* params, s32 arg6, s32 arg7, u8 arg8) {
     if (params != NULL && params->mPaletteMap.unk_0x10.a == 0) {
         return;
     }

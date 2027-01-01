@@ -29,11 +29,11 @@ struct JASCriticalSection {
 
 struct JASSoundParams {
     void init() {
-        mVolume = lbl_8053AFC0;
-        mPitch = lbl_8053AFC0;
-        mFxMix = lbl_8053AFC4;
-        mPan = lbl_8053AFC8;
-        mDolby = lbl_8053AFC4;
+        mVolume = 1.0f;
+        mPitch = 1.0f;
+        mFxMix = 0.0f;
+        mPan = 0.5f;
+        mDolby = 0.0f;
     }
 
     void set(const JASSoundParams& other) {

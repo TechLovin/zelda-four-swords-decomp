@@ -197,20 +197,7 @@ static inline void UnkActor_spawnChildren(UnkActor_80209280* self) {
     }
 }
 
-/* places the actor at the start of its path and spawns the children there */
-static inline void UnkActor_start(UnkActor_80209280* self) {
-    Vec2f start;
-    s32 side = self->unk_0x340 != 0;
 
-    UnkPath_init(&self->mPath, side);
-    UnkPath_getStart(&self->mPath, &start);
-    self->unk_0x24.x = start.x;
-    if (self->unk_0x344 == 0) {
-        self->unk_0x24.y = start.y;
-    }
-    self->unk_0x24.z = lbl_8053F940;
-    UnkActor_spawnChildren(self);
-}
 
 void fn_80209280(UnkActor_80209280* self) {
     Vec2f start;

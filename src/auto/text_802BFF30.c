@@ -66,13 +66,6 @@ static inline void Vec3f_set(Vec3f* self, f32 x, f32 y, f32 z) {
 }
 
 /* the player itself if it has no leader */
-static inline void findLeader(int player, s32* leader) {
-    *leader = player;
-    if (fn_8022F514(player)) {
-        *leader = fn_8022F3DC(player);
-    }
-}
-
 static inline void findPlayerLeader(int player, int* leader) {
     *leader = player;
     if (fn_8022F514(player)) {
@@ -94,11 +87,13 @@ static inline s32 makeParams(s32 image, s32 owner, s32 type, s32 target) {
 }
 
 u8 fn_802BFF30(UnkActor_802BFF30* self, s32 player) {
+    s32 params;
+    s32 layer;
     s32 index;
     s32 i;
-    s32 leader;
+    int leader;
 
-    findLeader(player, &leader);
+    findPlayerLeader(player, &leader);
     if (lbl_8053AAF8->unk_0x7E == 1) {
         if (!fn_802308E0(leader)) {
             return FALSE;
@@ -126,33 +121,39 @@ u8 fn_802BFF30(UnkActor_802BFF30* self, s32 player) {
             if (fn_8022F514(i) == TRUE) {
                 if (leader == fn_8022F3DC(i)) {
                     if (i == player) {
-                        s32 params = (i << 24) + (lbl_8046D4F0[index] + (player << 26));
-                        s32 layer = fn_8023DE58(i);
+                        params = lbl_8046D4F0[index] + (player << 26) + (i << 24);
+                        layer = fn_8023DE58(i);
                         fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
                     } else {
-                        s32 params = (i << 24) + (0x30000000 + (lbl_8046D4F0[index] + (player << 26)));
-                        s32 layer = fn_8023DE58(i);
+                        params = lbl_8046D4F0[index] + (player << 26);
+                        params += 0x30000000;
+                        params += i << 24;
+                        layer = fn_8023DE58(i);
                         fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
                     }
                 }
             } else if (i == leader) {
                 if (i == player) {
-                    s32 params = (i << 24) + (lbl_8046D4F0[index] + (player << 26));
-                    s32 layer = fn_8023DE58(i);
+                    params = lbl_8046D4F0[index] + (player << 26) + (i << 24);
+                    layer = fn_8023DE58(i);
                     fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
                 } else {
-                    s32 params = (i << 24) + (0x30000000 + (lbl_8046D4F0[index] + (player << 26)));
-                    s32 layer = fn_8023DE58(i);
+                    params = lbl_8046D4F0[index] + (player << 26);
+                    params += 0x30000000;
+                    params += i << 24;
+                    layer = fn_8023DE58(i);
                     fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
                 }
             }
         } else if (i == player) {
-            s32 params = (i << 24) + (lbl_8046D4F0[index] + (player << 26));
-            s32 layer = fn_8023DE58(i);
+            params = lbl_8046D4F0[index] + (player << 26) + (i << 24);
+            layer = fn_8023DE58(i);
             fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
         } else {
-            s32 params = (i << 24) + (0x30000000 + (lbl_8046D4F0[index] + (player << 26)));
-            s32 layer = fn_8023DE58(i);
+            params = lbl_8046D4F0[index] + (player << 26);
+            params += 0x30000000;
+            params += i << 24;
+            layer = fn_8023DE58(i);
             fn_801F9484(fn_801F856C(), 'IMUP', layer, &pos, params, -1, -1);
         }
     }

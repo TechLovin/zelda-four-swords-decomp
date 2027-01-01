@@ -250,6 +250,28 @@ UnkStruct_8053AB10_0x28* fn_8013C824(void);
 void fn_800EC240(JPAEmitterManager* self, JPABaseEmitter* emitter); /* JPAEmitterManager::forceDeleteEmitter */
 }
 
+/* Same code as fn_8044C968 */
+static inline void resetPanes(UnkClass_8045270C* self) {
+    for (s32 i = 0; i < 3; i++) {
+        fn_80402E08(self->unk_0x48[i], lbl_80543DF8, lbl_80543DFC);
+        fn_80402E08(self->unk_0x60[i], lbl_80543DF8, lbl_80543DFC);
+        self->unk_0x48[i]->unk_0x20 = 0;
+        self->unk_0x60[i]->unk_0x20 = 0;
+        self->unk_0x48[i]->mPane->setAlpha(0);
+        self->unk_0x48[i]->mAlphaTimer = 0;
+        self->unk_0x54[i]->mPane->setAlpha(0);
+        self->unk_0x54[i]->mAlphaTimer = 0;
+        self->unk_0x60[i]->mPane->setAlpha(0);
+        self->unk_0x60[i]->mAlphaTimer = 0;
+    }
+
+    self->unk_0x04->search('Pcul01')->move(lbl_80543DF8 + self->unk_0x114, self->unk_0x118 + self->unk_0x108[self->unk_0xF8]);
+    self->unk_0x04->search('Pcul01')->setAlpha(0);
+    self->unk_0x132 = 0;
+    self->unk_0xFE = 0;
+    self->unk_0xFA = 2;
+}
+
 static inline void deleteEmitters(UnkClass_8045270C* self) {
     for (s32 i = 0; i < 7; i++) {
         if (self->unk_0x6C[i] != NULL) {
@@ -292,6 +314,60 @@ void fn_80452308(UnkStruct_80440EE8* arg0) {
     fn_8013B490(lbl_8053AB10);
     fn_8009D340(arg0->unk_0x04, lbl_8053AB10->unk_0x10, lbl_80543DFC, lbl_80543DFC);
 }
+
+#pragma cplusplus on
+extern "C" void fn_80452350(UnkClass_8045270C* self) {
+    fn_804310CC(lbl_8053AEC0);
+    self->unk_0xF8 = 0;
+    self->unk_0xFE = 0;
+
+    for (s32 i = 0; i < 3; i++) {
+        fn_80402E08(self->unk_0x48[i], lbl_80543DF8, lbl_80543DFC);
+        fn_80402E08(self->unk_0x60[i], lbl_80543DF8, lbl_80543DFC);
+        self->unk_0x48[i]->unk_0x20 = 0;
+        self->unk_0x60[i]->unk_0x20 = 0;
+        self->unk_0x48[i]->mPane->setAlpha(0);
+        self->unk_0x48[i]->mAlphaTimer = 0;
+        self->unk_0x54[i]->mPane->setAlpha(0);
+        self->unk_0x54[i]->mAlphaTimer = 0;
+        self->unk_0x60[i]->mPane->setAlpha(0);
+        self->unk_0x60[i]->mAlphaTimer = 0;
+    }
+
+    self->unk_0x04->search('Pcul01')->move(lbl_80543DF8 + self->unk_0x114, self->unk_0x118 + self->unk_0x108[self->unk_0xF8]);
+    self->unk_0x04->search('Pcul01')->setAlpha(0);
+    self->unk_0x132 = 0;
+    self->unk_0xFE = 0;
+    self->unk_0xFA = 2;
+    self->unk_0xFC = 0;
+
+    self->unk_0x08->mPane->setAlpha(0);
+    self->unk_0x08->mAlphaTimer = 0;
+    for (s32 i = 0; i < 15; i++) {
+        fn_80402E08(self->unk_0x0C[i], lbl_80543DFC, lbl_80543E18);
+        self->unk_0x0C[i]->mMoveTimer = 0;
+    }
+
+    if (lbl_8053AAF8->unk_0x7F != 0 &&
+        ((lbl_80529DEC.unk_0x118 == 0 && lbl_80529DEC.unk_0x11C == 2) ||
+         (lbl_80529DEC.unk_0x118 == 1 && lbl_80529DEC.unk_0x11C == 2) ||
+         (lbl_80529DEC.unk_0x118 == 2 && lbl_80529DEC.unk_0x11C == 2) ||
+         (lbl_80529DEC.unk_0x118 == 3 && lbl_80529DEC.unk_0x11C == 2) ||
+         (lbl_80529DEC.unk_0x118 == 4 && lbl_80529DEC.unk_0x11C == 2) ||
+         (lbl_80529DEC.unk_0x118 == 5 && lbl_80529DEC.unk_0x11C == 2) ||
+         (lbl_80529DEC.unk_0x118 == 6 && lbl_80529DEC.unk_0x11C == 2) ||
+         (lbl_80529DEC.unk_0x118 == 7 && lbl_80529DEC.unk_0x11C == 1))) {
+        const ResTIMG* timg = (const ResTIMG*)fn_804030C4('TIMG', lbl_80491400);
+        ((J2DPicture*)self->unk_0x04->search('Psc01'))->changeTexture(timg, 0);
+    } else {
+        const ResTIMG* timg = (const ResTIMG*)fn_80403084('TIMG', lbl_80491414);
+        ((J2DPicture*)self->unk_0x04->search('Psc01'))->changeTexture(timg, 0);
+    }
+
+    fn_8044D894(self);
+    self->unk_0x184 = 9;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" UnkClass_8045270C* fn_8045270C(UnkClass_8045270C* self, s16 shouldDelete) {

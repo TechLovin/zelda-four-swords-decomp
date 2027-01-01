@@ -579,7 +579,7 @@ struct TBox2 : public TBox<TVec2> {
     TBox2(const TBox2& other) : TBox<TVec2>(other) {}
 
     void set(const TVec2& pos, f32 x1, f32 y1) {
-        i.set(pos);
+        i.set(&pos.x);
         f.set(x1, y1);
     }
 

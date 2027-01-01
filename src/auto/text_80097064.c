@@ -3971,61 +3971,10 @@ inline J2DWindowExCtor::J2DWindowExCtor(J2DPane* parent, JSURandomInputStream* s
 #pragma cplusplus on
 extern "C" J2DWindowEx* fn_800A1EAC(J2DWindowEx* self, J2DPane* parent, JSURandomInputStream* stream, u32 flags,
                                     J2DMaterial* materials) {
-    s32 i;
-
-    fn_8009F5BC(self);
-    *(void***)self = lbl_80499A18;
-    self->unk_0x174 = 0;
-    self->mAnmVtxColor = 0;
-
-    s32 position = stream->getPosition();
-    J2DScrnBlockHeader header;
-    fn_80086AF8(stream, &header, sizeof(header));
-    self->mKind = header.mTag;
-
-    s32 panePosition = stream->getPosition();
-    J2DScrnBlockHeader paneHeader;
-    fn_80086CC0(stream, &paneHeader, sizeof(paneHeader));
-    fn_80096684(self, parent, stream);
-    fn_80086D7C(stream, panePosition + paneHeader.mSize, 0);
-
-    J2DWindowExInfo info;
-    fn_80086AF8(stream, &info, sizeof(info));
-    JUTColor* contentsColor[4] = { &self->mContentsColor[0], &self->mContentsColor[1], &self->mContentsColor[2],
-                                   &self->mContentsColor[3] };
-    for (i = 0; i < 4; i++) {
-        self->frameMaterialIndex(i) = info.mFrameMaterialIndex[i];
-        self->frameMaterial(i) = 0;
-        if (self->frameMaterialIndex(i) != 0xFFFF) {
-            self->frameMaterial(i) = &materials[self->frameMaterialIndex(i)];
-            materials[self->frameMaterialIndex(i)].mPane = self;
-        }
-        self->vtxColorIndex(i) = info.mVtxColorIndex[i];
-        *contentsColor[i] = JUTColor(info.mContentsColor[i]);
-    }
-    self->unk_0x144 = info.unk_0x18;
-    self->mContentsBounds.set(info.mContentsX, info.mContentsY, info.mContentsX + info.mContentsWidth,
-                              info.mContentsY + info.mContentsHeight);
-    self->mAnmVisibilityIndex = info.mAnmVisibilityIndex;
-    self->mContentsMaterialIndex = info.mContentsMaterialIndex;
-    self->mContentsMaterial = 0;
-    if (self->mContentsMaterialIndex != 0xFFFF) {
-        self->mContentsMaterial = &materials[self->mContentsMaterialIndex];
-        materials[self->mContentsMaterialIndex].mPane = self;
-    }
-    fn_80086D7C(stream, position + header.mSize, 0);
-
-    self->rewriteAlpha();
-    self->mFrameTexture[0] = 0;
-    self->mFrameTexture[1] = 0;
-    self->mFrameTexture[2] = 0;
-    self->mFrameTexture[3] = 0;
-    self->mPalette = 0;
-    self->mContentsTexture = 0;
-    self->unk_0x170 = 0;
-    fn_800A21B4(self);
+    ((J2DWindowExCtor*)self)->__ct(parent, stream, materials);
     return self;
 }
+#pragma always_inline reset
 #pragma cplusplus reset
 
 s32 fn_800A2194(void) {

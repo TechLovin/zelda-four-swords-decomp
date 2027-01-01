@@ -243,7 +243,8 @@ private:
 };
 
 struct THeader {
-    /* 0x00 */ u8 unk_0x00[0x14];
+    /* 0x00 */ u8 unk_0x00[0x10];
+    /* 0x10 */ TWaveArchiveBankOffset mArchiveBankOffset;
     /* 0x14 */ TCtrlGroupOffset mCtrlGroupOffset;
 };
 #pragma cplusplus reset

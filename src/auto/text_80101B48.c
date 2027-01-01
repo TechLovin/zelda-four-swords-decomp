@@ -84,7 +84,11 @@ static inline void UnkGeldmanScreen_setFrames(s32 frames) {
 }
 
 static inline s32 getSpriteIndex(UnkActor_80101B48* self) {
-    return self->unk_0x247 * 2 + self->unk_0x246;
+    s32 index = self->unk_0x246;
+    s32 offset = self->unk_0x247 * 2;
+
+    index = offset + index;
+    return index;
 }
 
 static inline void showCounts(UnkActor_80101B48* self) {
@@ -145,18 +149,11 @@ void fn_80101B48(UnkActor_80101B48* self) {
             fn_801F06F0(self, lbl_80463BA0, self->unk_0x246 + 0x155, 1.0f, 1.0f, &params, -1);
         }
     } else {
-        s32 frame = self->unk_0x247 * 2 + self->unk_0x246;
-
         self->unk_0x010 = self->unk_0x250 + self->unk_0x258;
-        fn_801F06F0(self, lbl_80463BA0, frame + 0x311, 1.0f, 1.0f, NULL, 0);
+        fn_801F06F0(self, lbl_80463BA0, getSpriteIndex(self) + 0x311, 1.0f, 1.0f, NULL, 0);
         if (self->unk_0x230 == 5 || (self->unk_0x230 == 6 || self->unk_0x230 == 7) || self->unk_0x230 == 8) {
-            s32 i;
-
             UnkGeldmanScreen_setFrames(self->unk_0x23C);
-            for (i = 0; i < self->unk_0x244; i++) {
-                UnkGeldmanScreen_setFlag(1 << i);
-                lbl_8053AF18->unk_0x2C[i] = self->unk_0x260[i];
-            }
+            showCounts(self);
         }
     }
 }

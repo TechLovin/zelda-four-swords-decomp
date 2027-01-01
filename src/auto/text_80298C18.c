@@ -139,15 +139,6 @@ inline bool Vec3f::isZero() const {
     return squared() <= lbl_805406A8 * lbl_80539D44[0];
 }
 
-/* six points along the leading edge, 16 apart */
-static inline void UnkActor_touchEdge(UnkActor* self, Vec3f* point) {
-    for (s32 i = 0; i < 6; i++) {
-        fn_802A20F0(lbl_8053AC98, point, -1, self->mLayer, 0, 1);
-        fn_802A1050(lbl_8053AC98, point);
-        point->y += lbl_8054067C;
-    }
-}
-
 /* direction: index into lbl_8046C238, reversed while the actor is pulled */
 static inline void UnkActor_scrollCamera(UnkActor* self, s32 direction) {
     Vec3f offset;

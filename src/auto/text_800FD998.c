@@ -94,6 +94,13 @@ static inline void Vec3f_normalize(Vec3f* self) {
     }
 }
 
+static inline Vec3f Vec3f_minus(const Vec3f& a, const Vec3f& b) {
+    Vec3f result(a);
+
+    Vec3f_subTo(&result, &result, &b);
+    return result;
+}
+
 static inline f32 getCos(u16 angle) {
     return lbl_8052EBC0[angle >> 5].cos;
 }
@@ -103,4 +110,39 @@ static inline Vec3f getEntryPos(const UnkStruct_800FD498* self, u8 idx) {
         return self->mEntries[self->mNearest]->mPos;
     }
     return self->mEntries[idx]->mPos;
+}
+
+extern "C" Vec3f fn_800FD998(const UnkStruct_800FD498* self, const Vec3f* pos, s32 frame, s32 frames, u8 idx) {
+    Vec3f diff;
+    Vec3f center;
+    Vec3f target(getEntryPos(self, idx));
+    Vec3f dir;
+    Vec3f current;
+    Vec3f previous;
+    Vec3f step;
+    f32 radius;
+    u16 angleStep;
+
+    Vec3f_addTo(&center, pos, &target);
+    Vec3f_scale(&center, lbl_8053C0B4);
+    Vec3f_subTo(&diff, &target, pos);
+    radius = lbl_8053C0B4 * fn_80047090(&diff);
+    if (frames == 0) {
+        return diff;
+    }
+    if (frame == 0) {
+        diff.set(lbl_8053C0B8, lbl_8053C0B8, lbl_8053C0B8);
+        return diff;
+    }
+
+    angleStep = 0x8000 / frames;
+    Vec3f_subTo(&dir, pos, &center);
+    Vec3f_normalize(&dir);
+
+    current.set(dir.x, dir.y, dir.z);
+    Vec3f_scale(&current, radius * getCos(frame * angleStep));
+    previous.set(dir.x, dir.y, dir.z);
+    Vec3f_scale(&previous, radius * getCos((frame - 1) * angleStep));
+    Vec3f_subTo(&step, &current, &previous);
+    return step;
 }

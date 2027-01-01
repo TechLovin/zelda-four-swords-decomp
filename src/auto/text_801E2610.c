@@ -75,7 +75,7 @@ s32 fn_801E2610(UnkActor* self) {
             fn_801CB688(self->mLayer, &self->mPos, 0, 0);
             if (self->mState == 12 && self->mStateTimer >= 6 && !fn_801E1DE8(self)) {
                 fn_801E1594(self, 13);
-            } else if (fn_801E1CF8(self) && !(self->mFlags & 0x10000)) {
+            } else if (fn_801E1CF8(self) && !isFlag(self, 0x10000)) {
                 self->mFlags |= 0x10000;
                 fn_801F0E34(self, 0x4003D, 0);
                 if (++lbl_8053AC30 >= 5) {

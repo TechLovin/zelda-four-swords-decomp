@@ -1860,16 +1860,16 @@ static inline void JFWDisplay_preGX(JFWDisplay* self) {
 }
 
 void fn_800E5FC4(JFWDisplay* self) {
-    s32 i;
     s32 bufferNum;
+    s32 i;
 
     JFWDisplay_prepareCopyDisp(self);
     fn_800E5BE4(self);
     JFWDisplay_preGX(self);
 
-    bufferNum = lbl_8053A998->mBufferNum;
+    bufferNum = JUTXfb_getBufferNum(lbl_8053A998);
     for (i = 0; i < bufferNum; i++) {
-        fn_8005CE08(lbl_8053A998->mBuffer[i], 1);
+        fn_8005CE08(JUTXfb_getXfb(lbl_8053A998, i), 1);
         fn_800E6224();
     }
 }
